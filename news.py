@@ -316,10 +316,13 @@ class Collector:
         if cache and previous:
             headers = {key: value for key, value in (("If-None-Match", previous[1]),
                        ("If-Modified-Since", previous[2])) if value}
+        delay = max(self.args.delay, getattr(self, "request_delays", {}).get(host, 0))
         async with gate:
-            await asyncio.sleep(max(0, self.args.delay - (time.monotonic() - self.last_request.get(host, 0))))
+            await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
             async with self.http_gate:
                 for attempt in range(2):
+                    if attempt:
+                        await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
                     self.last_request[host] = time.monotonic()
                     try:
                         async with session.get(url, headers=headers) as response:
@@ -333,8 +336,8 @@ class Collector:
                             chunks, size = [], 0
                             async for chunk in response.content.iter_chunked(65536):
                                 size += len(chunk)
-                                if size > MAX_BYTES:
-                                    raise ValueError("Response exceeds 5 MiB limit")
+                                if size > getattr(self, "max_bytes", MAX_BYTES):
+                                    raise ValueError("Response exceeds configured byte limit")
                                 chunks.append(chunk)
                             body, final_url = b"".join(chunks), canonical(str(response.url))
                             if not same_site(final_url, url):
