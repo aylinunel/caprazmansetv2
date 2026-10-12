@@ -20,6 +20,9 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import gzip
+import io
+from collections import deque
 import logging
 import re
 import sys
@@ -91,6 +94,11 @@ def parse_day(value: str | None) -> Date | None:
 
 def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
     """Return ("index"|"urlset"|"", entries) with loc, lastmod and Google News fields."""
+    if body.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
+            body = stream.read(40 * 1024 * 1024 + 1)
+        if len(body) > 40 * 1024 * 1024:
+            raise ValueError("Decompressed sitemap exceeds 40 MiB")
     root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
                                                   huge_tree=True))
     if root is None:
@@ -123,9 +131,28 @@ def robots_sitemaps(body: bytes) -> list[str]:
 class Backfill(news.Collector):
     def __init__(self, args):
         super().__init__(args)
-        news.MAX_BYTES = 40 * 1024 * 1024  # monthly archive sitemaps can be large
+        self.max_bytes = 40 * 1024 * 1024  # monthly archive sitemaps can be large
         self.start, self.end = args.start, args.end
         self.months = month_span(self.start, self.end)
+        self.request_delays = {}
+        self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_checked (
+            source TEXT, url TEXT, start TEXT, end TEXT,
+            PRIMARY KEY(source, url, start, end))""")
+
+    def checked(self, source, url):
+        return self.db.execute(
+            "SELECT 1 FROM backfill_checked WHERE source=? AND url=? AND start=? AND end=?",
+            (source, url, str(self.start), str(self.end))).fetchone() is not None
+
+    def mark_checked(self, source, url):
+        with self.db:
+            self.db.execute("INSERT OR IGNORE INTO backfill_checked VALUES (?, ?, ?, ?)",
+                            (source, url, str(self.start), str(self.end)))
+
+    async def run(self, sources):
+        code = await super().run(sources)
+        statuses = json.loads(self.args.status.read_text())["sources"]
+        return 3 if any(s["status"] in {"partial", "timeout"} for s in statuses) else code
 
     def in_window(self, day: Date | None) -> bool:
         return day is not None and self.start <= day <= self.end
@@ -140,9 +167,6 @@ class Backfill(news.Collector):
             return any(self.in_window(d) for d in days)
         if months:
             return bool(months & self.months)
-        lastmod = parse_day(entry["lastmod"])
-        if lastmod and lastmod < self.start:
-            return False  # nothing in it changed since before the window began
         return None
 
     async def collect(self, session, source):
@@ -152,112 +176,185 @@ class Backfill(news.Collector):
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "methods": [], "errors": []}
 
-        async def get(url):
+        policies = {}
+        incomplete = False
+
+        roots = []
+
+        async def policy_for(url):
+            nonlocal incomplete
+            origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
+            if origin not in policies:
+                try:
+                    policy = RobotFileParser()
+                    try:
+                        result = await self.fetch(session, origin + "/robots.txt")
+                    except aiohttp.ClientResponseError as exc:
+                        if exc.status not in {404, 410}:
+                            raise
+                        result = None
+                    policy.parse(result[0].decode("utf-8", "replace").splitlines() if result else [])
+                    policies[origin] = policy
+                    spacing = policy.crawl_delay(news.USER_AGENT) or 0
+                    rate = policy.request_rate(news.USER_AGENT)
+                    if rate and rate.requests:
+                        spacing = max(spacing, rate.seconds / rate.requests)
+                    host = urlsplit(origin).hostname.removeprefix("www.")
+                    self.request_delays[host] = max(self.request_delays.get(host, 0), spacing)
+                    if result:
+                        roots.extend(robots_sitemaps(result[0]))
+                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+                    policies[origin] = None
+                    incomplete = True
+                    status["errors"].append({"url": origin + "/robots.txt",
+                                             "error": f"{type(exc).__name__}: {exc}"[:300]})
+            return policies[origin]
+
+        async def get(url, required=True):
+            nonlocal incomplete
             try:
+                url = news.canonical(url)
+                if not news.same_site(url, source["url"]):
+                    raise ValueError("Cross-publisher request")
+                policy = await policy_for(url)
+                if policy is None:
+                    return None
+                if not policy.can_fetch(news.USER_AGENT, url):
+                    status["skipped_robots"] += 1
+                    if required:
+                        incomplete = True
+                    return None
                 return await self.fetch(session, url)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
+                if required:
+                    incomplete = True
                 return None
 
-        robots = RobotFileParser()
-        robots.parse([])
         try:
             async with asyncio.timeout(self.args.site_timeout):
-                roots = []
-                result = await get(urljoin(source["url"], "/robots.txt"))
-                if result:
-                    text = result[0].decode("utf-8", "replace")
-                    robots.parse(text.splitlines())
-                    roots += robots_sitemaps(result[0])
+                # Load robots and its advertised roots before guessing common paths.
+                # A robots failure blocks that origin, rather than silently allowing it.
+                await policy_for(source["url"])
+                advertised = set(roots)
                 roots += [urljoin(source["url"], p) for p in COMMON_MAPS]
-                queue, visited, candidates = [], set(), {}
+                queue, visited, candidates = deque(), set(), {}
                 for url in dict.fromkeys(roots):
                     try:
-                        queue.append((news.canonical(url), 0, False))
+                        queue.append((news.canonical(url), False, url in advertised))
                     except ValueError:
                         pass
-                # Breadth-first over sitemap indexes. Dated children in the window are
-                # followed; undated ones are followed only while nothing dated is found.
-                undated = []
-                while (queue or (undated and not candidates)) and len(visited) < self.args.max_sitemaps:
-                    if not queue:
-                        queue.extend(undated[:self.args.max_undated])
-                        undated = undated[self.args.max_undated:]
-                    url, depth, scoped = queue.pop(0)
+                while queue and len(visited) < self.args.max_sitemaps:
+                    url, scoped, required = queue.popleft()
                     if url in visited or not news.same_site(url, source["url"]):
                         continue
                     visited.add(url)
-                    result = await get(url)
+                    result = await get(url, required=required)
                     if not result:
                         continue
                     try:
                         kind, entries = parse_sitemap(*result)
-                    except (etree.Error, ValueError) as exc:
+                    except (etree.Error, ValueError, OSError, EOFError) as exc:
                         status["errors"].append({"url": url, "error": str(exc)[:300]})
+                        incomplete |= required
                         continue
                     if not kind:
+                        incomplete |= required
+                        if required:
+                            status["errors"].append({"url": url, "error": "Advertised sitemap is not a sitemap index or URL set"})
                         continue
                     status["sitemaps"] += 1
                     if kind == "index":
-                        if depth >= 3:
-                            continue
+                        children = []
                         for entry in entries:
                             rel = self.child_relevant(entry)
-                            if rel:
-                                queue.append((entry["loc"], depth + 1, True))
-                            elif rel is None:
-                                undated.append((entry["loc"], depth + 1, False))
+                            if rel is not False:
+                                children.append((entry["loc"], scoped or rel is True, True))
+                        # Prioritize dated archives, but always visit undated children too.
+                        children.sort(key=lambda item: not item[1])
+                        queue.extend(children)
                         continue
                     for entry in entries:
-                        if not robots.can_fetch(news.USER_AGENT, entry["loc"]):
-                            status["skipped_robots"] += 1
-                            continue
                         published = parse_day(entry["published"])
-                        _, url_days = url_dates(entry["loc"])
-                        if published:
-                            keep = self.in_window(published)
-                        elif url_days:
-                            keep = any(self.in_window(d) for d in url_days)
-                        else:
-                            lastmod = parse_day(entry["lastmod"])
-                            # lastmod is the latest edit, never earlier than publication.
-                            keep = (scoped and not (lastmod and lastmod < self.start)) or \
-                                   (lastmod is not None and lastmod >= self.start and
-                                    lastmod <= self.end + timedelta(days=self.args.lastmod_slack))
+                        lastmod = parse_day(entry["lastmod"])
+                        # lastmod is an edit date, never a publication date or upper bound.
+                        # URLs may name an event date, so only publication metadata decides
+                        # the final inclusion. Undated entries need their article pages.
+                        keep = self.in_window(published) if published else not (lastmod and lastmod < self.start)
                         if keep:
-                            candidates.setdefault(entry["loc"], entry)
+                            previous = candidates.get(entry["loc"])
+                            if previous is None or (entry["published"] and not previous["published"]):
+                                candidates[entry["loc"]] = entry
                         else:
                             status["out_of_window"] += 1
+                if any(item[0] not in visited for item in queue):
+                    incomplete = True
+                    status["errors"].append({"error": "--max-sitemaps reached; raise it to traverse remaining archives"})
                 status["candidates"] = len(candidates)
-                for url, entry in list(candidates.items())[:self.args.max_pages]:
+                def priority(item):
+                    url, entry = item
+                    if self.in_window(parse_day(entry["published"])):
+                        return 0
+                    if any(self.in_window(day) for day in url_dates(url)[1]):
+                        return 1
+                    if self.in_window(parse_day(entry["lastmod"])):
+                        return 2
+                    return 3
+
+                attempted = 0
+                for url, entry in sorted(candidates.items(), key=priority):
                     if self.seen(source["slug"], url):
                         status["found"] += 1
                         continue
+                    if self.checked(source["slug"], url):
+                        continue
+                    # Robots also applies when metadata means no page request is needed.
+                    policy = await policy_for(url)
+                    if policy is None:
+                        continue
+                    if not policy.can_fetch(news.USER_AGENT, url):
+                        status["skipped_robots"] += 1
+                        continue
+                    if attempted >= self.args.max_pages:
+                        incomplete = True
+                        status["errors"].append({"error": "--max-pages reached; rerun to resume"})
+                        break
+                    attempted += 1
                     if entry["title"] and entry["published"] and not self.args.full_text:
                         article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
                                                news.date(entry["published"]), method="sitemap")
                     else:
                         result = await get(url)
-                        article = news.parse_article(result[0], source, url) if result else None
+                        try:
+                            article = news.parse_article(result[0], source, url) if result else None
+                        except (ValueError, TypeError, etree.Error) as exc:
+                            status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
+                            article = None
                         if article:
                             article.method = "sitemap+html"
                             if not article.published_at and entry["published"]:
                                 article.published_at = news.date(entry["published"])
                     if not article:
                         status["unparsed"] += 1
+                        incomplete = True
+                        continue
+                    if not parse_day(article.published_at):
+                        status["unparsed"] += 1
+                        incomplete = True
                         continue
                     if not self.in_window(parse_day(article.published_at)):
                         status["out_of_window"] += 1
+                        self.mark_checked(source["slug"], url)
                         continue
                     status["found"] += 1
                     if article.method not in status["methods"]:
                         status["methods"].append(article.method)
                     status["new"] += self.save(article)
+                    self.mark_checked(source["slug"], url)
                 if status["found"]:
                     status["status"] = "ok"
-                if len(candidates) > self.args.max_pages:
+                if incomplete:
                     status["status"] = "partial"
-                    status["errors"].append({"error": f"{len(candidates)} candidates; --max-pages {self.args.max_pages} reached"})
         except TimeoutError:
             status["status"] = "partial" if status["found"] else "timeout"
             status["errors"].append({"error": "Publisher time budget exceeded; rerun to resume"})
@@ -280,13 +377,16 @@ def main():
     p.add_argument("--site-timeout", type=float, default=14400, help="Budget per publisher in seconds (default 4 h; rerun to resume)")
     p.add_argument("--delay", type=float, default=0.6, help="Minimum spacing between requests to one publisher")
     p.add_argument("--max-sitemaps", type=int, default=120)
-    p.add_argument("--max-undated", type=int, default=6, help="Undated child sitemaps to try when no dated ones exist")
+    p.add_argument("--max-undated", type=int, default=6, help="Deprecated; all undated children are now traversed")
     p.add_argument("--max-pages", type=int, default=30000, help="Article pages per publisher")
-    p.add_argument("--lastmod-slack", type=int, default=3, help="Days after the window a lastmod may fall")
+    p.add_argument("--lastmod-slack", type=int, default=3, help="Deprecated; edit dates no longer exclude updated stories")
     p.add_argument("--full-text", action="store_true", help="Read article pages even when the sitemap has titles")
     args = p.parse_args()
     if args.end < args.start:
         p.error("--to is before --from")
+    if args.delay < 0 or min(args.concurrency, args.timeout, args.site_timeout,
+                             args.max_sitemaps, args.max_pages, args.max_undated) <= 0 or args.lastmod_slack < 0:
+        p.error("Limits and timeouts must be positive; delay and slack cannot be negative")
     args.limit, args.interval = args.max_pages, 0
     sources = news.load_sources(args.sources)
     if args.only:

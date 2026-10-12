@@ -69,10 +69,20 @@ python backfill.py --from 2026-09-01 --to 2026-10-10 \
 
 * Records go to `backfill.sqlite3` (same schema as `news.sqlite3`) and to standard output as JSON Lines. `method` is `sitemap` when a Google News sitemap supplied the title, `sitemap+html` when it was read from the article page.
 * `backfill_status.json` reports, per publisher, how many sitemaps were read, how many URLs were candidates, and how many were kept, skipped by `robots.txt`, or outside the window.
-* The run is **resumable**: stop it any time and run the same command again; stored URLs are skipped.
+* The run is **resumable**: stop it any time and run the same command again with `>> backfill.jsonl`; stored URLs and pages already confirmed outside that date window are skipped. `--max-pages` limits unchecked candidates per run, so reruns advance to the next batch. Failed requests remain retryable. SQLite is the authoritative dataset.
 * Day boundaries use Türkiye time (UTC+3), so a story published at 00:30 on 1 September is included.
-* Coverage depends on each publisher's sitemaps. Monthly or daily archive sitemaps (e.g. Sözcü's `sitemapposts?year=2026&month=9`) are followed directly. Publishers whose sitemaps are not split by date are judged by `lastmod`; a publisher whose sitemaps list only the last few days cannot be backfilled this way and shows few or no results in the status report.
+* Coverage depends on each publisher's sitemaps. Monthly or daily archive sitemaps (e.g. Sözcü's `sitemapposts?year=2026&month=9`) are followed directly. Undated child sitemaps are traversed even when another map has already returned candidates. `lastmod` is an edit date: entries edited after the window and entries without dates are checked against article publication metadata. A publisher whose sitemaps list only recent stories cannot be fully backfilled this way. `ok` means the eligible sitemap traversal finished; it does not prove that the publisher exposes a complete archive.
 * Expect a long run: large publishers publish several hundred stories a day, and requests to each publisher are spaced (`--delay`, default 0.6 s). Publishers run in parallel.
+
+### Run on GitHub without a connected computer
+
+Open **Actions → Test and backfill → Run workflow** after this change is merged (or select the fix branch if the workflow is already on the default branch). Enter the inclusive date range and optionally source slugs. Download **backfill-results** from the completed run for the JSON Lines, SQLite database, and per-source diagnostics. Tests run before collection.
+
+For a continuation, enter the previous workflow run ID in **resume_run**, using the same dates and sources. The workflow restores its database and appends only new records. Artifacts are retained for 30 days. GitHub must allow Actions for this repository; a publisher can still reject GitHub's servers.
+
+Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. `--max-undated` and `--lastmod-slack` remain accepted for compatibility and no longer restrict discovery.
+
+Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin for the run; HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
 
 ## Output
 

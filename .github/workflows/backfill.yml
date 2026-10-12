@@ -1,0 +1,78 @@
+name: Test and backfill
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: First day (YYYY-MM-DD, Türkiye time)
+        required: true
+        default: '2026-09-01'
+      end:
+        description: Last day (inclusive)
+        required: true
+        default: '2026-10-10'
+      sources:
+        description: Comma-separated source slugs (blank means all)
+        required: false
+      resume_run:
+        description: Previous workflow run ID whose backfill-results artifact should be resumed
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+  backfill:
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - name: Restore previous checkpoint
+        if: inputs.resume_run != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: backfill-results
+          path: results
+          run-id: ${{ inputs.resume_run }}
+          github-token: ${{ github.token }}
+      - name: Collect historical articles
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          SOURCES: ${{ inputs.sources }}
+        shell: bash
+        run: |
+          mkdir -p results
+          selection=()
+          if [ -n "$SOURCES" ]; then selection=(--only "$SOURCES"); fi
+          python backfill.py --from "$START" --to "$END" "${selection[@]}" \
+            --db results/backfill.sqlite3 --status results/backfill_status.json \
+            >> results/backfill.jsonl
+      - name: Upload results and resumable database
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backfill-results
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
