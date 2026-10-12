@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""Poll the workbook's publishers; write new stories as UTF-8 JSON Lines."""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import json
+import logging
+import re
+import sqlite3
+import sys
+import time
+import unicodedata
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+
+import aiohttp
+from lxml import etree, html
+
+LOG = logging.getLogger("news")
+MAX_BYTES = 5 * 1024 * 1024
+USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
+HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def normalize(value: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", value.casefold().replace("ı", "i"))
+                   if not unicodedata.combining(c))
+
+
+def clean(value: str | None) -> str:
+    return " ".join((value or "").split())
+
+
+def plain(value: str | None) -> str:
+    if not value:
+        return ""
+    try:
+        return clean(html.fragment_fromstring(value, create_parent=True).text_content())
+    except (etree.ParserError, ValueError):
+        return clean(value)
+
+
+def canonical(url: str, base: str = "") -> str:
+    parts = urlsplit(urljoin(base, url))
+    if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username:
+        raise ValueError("Expected a public HTTP(S) URL")
+    if parts.port not in {None, 80, 443}:
+        raise ValueError("Unexpected URL port")
+    host = parts.hostname.lower()
+    if host in {"localhost", "localhost.localdomain"} or ":" in host or re.fullmatch(r"[\d.]+", host):
+        raise ValueError("Expected a publisher hostname")
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
+             if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid"}]
+    return urlunsplit((parts.scheme, HOST_UPDATES.get(host, parts.netloc.lower()),
+                      parts.path or "/", urlencode(query), ""))
+
+
+def same_site(url: str, base: str) -> bool:
+    host = (urlsplit(url).hostname or "").removeprefix("www.")
+    domain = (urlsplit(base).hostname or "").removeprefix("www.")
+    return host == domain or host.endswith("." + domain)
+
+
+def date(value: str | None) -> str | None:
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(value)
+        except (ValueError, TypeError, OverflowError):
+            return None
+    # Keep publisher timestamps without a zone as naive: do not invent UTC.
+    return dt.astimezone(timezone.utc).isoformat() if dt.tzinfo else dt.isoformat()
+
+
+def load_sources(path: Path) -> list[dict]:
+    if path.suffix.lower() == ".xlsx":
+        from openpyxl import load_workbook
+        book = load_workbook(path, read_only=False, data_only=True)
+        try:
+            sheet = next((s for s in book if normalize(s.title) == "kayit defteri"), None)
+            if sheet is None:
+                raise ValueError('Workbook needs a "Kayıt Defteri" sheet')
+            headers = {normalize(str(c.value)): i for i, c in enumerate(sheet[1]) if c.value}
+            required = {"kurum", "slug", "adres"}
+            if not required <= headers.keys():
+                raise ValueError(f"Registry needs these headers: {sorted(required)}")
+            sources = []
+            for row in sheet.iter_rows(min_row=2):
+                address = row[headers["adres"]]
+                url = address.hyperlink.target if address.hyperlink else address.value
+                if url:
+                    sources.append({"name": row[headers["kurum"]].value,
+                                    "slug": row[headers["slug"]].value,
+                                    "url": url, "feeds": []})
+            feeds = next((s for s in book if normalize(s.title) == "canli akislar"), None)
+            if feeds:
+                columns = {normalize(str(c.value)): i for i, c in enumerate(feeds[1]) if c.value}
+                if {"slug", "akis adresi (rss)"} <= columns.keys():
+                    by_slug = {s["slug"]: s for s in sources}
+                    for row in feeds.iter_rows(min_row=2):
+                        source = by_slug.get(row[columns["slug"]].value)
+                        cell = row[columns["akis adresi (rss)"]]
+                        url = cell.hyperlink.target if cell.hyperlink else cell.value
+                        if source and isinstance(url, str) and url.startswith(("http://", "https://")):
+                            source["feeds"].append(url)
+        finally:
+            book.close()
+    else:
+        sources = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("Source list must be a nonempty JSON array")
+    seen = set()
+    for source in sources:
+        if not isinstance(source, dict) or not all(isinstance(source.get(k), str) and source[k].strip() for k in ("name", "slug", "url")):
+            raise ValueError("Every source needs a name, slug and URL")
+        if source["slug"] in seen:
+            raise ValueError(f"Duplicate slug: {source['slug']}")
+        seen.add(source["slug"])
+        source["url"] = canonical(source["url"])
+        if not isinstance(source.get("feeds", []), list) or not all(isinstance(u, str) for u in source.get("feeds", [])):
+            raise ValueError("Feeds must be an array of URL strings")
+        source["feeds"] = list(dict.fromkeys(canonical(u) for u in source.get("feeds", [])))
+    return sources
+
+
+@dataclass
+class Article:
+    source: str
+    source_name: str
+    url: str
+    title: str
+    published_at: str | None
+    summary: str = ""
+    text: str = ""
+    method: str = "rss"
+    fetched_at: str = ""
+
+
+def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, recover=True)
+    root = etree.fromstring(body, parser)
+    if root is None or etree.QName(root).localname not in {"rss", "feed", "RDF"}:
+        return []
+    articles = []
+    for item in root.xpath('//*[local-name()="item" or local-name()="entry"]'):
+        def field(*names):
+            for name in names:
+                nodes = item.xpath(f'./*[local-name()="{name}"]')
+                if nodes:
+                    return "".join(nodes[0].itertext()).strip()
+            return ""
+        links = item.xpath('./*[local-name()="link"]')
+        link = next((n.get("href") or n.text for n in links if n.get("rel", "alternate") == "alternate"), None)
+        link = link or field("guid")
+        try:
+            url = canonical(link or "", base)
+        except ValueError:
+            continue
+        title = plain(field("title"))
+        if not link or not title or not same_site(url, source["url"]):
+            continue
+        content = plain(field("encoded", "content"))
+        articles.append(Article(source["slug"], source["name"], url, title,
+                                date(field("pubDate", "published", "date", "updated")),
+                                plain(field("description", "summary")), content))
+    return articles
+
+
+def document(body: bytes):
+    try:
+        body.decode("utf-8")
+    except UnicodeDecodeError:
+        return html.fromstring(body)
+    return html.fromstring(body, parser=html.HTMLParser(encoding="utf-8"))
+
+
+def discover_feeds(body: bytes, base: str) -> list[str]:
+    doc = document(body)
+    urls = []
+    for node in doc.xpath('//link[@href] | //a[@href]'):
+        kind, href = node.get("type", "").lower(), node.get("href", "")
+        if "rss" in kind or "atom" in kind or re.search(r"(?:/rss(?:[/.?]|$)|/feed/?$)", href):
+            try:
+                url = canonical(href, base)
+                if same_site(url, base):
+                    urls.append(url)
+            except ValueError:
+                pass
+    return list(dict.fromkeys(urls))[:12]
+
+
+def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
+    doc = document(body)
+    urls = []
+    for node in doc.xpath('//a[@href]'):
+        label = clean(node.text_content() or node.get("title") or "")
+        if len(label) < 25:
+            continue
+        try:
+            url = canonical(node.get("href"), base)
+        except ValueError:
+            continue
+        path = urlsplit(url).path
+        if same_site(url, base) and len(path.strip("/")) > 20 and not re.search(
+                r"/(?:yazarlar|author|etiket|tag|arama|search)/|\.(?:jpg|png|pdf|mp4)$", path):
+            urls.append(url)
+    return list(dict.fromkeys(urls))[:limit]
+
+
+def parse_article(body: bytes, source: dict, url: str) -> Article | None:
+    doc = document(body)
+    meta = {n.get("property") or n.get("name"): n.get("content", "")
+            for n in doc.xpath('//meta[@content]')}
+    nodes = []
+    def walk(value):
+        if isinstance(value, dict):
+            nodes.append(value)
+            for key in ("@graph", "mainEntity", "itemListElement", "item"):
+                walk(value.get(key))
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+    for script in doc.xpath('//script[@type="application/ld+json"]/text()'):
+        try:
+            walk(json.loads(script))
+        except (ValueError, RecursionError):
+            continue
+    news = next((n for n in nodes if any("Article" in str(t) for t in
+                 (n.get("@type", []) if isinstance(n.get("@type"), list) else [n.get("@type", "")]))), {})
+    publication = news.get("datePublished") or meta.get("article:published_time") or meta.get("datePublished")
+    if not news and meta.get("og:type") != "article" and not publication:
+        return None
+    title = news.get("headline") or meta.get("og:title") or " ".join(doc.xpath('//h1//text()'))
+    if not isinstance(title, str) or not clean(title):
+        return None
+    for node in doc.xpath('//script | //style | //nav | //footer | //aside'):
+        node.drop_tree()
+    content = news.get("articleBody")
+    if not isinstance(content, str) or not content:
+        # shortcut: semantic containers only; add publisher selectors if body extraction is incomplete.
+        paragraphs = doc.xpath('//*[@itemprop="articleBody"]//p | //article//p | '
+                               '//*[@id="story-content-wrapper"]//p')
+        content = "\n\n".join(clean(n.text_content()) for n in paragraphs if len(clean(n.text_content())) > 35)
+    summary = news.get("description") or meta.get("og:description") or meta.get("description") or ""
+    return Article(source["slug"], source["name"], url, plain(title),
+                   date(publication) if isinstance(publication, str) else None,
+                   plain(summary) if isinstance(summary, str) else "", plain(content), "html")
+
+
+def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
+    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True))
+    if root is None:
+        return [], []
+    urls = []
+    for loc in root.xpath('//*[local-name()="loc"]/text()'):
+        try:
+            url = canonical(loc, base)
+            if same_site(url, base):
+                urls.append(url)
+        except ValueError:
+            pass
+    if etree.QName(root).localname == "sitemapindex":
+        # Prefer news maps; avoid recursively walking historical archives.
+        return [], sorted(urls, key=lambda u: "news" not in u.lower())[:2]
+    return urls[:limit], []
+
+
+class Collector:
+    def __init__(self, args):
+        self.args = args
+        args.db.parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(args.db)
+        self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.execute('''CREATE TABLE IF NOT EXISTS articles (
+            id TEXT PRIMARY KEY, source TEXT, url TEXT, title TEXT, published_at TEXT,
+            fetched_at TEXT, payload TEXT NOT NULL, UNIQUE(source, url))''')
+        self.cache = {}
+        self.http_gate = asyncio.Semaphore(args.concurrency)
+        self.site_gates = {}
+        self.last_request = {}
+
+    def seen(self, source: str, url: str) -> bool:
+        return self.db.execute("SELECT 1 FROM articles WHERE source=? AND url=?", (source, url)).fetchone() is not None
+
+    def save(self, article: Article) -> bool:
+        article.fetched_at = now()
+        payload = json.dumps(asdict(article), ensure_ascii=False)
+        identifier = hashlib.sha256(f"{article.source}\n{article.url}".encode()).hexdigest()
+        with self.db:
+            cursor = self.db.execute("INSERT OR IGNORE INTO articles VALUES (?, ?, ?, ?, ?, ?, ?)",
+                                     (identifier, article.source, article.url, article.title,
+                                      article.published_at, article.fetched_at, payload))
+        if cursor.rowcount:
+            print(payload, flush=True)
+            return True
+        return False
+
+    async def fetch(self, session, url, cache=False):
+        url = canonical(url)
+        host = urlsplit(url).hostname.removeprefix("www.")
+        gate = self.site_gates.setdefault(host, asyncio.Lock())
+        previous = self.cache.get(url)
+        headers = {}
+        if cache and previous:
+            headers = {key: value for key, value in (("If-None-Match", previous[1]),
+                       ("If-Modified-Since", previous[2])) if value}
+        async with gate:
+            await asyncio.sleep(max(0, self.args.delay - (time.monotonic() - self.last_request.get(host, 0))))
+            async with self.http_gate:
+                for attempt in range(2):
+                    self.last_request[host] = time.monotonic()
+                    try:
+                        async with session.get(url, headers=headers) as response:
+                            if response.status == 304 and previous:
+                                return previous[0], previous[3]
+                            if response.status in {429, 500, 502, 503, 504} and attempt == 0:
+                                retry = response.headers.get("Retry-After", "1")
+                                await asyncio.sleep(min(float(retry) if retry.isdigit() else 1, 15))
+                                continue
+                            response.raise_for_status()
+                            chunks, size = [], 0
+                            async for chunk in response.content.iter_chunked(65536):
+                                size += len(chunk)
+                                if size > MAX_BYTES:
+                                    raise ValueError("Response exceeds 5 MiB limit")
+                                chunks.append(chunk)
+                            body, final_url = b"".join(chunks), canonical(str(response.url))
+                            if not same_site(final_url, url):
+                                raise ValueError(f"Cross-publisher redirect: {final_url}")
+                            if cache:
+                                self.cache[url] = (body, response.headers.get("ETag"),
+                                                   response.headers.get("Last-Modified"), final_url)
+                            return body, final_url
+                    except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
+                        if attempt:
+                            raise
+                        await asyncio.sleep(1)
+
+    async def collect(self, session, source):
+        started = time.monotonic()
+        status = {"source": source["slug"], "name": source["name"], "url": source["url"],
+                  "checked_at": now(), "status": "no_articles", "found": 0, "new": 0,
+                  "methods": [], "errors": []}
+        feed_articles = []
+        async def get(url, cache=True):
+            try:
+                return await self.fetch(session, url, cache)
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
+                status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"})
+                return None
+        async def feeds(urls):
+            items = []
+            for url in urls:
+                result = await get(url)
+                if result:
+                    try:
+                        parsed = parse_feed(result[0], source, result[1])
+                        items.extend(parsed)
+                        feed_articles.extend(parsed)
+                    except (etree.Error, ValueError) as exc:
+                        status["errors"].append({"url": url, "error": str(exc)})
+            return items
+        try:
+            async with asyncio.timeout(self.args.site_timeout):
+                articles = await feeds(source["feeds"])
+                homepage = None
+                if not articles:
+                    homepage = await get(source["url"])
+                    discovered = discover_feeds(*homepage) if homepage else []
+                    guessed = [urljoin(source["url"], path) for path in
+                               ("/rss", "/feed/", "/rss.xml", "/rss/anasayfa.xml")]
+                    candidates = list(dict.fromkeys(discovered + guessed))
+                    for url in candidates:
+                        if url not in source["feeds"]:
+                            articles = await feeds([url])
+                            if articles:
+                                source["feeds"] = [url]
+                                break
+                if articles:
+                    status["methods"].append("rss")
+                    unique = {a.url: a for a in articles}
+                    articles = list(unique.values())
+                    articles.sort(key=lambda a: a.published_at or "", reverse=True)
+                    status["found"] = len(articles)
+                    for article in articles[:self.args.limit]:
+                        if self.seen(article.source, article.url):
+                            continue
+                        if self.args.full_text:
+                            result = await get(article.url, cache=False)
+                            enriched = parse_article(result[0], source, article.url) if result else None
+                            if enriched:
+                                article.text = enriched.text or article.text
+                                article.summary = article.summary or enriched.summary
+                                article.published_at = article.published_at or enriched.published_at
+                        status["new"] += self.save(article)
+                else:
+                    urls = page_candidates(*homepage, self.args.limit * 3) if homepage else []
+                    if not urls:
+                        for path in ("/sitemap_news.xml", "/news-sitemap.xml", "/sitemap.xml"):
+                            result = await get(urljoin(source["url"], path))
+                            if not result:
+                                continue
+                            found, children = sitemap_links(*result, self.args.limit * 3)
+                            for child in children:
+                                sub = await get(child)
+                                if sub:
+                                    found.extend(sitemap_links(*sub, self.args.limit * 3)[0])
+                            urls.extend(found)
+                            if urls:
+                                break
+                    status["methods"].append("html")
+                    for url in dict.fromkeys(urls):
+                        if self.seen(source["slug"], url):
+                            status["found"] += 1
+                            continue
+                        result = await get(url, cache=False)
+                        article = parse_article(result[0], source, url) if result else None
+                        if article:
+                            status["found"] += 1
+                            status["new"] += self.save(article)
+                        if status["new"] >= self.args.limit:
+                            break
+                if status["found"]:
+                    status["status"] = "ok"
+        except TimeoutError:
+            if feed_articles and not status["found"]:
+                articles = sorted({a.url: a for a in feed_articles}.values(),
+                                  key=lambda a: a.published_at or "", reverse=True)
+                status["found"] = len(articles)
+                status["methods"].append("rss")
+                for article in articles[:self.args.limit]:
+                    status["new"] += self.save(article)
+            status["status"] = "partial" if status["found"] else "timeout"
+            status["errors"].append({"error": "Publisher time budget exceeded"})
+        except (ValueError, etree.Error, TypeError) as exc:
+            status["status"] = "parse_error"
+            status["errors"].append({"error": f"{type(exc).__name__}: {exc}"})
+        status["seconds"] = round(time.monotonic() - started, 2)
+        LOG.info("%-18s %-12s found=%d new=%d", source["slug"], status["status"], status["found"], status["new"])
+        return status
+
+    async def run(self, sources):
+        timeout = aiohttp.ClientTimeout(total=self.args.timeout)
+        connector = aiohttp.TCPConnector(limit=self.args.concurrency, limit_per_host=2)
+        try:
+            async with aiohttp.ClientSession(timeout=timeout, connector=connector,
+                                            headers={"User-Agent": USER_AGENT}, trust_env=True) as session:
+                while True:
+                    statuses = await asyncio.gather(*(self.collect(session, s) for s in sources))
+                    self.args.status.parent.mkdir(parents=True, exist_ok=True)
+                    temporary = self.args.status.with_suffix(".tmp")
+                    temporary.write_text(json.dumps({"checked_at": now(), "sources": statuses},
+                                                    ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                    temporary.replace(self.args.status)
+                    LOG.info("Round finished: %d/%d sources returned articles; %d new stories",
+                             sum(s["status"] == "ok" for s in statuses), len(statuses), sum(s["new"] for s in statuses))
+                    if not self.args.interval:
+                        return 0 if any(s["found"] for s in statuses) else 2
+                    await asyncio.sleep(self.args.interval)
+        finally:
+            self.db.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sources", type=Path, default=Path(__file__).with_name("sources.json"), help="JSON registry or original XLSX")
+    parser.add_argument("--db", type=Path, default=Path("news.sqlite3"))
+    parser.add_argument("--status", type=Path, default=Path("source_status.json"))
+    parser.add_argument("--interval", type=float, default=0, help="Seconds between rounds; 0 runs once")
+    parser.add_argument("--limit", type=int, default=20, help="Maximum items considered per source per round")
+    parser.add_argument("--concurrency", type=int, default=16)
+    parser.add_argument("--timeout", type=float, default=15, help="Timeout for each HTTP request")
+    parser.add_argument("--site-timeout", type=float, default=180, help="Total budget per publisher per round")
+    parser.add_argument("--delay", type=float, default=0.25, help="Minimum request spacing per publisher")
+    parser.add_argument("--full-text", action="store_true", help="Also visit RSS article pages for body text")
+    parser.add_argument("--only", help="Comma-separated source slugs for a focused run")
+    args = parser.parse_args()
+    if args.interval < 0 or args.delay < 0 or min(args.limit, args.concurrency, args.timeout, args.site_timeout) <= 0:
+        parser.error("Limits and timeouts must be positive; interval and delay cannot be negative")
+    try:
+        sources = load_sources(args.sources)
+        if args.only:
+            selected = set(args.only.split(","))
+            unknown = selected - {s["slug"] for s in sources}
+            if unknown:
+                parser.error(f"Unknown sources: {', '.join(sorted(unknown))}")
+            sources = [s for s in sources if s["slug"] in selected]
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
+    try:
+        return asyncio.run(Collector(args).run(sources))
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
