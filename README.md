@@ -51,6 +51,29 @@ Target specific publishers or increase the number of items per round:
 python news.py --only hurriyet,sozcu,t24 --limit 50 > focused.jsonl
 ```
 
+## Backfill a past window
+
+`news.py` polls live feeds, which only hold the latest items. To collect a past window, `backfill.py` walks each publisher's own sitemaps (listed in its `robots.txt`, or at common sitemap paths), keeps URLs dated inside the window, and reads each article page for its title and publication date:
+
+```bash
+python backfill.py --from 2026-09-01 --to 2026-10-10 > backfill.jsonl
+```
+
+Restrict to specific publishers with `--only`, e.g. the 29 outlets used by Çapraz Manşet:
+
+```bash
+python backfill.py --from 2026-09-01 --to 2026-10-10 \
+  --only ahaber,akit,aydinlik,birgun,cnnturk,cumhuriyet,diken,ensonhaber,gercekgundem,haber7,haberler,haberturk,halktv,hurriyet,karar,milligazete,milliyet,mynet,ntv,sabah,sozcu,star,t24,takvim,trthaber,turkiyegz,tv100,yenicag,yenisafak \
+  > backfill.jsonl
+```
+
+* Records go to `backfill.sqlite3` (same schema as `news.sqlite3`) and to standard output as JSON Lines. `method` is `sitemap` when a Google News sitemap supplied the title, `sitemap+html` when it was read from the article page.
+* `backfill_status.json` reports, per publisher, how many sitemaps were read, how many URLs were candidates, and how many were kept, skipped by `robots.txt`, or outside the window.
+* The run is **resumable**: stop it any time and run the same command again; stored URLs are skipped.
+* Day boundaries use Türkiye time (UTC+3), so a story published at 00:30 on 1 September is included.
+* Coverage depends on each publisher's sitemaps. Monthly or daily archive sitemaps (e.g. Sözcü's `sitemapposts?year=2026&month=9`) are followed directly. Publishers whose sitemaps are not split by date are judged by `lastmod`; a publisher whose sitemaps list only the last few days cannot be backfilled this way and shows few or no results in the status report.
+* Expect a long run: large publishers publish several hundred stories a day, and requests to each publisher are spaced (`--delay`, default 0.6 s). Publishers run in parallel.
+
 ## Output
 
 * **Standard output:** only newly observed stories, one UTF-8 JSON object per line. Redirect to a file or pipe into another program.
