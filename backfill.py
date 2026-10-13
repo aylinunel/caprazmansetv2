@@ -44,6 +44,12 @@ COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sit
 SKIP_MAP = re.compile(r"(?:image|video|gallery|galeri|foto|tags?(?![a-z])|etiket|categor|kategori|author|"
                       r"sitemappages|static|eczane|namaz|hava-durumu|astroloji|burc|sozluk|bilmece|"
                       r"sondeprem|sans-oyun|ruya|webstories|amp-stories)", re.I)
+# Article paths outside general news. Used by --news-only to spend the page
+# budget on agenda, politics, economy and world coverage.
+NON_NEWS_PATH = re.compile(r"/(?:spor|sport|futbol|basketbol|voleybol|magazin|yasam|life|saglik|saglikli|"
+                           r"teknoloji|tekno|otomobil|oto|astroloji|burc|galeri|foto|video|yemek|tarif|kadin|"
+                           r"seyahat|turizm|emlak|moda|unluler|dizi|tv-rehberi|ruya|bilmece|sans-oyun|"
+                           r"hava-durumu|namaz|eczane|ilan|resmi-ilan|webtv|podcast)(?:/|-|$)", re.I)
 MONTHS_TR = {"ocak": 1, "subat": 2, "mart": 3, "nisan": 4, "mayis": 5, "haziran": 6, "temmuz": 7,
              "agustos": 8, "eylul": 9, "ekim": 10, "kasim": 11, "aralik": 12}
 
@@ -174,7 +180,7 @@ class Backfill(news.Collector):
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
                   "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "skipped_robots": 0,
-                  "out_of_window": 0, "unparsed": 0, "methods": [], "errors": []}
+                  "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "methods": [], "errors": []}
 
         policies = {}
         incomplete = False
@@ -290,7 +296,26 @@ class Backfill(news.Collector):
                 if any(item[0] not in visited for item in queue):
                     incomplete = True
                     status["errors"].append({"error": "--max-sitemaps reached; raise it to traverse remaining archives"})
+                if getattr(self.args, "news_only", False):
+                    kept = {u: e for u, e in candidates.items() if not NON_NEWS_PATH.search(urlsplit(u).path)}
+                    status["section_skipped"] = len(candidates) - len(kept)
+                    candidates = kept
                 status["candidates"] = len(candidates)
+                per_day = getattr(self.args, "per_day", 0) or 0
+                days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
+                counts = dict.fromkeys(days, 0)
+                if per_day:
+                    for (stamp,) in self.db.execute("SELECT published_at FROM articles WHERE source=?", (source["slug"],)):
+                        day = parse_day(stamp)
+                        if day in counts:
+                            counts[day] += 1
+
+                def estimate(url, entry):
+                    for day in [parse_day(entry["published"])] + sorted(url_dates(url)[1]) + [parse_day(entry["lastmod"])]:
+                        if self.in_window(day):
+                            return day
+                    return None
+
                 def priority(item):
                     url, entry = item
                     if self.in_window(parse_day(entry["published"])):
@@ -301,8 +326,25 @@ class Backfill(news.Collector):
                         return 2
                     return 3
 
+                ordered = sorted(candidates.items(), key=priority)
+                if per_day:
+                    # Round-robin across days so a capped run covers the whole window evenly
+                    # instead of filling the first days and timing out on the rest.
+                    rank, by_day = {}, {}
+                    for url, entry in ordered:
+                        day = estimate(url, entry)
+                        rank[url] = (by_day.get(day, 0), 0 if day else 1)
+                        by_day[day] = by_day.get(day, 0) + 1
+                    ordered.sort(key=lambda item: (rank[item[0]][1], rank[item[0]][0], priority(item)))
+
                 attempted = 0
-                for url, entry in sorted(candidates.items(), key=priority):
+                for url, entry in ordered:
+                    if per_day:
+                        if all(counts[d] >= per_day for d in days):
+                            break
+                        day = estimate(url, entry)
+                        if day is not None and counts[day] >= per_day and not self.seen(source["slug"], url):
+                            continue
                     if self.seen(source["slug"], url):
                         status["found"] += 1
                         continue
@@ -351,9 +393,15 @@ class Backfill(news.Collector):
                         status["methods"].append(article.method)
                     status["new"] += self.save(article)
                     self.mark_checked(source["slug"], url)
+                    if per_day:
+                        counts[parse_day(article.published_at)] += 1
+                if per_day:
+                    status["per_day"] = per_day
+                    status["days_full"] = sum(counts[d] >= per_day for d in days)
+                    status["days_empty"] = sum(counts[d] == 0 for d in days)
                 if status["found"]:
                     status["status"] = "ok"
-                if incomplete:
+                if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
                     status["status"] = "partial"
         except TimeoutError:
             status["status"] = "partial" if status["found"] else "timeout"
@@ -381,6 +429,10 @@ def main():
     p.add_argument("--max-pages", type=int, default=30000, help="Article pages per publisher")
     p.add_argument("--lastmod-slack", type=int, default=3, help="Deprecated; edit dates no longer exclude updated stories")
     p.add_argument("--full-text", action="store_true", help="Read article pages even when the sitemap has titles")
+    p.add_argument("--per-day", type=int, default=0,
+                   help="Keep at most N stories per publisher per day, spread evenly over the window (0 = all)")
+    p.add_argument("--news-only", action="store_true",
+                   help="Skip sport, magazine, lifestyle and other non-news sections")
     args = p.parse_args()
     if args.end < args.start:
         p.error("--to is before --from")

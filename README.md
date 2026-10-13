@@ -80,6 +80,10 @@ Open **Actions → Test and backfill → Run workflow** after this change is mer
 
 For a continuation, enter the previous workflow run ID in **resume_run**, using the same dates and sources. The workflow restores its database and appends only new records. Artifacts are retained for 30 days. GitHub must allow Actions for this repository; a publisher can still reject GitHub's servers.
 
+### Quick parallel backfill
+
+**Actions → Test and backfill → Run workflow** with **mode = quick** splits the publishers across parallel runners (2 per job by default), keeps at most `per_day` stories per publisher per day (default 30), spreads them evenly over the whole window, and skips sport, magazine, lifestyle and other non-news sections (`--news-only`). A final job merges every part into the same **backfill-results** artifact the full workflow produces, so either workflow can resume the other via `resume_run`. Locally: `python backfill.py --from 2026-09-01 --to 2026-10-10 --news-only --per-day 30`. `backfill_status.json` reports `days_full` and `days_empty` per publisher.
+
 Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. `--max-undated` and `--lastmod-slack` remain accepted for compatibility and no longer restrict discovery.
 
 Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin for the run; HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
