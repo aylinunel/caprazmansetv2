@@ -1,5 +1,67 @@
 # Validation record
 
+## Efficiency and compatibility update (14 October 2026)
+
+`python -m unittest -v`: all **35 tests passed** on Python 3.12. Syntax
+compilation and `git diff --check` passed. The 13 added tests cover concurrent
+downloads with spaced starts, retry slot release, cancellation, exact page
+budgets with slow in-flight requests, shared robots requests, optional full
+category scans, malformed-page isolation, sitemap fallback after unusable
+homepage links, bounded cache eviction and stale-body removal, feed cooldown
+recovery, microdata, qualified Schema.org types, specific article body
+containers, and image links with short numeric article URLs.
+
+### Live before/after check
+
+Both runs used fresh databases and the same settings against all 53 publishers:
+
+```bash
+python news.py --limit 1 --timeout 5 --site-timeout 45 \
+  --db work/check.sqlite3 --status work/check.json > work/check.jsonl
+```
+
+| Measure | Original at `3d52595` | Updated |
+| --- | ---: | ---: |
+| Publishers returning stories | 49 / 53 | 51 / 53 |
+| Complete round | 14.09 s | 9.04 s |
+| Median publisher time | 8.06 s | 3.71 s |
+| New stored stories | 49 | 51 |
+
+The updated run finished at **2026-10-14T20:21:22.335032+00:00** (see the live report's
+timestamp for the exact collection time). Haberler and Sondakika were recovered
+by HTML/sitemap fallback despite failed RSS endpoints. Instacp and
+GazetelerdeBugün still returned proxy HTTP 403 errors in this environment.
+These errors do not establish global publisher availability. Anadolu returned
+stories in the final run; intermediate runs encountered a timeout and redirect
+loop, demonstrating why a single successful check does not guarantee coverage.
+
+These are sequential live observations, not a controlled network benchmark.
+Publisher latency and content vary. The new default stops requesting category
+feeds once the sample is filled; `--all-feeds` retains the earlier broader scan.
+It is inappropriate to interpret the timing difference as a speedup while
+reading every category or as evidence of complete historical coverage.
+
+A separate fresh-database `--full-text --limit 1` check returned bodies from
+Hürriyet (1,192 characters), T24 (1,705), and Oksijen (419). This checks those
+three pages, not complete body extraction across every publisher.
+
+### Controlled scheduling benchmark
+
+A three-run fixture benchmark injected a 20 ms wait per HTTP request, used zero
+request spacing, fresh databases, and the same article content in both versions:
+
+| Scenario | Original median | Updated median | Requests | Stored stories |
+| --- | ---: | ---: | ---: | ---: |
+| One-story sample from eight feeds | 0.1733 s | 0.0213 s | 8 → 1 | 1 → 1 |
+| Eight sitemap parts and 48 article pages | 1.3500 s | 0.7096 s | 64 → 64 | 48 → 48 |
+
+Backfill was approximately **1.90× faster** in this scheduling benchmark while
+collecting identical stories. Real speed depends on request latency and the
+publisher's required spacing; the benchmark does not predict real archive run
+duration. Daily quota runs deliberately keep article checks sequential.
+
+## Earlier validation
+
 Checked at 2026-10-12T19:39:18.831580+00:00 (UTC).
 
 ## Automated checks

@@ -183,11 +183,12 @@ class Backfill(news.Collector):
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "methods": [], "errors": []}
 
         policies = {}
+        policy_locks = {}
         incomplete = False
 
         roots = []
 
-        async def policy_for(url):
+        async def load_policy(url):
             nonlocal incomplete
             origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
             if origin not in policies:
@@ -215,6 +216,12 @@ class Backfill(news.Collector):
                     status["errors"].append({"url": origin + "/robots.txt",
                                              "error": f"{type(exc).__name__}: {exc}"[:300]})
             return policies[origin]
+
+        async def policy_for(url):
+            origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
+            # Concurrent sitemap/article work shares a single robots request.
+            async with policy_locks.setdefault(origin, asyncio.Lock()):
+                return await load_policy(url)
 
         async def get(url, required=True):
             nonlocal incomplete
@@ -250,49 +257,61 @@ class Backfill(news.Collector):
                         queue.append((news.canonical(url), False, url in advertised))
                     except ValueError:
                         pass
-                while queue and len(visited) < self.args.max_sitemaps:
-                    url, scoped, required = queue.popleft()
-                    if url in visited or not news.same_site(url, source["url"]):
-                        continue
-                    visited.add(url)
+                async def read_map(item):
+                    nonlocal incomplete
+                    url, scoped, required = item
                     result = await get(url, required=required)
                     if not result:
-                        continue
+                        return item, None, []
                     try:
                         kind, entries = parse_sitemap(*result)
                     except (etree.Error, ValueError, OSError, EOFError) as exc:
                         status["errors"].append({"url": url, "error": str(exc)[:300]})
                         incomplete |= required
-                        continue
-                    if not kind:
-                        incomplete |= required
-                        if required:
-                            status["errors"].append({"url": url, "error": "Advertised sitemap is not a sitemap index or URL set"})
-                        continue
-                    status["sitemaps"] += 1
-                    if kind == "index":
-                        children = []
-                        for entry in entries:
-                            rel = self.child_relevant(entry)
-                            if rel is not False:
-                                children.append((entry["loc"], scoped or rel is True, True))
-                        # Prioritize dated archives, but always visit undated children too.
-                        children.sort(key=lambda item: not item[1])
-                        queue.extend(children)
-                        continue
-                    for entry in entries:
-                        published = parse_day(entry["published"])
-                        lastmod = parse_day(entry["lastmod"])
-                        # lastmod is an edit date, never a publication date or upper bound.
-                        # URLs may name an event date, so only publication metadata decides
-                        # the final inclusion. Undated entries need their article pages.
-                        keep = self.in_window(published) if published else not (lastmod and lastmod < self.start)
-                        if keep:
-                            previous = candidates.get(entry["loc"])
-                            if previous is None or (entry["published"] and not previous["published"]):
-                                candidates[entry["loc"]] = entry
-                        else:
-                            status["out_of_window"] += 1
+                        return item, None, []
+                    return item, kind, entries
+
+                while queue and len(visited) < self.args.max_sitemaps:
+                    batch = []
+                    while queue and len(batch) < self.site_concurrency and len(visited) < self.args.max_sitemaps:
+                        item = queue.popleft()
+                        url = item[0]
+                        if url in visited or not news.same_site(url, source["url"]):
+                            continue
+                        visited.add(url)
+                        batch.append(item)
+                    async with news.aclosing(news.bounded_map(read_map, batch, self.site_concurrency)) as results:
+                        async for (url, scoped, required), kind, entries in results:
+                            if kind is None:
+                                continue
+                            if not kind:
+                                incomplete |= required
+                                if required:
+                                    status["errors"].append({"url": url, "error": "Advertised sitemap could not be read as a sitemap index or URL set"})
+                                continue
+                            status["sitemaps"] += 1
+                            if kind == "index":
+                                children = []
+                                for entry in entries:
+                                    rel = self.child_relevant(entry)
+                                    if rel is not False:
+                                        children.append((entry["loc"], scoped or rel is True, True))
+                                # Prioritize dated archives, but always visit undated children too.
+                                children.sort(key=lambda item: not item[1])
+                                queue.extend(children)
+                                continue
+                            for entry in entries:
+                                published = parse_day(entry["published"])
+                                lastmod = parse_day(entry["lastmod"])
+                                # lastmod is an edit date, never a publication date or upper bound.
+                                # URLs may name an event date: only publication metadata decides inclusion.
+                                keep = self.in_window(published) if published else not (lastmod and lastmod < self.start)
+                                if keep:
+                                    previous = candidates.get(entry["loc"])
+                                    if previous is None or (entry["published"] and not previous["published"]):
+                                        candidates[entry["loc"]] = entry
+                                else:
+                                    status["out_of_window"] += 1
                 if any(item[0] not in visited for item in queue):
                     incomplete = True
                     status["errors"].append({"error": "--max-sitemaps reached; raise it to traverse remaining archives"})
@@ -310,57 +329,63 @@ class Backfill(news.Collector):
                         if day in counts:
                             counts[day] += 1
 
-                def estimate(url, entry):
-                    for day in [parse_day(entry["published"])] + sorted(url_dates(url)[1]) + [parse_day(entry["lastmod"])]:
-                        if self.in_window(day):
-                            return day
-                    return None
-
-                def priority(item):
-                    url, entry = item
-                    if self.in_window(parse_day(entry["published"])):
-                        return 0
-                    if any(self.in_window(day) for day in url_dates(url)[1]):
-                        return 1
-                    if self.in_window(parse_day(entry["lastmod"])):
-                        return 2
-                    return 3
-
-                ordered = sorted(candidates.items(), key=priority)
+                # Compute date hints once per candidate, rather than reparsing
+                # publication dates and URL dates in every sort and quota check.
+                hints = {}
+                for url, entry in candidates.items():
+                    published = parse_day(entry["published"])
+                    if self.in_window(published):
+                        hints[url] = (0, published)
+                        continue
+                    url_day = next((d for d in sorted(url_dates(url)[1]) if self.in_window(d)), None)
+                    lastmod = parse_day(entry["lastmod"])
+                    hints[url] = ((1, url_day) if url_day else
+                                  (2, lastmod) if self.in_window(lastmod) else (3, None))
+                ordered = sorted(candidates.items(), key=lambda item: hints[item[0]][0])
                 if per_day:
                     # Round-robin across days so a capped run covers the whole window evenly
                     # instead of filling the first days and timing out on the rest.
                     rank, by_day = {}, {}
                     for url, entry in ordered:
-                        day = estimate(url, entry)
+                        day = hints[url][1]
                         rank[url] = (by_day.get(day, 0), 0 if day else 1)
                         by_day[day] = by_day.get(day, 0) + 1
-                    ordered.sort(key=lambda item: (rank[item[0]][1], rank[item[0]][0], priority(item)))
+                    ordered.sort(key=lambda item: (rank[item[0]][1], rank[item[0]][0], hints[item[0]][0]))
+
+                saved = {row[0] for row in self.db.execute("SELECT url FROM articles WHERE source=?", (source["slug"],))}
+                checked = {row[0] for row in self.db.execute(
+                    "SELECT url FROM backfill_checked WHERE source=? AND start=? AND end=?",
+                    (source["slug"], str(self.start), str(self.end)))}
 
                 attempted = 0
-                for url, entry in ordered:
+                page_limit = False
+                async def check_page(item):
+                    nonlocal attempted, incomplete, page_limit
+                    url, entry = item
                     if per_day:
                         if all(counts[d] >= per_day for d in days):
-                            break
-                        day = estimate(url, entry)
-                        if day is not None and counts[day] >= per_day and not self.seen(source["slug"], url):
-                            continue
-                    if self.seen(source["slug"], url):
+                            return
+                        day = hints[url][1]
+                        if day is not None and counts[day] >= per_day and url not in saved:
+                            return
+                    if url in saved:
                         status["found"] += 1
-                        continue
-                    if self.checked(source["slug"], url):
-                        continue
+                        return
+                    if url in checked or page_limit:
+                        return
                     # Robots also applies when metadata means no page request is needed.
                     policy = await policy_for(url)
                     if policy is None:
-                        continue
+                        return
                     if not policy.can_fetch(news.USER_AGENT, url):
                         status["skipped_robots"] += 1
-                        continue
+                        return
                     if attempted >= self.args.max_pages:
                         incomplete = True
-                        status["errors"].append({"error": "--max-pages reached; rerun to resume"})
-                        break
+                        if not page_limit:
+                            status["errors"].append({"error": "--max-pages reached; rerun to resume"})
+                        page_limit = True
+                        return
                     attempted += 1
                     if entry["title"] and entry["published"] and not self.args.full_text:
                         article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
@@ -379,26 +404,46 @@ class Backfill(news.Collector):
                     if not article:
                         status["unparsed"] += 1
                         incomplete = True
-                        continue
-                    if not parse_day(article.published_at):
+                        return
+                    article_day = parse_day(article.published_at)
+                    if not article_day:
                         status["unparsed"] += 1
                         incomplete = True
-                        continue
-                    if not self.in_window(parse_day(article.published_at)):
+                        return
+                    if not self.in_window(article_day):
                         status["out_of_window"] += 1
                         self.mark_checked(source["slug"], url)
-                        continue
+                        return
+                    if per_day and counts[article_day] >= per_day:
+                        return
                     status["found"] += 1
                     if article.method not in status["methods"]:
                         status["methods"].append(article.method)
                     status["new"] += self.save(article)
-                    self.mark_checked(source["slug"], url)
+                    # Saved articles already have durable restart deduplication.
+                    # Avoid a second SQLite commit for every accepted story.
                     if per_day:
-                        counts[parse_day(article.published_at)] += 1
+                        counts[article_day] += 1
+                # Quota runs consume candidates in order to avoid overfetching
+                # filled days. Full backfills overlap bounded article requests.
+                workers = 1 if per_day else self.site_concurrency
+                def remaining():
+                    for item in ordered:
+                        if page_limit:
+                            return
+                        yield item
+                async with news.aclosing(news.bounded_map(check_page, remaining(), workers)) as results:
+                    async for _ in results:
+                        if per_day and all(counts[d] >= per_day for d in days):
+                            break
+                        # On a page limit, drain requests already inside the budget;
+                        # remaining() stops scheduling more candidates.
                 if per_day:
                     status["per_day"] = per_day
                     status["days_full"] = sum(counts[d] >= per_day for d in days)
                     status["days_empty"] = sum(counts[d] == 0 for d in days)
+                    if all(counts[d] >= per_day for d in days):
+                        status["found"] = max(status["found"], sum(counts.values()))
                 if status["found"]:
                     status["status"] = "ok"
                 if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
@@ -421,6 +466,8 @@ def main():
     p.add_argument("--status", type=Path, default=Path("backfill_status.json"))
     p.add_argument("--only", help="Comma-separated source slugs")
     p.add_argument("--concurrency", type=int, default=12)
+    p.add_argument("--per-site-concurrency", type=int, default=2, help="Concurrent requests per publisher; --delay and robots pacing still apply")
+    p.add_argument("--cache-mb", type=int, default=32, help="Maximum HTTP body cache in MiB (0 disables it)")
     p.add_argument("--timeout", type=float, default=20)
     p.add_argument("--site-timeout", type=float, default=14400, help="Budget per publisher in seconds (default 4 h; rerun to resume)")
     p.add_argument("--delay", type=float, default=0.6, help="Minimum spacing between requests to one publisher")
@@ -436,7 +483,7 @@ def main():
     args = p.parse_args()
     if args.end < args.start:
         p.error("--to is before --from")
-    if args.delay < 0 or min(args.concurrency, args.timeout, args.site_timeout,
+    if args.delay < 0 or args.cache_mb < 0 or min(args.concurrency, args.per_site_concurrency, args.timeout, args.site_timeout,
                              args.max_sitemaps, args.max_pages, args.max_undated) <= 0 or args.lastmod_slack < 0:
         p.error("Limits and timeouts must be positive; delay and slack cannot be negative")
     args.limit, args.interval = args.max_pages, 0

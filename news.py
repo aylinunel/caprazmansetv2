@@ -12,6 +12,8 @@ import sqlite3
 import sys
 import time
 import unicodedata
+from collections import OrderedDict
+from contextlib import aclosing
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -25,6 +27,32 @@ LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
+
+
+async def bounded_map(function, values, concurrency):
+    """Yield completed results with bounded work and cancel pending jobs on exit."""
+    values, pending = iter(values), set()
+    def fill():
+        while len(pending) < concurrency:
+            try:
+                value = next(values)
+            except StopIteration:
+                break
+            pending.add(asyncio.create_task(function(value)))
+    try:
+        fill()
+        while pending:
+            done, pending = await asyncio.wait(pending, return_when=asyncio.FIRST_COMPLETED)
+            # Keep all finished tasks tracked until their results are consumed.
+            pending.update(done)
+            for task in done:
+                pending.remove(task)
+                yield task.result()
+            fill()
+    finally:
+        for task in pending:
+            task.cancel()
+        await asyncio.gather(*pending, return_exceptions=True)
 
 
 def now() -> str:
@@ -205,23 +233,27 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
     doc = document(body)
     urls = []
     for node in doc.xpath('//a[@href]'):
-        label = clean(node.text_content() or node.get("title") or "")
-        if len(label) < 25:
+        label = clean(node.text_content()) or clean(node.get("title"))
+        if not label:
+            label = clean(" ".join(node.xpath('.//img/@alt')))
+        article_link = bool(node.xpath('.//h1 | .//h2 | .//h3 | .//img'))
+        if len(label) < 10 or (len(label) < 25 and not article_link):
             continue
         try:
             url = canonical(node.get("href"), base)
         except ValueError:
             continue
         path = urlsplit(url).path
-        if same_site(url, base) and len(path.strip("/")) > 20 and not re.search(
-                r"/(?:yazarlar|author|etiket|tag|arama|search)/|\.(?:jpg|png|pdf|mp4)$", path):
+        story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
+        if same_site(url, base) and story_path and not re.search(
+                r"/(?:yazarlar|author|etiket|tag|arama|search)/|\.(?:jpg|png|pdf|mp4)$", path, re.I):
             urls.append(url)
     return list(dict.fromkeys(urls))[:limit]
 
 
 def parse_article(body: bytes, source: dict, url: str) -> Article | None:
     doc = document(body)
-    meta = {n.get("property") or n.get("name"): n.get("content", "")
+    meta = {(n.get("property") or n.get("name") or n.get("itemprop") or "").lower(): n.get("content", "")
             for n in doc.xpath('//meta[@content]')}
     nodes = []
     def walk(value):
@@ -237,12 +269,22 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
             walk(json.loads(script))
         except (ValueError, RecursionError):
             continue
-    news = next((n for n in nodes if any("Article" in str(t) for t in
+    def article_type(value):
+        kind = str(value).strip().rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+        return kind.endswith("Article") or kind in {"BlogPosting", "LiveBlogPosting"}
+    news = next((n for n in nodes if any(article_type(t) for t in
                  (n.get("@type", []) if isinstance(n.get("@type"), list) else [n.get("@type", "")]))), {})
-    publication = news.get("datePublished") or meta.get("article:published_time") or meta.get("datePublished")
-    if not news and meta.get("og:type") != "article" and not publication:
+    publication = news.get("datePublished") or next((meta[k] for k in
+        ("article:published_time", "datepublished", "pubdate", "publishdate", "dc.date.issued", "dcterms.created")
+        if meta.get(k)), None)
+    micro_article = bool(doc.xpath('//*[@itemtype and (contains(@itemtype,"Article") or contains(@itemtype,"BlogPosting"))]'))
+    dates = doc.xpath('//*[@itemprop="datePublished"]/@datetime | //*[@itemprop="datePublished"]/@content | '
+                     '//*[@itemprop="datePublished"]/text()')
+    publication = publication or next((d for d in dates if date(d)), None)
+    if not news and meta.get("og:type", "").lower() != "article" and not micro_article and not date(publication):
         return None
-    title = news.get("headline") or meta.get("og:title") or " ".join(doc.xpath('//h1//text()'))
+    publication = publication or next(iter(doc.xpath('//article//time/@datetime')), None)
+    title = news.get("headline") or meta.get("og:title") or meta.get("headline") or " ".join(doc.xpath('//h1//text()'))
     if not isinstance(title, str) or not clean(title):
         return None
     for node in doc.xpath('//script | //style | //nav | //footer | //aside'):
@@ -250,9 +292,15 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
     content = news.get("articleBody")
     if not isinstance(content, str) or not content:
         # shortcut: semantic containers only; add publisher selectors if body extraction is incomplete.
-        paragraphs = doc.xpath('//*[@itemprop="articleBody"]//p | //article//p | '
-                               '//*[@id="story-content-wrapper"]//p')
-        content = "\n\n".join(clean(n.text_content()) for n in paragraphs if len(clean(n.text_content())) > 35)
+        containers = doc.xpath('//*[@itemprop="articleBody"] | //*[@id="story-content-wrapper"] | '
+            '//*[contains(concat(" ",normalize-space(@class)," ")," article-body ") or '
+            'contains(concat(" ",normalize-space(@class)," ")," news-content ") or '
+            'contains(concat(" ",normalize-space(@class)," ")," haber-text ")]')
+        containers = containers or doc.xpath('//article')
+        paragraphs = list(dict.fromkeys(p for container in containers for p in container.xpath('.//p')))
+        content = "\n\n".join(t for n in paragraphs if len(t := clean(n.text_content())) > 35)
+        if not content and containers:
+            content = clean(containers[0].text_content())
     summary = news.get("description") or meta.get("og:description") or meta.get("description") or ""
     return Article(source["slug"], source["name"], url, plain(title),
                    date(publication) if isinstance(publication, str) else None,
@@ -286,9 +334,14 @@ class Collector:
         self.db.execute('''CREATE TABLE IF NOT EXISTS articles (
             id TEXT PRIMARY KEY, source TEXT, url TEXT, title TEXT, published_at TEXT,
             fetched_at TEXT, payload TEXT NOT NULL, UNIQUE(source, url))''')
-        self.cache = {}
+        self.cache = OrderedDict()
+        self.cache_size = 0
+        self.cache_limit = getattr(args, "cache_mb", 32) * 1024 * 1024
+        self.endpoint_cooldowns = {}
         self.http_gate = asyncio.Semaphore(args.concurrency)
         self.site_gates = {}
+        self.site_slots = {}
+        self.site_concurrency = getattr(args, "per_site_concurrency", 2)
         self.last_request = {}
 
     def seen(self, source: str, url: str) -> bool:
@@ -312,26 +365,30 @@ class Collector:
         host = urlsplit(url).hostname.removeprefix("www.")
         gate = self.site_gates.setdefault(host, asyncio.Lock())
         previous = self.cache.get(url)
+        if previous:
+            self.cache.move_to_end(url)
         headers = {}
         if cache and previous:
             headers = {key: value for key, value in (("If-None-Match", previous[1]),
                        ("If-Modified-Since", previous[2])) if value}
-        delay = max(self.args.delay, getattr(self, "request_delays", {}).get(host, 0))
-        async with gate:
-            await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
-            async with self.http_gate:
-                for attempt in range(2):
-                    if attempt:
+        slots = self.site_slots.setdefault(host, asyncio.Semaphore(self.site_concurrency))
+        for attempt in range(2):
+            retry_wait = None
+            try:
+                async with slots, self.http_gate:
+                    async with gate:
+                        delay = max(self.args.delay, getattr(self, "request_delays", {}).get(host, 0))
                         await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
-                    self.last_request[host] = time.monotonic()
-                    try:
-                        async with session.get(url, headers=headers) as response:
-                            if response.status == 304 and previous:
-                                return previous[0], previous[3]
-                            if response.status in {429, 500, 502, 503, 504} and attempt == 0:
-                                retry = response.headers.get("Retry-After", "1")
-                                await asyncio.sleep(min(float(retry) if retry.isdigit() else 1, 15))
-                                continue
+                        self.last_request[host] = time.monotonic()
+                    # Pacing locks protect request starts, not entire response downloads.
+                    # Retries release both connection slots before their backoff.
+                    async with session.get(url, headers=headers) as response:
+                        if response.status == 304 and previous:
+                            return previous[0], previous[3]
+                        if response.status in {429, 500, 502, 503, 504} and attempt == 0:
+                            retry = response.headers.get("Retry-After", "1")
+                            retry_wait = min(float(retry) if retry.isdigit() else 1, 15)
+                        else:
                             response.raise_for_status()
                             chunks, size = [], 0
                             async for chunk in response.content.iter_chunked(65536):
@@ -343,13 +400,21 @@ class Collector:
                             if not same_site(final_url, url):
                                 raise ValueError(f"Cross-publisher redirect: {final_url}")
                             if cache:
-                                self.cache[url] = (body, response.headers.get("ETag"),
-                                                   response.headers.get("Last-Modified"), final_url)
+                                old = self.cache.pop(url, None)
+                                self.cache_size -= len(old[0]) if old else 0
+                                if self.cache_limit and len(body) <= self.cache_limit:
+                                    self.cache[url] = (body, response.headers.get("ETag"),
+                                                       response.headers.get("Last-Modified"), final_url)
+                                    self.cache_size += len(body)
+                                while self.cache_size > self.cache_limit:
+                                    self.cache_size -= len(self.cache.popitem(last=False)[1][0])
                             return body, final_url
-                    except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
-                        if attempt:
-                            raise
-                        await asyncio.sleep(1)
+            except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
+                if attempt:
+                    raise
+                retry_wait = 1
+            if retry_wait is not None:
+                await asyncio.sleep(retry_wait)
 
     async def collect(self, session, source):
         started = time.monotonic()
@@ -357,24 +422,88 @@ class Collector:
                   "checked_at": now(), "status": "no_articles", "found": 0, "new": 0,
                   "methods": [], "errors": []}
         feed_articles = []
+        working_feeds = set()
+        prefetched_articles = {}
         async def get(url, cache=True):
+            if cache and self.endpoint_cooldowns.get(url, 0) > time.monotonic():
+                status["errors"].append({"url": url, "error": "Unavailable feed endpoint cooling down for five minutes"})
+                return None
             try:
                 return await self.fetch(session, url, cache)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"})
+                if cache and isinstance(exc, aiohttp.ClientResponseError) and exc.status in {404, 410}:
+                    self.endpoint_cooldowns[url] = time.monotonic() + 300
                 return None
         async def feeds(urls):
             items = []
-            for url in urls:
+            async def read(url):
                 result = await get(url)
                 if result:
                     try:
                         parsed = parse_feed(result[0], source, result[1])
-                        items.extend(parsed)
                         feed_articles.extend(parsed)
+                        if parsed:
+                            working_feeds.add(url)
+                        return parsed
                     except (etree.Error, ValueError) as exc:
                         status["errors"].append({"url": url, "error": str(exc)})
+                return []
+            urls = list(dict.fromkeys(urls))
+            if not urls:
+                return items
+            # The first configured feed is normally the publisher's general feed.
+            # Avoid downloading every category when it already fills the sample.
+            items.extend(await read(urls[0]))
+            def enough():
+                return not getattr(self.args, "all_feeds", False) and len({a.url for a in items}) >= self.args.limit
+            if enough():
+                return items
+            async with aclosing(bounded_map(read, urls[1:], self.site_concurrency)) as results:
+                async for parsed in results:
+                    items.extend(parsed)
+                    if enough():
+                        break
             return items
+        async def read_article(url):
+            if url in prefetched_articles:
+                return prefetched_articles[url]
+            result = await get(url, cache=False)
+            try:
+                return parse_article(result[0], source, url) if result else None
+            except (ValueError, TypeError, etree.Error) as exc:
+                status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"})
+                return None
+        candidate_limit = max(10, self.args.limit * 3)
+        async def collect_pages(urls):
+            unseen = []
+            for url in dict.fromkeys(urls):
+                if self.seen(source["slug"], url):
+                    status["found"] += 1
+                else:
+                    unseen.append(url)
+            async with aclosing(bounded_map(read_article, unseen, self.site_concurrency)) as results:
+                async for article in results:
+                    if article:
+                        status["found"] += 1
+                        status["new"] += self.save(article)
+                    if status["new"] >= self.args.limit:
+                        break
+        async def sitemap_candidates():
+            urls = []
+            for path in ("/sitemap_news.xml", "/news-sitemap.xml", "/sitemap.xml"):
+                result = await get(urljoin(source["url"], path))
+                if not result:
+                    continue
+                found, children = sitemap_links(*result, candidate_limit)
+                for child in children:
+                    sub = await get(child)
+                    if sub:
+                        found.extend(sitemap_links(*sub, candidate_limit)[0])
+                urls.extend(found)
+                if urls:
+                    break
+            return list(dict.fromkeys(urls))[:candidate_limit]
         try:
             async with asyncio.timeout(self.args.site_timeout):
                 articles = await feeds(source["feeds"])
@@ -382,14 +511,25 @@ class Collector:
                 if not articles:
                     homepage = await get(source["url"])
                     discovered = discover_feeds(*homepage) if homepage else []
+                    home_urls = page_candidates(*homepage, candidate_limit) if homepage else []
+                    if home_urls and not discovered and not source.get("_html_fallback"):
+                        article = await read_article(home_urls[0])
+                        prefetched_articles[home_urls[0]] = article
+                        if article:
+                            source["_html_fallback"] = True
                     guessed = [urljoin(source["url"], path) for path in
                                ("/rss", "/feed/", "/rss.xml", "/rss/anasayfa.xml")]
                     candidates = list(dict.fromkeys(discovered + guessed))
-                    for url in candidates:
-                        if url not in source["feeds"]:
-                            articles = await feeds([url])
+                    # Reuse a working HTML route on later polls rather than guessing
+                    # the same dead feed paths every three minutes.
+                    if not source.get("_html_fallback"):
+                        candidates = [u for u in candidates if u not in source["feeds"]]
+                        for offset in range(0, len(candidates), self.site_concurrency):
+                            batch = candidates[offset:offset + self.site_concurrency]
+                            articles = await feeds(batch)
                             if articles:
-                                source["feeds"] = [url]
+                                # Keep only endpoints that actually returned stories.
+                                source["feeds"] = [u for u in batch if u in working_feeds]
                                 break
                 if articles:
                     status["methods"].append("rss")
@@ -397,44 +537,26 @@ class Collector:
                     articles = list(unique.values())
                     articles.sort(key=lambda a: a.published_at or "", reverse=True)
                     status["found"] = len(articles)
-                    for article in articles[:self.args.limit]:
-                        if self.seen(article.source, article.url):
-                            continue
+                    unseen = [a for a in articles[:self.args.limit] if not self.seen(a.source, a.url)]
+                    async def enrich(article):
                         if self.args.full_text:
-                            result = await get(article.url, cache=False)
-                            enriched = parse_article(result[0], source, article.url) if result else None
+                            enriched = await read_article(article.url)
                             if enriched:
                                 article.text = enriched.text or article.text
                                 article.summary = article.summary or enriched.summary
                                 article.published_at = article.published_at or enriched.published_at
-                        status["new"] += self.save(article)
-                else:
-                    urls = page_candidates(*homepage, self.args.limit * 3) if homepage else []
-                    if not urls:
-                        for path in ("/sitemap_news.xml", "/news-sitemap.xml", "/sitemap.xml"):
-                            result = await get(urljoin(source["url"], path))
-                            if not result:
-                                continue
-                            found, children = sitemap_links(*result, self.args.limit * 3)
-                            for child in children:
-                                sub = await get(child)
-                                if sub:
-                                    found.extend(sitemap_links(*sub, self.args.limit * 3)[0])
-                            urls.extend(found)
-                            if urls:
-                                break
-                    status["methods"].append("html")
-                    for url in dict.fromkeys(urls):
-                        if self.seen(source["slug"], url):
-                            status["found"] += 1
-                            continue
-                        result = await get(url, cache=False)
-                        article = parse_article(result[0], source, url) if result else None
-                        if article:
-                            status["found"] += 1
+                        return article
+                    async with aclosing(bounded_map(enrich, unseen, self.site_concurrency)) as results:
+                        async for article in results:
                             status["new"] += self.save(article)
-                        if status["new"] >= self.args.limit:
-                            break
+                else:
+                    status["methods"].append("html")
+                    await collect_pages(home_urls)
+                    # Homepage links can lead to categories or incomplete markup.
+                    # They must not suppress the sitemap fallback when none parse.
+                    if not status["found"]:
+                        await collect_pages(await sitemap_candidates())
+                    source["_html_fallback"] = bool(status["found"])
                 if status["found"]:
                     status["status"] = "ok"
         except TimeoutError:
@@ -456,7 +578,7 @@ class Collector:
 
     async def run(self, sources):
         timeout = aiohttp.ClientTimeout(total=self.args.timeout)
-        connector = aiohttp.TCPConnector(limit=self.args.concurrency, limit_per_host=2)
+        connector = aiohttp.TCPConnector(limit=self.args.concurrency, limit_per_host=self.site_concurrency)
         try:
             async with aiohttp.ClientSession(timeout=timeout, connector=connector,
                                             headers={"User-Agent": USER_AGENT}, trust_env=True) as session:
@@ -484,13 +606,16 @@ def main():
     parser.add_argument("--interval", type=float, default=0, help="Seconds between rounds; 0 runs once")
     parser.add_argument("--limit", type=int, default=20, help="Maximum items considered per source per round")
     parser.add_argument("--concurrency", type=int, default=16)
+    parser.add_argument("--per-site-concurrency", type=int, default=2, help="Concurrent requests per publisher; starts still obey --delay")
+    parser.add_argument("--cache-mb", type=int, default=32, help="Maximum in-memory HTTP body cache in MiB (0 disables it)")
     parser.add_argument("--timeout", type=float, default=15, help="Timeout for each HTTP request")
     parser.add_argument("--site-timeout", type=float, default=180, help="Total budget per publisher per round")
     parser.add_argument("--delay", type=float, default=0.25, help="Minimum request spacing per publisher")
     parser.add_argument("--full-text", action="store_true", help="Also visit RSS article pages for body text")
+    parser.add_argument("--all-feeds", action="store_true", help="Read every category feed before selecting the latest items")
     parser.add_argument("--only", help="Comma-separated source slugs for a focused run")
     args = parser.parse_args()
-    if args.interval < 0 or args.delay < 0 or min(args.limit, args.concurrency, args.timeout, args.site_timeout) <= 0:
+    if args.interval < 0 or args.delay < 0 or args.cache_mb < 0 or min(args.limit, args.concurrency, args.per_site_concurrency, args.timeout, args.site_timeout) <= 0:
         parser.error("Limits and timeouts must be positive; interval and delay cannot be negative")
     try:
         sources = load_sources(args.sources)
