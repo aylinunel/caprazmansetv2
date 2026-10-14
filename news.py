@@ -269,9 +269,10 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
             walk(json.loads(script))
         except (ValueError, RecursionError):
             continue
-    news = next((n for n in nodes if any(str(t).rsplit("/", 1)[-1] in {
-                 "Article", "NewsArticle", "ReportageNewsArticle", "AnalysisNewsArticle",
-                 "OpinionNewsArticle", "BlogPosting", "LiveBlogPosting"} for t in
+    def article_type(value):
+        kind = str(value).strip().rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
+        return kind.endswith("Article") or kind in {"BlogPosting", "LiveBlogPosting"}
+    news = next((n for n in nodes if any(article_type(t) for t in
                  (n.get("@type", []) if isinstance(n.get("@type"), list) else [n.get("@type", "")]))), {})
     publication = news.get("datePublished") or next((meta[k] for k in
         ("article:published_time", "datepublished", "pubdate", "publishdate", "dc.date.issued", "dcterms.created")

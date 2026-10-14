@@ -50,7 +50,7 @@ class ParsingCompatibility(unittest.TestCase):
         self.assertEqual(article.text, 'An article without paragraph tags.')
 
     def test_qualified_schema_and_specific_body_excludes_related_content(self):
-        body = b'''<script type="application/ld+json">{"@type":"https://schema.org/NewsArticle",
+        body = b'''<script type="application/ld+json">{"@type":"https://schema.org/ReviewNewsArticle",
           "headline":"Headline","datePublished":"2026-09-02"}</script><article>
           <div class="article-body"><p>The actual article has enough words to extract correctly.</p></div>
           <p>Related stories should never be included in the extracted body.</p></article>'''
