@@ -36,6 +36,11 @@ on:
         description: Quick mode - time budget per publisher (minutes)
         required: false
         default: '50'
+      to_branch:
+        description: Quick mode - commit each job's compact export to the backfill-data branch instead of uploading databases as artifacts (no artifact storage used)
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
   actions: read
@@ -120,6 +125,9 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: write
+      actions: read
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -158,8 +166,31 @@ jobs:
             --site-timeout $(( MINUTES * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
           echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
+      - name: Commit compact export to backfill-data
+        if: always() && inputs.to_branch
+        env:
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+          GROUP: ${{ matrix.group }}
+          DEST: data/run-${{ github.run_id }}/parts/${{ env.id }}
+        shell: bash
+        run: |
+          python export_compact.py part /tmp/export "$START" "$END" "$GROUP"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
+          # Parallel jobs push to one branch; each writes only its own folder, so a retry
+          # after a rejected push only needs a fresh base.
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin backfill-data
+            git checkout -qfB backfill-data origin/backfill-data
+            rm -rf "$DEST" && mkdir -p "$DEST" && cp /tmp/export/* "$DEST"/
+            git add "$DEST" && git commit -qm "Quick export of $GROUP from run $GITHUB_RUN_ID" || exit 0
+            git push -q origin backfill-data && exit 0
+            sleep $(( RANDOM % 20 + 5 ))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && !inputs.to_branch
         with:
           name: part-${{ env.id }}
           path: part/
@@ -167,7 +198,7 @@ jobs:
           if-no-files-found: warn
   merge:
     needs: [plan, collect]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && !inputs.to_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
