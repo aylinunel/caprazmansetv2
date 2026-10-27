@@ -151,6 +151,25 @@ Additional campaign parameters (`_ga`, `igshid`, `msclkid`, `mc_cid`, …) are r
 
 Site-specific selectors follow the markup fundus documented. Publishers change layouts, so the generic container and gravity steps remain the fallback. Selectors were checked against fixtures in `test_extract.py`, not against live pages from this environment.
 
+## Optional API coverage check
+
+[API_EVALUATION.md](API_EVALUATION.md) compares World News API and NewsAPI with the
+53-publisher registry, including Turkish-language support, full-text limitations,
+historical access, and request costs. World News API is a candidate supplementary
+batch source; direct RSS and sitemap collection remain the defaults.
+
+With `NEWSAPI_KEY` or `WORLDNEWSAPI_KEY` set securely in your environment:
+
+```bash
+python check_apis.py --provider newsapi --output work/newsapi-coverage.json
+python check_apis.py --provider worldnewsapi --output work/worldnewsapi-coverage.json
+```
+
+The checker makes at most three or two requests respectively, identifies new
+publisher candidates for review, and reports observed registry coverage. It does
+not add publishers, ingest articles, or infer complete coverage from one page.
+API hosts must be permitted by your execution environment's network policy.
+
 ## Verify
 
 ```bash
