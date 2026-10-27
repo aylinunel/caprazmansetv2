@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Write a compact, git-friendly export of a backfill result directory.
 
-    python export_compact.py results/ out/ 2026-09-01 2026-10-10
+    python export_compact.py results/ out/ 2026-09-01 2026-10-10 [slug,slug,...]
 
 Reads results/backfill.sqlite3 and results/backfill_status.json and writes
 out/articles.jsonl.gz (source, url, title, published_at, summary, method; no
 bodies), out/status.json and out/summary.json (stories per source per day).
-Rows outside the date window (Türkiye time) are left out.
+Rows outside the date window (Türkiye time) are left out. With a slug list,
+only those publishers are exported (a parallel job exports its own group).
 """
 import gzip, json, sqlite3, sys
 from collections import Counter
@@ -16,16 +17,19 @@ from backfill import parse_day
 from datetime import date
 
 
-def main(src, out, start, end):
+def main(src, out, start, end, only=""):
     src, out = Path(src), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     start, end = date.fromisoformat(start), date.fromisoformat(end)
+    wanted = {x.strip() for x in only.split(",") if x.strip()}
     db = sqlite3.connect(src / "backfill.sqlite3")
     per = Counter()
     n = 0
     with gzip.open(out / "articles.jsonl.gz", "wt", encoding="utf-8") as f:
         for (payload,) in db.execute("SELECT payload FROM articles ORDER BY published_at"):
             a = json.loads(payload)
+            if wanted and a.get("source") not in wanted:
+                continue
             day = parse_day(a.get("published_at"))
             if not day or not (start <= day <= end):
                 continue
@@ -45,6 +49,6 @@ def main(src, out, start, end):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
+    if len(sys.argv) not in (5, 6):
         raise SystemExit(__doc__)
     main(*sys.argv[1:])
