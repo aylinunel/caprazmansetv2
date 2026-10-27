@@ -128,6 +128,25 @@ The verified Haber Global domain migration is handled centrally: `haberglobal.co
 
 Body extraction reads available RSS content, JSON-LD `articleBody`, microdata, semantic article paragraphs, and common article body containers, with a selector for T24. Qualified Schema.org types, publication `<time>` elements, image headline links, and shorter numeric story URLs are supported. Malformed article pages are reported individually so other stories can still be collected. Empty `text` means no body could be extracted; the title and summary remain usable. Paywalls, client-rendered articles, unavailable sites, and layout changes can limit coverage. No browser automation or access-control bypass is included.
 
+## Optional API coverage check
+
+[API_EVALUATION.md](API_EVALUATION.md) compares World News API and NewsAPI with the
+53-publisher registry, including Turkish-language support, full-text limitations,
+historical access, and request costs. World News API is a candidate supplementary
+batch source; direct RSS and sitemap collection remain the defaults.
+
+With `NEWSAPI_KEY` or `WORLDNEWSAPI_KEY` set securely in your environment:
+
+```bash
+python check_apis.py --provider newsapi --output work/newsapi-coverage.json
+python check_apis.py --provider worldnewsapi --output work/worldnewsapi-coverage.json
+```
+
+The checker makes at most three or two requests respectively, identifies new
+publisher candidates for review, and reports observed registry coverage. It does
+not add publishers, ingest articles, or infer complete coverage from one page.
+API hosts must be permitted by your execution environment's network policy.
+
 ## Verify
 
 ```bash

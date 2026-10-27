@@ -1,5 +1,21 @@
 # Validation record
 
+## Optional API evaluation (14 October 2026)
+
+Added `check_apis.py` and the sourced comparison in `API_EVALUATION.md`.
+`python -m unittest -v`: all **42 tests passed** on Python 3.12. Syntax
+compilation and `git diff --check` also passed.
+The checker tests use fixtures to verify batch queries, publisher matching,
+deduplication, catalog scope, body availability, header-only authentication,
+redaction, and stopping on authentication and quota errors. These tests do not
+verify the providers' current indexes.
+
+The confirmed NewsAPI.org key was supplied using masked terminal input and held
+in memory only. A single Turkey source-catalog attempt was blocked by the
+environment proxy with HTTP 403 before provider authentication. The checker
+stopped and saved a credential-free diagnostic report under ignored `work/`.
+No World News API request was made; no API-based additions or speedup are claimed.
+
 ## Efficiency and compatibility update (14 October 2026)
 
 `python -m unittest -v`: all **35 tests passed** on Python 3.12. Syntax
