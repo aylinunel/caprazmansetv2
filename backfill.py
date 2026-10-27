@@ -39,7 +39,9 @@ import news
 
 LOG = logging.getLogger("backfill")
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
-               "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml")
+               "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
+               # Google News maps used by fundus for Habertürk and NTV.
+               "/sitemap_google_news.xml", "/sitemaps/news-sitemap.xml")
 # Child sitemaps that never list news articles.
 SKIP_MAP = re.compile(r"(?:image|video|gallery|galeri|foto|tags?(?![a-z])|etiket|categor|kategori|author|"
                       r"sitemappages|static|eczane|namaz|hava-durumu|astroloji|burc|sozluk|bilmece|"

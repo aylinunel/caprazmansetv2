@@ -63,7 +63,7 @@ class ParsingTests(unittest.TestCase):
                 news.canonical(url)
         sources = news.load_sources(Path(__file__).with_name('sources.json'))
         self.assertEqual(len(sources), 53)
-        self.assertEqual(sum(len(s['feeds']) for s in sources), 117)
+        self.assertEqual(sum(len(s["feeds"]) for s in sources), 118)
         self.assertIn('instacp', {s['slug'] for s in sources})
         self.assertIn('tele1', {s['slug'] for s in sources})
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')

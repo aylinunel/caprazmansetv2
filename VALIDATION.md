@@ -1,5 +1,49 @@
 # Validation record
 
+## Extraction update from newspaper, newspaper4k, fundus and news-fetch (27 October 2026)
+
+`python -m unittest -v`: all **40 tests passed** on Python 3.13, including five
+new tests in `test_extract.py` (gravity body among Turkish boilerplate,
+JSON-LD authors/keywords/image/section, the fundus NTV selector, title suffixes,
+Turkish dates, tracking parameters, non-article paths and RSS authors,
+categories and images). `git diff --check` passed.
+
+### Real saved pages
+
+fundus ships saved Habertürk, NTV and Anadolu Ajansı pages with expected
+outputs (`tests/resources/parser/test_data/tr`). This package's extractor was
+run against all five and compared paragraph by paragraph:
+
+| Page | Previous body (chars) | Updated body | Expected paragraphs found | Title | Byline |
+| --- | ---: | ---: | ---: | --- | --- |
+| AnadoluAjansi 2025-04-05 | 0 | 2,307 | 10 / 10 | match | match |
+| AnadoluAjansi 2026-04-20 | 187 | 4,914 | 13 / 13 | match | match |
+| Haberturk 2024-07-03 | 6,915* | 5,544 | 43 / 43 | match without "- Güncel haberler" | publisher only |
+| NTVTR 2024-04-30 | 3,712 | 3,345 | 1 / 1 | match | publisher only |
+| NTVTR 2025-11-10 | 4,646 | 4,481 | 15 / 15 | match | publisher only |
+
+\* The previous version kept Habertürk's JSON-LD body, which is one flattened
+string with double-escaped entities (`&Ccedil;orum`) and lost apostrophes. It
+matched 1 of 43 paragraphs exactly.
+
+With site-specific selectors disabled (the pages served from an unknown host),
+the generic container and gravity steps still found all 82 expected paragraphs.
+The extra paragraphs were subheadlines that fundus reports separately. On the
+Anadolu Ajansı page dated 5 April 2025, this package reads `05.04.2025` as
+5 April, matching the fixture's filename. fundus's expected output says 4 May.
+"Publisher only" means the page names only the publisher (e.g. `NTV`) as
+author. Those names are dropped deliberately, because `source_name` already
+carries them.
+
+newspaper4k's 30 saved pages (mostly non-Turkish) raised no exceptions. No page
+lost body text compared with the previous version. Eight gained a body where
+none was extracted before. Non-Turkish pages without known containers can
+still return empty bodies, because gravity scoring uses Turkish stopwords.
+
+Publisher sites were not reachable from this environment (connections failed),
+so no live round was repeated for this update. The 14 October live figures
+below still describe feed and fallback coverage.
+
 ## Efficiency and compatibility update (14 October 2026)
 
 `python -m unittest -v`: all **35 tests passed** on Python 3.12. Syntax

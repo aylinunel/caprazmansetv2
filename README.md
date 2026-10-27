@@ -1,6 +1,6 @@
 # Turkish News Scraper
 
-Small Python 3.11+ command-line collector for **every one of the 53 publishers** in the supplied workbook's **Kayıt Defteri** sheet. `sources.json` contains the complete registry and its 117 supplied RSS addresses. No sources are filtered by the workbook's previous yes/no availability labels.
+Small Python 3.11+ command-line collector for **every one of the 53 publishers** in the supplied workbook's **Kayıt Defteri** sheet. `sources.json` contains the complete registry and its 117 supplied RSS addresses, plus Anadolu Ajansı's general feed taken from fundus's publisher registry (118 in total). No sources are filtered by the workbook's previous yes/no availability labels.
 
 Built using the [Ponytail coding workflow](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md): reuse existing libraries, keep one straightforward script, and test parsing and persistence. Ponytail is an agent instruction set, not a news scraping library; it is not a runtime dependency or an installed plugin here.
 
@@ -95,7 +95,18 @@ Robots rules apply separately to each origin, including sitemap requests and pub
 * **`news.sqlite3`:** persistent article records, used to avoid duplicates across rounds and restarts. It is the authoritative retained dataset. The package contains no prepopulated database, so your first run starts fresh.
 * **`source_status.json`:** atomically replaced diagnostic report for every selected publisher on every round. `ok` means the publisher returned recognizable stories; `partial` means its time budget expired after returning some stories; `no_articles`, `timeout`, and `parse_error` distinguish unsuccessful attempts. Errors from failed feed candidates remain visible even if another candidate succeeds.
 
-Each story includes `source`, `source_name`, `url`, `title`, `published_at`, `summary`, `text`, `method`, and `fetched_at`.
+Each story includes `source`, `source_name`, `url`, `title`, `published_at`, `summary`, `text`, `method`, and `fetched_at`, plus:
+
+| Field | Meaning |
+| --- | --- |
+| `authors` | Names from JSON-LD, author meta tags, RSS `dc:creator`, or Turkish bylines (`Muhabir:`, `Yazan:`). URLs and the publisher's own name are dropped. |
+| `keywords` | JSON-LD keywords, `article:tag`, `news_keywords`/`keywords` meta, or RSS categories. |
+| `image` | Lead image: JSON-LD image, `og:image`, `twitter:image`, or RSS media/enclosure. |
+| `language`, `section` | Page language (`tr`) and section, e.g. `Gündem`, when declared. |
+| `modified_at` | Declared last-modified time. Never used as `published_at`. |
+| `content_source` | Where `text` came from: `rss`, `json-ld`, `publisher` (site-specific selector), `selector` (known body container), `gravity` (stopword scoring) or `article`. Empty when no body was found. |
+
+Lists are empty and strings empty or `null` when a page declares nothing. Older records keep their original fields.
 
 Query stored articles without additional dependencies:
 
@@ -126,7 +137,19 @@ The verified Haber Global domain migration is handled centrally: `haberglobal.co
 
 `published_at` is the publisher's timestamp when it can be parsed. Zoned dates become UTC; dates without a zone retain that ambiguity. Missing or invalid dates remain `null`. `fetched_at` is the collection time, never a substitute publication date. The first run may collect older items still present in a feed; there is no automatic date cutoff.
 
-Body extraction reads available RSS content, JSON-LD `articleBody`, microdata, semantic article paragraphs, and common article body containers, with a selector for T24. Qualified Schema.org types, publication `<time>` elements, image headline links, and shorter numeric story URLs are supported. Malformed article pages are reported individually so other stories can still be collected. Empty `text` means no body could be extracted; the title and summary remain usable. Paywalls, client-rendered articles, unavailable sites, and layout changes can limit coverage. No browser automation or access-control bypass is included.
+Body extraction reads available RSS content and JSON-LD `articleBody`. When that is missing or shorter than 200 characters, the page is cleaned of navigation, comments, share bars, related-story boxes (`ilgili`/`benzer haberler`), advertising and "follow us on Google News" lines, then tried in order: site-specific selectors (Habertürk, NTV, Anadolu Ajansı, T24), common Turkish CMS body containers (`haber-detay`, `haber-icerik`, `news-content`, `articleBody`, …), newspaper-style gravity scoring by Turkish stopword density with a link-density penalty, and finally `<article>` paragraphs. The longest result wins. Titles lose publisher suffixes such as ` | Hürriyet` or ` - Son Dakika Haberleri`, and a publisher name inside the headline itself is kept. Publication dates come from JSON-LD, about 25 meta names, `itemprop`/`<time>`, visible Turkish dates (`27 Ekim 2026 14:35`, `27.10.2026 - 14:35`), and finally `/YYYY/MM/DD/` permalink segments. Qualified Schema.org types, publication `<time>` elements, image headline links, and shorter numeric story URLs are supported. Malformed article pages are reported individually so other stories can still be collected. Empty `text` means no body could be extracted; the title and summary remain usable. Paywalls, client-rendered articles, unavailable sites, and layout changes can limit coverage. No browser automation or access-control bypass is included.
+
+## Techniques borrowed from other scrapers
+
+These MIT-licensed projects were studied. Their techniques were reimplemented in `extract.py` on top of `lxml`, so none of them is a dependency:
+
+* [newspaper](https://github.com/codelucas/newspaper) and [newspaper4k](https://github.com/AndyTheFactory/newspaper4k): gravity scoring of paragraphs with newspaper4k's Turkish stopword list, link-density filtering, boilerplate node removal, the publication-date meta list, byline splitting, title suffix cleaning and lead image selection.
+* [fundus](https://github.com/flairNLP/fundus): the Habertürk, NTV and Anadolu Ajansı paragraph selectors, its parsing of JSON-LD authors (`name`, or `givenName` + `familyName`), Anadolu Ajansı's RSS feed and the Habertürk/NTV Google News sitemap paths (`/sitemap_google_news.xml`, `/sitemaps/news-sitemap.xml`), which are now tried by both live sitemap fallback and backfill.
+* [news-fetch](https://github.com/santhoshse7en/news-fetch): extraction provenance (`content_source`) and URL dates as a last resort.
+
+Additional campaign parameters (`_ga`, `igshid`, `msclkid`, `mc_cid`, …) are removed from URLs. Homepage link discovery skips corporate, legal and service pages (`iletisim`, `kunye`, `kvkk`, `hava-durumu`, `canli-yayin`, …).
+
+Site-specific selectors follow the markup fundus documented. Publishers change layouts, so the generic container and gravity steps remain the fallback. Selectors were checked against fixtures in `test_extract.py`, not against live pages from this environment.
 
 ## Verify
 
@@ -134,6 +157,6 @@ Body extraction reads available RSS content, JSON-LD `articleBody`, microdata, s
 python -m unittest -v
 ```
 
-The tests exercise RSS/Atom parsing, Turkish Unicode, timezone handling, feed/article discovery, URL validation, all 53 registry entries, conditional polling, restart deduplication, independent source failures, and preservation of partially fetched feed data. `VALIDATION.md` records the live checks performed for this package.
+The tests exercise RSS/Atom parsing, metadata and body extraction from Turkish markup (`test_extract.py`), Turkish Unicode, timezone handling, feed/article discovery, URL validation, all 53 registry entries, conditional polling, restart deduplication, independent source failures, and preservation of partially fetched feed data. `VALIDATION.md` records the live checks performed for this package.
 
 The included `live_source_status.json` is a dated verification report, not a running feed. Run `news.py` to retrieve current data. No external scheduler or deployment is required.
