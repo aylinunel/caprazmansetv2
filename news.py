@@ -14,19 +14,30 @@ import time
 import unicodedata
 from collections import OrderedDict
 from contextlib import aclosing
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import aiohttp
-from lxml import etree, html
+from lxml import etree
+
+import extract
+from extract import clean, date, document, plain
 
 LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
+# Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
+TRACKING = {"fbclid", "gclid", "dclid", "gbraid", "wbraid", "yclid", "msclkid", "mc_cid", "mc_eid", "igshid",
+            "_ga", "_gl", "ocid", "cmpid", "xtor", "spm", "twclid", "ttclid"}
+# Paths that are never stories: corporate, legal, service and listing pages.
+NON_ARTICLE_PATH = re.compile(
+    r"/(?:yazarlar|author|etiket|tag|tags|arama|search|kategori|category|iletisim|contact|kunye|hakkimizda|about|"
+    r"gizlilik|privacy|cerez|cookie|kvkk|kullanim-kosullari|terms|reklam|advert|abone|subscribe|uyelik|giris|login|"
+    r"kayit|register|yayin-akisi|canli-yayin|canli-izle|hava-durumu|namaz-vakitleri|nobetci-eczane|puan-durumu|"
+    r"fikstur|burclar|rss|sitemap)(?:/|$)|\.(?:jpg|jpeg|png|gif|webp|pdf|mp4|mp3)$", re.I)
 
 
 async def bounded_map(function, values, concurrency):
@@ -64,19 +75,6 @@ def normalize(value: str) -> str:
                    if not unicodedata.combining(c))
 
 
-def clean(value: str | None) -> str:
-    return " ".join((value or "").split())
-
-
-def plain(value: str | None) -> str:
-    if not value:
-        return ""
-    try:
-        return clean(html.fragment_fromstring(value, create_parent=True).text_content())
-    except (etree.ParserError, ValueError):
-        return clean(value)
-
-
 def canonical(url: str, base: str = "") -> str:
     parts = urlsplit(urljoin(base, url))
     if parts.scheme not in {"http", "https"} or not parts.hostname or parts.username:
@@ -87,7 +85,7 @@ def canonical(url: str, base: str = "") -> str:
     if host in {"localhost", "localhost.localdomain"} or ":" in host or re.fullmatch(r"[\d.]+", host):
         raise ValueError("Expected a publisher hostname")
     query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=True)
-             if not k.lower().startswith("utm_") and k.lower() not in {"fbclid", "gclid"}]
+             if not k.lower().startswith("utm_") and k.lower() not in TRACKING]
     return urlunsplit((parts.scheme, HOST_UPDATES.get(host, parts.netloc.lower()),
                       parts.path or "/", urlencode(query), ""))
 
@@ -96,20 +94,6 @@ def same_site(url: str, base: str) -> bool:
     host = (urlsplit(url).hostname or "").removeprefix("www.")
     domain = (urlsplit(base).hostname or "").removeprefix("www.")
     return host == domain or host.endswith("." + domain)
-
-
-def date(value: str | None) -> str | None:
-    if not value:
-        return None
-    try:
-        dt = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    except ValueError:
-        try:
-            dt = parsedate_to_datetime(value)
-        except (ValueError, TypeError, OverflowError):
-            return None
-    # Keep publisher timestamps without a zone as naive: do not invent UTC.
-    return dt.astimezone(timezone.utc).isoformat() if dt.tzinfo else dt.isoformat()
 
 
 def load_sources(path: Path) -> list[dict]:
@@ -174,6 +158,14 @@ class Article:
     text: str = ""
     method: str = "rss"
     fetched_at: str = ""
+    authors: list[str] = field(default_factory=list)
+    keywords: list[str] = field(default_factory=list)
+    image: str = ""
+    language: str = ""
+    section: str = ""
+    modified_at: str | None = None
+    # Where the body came from: rss, json-ld, publisher, selector, gravity or article.
+    content_source: str = ""
 
 
 def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
@@ -200,18 +192,20 @@ def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
         if not link or not title or not same_site(url, source["url"]):
             continue
         content = plain(field("encoded", "content"))
+        authors = [clean(n.xpath('string(./*[local-name()="name"])') or n.text) for n in
+                   item.xpath('./*[local-name()="creator" or local-name()="author"]')]
+        keywords = [clean(n.get("term") or n.text) for n in item.xpath('./*[local-name()="category"]')]
+        images = item.xpath('./*[local-name()="content" or local-name()="thumbnail"][@url]/@url | '
+                            './*[local-name()="enclosure"][starts-with(@type,"image")]/@url | '
+                            './*[local-name()="image"]/text()')
         articles.append(Article(source["slug"], source["name"], url, title,
                                 date(field("pubDate", "published", "date", "updated")),
-                                plain(field("description", "summary")), content))
+                                plain(field("description", "summary")), content,
+                                authors=extract.filter_authors(authors, source["name"]),
+                                keywords=list(dict.fromkeys(k for k in keywords if k)),
+                                image=next((clean(u) for u in images if clean(u).startswith(("http://", "https://"))), ""),
+                                content_source="rss" if content else ""))
     return articles
-
-
-def document(body: bytes):
-    try:
-        body.decode("utf-8")
-    except UnicodeDecodeError:
-        return html.fromstring(body)
-    return html.fromstring(body, parser=html.HTMLParser(encoding="utf-8"))
 
 
 def discover_feeds(body: bytes, base: str) -> list[str]:
@@ -245,66 +239,16 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
             continue
         path = urlsplit(url).path
         story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
-        if same_site(url, base) and story_path and not re.search(
-                r"/(?:yazarlar|author|etiket|tag|arama|search)/|\.(?:jpg|png|pdf|mp4)$", path, re.I):
+        if same_site(url, base) and story_path and not NON_ARTICLE_PATH.search(path):
             urls.append(url)
     return list(dict.fromkeys(urls))[:limit]
 
 
 def parse_article(body: bytes, source: dict, url: str) -> Article | None:
-    doc = document(body)
-    meta = {(n.get("property") or n.get("name") or n.get("itemprop") or "").lower(): n.get("content", "")
-            for n in doc.xpath('//meta[@content]')}
-    nodes = []
-    def walk(value):
-        if isinstance(value, dict):
-            nodes.append(value)
-            for key in ("@graph", "mainEntity", "itemListElement", "item"):
-                walk(value.get(key))
-        elif isinstance(value, list):
-            for child in value:
-                walk(child)
-    for script in doc.xpath('//script[@type="application/ld+json"]/text()'):
-        try:
-            walk(json.loads(script))
-        except (ValueError, RecursionError):
-            continue
-    def article_type(value):
-        kind = str(value).strip().rstrip("/").rsplit("/", 1)[-1].rsplit("#", 1)[-1]
-        return kind.endswith("Article") or kind in {"BlogPosting", "LiveBlogPosting"}
-    news = next((n for n in nodes if any(article_type(t) for t in
-                 (n.get("@type", []) if isinstance(n.get("@type"), list) else [n.get("@type", "")]))), {})
-    publication = news.get("datePublished") or next((meta[k] for k in
-        ("article:published_time", "datepublished", "pubdate", "publishdate", "dc.date.issued", "dcterms.created")
-        if meta.get(k)), None)
-    micro_article = bool(doc.xpath('//*[@itemtype and (contains(@itemtype,"Article") or contains(@itemtype,"BlogPosting"))]'))
-    dates = doc.xpath('//*[@itemprop="datePublished"]/@datetime | //*[@itemprop="datePublished"]/@content | '
-                     '//*[@itemprop="datePublished"]/text()')
-    publication = publication or next((d for d in dates if date(d)), None)
-    if not news and meta.get("og:type", "").lower() != "article" and not micro_article and not date(publication):
+    fields = extract.extract(body, url, source["name"])
+    if fields is None:
         return None
-    publication = publication or next(iter(doc.xpath('//article//time/@datetime')), None)
-    title = news.get("headline") or meta.get("og:title") or meta.get("headline") or " ".join(doc.xpath('//h1//text()'))
-    if not isinstance(title, str) or not clean(title):
-        return None
-    for node in doc.xpath('//script | //style | //nav | //footer | //aside'):
-        node.drop_tree()
-    content = news.get("articleBody")
-    if not isinstance(content, str) or not content:
-        # shortcut: semantic containers only; add publisher selectors if body extraction is incomplete.
-        containers = doc.xpath('//*[@itemprop="articleBody"] | //*[@id="story-content-wrapper"] | '
-            '//*[contains(concat(" ",normalize-space(@class)," ")," article-body ") or '
-            'contains(concat(" ",normalize-space(@class)," ")," news-content ") or '
-            'contains(concat(" ",normalize-space(@class)," ")," haber-text ")]')
-        containers = containers or doc.xpath('//article')
-        paragraphs = list(dict.fromkeys(p for container in containers for p in container.xpath('.//p')))
-        content = "\n\n".join(t for n in paragraphs if len(t := clean(n.text_content())) > 35)
-        if not content and containers:
-            content = clean(containers[0].text_content())
-    summary = news.get("description") or meta.get("og:description") or meta.get("description") or ""
-    return Article(source["slug"], source["name"], url, plain(title),
-                   date(publication) if isinstance(publication, str) else None,
-                   plain(summary) if isinstance(summary, str) else "", plain(content), "html")
+    return Article(source["slug"], source["name"], url, method="html", **fields)
 
 
 def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
@@ -491,7 +435,9 @@ class Collector:
                         break
         async def sitemap_candidates():
             urls = []
-            for path in ("/sitemap_news.xml", "/news-sitemap.xml", "/sitemap.xml"):
+            # Google News maps first; Habertürk and NTV paths come from fundus.
+            for path in ("/sitemap_news.xml", "/news-sitemap.xml", "/sitemap_google_news.xml",
+                         "/sitemaps/news-sitemap.xml", "/sitemap.xml"):
                 result = await get(urljoin(source["url"], path))
                 if not result:
                     continue
@@ -542,9 +488,15 @@ class Collector:
                         if self.args.full_text:
                             enriched = await read_article(article.url)
                             if enriched:
-                                article.text = enriched.text or article.text
+                                if len(enriched.text) > len(article.text):
+                                    article.text, article.content_source = enriched.text, enriched.content_source
                                 article.summary = article.summary or enriched.summary
                                 article.published_at = article.published_at or enriched.published_at
+                                article.authors = article.authors or enriched.authors
+                                article.keywords = article.keywords or enriched.keywords
+                                article.image = article.image or enriched.image
+                                for name in ("language", "section", "modified_at"):
+                                    setattr(article, name, getattr(enriched, name))
                         return article
                     async with aclosing(bounded_map(enrich, unseen, self.site_concurrency)) as results:
                         async for article in results:
