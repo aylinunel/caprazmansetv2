@@ -144,6 +144,9 @@ def load_sources(path: Path) -> list[dict]:
         if not isinstance(source.get("feeds", []), list) or not all(isinstance(u, str) for u in source.get("feeds", [])):
             raise ValueError("Feeds must be an array of URL strings")
         source["feeds"] = list(dict.fromkeys(canonical(u) for u in source.get("feeds", [])))
+        if not isinstance(source.get("sitemaps", []), list) or not all(isinstance(u, str) for u in source.get("sitemaps", [])):
+            raise ValueError("Sitemaps must be an array of URL strings")
+        source["sitemaps"] = list(dict.fromkeys(canonical(u) for u in source.get("sitemaps", [])))
     return sources
 
 

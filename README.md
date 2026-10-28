@@ -179,3 +179,20 @@ python -m unittest -v
 The tests exercise RSS/Atom parsing, metadata and body extraction from Turkish markup (`test_extract.py`), Turkish Unicode, timezone handling, feed/article discovery, URL validation, all 53 registry entries, conditional polling, restart deduplication, independent source failures, and preservation of partially fetched feed data. `VALIDATION.md` records the live checks performed for this package.
 
 The included `live_source_status.json` is a dated verification report, not a running feed. Run `news.py` to retrieve current data. No external scheduler or deployment is required.
+
+## Verified routes and continuous collection (28 Oct 2026)
+
+`sources.json` entries may carry `sitemaps`: publisher sitemaps verified by the 28 Oct 2026 access audit
+(29 of 53 publishers returned usable metadata). `backfill.py` reads them like sitemaps advertised in
+`robots.txt`, and also reads each publisher's `feeds` through the same robots check, so feed-only
+publishers (Hürriyet, Milliyet, CNN Türk) are collected with their ledes. Feeds hold only recent
+items: those publishers can be covered from the day collection starts, not backfilled.
+
+- **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 53),
+  `per_job` `1`, `to_branch` on, `all_sections` on.
+- **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
+  publisher every three hours and commits to `backfill-data/data/recent/`. Scheduled runs start once
+  the workflow is on the default branch.
+
+Publishers that refuse `robots.txt` (HTTP 403 in the audit) are not retried or worked around; the access
+request pack is the route for those.

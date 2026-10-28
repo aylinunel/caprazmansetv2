@@ -148,3 +148,56 @@ class BackfillRun(unittest.IsolatedAsyncioTestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class FeedsAndRegistrySitemaps(unittest.IsolatedAsyncioTestCase):
+    async def test_feed_items_and_registry_sitemap_obey_robots_and_window(self):
+        hits = []
+        async def handler(request):
+            base = f"http://{request.host}"
+            hits.append(request.path)
+            if request.path == "/robots.txt":  # advertises nothing; blocks one section
+                return web.Response(text="User-agent: *\nDisallow: /gizli/\n")
+            if request.path == "/rss":
+                items = [("/gundem/feed-haberi", "Akıştan haber", "Tue, 15 Sep 2026 09:00:00 +0300", "Spot cümlesi."),
+                         ("/gizli/yasak", "Yasak haber", "Tue, 15 Sep 2026 10:00:00 +0300", ""),
+                         ("/gundem/eski", "Eski haber", "Sat, 01 Aug 2026 10:00:00 +0300", "")]
+                body = "<rss><channel>" + "".join(
+                    f"<item><title>{t}</title><link>{base}{u}</link><pubDate>{d}</pubDate><description>{s}</description></item>"
+                    for u, t, d, s in items) + "</channel></rss>"
+                return web.Response(text=body, content_type="application/rss+xml")
+            if request.path == "/news-sitemap.xml":
+                return web.Response(text=f'''<urlset xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+                  <url><loc>{base}/gundem/sitemap-haberi</loc><news:news><news:title>Haritadan haber</news:title>
+                  <news:publication_date>2026-09-20T08:00:00+03:00</news:publication_date></news:news></url></urlset>''',
+                                    content_type="application/xml")
+            return web.Response(status=404)
+        app = web.Application()
+        app.router.add_route("GET", "/{tail:.*}", handler)
+        runner = web.AppRunner(app)
+        await runner.setup()
+        site = web.TCPSite(runner, "127.0.0.1", 0)
+        await site.start()
+        base = f"http://127.0.0.1:{site._server.sockets[0].getsockname()[1]}"
+        sources = [{"name": "Akış", "slug": "akis", "url": base + "/", "feeds": [base + "/rss"],
+                    "sitemaps": [base + "/news-sitemap.xml"]}]
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                args = SimpleNamespace(db=Path(d) / "b.sqlite3", status=Path(d) / "s.json", concurrency=4, delay=0,
+                                       timeout=5, site_timeout=30, max_sitemaps=50, max_undated=4, max_pages=100,
+                                       lastmod_slack=3, full_text=False, limit=100, interval=0,
+                                       start=date(2026, 9, 1), end=date(2026, 10, 10))
+                out = io.StringIO()
+                with patch("news.canonical", side_effect=lambda u, b="": urljoin(b, u)), contextlib.redirect_stdout(out):
+                    code = await backfill.Backfill(args).run(sources)
+                rows = {r["title"]: r for r in map(json.loads, out.getvalue().splitlines())}
+                self.assertEqual(code, 0)
+                self.assertEqual(sorted(rows), ["Akıştan haber", "Haritadan haber"])
+                self.assertEqual(rows["Akıştan haber"]["method"], "rss")
+                self.assertEqual(rows["Akıştan haber"]["summary"], "Spot cümlesi.")
+                self.assertEqual(rows["Haritadan haber"]["method"], "sitemap")
+                self.assertNotIn("/gizli/yasak", hits)          # robots applies to feed items too
+                status = json.loads(args.status.read_text())["sources"][0]
+                self.assertEqual((status["feeds"], status["skipped_robots"], status["out_of_window"]), (1, 1, 1))
+        finally:
+            await runner.cleanup()
