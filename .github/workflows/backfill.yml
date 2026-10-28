@@ -33,7 +33,7 @@ on:
         required: false
         default: '2'
       minutes:
-        description: Quick mode - time budget per publisher (minutes)
+        description: Quick mode - time budget per publisher (minutes, at most 325 so the export step fits the job limit)
         required: false
         default: '50'
       all_sections:
@@ -130,7 +130,7 @@ jobs:
   collect:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350  # GitHub's hosted-runner limit is 360
     permissions:
       contents: write
       actions: read
@@ -172,7 +172,7 @@ jobs:
           if [ "$ALL_SECTIONS" = "true" ]; then sections=(); fi
           python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" \
             --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
-            --site-timeout $(( MINUTES * 60 )) \
+            --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
           echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
       - name: Commit compact export to backfill-data
