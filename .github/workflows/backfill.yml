@@ -25,7 +25,7 @@ on:
         type: choice
         options: [full, quick, publish]
       per_day:
-        description: Quick mode - stories per publisher per day
+        description: Quick mode - stories per publisher per day (0 = no cap)
         required: false
         default: '30'
       per_job:
@@ -33,9 +33,14 @@ on:
         required: false
         default: '2'
       minutes:
-        description: Quick mode - time budget per publisher (minutes)
+        description: Quick mode - time budget per publisher (minutes, at most 325 so the export step fits the job limit)
         required: false
         default: '50'
+      all_sections:
+        description: Quick mode - keep sport, magazine and lifestyle stories too
+        required: false
+        default: false
+        type: boolean
       to_branch:
         description: Quick mode - commit each job's compact export to the backfill-data branch instead of uploading databases as artifacts (no artifact storage used)
         required: false
@@ -109,7 +114,8 @@ jobs:
       - uses: actions/checkout@v4
       - id: split
         env:
-          SOURCES: ${{ inputs.sources || 'ahaber,akit,aydinlik,birgun,cnnturk,cumhuriyet,diken,ensonhaber,gercekgundem,haber7,haberler,haberturk,halktv,hurriyet,karar,milligazete,milliyet,mynet,ntv,sabah,sozcu,star,t24,takvim,trthaber,turkiyegz,tv100,yenicag,yenisafak' }}
+          # Blank = every publisher in sources.json.
+          SOURCES: ${{ inputs.sources }}
           PER_JOB: ${{ inputs.per_job }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
@@ -124,7 +130,7 @@ jobs:
   collect:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 350  # GitHub's hosted-runner limit is 360
     permissions:
       contents: write
       actions: read
@@ -156,14 +162,17 @@ jobs:
           GROUP: ${{ matrix.group }}
           PER_DAY: ${{ inputs.per_day }}
           MINUTES: ${{ inputs.minutes }}
+          ALL_SECTIONS: ${{ inputs.all_sections }}
         shell: bash
         run: |
           mkdir -p part
           rm -f part/backfill.jsonl part/backfill_status.json
           days=$(( ( $(date -d "$END" +%s) - $(date -d "$START" +%s) ) / 86400 + 1 ))
-          python backfill.py --from "$START" --to "$END" --only "$GROUP" --news-only \
-            --per-day "$PER_DAY" --max-pages $(( PER_DAY * days * 3 )) \
-            --site-timeout $(( MINUTES * 60 )) \
+          sections=(--news-only)
+          if [ "$ALL_SECTIONS" = "true" ]; then sections=(); fi
+          python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" \
+            --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
+            --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
           echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
       - name: Commit compact export to backfill-data

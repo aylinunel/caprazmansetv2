@@ -259,6 +259,8 @@ class Backfill(news.Collector):
                 # Load robots and its advertised roots before guessing common paths.
                 # A robots failure blocks that origin, rather than silently allowing it.
                 await policy_for(source["url"])
+                # Sitemaps verified for this publisher (registry "sitemaps") are read like advertised ones.
+                roots += source.get("sitemaps", [])
                 advertised = set(roots)
                 roots += [urljoin(source["url"], p) for p in COMMON_MAPS]
                 queue, visited, candidates = deque(), set(), {}
@@ -334,6 +336,25 @@ class Backfill(news.Collector):
                 if any(item[0] not in visited for item in queue):
                     incomplete = True
                     status["errors"].append({"error": "--max-sitemaps reached; raise it to traverse remaining archives"})
+                # Publisher feeds hold only recent items, but for an outlet without a news sitemap they
+                # are the only route; they go through the same robots check as everything else.
+                for feed in source.get("feeds", []):
+                    result = await get(feed, required=False)
+                    if not result:
+                        continue
+                    try:
+                        items = news.parse_feed(result[0], source, feed)
+                    except (etree.Error, ValueError) as exc:
+                        status["errors"].append({"url": feed, "error": f"{type(exc).__name__}: {exc}"[:300]})
+                        continue
+                    status["feeds"] = status.get("feeds", 0) + 1
+                    for item in items:
+                        if not self.in_window(parse_day(item.published_at)):
+                            status["out_of_window"] += 1
+                            continue
+                        candidates.setdefault(item.url, {"loc": item.url, "lastmod": "", "title": item.title,
+                                                         "published": item.published_at, "summary": item.summary,
+                                                         "method": "rss"})
                 if getattr(self.args, "news_only", False):
                     kept = {u: e for u, e in candidates.items() if not NON_NEWS_PATH.search(urlsplit(u).path)}
                     status["section_skipped"] = len(candidates) - len(kept)
@@ -425,7 +446,8 @@ class Backfill(news.Collector):
                     attempted += 1
                     if entry["title"] and entry["published"] and not self.args.full_text:
                         article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
-                                               news.date(entry["published"]), method="sitemap")
+                                               news.date(entry["published"]), summary=entry.get("summary", ""),
+                                               method=entry.get("method", "sitemap"))
                     else:
                         result = await get(url)
                         try:
