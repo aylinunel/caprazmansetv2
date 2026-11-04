@@ -4,6 +4,8 @@ name: Collect recent stories
 # the robots-aware backfill (news sitemaps, registry sitemaps and feeds). Feeds only hold recent
 # items, so this keeps feed-only publishers covered going forward. Results are committed as a
 # compact export to the backfill-data branch; repeated stories are removed downstream by URL.
+# The database is carried between runs in the Actions cache, so each run only downloads article
+# pages it has not stored yet instead of re-reading the whole two-day window every three hours.
 on:
   schedule:
     - cron: '17 */3 * * *'
@@ -27,6 +29,12 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Restore the previous run's database
+        uses: actions/cache/restore@v4
+        with:
+          path: part/backfill.sqlite3
+          key: recent-db-${{ github.run_id }}
+          restore-keys: recent-db-
       - name: Collect the last two days
         shell: bash
         run: |
@@ -51,3 +59,26 @@ jobs:
             sleep $(( RANDOM % 20 + 5 ))
           done
           exit 1
+      - name: Keep only the last week in the database
+        if: always()
+        shell: bash
+        run: |
+          [ -f part/backfill.sqlite3 ] || exit 0
+          python - <<'PY'
+          import sqlite3
+          from datetime import datetime, timedelta, timezone
+          cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).isoformat()
+          db = sqlite3.connect("part/backfill.sqlite3")
+          db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+          db.execute("DELETE FROM articles WHERE fetched_at < ?", (cutoff,))
+          db.execute("DELETE FROM backfill_checked WHERE end < ?", (cutoff[:10],))
+          db.commit()
+          db.execute("VACUUM")
+          db.close()
+          PY
+      - name: Save the database for the next run
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: part/backfill.sqlite3
+          key: recent-db-${{ github.run_id }}
