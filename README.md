@@ -191,7 +191,7 @@ items: those publishers can be covered from the day collection starts, not backf
 - **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 53),
   `per_job` `1`, `to_branch` on, `all_sections` on.
 - **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
-  publisher every three hours and commits to `backfill-data/data/recent/`. Scheduled runs start once
+  publisher every six hours and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
   the workflow is on the default branch.
 
 Publishers that refuse `robots.txt` (HTTP 403 in the audit) are not retried or worked around; the access

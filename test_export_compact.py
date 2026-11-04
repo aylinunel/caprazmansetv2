@@ -49,6 +49,11 @@ class ExportCompactTests(unittest.TestCase):
         summary = json.loads((out / 'summary.json').read_text(encoding='utf-8'))
         self.assertEqual(set(summary['per_source_day']), {'a', 'c'})
 
+    def test_since_keeps_only_newer_fetches(self):
+        out = Path(self.tmp.name) / 'new'
+        export_compact.main(self.src, out, '2026-10-11', '2026-10-25', '', '2026-10-11T09:30:00')
+        self.assertEqual(sorted(r['source'] for r in self.read(out)), ['b', 'c'])
+
 
 if __name__ == '__main__':
     unittest.main()

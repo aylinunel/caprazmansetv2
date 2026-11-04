@@ -1,14 +1,15 @@
 name: Collect recent stories
 
-# Every three hours: the last two days (Türkiye time) from every registered publisher, through
+# Every six hours: the last two days (Türkiye time) from every registered publisher, through
 # the robots-aware backfill (news sitemaps, registry sitemaps and feeds). Feeds only hold recent
 # items, so this keeps feed-only publishers covered going forward. Results are committed as a
 # compact export to the backfill-data branch; repeated stories are removed downstream by URL.
 # The database is carried between runs in the Actions cache, so each run only downloads article
-# pages it has not stored yet instead of re-reading the whole two-day window every three hours.
+# pages it has not stored yet instead of re-reading the whole two-day window.
+# Each commit holds only the stories new in that run.
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -41,12 +42,13 @@ jobs:
           END=$(TZ=Europe/Istanbul date +%F); START=$(TZ=Europe/Istanbul date -d yesterday +%F)
           echo "START=$START" >> "$GITHUB_ENV"; echo "END=$END" >> "$GITHUB_ENV"
           mkdir -p part
+          echo "SINCE=$(date -u +%FT%T)" >> "$GITHUB_ENV"
           python backfill.py --from "$START" --to "$END" --site-timeout 900 \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
       - name: Commit compact export to backfill-data
         shell: bash
         run: |
-          python export_compact.py part /tmp/export "$START" "$END"
+          python export_compact.py part /tmp/export "$START" "$END" "" "$SINCE"
           DEST="data/recent/$(date -u +%Y%m%dT%H%M)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
@@ -59,8 +61,8 @@ jobs:
             sleep $(( RANDOM % 20 + 5 ))
           done
           exit 1
+      # Saved only after a successful commit, so a failed run's stories are collected again next time.
       - name: Keep only the last week in the database
-        if: always()
         shell: bash
         run: |
           [ -f part/backfill.sqlite3 ] || exit 0
@@ -77,7 +79,6 @@ jobs:
           db.close()
           PY
       - name: Save the database for the next run
-        if: always()
         uses: actions/cache/save@v4
         with:
           path: part/backfill.sqlite3
