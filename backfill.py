@@ -352,9 +352,9 @@ class Backfill(news.Collector):
                         if not self.in_window(parse_day(item.published_at)):
                             status["out_of_window"] += 1
                             continue
-                        candidates.setdefault(item.url, {"loc": item.url, "lastmod": "", "title": item.title,
-                                                         "published": item.published_at, "summary": item.summary,
-                                                         "method": "rss"})
+                        entry = candidates.setdefault(item.url, {"loc": item.url, "lastmod": "", "title": item.title,
+                                                                 "published": item.published_at, "method": "rss"})
+                        entry["summary"] = entry.get("summary") or item.summary  # sitemaps carry no lede
                 if getattr(self.args, "news_only", False):
                     kept = {u: e for u, e in candidates.items() if not NON_NEWS_PATH.search(urlsplit(u).path)}
                     status["section_skipped"] = len(candidates) - len(kept)

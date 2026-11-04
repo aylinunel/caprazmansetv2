@@ -161,7 +161,8 @@ class FeedsAndRegistrySitemaps(unittest.IsolatedAsyncioTestCase):
             if request.path == "/rss":
                 items = [("/gundem/feed-haberi", "Akıştan haber", "Tue, 15 Sep 2026 09:00:00 +0300", "Spot cümlesi."),
                          ("/gizli/yasak", "Yasak haber", "Tue, 15 Sep 2026 10:00:00 +0300", ""),
-                         ("/gundem/eski", "Eski haber", "Sat, 01 Aug 2026 10:00:00 +0300", "")]
+                         ("/gundem/eski", "Eski haber", "Sat, 01 Aug 2026 10:00:00 +0300", ""),
+                         ("/gundem/ortak", "Ortak haber (akış)", "Mon, 21 Sep 2026 09:00:00 +0300", "Ortak spot.")]
                 body = "<rss><channel>" + "".join(
                     f"<item><title>{t}</title><link>{base}{u}</link><pubDate>{d}</pubDate><description>{s}</description></item>"
                     for u, t, d, s in items) + "</channel></rss>"
@@ -169,7 +170,9 @@ class FeedsAndRegistrySitemaps(unittest.IsolatedAsyncioTestCase):
             if request.path == "/news-sitemap.xml":
                 return web.Response(text=f'''<urlset xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
                   <url><loc>{base}/gundem/sitemap-haberi</loc><news:news><news:title>Haritadan haber</news:title>
-                  <news:publication_date>2026-09-20T08:00:00+03:00</news:publication_date></news:news></url></urlset>''',
+                  <news:publication_date>2026-09-20T08:00:00+03:00</news:publication_date></news:news></url>
+                  <url><loc>{base}/gundem/ortak</loc><news:news><news:title>Ortak haber</news:title>
+                  <news:publication_date>2026-09-21T09:00:00+03:00</news:publication_date></news:news></url></urlset>''',
                                     content_type="application/xml")
             return web.Response(status=404)
         app = web.Application()
@@ -192,7 +195,9 @@ class FeedsAndRegistrySitemaps(unittest.IsolatedAsyncioTestCase):
                     code = await backfill.Backfill(args).run(sources)
                 rows = {r["title"]: r for r in map(json.loads, out.getvalue().splitlines())}
                 self.assertEqual(code, 0)
-                self.assertEqual(sorted(rows), ["Akıştan haber", "Haritadan haber"])
+                self.assertEqual(sorted(rows), ["Akıştan haber", "Haritadan haber", "Ortak haber"])
+                # A story in both the sitemap and a feed keeps the sitemap record and gains the feed's lede.
+                self.assertEqual((rows["Ortak haber"]["method"], rows["Ortak haber"]["summary"]), ("sitemap", "Ortak spot."))
                 self.assertEqual(rows["Akıştan haber"]["method"], "rss")
                 self.assertEqual(rows["Akıştan haber"]["summary"], "Spot cümlesi.")
                 self.assertEqual(rows["Haritadan haber"]["method"], "sitemap")
