@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
-"""Backfill a past date window from each publisher's own sitemaps.
+"""Backfill a date window from publisher sitemaps, feeds, and recent listings.
 
-news.py is a live poller: RSS feeds hold only the latest items, so it cannot
-reach last month. Publishers do, however, list their archive in sitemaps that
-they publish for crawlers. This script walks those sitemaps for a date window,
-keeps the URLs that fall inside it, and reads each article page for its title
-and publication date. Results go to the same SQLite schema and JSON Lines
-output as news.py, with method "sitemap" (title taken from a Google News
-sitemap) or "sitemap+html" (title read from the article page).
+Sitemaps can expose archives. RSS feeds and public listings cover recent
+stories. Publication dates determine which records enter the window. Results
+go to the same SQLite schema and JSON Lines output as news.py.
 
     python backfill.py --from 2026-09-01 --to 2026-10-10 > backfill.jsonl
 
-Only publisher-offered sitemaps and article pages are requested, robots.txt is
-honoured, and requests to one publisher are spaced (--delay). The run is
-resumable: URLs already in the database are skipped.
+Requests follow the publisher's robots policy and are spaced by --delay.
+The run is resumable: URLs already in the database are skipped.
 """
 from __future__ import annotations
 
@@ -38,6 +33,9 @@ from lxml import etree
 import news
 
 LOG = logging.getLogger("backfill")
+TURKEY_TIME = timezone(timedelta(hours=3))
+T24_LISTING_PAGES = 10
+RECENT_LISTING_LINKS = 60
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
@@ -96,7 +94,7 @@ def parse_day(value: str | None) -> Date | None:
     except ValueError:
         return None
     if dt.tzinfo:  # publisher timestamps: judge the day in Turkey's time zone
-        dt = dt.astimezone(timezone(timedelta(hours=3)))
+        dt = dt.astimezone(TURKEY_TIME)
     return dt.date()
 
 
@@ -134,6 +132,23 @@ def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
 
 def robots_sitemaps(body: bytes) -> list[str]:
     return re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", body.decode("utf-8", "replace"))
+
+
+def t24_listing(body: bytes, base: str) -> list[dict]:
+    """Read the dated story cards in T24's public Son Dakika listing."""
+    entries = []
+    for card in news.document(body).find_class("aramakartalanimobilcard"):
+        published = news.date(" ".join(node.text_content() for node in card.find_class("aramakartalanimobilcardtarih")))
+        for link in card.xpath('.//a[@href]'):
+            try:
+                url = news.canonical(link.get("href"), base)
+            except ValueError:
+                continue
+            title = news.clean(link.text_content())
+            if published and title and news.same_site(url, base) and re.search(r",[0-9]+/?$", urlsplit(url).path):
+                entries.append({"loc": url, "lastmod": "", "published": published, "title": title, "method": "listing"})
+                break
+    return entries
 
 
 class Backfill(news.Collector):
@@ -184,13 +199,42 @@ class Backfill(news.Collector):
             return bool(months & self.months)
         return None
 
+    async def recent_candidates(self, source, get, status):
+        """A bounded fallback when the publisher's feeds and sitemaps yielded no candidates."""
+        candidates = {}
+        t24 = source["slug"] == "t24"
+        if t24:
+            listing = urljoin(source["url"], "/son-dakika")
+            listings = [listing, *(f"{listing}?page={n}" for n in range(2, T24_LISTING_PAGES + 1))]
+        else:
+            listings = source.get("recent_pages") or [source["url"]]
+        for listing in listings:
+            result = await get(listing, required=False)
+            if not result:
+                continue
+            try:
+                if t24:
+                    entries = t24_listing(*result)
+                else:
+                    entries = [{"loc": url, "lastmod": "", "published": "", "title": "", "method": "listing"}
+                               for url in news.page_candidates(*result, RECENT_LISTING_LINKS)]
+            except (etree.Error, ValueError) as exc:
+                status["errors"].append({"url": listing, "error": f"{type(exc).__name__}: {exc}"[:300]})
+                continue
+            if entries:
+                status["listing_pages"] += 1
+            for entry in entries:
+                if not entry["published"] or self.in_window(parse_day(entry["published"])):
+                    candidates.setdefault(entry["loc"], entry)
+        return candidates
+
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
                   "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
-                  "methods": [], "errors": []}
+                  "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "methods": [], "errors": []}
 
         policies = {}
         policy_locks = {}
@@ -343,11 +387,14 @@ class Backfill(news.Collector):
                     if not result:
                         continue
                     try:
-                        items = news.parse_feed(result[0], source, feed)
+                        items = news.parse_feed(result[0], source, result[1])
                     except (etree.Error, ValueError) as exc:
                         status["errors"].append({"url": feed, "error": f"{type(exc).__name__}: {exc}"[:300]})
                         continue
-                    status["feeds"] = status.get("feeds", 0) + 1
+                    if not items:
+                        status["errors"].append({"url": feed, "error": "No recognizable publisher stories in feed"})
+                        continue
+                    status["feeds"] += 1
                     for item in items:
                         if not self.in_window(parse_day(item.published_at)):
                             status["out_of_window"] += 1
@@ -355,10 +402,19 @@ class Backfill(news.Collector):
                         entry = candidates.setdefault(item.url, {"loc": item.url, "lastmod": "", "title": item.title,
                                                                  "published": item.published_at, "method": "rss"})
                         entry["summary"] = entry.get("summary") or item.summary  # sitemaps carry no lede
-                if getattr(self.args, "news_only", False):
-                    kept = {u: e for u, e in candidates.items() if not NON_NEWS_PATH.search(urlsplit(u).path)}
-                    status["section_skipped"] = len(candidates) - len(kept)
-                    candidates = kept
+                def filter_sections(entries):
+                    if not getattr(self.args, "news_only", False):
+                        return entries
+                    kept = {url: entry for url, entry in entries.items() if not NON_NEWS_PATH.search(urlsplit(url).path)}
+                    status["section_skipped"] += len(entries) - len(kept)
+                    return kept
+
+                candidates = filter_sections(candidates)
+                today = datetime.now(TURKEY_TIME).date()
+                if not candidates and self.start <= today and self.end >= today - timedelta(days=2):
+                    listings = await self.recent_candidates(source, get, status)
+                    candidates = filter_sections(listings)
+                    status["listing_candidates"] = len(candidates)
                 status["candidates"] = len(candidates)
                 per_day = getattr(self.args, "per_day", 0) or 0
                 days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
@@ -456,7 +512,7 @@ class Backfill(news.Collector):
                             status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
                             article = None
                         if article:
-                            article.method = "sitemap+html"
+                            article.method = "listing+html" if entry.get("method") == "listing" else "sitemap+html"
                             if not article.published_at and entry["published"]:
                                 article.published_at = news.date(entry["published"])
                     if not article:

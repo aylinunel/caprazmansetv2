@@ -129,9 +129,7 @@
     "name": "T24",
     "slug": "t24",
     "url": "https://t24.com.tr",
-    "feeds": [
-      "https://t24.com.tr/rss"
-    ]
+    "feeds": []
   },
   {
     "name": "NTV",
@@ -182,7 +180,7 @@
     "slug": "haber7",
     "url": "https://www.haber7.com",
     "feeds": [
-      "https://i12.haber7.net/sondakika/newsstand/latest.xml"
+      "https://www.haber7.com/newsstand/latest.xml"
     ]
   },
   {
@@ -338,7 +336,11 @@
     "name": "Posta",
     "slug": "posta",
     "url": "https://www.posta.com.tr",
-    "feeds": []
+    "feeds": [
+      "https://www.posta.com.tr/rss/anasayfa.xml",
+      "https://www.posta.com.tr/rss/gundem.xml",
+      "https://www.posta.com.tr/rss/ekonomi.xml"
+    ]
   },
   {
     "name": "Haber Global",
@@ -482,7 +484,11 @@
     "name": "Vatan",
     "slug": "vatan",
     "url": "https://www.gazetevatan.com",
-    "feeds": []
+    "feeds": [
+      "https://www.gazetevatan.com/rss/gundem.xml",
+      "https://www.gazetevatan.com/rss/ekonomi.xml",
+      "https://www.gazetevatan.com/rss/dunya.xml"
+    ]
   },
   {
     "name": "Diriliş Postası",
@@ -511,7 +517,11 @@
     "name": "Demirören Haber Ajansı",
     "slug": "dha",
     "url": "https://www.dha.com.tr",
-    "feeds": []
+    "feeds": [],
+    "recent_pages": [
+      "https://www.dha.com.tr/son-dakika/",
+      "https://www.dha.com.tr/son-dakika/?page=2"
+    ]
   },
   {
     "name": "Yeni Çağ",
