@@ -544,7 +544,7 @@ class Collector:
                                                     ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     temporary.replace(self.args.status)
                     LOG.info("Round finished: %d/%d sources returned articles; %d new stories",
-                             sum(s["status"] == "ok" for s in statuses), len(statuses), sum(s["new"] for s in statuses))
+                             sum(s["found"] > 0 for s in statuses), len(statuses), sum(s["new"] for s in statuses))
                     if not self.args.interval:
                         return 0 if any(s["found"] for s in statuses) else 2
                     await asyncio.sleep(self.args.interval)
