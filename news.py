@@ -141,12 +141,11 @@ def load_sources(path: Path) -> list[dict]:
             raise ValueError(f"Duplicate slug: {source['slug']}")
         seen.add(source["slug"])
         source["url"] = canonical(source["url"])
-        if not isinstance(source.get("feeds", []), list) or not all(isinstance(u, str) for u in source.get("feeds", [])):
-            raise ValueError("Feeds must be an array of URL strings")
-        source["feeds"] = list(dict.fromkeys(canonical(u) for u in source.get("feeds", [])))
-        if not isinstance(source.get("sitemaps", []), list) or not all(isinstance(u, str) for u in source.get("sitemaps", [])):
-            raise ValueError("Sitemaps must be an array of URL strings")
-        source["sitemaps"] = list(dict.fromkeys(canonical(u) for u in source.get("sitemaps", [])))
+        for field, label in (("feeds", "Feeds"), ("sitemaps", "Sitemaps"), ("recent_pages", "Recent pages")):
+            urls = source.get(field, [])
+            if not isinstance(urls, list) or not all(isinstance(url, str) for url in urls):
+                raise ValueError(f"{label} must be an array of URL strings")
+            source[field] = list(dict.fromkeys(canonical(url) for url in urls))
     return sources
 
 
@@ -545,7 +544,7 @@ class Collector:
                                                     ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     temporary.replace(self.args.status)
                     LOG.info("Round finished: %d/%d sources returned articles; %d new stories",
-                             sum(s["status"] == "ok" for s in statuses), len(statuses), sum(s["new"] for s in statuses))
+                             sum(s["found"] > 0 for s in statuses), len(statuses), sum(s["new"] for s in statuses))
                     if not self.args.interval:
                         return 0 if any(s["found"] for s in statuses) else 2
                     await asyncio.sleep(self.args.interval)

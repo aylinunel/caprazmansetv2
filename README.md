@@ -1,6 +1,6 @@
 # Turkish News Scraper
 
-Small Python 3.11+ command-line collector for **every one of the 53 publishers** in the supplied workbook's **Kayıt Defteri** sheet. `sources.json` contains the complete registry and its 117 supplied RSS addresses, plus Anadolu Ajansı's general feed taken from fundus's publisher registry (118 in total). No sources are filtered by the workbook's previous yes/no availability labels.
+Small Python 3.11+ command-line collector for **every one of the 53 publishers** in the supplied workbook's **Kayıt Defteri** sheet. `sources.json` contains the complete registry, workbook RSS addresses, and corrections verified against publisher endpoints. No sources are filtered by the workbook's previous yes/no availability labels.
 
 Built using the [Ponytail coding workflow](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md): reuse existing libraries, keep one straightforward script, and test parsing and persistence. Ponytail is an agent instruction set, not a news scraping library; it is not a runtime dependency or an installed plugin here.
 
@@ -67,12 +67,18 @@ python backfill.py --from 2026-09-01 --to 2026-10-10 \
   > backfill.jsonl
 ```
 
-* Records go to `backfill.sqlite3` (same schema as `news.sqlite3`) and to standard output as JSON Lines. `method` is `sitemap` when a Google News sitemap supplied the title, `sitemap+html` when it was read from the article page.
-* `backfill_status.json` reports, per publisher, how many sitemaps were read, how many URLs were candidates, and how many were kept, skipped by `robots.txt`, or outside the window.
+* Records go to `backfill.sqlite3` (same schema as `news.sqlite3`) and to standard output as JSON Lines. `method` records the discovery route. It can be `sitemap`, `sitemap+html`, `rss`, `listing`, or `listing+html`.
+* `backfill_status.json` reports, per publisher, how many sitemaps were read, how many feeds contained recognizable items, and how many URLs were candidates, kept, skipped by `robots.txt`, or outside the window. `listing_pages` and `listing_candidates` identify fallback activity. Use `found > 0` to count publishers with records, including those marked `partial`.
 * The run is **resumable**: stop it any time and run the same command again with `>> backfill.jsonl`; stored URLs and pages already confirmed outside that date window are skipped. `--max-pages` limits unchecked candidates per run, so reruns advance to the next batch. Failed requests remain retryable. SQLite is the authoritative dataset.
 * Day boundaries use Türkiye time (UTC+3), so a story published at 00:30 on 1 September is included.
 * Coverage depends on each publisher's sitemaps. Monthly or daily archive sitemaps (e.g. Sözcü's `sitemapposts?year=2026&month=9`) are followed directly. Undated child sitemaps are traversed even when another map has already returned candidates. `lastmod` is an edit date: entries edited after the window and entries without dates are checked against article publication metadata. A publisher whose sitemaps list only recent stories cannot be fully backfilled this way. `ok` means the eligible sitemap traversal finished; it does not prove that the publisher exposes a complete archive.
 * Expect a long run: large publishers publish several hundred stories a day, and requests to each publisher are spaced (`--delay`, default 0.6 s). Publishers run in parallel.
+
+### Recent coverage
+
+For windows touching the last three Türkiye calendar days, the backfill tries a public listing when sitemaps and feeds leave no candidates after section filtering. It checks configured `recent_pages` or the homepage and verifies dates on the article pages. T24 has dated story cards on its public Son Dakika page, so the collector can retain headline, URL, and publication time directly from up to 10 listing pages. `--full-text` requests the article pages as well. Listings and articles go through the backfill's existing robots checks.
+
+Use the bundled `sources.json` for the verified Posta, Vatan, Haber7, and DHA route overrides. If you supply a custom workbook, include the RSS URLs in its **Canlı Akışlar** sheet or use a JSON registry with the same overrides. RSS feeds roll over and the public listings are bounded. The new routes support recent collection, with historical coverage still dependent on publisher archives.
 
 ### Run on GitHub without a connected computer
 
