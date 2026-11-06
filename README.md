@@ -1,6 +1,6 @@
 # Turkish News Scraper
 
-Small Python 3.11+ command-line collector for **every one of the 53 publishers** in the supplied workbook's **Kayıt Defteri** sheet. `sources.json` contains the complete registry, workbook RSS addresses, and corrections verified against publisher endpoints. No sources are filtered by the workbook's previous yes/no availability labels.
+Small Python 3.11+ command-line collector for **72 publishers**: the 53 in the supplied workbook's **Kayıt Defteri** sheet plus 19 outlets added from the *Turkish News and Journalism 50* research list (6 Nov 2026). `sources.json` contains the complete registry, workbook RSS addresses, and corrections verified against publisher endpoints. No sources are filtered by the workbook's previous yes/no availability labels. The 19 added outlets carry few or no pinned feeds; the collector discovers their feeds from the homepage on the first run.
 
 Built using the [Ponytail coding workflow](https://github.com/DietrichGebert/ponytail/blob/main/skills/ponytail/SKILL.md): reuse existing libraries, keep one straightforward script, and test parsing and persistence. Ponytail is an agent instruction set, not a news scraping library; it is not a runtime dependency or an installed plugin here.
 
@@ -160,7 +160,7 @@ Site-specific selectors follow the markup fundus documented. Publishers change l
 ## Optional API coverage check
 
 [API_EVALUATION.md](API_EVALUATION.md) compares World News API and NewsAPI with the
-53-publisher registry, including Turkish-language support, full-text limitations,
+72-publisher registry, including Turkish-language support, full-text limitations,
 historical access, and request costs. World News API is a candidate supplementary
 batch source; direct RSS and sitemap collection remain the defaults.
 
@@ -182,7 +182,7 @@ API hosts must be permitted by your execution environment's network policy.
 python -m unittest -v
 ```
 
-The tests exercise RSS/Atom parsing, metadata and body extraction from Turkish markup (`test_extract.py`), Turkish Unicode, timezone handling, feed/article discovery, URL validation, all 53 registry entries, conditional polling, restart deduplication, independent source failures, and preservation of partially fetched feed data. `VALIDATION.md` records the live checks performed for this package.
+The tests exercise RSS/Atom parsing, metadata and body extraction from Turkish markup (`test_extract.py`), Turkish Unicode, timezone handling, feed/article discovery, URL validation, all 72 registry entries, conditional polling, restart deduplication, independent source failures, and preservation of partially fetched feed data. `VALIDATION.md` records the live checks performed for this package.
 
 The included `live_source_status.json` is a dated verification report, not a running feed. Run `news.py` to retrieve current data. No external scheduler or deployment is required.
 
@@ -194,7 +194,7 @@ The included `live_source_status.json` is a dated verification report, not a run
 publishers (Hürriyet, Milliyet, CNN Türk) are collected with their ledes. Feeds hold only recent
 items: those publishers can be covered from the day collection starts, not backfilled.
 
-- **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 53),
+- **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 72),
   `per_job` `1`, `to_branch` on, `all_sections` on.
 - **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
   publisher every six hours and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
