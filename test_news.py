@@ -62,13 +62,14 @@ class ParsingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 news.canonical(url)
         sources = news.load_sources(Path(__file__).with_name('sources.json'))
-        self.assertEqual(len(sources), 53)
+        self.assertEqual(len(sources), 72)
         by_slug = {source["slug"]: source for source in sources}
         self.assertIn("https://www.posta.com.tr/rss/anasayfa.xml", by_slug["posta"]["feeds"])
         self.assertIn("https://www.gazetevatan.com/rss/gundem.xml", by_slug["vatan"]["feeds"])
         self.assertIn("https://www.haber7.com/newsstand/latest.xml", by_slug["haber7"]["feeds"])
         self.assertIn('instacp', {s['slug'] for s in sources})
         self.assertIn('tele1', {s['slug'] for s in sources})
+        self.assertIn('https://feeds.bbci.co.uk/turkce/rss.xml', by_slug['bbcturkce']['feeds'])
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
