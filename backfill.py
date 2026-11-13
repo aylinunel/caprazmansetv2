@@ -42,6 +42,8 @@ WAYBACK_DELAY = 1.0  # seconds between request starts to the archive, shared by 
 # shortcut: one CDX page of at most WAYBACK_LIMIT captures per publisher and run (sorted by URL, not date);
 # add showResumeKey/resumeKey pagination when the "Wayback CDX limit reached" error shows up in status files.
 WAYBACK_LIMIT = 3000
+WAYBACK_TIMEOUT = 120  # CDX index queries for a whole site took over 20 s in the first live run
+WAYBACK_BELOW = 10  # also ask the archive when the publisher's own routes yield only a handful of URLs
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
@@ -164,6 +166,7 @@ class Backfill(news.Collector):
         self.start, self.end = args.start, args.end
         self.months = month_span(self.start, self.end)
         self.request_delays = {WAYBACK_HOST: WAYBACK_DELAY}
+        self.host_timeouts = {WAYBACK_HOST: WAYBACK_TIMEOUT}
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_checked (
             source TEXT, url TEXT, start TEXT, end TEXT,
             PRIMARY KEY(source, url, start, end))""")
@@ -238,7 +241,7 @@ class Backfill(news.Collector):
         """Pages the Internet Archive captured inside the window, read without contacting the publisher."""
         site = urlsplit(source["url"])
         host, prefix = site.hostname.removeprefix("www."), site.path.rstrip("/")
-        query = urlencode([("url", host + prefix), ("matchType", "prefix" if prefix else "domain"),
+        query = urlencode([("url", host + (prefix or "/")), ("matchType", "prefix"),
                            ("from", f"{self.start:%Y%m%d}"), ("to", f"{self.end:%Y%m%d}"), ("output", "json"),
                            ("fl", "timestamp,original"), ("filter", "statuscode:200"),
                            ("filter", "mimetype:text/html"), ("collapse", "urlkey"), ("limit", WAYBACK_LIMIT)])
@@ -468,9 +471,11 @@ class Backfill(news.Collector):
                     status["listing_candidates"] = len(candidates)
                 home_policy = await policy_for(source["url"])
                 # Last resort. Unreadable robots.txt (None) does not stop it: only the archive is asked.
-                if not candidates and (home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
-                    candidates = filter_sections(await self.wayback_candidates(source, get, status))
-                    status["wayback_candidates"] = len(candidates)
+                if len(candidates) < WAYBACK_BELOW and (
+                        home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
+                    archived = filter_sections(await self.wayback_candidates(source, get, status))
+                    status["wayback_candidates"] = len(archived)
+                    candidates = {**archived, **candidates}
                 status["candidates"] = len(candidates)
                 per_day = getattr(self.args, "per_day", 0) or 0
                 days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]

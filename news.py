@@ -333,7 +333,9 @@ class Collector:
                         self.last_request[host] = time.monotonic()
                     # Pacing locks protect request starts, not entire response downloads.
                     # Retries release both connection slots before their backoff.
-                    async with session.get(url, headers=headers) as response:
+                    slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
+                    extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
+                    async with session.get(url, headers=headers, **extra) as response:
                         if response.status == 304 and previous:
                             return previous[0], previous[3]
                         if response.status in {429, 500, 502, 503, 504} and attempt == 0:

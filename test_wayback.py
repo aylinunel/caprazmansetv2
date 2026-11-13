@@ -56,7 +56,7 @@ class WaybackTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(status['wayback_candidates'], 2)  # tag page, home page and other site are dropped
         self.assertEqual(status['methods'], ['wayback+html'])
         self.assertEqual(status['out_of_window'], 1)
-        self.assertIn('url=example.com&matchType=domain&from=20260901&to=20261010', hits[0])
+        self.assertIn('url=example.com%2F&matchType=prefix&from=20260901&to=20261010', hits[0])
         self.assertEqual(len(hits), 3)
         # Resume: the saved story and the out-of-window capture are not downloaded again.
         rows, status, hits = await self.run_source(FORBIDDEN)
@@ -76,9 +76,11 @@ class WaybackTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(status['status'], 'ok')
 
     async def test_sitemap_candidates_never_reach_the_archive(self):
-        publisher = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        names = [f'/story-{n}' for n in range(backfill.WAYBACK_BELOW)]
+        publisher = {'/sitemap.xml': urls(*((n, '2026-09-02') for n in names)),
+                     **{n: page('First', '2026-09-02') for n in names}}
         rows, status, hits = await self.run_source(f'Sitemap: {BASE}/sitemap.xml\n'.encode(), publisher)
-        self.assertEqual([r['method'] for r in rows], ['sitemap+html'])
+        self.assertEqual({r['method'] for r in rows}, {'sitemap+html'})
         self.assertEqual((status['wayback_candidates'], hits), (0, []))
 
     async def test_path_scoped_source_uses_prefix_query(self):
