@@ -217,3 +217,10 @@ python benchmark_native.py
 ```
 
 The workflows build it on a best-effort basis; a failed build never fails a run.
+
+## Internet Archive fallback
+
+`python backfill.py ... --wayback` reads Wayback Machine copies for a publisher whose own sitemaps, feeds and
+listings yield fewer than 10 story links in the window (blocked or sitemap-less sites). It is off by default;
+the quick backfill workflow turns it on, the six-hourly recent collection does not. A readable `robots.txt`
+that disallows a URL still excludes it.

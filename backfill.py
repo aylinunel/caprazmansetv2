@@ -471,7 +471,7 @@ class Backfill(news.Collector):
                     status["listing_candidates"] = len(candidates)
                 home_policy = await policy_for(source["url"])
                 # Last resort. Unreadable robots.txt (None) does not stop it: only the archive is asked.
-                if len(candidates) < WAYBACK_BELOW and (
+                if getattr(self.args, "wayback", False) and len(candidates) < WAYBACK_BELOW and (
                         home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
                     archived = filter_sections(await self.wayback_candidates(source, get, status))
                     status["wayback_candidates"] = len(archived)
@@ -668,6 +668,8 @@ def main():
     p.add_argument("--full-text", action="store_true", help="Read article pages even when the sitemap has titles")
     p.add_argument("--per-day", type=int, default=0,
                    help="Keep at most N stories per publisher per day, spread evenly over the window (0 = all)")
+    p.add_argument("--wayback", action="store_true",
+                   help="Read Internet Archive copies when a publisher's own routes yield almost nothing")
     p.add_argument("--news-only", action="store_true",
                    help="Skip sport, magazine, lifestyle and other non-news sections")
     args = p.parse_args()

@@ -25,7 +25,9 @@ FORBIDDEN = aiohttp.ClientConnectionError('403 Forbidden')
 
 
 class WaybackTests(unittest.IsolatedAsyncioTestCase):
-    setUp = regressions.RegressionTests.setUp
+    def setUp(self):
+        regressions.RegressionTests.setUp(self)
+        self.args.wayback = True
 
     async def run_source(self, robots, publisher=(), source=SOURCE):
         """Returns rows, status and the archive URLs requested. `publisher` maps paths to bodies."""
