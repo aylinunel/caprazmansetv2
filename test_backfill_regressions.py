@@ -109,7 +109,8 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
                                                       aiohttp.ClientConnectionError('offline'))
         self.assertEqual(code, 3)
         self.assertFalse(rows)
-        self.assertEqual(hits, ['/robots.txt'])
+        # The publisher is asked once; only the Internet Archive fallback may follow.
+        self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
         self.assertEqual(len(status['errors']), 1)
 
     async def test_transient_article_failure_is_retried_on_resume(self):
@@ -191,6 +192,19 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         code, rows, status, hits = await self.run_maps(maps, robots=robots, source=source)
         self.assertEqual((code, rows, status["listing_pages"]), (2, [], 0))
         self.assertNotIn("/latest", hits)
+
+    async def test_source_path_limits_candidates_to_its_edition(self):
+        maps = {'/sitemap.xml': urls(('/turkce/articles/one', '2026-09-02'), ('/news/two', '2026-09-03'),
+                                     ('/turkcell-three', '2026-09-04')),
+                '/turkce/articles/one': page('Turkish', '2026-09-02'), '/news/two': page('English', '2026-09-03'),
+                '/turkcell-three': page('Lookalike', '2026-09-04')}
+        code, rows, status, hits = await self.run_maps(maps, source=dict(SOURCE, url=f'{BASE}/turkce'))
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['Turkish'])
+        self.assertEqual(status['section_skipped'], 2)
+        self.assertIn('/sitemap.xml', hits)
+        self.assertNotIn('/news/two', hits)
+        self.assertEqual(len((await self.run_maps(maps))[1]), 2)  # the first run saved one of the three
 
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))

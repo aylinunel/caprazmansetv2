@@ -225,6 +225,13 @@ def discover_feeds(body: bytes, base: str) -> list[str]:
     return list(dict.fromkeys(urls))[:12]
 
 
+def story_url(url: str, base: str) -> bool:
+    """A link on the publisher's own site whose path looks like a story, not a section or service page."""
+    path = urlsplit(url).path
+    story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
+    return same_site(url, base) and story_path and not NON_ARTICLE_PATH.search(path)
+
+
 def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
     doc = document(body)
     urls = []
@@ -239,9 +246,7 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
             url = canonical(node.get("href"), base)
         except ValueError:
             continue
-        path = urlsplit(url).path
-        story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
-        if same_site(url, base) and story_path and not NON_ARTICLE_PATH.search(path):
+        if story_url(url, base):
             urls.append(url)
     return list(dict.fromkeys(urls))[:limit]
 
@@ -328,7 +333,9 @@ class Collector:
                         self.last_request[host] = time.monotonic()
                     # Pacing locks protect request starts, not entire response downloads.
                     # Retries release both connection slots before their backoff.
-                    async with session.get(url, headers=headers) as response:
+                    slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
+                    extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
+                    async with session.get(url, headers=headers, **extra) as response:
                         if response.status == 304 and previous:
                             return previous[0], previous[3]
                         if response.status in {429, 500, 502, 503, 504} and attempt == 0:

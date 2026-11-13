@@ -62,6 +62,9 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
+        continue-on-error: true
+        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - run: python -m unittest -v
   backfill:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full'
@@ -75,6 +78,9 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
+        continue-on-error: true
+        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - name: Restore previous checkpoint
         if: inputs.resume_run != ''
         uses: actions/download-artifact@v4
@@ -146,6 +152,9 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
+      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
+        continue-on-error: true
+        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - name: Restore earlier results
         if: inputs.resume_run != ''
         continue-on-error: true
@@ -170,7 +179,7 @@ jobs:
           days=$(( ( $(date -d "$END" +%s) - $(date -d "$START" +%s) ) / 86400 + 1 ))
           sections=(--news-only)
           if [ "$ALL_SECTIONS" = "true" ]; then sections=(); fi
-          python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" \
+          python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" --wayback \
             --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
             --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
