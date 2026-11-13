@@ -17,7 +17,7 @@ import asyncio
 import json
 import gzip
 import io
-from collections import deque
+from collections import Counter, deque
 import logging
 import re
 import sys
@@ -39,11 +39,11 @@ RECENT_LISTING_LINKS = 60
 # Internet Archive fallback for publishers that refuse our client or expose no archive.
 WAYBACK_HOST = "web.archive.org"
 WAYBACK_DELAY = 1.0  # seconds between request starts to the archive, shared by all publishers
-# shortcut: one CDX page of at most WAYBACK_LIMIT captures per publisher and run (sorted by URL, not date);
-# add showResumeKey/resumeKey pagination when the "Wayback CDX limit reached" error shows up in status files.
-WAYBACK_LIMIT = 3000
-WAYBACK_TIMEOUT = 120  # CDX index queries for a whole site took over 20 s in the first live run
-WAYBACK_BELOW = 10  # also ask the archive when the publisher's own routes yield only a handful of URLs
+# shortcut: at most WAYBACK_LIMIT captures per publisher and day (sorted by URL); a busy publisher's day is
+# sampled, not exhausted. Add showResumeKey pagination if every story of such a day is needed.
+WAYBACK_LIMIT = 300
+WAYBACK_TIMEOUT = 60  # CDX index queries took over 20 s in the first live run
+WAYBACK_BELOW = 10  # ask the archive for each day on which the publisher's own routes yield fewer URLs
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
@@ -237,39 +237,45 @@ class Backfill(news.Collector):
                     candidates.setdefault(entry["loc"], entry)
         return candidates
 
-    async def wayback_candidates(self, source, get, status):
-        """Pages the Internet Archive captured inside the window, read without contacting the publisher."""
+    async def wayback_candidates(self, source, get, status, days):
+        """Pages the Internet Archive captured on the given days, read without contacting the publisher."""
         site = urlsplit(source["url"])
         host, prefix = site.hostname.removeprefix("www."), site.path.rstrip("/")
-        query = urlencode([("url", host + (prefix or "/")), ("matchType", "prefix"),
-                           ("from", f"{self.start:%Y%m%d}"), ("to", f"{self.end:%Y%m%d}"), ("output", "json"),
-                           ("fl", "timestamp,original"), ("filter", "statuscode:200"),
-                           ("filter", "mimetype:text/html"), ("collapse", "urlkey"), ("limit", WAYBACK_LIMIT)])
-        cdx = f"https://{WAYBACK_HOST}/cdx/search/cdx?{query}"
-        result = await get(cdx, required=False, archive=True)
-        candidates = {}
-        try:
-            rows = json.loads(result[0])[1:] if result and result[0].strip() else []  # first row names the fields
-            for stamp, original in rows:
-                if not stamp.isdigit():
-                    continue
-                try:
-                    url = news.canonical(original)
-                except ValueError:
-                    continue
-                parts = urlsplit(url)
-                if parts.hostname.removeprefix("www.") == host:
-                    # Captures mix http, www and :80 spellings: store the registry's own form.
-                    url = urlunsplit((site.scheme, site.netloc, parts.path, parts.query, ""))
-                if news.story_url(url, source["url"]) and parts.path.startswith(prefix):
-                    candidates.setdefault(url, {"loc": url, "lastmod": "", "published": "", "title": "",
-                                                "method": "wayback",
-                                                "archive": f"https://{WAYBACK_HOST}/web/{stamp}id_/{original}"})
-        except (ValueError, TypeError, AttributeError) as exc:
-            status["errors"].append({"url": cdx, "error": f"{type(exc).__name__}: {exc}"[:300]})
-            return candidates
-        if len(rows) >= WAYBACK_LIMIT:
-            status["errors"].append({"error": "Wayback CDX limit reached; narrow the window to see later URLs"})
+        candidates, failures = {}, 0
+        for day in days:
+            # One small query per day: a whole-window query times out and truncates by URL, not by date.
+            query = urlencode([("url", host + (prefix or "/")), ("matchType", "prefix"),
+                               ("from", f"{day:%Y%m%d}"), ("to", f"{day:%Y%m%d}"), ("output", "json"),
+                               ("fl", "timestamp,original"), ("filter", "statuscode:200"),
+                               ("filter", "mimetype:text/html"), ("collapse", "urlkey"), ("limit", WAYBACK_LIMIT)])
+            cdx = f"https://{WAYBACK_HOST}/cdx/search/cdx?{query}"
+            result = await get(cdx, required=False, archive=True)
+            if not result:
+                failures += 1
+                if failures >= 3:  # the archive is down or refusing us: stop asking
+                    break
+                continue
+            failures = 0
+            try:
+                rows = json.loads(result[0])[1:] if result[0].strip() else []  # first row names the fields
+                for stamp, original in rows:
+                    if not stamp.isdigit():
+                        continue
+                    try:
+                        url = news.canonical(original)
+                    except ValueError:
+                        continue
+                    parts = urlsplit(url)
+                    if parts.hostname.removeprefix("www.") == host:
+                        # Captures mix http, www and :80 spellings: store the registry's own form.
+                        url = urlunsplit((site.scheme, site.netloc, parts.path, parts.query, ""))
+                    if news.story_url(url, source["url"]) and parts.path.startswith(prefix):
+                        # The capture day stands in for lastmod so --per-day spreads fetches over the window.
+                        candidates.setdefault(url, {"loc": url, "lastmod": str(day), "published": "", "title": "",
+                                                    "method": "wayback",
+                                                    "archive": f"https://{WAYBACK_HOST}/web/{stamp}id_/{original}"})
+            except (ValueError, TypeError, AttributeError) as exc:
+                status["errors"].append({"url": cdx, "error": f"{type(exc).__name__}: {exc}"[:300]})
         return candidates
 
     async def collect(self, session, source):
@@ -471,9 +477,15 @@ class Backfill(news.Collector):
                     status["listing_candidates"] = len(candidates)
                 home_policy = await policy_for(source["url"])
                 # Last resort. Unreadable robots.txt (None) does not stop it: only the archive is asked.
-                if getattr(self.args, "wayback", False) and len(candidates) < WAYBACK_BELOW and (
+                # Days the publisher's own routes barely cover (rolling sitemaps and feeds hold recent items only).
+                dated = Counter(parse_day(e["published"]) or parse_day(e["lastmod"]) for e in candidates.values())
+                thin = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
+                thin = [d for d in thin if dated[d] < WAYBACK_BELOW]
+                if len(candidates) >= WAYBACK_BELOW and set(dated) == {None}:
+                    thin = []  # undated sitemaps: coverage per day is unknown, trust the publisher's own list
+                if getattr(self.args, "wayback", False) and thin and (
                         home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
-                    archived = filter_sections(await self.wayback_candidates(source, get, status))
+                    archived = filter_sections(await self.wayback_candidates(source, get, status, thin))
                     status["wayback_candidates"] = len(archived)
                     candidates = {**archived, **candidates}
                 status["candidates"] = len(candidates)
