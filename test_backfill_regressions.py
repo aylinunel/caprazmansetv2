@@ -192,6 +192,19 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((code, rows, status["listing_pages"]), (2, [], 0))
         self.assertNotIn("/latest", hits)
 
+    async def test_source_path_limits_candidates_to_its_edition(self):
+        maps = {'/sitemap.xml': urls(('/turkce/articles/one', '2026-09-02'), ('/news/two', '2026-09-03'),
+                                     ('/turkcell-three', '2026-09-04')),
+                '/turkce/articles/one': page('Turkish', '2026-09-02'), '/news/two': page('English', '2026-09-03'),
+                '/turkcell-three': page('Lookalike', '2026-09-04')}
+        code, rows, status, hits = await self.run_maps(maps, source=dict(SOURCE, url=f'{BASE}/turkce'))
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['Turkish'])
+        self.assertEqual(status['section_skipped'], 2)
+        self.assertIn('/sitemap.xml', hits)
+        self.assertNotIn('/news/two', hits)
+        self.assertEqual(len((await self.run_maps(maps))[1]), 2)  # the first run saved one of the three
+
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))
         self.assertEqual(backfill.parse_sitemap(gzip.compress(body), BASE), backfill.parse_sitemap(body, BASE))

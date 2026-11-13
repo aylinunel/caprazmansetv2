@@ -403,6 +403,13 @@ class Backfill(news.Collector):
                                                                  "published": item.published_at, "method": "rss"})
                         entry["summary"] = entry.get("summary") or item.summary  # sitemaps carry no lede
                 def filter_sections(entries):
+                    # A source registered under a path (bbc.com/turkce) shares its host with other editions.
+                    root = urlsplit(source["url"]).path.rstrip("/")
+                    if root:
+                        kept = {url: entry for url, entry in entries.items()
+                                if (urlsplit(url).path + "/").startswith(root + "/")}
+                        status["section_skipped"] += len(entries) - len(kept)
+                        entries = kept
                     if not getattr(self.args, "news_only", False):
                         return entries
                     kept = {url: entry for url, entry in entries.items() if not NON_NEWS_PATH.search(urlsplit(url).path)}
