@@ -86,7 +86,7 @@ class WaybackTests(unittest.IsolatedAsyncioTestCase):
         publisher = {'/sitemap.xml': urls(*((n, '2026-09-02') for n in names)),
                      **{n: page('First', '2026-09-02') for n in names}}
         rows, status, hits = await self.run_source(f'Sitemap: {BASE}/sitemap.xml\n'.encode(), publisher)
-        self.assertEqual({r['method'] for r in rows}, {'sitemap+html'})
+        self.assertEqual(sum(r['method'] == 'sitemap+html' for r in rows), backfill.WAYBACK_BELOW)
         # Only the days the sitemap leaves thin are looked up in the archive.
         self.assertFalse([h for h in hits if 'from=20260902' in h])
         self.assertTrue([h for h in hits if 'from=20260903' in h])
