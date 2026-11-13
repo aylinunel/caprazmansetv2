@@ -109,7 +109,8 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
                                                       aiohttp.ClientConnectionError('offline'))
         self.assertEqual(code, 3)
         self.assertFalse(rows)
-        self.assertEqual(hits, ['/robots.txt'])
+        # The publisher is asked once; only the Internet Archive fallback may follow.
+        self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
         self.assertEqual(len(status['errors']), 1)
 
     async def test_transient_article_failure_is_retried_on_resume(self):

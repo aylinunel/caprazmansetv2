@@ -24,7 +24,7 @@ import sys
 import time
 from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
 
 import aiohttp
@@ -36,6 +36,12 @@ LOG = logging.getLogger("backfill")
 TURKEY_TIME = timezone(timedelta(hours=3))
 T24_LISTING_PAGES = 10
 RECENT_LISTING_LINKS = 60
+# Internet Archive fallback for publishers that refuse our client or expose no archive.
+WAYBACK_HOST = "web.archive.org"
+WAYBACK_DELAY = 1.0  # seconds between request starts to the archive, shared by all publishers
+# shortcut: one CDX page of at most WAYBACK_LIMIT captures per publisher and run (sorted by URL, not date);
+# add showResumeKey/resumeKey pagination when the "Wayback CDX limit reached" error shows up in status files.
+WAYBACK_LIMIT = 3000
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
@@ -157,7 +163,7 @@ class Backfill(news.Collector):
         self.max_bytes = 40 * 1024 * 1024  # monthly archive sitemaps can be large
         self.start, self.end = args.start, args.end
         self.months = month_span(self.start, self.end)
-        self.request_delays = {}
+        self.request_delays = {WAYBACK_HOST: WAYBACK_DELAY}
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_checked (
             source TEXT, url TEXT, start TEXT, end TEXT,
             PRIMARY KEY(source, url, start, end))""")
@@ -228,13 +234,49 @@ class Backfill(news.Collector):
                     candidates.setdefault(entry["loc"], entry)
         return candidates
 
+    async def wayback_candidates(self, source, get, status):
+        """Pages the Internet Archive captured inside the window, read without contacting the publisher."""
+        site = urlsplit(source["url"])
+        host, prefix = site.hostname.removeprefix("www."), site.path.rstrip("/")
+        query = urlencode([("url", host + prefix), ("matchType", "prefix" if prefix else "domain"),
+                           ("from", f"{self.start:%Y%m%d}"), ("to", f"{self.end:%Y%m%d}"), ("output", "json"),
+                           ("fl", "timestamp,original"), ("filter", "statuscode:200"),
+                           ("filter", "mimetype:text/html"), ("collapse", "urlkey"), ("limit", WAYBACK_LIMIT)])
+        cdx = f"https://{WAYBACK_HOST}/cdx/search/cdx?{query}"
+        result = await get(cdx, required=False, archive=True)
+        candidates = {}
+        try:
+            rows = json.loads(result[0])[1:] if result and result[0].strip() else []  # first row names the fields
+            for stamp, original in rows:
+                if not stamp.isdigit():
+                    continue
+                try:
+                    url = news.canonical(original)
+                except ValueError:
+                    continue
+                parts = urlsplit(url)
+                if parts.hostname.removeprefix("www.") == host:
+                    # Captures mix http, www and :80 spellings: store the registry's own form.
+                    url = urlunsplit((site.scheme, site.netloc, parts.path, parts.query, ""))
+                if news.story_url(url, source["url"]) and parts.path.startswith(prefix):
+                    candidates.setdefault(url, {"loc": url, "lastmod": "", "published": "", "title": "",
+                                                "method": "wayback",
+                                                "archive": f"https://{WAYBACK_HOST}/web/{stamp}id_/{original}"})
+        except (ValueError, TypeError, AttributeError) as exc:
+            status["errors"].append({"url": cdx, "error": f"{type(exc).__name__}: {exc}"[:300]})
+            return candidates
+        if len(rows) >= WAYBACK_LIMIT:
+            status["errors"].append({"error": "Wayback CDX limit reached; narrow the window to see later URLs"})
+        return candidates
+
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
                   "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
-                  "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "methods": [], "errors": []}
+                  "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
+                  "methods": [], "errors": []}
 
         policies = {}
         policy_locks = {}
@@ -277,10 +319,12 @@ class Backfill(news.Collector):
             async with policy_locks.setdefault(origin, asyncio.Lock()):
                 return await load_policy(url)
 
-        async def get(url, required=True):
+        async def get(url, required=True, archive=False):
             nonlocal incomplete
             try:
                 url = news.canonical(url)
+                if archive:  # Internet Archive copy: no request reaches the publisher
+                    return await self.fetch(session, url)
                 if not news.same_site(url, source["url"]):
                     raise ValueError("Cross-publisher request")
                 policy = await policy_for(url)
@@ -422,6 +466,11 @@ class Backfill(news.Collector):
                     listings = await self.recent_candidates(source, get, status)
                     candidates = filter_sections(listings)
                     status["listing_candidates"] = len(candidates)
+                home_policy = await policy_for(source["url"])
+                # Last resort. Unreadable robots.txt (None) does not stop it: only the archive is asked.
+                if not candidates and (home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
+                    candidates = filter_sections(await self.wayback_candidates(source, get, status))
+                    status["wayback_candidates"] = len(candidates)
                 status["candidates"] = len(candidates)
                 per_day = getattr(self.args, "per_day", 0) or 0
                 days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
@@ -495,9 +544,10 @@ class Backfill(news.Collector):
                         return
                     # Robots also applies when metadata means no page request is needed.
                     policy = await policy_for(url)
-                    if policy is None:
+                    wayback = entry.get("method") == "wayback"
+                    if policy is None and not wayback:
                         return
-                    if not policy.can_fetch(news.USER_AGENT, url):
+                    if policy is not None and not policy.can_fetch(news.USER_AGENT, url):
                         status["skipped_robots"] += 1
                         return
                     if attempted >= self.args.max_pages:
@@ -512,16 +562,22 @@ class Backfill(news.Collector):
                                                news.date(entry["published"]), summary=entry.get("summary", ""),
                                                method=entry.get("method", "sitemap"))
                     else:
-                        result = await get(url)
+                        result = await (get(entry["archive"], archive=True) if wayback else get(url))
                         try:
                             article = news.parse_article(result[0], source, url) if result else None
                         except (ValueError, TypeError, etree.Error) as exc:
                             status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
                             article = None
                         if article:
-                            article.method = "listing+html" if entry.get("method") == "listing" else "sitemap+html"
+                            article.method = {"listing": "listing+html", "wayback": "wayback+html"}.get(
+                                entry.get("method"), "sitemap+html")
                             if not article.published_at and entry["published"]:
                                 article.published_at = news.date(entry["published"])
+                        if wayback and result and not (article and parse_day(article.published_at)):
+                            # A capture never changes and many are not stories: do not refetch on resume.
+                            status["unparsed"] += 1
+                            self.mark_checked(source["slug"], url)
+                            return
                     if not article:
                         status["unparsed"] += 1
                         incomplete = True

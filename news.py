@@ -225,6 +225,13 @@ def discover_feeds(body: bytes, base: str) -> list[str]:
     return list(dict.fromkeys(urls))[:12]
 
 
+def story_url(url: str, base: str) -> bool:
+    """A link on the publisher's own site whose path looks like a story, not a section or service page."""
+    path = urlsplit(url).path
+    story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
+    return same_site(url, base) and story_path and not NON_ARTICLE_PATH.search(path)
+
+
 def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
     doc = document(body)
     urls = []
@@ -239,9 +246,7 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
             url = canonical(node.get("href"), base)
         except ValueError:
             continue
-        path = urlsplit(url).path
-        story_path = len(path.strip("/")) > 20 or bool(re.search(r"\d{3,}", path))
-        if same_site(url, base) and story_path and not NON_ARTICLE_PATH.search(path):
+        if story_url(url, base):
             urls.append(url)
     return list(dict.fromkeys(urls))[:limit]
 
