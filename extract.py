@@ -24,6 +24,11 @@ from urllib.parse import urljoin, urlsplit
 
 from lxml import etree, html
 
+try:
+    import _news_native
+except ImportError:
+    _news_native = None
+
 # newspaper4k's resources/text/stopwords-tr.txt (MIT).
 STOPWORDS_TR = frozenset("""
 acaba altmış altı ama ancak arada aslında ayrıca bana bazı belki ben benden beni benim beri beş bile
@@ -179,15 +184,24 @@ def document(body: bytes):
     return html.fromstring(body, parser=html.HTMLParser(encoding="utf-8"))
 
 
+def word_count(text: str) -> int:
+    if _news_native is not None:
+        return _news_native.word_count(text)
+    return len(WORD.findall(text))
+
+
 def link_density(node) -> float:
-    words = len(WORD.findall(node.text_content()))
+    words = word_count(node.text_content())
     if not words:
         return 1.0 if node.xpath(".//a") else 0.0
-    return sum(len(WORD.findall(a.text_content())) or 1 for a in node.xpath(".//a")) / words
+    return sum(word_count(a.text_content()) or 1 for a in node.xpath(".//a")) / words
 
 
 def stopword_count(text: str) -> int:
-    return sum(w in STOPWORDS_TR for w in WORD.findall(lower_tr(text)))
+    text = lower_tr(text)
+    if _news_native is not None:
+        return _news_native.stopword_count(text, STOPWORDS_TR)
+    return sum(w in STOPWORDS_TR for w in WORD.findall(text))
 
 
 def strings(value) -> list[str]:

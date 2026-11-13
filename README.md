@@ -202,3 +202,18 @@ items: those publishers can be covered from the day collection starts, not backf
 
 Publishers that refuse `robots.txt` (HTTP 403 in the audit) are not retried or worked around; the access
 request pack is the route for those.
+
+## Optional C++ acceleration
+
+`native/text.cpp` is a small pybind11 extension that counts words and Turkish stopwords during article
+extraction (about 1.6x faster page extraction; network time is unaffected). It is optional: `extract.py`
+uses it when it is built and falls back to the identical Python code otherwise.
+
+```bash
+python -m pip install pybind11 setuptools
+python setup_native.py build_ext --inplace
+python -m unittest -v test_native   # parity with the Python fallback
+python benchmark_native.py
+```
+
+The workflows build it on a best-effort basis; a failed build never fails a run.
