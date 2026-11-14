@@ -24,6 +24,10 @@ CAPTURES = {f'{ARCHIVE}web/20260902101500id_/http://www.example.com:80{STORY}': 
 FORBIDDEN = aiohttp.ClientConnectionError('403 Forbidden')
 
 
+def pages(hits):
+    return [h for h in hits if '/cdx/' not in h]
+
+
 class WaybackTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         regressions.RegressionTests.setUp(self)
@@ -58,32 +62,34 @@ class WaybackTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(status['wayback_candidates'], 2)  # tag page, home page and other site are dropped
         self.assertEqual(status['methods'], ['wayback+html'])
         self.assertEqual(status['out_of_window'], 1)
-        self.assertIn('url=example.com%2F&matchType=prefix&from=20260901&to=20261010', hits[0])
-        self.assertEqual(len(hits), 3)
+        self.assertIn('url=example.com%2F&matchType=prefix&from=20260901&to=20260901', hits[0])
+        self.assertEqual(len(pages(hits)), 2)  # plus one index query per day of the window
         # Resume: the saved story and the out-of-window capture are not downloaded again.
         rows, status, hits = await self.run_source(FORBIDDEN)
         self.assertFalse(rows)
-        self.assertEqual((status['found'], len(hits)), (1, 1))
+        self.assertEqual((status['found'], len(pages(hits))), (1, 0))
 
     async def test_robots_rules_still_apply_to_archived_urls(self):
         rows, status, hits = await self.run_source(b'User-agent: *\nDisallow: /\n')
         self.assertFalse(rows or hits)
         rows, status, hits = await self.run_source(b'User-agent: *\nDisallow: /gundem/meclis\n')
         self.assertFalse(rows)
-        self.assertEqual((status['skipped_robots'], len(hits)), (1, 2))
+        self.assertEqual((status['skipped_robots'], len(pages(hits))), (1, 1))
 
     async def test_readable_robots_without_sitemaps_uses_archive(self):
         rows, status, _ = await self.run_source(b'User-agent: *\nAllow: /\n')
         self.assertEqual([r['url'] for r in rows], [BASE + STORY])
         self.assertEqual(status['status'], 'ok')
 
-    async def test_sitemap_candidates_never_reach_the_archive(self):
+    async def test_archive_is_asked_only_for_days_the_sitemap_leaves_thin(self):
         names = [f'/story-{n}' for n in range(backfill.WAYBACK_BELOW)]
         publisher = {'/sitemap.xml': urls(*((n, '2026-09-02') for n in names)),
                      **{n: page('First', '2026-09-02') for n in names}}
         rows, status, hits = await self.run_source(f'Sitemap: {BASE}/sitemap.xml\n'.encode(), publisher)
-        self.assertEqual({r['method'] for r in rows}, {'sitemap+html'})
-        self.assertEqual((status['wayback_candidates'], hits), (0, []))
+        self.assertEqual(sum(r['method'] == 'sitemap+html' for r in rows), backfill.WAYBACK_BELOW)
+        # Only the days the sitemap leaves thin are looked up in the archive.
+        self.assertFalse([h for h in hits if 'from=20260902' in h])
+        self.assertTrue([h for h in hits if 'from=20260903' in h])
 
     async def test_path_scoped_source_uses_prefix_query(self):
         _, status, hits = await self.run_source(FORBIDDEN, source=SOURCE | {'url': BASE + '/turkce'})

@@ -179,7 +179,7 @@ jobs:
           days=$(( ( $(date -d "$END" +%s) - $(date -d "$START" +%s) ) / 86400 + 1 ))
           sections=(--news-only)
           if [ "$ALL_SECTIONS" = "true" ]; then sections=(); fi
-          python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" --wayback \
+          python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" --wayback --max-sitemaps 400 \
             --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
             --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true

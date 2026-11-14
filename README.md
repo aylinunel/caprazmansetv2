@@ -220,7 +220,9 @@ The workflows build it on a best-effort basis; a failed build never fails a run.
 
 ## Internet Archive fallback
 
-`python backfill.py ... --wayback` reads Wayback Machine copies for a publisher whose own sitemaps, feeds and
-listings yield fewer than 10 story links in the window (blocked or sitemap-less sites). It is off by default;
-the quick backfill workflow turns it on, the six-hourly recent collection does not. A readable `robots.txt`
-that disallows a URL still excludes it.
+`python backfill.py ... --wayback` reads Wayback Machine copies for each day of the window on which a publisher's own
+sitemaps, feeds and listings yield fewer than 10 story links (blocked sites, feeds and rolling sitemaps that only
+hold recent items). It asks the archive's index once per such day and keeps at most 300 captures per day, so a
+busy publisher's day is sampled, not exhausted; use `--per-day` to spread the page fetches over the window. It is
+off by default; the quick backfill workflow turns it on, the six-hourly recent collection does not. A readable
+`robots.txt` that disallows a URL still excludes it.
