@@ -25,7 +25,6 @@ import time
 from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
-from urllib.robotparser import RobotFileParser
 
 import aiohttp
 from lxml import etree
@@ -136,10 +135,6 @@ def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
                         "title": text('.//*[local-name()="news"]/*[local-name()="title"]'),
                         "published": text('.//*[local-name()="news"]/*[local-name()="publication_date"]')})
     return ("index" if kind == "sitemapindex" else "urlset"), entries
-
-
-def robots_sitemaps(body: bytes) -> list[str]:
-    return re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", body.decode("utf-8", "replace"))
 
 
 def t24_listing(body: bytes, base: str) -> list[dict]:
@@ -287,46 +282,22 @@ class Backfill(news.Collector):
                   "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
                   "methods": [], "errors": []}
 
-        policies = {}
-        policy_locks = {}
         incomplete = False
-
         roots = []
-
-        async def load_policy(url):
-            nonlocal incomplete
-            origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
-            if origin not in policies:
-                try:
-                    policy = RobotFileParser()
-                    try:
-                        result = await self.fetch(session, origin + "/robots.txt")
-                    except aiohttp.ClientResponseError as exc:
-                        if exc.status not in {404, 410}:
-                            raise
-                        result = None
-                    policy.parse(result[0].decode("utf-8", "replace").splitlines() if result else [])
-                    policies[origin] = policy
-                    spacing = policy.crawl_delay(news.USER_AGENT) or 0
-                    rate = policy.request_rate(news.USER_AGENT)
-                    if rate and rate.requests:
-                        spacing = max(spacing, rate.seconds / rate.requests)
-                    host = urlsplit(origin).hostname.removeprefix("www.")
-                    self.request_delays[host] = max(self.request_delays.get(host, 0), spacing)
-                    if result:
-                        roots.extend(robots_sitemaps(result[0]))
-                except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
-                    policies[origin] = None
-                    incomplete = True
-                    status["errors"].append({"url": origin + "/robots.txt",
-                                             "error": f"{type(exc).__name__}: {exc}"[:300]})
-            return policies[origin]
+        reported = set()
 
         async def policy_for(url):
+            nonlocal incomplete
+            policy, sitemaps, error = await self.robots(session, url)
             origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
-            # Concurrent sitemap/article work shares a single robots request.
-            async with policy_locks.setdefault(origin, asyncio.Lock()):
-                return await load_policy(url)
+            if origin not in reported:  # report each origin once per publisher
+                reported.add(origin)
+                roots.extend(sitemaps)
+                if error:
+                    # A robots failure blocks that origin, rather than silently allowing it.
+                    incomplete = True
+                    status["errors"].append({"url": origin + "/robots.txt", "error": error})
+            return policy
 
         async def get(url, required=True, archive=False):
             nonlocal incomplete

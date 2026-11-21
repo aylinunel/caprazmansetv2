@@ -18,6 +18,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.robotparser import RobotFileParser
 
 import aiohttp
 from lxml import etree
@@ -27,6 +28,7 @@ from extract import clean, date, document, plain
 
 LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
+ROBOTS_TTL = 86400  # long polling runs re-read robots.txt once a day
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
 # Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
@@ -294,6 +296,8 @@ class Collector:
         self.site_slots = {}
         self.site_concurrency = getattr(args, "per_site_concurrency", 2)
         self.last_request = {}
+        self.request_delays = {}
+        self.robots_cache, self.robots_locks = {}, {}
 
     def seen(self, source: str, url: str) -> bool:
         return self.db.execute("SELECT 1 FROM articles WHERE source=? AND url=?", (source, url)).fetchone() is not None
@@ -311,6 +315,38 @@ class Collector:
             return True
         return False
 
+    async def robots(self, session, url):
+        """(policy, advertised sitemaps, error) for the URL's origin. The policy is None when
+        robots.txt cannot be read; callers treat that origin as blocked."""
+        parts = urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        # Concurrent requests to one origin share a single robots request.
+        async with self.robots_locks.setdefault(origin, asyncio.Lock()):
+            cached = self.robots_cache.get(origin)
+            if cached and cached[0] > time.monotonic():
+                return cached[1:]
+            policy, sitemaps, error = RobotFileParser(), [], None
+            try:
+                try:
+                    result = await self.fetch(session, origin + "/robots.txt")
+                except aiohttp.ClientResponseError as exc:
+                    if exc.status not in {404, 410}:
+                        raise
+                    result = None  # no robots file: everything is allowed
+                lines = result[0].decode("utf-8", "replace") if result else ""
+                policy.parse(lines.splitlines())
+                spacing = policy.crawl_delay(USER_AGENT) or 0
+                rate = policy.request_rate(USER_AGENT)
+                if rate and rate.requests:
+                    spacing = max(spacing, rate.seconds / rate.requests)
+                host = parts.hostname.removeprefix("www.")
+                self.request_delays[host] = max(self.request_delays.get(host, 0), spacing)
+                sitemaps = re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", lines)
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+                policy, error = None, f"{type(exc).__name__}: {exc}"[:300]
+            self.robots_cache[origin] = (time.monotonic() + ROBOTS_TTL, policy, sitemaps, error)
+            return policy, sitemaps, error
+
     async def fetch(self, session, url, cache=False):
         url = canonical(url)
         host = urlsplit(url).hostname.removeprefix("www.")
@@ -326,42 +362,43 @@ class Collector:
         for attempt in range(2):
             retry_wait = None
             try:
-                async with slots, self.http_gate:
+                async with slots:
                     async with gate:
-                        delay = max(self.args.delay, getattr(self, "request_delays", {}).get(host, 0))
+                        delay = max(self.args.delay, self.request_delays.get(host, 0))
                         await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
                         self.last_request[host] = time.monotonic()
-                    # Pacing locks protect request starts, not entire response downloads.
-                    # Retries release both connection slots before their backoff.
-                    slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
-                    extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
-                    async with session.get(url, headers=headers, **extra) as response:
-                        if response.status == 304 and previous:
-                            return previous[0], previous[3]
-                        if response.status in {429, 500, 502, 503, 504} and attempt == 0:
-                            retry = response.headers.get("Retry-After", "1")
-                            retry_wait = min(float(retry) if retry.isdigit() else 1, 15)
-                        else:
-                            response.raise_for_status()
-                            chunks, size = [], 0
-                            async for chunk in response.content.iter_chunked(65536):
-                                size += len(chunk)
-                                if size > getattr(self, "max_bytes", MAX_BYTES):
-                                    raise ValueError("Response exceeds configured byte limit")
-                                chunks.append(chunk)
-                            body, final_url = b"".join(chunks), canonical(str(response.url))
-                            if not same_site(final_url, url):
-                                raise ValueError(f"Cross-publisher redirect: {final_url}")
-                            if cache:
-                                old = self.cache.pop(url, None)
-                                self.cache_size -= len(old[0]) if old else 0
-                                if self.cache_limit and len(body) <= self.cache_limit:
-                                    self.cache[url] = (body, response.headers.get("ETag"),
-                                                       response.headers.get("Last-Modified"), final_url)
-                                    self.cache_size += len(body)
-                                while self.cache_size > self.cache_limit:
-                                    self.cache_size -= len(self.cache.popitem(last=False)[1][0])
-                            return body, final_url
+                    # Pacing waits happen before taking a global slot, so sleeping requests never
+                    # block other publishers. Retries release both slots before their backoff.
+                    async with self.http_gate:
+                        slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
+                        extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
+                        async with session.get(url, headers=headers, **extra) as response:
+                            if response.status == 304 and previous:
+                                return previous[0], previous[3]
+                            if response.status in {429, 500, 502, 503, 504} and attempt == 0:
+                                retry = response.headers.get("Retry-After", "1")
+                                retry_wait = min(float(retry) if retry.isdigit() else 1, 15)
+                            else:
+                                response.raise_for_status()
+                                chunks, size = [], 0
+                                async for chunk in response.content.iter_chunked(65536):
+                                    size += len(chunk)
+                                    if size > getattr(self, "max_bytes", MAX_BYTES):
+                                        raise ValueError("Response exceeds configured byte limit")
+                                    chunks.append(chunk)
+                                body, final_url = b"".join(chunks), canonical(str(response.url))
+                                if not same_site(final_url, url):
+                                    raise ValueError(f"Cross-publisher redirect: {final_url}")
+                                if cache:
+                                    old = self.cache.pop(url, None)
+                                    self.cache_size -= len(old[0]) if old else 0
+                                    if self.cache_limit and len(body) <= self.cache_limit:
+                                        self.cache[url] = (body, response.headers.get("ETag"),
+                                                           response.headers.get("Last-Modified"), final_url)
+                                        self.cache_size += len(body)
+                                    while self.cache_size > self.cache_limit:
+                                        self.cache_size -= len(self.cache.popitem(last=False)[1][0])
+                                return body, final_url
             except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
                 if attempt:
                     raise
@@ -380,6 +417,10 @@ class Collector:
         async def get(url, cache=True):
             if cache and self.endpoint_cooldowns.get(url, 0) > time.monotonic():
                 status["errors"].append({"url": url, "error": "Unavailable feed endpoint cooling down for five minutes"})
+                return None
+            policy, _, error = await self.robots(session, url)
+            if policy is None or not policy.can_fetch(USER_AGENT, url):
+                status["errors"].append({"url": url, "error": error or "Disallowed by robots.txt"})
                 return None
             try:
                 return await self.fetch(session, url, cache)

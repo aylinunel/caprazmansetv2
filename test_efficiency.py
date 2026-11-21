@@ -114,9 +114,38 @@ class EfficiencyTests(unittest.IsolatedAsyncioTestCase):
             retry.cancel()
             await asyncio.gather(retry, return_exceptions=True)
 
+    async def test_paced_request_does_not_hold_a_global_slot(self):
+        self.args.concurrency, self.args.delay = 1, 0.3
+        collector = self.collector()
+        class Session:
+            def get(self, url, headers):
+                return Response(url)
+        await collector.fetch(Session(), 'https://example.com/one')
+        paced = asyncio.create_task(collector.fetch(Session(), 'https://example.com/two'))
+        await asyncio.sleep(0)  # let the paced request start waiting first
+        # The only global slot stays free while example.com waits out its spacing.
+        await asyncio.wait_for(collector.fetch(Session(), 'https://other.com/fast'), 0.2)
+        await paced
+
+    async def test_live_collector_obeys_robots(self):
+        collector, hits = self.collector(), []
+        async def fetch(session, url, cache=False):
+            hits.append(url)
+            if url.endswith('/robots.txt'):
+                return b'User-agent: *\nDisallow: /rss\n', url
+            return RSS, url
+        source = dict(SOURCE, feeds=['https://example.com/rss'])
+        with patch.object(collector, 'fetch', fetch), contextlib.redirect_stdout(io.StringIO()):
+            status = await collector.collect(None, source)
+        self.assertNotIn('https://example.com/rss', hits)
+        self.assertEqual(hits.count('https://example.com/robots.txt'), 1)
+        self.assertIn({'url': 'https://example.com/rss', 'error': 'Disallowed by robots.txt'}, status['errors'])
+
     async def test_feed_sample_skips_category_requests_and_all_feeds_opt_in(self):
         collector, hits = self.collector(), []
         async def fetch(session, url, cache=False):
+            if url.endswith('/robots.txt'):
+                return b'', url
             hits.append(url)
             return RSS, url
         source = dict(SOURCE, feeds=['https://example.com/rss', 'https://example.com/category'])

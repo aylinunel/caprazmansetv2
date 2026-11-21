@@ -30,9 +30,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
-        continue-on-error: true
-        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - name: Restore the previous run's database
         uses: actions/cache/restore@v4
         with:
@@ -46,8 +43,11 @@ jobs:
           echo "START=$START" >> "$GITHUB_ENV"; echo "END=$END" >> "$GITHUB_ENV"
           mkdir -p part
           echo "SINCE=$(date -u +%FT%T)" >> "$GITHUB_ENV"
+          code=0
           python backfill.py --from "$START" --to "$END" --site-timeout 900 \
-            --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
+            --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || code=$?
+          # 0 = done, 3 = some publishers partial; anything else is a crash or bad input.
+          [ "$code" = 0 ] || [ "$code" = 3 ]
       - name: Commit compact export to backfill-data
         shell: bash
         run: |

@@ -62,9 +62,6 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
-        continue-on-error: true
-        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - run: python -m unittest -v
   backfill:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'full'
@@ -78,9 +75,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
-        continue-on-error: true
-        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - name: Restore previous checkpoint
         if: inputs.resume_run != ''
         uses: actions/download-artifact@v4
@@ -152,9 +146,6 @@ jobs:
           python-version: '3.12'
           cache: pip
       - run: python -m pip install -r requirements.txt
-      - name: Build optional C++ text accelerator (Python fallback is used if this fails)
-        continue-on-error: true
-        run: python -m pip install pybind11 setuptools && python setup_native.py build_ext --inplace
       - name: Restore earlier results
         if: inputs.resume_run != ''
         continue-on-error: true
@@ -179,11 +170,29 @@ jobs:
           days=$(( ( $(date -d "$END" +%s) - $(date -d "$START" +%s) ) / 86400 + 1 ))
           sections=(--news-only)
           if [ "$ALL_SECTIONS" = "true" ]; then sections=(); fi
+          code=0
           python backfill.py --from "$START" --to "$END" --only "$GROUP" "${sections[@]}" --wayback --max-sitemaps 400 \
             --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
             --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
-            --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || true
+            --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || code=$?
           echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
+          # A resumed database holds every publisher: keep only this group's rows so each
+          # job uploads its own share instead of another full copy.
+          if [ -f part/backfill.sqlite3 ]; then
+            python - "$GROUP" <<'PY'
+          import sqlite3, sys
+          slugs = sys.argv[1].split(",")
+          marks = ",".join("?" * len(slugs))
+          db = sqlite3.connect("part/backfill.sqlite3")
+          for table in ("articles", "backfill_checked"):
+              db.execute(f"DELETE FROM {table} WHERE source NOT IN ({marks})", slugs)
+          db.commit()
+          db.execute("VACUUM")
+          db.close()
+          PY
+          fi
+          # 0 = done, 3 = some publishers partial; anything else is a crash or bad input.
+          [ "$code" = 0 ] || [ "$code" = 3 ]
       - name: Commit compact export to backfill-data
         if: always() && inputs.to_branch
         env:
