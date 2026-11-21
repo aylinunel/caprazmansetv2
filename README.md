@@ -92,7 +92,7 @@ For a continuation, enter the previous workflow run ID in **resume_run**, using 
 
 Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. Child sitemaps whose own `lastmod` is more than `--lastmod-slack` days (default 3) before the window, and whose URL names no date, are skipped (a file last changed before the window cannot list a story published in it); the count is reported as `sitemaps_pruned`. If every child of an index looks stale, all are visited. `--no-prune-sitemaps` turns this off. A story's own `lastmod` (an edit date) never excludes it. Quota runs (`--per-day`) fetch story pages with the per-site concurrency, reserving a day's slot before each request, so filled days are not overfetched.
 
-Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin for the run; HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
+Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin; it is asked again after five minutes, and a readable file is re-read once a day. HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
 
 ## Output
 

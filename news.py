@@ -31,6 +31,7 @@ from extract import clean, date, document, plain
 LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
 ROBOTS_TTL = 86400  # long polling runs re-read robots.txt once a day
+ROBOTS_RETRY = 300  # an unreadable robots.txt blocks its origin only until this retry
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
 # Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
@@ -320,7 +321,7 @@ class Collector:
         self.site_gates = {}
         self.site_slots = {}
         self.site_concurrency = getattr(args, "per_site_concurrency", 2)
-        self.last_request = {}
+        self.last_request, self.last_start = {}, {}
         self.request_delays = {}
         self.robots_cache, self.robots_locks = {}, {}
 
@@ -369,7 +370,8 @@ class Collector:
                 sitemaps = re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", lines)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
                 policy, error = None, f"{type(exc).__name__}: {exc}"[:300]
-            self.robots_cache[origin] = (time.monotonic() + ROBOTS_TTL, policy, sitemaps, error)
+            ttl = ROBOTS_TTL if policy is not None else ROBOTS_RETRY
+            self.robots_cache[origin] = (time.monotonic() + ttl, policy, sitemaps, error)
             return policy, sitemaps, error
 
     async def fetch(self, session, url, cache=False):
@@ -395,6 +397,10 @@ class Collector:
                     # Pacing waits happen before taking a global slot, so sleeping requests never
                     # block other publishers. Retries release both slots before their backoff.
                     async with self.http_gate:
+                        async with gate:
+                            # Requests queued for a busy slot must still start --delay apart.
+                            await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_start.get(host, 0))))
+                            self.last_start[host] = time.monotonic()
                         slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
                         extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
                         async with session.get(url, headers=headers, **extra) as response:

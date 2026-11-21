@@ -127,6 +127,37 @@ class EfficiencyTests(unittest.IsolatedAsyncioTestCase):
         await asyncio.wait_for(collector.fetch(Session(), 'https://other.com/fast'), 0.2)
         await paced
 
+    async def test_same_publisher_starts_stay_spaced_when_slots_are_busy(self):
+        self.args.concurrency, self.args.delay = 1, 0.3
+        collector, starts, release = self.collector(), {}, asyncio.Event()
+        class Session:
+            def get(self, url, headers):
+                starts[url] = time.monotonic()
+                return Response(url, wait=release.wait if 'other' in url else None)
+        blocker = asyncio.create_task(collector.fetch(Session(), 'https://other.com/slow'))
+        await asyncio.sleep(0.01)  # the only global slot is now busy
+        both = [asyncio.create_task(collector.fetch(Session(), f'https://example.com/{n}')) for n in 'ab']
+        await asyncio.sleep(0.8)  # both finish pacing while they wait for the slot
+        release.set()
+        await asyncio.gather(blocker, *both)
+        self.assertGreaterEqual(abs(starts['https://example.com/b'] - starts['https://example.com/a']), 0.29)
+
+    async def test_failed_robots_read_is_retried_after_a_short_wait(self):
+        collector, calls = self.collector(), []
+        async def fetch(session, url, cache=False):
+            calls.append(url)
+            if len(calls) == 1:
+                raise asyncio.TimeoutError()
+            return b'', url
+        url = 'https://example.com/rss'
+        with patch.object(collector, 'fetch', fetch), patch('news.ROBOTS_RETRY', 0.05, create=True):
+            self.assertIsNone((await collector.robots(None, url))[0])
+            self.assertIsNone((await collector.robots(None, url))[0])  # cached briefly: no hammering
+            await asyncio.sleep(0.06)
+            self.assertIsNotNone((await collector.robots(None, url))[0])  # retried and allowed
+            await collector.robots(None, url)
+        self.assertEqual(len(calls), 2)  # a readable robots.txt stays cached
+
     async def test_live_collector_obeys_robots(self):
         collector, hits = self.collector(), []
         async def fetch(session, url, cache=False):
