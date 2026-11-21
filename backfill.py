@@ -20,7 +20,7 @@ import logging
 import re
 import sys
 import time
-from datetime import date as Date, datetime, timedelta, timezone
+from datetime import date as Date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode, urljoin, urlsplit, urlunsplit
 
@@ -32,7 +32,7 @@ from extract import MONTHS_TR
 from news import parse_sitemap
 
 LOG = logging.getLogger("backfill")
-TURKEY_TIME = timezone(timedelta(hours=3))
+TURKEY_TIME = news.TURKEY_TIME
 T24_LISTING_PAGES = 10
 RECENT_LISTING_LINKS = 60
 # Internet Archive fallback for publishers that refuse our client or expose no archive.

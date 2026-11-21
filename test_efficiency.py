@@ -215,6 +215,28 @@ class EfficiencyTests(unittest.IsolatedAsyncioTestCase):
             await collector.collect(None, source)
             self.assertFalse(any('/rss' in url or '/feed' in url for url in hits))
 
+    async def test_homepage_route_skips_undated_pages(self):
+        self.args.limit = 5  # both pages must be read, not just the first to finish
+        collector = self.collector()
+        home = b'''<a href="/puan-durumu-ve-fikstur-sayfasi-uzun">Lig puan durumu ve fikstur sayfasi</a>
+          <a href="/good-page-with-a-long-enough-name">A valid article with enough text</a>'''
+        undated = b'<meta property="og:type" content="article"><title>Puan Durumu</title><h1>Puan Durumu</h1>'
+        async def fetch(session, url, cache=False):
+            if url == SOURCE['url']:
+                return home, url
+            if '/puan-durumu-' in url:
+                return undated, url
+            if '/good-page-' in url:
+                return page('Good', '2026-09-02'), url
+            if url.endswith('/robots.txt'):
+                return b'', url
+            raise news.aiohttp.ClientConnectionError('not found')
+        output = io.StringIO()
+        with patch.object(collector, 'fetch', fetch), contextlib.redirect_stdout(output):
+            status = await collector.collect(None, dict(SOURCE))
+        self.assertEqual([json.loads(line)['title'] for line in output.getvalue().splitlines()], ['Good'])
+        self.assertEqual(status['found'], 1)
+
     async def test_cache_limit_and_conditional_body_reuse(self):
         collector = self.collector()
         collector.cache_limit = 6

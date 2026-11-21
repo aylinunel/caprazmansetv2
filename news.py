@@ -17,7 +17,7 @@ import unicodedata
 from collections import OrderedDict
 from contextlib import aclosing
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.robotparser import RobotFileParser
@@ -33,6 +33,7 @@ MAX_BYTES = 5 * 1024 * 1024
 ROBOTS_TTL = 86400  # long polling runs re-read robots.txt once a day
 ROBOTS_RETRY = 300  # an unreadable robots.txt blocks its origin only until this retry
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
+TURKEY_TIME = timezone(timedelta(hours=3))
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
 # Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
 TRACKING = {"fbclid", "gclid", "dclid", "gbraid", "wbraid", "yclid", "msclkid", "mc_cid", "mc_eid", "igshid",
@@ -205,8 +206,12 @@ def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
         images = item.xpath('./*[local-name()="content" or local-name()="thumbnail"][@url]/@url | '
                             './*[local-name()="enclosure"][starts-with(@type,"image")]/@url | '
                             './*[local-name()="image"]/text()')
-        articles.append(Article(source["slug"], source["name"], url, title,
-                                date(field("pubDate", "published", "date", "updated")),
+        stamp = field("pubDate", "published", "date", "updated")
+        published = date(stamp)
+        if published and source.get("feed_gmt_is_local") and re.search(r"(?:GMT|UTC|Z|[+-]00:?00)$", stamp):
+            # The publisher writes Türkiye time but labels it GMT (registry flag).
+            published = datetime.fromisoformat(published).replace(tzinfo=TURKEY_TIME).astimezone(timezone.utc).isoformat()
+        articles.append(Article(source["slug"], source["name"], url, title, published,
                                 plain(field("description", "summary")), content,
                                 authors=extract.filter_authors(authors, source["name"]),
                                 keywords=list(dict.fromkeys(k for k in keywords if k)),
@@ -508,7 +513,8 @@ class Collector:
                     unseen.append(url)
             async with aclosing(bounded_map(read_article, unseen, self.site_concurrency)) as results:
                 async for article in results:
-                    if article:
+                    # Undated pages on the homepage route are service pages (league tables, live streams).
+                    if article and article.published_at:
                         status["found"] += 1
                         status["new"] += self.save(article)
                     if status["new"] >= self.args.limit:

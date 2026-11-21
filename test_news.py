@@ -76,6 +76,16 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
+class FeedTimeZoneTests(unittest.TestCase):
+    def test_feed_that_labels_turkiye_time_as_gmt(self):
+        rss = RSS.replace(b"Mon, 12 Oct 2026 12:00:00 +0300", b"Mon, 12 Oct 2026 12:00:00 GMT")
+        self.assertEqual(news.parse_feed(rss, SOURCE, SOURCE["url"])[0].published_at, "2026-10-12T12:00:00+00:00")
+        local = dict(SOURCE, feed_gmt_is_local=True)
+        self.assertEqual(news.parse_feed(rss, local, SOURCE["url"])[0].published_at, "2026-10-12T09:00:00+00:00")
+        # A real offset is never shifted.
+        self.assertEqual(news.parse_feed(RSS, local, SOURCE["url"])[0].published_at, "2026-10-12T09:00:00+00:00")
+
+
 class PollingTests(unittest.IsolatedAsyncioTestCase):
     async def test_slow_feed_preserves_already_fetched_stories(self):
         with tempfile.TemporaryDirectory() as directory:

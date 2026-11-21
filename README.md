@@ -194,6 +194,8 @@ The included `live_source_status.json` is a dated verification report, not a run
 publishers (Hürriyet, Milliyet, CNN Türk) are collected with their ledes. Feeds hold only recent
 items: those publishers can be covered from the day collection starts, not backfilled.
 
+`feed_gmt_is_local: true` marks a publisher whose feed writes Türkiye time but labels it GMT (CNN Türk, checked 21 Nov 2026); its feed times are read as UTC+3. Feed times with a real offset are never shifted.
+
 - **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 72),
   `per_job` `1`, `to_branch` on, `all_sections` on.
 - **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
