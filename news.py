@@ -240,9 +240,8 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
     doc = document(body)
     urls = []
     for node in doc.xpath('//a[@href]'):
-        label = clean(node.text_content()) or clean(node.get("title"))
-        if not label:
-            label = clean(" ".join(node.xpath('.//img/@alt')))
+        label = (clean(node.text_content()) or clean(node.get("title"))
+                 or clean(" ".join(node.xpath('.//img/@alt'))))
         article_link = bool(node.xpath('.//h1 | .//h2 | .//h3 | .//img'))
         if len(label) < 10 or (len(label) < 25 and not article_link):
             continue
@@ -271,9 +270,7 @@ def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
             raise ValueError("Decompressed sitemap exceeds 40 MiB")
     root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
                                                   huge_tree=True))
-    if root is None:
-        return "", []
-    kind = etree.QName(root).localname
+    kind = etree.QName(root).localname if root is not None else ""
     if kind not in {"sitemapindex", "urlset"}:
         return "", []
     tag = "sitemap" if kind == "sitemapindex" else "url"
@@ -458,7 +455,6 @@ class Collector:
                     self.endpoint_cooldowns[url] = time.monotonic() + 300
                 return None
         async def feeds(urls):
-            items = []
             async def read(url):
                 result = await get(url)
                 if result:
@@ -473,10 +469,10 @@ class Collector:
                 return []
             urls = list(dict.fromkeys(urls))
             if not urls:
-                return items
+                return []
             # The first configured feed is normally the publisher's general feed.
             # Avoid downloading every category when it already fills the sample.
-            items.extend(await read(urls[0]))
+            items = await read(urls[0])
             def enough():
                 return not getattr(self.args, "all_feeds", False) and len({a.url for a in items}) >= self.args.limit
             if enough():
@@ -531,7 +527,6 @@ class Collector:
         try:
             async with asyncio.timeout(self.args.site_timeout):
                 articles = await feeds(source["feeds"])
-                homepage = None
                 if not articles:
                     homepage = await get(source["url"])
                     discovered = discover_feeds(*homepage) if homepage else []
@@ -557,9 +552,8 @@ class Collector:
                                 break
                 if articles:
                     status["methods"].append("rss")
-                    unique = {a.url: a for a in articles}
-                    articles = list(unique.values())
-                    articles.sort(key=lambda a: a.published_at or "", reverse=True)
+                    articles = sorted({a.url: a for a in articles}.values(),
+                                      key=lambda a: a.published_at or "", reverse=True)
                     status["found"] = len(articles)
                     unseen = [a for a in articles[:self.args.limit] if not self.seen(a.source, a.url)]
                     async def enrich(article):

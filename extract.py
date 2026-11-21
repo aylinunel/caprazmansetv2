@@ -414,8 +414,7 @@ def extract(body: bytes, url: str, publisher: str = "") -> dict | None:
         visible = doc.xpath('//*[self::time or contains(@class,"date") or contains(@class,"tarih") or '
                             'contains(@class,"time")][string-length(normalize-space()) < 80]')
         publication = next((t for n in visible[:10] if (t := clean(n.text_content())) and turkish_date(t)), None)
-    published_at = date(publication) if isinstance(publication, str) else None
-    published_at = published_at or url_date(url)
+    published_at = (date(publication) if isinstance(publication, str) else None) or url_date(url)
     modified = news.get("dateModified") if isinstance(news.get("dateModified"), str) else None
     modified = modified or next((meta[k] for k in MODIFIED_META if meta.get(k)), None)
 

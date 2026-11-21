@@ -132,11 +132,6 @@ class Backfill(news.Collector):
             source TEXT, url TEXT, start TEXT, end TEXT,
             PRIMARY KEY(source, url, start, end))""")
 
-    def checked(self, source, url):
-        return self.db.execute(
-            "SELECT 1 FROM backfill_checked WHERE source=? AND url=? AND start=? AND end=?",
-            (source, url, str(self.start), str(self.end))).fetchone() is not None
-
     def mark_checked(self, source, url):
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO backfill_checked VALUES (?, ?, ?, ?)",
@@ -278,14 +273,12 @@ class Backfill(news.Collector):
                     return None
                 if not policy.can_fetch(news.USER_AGENT, url):
                     status["skipped_robots"] += 1
-                    if required:
-                        incomplete = True
+                    incomplete |= required
                     return None
                 return await self.fetch(session, url)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
-                if required:
-                    incomplete = True
+                incomplete |= required
                 return None
 
         try:
@@ -394,15 +387,11 @@ class Backfill(news.Collector):
                         entry["summary"] = entry.get("summary") or item.summary  # sitemaps carry no lede
                 def filter_sections(entries):
                     # A source registered under a path (bbc.com/turkce) shares its host with other editions.
-                    root = urlsplit(source["url"]).path.rstrip("/")
-                    if root:
-                        kept = {url: entry for url, entry in entries.items()
-                                if (urlsplit(url).path + "/").startswith(root + "/")}
-                        status["section_skipped"] += len(entries) - len(kept)
-                        entries = kept
-                    if not getattr(self.args, "news_only", False):
-                        return entries
-                    kept = {url: entry for url, entry in entries.items() if not NON_NEWS_PATH.search(urlsplit(url).path)}
+                    root = urlsplit(source["url"]).path.rstrip("/") + "/"
+                    news_only = getattr(self.args, "news_only", False)
+                    kept = {url: entry for url, entry in entries.items()
+                            if (urlsplit(url).path + "/").startswith(root)
+                            and not (news_only and NON_NEWS_PATH.search(urlsplit(url).path))}
                     status["section_skipped"] += len(entries) - len(kept)
                     return kept
 
@@ -416,8 +405,8 @@ class Backfill(news.Collector):
                 # Last resort. Unreadable robots.txt (None) does not stop it: only the archive is asked.
                 # Days the publisher's own routes barely cover (rolling sitemaps and feeds hold recent items only).
                 dated = Counter(parse_day(e["published"]) or parse_day(e["lastmod"]) for e in candidates.values())
-                thin = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
-                thin = [d for d in thin if dated[d] < WAYBACK_BELOW]
+                days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
+                thin = [d for d in days if dated[d] < WAYBACK_BELOW]
                 if len(candidates) >= WAYBACK_BELOW and set(dated) == {None}:
                     thin = []  # undated sitemaps: coverage per day is unknown, trust the publisher's own list
                 if getattr(self.args, "wayback", False) and thin and (
@@ -427,7 +416,6 @@ class Backfill(news.Collector):
                     candidates = {**archived, **candidates}
                 status["candidates"] = len(candidates)
                 per_day = getattr(self.args, "per_day", 0) or 0
-                days = [self.start + timedelta(days=i) for i in range((self.end - self.start).days + 1)]
                 counts = dict.fromkeys(days, 0)
                 if per_day:
                     for (stamp,) in self.db.execute("SELECT published_at FROM articles WHERE source=?", (source["slug"],)):
@@ -470,16 +458,13 @@ class Backfill(news.Collector):
                 pending = dict.fromkeys(days, 0)
                 full_days = 0
 
-                def day_full(day):
-                    return counts[day] + pending[day] >= per_day
-
                 async def check_page(item):
                     url, entry = item
                     if per_day:
                         if full_days == len(days):
                             return
                         day = hints[url][1]
-                        if day is not None and url not in saved and day_full(day):
+                        if day is not None and url not in saved and counts[day] + pending[day] >= per_day:
                             return
                         if day is not None and url not in saved and url not in checked:
                             pending[day] += 1
@@ -532,11 +517,7 @@ class Backfill(news.Collector):
                             status["unparsed"] += 1
                             self.mark_checked(source["slug"], url)
                             return
-                    if not article:
-                        status["unparsed"] += 1
-                        incomplete = True
-                        return
-                    article_day = parse_day(article.published_at)
+                    article_day = parse_day(article.published_at) if article else None
                     if not article_day:
                         status["unparsed"] += 1
                         incomplete = True
