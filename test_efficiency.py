@@ -114,9 +114,69 @@ class EfficiencyTests(unittest.IsolatedAsyncioTestCase):
             retry.cancel()
             await asyncio.gather(retry, return_exceptions=True)
 
+    async def test_paced_request_does_not_hold_a_global_slot(self):
+        self.args.concurrency, self.args.delay = 1, 0.3
+        collector = self.collector()
+        class Session:
+            def get(self, url, headers):
+                return Response(url)
+        await collector.fetch(Session(), 'https://example.com/one')
+        paced = asyncio.create_task(collector.fetch(Session(), 'https://example.com/two'))
+        await asyncio.sleep(0)  # let the paced request start waiting first
+        # The only global slot stays free while example.com waits out its spacing.
+        await asyncio.wait_for(collector.fetch(Session(), 'https://other.com/fast'), 0.2)
+        await paced
+
+    async def test_same_publisher_starts_stay_spaced_when_slots_are_busy(self):
+        self.args.concurrency, self.args.delay = 1, 0.3
+        collector, starts, release = self.collector(), {}, asyncio.Event()
+        class Session:
+            def get(self, url, headers):
+                starts[url] = time.monotonic()
+                return Response(url, wait=release.wait if 'other' in url else None)
+        blocker = asyncio.create_task(collector.fetch(Session(), 'https://other.com/slow'))
+        await asyncio.sleep(0.01)  # the only global slot is now busy
+        both = [asyncio.create_task(collector.fetch(Session(), f'https://example.com/{n}')) for n in 'ab']
+        await asyncio.sleep(0.8)  # both finish pacing while they wait for the slot
+        release.set()
+        await asyncio.gather(blocker, *both)
+        self.assertGreaterEqual(abs(starts['https://example.com/b'] - starts['https://example.com/a']), 0.29)
+
+    async def test_failed_robots_read_is_retried_after_a_short_wait(self):
+        collector, calls = self.collector(), []
+        async def fetch(session, url, cache=False):
+            calls.append(url)
+            if len(calls) == 1:
+                raise asyncio.TimeoutError()
+            return b'', url
+        url = 'https://example.com/rss'
+        with patch.object(collector, 'fetch', fetch), patch('news.ROBOTS_RETRY', 0.05, create=True):
+            self.assertIsNone((await collector.robots(None, url))[0])
+            self.assertIsNone((await collector.robots(None, url))[0])  # cached briefly: no hammering
+            await asyncio.sleep(0.06)
+            self.assertIsNotNone((await collector.robots(None, url))[0])  # retried and allowed
+            await collector.robots(None, url)
+        self.assertEqual(len(calls), 2)  # a readable robots.txt stays cached
+
+    async def test_live_collector_obeys_robots(self):
+        collector, hits = self.collector(), []
+        async def fetch(session, url, cache=False):
+            hits.append(url)
+            if url.endswith('/robots.txt'):
+                return b'User-agent: *\nDisallow: /rss\n', url
+            return RSS, url
+        source = dict(SOURCE, feeds=['https://example.com/rss'])
+        with patch.object(collector, 'fetch', fetch), contextlib.redirect_stdout(io.StringIO()):
+            status = await collector.collect(None, source)
+        self.assertNotIn('https://example.com/rss', hits)
+        self.assertEqual(hits.count('https://example.com/robots.txt'), 1)
+        self.assertIn({'url': 'https://example.com/rss', 'error': 'Disallowed by robots.txt'}, status['errors'])
+
     async def test_feed_sample_skips_category_requests_and_all_feeds_opt_in(self):
         collector, hits = self.collector(), []
         async def fetch(session, url, cache=False):
+            if url.endswith('/robots.txt'):
+                return b'', url
             hits.append(url)
             return RSS, url
         source = dict(SOURCE, feeds=['https://example.com/rss', 'https://example.com/category'])
@@ -154,6 +214,28 @@ class EfficiencyTests(unittest.IsolatedAsyncioTestCase):
             hits.clear()
             await collector.collect(None, source)
             self.assertFalse(any('/rss' in url or '/feed' in url for url in hits))
+
+    async def test_homepage_route_skips_undated_pages(self):
+        self.args.limit = 5  # both pages must be read, not just the first to finish
+        collector = self.collector()
+        home = b'''<a href="/puan-durumu-ve-fikstur-sayfasi-uzun">Lig puan durumu ve fikstur sayfasi</a>
+          <a href="/good-page-with-a-long-enough-name">A valid article with enough text</a>'''
+        undated = b'<meta property="og:type" content="article"><title>Puan Durumu</title><h1>Puan Durumu</h1>'
+        async def fetch(session, url, cache=False):
+            if url == SOURCE['url']:
+                return home, url
+            if '/puan-durumu-' in url:
+                return undated, url
+            if '/good-page-' in url:
+                return page('Good', '2026-09-02'), url
+            if url.endswith('/robots.txt'):
+                return b'', url
+            raise news.aiohttp.ClientConnectionError('not found')
+        output = io.StringIO()
+        with patch.object(collector, 'fetch', fetch), contextlib.redirect_stdout(output):
+            status = await collector.collect(None, dict(SOURCE))
+        self.assertEqual([json.loads(line)['title'] for line in output.getvalue().splitlines()], ['Good'])
+        self.assertEqual(status['found'], 1)
 
     async def test_cache_limit_and_conditional_body_reuse(self):
         collector = self.collector()

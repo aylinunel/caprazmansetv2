@@ -1,3 +1,4 @@
+import gzip
 import asyncio
 import contextlib
 import io
@@ -54,6 +55,8 @@ class ParsingTests(unittest.TestCase):
         maps = b'''<sitemapindex><sitemap><loc>https://example.com/archive.xml</loc></sitemap>
         <sitemap><loc>https://example.com/news.xml</loc></sitemap></sitemapindex>'''
         self.assertEqual(news.sitemap_links(maps, SOURCE['url'], 5)[1][0], 'https://example.com/news.xml')
+        self.assertEqual(news.sitemap_links(gzip.compress(maps), SOURCE['url'], 5), news.sitemap_links(maps, SOURCE['url'], 5))
+        self.assertEqual(news.sitemap_links(b'\x1f\x8bbroken', SOURCE['url'], 5), ([], []))
 
     def test_urls_and_complete_registry(self):
         self.assertEqual(news.canonical('/a?q=x&utm_medium=z#frag', SOURCE['url']), 'https://example.com/a?q=x')
@@ -71,6 +74,16 @@ class ParsingTests(unittest.TestCase):
         self.assertIn('tele1', {s['slug'] for s in sources})
         self.assertIn('https://feeds.bbci.co.uk/turkce/rss.xml', by_slug['bbcturkce']['feeds'])
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
+
+
+class FeedTimeZoneTests(unittest.TestCase):
+    def test_feed_that_labels_turkiye_time_as_gmt(self):
+        rss = RSS.replace(b"Mon, 12 Oct 2026 12:00:00 +0300", b"Mon, 12 Oct 2026 12:00:00 GMT")
+        self.assertEqual(news.parse_feed(rss, SOURCE, SOURCE["url"])[0].published_at, "2026-10-12T12:00:00+00:00")
+        local = dict(SOURCE, feed_gmt_is_local=True)
+        self.assertEqual(news.parse_feed(rss, local, SOURCE["url"])[0].published_at, "2026-10-12T09:00:00+00:00")
+        # A real offset is never shifted.
+        self.assertEqual(news.parse_feed(RSS, local, SOURCE["url"])[0].published_at, "2026-10-12T09:00:00+00:00")
 
 
 class PollingTests(unittest.IsolatedAsyncioTestCase):

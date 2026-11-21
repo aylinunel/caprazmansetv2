@@ -116,7 +116,7 @@ class BackfillRun(unittest.IsolatedAsyncioTestCase):
         try:
             with tempfile.TemporaryDirectory() as d:
                 args = SimpleNamespace(db=Path(d) / "b.sqlite3", status=Path(d) / "s.json", concurrency=4, delay=0,
-                                       timeout=5, site_timeout=30, max_sitemaps=50, max_undated=4, max_pages=100,
+                                       timeout=5, site_timeout=30, max_sitemaps=50, max_pages=100,
                                        lastmod_slack=3, full_text=False, limit=100, interval=0,
                                        start=date(2026, 9, 1), end=date(2026, 10, 10))
                 # Two ports on one loopback host: compare host:port so the publishers stay separate.
@@ -187,7 +187,7 @@ class FeedsAndRegistrySitemaps(unittest.IsolatedAsyncioTestCase):
         try:
             with tempfile.TemporaryDirectory() as d:
                 args = SimpleNamespace(db=Path(d) / "b.sqlite3", status=Path(d) / "s.json", concurrency=4, delay=0,
-                                       timeout=5, site_timeout=30, max_sitemaps=50, max_undated=4, max_pages=100,
+                                       timeout=5, site_timeout=30, max_sitemaps=50, max_pages=100,
                                        lastmod_slack=3, full_text=False, limit=100, interval=0,
                                        start=date(2026, 9, 1), end=date(2026, 10, 10))
                 out = io.StringIO()

@@ -24,11 +24,6 @@ from urllib.parse import urljoin, urlsplit
 
 from lxml import etree, html
 
-try:
-    import _news_native
-except ImportError:
-    _news_native = None
-
 # newspaper4k's resources/text/stopwords-tr.txt (MIT).
 STOPWORDS_TR = frozenset("""
 acaba altmış altı ama ancak arada aslında ayrıca bana bazı belki ben benden beni benim beri beş bile
@@ -185,8 +180,6 @@ def document(body: bytes):
 
 
 def word_count(text: str) -> int:
-    if _news_native is not None:
-        return _news_native.word_count(text)
     return len(WORD.findall(text))
 
 
@@ -198,10 +191,7 @@ def link_density(node) -> float:
 
 
 def stopword_count(text: str) -> int:
-    text = lower_tr(text)
-    if _news_native is not None:
-        return _news_native.stopword_count(text, STOPWORDS_TR)
-    return sum(w in STOPWORDS_TR for w in WORD.findall(text))
+    return sum(w in STOPWORDS_TR for w in WORD.findall(lower_tr(text)))
 
 
 def strings(value) -> list[str]:
@@ -424,8 +414,7 @@ def extract(body: bytes, url: str, publisher: str = "") -> dict | None:
         visible = doc.xpath('//*[self::time or contains(@class,"date") or contains(@class,"tarih") or '
                             'contains(@class,"time")][string-length(normalize-space()) < 80]')
         publication = next((t for n in visible[:10] if (t := clean(n.text_content())) and turkish_date(t)), None)
-    published_at = date(publication) if isinstance(publication, str) else None
-    published_at = published_at or url_date(url)
+    published_at = (date(publication) if isinstance(publication, str) else None) or url_date(url)
     modified = news.get("dateModified") if isinstance(news.get("dateModified"), str) else None
     modified = modified or next((meta[k] for k in MODIFIED_META if meta.get(k)), None)
 

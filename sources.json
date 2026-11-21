@@ -4,7 +4,7 @@
     "slug": "hurriyet",
     "url": "https://www.hurriyet.com.tr",
     "feeds": [
-      "https://www.hurriyet.com.tr/rss/gundem",
+      "https://www.hurriyet.com.tr/rss/anasayfa",
       "https://www.hurriyet.com.tr/rss/egitim",
       "https://www.hurriyet.com.tr/rss/dunya",
       "https://www.hurriyet.com.tr/rss/yazarlar",
@@ -44,6 +44,7 @@
     "slug": "milliyet",
     "url": "https://www.milliyet.com.tr",
     "feeds": [
+      "https://www.milliyet.com.tr/rss/rssnew/sondakikarss.xml",
       "https://www.milliyet.com.tr/rss/rssnew/yazarlarrss.xml",
       "https://www.milliyet.com.tr/rss/rssnew/teknolojirss.xml",
       "https://www.milliyet.com.tr/rss/rssnew/dunyarss.xml",
@@ -119,6 +120,7 @@
     "slug": "birgun",
     "url": "https://www.birgun.net",
     "feeds": [
+      "https://www.birgun.net/rss/home",
       "https://www.birgun.net/rss/kategori/siyaset-8"
     ],
     "sitemaps": [
@@ -163,6 +165,7 @@
     "slug": "yenisafak",
     "url": "https://www.yenisafak.com",
     "feeds": [
+      "https://www.yenisafak.com/rss",
       "https://www.yenisafak.com/rss?xml=gundem",
       "https://www.yenisafak.com/rss?xml=dunya",
       "https://www.yenisafak.com/rss?xml=egitim",
@@ -201,7 +204,8 @@
       "https://www.cnnturk.com/feed/rss/dunya/news",
       "https://www.cnnturk.com/feed/rss/ekonomi/news",
       "https://www.cnnturk.com/feed/rss/yazarlar"
-    ]
+    ],
+    "feed_gmt_is_local": true
   },
   {
     "name": "Yeni Akit",
@@ -240,12 +244,15 @@
     "slug": "tv100",
     "url": "https://www.tv100.com",
     "feeds": [
+      "https://www.tv100.com/export/rss",
       "https://www.tv100.com/export/rss/dunya",
       "https://www.tv100.com/export/rss/ekonomia",
       "https://www.tv100.com/export/rss/siyaset",
       "https://www.tv100.com/export/rss/yazarlar",
-      "https://www.tv100.com/export/rss/egitim",
-      "https://www.tv100.com/rss"
+      "https://www.tv100.com/export/rss/egitim"
+    ],
+    "sitemaps": [
+      "https://www.tv100.com/export/newsmap"
     ]
   },
   {
@@ -548,8 +555,11 @@
     "name": "TELE1",
     "slug": "tele1",
     "url": "https://www.tele1.com.tr",
-    "feeds": [],
+    "feeds": [
+      "https://www.tele1.com.tr/rss"
+    ],
     "sitemaps": [
+      "https://www.tele1.com.tr/sitemap-news.xml",
       "https://www.tele1.com.tr/sitemap.xml"
     ]
   },

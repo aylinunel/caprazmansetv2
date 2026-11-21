@@ -90,9 +90,9 @@ For a continuation, enter the previous workflow run ID in **resume_run**, using 
 
 **Actions → Test and backfill → Run workflow** with **mode = quick** splits the publishers across parallel runners (2 per job by default), keeps at most `per_day` stories per publisher per day (default 30), spreads them evenly over the whole window, and skips sport, magazine, lifestyle and other non-news sections (`--news-only`). A final job merges every part into the same **backfill-results** artifact the full workflow produces, so either workflow can resume the other via `resume_run`. Locally: `python backfill.py --from 2026-09-01 --to 2026-10-10 --news-only --per-day 30`. `backfill_status.json` reports `days_full` and `days_empty` per publisher.
 
-Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. `--max-undated` remains accepted for compatibility and no longer restricts discovery. Child sitemaps whose own `lastmod` is more than `--lastmod-slack` days (default 3) before the window, and whose URL names no date, are skipped (a file last changed before the window cannot list a story published in it); the count is reported as `sitemaps_pruned`. If every child of an index looks stale, all are visited. `--no-prune-sitemaps` turns this off. A story's own `lastmod` (an edit date) never excludes it. Quota runs (`--per-day`) fetch story pages with the per-site concurrency, reserving a day's slot before each request, so filled days are not overfetched.
+Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. Child sitemaps whose own `lastmod` is more than `--lastmod-slack` days (default 3) before the window, and whose URL names no date, are skipped (a file last changed before the window cannot list a story published in it); the count is reported as `sitemaps_pruned`. If every child of an index looks stale, all are visited. `--no-prune-sitemaps` turns this off. A story's own `lastmod` (an edit date) never excludes it. Quota runs (`--per-day`) fetch story pages with the per-site concurrency, reserving a day's slot before each request, so filled days are not overfetched.
 
-Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin for the run; HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
+Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin; it is asked again after five minutes, and a readable file is re-read once a day. HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
 
 ## Output
 
@@ -194,29 +194,17 @@ The included `live_source_status.json` is a dated verification report, not a run
 publishers (Hürriyet, Milliyet, CNN Türk) are collected with their ledes. Feeds hold only recent
 items: those publishers can be covered from the day collection starts, not backfilled.
 
+`feed_gmt_is_local: true` marks a publisher whose feed writes Türkiye time but labels it GMT (CNN Türk, checked 21 Nov 2026); its feed times are read as UTC+3. Feed times with a real offset are never shifted.
+
 - **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 72),
   `per_job` `1`, `to_branch` on, `all_sections` on.
 - **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
   publisher every six hours and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
   the workflow is on the default branch.
 
-Publishers that refuse `robots.txt` (HTTP 403 in the audit) are not retried or worked around; the access
-request pack is the route for those.
-
-## Optional C++ acceleration
-
-`native/text.cpp` is a small pybind11 extension that counts words and Turkish stopwords during article
-extraction (about 1.6x faster page extraction; network time is unaffected). It is optional: `extract.py`
-uses it when it is built and falls back to the identical Python code otherwise.
-
-```bash
-python -m pip install pybind11 setuptools
-python setup_native.py build_ext --inplace
-python -m unittest -v test_native   # parity with the Python fallback
-python benchmark_native.py
-```
-
-The workflows build it on a best-effort basis; a failed build never fails a run.
+Publishers that refuse `robots.txt` (HTTP 403 in the audit) are never contacted beyond that request. With
+`--wayback` their stories are read from Internet Archive copies instead; without it, the access request pack is
+the route for those.
 
 ## Internet Archive fallback
 

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import gzip
 import hashlib
+import io
 import json
 import logging
 import re
@@ -15,9 +17,10 @@ import unicodedata
 from collections import OrderedDict
 from contextlib import aclosing
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.robotparser import RobotFileParser
 
 import aiohttp
 from lxml import etree
@@ -27,7 +30,10 @@ from extract import clean, date, document, plain
 
 LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
+ROBOTS_TTL = 86400  # long polling runs re-read robots.txt once a day
+ROBOTS_RETRY = 300  # an unreadable robots.txt blocks its origin only until this retry
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
+TURKEY_TIME = timezone(timedelta(hours=3))
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
 # Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
 TRACKING = {"fbclid", "gclid", "dclid", "gbraid", "wbraid", "yclid", "msclkid", "mc_cid", "mc_eid", "igshid",
@@ -200,8 +206,12 @@ def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
         images = item.xpath('./*[local-name()="content" or local-name()="thumbnail"][@url]/@url | '
                             './*[local-name()="enclosure"][starts-with(@type,"image")]/@url | '
                             './*[local-name()="image"]/text()')
-        articles.append(Article(source["slug"], source["name"], url, title,
-                                date(field("pubDate", "published", "date", "updated")),
+        stamp = field("pubDate", "published", "date", "updated")
+        published = date(stamp)
+        if published and source.get("feed_gmt_is_local") and re.search(r"(?:GMT|UTC|Z|[+-]00:?00)$", stamp):
+            # The publisher writes Türkiye time but labels it GMT (registry flag).
+            published = datetime.fromisoformat(published).replace(tzinfo=TURKEY_TIME).astimezone(timezone.utc).isoformat()
+        articles.append(Article(source["slug"], source["name"], url, title, published,
                                 plain(field("description", "summary")), content,
                                 authors=extract.filter_authors(authors, source["name"]),
                                 keywords=list(dict.fromkeys(k for k in keywords if k)),
@@ -236,9 +246,8 @@ def page_candidates(body: bytes, base: str, limit: int) -> list[str]:
     doc = document(body)
     urls = []
     for node in doc.xpath('//a[@href]'):
-        label = clean(node.text_content()) or clean(node.get("title"))
-        if not label:
-            label = clean(" ".join(node.xpath('.//img/@alt')))
+        label = (clean(node.text_content()) or clean(node.get("title"))
+                 or clean(" ".join(node.xpath('.//img/@alt'))))
         article_link = bool(node.xpath('.//h1 | .//h2 | .//h3 | .//img'))
         if len(label) < 10 or (len(label) < 25 and not article_link):
             continue
@@ -258,19 +267,43 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
     return Article(source["slug"], source["name"], url, method="html", **fields)
 
 
-def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
-    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True))
-    if root is None:
-        return [], []
-    urls = []
-    for loc in root.xpath('//*[local-name()="loc"]/text()'):
+def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
+    """Return ("index"|"urlset"|"", entries) with loc, lastmod and Google News fields."""
+    if body.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
+            body = stream.read(40 * 1024 * 1024 + 1)
+        if len(body) > 40 * 1024 * 1024:
+            raise ValueError("Decompressed sitemap exceeds 40 MiB")
+    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
+                                                  huge_tree=True))
+    kind = etree.QName(root).localname if root is not None else ""
+    if kind not in {"sitemapindex", "urlset"}:
+        return "", []
+    tag = "sitemap" if kind == "sitemapindex" else "url"
+    entries = []
+    for node in root.xpath(f'./*[local-name()="{tag}"]'):
+        def text(xpath):
+            found = node.xpath(xpath)
+            return clean("".join(found[0].itertext())) if found else ""
         try:
-            url = canonical(loc, base)
-            if same_site(url, base):
-                urls.append(url)
+            loc = canonical(text('./*[local-name()="loc"]'), base)
         except ValueError:
-            pass
-    if etree.QName(root).localname == "sitemapindex":
+            continue
+        if not same_site(loc, base):
+            continue
+        entries.append({"loc": loc, "lastmod": text('./*[local-name()="lastmod"]'),
+                        "title": text('.//*[local-name()="news"]/*[local-name()="title"]'),
+                        "published": text('.//*[local-name()="news"]/*[local-name()="publication_date"]')})
+    return ("index" if kind == "sitemapindex" else "urlset"), entries
+
+
+def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
+    try:
+        kind, entries = parse_sitemap(body, base)
+    except (OSError, EOFError, ValueError):  # corrupt or oversized .gz archive: skip this map
+        return [], []
+    urls = [entry["loc"] for entry in entries]
+    if kind == "index":
         # Prefer news maps; avoid recursively walking historical archives.
         return [], sorted(urls, key=lambda u: "news" not in u.lower())[:2]
     return urls[:limit], []
@@ -293,7 +326,9 @@ class Collector:
         self.site_gates = {}
         self.site_slots = {}
         self.site_concurrency = getattr(args, "per_site_concurrency", 2)
-        self.last_request = {}
+        self.last_request, self.last_start = {}, {}
+        self.request_delays = {}
+        self.robots_cache, self.robots_locks = {}, {}
 
     def seen(self, source: str, url: str) -> bool:
         return self.db.execute("SELECT 1 FROM articles WHERE source=? AND url=?", (source, url)).fetchone() is not None
@@ -311,6 +346,39 @@ class Collector:
             return True
         return False
 
+    async def robots(self, session, url):
+        """(policy, advertised sitemaps, error) for the URL's origin. The policy is None when
+        robots.txt cannot be read; callers treat that origin as blocked."""
+        parts = urlsplit(url)
+        origin = f"{parts.scheme}://{parts.netloc}"
+        # Concurrent requests to one origin share a single robots request.
+        async with self.robots_locks.setdefault(origin, asyncio.Lock()):
+            cached = self.robots_cache.get(origin)
+            if cached and cached[0] > time.monotonic():
+                return cached[1:]
+            policy, sitemaps, error = RobotFileParser(), [], None
+            try:
+                try:
+                    result = await self.fetch(session, origin + "/robots.txt")
+                except aiohttp.ClientResponseError as exc:
+                    if exc.status not in {404, 410}:
+                        raise
+                    result = None  # no robots file: everything is allowed
+                lines = result[0].decode("utf-8", "replace") if result else ""
+                policy.parse(lines.splitlines())
+                spacing = policy.crawl_delay(USER_AGENT) or 0
+                rate = policy.request_rate(USER_AGENT)
+                if rate and rate.requests:
+                    spacing = max(spacing, rate.seconds / rate.requests)
+                host = parts.hostname.removeprefix("www.")
+                self.request_delays[host] = max(self.request_delays.get(host, 0), spacing)
+                sitemaps = re.findall(r"(?im)^\s*sitemap\s*:\s*(\S+)", lines)
+            except (aiohttp.ClientError, asyncio.TimeoutError, ValueError) as exc:
+                policy, error = None, f"{type(exc).__name__}: {exc}"[:300]
+            ttl = ROBOTS_TTL if policy is not None else ROBOTS_RETRY
+            self.robots_cache[origin] = (time.monotonic() + ttl, policy, sitemaps, error)
+            return policy, sitemaps, error
+
     async def fetch(self, session, url, cache=False):
         url = canonical(url)
         host = urlsplit(url).hostname.removeprefix("www.")
@@ -326,42 +394,47 @@ class Collector:
         for attempt in range(2):
             retry_wait = None
             try:
-                async with slots, self.http_gate:
+                async with slots:
                     async with gate:
-                        delay = max(self.args.delay, getattr(self, "request_delays", {}).get(host, 0))
+                        delay = max(self.args.delay, self.request_delays.get(host, 0))
                         await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_request.get(host, 0))))
                         self.last_request[host] = time.monotonic()
-                    # Pacing locks protect request starts, not entire response downloads.
-                    # Retries release both connection slots before their backoff.
-                    slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
-                    extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
-                    async with session.get(url, headers=headers, **extra) as response:
-                        if response.status == 304 and previous:
-                            return previous[0], previous[3]
-                        if response.status in {429, 500, 502, 503, 504} and attempt == 0:
-                            retry = response.headers.get("Retry-After", "1")
-                            retry_wait = min(float(retry) if retry.isdigit() else 1, 15)
-                        else:
-                            response.raise_for_status()
-                            chunks, size = [], 0
-                            async for chunk in response.content.iter_chunked(65536):
-                                size += len(chunk)
-                                if size > getattr(self, "max_bytes", MAX_BYTES):
-                                    raise ValueError("Response exceeds configured byte limit")
-                                chunks.append(chunk)
-                            body, final_url = b"".join(chunks), canonical(str(response.url))
-                            if not same_site(final_url, url):
-                                raise ValueError(f"Cross-publisher redirect: {final_url}")
-                            if cache:
-                                old = self.cache.pop(url, None)
-                                self.cache_size -= len(old[0]) if old else 0
-                                if self.cache_limit and len(body) <= self.cache_limit:
-                                    self.cache[url] = (body, response.headers.get("ETag"),
-                                                       response.headers.get("Last-Modified"), final_url)
-                                    self.cache_size += len(body)
-                                while self.cache_size > self.cache_limit:
-                                    self.cache_size -= len(self.cache.popitem(last=False)[1][0])
-                            return body, final_url
+                    # Pacing waits happen before taking a global slot, so sleeping requests never
+                    # block other publishers. Retries release both slots before their backoff.
+                    async with self.http_gate:
+                        async with gate:
+                            # Requests queued for a busy slot must still start --delay apart.
+                            await asyncio.sleep(max(0, delay - (time.monotonic() - self.last_start.get(host, 0))))
+                            self.last_start[host] = time.monotonic()
+                        slow = getattr(self, "host_timeouts", {}).get(host)  # e.g. archive index queries
+                        extra = {"timeout": aiohttp.ClientTimeout(total=slow)} if slow else {}
+                        async with session.get(url, headers=headers, **extra) as response:
+                            if response.status == 304 and previous:
+                                return previous[0], previous[3]
+                            if response.status in {429, 500, 502, 503, 504} and attempt == 0:
+                                retry = response.headers.get("Retry-After", "1")
+                                retry_wait = min(float(retry) if retry.isdigit() else 1, 15)
+                            else:
+                                response.raise_for_status()
+                                chunks, size = [], 0
+                                async for chunk in response.content.iter_chunked(65536):
+                                    size += len(chunk)
+                                    if size > getattr(self, "max_bytes", MAX_BYTES):
+                                        raise ValueError("Response exceeds configured byte limit")
+                                    chunks.append(chunk)
+                                body, final_url = b"".join(chunks), canonical(str(response.url))
+                                if not same_site(final_url, url):
+                                    raise ValueError(f"Cross-publisher redirect: {final_url}")
+                                if cache:
+                                    old = self.cache.pop(url, None)
+                                    self.cache_size -= len(old[0]) if old else 0
+                                    if self.cache_limit and len(body) <= self.cache_limit:
+                                        self.cache[url] = (body, response.headers.get("ETag"),
+                                                           response.headers.get("Last-Modified"), final_url)
+                                        self.cache_size += len(body)
+                                    while self.cache_size > self.cache_limit:
+                                        self.cache_size -= len(self.cache.popitem(last=False)[1][0])
+                                return body, final_url
             except (aiohttp.ClientConnectionError, asyncio.TimeoutError):
                 if attempt:
                     raise
@@ -381,6 +454,10 @@ class Collector:
             if cache and self.endpoint_cooldowns.get(url, 0) > time.monotonic():
                 status["errors"].append({"url": url, "error": "Unavailable feed endpoint cooling down for five minutes"})
                 return None
+            policy, _, error = await self.robots(session, url)
+            if policy is None or not policy.can_fetch(USER_AGENT, url):
+                status["errors"].append({"url": url, "error": error or "Disallowed by robots.txt"})
+                return None
             try:
                 return await self.fetch(session, url, cache)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
@@ -389,7 +466,6 @@ class Collector:
                     self.endpoint_cooldowns[url] = time.monotonic() + 300
                 return None
         async def feeds(urls):
-            items = []
             async def read(url):
                 result = await get(url)
                 if result:
@@ -404,10 +480,10 @@ class Collector:
                 return []
             urls = list(dict.fromkeys(urls))
             if not urls:
-                return items
+                return []
             # The first configured feed is normally the publisher's general feed.
             # Avoid downloading every category when it already fills the sample.
-            items.extend(await read(urls[0]))
+            items = await read(urls[0])
             def enough():
                 return not getattr(self.args, "all_feeds", False) and len({a.url for a in items}) >= self.args.limit
             if enough():
@@ -437,7 +513,8 @@ class Collector:
                     unseen.append(url)
             async with aclosing(bounded_map(read_article, unseen, self.site_concurrency)) as results:
                 async for article in results:
-                    if article:
+                    # Undated pages on the homepage route are service pages (league tables, live streams).
+                    if article and article.published_at:
                         status["found"] += 1
                         status["new"] += self.save(article)
                     if status["new"] >= self.args.limit:
@@ -462,7 +539,6 @@ class Collector:
         try:
             async with asyncio.timeout(self.args.site_timeout):
                 articles = await feeds(source["feeds"])
-                homepage = None
                 if not articles:
                     homepage = await get(source["url"])
                     discovered = discover_feeds(*homepage) if homepage else []
@@ -488,9 +564,8 @@ class Collector:
                                 break
                 if articles:
                     status["methods"].append("rss")
-                    unique = {a.url: a for a in articles}
-                    articles = list(unique.values())
-                    articles.sort(key=lambda a: a.published_at or "", reverse=True)
+                    articles = sorted({a.url: a for a in articles}.values(),
+                                      key=lambda a: a.published_at or "", reverse=True)
                     status["found"] = len(articles)
                     unseen = [a for a in articles[:self.args.limit] if not self.seen(a.source, a.url)]
                     async def enrich(article):
