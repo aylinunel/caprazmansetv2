@@ -1,5 +1,31 @@
 # Validation record
 
+## Live check of 12 publishers (21 November 2026)
+
+`news.py` was run unchanged except for its HTTP fetch, which went through Firecrawl because the
+cloud container cannot reach publisher hosts directly. Robots checks, parsing and storage were
+the package's own code. **All 12 publishers returned stories**: BirGün, Halk TV, T24, Milliyet,
+TV100, Yeni Akit, CNN Türk, Hürriyet, Onedio, TELE1, TGRT Haber and Yeni Şafak (60 stories at
+`--limit 5`; T24 and TELE1 through the homepage route). An independent collection following the
+data-scraper-agent skill (3,274 stories, 44 requests) compared every configured route, and
+`sources.json` now lists each publisher's general feed first, because `news.py` stops reading
+feeds once the first ones fill `--limit`:
+
+| Publisher | Change | Evidence |
+| --- | --- | --- |
+| Hürriyet | `/rss/anasayfa` first; `/rss/gundem` removed | `gundem` serves an HTML page; `anasayfa` 72 items |
+| Milliyet | `sondakikarss.xml` first | first feed was columnists only (newest 04:08 UTC) |
+| BirGün | `/rss/home` first | only feed was politics; `home` 184 items with full body |
+| Yeni Şafak | `/rss` first | all sections, newer than `gundem` |
+| TV100 | `/export/rss` first; `/rss` removed; `export/newsmap` sitemap | `/rss` 404; `export/rss` 50 items |
+| TELE1 | `/rss` feed; `sitemap-news.xml` sitemap | had no feed: homepage route picked up a league table page |
+
+Rerun at the default `--limit 20`: all six changed publishers returned **20 new stories each with
+no errors**. Publisher-side gaps remain: Halk TV's feed, sitemap and homepage stop on
+9 November; TELE1's feed and news sitemap stop on 20 November 12:38 UTC; T24 has no feed, and its
+daily sitemaps live on `media-cdn.t24.com.tr`, whose `robots.txt` returns 403, so the homepage
+(about 37 undated links) is the only allowed route.
+
 ## Extraction update from newspaper, newspaper4k, fundus and news-fetch (27 October 2026)
 
 `python -m unittest -v`: all **40 tests passed** on Python 3.13, including five
