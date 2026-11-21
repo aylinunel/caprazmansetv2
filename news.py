@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import gzip
 import hashlib
+import io
 import json
 import logging
 import re
@@ -260,19 +262,45 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
     return Article(source["slug"], source["name"], url, method="html", **fields)
 
 
-def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
-    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True))
+def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
+    """Return ("index"|"urlset"|"", entries) with loc, lastmod and Google News fields."""
+    if body.startswith(b"\x1f\x8b"):
+        with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
+            body = stream.read(40 * 1024 * 1024 + 1)
+        if len(body) > 40 * 1024 * 1024:
+            raise ValueError("Decompressed sitemap exceeds 40 MiB")
+    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
+                                                  huge_tree=True))
     if root is None:
-        return [], []
-    urls = []
-    for loc in root.xpath('//*[local-name()="loc"]/text()'):
+        return "", []
+    kind = etree.QName(root).localname
+    if kind not in {"sitemapindex", "urlset"}:
+        return "", []
+    tag = "sitemap" if kind == "sitemapindex" else "url"
+    entries = []
+    for node in root.xpath(f'./*[local-name()="{tag}"]'):
+        def text(xpath):
+            found = node.xpath(xpath)
+            return clean("".join(found[0].itertext())) if found else ""
         try:
-            url = canonical(loc, base)
-            if same_site(url, base):
-                urls.append(url)
+            loc = canonical(text('./*[local-name()="loc"]'), base)
         except ValueError:
-            pass
-    if etree.QName(root).localname == "sitemapindex":
+            continue
+        if not same_site(loc, base):
+            continue
+        entries.append({"loc": loc, "lastmod": text('./*[local-name()="lastmod"]'),
+                        "title": text('.//*[local-name()="news"]/*[local-name()="title"]'),
+                        "published": text('.//*[local-name()="news"]/*[local-name()="publication_date"]')})
+    return ("index" if kind == "sitemapindex" else "urlset"), entries
+
+
+def sitemap_links(body: bytes, base: str, limit: int) -> tuple[list[str], list[str]]:
+    try:
+        kind, entries = parse_sitemap(body, base)
+    except (OSError, EOFError, ValueError):  # corrupt or oversized .gz archive: skip this map
+        return [], []
+    urls = [entry["loc"] for entry in entries]
+    if kind == "index":
         # Prefer news maps; avoid recursively walking historical archives.
         return [], sorted(urls, key=lambda u: "news" not in u.lower())[:2]
     return urls[:limit], []

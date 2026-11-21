@@ -15,8 +15,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
-import gzip
-import io
 from collections import Counter, deque
 import logging
 import re
@@ -30,6 +28,8 @@ import aiohttp
 from lxml import etree
 
 import news
+from extract import MONTHS_TR
+from news import parse_sitemap
 
 LOG = logging.getLogger("backfill")
 TURKEY_TIME = timezone(timedelta(hours=3))
@@ -57,8 +57,6 @@ NON_NEWS_PATH = re.compile(r"/(?:spor|sport|futbol|basketbol|voleybol|magazin|ya
                            r"teknoloji|tekno|otomobil|oto|astroloji|burc|galeri|foto|video|yemek|tarif|kadin|"
                            r"seyahat|turizm|emlak|moda|unluler|dizi|tv-rehberi|ruya|bilmece|sans-oyun|"
                            r"hava-durumu|namaz|eczane|ilan|resmi-ilan|webtv|podcast)(?:/|-|$)", re.I)
-MONTHS_TR = {"ocak": 1, "subat": 2, "mart": 3, "nisan": 4, "mayis": 5, "haziran": 6, "temmuz": 7,
-             "agustos": 8, "eylul": 9, "ekim": 10, "kasim": 11, "aralik": 12}
 
 
 def month_span(start: Date, end: Date) -> set[tuple[int, int]]:
@@ -103,38 +101,6 @@ def parse_day(value: str | None) -> Date | None:
     if dt.tzinfo:  # publisher timestamps: judge the day in Turkey's time zone
         dt = dt.astimezone(TURKEY_TIME)
     return dt.date()
-
-
-def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
-    """Return ("index"|"urlset"|"", entries) with loc, lastmod and Google News fields."""
-    if body.startswith(b"\x1f\x8b"):
-        with gzip.GzipFile(fileobj=io.BytesIO(body)) as stream:
-            body = stream.read(40 * 1024 * 1024 + 1)
-        if len(body) > 40 * 1024 * 1024:
-            raise ValueError("Decompressed sitemap exceeds 40 MiB")
-    root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
-                                                  huge_tree=True))
-    if root is None:
-        return "", []
-    kind = etree.QName(root).localname
-    if kind not in {"sitemapindex", "urlset"}:
-        return "", []
-    tag = "sitemap" if kind == "sitemapindex" else "url"
-    entries = []
-    for node in root.xpath(f'./*[local-name()="{tag}"]'):
-        def text(xpath):
-            found = node.xpath(xpath)
-            return news.clean("".join(found[0].itertext())) if found else ""
-        try:
-            loc = news.canonical(text('./*[local-name()="loc"]'), base)
-        except ValueError:
-            continue
-        if not news.same_site(loc, base):
-            continue
-        entries.append({"loc": loc, "lastmod": text('./*[local-name()="lastmod"]'),
-                        "title": text('.//*[local-name()="news"]/*[local-name()="title"]'),
-                        "published": text('.//*[local-name()="news"]/*[local-name()="publication_date"]')})
-    return ("index" if kind == "sitemapindex" else "urlset"), entries
 
 
 def t24_listing(body: bytes, base: str) -> list[dict]:
@@ -641,7 +607,6 @@ def main():
     p.add_argument("--site-timeout", type=float, default=14400, help="Budget per publisher in seconds (default 4 h; rerun to resume)")
     p.add_argument("--delay", type=float, default=0.6, help="Minimum spacing between requests to one publisher")
     p.add_argument("--max-sitemaps", type=int, default=120)
-    p.add_argument("--max-undated", type=int, default=6, help="Deprecated; all undated children are now traversed")
     p.add_argument("--max-pages", type=int, default=30000, help="Article pages per publisher")
     p.add_argument("--lastmod-slack", type=int, default=3,
                    help="Days of slack when skipping child sitemaps last modified before the window "
@@ -659,7 +624,7 @@ def main():
     if args.end < args.start:
         p.error("--to is before --from")
     if args.delay < 0 or args.cache_mb < 0 or min(args.concurrency, args.per_site_concurrency, args.timeout, args.site_timeout,
-                             args.max_sitemaps, args.max_pages, args.max_undated) <= 0 or args.lastmod_slack < 0:
+                             args.max_sitemaps, args.max_pages) <= 0 or args.lastmod_slack < 0:
         p.error("Limits and timeouts must be positive; delay and slack cannot be negative")
     args.limit, args.interval = args.max_pages, 0
     sources = news.load_sources(args.sources)

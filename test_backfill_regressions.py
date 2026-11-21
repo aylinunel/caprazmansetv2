@@ -32,7 +32,7 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.addCleanup(self.tmp.cleanup)
         self.args = SimpleNamespace(db=Path(self.tmp.name) / 'b.sqlite3', status=Path(self.tmp.name) / 'status.json',
                                     concurrency=2, delay=0, timeout=5, site_timeout=10, max_sitemaps=100,
-                                    max_undated=1, max_pages=100, lastmod_slack=3, full_text=False,
+                                    max_pages=100, lastmod_slack=3, full_text=False,
                                     limit=100, interval=0, start=date(2026, 9, 1), end=date(2026, 10, 10))
 
     async def run_maps(self, maps, robots=None, source=SOURCE):

@@ -1,3 +1,4 @@
+import gzip
 import asyncio
 import contextlib
 import io
@@ -54,6 +55,8 @@ class ParsingTests(unittest.TestCase):
         maps = b'''<sitemapindex><sitemap><loc>https://example.com/archive.xml</loc></sitemap>
         <sitemap><loc>https://example.com/news.xml</loc></sitemap></sitemapindex>'''
         self.assertEqual(news.sitemap_links(maps, SOURCE['url'], 5)[1][0], 'https://example.com/news.xml')
+        self.assertEqual(news.sitemap_links(gzip.compress(maps), SOURCE['url'], 5), news.sitemap_links(maps, SOURCE['url'], 5))
+        self.assertEqual(news.sitemap_links(b'\x1f\x8bbroken', SOURCE['url'], 5), ([], []))
 
     def test_urls_and_complete_registry(self):
         self.assertEqual(news.canonical('/a?q=x&utm_medium=z#frag', SOURCE['url']), 'https://example.com/a?q=x')

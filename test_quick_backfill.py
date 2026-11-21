@@ -25,7 +25,7 @@ class QuickBackfillTests(unittest.IsolatedAsyncioTestCase):
 
     def args(self, **kw):
         base = dict(db=Path(self.tmp.name) / 'b.sqlite3', status=Path(self.tmp.name) / 'status.json',
-                    concurrency=2, delay=0, timeout=5, site_timeout=10, max_sitemaps=100, max_undated=1,
+                    concurrency=2, delay=0, timeout=5, site_timeout=10, max_sitemaps=100,
                     max_pages=1000, lastmod_slack=3, full_text=False, limit=100, interval=0,
                     start=date(2026, 9, 1), end=date(2026, 9, 3), per_day=2, news_only=True)
         base.update(kw)
