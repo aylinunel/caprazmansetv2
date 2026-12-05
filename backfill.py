@@ -138,7 +138,7 @@ class Backfill(news.Collector):
 
     def mark_checked(self, source, url, day=None):
         with self.db:
-            self.db.execute("INSERT OR REPLACE INTO backfill_pages VALUES (?, ?, ?)",
+            self.db.execute("INSERT OR IGNORE INTO backfill_pages VALUES (?, ?, ?)",  # the first day seen wins
                             (source, url, str(day) if day else ""))
 
     async def run(self, sources):
