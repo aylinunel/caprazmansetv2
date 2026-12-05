@@ -113,6 +113,26 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
         self.assertEqual(len(status['errors']), 1)
 
+    async def test_page_without_a_story_is_not_fetched_again(self):
+        maps = {'/sitemap.xml': urls(('/gallery', '2026-09-02'), ('/first', '2026-09-02')),
+                '/gallery': b'<h1>Photo gallery</h1>', '/first': page('First', '2026-09-02')}
+        _, _, status, hits = await self.run_maps(maps)
+        self.assertEqual(status['unparsed'], 1)
+        self.assertEqual(status['requests'], len([h for h in hits if h != '/robots.txt']))
+        _, _, status, hits = await self.run_maps(maps)
+        self.assertNotIn('/gallery', hits)
+
+    async def test_checked_pages_are_remembered_across_windows(self):
+        maps = {'/sitemap.xml': urls(('/old', ''), ('/later', '')),
+                '/old': page('Old', '2026-08-01'), '/later': page('Later', '2026-09-05')}
+        self.args.start, self.args.end = date(2026, 9, 1), date(2026, 9, 3)
+        _, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual((rows, status['out_of_window']), ([], 2))
+        self.args.start, self.args.end = date(2026, 9, 4), date(2026, 9, 6)
+        _, rows, _, hits = await self.run_maps(maps)
+        self.assertNotIn('/old', hits)  # its day is known and outside this window too
+        self.assertEqual([r['title'] for r in rows], ['Later'])  # its day is inside the new window
+
     async def test_transient_article_failure_is_retried_on_resume(self):
         maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
         self.assertEqual((await self.run_maps(maps))[0], 3)

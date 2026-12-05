@@ -20,7 +20,12 @@ SCHEMA = '''CREATE TABLE IF NOT EXISTS articles (
     id TEXT PRIMARY KEY, source TEXT, url TEXT, title TEXT, published_at TEXT,
     fetched_at TEXT, payload TEXT NOT NULL, UNIQUE(source, url));
 CREATE TABLE IF NOT EXISTS backfill_checked (
-    source TEXT, url TEXT, start TEXT, end TEXT, PRIMARY KEY(source, url, start, end));'''
+    source TEXT, url TEXT, start TEXT, end TEXT, PRIMARY KEY(source, url, start, end));
+CREATE TABLE IF NOT EXISTS backfill_pages (
+    source TEXT, url TEXT, day TEXT, PRIMARY KEY(source, url));'''
+# Tables a part may hold, with the columns copied from each.
+TABLES = {"articles": "id, source, url, title, published_at, fetched_at, payload",
+          "backfill_checked": "source, url, start, end", "backfill_pages": "source, url, day"}
 
 
 def merge(parts: Path, out: Path) -> dict:
@@ -32,14 +37,12 @@ def merge(parts: Path, out: Path) -> dict:
     for part in sorted(p for p in parts.rglob("backfill.sqlite3") if p.resolve() != target.resolve()):
         src = sqlite3.connect(part)
         tables = {r[0] for r in src.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-        if "articles" in tables:
-            with db:
-                db.executemany("INSERT OR IGNORE INTO articles VALUES (?,?,?,?,?,?,?)",
-                               src.execute("SELECT id, source, url, title, published_at, fetched_at, payload FROM articles"))
-        if "backfill_checked" in tables:
-            with db:
-                db.executemany("INSERT OR IGNORE INTO backfill_checked VALUES (?,?,?,?)",
-                               src.execute("SELECT source, url, start, end FROM backfill_checked"))
+        for table, columns in TABLES.items():
+            if table in tables:
+                marks = ",".join("?" * len(columns.split(",")))
+                with db:
+                    db.executemany(f"INSERT OR IGNORE INTO {table} VALUES ({marks})",
+                                   src.execute(f"SELECT {columns} FROM {table}"))
         src.close()
     for path in sorted(parts.rglob("backfill_status.json")):
         if path.resolve() == (out / "backfill_status.json").resolve():

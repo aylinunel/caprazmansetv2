@@ -184,7 +184,7 @@ jobs:
           slugs = sys.argv[1].split(",")
           marks = ",".join("?" * len(slugs))
           db = sqlite3.connect("part/backfill.sqlite3")
-          for table in ("articles", "backfill_checked"):
+          for table in ("articles", "backfill_checked", "backfill_pages"):
               db.execute(f"DELETE FROM {table} WHERE source NOT IN ({marks})", slugs)
           db.commit()
           db.execute("VACUUM")
