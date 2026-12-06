@@ -397,6 +397,7 @@ class Backfill(news.Collector):
                     news_only = getattr(self.args, "news_only", False)
                     kept = {url: entry for url, entry in entries.items()
                             if (urlsplit(url).path + "/").startswith(root)
+                            and not news.service_page(urlsplit(url).path)
                             and not (news_only and NON_NEWS_PATH.search(urlsplit(url).path))}
                     status["section_skipped"] += len(entries) - len(kept)
                     return kept

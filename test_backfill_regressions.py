@@ -133,6 +133,21 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('/old', hits)  # its day is known and outside this window too
         self.assertEqual([r['title'] for r in rows], ['Later'])  # its day is inside the new window
 
+    async def test_service_pages_in_sitemaps_are_skipped(self):
+        maps = {'/sitemap.xml': urls(('/namaz-vakitleri/guaruja-sp', '2026-09-02'), ('/borsa/hisse/98825-', '2026-09-02'),
+                                    ('/hava-durumu/2-eylul-hava-durumu-3487300', '2026-09-02'),
+                                    ('/yazarlar/ahmet/gundem-yazisi', '2026-09-02'), ('/first', '2026-09-02')),
+                '/namaz-vakitleri/guaruja-sp': page('Prayer times', '2026-09-02'),
+                '/borsa/hisse/98825-': page('Stock quote', '2026-09-02'),
+                '/hava-durumu/2-eylul-hava-durumu-3487300': page('Forecast story', '2026-09-02'),
+                '/yazarlar/ahmet/gundem-yazisi': page('Column', '2026-09-02'), '/first': page('First', '2026-09-02')}
+        _, rows, status, hits = await self.run_maps(maps)
+        # Columns and dated stories in a service section are kept; self-updating pages are not fetched.
+        self.assertEqual(sorted(r['title'] for r in rows), ['Column', 'First', 'Forecast story'])
+        self.assertNotIn('/namaz-vakitleri/guaruja-sp', hits)
+        self.assertNotIn('/borsa/hisse/98825-', hits)
+        self.assertEqual(status['section_skipped'], 2)
+
     async def test_transient_article_failure_is_retried_on_resume(self):
         maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
         self.assertEqual((await self.run_maps(maps))[0], 3)
