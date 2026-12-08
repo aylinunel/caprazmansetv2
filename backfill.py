@@ -128,14 +128,18 @@ class Backfill(news.Collector):
         self.months = month_span(self.start, self.end)
         self.request_delays = {WAYBACK_HOST: WAYBACK_DELAY}
         self.host_timeouts = {WAYBACK_HOST: WAYBACK_TIMEOUT}
+        # Read-only now: rows from older runs, which only knew their own window.
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_checked (
             source TEXT, url TEXT, start TEXT, end TEXT,
             PRIMARY KEY(source, url, start, end))""")
+        # A checked page's publication day ('' for a page with no story), valid for every window.
+        self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_pages (
+            source TEXT, url TEXT, day TEXT, PRIMARY KEY(source, url))""")
 
-    def mark_checked(self, source, url):
+    def mark_checked(self, source, url, day=None):
         with self.db:
-            self.db.execute("INSERT OR IGNORE INTO backfill_checked VALUES (?, ?, ?, ?)",
-                            (source, url, str(self.start), str(self.end)))
+            self.db.execute("INSERT OR IGNORE INTO backfill_pages VALUES (?, ?, ?)",  # the first day seen wins
+                            (source, url, str(day) if day else ""))
 
     async def run(self, sources):
         code = await super().run(sources)
@@ -238,7 +242,7 @@ class Backfill(news.Collector):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
                   "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
-                  "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "skipped_robots": 0,
+                  "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "requests": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
                   "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
                   "methods": [], "errors": []}
@@ -265,6 +269,7 @@ class Backfill(news.Collector):
             try:
                 url = news.canonical(url)
                 if archive:  # Internet Archive copy: no request reaches the publisher
+                    status["requests"] += 1
                     return await self.fetch(session, url)
                 if not news.same_site(url, source["url"]):
                     raise ValueError("Cross-publisher request")
@@ -275,6 +280,7 @@ class Backfill(news.Collector):
                     status["skipped_robots"] += 1
                     incomplete |= required
                     return None
+                status["requests"] += 1
                 return await self.fetch(session, url)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
@@ -391,6 +397,7 @@ class Backfill(news.Collector):
                     news_only = getattr(self.args, "news_only", False)
                     kept = {url: entry for url, entry in entries.items()
                             if (urlsplit(url).path + "/").startswith(root)
+                            and not news.service_page(urlsplit(url).path)
                             and not (news_only and NON_NEWS_PATH.search(urlsplit(url).path))}
                     status["section_skipped"] += len(entries) - len(kept)
                     return kept
@@ -447,7 +454,10 @@ class Backfill(news.Collector):
                     ordered.sort(key=lambda item: (rank[item[0]][1], rank[item[0]][0], hints[item[0]][0]))
 
                 saved = {row[0] for row in self.db.execute("SELECT url FROM articles WHERE source=?", (source["slug"],))}
-                checked = {row[0] for row in self.db.execute(
+                checked = {url for url, day in self.db.execute(
+                    "SELECT url, day FROM backfill_pages WHERE source=?", (source["slug"],))
+                    if not day or not self.in_window(Date.fromisoformat(day))}
+                checked |= {row[0] for row in self.db.execute(
                     "SELECT url FROM backfill_checked WHERE source=? AND start=? AND end=?",
                     (source["slug"], str(self.start), str(self.end)))}
 
@@ -496,17 +506,19 @@ class Backfill(news.Collector):
                         page_limit = True
                         return
                     attempted += 1
+                    fetched = False
                     if entry["title"] and entry["published"] and not self.args.full_text:
                         article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
                                                news.date(entry["published"]), summary=entry.get("summary", ""),
                                                method=entry.get("method", "sitemap"))
                     else:
                         result = await (get(entry["archive"], archive=True) if wayback else get(url))
+                        fetched = result is not None
                         try:
                             article = news.parse_article(result[0], source, url) if result else None
                         except (ValueError, TypeError, etree.Error) as exc:
                             status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
-                            article = None
+                            article, fetched = None, False  # a parser failure stays retryable
                         if article:
                             article.method = {"listing": "listing+html", "wayback": "wayback+html"}.get(
                                 entry.get("method"), "sitemap+html")
@@ -520,11 +532,14 @@ class Backfill(news.Collector):
                     article_day = parse_day(article.published_at) if article else None
                     if not article_day:
                         status["unparsed"] += 1
-                        incomplete = True
+                        if fetched:  # the page itself has no dated story; a failed download stays retryable
+                            self.mark_checked(source["slug"], url)
+                        else:
+                            incomplete = True
                         return
                     if not self.in_window(article_day):
                         status["out_of_window"] += 1
-                        self.mark_checked(source["slug"], url)
+                        self.mark_checked(source["slug"], url, article_day)
                         return
                     if per_day and counts[article_day] >= per_day:
                         return

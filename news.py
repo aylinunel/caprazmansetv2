@@ -44,6 +44,15 @@ NON_ARTICLE_PATH = re.compile(
     r"gizlilik|privacy|cerez|cookie|kvkk|kullanim-kosullari|terms|reklam|advert|abone|subscribe|uyelik|giris|login|"
     r"kayit|register|yayin-akisi|canli-yayin|canli-izle|hava-durumu|namaz-vakitleri|nobetci-eczane|puan-durumu|"
     r"fikstur|burclar|rss|sitemap)(?:/|$)|\.(?:jpg|jpeg|png|gif|webp|pdf|mp4|mp3)$", re.I)
+# Sections whose undated pages are services that sitemaps re-date on every fetch (prayer times, weather,
+# league tables). Unlike NON_ARTICLE_PATH this keeps columns, and dated stories filed in these sections.
+SERVICE_SECTION = re.compile(r"/(?:hava-durumu|namaz-vakitleri|nobetci-eczane|puan-durumu|fikstur|burclar|"
+                             r"yayin-akisi|canli-yayin|canli-izle)(?:/|$)", re.I)
+
+
+def service_page(path: str) -> bool:
+    """A self-updating page, not a story: stock quotes, or a service-section page with no id or date."""
+    return "/borsa/hisse/" in path.lower() or bool(SERVICE_SECTION.search(path) and not re.search(r"\d{3,}", path))
 
 
 async def bounded_map(function, values, concurrency):
@@ -535,7 +544,7 @@ class Collector:
                 urls.extend(found)
                 if urls:
                     break
-            return list(dict.fromkeys(urls))[:candidate_limit]
+            return list(dict.fromkeys(u for u in urls if not service_page(urlsplit(u).path)))[:candidate_limit]
         try:
             async with asyncio.timeout(self.args.site_timeout):
                 articles = await feeds(source["feeds"])
