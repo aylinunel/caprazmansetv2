@@ -122,6 +122,36 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         _, _, status, hits = await self.run_maps(maps)
         self.assertNotIn('/gallery', hits)
 
+    async def test_page_without_a_story_is_retried_on_a_later_day_a_bounded_number_of_times(self):
+        # A bot challenge, consent wall or JS-only shell answers 200 with no story in it.
+        maps = {'/sitemap.xml': urls(('/challenge', '2026-09-02')), '/challenge': b'<html>Just a moment...</html>'}
+        def on(day):
+            return patch('news.now', return_value=f'{day}T12:00:00+00:00')
+        fetched = []
+        for day in ('2026-10-01', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04'):
+            with on(day):
+                fetched.append('/challenge' in (await self.run_maps(maps))[3])
+        # Once per day at most, and never more than backfill.EMPTY_PAGE_TRIES times in all.
+        self.assertEqual(fetched, [True, False, True, True, False])
+        maps['/challenge'] = page('Recovered', '2026-09-02')
+        maps['/sitemap.xml'] = urls(('/challenge', '2026-09-02'), ('/later', '2026-09-02'))
+        maps['/later'] = b'<html>Just a moment...</html>'
+        with on('2026-10-05'):
+            await self.run_maps(maps)
+        with on('2026-10-06'):
+            _, rows, _, hits = await self.run_maps(maps)
+        self.assertNotIn('/challenge', hits)
+        self.assertIn('/later', hits)  # a second empty page still gets its own retries
+
+    async def test_page_without_a_story_falls_back_to_sitemap_title_and_date(self):
+        self.args.full_text = True
+        sitemap = (f'<urlset xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"><url><loc>{BASE}/story</loc>'
+                   '<news:news><news:publication_date>2026-09-02T10:00:00+03:00</news:publication_date>'
+                   '<news:title>Sitemap title</news:title></news:news></url></urlset>').encode()
+        code, rows, status, _ = await self.run_maps({'/sitemap.xml': sitemap, '/story': b'<html>Just a moment...</html>'})
+        self.assertEqual((code, [r['title'] for r in rows]), (0, ['Sitemap title']))
+        self.assertEqual(status['status'], 'ok')
+
     async def test_checked_pages_are_remembered_across_windows(self):
         maps = {'/sitemap.xml': urls(('/old', ''), ('/later', '')),
                 '/old': page('Old', '2026-08-01'), '/later': page('Later', '2026-09-05')}
