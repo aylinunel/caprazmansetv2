@@ -128,6 +128,26 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual({s['status'] for s in statuses}, {'partial'})
         self.assertEqual(code, 2)
 
+    async def test_unexpected_error_in_one_publisher_does_not_stop_the_others(self):
+        other = dict(SOURCE, slug='other', name='Other')
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        async def fetch(_collector, _session, url, cache=False):
+            value = maps.get(url.removeprefix(BASE))
+            return (value, url) if value is not None else None
+        original = backfill.Backfill.collect
+        async def collect(collector, session, source):
+            if source['slug'] == 'other':
+                raise RuntimeError('unexpected')
+            return await original(collector, session, source)
+        output = io.StringIO()
+        with patch.object(backfill.Backfill, 'fetch', fetch), patch.object(backfill.Backfill, 'collect', collect), \
+                contextlib.redirect_stdout(output):
+            code = await backfill.Backfill(self.args).run([other, SOURCE])
+        statuses = json.loads(self.args.status.read_text())['sources']
+        self.assertEqual([(s['source'], s['status']) for s in statuses], [('other', 'error'), ('example', 'ok')])
+        self.assertEqual([json.loads(line)['title'] for line in output.getvalue().splitlines()], ['First'])
+        self.assertEqual(code, 3)  # an errored publisher makes the run incomplete
+
     async def test_page_without_a_story_is_not_fetched_again(self):
         maps = {'/sitemap.xml': urls(('/gallery', '2026-09-02'), ('/first', '2026-09-02')),
                 '/gallery': b'<h1>Photo gallery</h1>', '/first': page('First', '2026-09-02')}

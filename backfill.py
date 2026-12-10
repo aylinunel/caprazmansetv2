@@ -153,7 +153,7 @@ class Backfill(news.Collector):
         statuses = json.loads(self.args.status.read_text())["sources"]
         if not any(s["found"] for s in statuses):
             return 2  # nothing from any publisher is an outage, not a partial run
-        return 3 if any(s["status"] in {"partial", "timeout"} for s in statuses) else code
+        return 3 if any(s["status"] in {"partial", "timeout", "error"} for s in statuses) else code
 
     def in_window(self, day: Date | None) -> bool:
         return day is not None and self.start <= day <= self.end

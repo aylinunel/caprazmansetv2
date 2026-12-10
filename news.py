@@ -621,6 +621,16 @@ class Collector:
         LOG.info("%-18s %-12s found=%d new=%d", source["slug"], status["status"], status["found"], status["new"])
         return status
 
+    async def collect_safely(self, session, source):
+        """One publisher's unexpected failure is its own error status, not the end of the run."""
+        try:
+            return await self.collect(session, source)
+        except Exception as exc:
+            LOG.exception("%-18s error", source["slug"])
+            return {"source": source["slug"], "name": source["name"], "url": source["url"],
+                    "checked_at": now(), "status": "error", "found": 0, "new": 0, "methods": [],
+                    "errors": [{"error": f"{type(exc).__name__}: {exc}"[:300]}]}
+
     async def run(self, sources):
         timeout = aiohttp.ClientTimeout(total=self.args.timeout)
         connector = aiohttp.TCPConnector(limit=self.args.concurrency, limit_per_host=self.site_concurrency)
@@ -628,7 +638,7 @@ class Collector:
             async with aiohttp.ClientSession(timeout=timeout, connector=connector,
                                             headers={"User-Agent": USER_AGENT}, trust_env=True) as session:
                 while True:
-                    statuses = await asyncio.gather(*(self.collect(session, s) for s in sources))
+                    statuses = await asyncio.gather(*(self.collect_safely(session, s) for s in sources))
                     self.args.status.parent.mkdir(parents=True, exist_ok=True)
                     temporary = self.args.status.with_suffix(".tmp")
                     temporary.write_text(json.dumps({"checked_at": now(), "sources": statuses},
