@@ -81,14 +81,14 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
     async def test_sitemap_limit_reports_partial(self):
         self.args.max_sitemaps = 1
         code, _, status, _ = await self.run_maps({'/sitemap.xml': index('/archive.xml')})
-        self.assertEqual(code, 3)
+        self.assertEqual(code, 2)  # nothing found
         self.assertEqual(status['status'], 'partial')
         self.assertTrue(any('--max-sitemaps' in e['error'] for e in status['errors']))
 
     async def test_robots_disallows_sitemap_requests(self):
         code, rows, status, hits = await self.run_maps({'/secret.xml': urls(('/first', '2026-09-02'))},
             f'User-agent: *\nDisallow: /secret.xml\nSitemap: {BASE}/secret.xml\n'.encode())
-        self.assertEqual(code, 3)
+        self.assertEqual(code, 2)  # nothing found
         self.assertFalse(rows)
         self.assertNotIn('/secret.xml', hits)
         self.assertEqual(status['skipped_robots'], 1)
@@ -107,11 +107,26 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
     async def test_unavailable_robots_blocks_origin_once(self):
         code, rows, status, hits = await self.run_maps({'/sitemap.xml': urls(('/first', '2026-09-02'))},
                                                       aiohttp.ClientConnectionError('offline'))
-        self.assertEqual(code, 3)
+        self.assertEqual(code, 2)  # nothing found
         self.assertFalse(rows)
         # The publisher is asked once; only the Internet Archive fallback may follow.
         self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
         self.assertEqual(len(status['errors']), 1)
+
+    async def test_run_where_no_publisher_found_anything_fails(self):
+        # A total outage must not pass as "some publishers partial" (exit 3), which CI accepts.
+        other = dict(SOURCE, slug='other', name='Other')
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/robots.txt': aiohttp.ClientConnectionError('offline')}
+        async def fetch(_collector, _session, url, cache=False):
+            value = maps.get(url.removeprefix(BASE))
+            if isinstance(value, Exception):
+                raise value
+            return (value, url) if value is not None else None
+        with patch.object(backfill.Backfill, 'fetch', fetch), contextlib.redirect_stdout(io.StringIO()):
+            code = await backfill.Backfill(self.args).run([SOURCE, other])
+        statuses = json.loads(self.args.status.read_text())['sources']
+        self.assertEqual({s['status'] for s in statuses}, {'partial'})
+        self.assertEqual(code, 2)
 
     async def test_page_without_a_story_is_not_fetched_again(self):
         maps = {'/sitemap.xml': urls(('/gallery', '2026-09-02'), ('/first', '2026-09-02')),
@@ -180,7 +195,7 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_transient_article_failure_is_retried_on_resume(self):
         maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
-        self.assertEqual((await self.run_maps(maps))[0], 3)
+        self.assertEqual((await self.run_maps(maps))[0], 2)  # nothing found
         maps['/first'] = page('Recovered', '2026-09-02')
         code, rows, _, hits = await self.run_maps(maps)
         self.assertEqual(code, 0)

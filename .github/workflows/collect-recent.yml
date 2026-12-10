@@ -71,7 +71,9 @@ jobs:
             git fetch -q origin backfill-data
             git checkout -qfB backfill-data origin/backfill-data
             mkdir -p "$DEST" && cp /tmp/export/* "$DEST"/
-            git add "$DEST" && git commit -qm "Recent stories $START to $END (run $GITHUB_RUN_ID)" || exit 0
+            git add "$DEST"
+            git diff --cached --quiet && exit 0  # nothing new; a failed commit still fails the step
+            git commit -qm "Recent stories $START to $END (run $GITHUB_RUN_ID)"
             git push -q origin backfill-data && exit 0
             sleep $(( RANDOM % 20 + 5 ))
           done
