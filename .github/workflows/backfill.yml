@@ -157,6 +157,12 @@ jobs:
           path: part
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
+      # Set before the long step: if the job times out, the always() steps below still need it,
+      # and an empty id would make the commit step replace the whole run's parts folder.
+      - name: Name this job's part
+        env:
+          GROUP: ${{ matrix.group }}
+        run: echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
       - name: Collect
         env:
           START: ${{ inputs.start }}
@@ -177,7 +183,6 @@ jobs:
             --per-day "$PER_DAY" --max-pages $(( PER_DAY > 0 ? PER_DAY * days * 3 : 30000 )) \
             --site-timeout $(( (MINUTES < 325 ? MINUTES : 325) * 60 )) \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || code=$?
-          echo "id=$(echo "$GROUP" | tr ',' '-')" >> "$GITHUB_ENV"
           # A resumed database holds every publisher: keep only this group's rows so each
           # job uploads its own share instead of another full copy.
           if [ -f part/backfill.sqlite3 ]; then
@@ -196,7 +201,7 @@ jobs:
           # 0 = done, 3 = some publishers partial; anything else is a crash or bad input.
           [ "$code" = 0 ] || [ "$code" = 3 ]
       - name: Commit compact export to backfill-data
-        if: always() && inputs.to_branch
+        if: always() && inputs.to_branch && env.id != ''
         env:
           GH_TOKEN: ${{ github.token }}
           START: ${{ inputs.start }}
