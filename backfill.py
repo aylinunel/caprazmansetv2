@@ -139,6 +139,8 @@ class Backfill(news.Collector):
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_pages (
             source TEXT, url TEXT, day TEXT, PRIMARY KEY(source, url))""")
         if "tries" not in {row[1] for row in self.db.execute("PRAGMA table_info(backfill_pages)")}:
+            # Old rows do not record whether a page was an Internet Archive capture, so existing empty
+            # rows (captures included) start at 0 tries: each is refetched at most EMPTY_PAGE_TRIES times.
             self.db.execute("ALTER TABLE backfill_pages ADD COLUMN tries INTEGER NOT NULL DEFAULT 0")
             self.db.execute("ALTER TABLE backfill_pages ADD COLUMN checked TEXT NOT NULL DEFAULT ''")
 
@@ -535,7 +537,7 @@ class Backfill(news.Collector):
                                 entry.get("method"), "sitemap+html")
                             if not article.published_at and entry["published"]:
                                 article.published_at = news.date(entry["published"])
-                        elif entry["title"] and entry["published"]:  # no story on the page: use the sitemap's own
+                        elif fetched and entry["title"] and entry["published"]:  # page loaded, no story: use the sitemap's own
                             article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
                                                    news.date(entry["published"]), summary=entry.get("summary", ""),
                                                    method=entry.get("method", "sitemap"))

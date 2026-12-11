@@ -62,8 +62,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
+          env -u GH_TOKEN python export_compact.py part /tmp/export "$START" "$END" "" "$SINCE"  # reads scraped data: no token
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          python export_compact.py part /tmp/export "$START" "$END" "" "$SINCE"
           DEST="data/recent/$(date -u +%Y%m%dT%H%M)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898285+github-actions[bot]@users.noreply.github.com"

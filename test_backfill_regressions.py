@@ -186,6 +186,10 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         code, rows, status, _ = await self.run_maps({'/sitemap.xml': sitemap, '/story': b'<html>Just a moment...</html>'})
         self.assertEqual((code, [r['title'] for r in rows]), (0, ['Sitemap title']))
         self.assertEqual(status['status'], 'ok')
+        # A failed download is not "no story": it is not saved from the sitemap and stays retryable.
+        self.args.db.unlink()
+        code, rows, _, _ = await self.run_maps({'/sitemap.xml': sitemap, '/story': aiohttp.ClientConnectionError('offline')})
+        self.assertEqual((code, rows), (2, []))
 
     async def test_checked_pages_are_remembered_across_windows(self):
         maps = {'/sitemap.xml': urls(('/old', ''), ('/later', '')),

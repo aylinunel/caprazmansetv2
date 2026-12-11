@@ -198,8 +198,9 @@ jobs:
           db.close()
           PY
           fi
-          # 0 = done, 3 = some publishers partial; anything else is a crash or bad input.
-          [ "$code" = 0 ] || [ "$code" = 3 ]
+          # 0 = done, 3 = some publishers partial, 2 = nothing found in this group (only this job's
+          # publishers, not the whole run); anything else is a crash or bad input.
+          [ "$code" = 0 ] || [ "$code" = 3 ] || [ "$code" = 2 ]
       - name: Commit compact export to backfill-data
         if: always() && inputs.to_branch && env.id != ''
         env:
@@ -210,8 +211,8 @@ jobs:
           DEST: data/run-${{ github.run_id }}/parts/${{ env.id }}
         shell: bash
         run: |
+          env -u GH_TOKEN python export_compact.py part /tmp/export "$START" "$END" "$GROUP"  # reads scraped data: no token
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          python export_compact.py part /tmp/export "$START" "$END" "$GROUP"
           git config user.name "github-actions[bot]"
           git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
           # Parallel jobs push to one branch; each writes only its own folder, so a retry
