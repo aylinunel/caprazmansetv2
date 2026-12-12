@@ -1,7 +1,9 @@
-name: Test and backfill
+name: Scraper - test and backfill
 on:
   push:
+    paths: ['scraper/**', '.github/workflows/scraper-*.yml']
   pull_request:
+    paths: ['scraper/**', '.github/workflows/scraper-*.yml']
   workflow_dispatch:
     inputs:
       start:
@@ -49,6 +51,11 @@ on:
 permissions:
   contents: read
   actions: read
+# The collector lives in scraper/: run steps start there. Steps that switch the checkout to the
+# backfill-data branch run from the repo root, since that switch removes scraper/'s tracked files.
+defaults:
+  run:
+    working-directory: scraper
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -61,6 +68,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
+          cache-dependency-path: scraper/requirements.txt
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest -v
   backfill:
@@ -74,13 +82,14 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: scraper/requirements.txt
       - run: python -m pip install -r requirements.txt
       - name: Restore previous checkpoint
         if: inputs.resume_run != ''
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: backfill-results
-          path: results
+          path: scraper/results
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
       - name: Collect historical articles
@@ -101,7 +110,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: backfill-results
-          path: results/
+          path: scraper/results/
           if-no-files-found: warn
           retention-days: 30
   plan:
@@ -147,6 +156,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: scraper/requirements.txt
       - run: python -m pip install -r requirements.txt
       - name: Restore earlier results
         if: inputs.resume_run != ''
@@ -154,7 +164,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: backfill-results
-          path: part
+          path: scraper/part
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
       # Set before the long step: if the job times out, the always() steps below still need it,
@@ -210,16 +220,17 @@ jobs:
           GROUP: ${{ matrix.group }}
           DEST: data/run-${{ github.run_id }}/parts/${{ env.id }}
         shell: bash
+        working-directory: .
         run: |
-          env -u GH_TOKEN python export_compact.py part /tmp/export "$START" "$END" "$GROUP"  # reads scraped data: no token
+          env -u GH_TOKEN python scraper/export_compact.py scraper/part /tmp/export "$START" "$END" "$GROUP"  # reads scraped data: no token
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
           # Parallel jobs push to one branch; each writes only its own folder, so a retry
           # after a rejected push only needs a fresh base.
           for attempt in 1 2 3 4 5 6; do
-            git fetch -q origin backfill-data
-            git checkout -qfB backfill-data origin/backfill-data
+            if git fetch -q origin backfill-data; then git checkout -qfB backfill-data origin/backfill-data
+            else git checkout -qf --orphan backfill-data && git rm -rqf .; fi  # first run in this repo
             rm -rf "$DEST" && mkdir -p "$DEST" && cp /tmp/export/* "$DEST"/
             git add "$DEST"
             git diff --cached --quiet && exit 0  # nothing new; a failed commit still fails the step
@@ -232,7 +243,7 @@ jobs:
         if: always() && !inputs.to_branch
         with:
           name: part-${{ env.id }}
-          path: part/
+          path: scraper/part/
           retention-days: 7
           if-no-files-found: warn
   merge:
@@ -244,12 +255,12 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           pattern: part-*
-          path: parts
+          path: scraper/parts
       - run: python3 merge_results.py parts results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: backfill-results
-          path: results/
+          path: scraper/results/
           retention-days: 30
   publish:
     # Commits a compact export (no article bodies) of a finished run's results to
@@ -267,11 +278,12 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: scraper/requirements.txt
       - run: python -m pip install -r requirements.txt
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: backfill-results
-          path: results
+          path: scraper/results
           run-id: ${{ inputs.resume_run }}
           github-token: ${{ github.token }}
       - name: Export compact dataset
@@ -284,11 +296,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ inputs.resume_run }}
+        working-directory: .
         run: |
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git config user.name "github-actions[bot]"
           git config user.email "41898285+github-actions[bot]@users.noreply.github.com"
-          mv data /tmp/export
+          mv scraper/data /tmp/export
           git fetch origin backfill-data || true
           if git rev-parse --verify origin/backfill-data >/dev/null 2>&1; then
             git checkout -B backfill-data origin/backfill-data
