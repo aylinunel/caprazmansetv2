@@ -34,6 +34,7 @@ from news import parse_sitemap
 LOG = logging.getLogger("backfill")
 TURKEY_TIME = news.TURKEY_TIME
 T24_LISTING_PAGES = 10
+EMPTY_PAGE_TRIES = 3  # fetches of a page that shows no story (bot challenge, soft 404) before it is skipped for good
 RECENT_LISTING_LINKS = 60
 # Internet Archive fallback for publishers that refuse our client or expose no archive.
 WAYBACK_HOST = "web.archive.org"
@@ -133,18 +134,28 @@ class Backfill(news.Collector):
             source TEXT, url TEXT, start TEXT, end TEXT,
             PRIMARY KEY(source, url, start, end))""")
         # A checked page's publication day ('' for a page with no story), valid for every window.
+        # A page with no story may be a bot challenge or a soft 404, so it is fetched again on a
+        # later day (tries, checked), up to EMPTY_PAGE_TRIES times in all.
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_pages (
             source TEXT, url TEXT, day TEXT, PRIMARY KEY(source, url))""")
+        if "tries" not in {row[1] for row in self.db.execute("PRAGMA table_info(backfill_pages)")}:
+            # Old rows do not record whether a page was an Internet Archive capture, so existing empty
+            # rows (captures included) start at 0 tries: each is refetched at most EMPTY_PAGE_TRIES times.
+            self.db.execute("ALTER TABLE backfill_pages ADD COLUMN tries INTEGER NOT NULL DEFAULT 0")
+            self.db.execute("ALTER TABLE backfill_pages ADD COLUMN checked TEXT NOT NULL DEFAULT ''")
 
-    def mark_checked(self, source, url, day=None):
-        with self.db:
-            self.db.execute("INSERT OR IGNORE INTO backfill_pages VALUES (?, ?, ?)",  # the first day seen wins
-                            (source, url, str(day) if day else ""))
+    def mark_checked(self, source, url, day=None, tries=1):
+        with self.db:  # the first day seen wins; a page with no story counts one more try
+            self.db.execute("""INSERT INTO backfill_pages VALUES (?, ?, ?, ?, ?) ON CONFLICT(source, url)
+                DO UPDATE SET day=excluded.day, tries=tries + excluded.tries, checked=excluded.checked WHERE day=''""",
+                            (source, url, str(day) if day else "", tries, news.now()[:10]))
 
     async def run(self, sources):
         code = await super().run(sources)
         statuses = json.loads(self.args.status.read_text())["sources"]
-        return 3 if any(s["status"] in {"partial", "timeout"} for s in statuses) else code
+        if not any(s["found"] for s in statuses):
+            return 2  # nothing from any publisher is an outage, not a partial run
+        return 3 if any(s["status"] in {"partial", "timeout", "error"} for s in statuses) else code
 
     def in_window(self, day: Date | None) -> bool:
         return day is not None and self.start <= day <= self.end
@@ -454,9 +465,11 @@ class Backfill(news.Collector):
                     ordered.sort(key=lambda item: (rank[item[0]][1], rank[item[0]][0], hints[item[0]][0]))
 
                 saved = {row[0] for row in self.db.execute("SELECT url FROM articles WHERE source=?", (source["slug"],))}
-                checked = {url for url, day in self.db.execute(
-                    "SELECT url, day FROM backfill_pages WHERE source=?", (source["slug"],))
-                    if not day or not self.in_window(Date.fromisoformat(day))}
+                today = news.now()[:10]
+                checked = {url for url, day, tries, last in self.db.execute(
+                    "SELECT url, day, tries, checked FROM backfill_pages WHERE source=?", (source["slug"],))
+                    if (not self.in_window(Date.fromisoformat(day)) if day
+                        else tries >= EMPTY_PAGE_TRIES or last == today)}
                 checked |= {row[0] for row in self.db.execute(
                     "SELECT url FROM backfill_checked WHERE source=? AND start=? AND end=?",
                     (source["slug"], str(self.start), str(self.end)))}
@@ -524,15 +537,19 @@ class Backfill(news.Collector):
                                 entry.get("method"), "sitemap+html")
                             if not article.published_at and entry["published"]:
                                 article.published_at = news.date(entry["published"])
+                        elif fetched and entry["title"] and entry["published"]:  # page loaded, no story: use the sitemap's own
+                            article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
+                                                   news.date(entry["published"]), summary=entry.get("summary", ""),
+                                                   method=entry.get("method", "sitemap"))
                         if wayback and result and not (article and parse_day(article.published_at)):
                             # A capture never changes and many are not stories: do not refetch on resume.
                             status["unparsed"] += 1
-                            self.mark_checked(source["slug"], url)
+                            self.mark_checked(source["slug"], url, tries=EMPTY_PAGE_TRIES)
                             return
                     article_day = parse_day(article.published_at) if article else None
                     if not article_day:
                         status["unparsed"] += 1
-                        if fetched:  # the page itself has no dated story; a failed download stays retryable
+                        if fetched:  # no dated story: retried on a later day, a bounded number of times
                             self.mark_checked(source["slug"], url)
                         else:
                             incomplete = True

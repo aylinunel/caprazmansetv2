@@ -152,5 +152,20 @@ class PollingTests(unittest.IsolatedAsyncioTestCase):
             await runner.cleanup()
 
 
+    async def test_unexpected_error_in_one_source_does_not_stop_the_others(self):
+        broken = dict(SOURCE, slug='broken', name='Broken')
+        async def collect(_collector, _session, source):
+            if source['slug'] == 'broken':
+                raise KeyError('missing field')
+            return {'source': source['slug'], 'status': 'ok', 'found': 1, 'new': 1, 'methods': [], 'errors': []}
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(db=Path(directory)/'db.sqlite3', status=Path(directory)/'status.json',
+                                   concurrency=2, delay=0, timeout=1, site_timeout=5, limit=2, full_text=False, interval=0)
+            with patch.object(news.Collector, 'collect', collect):
+                self.assertEqual(await news.Collector(args).run([broken, SOURCE]), 0)
+            statuses = json.loads(args.status.read_text())['sources']
+        self.assertEqual([(s['source'], s['status']) for s in statuses], [('broken', 'error'), ('test', 'ok')])
+        self.assertIn('KeyError', statuses[0]['errors'][0]['error'])
+
 if __name__ == '__main__':
     unittest.main()
