@@ -33,7 +33,7 @@ class SimTest(unittest.TestCase):
         self.assertEqual(s["contexts"][0]["event_count"], 10)
 
     def test_unknown_concept_raises(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(ValueError):
             realize("no_such_concept", {"name": "x", "initial_state": {}, "contexts": [{}], "expectation": "equal"})
 
     def test_unknown_scenario_name_raises_keyerror(self):

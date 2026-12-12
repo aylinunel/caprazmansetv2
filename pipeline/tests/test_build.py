@@ -52,14 +52,14 @@ class BuildTest(unittest.TestCase):
                 "S": [{"s": s, "n": s.upper(), "lean": v} for s, v in OUTLETS.items()], "_eventMembers": {"s1": story(0)},
                 "_topicNames": {"afet": "Afet"}, "_feeds": [{"s": "o1", "u": "https://o1.com"}], "_themes": [], "B": []}))
             out = tmp / "out"
-            rep = build(tmp / "root", ref, out, validate=False)
+            build(tmp / "root", ref, out, validate=False)
             core = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
             hand = [e for e in core["E"] if e.get("hand")]
             self.assertEqual([e["i"] for e in hand], ["s1"])
             self.assertEqual(hand[0]["t"], "Elle başlık")              # supplied text kept
             self.assertGreaterEqual(len(core["E"]), 5)                 # synthetic stories became events
             self.assertNotIn("s1", [e["i"] for e in core["E"] if e.get("auto")])
-            pack = json.loads(gzip.decompress((out / f"a-2026-09.bin").read_bytes()))
+            pack = json.loads(gzip.decompress((out / "a-2026-09.bin").read_bytes()))
             self.assertEqual(len(pack["i"]), len(rows))
             self.assertEqual(sorted(core["meta"]["perDay"]), ["2026-09-01", "2026-09-02", "2026-09-03"])
             # Second build reuses event ids.

@@ -920,25 +920,6 @@ function kpi(v, l) {
     '<div class="eyebrow" style="margin-top:3px">' + l + "</div></div>";
 }
 
-/* ================================================= polarisation curve ====
-   The finding a straight line could not see.
-   Fitting a LINE to placement against loaded language returns almost nothing
-   (r = 0.20), and the site reported that as "placement does not predict
-   loudness". It is truer to say a line cannot express what is there: fit a
-   curve instead and the residual variance drops from 98% to 66%, because the
-   relationship is not a slope but a valley — outlets at BOTH ends write hotter
-   than outlets in the middle. A straight line drawn through a valley is flat,
-   which is exactly the number the linear fit produced.
-
-   Robustness, stated because the curve is easy to over-read: the quadratic
-   coefficient stays positive when any single outlet is removed (lowest 26.6 of
-   40.9), so no one publication creates the shape. Its STRENGTH does lean on the
-   most extreme outlet — drop Yeni Akit and R² falls from 0.34 to 0.16. The
-   plain comparison underneath the curve does not depend on curve-fitting at
-   all, and is the number to trust. */
-var POLARFIT = {};
-
-
 /* ============================================== placement × loudness =====
    The chart behind finding 05. A correlation coefficient is not a reader-facing
    number, so the figure is built to make the absence of a relationship VISIBLE:
@@ -1108,16 +1089,6 @@ function renderQueue() {
     };
   });
 }
-
-
-/* ======================================================= political map ==
-   Entity shape encodes KIND (party / print / tv / online) and position encodes
-   placement on the chosen axis pair. Shape carries identity so the chart never
-   depends on colour alone, and every point is labelled directly — the earlier
-   version made you hover to learn who a dot was, which is unusable on a chart
-   this dense. */
-
-var MAPFILTER = { party: 1, print: 1, tv: 1, online: 1 };
 
 
 /* ==================================================== parallel coords ==
@@ -2493,19 +2464,6 @@ function manifestation(key, terms) {
     (M[key] || "İfade olayın sunumunu değiştirecek biçimde kullanılmıştır.");
 }
 
-/* ============================================ source-by-source comparison ==
-   Required on every most-covered story, and populated FROM the narrative coding
-   so the table and the map can never disagree.
-
-   OMISSIONS are derived, never asserted: a cell counts as an omission only when
-   other outlets covering the same event did supply that dimension and this one
-   did not. That is an omission measured against available source material, which
-   is the only version of the claim the data supports — it is not evidence that
-   anything was deliberately withheld, and the table says so. */
-var CMPDIMS = [["frame", "Ana çerçeve"], ["blame", "Atfedilen sorumluluk"],
-  ["cons", "Öne çıkarılan sonuç"], ["sol", "Meşrulaştırılan çözüm"]];
-
-
 /* Agreed elements, partial claims, and our own reading — kept visually apart,
    because conflating them is the failure mode of this whole genre. */
 
@@ -2790,7 +2748,6 @@ function wireFeedReset(root) {
 }
 
 /* ---------- Kör noktalar ---------- */
-var BSSIDE = "all";
 function blindspotPage() {
   var all = D.E.filter(function (e) { return e.bs && !v3isIlanEvent(e); });
   return '<div class="phead"><div class="eyebrow">Kör noktalar</div>' +
@@ -4541,7 +4498,6 @@ document.addEventListener("click", function (ev) {
 
 /* ------------------------------------------- evidence gate and reading list */
 var V3_GRADE = { A: "gradeA", B: "gradeB", C: "gradeC", D: "gradeD", E: "gradeE" };
-var V3_RULE = { owner: "ruleOwner", absence: "ruleAbsence", panel: "rulePanel", context: "ruleContext" };
 function v3gate() {
   var L = CM3.literature(); if (!L.length) return "";
   var by = {}; L.forEach(function (x) { by[x.grade] = (by[x.grade] || 0) + 1; });
@@ -5461,10 +5417,6 @@ function bg7Concept(key) {
       return e ? '<li><a class="lnk" href="#/olay?e=' + i + '">' + esc(storyLabel(e, 90)) + "</a></li>" : ""; }).join("") + "</ul>" : "") +
     '<p class="xsmall"><a class="lnk" href="#/oruntu?q=dil">YZ eğilimleri</a> · <a class="lnk" href="#/yontem?s=yz">Yöntem › Bilişsel inceleme</a></p></div>';
 }
-/* 7.0: each production-stage card shows what this window's data says about that form, recomputed on
-   every build. Forms headlines cannot measure say so instead of carrying an old hand-written anecdote. */
-var FORMEX7 = {};
-
 /* ---- 7.0 public views built on the reviews ---- */
 document.addEventListener("click", function (ev) {
   var r = ev.target.closest && ev.target.closest("[data-bias7]"); if (r) openBias(r.getAttribute("data-bias7"));

@@ -13,7 +13,7 @@ from unittest.mock import patch
 import backfill
 import news
 from test_backfill import page
-from test_backfill_regressions import index, urls
+from test_backfill_regressions import urls
 from test_news import RSS, SOURCE
 
 

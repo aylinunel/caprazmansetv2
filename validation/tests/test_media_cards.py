@@ -1,10 +1,8 @@
 import json
-import re
 import unittest
 
 from biasguard.catalog import validate_cards
 from validation.biaslab import crosswalk
-from validation.biaslab.cases import DetectorInput
 from validation.biaslab.configs import PROPOSED_DIR, target
 from validation.biaslab.renderer import assert_no_leak, kinds, render, variants
 from validation.biaslab.run import lab_concepts

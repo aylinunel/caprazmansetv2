@@ -21,7 +21,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from . import analyze as an
 from . import classify, cluster, events as ev, narratives, score, topics, urlpack
-from .config import PARAMS, REPO, params_dict
+from .config import REPO, params_dict
 from .derived import DayCache
 from .events import WORD, STOP
 from .store import Store, local_minute, tr_lower, tr_words

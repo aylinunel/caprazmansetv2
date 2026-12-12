@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from biasguard.engine import BiasGuard
+from biasguard.providers import ProviderCallError
 from biasguard.news import FileReviewer, apply, merge_explain, validate_explain, write_atomic
 
 TEXT = "[A · 09:00] Bakan: kriz yok — Açıklama tekrarlandı\n[B · 09:05] Krizi herkes görüyor, bakan inkâr etti"
@@ -83,7 +84,7 @@ class ReplayTests(unittest.TestCase):
 
     def test_file_reviewer_raises_on_missing(self):
         with tempfile.TemporaryDirectory() as d:
-            with self.assertRaises(Exception):
+            with self.assertRaises(ProviderCallError):
                 FileReviewer(Path(d), "x").review("", "", [], "advocate")
 
 

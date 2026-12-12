@@ -21,3 +21,11 @@ The question asked of every part: does it need to exist?
 | E9 | Delete the 4 boilerplate `shared/*.ts` files; record them as intentionally removed in `docs/provenance/seed.json` (`removed_files`); `test_seed` skips listed files | tests_repo | changes the provenance rule, so owner call |
 
 Net: about −590 lines plus E1's lint deletions, with no behaviour change.
+
+## Applied (2026-12-12, owner: "apply all of them and push")
+- E1–E9 applied. E2 had a second use of `field` on the assignment line; both were renamed (missing it would have keyed sources by the `dataclasses.field` function).
+- E7 result: −211 CSS lines (the ~390 estimate counted rule spans; many dead rules are one line). Selector lists keep their live selectors, and comments are kept.
+- E7 verification:
+  - Runtime class sweep: 46 routes × 2 widths, 681 classes seen, none of the 93.
+  - Computed-style diff, old vs new page: 31 routes × 2 widths, 98,613 elements. The only difference is the opacity of 12 animated dots per page (mid-animation sampling).
+- E8: also removed 4 comment blocks that only documented the deleted variables. The "Agreed elements…" comment in app.js was already orphaned before this change: mentioned, not removed.

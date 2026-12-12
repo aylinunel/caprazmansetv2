@@ -5,7 +5,6 @@ nothing here calls a model provider.
 """
 from __future__ import annotations
 
-import dataclasses
 import json
 import secrets
 import shutil

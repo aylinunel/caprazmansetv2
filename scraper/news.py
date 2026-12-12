@@ -156,11 +156,11 @@ def load_sources(path: Path) -> list[dict]:
             raise ValueError(f"Duplicate slug: {source['slug']}")
         seen.add(source["slug"])
         source["url"] = canonical(source["url"])
-        for field, label in (("feeds", "Feeds"), ("sitemaps", "Sitemaps"), ("recent_pages", "Recent pages")):
-            urls = source.get(field, [])
+        for key, label in (("feeds", "Feeds"), ("sitemaps", "Sitemaps"), ("recent_pages", "Recent pages")):
+            urls = source.get(key, [])
             if not isinstance(urls, list) or not all(isinstance(url, str) for url in urls):
                 raise ValueError(f"{label} must be an array of URL strings")
-            source[field] = list(dict.fromkeys(canonical(url) for url in urls))
+            source[key] = list(dict.fromkeys(canonical(url) for url in urls))
     return sources
 
 

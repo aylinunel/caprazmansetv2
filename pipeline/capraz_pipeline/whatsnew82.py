@@ -108,8 +108,8 @@ def compare(old: dict, new: dict, media: dict | None, aix: dict | None = None) -
                 "claim": "Medya kartları canlıya yalnızca sahip onayı ve laboratuvar sınamasıyla çıkar. Hiçbir bulgu insan tarafından doğrulanmadı; "
                          "bir olayda bulgu olmaması o olayda teknik ya da yanlılık olmadığı anlamına gelmez."})
     n_all = len(fn) + len(fm)
-    return {"lede": f"8.2’nin AI incelemesi güncellenen algoritmayla baştan çalıştırıldı: laboratuvardan geçen medya teknikleri canlı, bütün bulgular ayrımsız yayında, "
-                    f"her bulgu ne anlama geldiğiyle birlikte veriliyor. Aşağıda önceki 8.2 incelemesi (8.0 olayları) ile yenisi (8.1 verisi) yan yana.",
+    return {"lede": "8.2’nin AI incelemesi güncellenen algoritmayla baştan çalıştırıldı: laboratuvardan geçen medya teknikleri canlı, bütün bulgular ayrımsız yayında, "
+                    "her bulgu ne anlama geldiğiyle birlikte veriliyor. Aşağıda önceki 8.2 incelemesi (8.0 olayları) ile yenisi (8.1 verisi) yan yana.",
             "band": f"Yeniden çalışan AI incelemesi: {n_all} bulgu, laboratuvardan geçen medya teknikleri canlı, önceki sürümle karşılaştırma.",
             "findings": out}
 

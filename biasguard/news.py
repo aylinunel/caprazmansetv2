@@ -93,7 +93,7 @@ def event_inputs(build: Path, top: int) -> list[dict[str, Any]]:
         missing = sorted(active - set(first))
         context = (f"Olay: {e['t']}\nİlk başlık: {e['f']} · son başlık: {e['l']} (Türkiye saati)\n"
                    f"Kurumlar ve verilen yerleşimler: " + "; ".join(f"{s}: {place(s)}" for s in sorted(first)) + "\n"
-                   f"Olayı vermeyen etkin kurumlar: " + (", ".join(missing) if missing else "yok"))
+                   "Olayı vermeyen etkin kurumlar: " + (", ".join(missing) if missing else "yok"))
         out.append({"event": e["i"], "title": e["t"], "outlets": len(first), "text": "\n".join(lines), "context": context})
     return out
 

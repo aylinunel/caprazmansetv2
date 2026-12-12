@@ -3,9 +3,10 @@
 ## code-audit-v2 (2026-12-12)
 Phase: **Audit complete → modernize review → Karpathy final review → owner approval**
 - [x] 10x audit: `.10x/reviews/2026-12-12-code-audit.md` (F1–F9)
-- [ ] code-modernization review
-- [ ] Karpathy final review, agreed edit list
-- [ ] Owner approval, apply, test, push
+- [x] code-modernization review
+- [x] Karpathy final review, agreed edit list
+- [x] Ponytail ultra whole-codebase review (E7–E9)
+- [x] Owner approval, apply, test, push (E1–E9)
 
 # Status
 
