@@ -12,6 +12,7 @@ class CiTest(unittest.TestCase):
                         "python -m unittest biasguard.test_routing -v",
                         "python -m unittest biasguard.test_catalog_media -v",
                         "node --test site/tests/logic.test.cjs",
+                        "node site/tests/smoke.cjs public",
                         "python -m unittest discover -s tests_repo -t . -v",
                         "python -m unittest discover -s validation/tests -t . -v",
                         "python -m pytest -q"):

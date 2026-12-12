@@ -24,10 +24,11 @@ class SeedTest(unittest.TestCase):
 
     def test_every_source_file_is_still_present(self):
         # Checksums were verified for all files at seeding (seed.json: verified_files). Later work edits
-        # seeded files on purpose, so the lasting check is that none has gone missing.
+        # seeded files on purpose, so the lasting check is that none has gone missing (deletions are listed in seed.json).
         manifest = json.loads((ROOT / "docs/provenance/seed-manifest.json").read_text(encoding="utf-8"))
+        removed = json.loads((ROOT / "docs/provenance/seed.json").read_text(encoding="utf-8")).get("removed_files", {})
         self.assertGreater(len(manifest), 1300)
-        missing = [rel for rel in manifest if not (ROOT / rel).is_file()]
+        missing = [rel for rel in manifest if rel not in removed and not (ROOT / rel).is_file()]
         self.assertEqual(missing, [])
 
     def test_headline_and_lede_packs_are_byte_identical_to_the_seed(self):

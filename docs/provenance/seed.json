@@ -5,5 +5,11 @@
   "seeded_on": "2026-11-14",
   "inherited_failures": [],
   "note": "Snapshot copy; history remains in the source repository, which was not modified. All 1,312 files matched their source checksums at seeding.",
-  "verified_files": 1312
+  "verified_files": 1312,
+  "removed_files": {
+    "shared/const.ts": "web-app template boilerplate, imported by nothing (2026-12-12 review)",
+    "shared/editorial.ts": "web-app template boilerplate, imported by nothing (2026-12-12 review)",
+    "shared/types.ts": "web-app template boilerplate, imported by nothing (2026-12-12 review)",
+    "shared/_core/errors.ts": "web-app template boilerplate, imported by nothing (2026-12-12 review)"
+  }
 }
