@@ -12,6 +12,13 @@ SEED_JSON = {
     "public/data/a-2026-10.bin": "54a43e3049ebb9e9b298f9791a7b7920bce981128f1bdce6ceeea6c8fe2c5ea5",
     "public/data/a-2026-11.bin": "e7e60ee5724c3006ab440651bf2f1dbbe61c82089152dee8e54afb111d6eb491",
 }
+# Lede packs since 2026-12-12: the seed's ledes with Turkish national ID numbers masked
+# (capraz_pipeline/privacy.py); sha256 of the decompressed JSON. Every other byte is the seed's.
+MASKED_LEDES = {
+    "public/data/l-2026-09.bin": "808a796e8b7d9528f615d633e5bb3d25ac579015da9fbc0c1c33885512386a14",
+    "public/data/l-2026-10.bin": "3af251716f0c0e5541ac386c557761ca5889bf9409e59be28d3a99fc5b243321",
+    "public/data/l-2026-11.bin": "c47efc9d2642f441c63e6a56d0bdae057b760ac1671894ef55d35eb580be4d41",
+}
 
 
 class SeedTest(unittest.TestCase):
@@ -54,6 +61,8 @@ class SeedTest(unittest.TestCase):
                     if k == "t":
                         joined["h"], joined["u"] = urls["h"], urls["u"]
                 data, expected = json.dumps(joined, ensure_ascii=False, separators=(",", ":")).encode(), SEED_JSON[rel]
+            elif rel in MASKED_LEDES:
+                data, expected = gzip.decompress(data), MASKED_LEDES[rel]
             self.assertEqual(hashlib.sha256(data).hexdigest(), expected, rel)
 
     def test_this_repos_design_documents_survive(self):

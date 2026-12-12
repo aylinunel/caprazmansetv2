@@ -23,7 +23,7 @@ def corpus():
         topic = f"{WORDS[st % len(WORDS)]} {WORDS[(st * 5) % len(WORDS)]} haberi numara{st}"
         for k, o in enumerate(rnd.sample(sorted(OUTLETS), 6)):
             rows.append({"source": o, "url": f"https://{o}.com/h/{st}/{k}", "title": f"{topic} açıklandı {'!' if k % 2 else ''}",
-                         "summary": f"{topic} hakkında ayrıntılar", "published_at": f"2026-09-0{day}T1{k}:00:00+03:00"})
+                         "summary": f"{topic} hakkında ayrıntılar" + (" T.C. Kimlik No 10000000146" if st == k == 0 else ""), "published_at": f"2026-09-0{day}T1{k}:00:00+03:00"})
     for n in range(60):
         o = sorted(OUTLETS)[n % 8]
         rows.append({"source": o, "url": f"https://{o}.com/x/{n}", "title": f"tekil haber {n} {WORDS[n % 12]}",
@@ -61,6 +61,9 @@ class BuildTest(unittest.TestCase):
             self.assertNotIn("s1", [e["i"] for e in core["E"] if e.get("auto")])
             pack = json.loads(gzip.decompress((out / "a-2026-09.bin").read_bytes()))
             self.assertEqual(len(pack["i"]), len(rows))
+            ledes = gzip.decompress((out / "l-2026-09.bin").read_bytes()).decode()
+            self.assertIn("Kimlik No ***********", ledes)               # national ID masked in the public bundle
+            self.assertNotIn("10000000146", ledes)
             self.assertEqual(sorted(core["meta"]["perDay"]), ["2026-09-01", "2026-09-02", "2026-09-03"])
             # Second build reuses event ids.
             ids1 = sorted(e["i"] for e in core["E"])

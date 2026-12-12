@@ -21,6 +21,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from . import analyze as an
 from . import classify, cluster, events as ev, narratives, score, topics, urlpack
+from .privacy import mask_national_ids
 from .config import REPO, params_dict
 from .derived import DayCache
 from .events import WORD, STOP
@@ -56,13 +57,13 @@ def load_articles(store: Store, work: Path, days: list[str]) -> tuple[list[dict]
         for r in store.read_day(d):
             h, lede = s[r["id"]]["h"], s[r["id"]]["l"]
             pid = "h" + r["id"][:11]
-            a = {"i": pid, "_id": r["id"], "s": r["source"], "t": r["title"], "u": r["url"],
+            a = {"i": pid, "_id": r["id"], "s": r["source"], "t": mask_national_ids(r["title"]), "u": r["url"],
                  "d": local_minute(r["published_at"]), "c": l[r["id"]]["c"], "k": h["k"], "v": h["v"],
                  "b": h["b"], "p": l[r["id"]]["p"], "e": h["e"]}
             summary = r["summary"].strip()
             if summary and tr_lower(summary) != tr_lower(r["title"]) and lede is not None:
                 a["lv"] = lede["v"]
-                ledes[pid] = summary
+                ledes[pid] = mask_national_ids(summary)  # the bundle is public; the store stays private
             arts.append(a)
     arts.sort(key=lambda a: (a["d"], a["i"]))
     ids = [a["i"] for a in arts]
