@@ -1,0 +1,246 @@
+import contextlib
+import gzip
+import io
+import json
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import aiohttp
+import backfill
+from test_backfill import page
+
+BASE = 'https://example.com'
+SOURCE = dict(slug='example', name='Example', url=BASE, feeds=[])
+
+
+def index(*paths):
+    return ('<sitemapindex>' + ''.join(f'<sitemap><loc>{BASE}{p}</loc></sitemap>' for p in paths) + '</sitemapindex>').encode()
+
+
+def urls(*entries):
+    return ('<urlset>' + ''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{modified}</lastmod></url>'
+                               for p, modified in entries) + '</urlset>').encode()
+
+
+class RegressionTests(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.args = SimpleNamespace(db=Path(self.tmp.name) / 'b.sqlite3', status=Path(self.tmp.name) / 'status.json',
+                                    concurrency=2, delay=0, timeout=5, site_timeout=10, max_sitemaps=100,
+                                    max_pages=100, lastmod_slack=3, full_text=False,
+                                    limit=100, interval=0, start=date(2026, 9, 1), end=date(2026, 10, 10))
+
+    async def run_maps(self, maps, robots=None, source=SOURCE):
+        hits = []
+        async def fetch(_collector, _session, url, cache=False):
+            path = url.removeprefix(BASE)
+            hits.append(path)
+            if path == '/robots.txt':
+                value = robots if robots is not None else f'Sitemap: {BASE}/sitemap.xml\n'.encode()
+            else:
+                value = maps.get(path)
+            if isinstance(value, Exception):
+                raise value
+            return (value, url) if value is not None else None
+        output = io.StringIO()
+        with patch.object(backfill.Backfill, 'fetch', fetch), contextlib.redirect_stdout(output):
+            code = await backfill.Backfill(self.args).run([source])
+        status = json.loads(self.args.status.read_text())['sources'][0]
+        return code, [json.loads(line) for line in output.getvalue().splitlines()], status, hits
+
+    async def test_all_undated_archives_with_candidates_and_deep_indexes(self):
+        maps = {'/sitemap.xml': index('/2026-09.xml', '/archive.xml'),
+                '/2026-09.xml': urls(('/first', '2026-09-02')),
+                '/archive.xml': index('/level2.xml'), '/level2.xml': index('/level3.xml'),
+                '/level3.xml': index('/level4.xml'), '/level4.xml': urls(('/updated', '2026-10-20'), ('/undated', '')),
+                '/first': page('First', '2026-09-02'), '/updated': page('Updated', '2026-09-03'),
+                '/undated': page('Undated', '2026-09-04')}
+        code, rows, status, hits = await self.run_maps(maps)
+        self.assertEqual(code, 0)
+        self.assertEqual({r['title'] for r in rows}, {'First', 'Updated', 'Undated'})
+        self.assertIn('/level4.xml', hits)
+        self.assertEqual(status['status'], 'ok')
+
+    async def test_resume_advances_past_saved_and_out_of_window_pages(self):
+        maps = {'/sitemap.xml': urls(('/event-2026-08-01', '2026-10-20'), ('/outside', '2026-10-20'), ('/third', '')),
+                '/event-2026-08-01': page('September story', '2026-09-05'),
+                '/outside': page('August story', '2026-08-02'), '/third': page('Third', '2026-09-06')}
+        self.args.max_pages = 1
+        results = [await self.run_maps(maps) for _ in range(4)]
+        self.assertEqual([r[0] for r in results], [3, 3, 0, 0])
+        self.assertEqual([len(r[1]) for r in results], [1, 0, 1, 0])
+        self.assertNotIn('/event-2026-08-01', results[1][3])
+        self.assertNotIn('/outside', results[2][3])
+        self.assertNotIn('/third', results[3][3])
+
+    async def test_sitemap_limit_reports_partial(self):
+        self.args.max_sitemaps = 1
+        code, _, status, _ = await self.run_maps({'/sitemap.xml': index('/archive.xml')})
+        self.assertEqual(code, 3)
+        self.assertEqual(status['status'], 'partial')
+        self.assertTrue(any('--max-sitemaps' in e['error'] for e in status['errors']))
+
+    async def test_robots_disallows_sitemap_requests(self):
+        code, rows, status, hits = await self.run_maps({'/secret.xml': urls(('/first', '2026-09-02'))},
+            f'User-agent: *\nDisallow: /secret.xml\nSitemap: {BASE}/secret.xml\n'.encode())
+        self.assertEqual(code, 3)
+        self.assertFalse(rows)
+        self.assertNotIn('/secret.xml', hits)
+        self.assertEqual(status['skipped_robots'], 1)
+
+    async def test_robots_blocked_articles_do_not_consume_page_budget(self):
+        self.args.max_pages = 1
+        maps = {'/sitemap.xml': urls(('/blocked', '2026-09-02'), ('/allowed', '2026-09-03')),
+                '/allowed': page('Allowed', '2026-09-03')}
+        code, rows, status, hits = await self.run_maps(maps,
+            f'User-agent: *\nDisallow: /blocked\nSitemap: {BASE}/sitemap.xml\n'.encode())
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['Allowed'])
+        self.assertNotIn('/blocked', hits)
+        self.assertEqual(status['skipped_robots'], 1)
+
+    async def test_unavailable_robots_blocks_origin_once(self):
+        code, rows, status, hits = await self.run_maps({'/sitemap.xml': urls(('/first', '2026-09-02'))},
+                                                      aiohttp.ClientConnectionError('offline'))
+        self.assertEqual(code, 3)
+        self.assertFalse(rows)
+        # The publisher is asked once; only the Internet Archive fallback may follow.
+        self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
+        self.assertEqual(len(status['errors']), 1)
+
+    async def test_page_without_a_story_is_not_fetched_again(self):
+        maps = {'/sitemap.xml': urls(('/gallery', '2026-09-02'), ('/first', '2026-09-02')),
+                '/gallery': b'<h1>Photo gallery</h1>', '/first': page('First', '2026-09-02')}
+        _, _, status, hits = await self.run_maps(maps)
+        self.assertEqual(status['unparsed'], 1)
+        self.assertEqual(status['requests'], len([h for h in hits if h != '/robots.txt']))
+        _, _, status, hits = await self.run_maps(maps)
+        self.assertNotIn('/gallery', hits)
+
+    async def test_checked_pages_are_remembered_across_windows(self):
+        maps = {'/sitemap.xml': urls(('/old', ''), ('/later', '')),
+                '/old': page('Old', '2026-08-01'), '/later': page('Later', '2026-09-05')}
+        self.args.start, self.args.end = date(2026, 9, 1), date(2026, 9, 3)
+        _, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual((rows, status['out_of_window']), ([], 2))
+        self.args.start, self.args.end = date(2026, 9, 4), date(2026, 9, 6)
+        _, rows, _, hits = await self.run_maps(maps)
+        self.assertNotIn('/old', hits)  # its day is known and outside this window too
+        self.assertEqual([r['title'] for r in rows], ['Later'])  # its day is inside the new window
+
+    async def test_service_pages_in_sitemaps_are_skipped(self):
+        maps = {'/sitemap.xml': urls(('/namaz-vakitleri/guaruja-sp', '2026-09-02'), ('/borsa/hisse/98825-', '2026-09-02'),
+                                    ('/hava-durumu/2-eylul-hava-durumu-3487300', '2026-09-02'),
+                                    ('/yazarlar/ahmet/gundem-yazisi', '2026-09-02'), ('/first', '2026-09-02')),
+                '/namaz-vakitleri/guaruja-sp': page('Prayer times', '2026-09-02'),
+                '/borsa/hisse/98825-': page('Stock quote', '2026-09-02'),
+                '/hava-durumu/2-eylul-hava-durumu-3487300': page('Forecast story', '2026-09-02'),
+                '/yazarlar/ahmet/gundem-yazisi': page('Column', '2026-09-02'), '/first': page('First', '2026-09-02')}
+        _, rows, status, hits = await self.run_maps(maps)
+        # Columns and dated stories in a service section are kept; self-updating pages are not fetched.
+        self.assertEqual(sorted(r['title'] for r in rows), ['Column', 'First', 'Forecast story'])
+        self.assertNotIn('/namaz-vakitleri/guaruja-sp', hits)
+        self.assertNotIn('/borsa/hisse/98825-', hits)
+        self.assertEqual(status['section_skipped'], 2)
+
+    async def test_transient_article_failure_is_retried_on_resume(self):
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
+        self.assertEqual((await self.run_maps(maps))[0], 3)
+        maps['/first'] = page('Recovered', '2026-09-02')
+        code, rows, _, hits = await self.run_maps(maps)
+        self.assertEqual(code, 0)
+        self.assertEqual(rows[0]['title'], 'Recovered')
+        self.assertIn('/first', hits)
+
+    async def test_bad_article_does_not_stop_other_candidates(self):
+        maps = {'/sitemap.xml': urls(('/bad', '2026-09-02'), ('/good', '2026-09-03')),
+                '/bad': b'invalid', '/good': page('Good', '2026-09-03')}
+        import news
+        original = news.parse_article
+        def parse(body, source, url):
+            if body == b'invalid':
+                raise ValueError('broken article')
+            return original(body, source, url)
+        with patch('news.parse_article', side_effect=parse):
+            code, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual(code, 3)
+        self.assertEqual([r['title'] for r in rows], ['Good'])
+        self.assertEqual(status['unparsed'], 1)
+        maps['/bad'] = page('Repaired', '2026-09-02')
+        self.assertEqual((await self.run_maps(maps))[1][0]['title'], 'Repaired')
+
+    async def test_t24_listing_recovers_after_soft_404_feed_and_stale_page(self):
+        self.args.end = datetime.now(backfill.TURKEY_TIME).date()
+        self.args.start = self.args.end - timedelta(days=1)
+        months = tuple(backfill.MONTHS_TR)
+
+        def card(story_id, day, title):
+            date_label = f"{day.day} {months[day.month - 1]} {day.year} 09:15"
+            return f'''<div class="aramakartalanimobilcard">
+                <div class="aramakartalanimobilcardtarih"><p>{date_label}</p></div>
+                <a href="/gundem/headline,{story_id}"><h4>{title}</h4></a></div>'''
+
+        newest = card(1001, self.args.end, "Latest listing story")
+        older = card(1002, self.args.start - timedelta(days=1), "Stale listing story")
+        recovered = card(1003, self.args.start, "Yesterday listing story")
+        source = dict(SOURCE, slug="t24", feeds=[f"{BASE}/rss"])
+        maps = {"/rss": b"<html>404</html>", "/son-dakika": newest.encode(),
+                "/son-dakika?page=2": older.encode(), "/son-dakika?page=3": (newest + recovered).encode()}
+        code, rows, status, hits = await self.run_maps(maps, robots=b"User-agent: *\nDisallow:\n", source=source)
+        self.assertEqual(code, 0)
+        self.assertEqual({(row["title"], row["method"]) for row in rows},
+                         {("Latest listing story", "listing"), ("Yesterday listing story", "listing")})
+        self.assertEqual((status["feeds"], status["listing_pages"], status["listing_candidates"]), (0, 3, 2))
+        self.assertNotIn("/gundem/headline,1001", hits)
+        _, rows, status, _ = await self.run_maps(maps, robots=b"User-agent: *\nDisallow:\n", source=source)
+        self.assertEqual((rows, status["found"], status["new"]), ([], 2, 0))
+
+    async def test_recent_listing_follows_robots_and_requires_article_publication_date(self):
+        today = datetime.now(backfill.TURKEY_TIME).date()
+        self.args.start = self.args.end = today
+        self.args.news_only = True
+        source = dict(SOURCE, recent_pages=[f"{BASE}/blocked-listing", f"{BASE}/latest"])
+        listing = b'''<html><a href="/this-is-a-recent-news-headline-1234">A recent and clearly recognizable headline</a>
+            <a href="/this-is-an-old-news-headline-5678">An older and clearly recognizable headline</a>
+            <a href="/this-is-a-blocked-news-headline-9012">A blocked and clearly recognizable headline</a>
+            <a href="https://other.com/foreign-story-3333">A foreign and clearly recognizable headline</a></html>'''
+        maps = {"/latest": listing, "/sitemap.xml": urls(("/spor/sport-story-1234", str(today))),
+                "/this-is-a-recent-news-headline-1234": page("Allowed", str(today)),
+                "/this-is-an-old-news-headline-5678": page("Outside", str(today - timedelta(days=1)))}
+        robots = b"User-agent: *\nDisallow: /blocked-listing\nDisallow: /this-is-a-blocked-news-headline-9012\n"
+        code, rows, status, hits = await self.run_maps(maps, robots=robots, source=source)
+        self.assertEqual(code, 0)
+        self.assertEqual([(row["title"], row["method"]) for row in rows], [("Allowed", "listing+html")])
+        self.assertEqual((status["listing_pages"], status["listing_candidates"], status["out_of_window"]), (1, 3, 1))
+        self.assertEqual(status["section_skipped"], 1)
+        self.assertNotIn("/spor/sport-story-1234", hits)
+        self.assertNotIn("/blocked-listing", hits)
+        self.assertNotIn("/this-is-a-blocked-news-headline-9012", hits)
+        self.assertNotIn("https://other.com/foreign-story-3333", hits)
+
+        self.args.start = self.args.end = today - timedelta(days=7)
+        code, rows, status, hits = await self.run_maps(maps, robots=robots, source=source)
+        self.assertEqual((code, rows, status["listing_pages"]), (2, [], 0))
+        self.assertNotIn("/latest", hits)
+
+    async def test_source_path_limits_candidates_to_its_edition(self):
+        maps = {'/sitemap.xml': urls(('/turkce/articles/one', '2026-09-02'), ('/news/two', '2026-09-03'),
+                                     ('/turkcell-three', '2026-09-04')),
+                '/turkce/articles/one': page('Turkish', '2026-09-02'), '/news/two': page('English', '2026-09-03'),
+                '/turkcell-three': page('Lookalike', '2026-09-04')}
+        code, rows, status, hits = await self.run_maps(maps, source=dict(SOURCE, url=f'{BASE}/turkce'))
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['Turkish'])
+        self.assertEqual(status['section_skipped'], 2)
+        self.assertIn('/sitemap.xml', hits)
+        self.assertNotIn('/news/two', hits)
+        self.assertEqual(len((await self.run_maps(maps))[1]), 2)  # the first run saved one of the three
+
+    async def test_gzipped_archive(self):
+        body = urls(('/first', '2026-09-02'))
+        self.assertEqual(backfill.parse_sitemap(gzip.compress(body), BASE), backfill.parse_sitemap(body, BASE))
