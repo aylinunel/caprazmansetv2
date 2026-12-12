@@ -1,5 +1,14 @@
 # Status
 
+## code-audit-v2 (2026-12-12)
+Phase: **Audit complete → modernize review → Karpathy final review → owner approval**
+- [x] 10x audit: `.10x/reviews/2026-12-12-code-audit.md` (F1–F9)
+- [ ] code-modernization review
+- [ ] Karpathy final review, agreed edit list
+- [ ] Owner approval, apply, test, push
+
+# Status
+
 Phase: **Design complete — approved** (2026-11-06)
 
 - [x] Architecture analysis and options (architect)

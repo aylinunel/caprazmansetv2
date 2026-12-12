@@ -1,5 +1,8 @@
 # Handoff
 
+## Current handoff — 10x audit → modernize review (2026-12-12)
+Read `.10x/reviews/2026-12-12-code-audit.md`. Proposed: F1–F5. Deferred: F6–F8. No action: F9.
+
 ## Current handoff — architect → staff engineer / EM (2026-11-06)
 Read `.10x/decisions/architect/scalable-architecture.md`.
 - Modules: `pipeline/`, `publish/` (new), `site/` (reads `/api/v1` via `data.get`).
