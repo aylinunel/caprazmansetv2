@@ -1,0 +1,106 @@
+"""Publish checks for the daily build: python -m capraz_pipeline.publish_checks OUT [PREV_OUT].
+
+OUT is the new build's data bundle, PREV_OUT the last published one (absent on the first run).
+Prints one line per failed check and exits 1 if any failed. The smoke render runs separately
+(site/tests/smoke.cjs); everything else that gates a publish is here.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import statistics
+import sys
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+from .privacy import _ELEVEN, is_national_id
+
+VOLUME_BAND = 0.40          # newest complete day within ±40 % of the 7 days before it
+ID_CHURN_MAX = 0.02         # share of the last build's event ids that may disappear
+STALE_DAYS = 1              # newest collected day may be at most yesterday
+PACK_MAX = 25 * 2**20       # Cloudflare Pages per-file limit
+TOTAL_MAX = 250 * 2**20
+
+
+def _load(path: Path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def volume(per_day: dict[str, int]) -> list[str]:
+    days = sorted(per_day)[:-1]            # the last day is still being collected
+    if len(days) < 8:
+        return []
+    last, before = days[-1], [per_day[d] for d in days[-8:-1]]
+    med = statistics.median(before)
+    if abs(per_day[last] - med) > VOLUME_BAND * med:
+        return [f"volume: {last} has {per_day[last]} headlines, 7-day median {med:g}"]
+    return []
+
+
+def freshness(per_day: dict[str, int], today: date) -> list[str]:
+    newest = max(per_day) if per_day else "none"
+    if newest < (today - timedelta(days=STALE_DAYS)).isoformat():
+        return [f"freshness: newest collected day is {newest}, today is {today}"]
+    return []
+
+
+def outlets(core: dict) -> list[str]:
+    newest = max(core["meta"]["perDay"])
+    cutoff = (date.fromisoformat(newest) - timedelta(days=1)).isoformat()
+    last = {f["s"]: f["l"] for f in core["FD"]}
+    gone = [s for s in core["meta"]["v2"]["activeSet"] if (last.get(s) or "") < cutoff]
+    return [f"outlets: no stories since {cutoff} from {', '.join(sorted(gone))}"] if gone else []
+
+
+def id_churn(prev_members: dict, new_members: dict) -> list[str]:
+    if not prev_members:
+        return []
+    lost = set(prev_members) - set(new_members)
+    if len(lost) > ID_CHURN_MAX * len(prev_members):
+        return [f"event ids: {len(lost)} of {len(prev_members)} previous ids disappeared"]
+    return []
+
+
+def sizes(site: Path) -> list[str]:
+    files = [p for p in site.rglob("*") if p.is_file()]
+    out = [f"size: {p.relative_to(site)} is {p.stat().st_size} bytes" for p in files if p.stat().st_size > PACK_MAX]
+    total = sum(p.stat().st_size for p in files)
+    return out + ([f"size: site is {total} bytes"] if total > TOTAL_MAX else [])
+
+
+def privacy(out: Path) -> list[str]:
+    found = 0
+    for pack, field in [(p, "t") for p in out.glob("a-*.bin")] + [(p, "l") for p in out.glob("l-*.bin")]:
+        for text in _load(pack)[field]:
+            found += sum(is_national_id(m) for m in _ELEVEN.findall(text or ""))
+    return [f"privacy: {found} national ID numbers in titles or ledes"] if found else []
+
+
+def run(out: Path, prev: Path | None, site: Path, today: date) -> list[str]:
+    core = _load(out / "core.bin")
+    per_day = core["meta"]["perDay"]
+    prev_members = {}
+    if prev and (prev / "events-members.json").exists():
+        prev_members = json.loads((prev / "events-members.json").read_text())
+    elif prev and (prev / "core.bin").exists():   # seeded from the frozen site: ids are in core.bin
+        prev_members = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}
+    new_members = json.loads((out / "events-members.json").read_text())
+    return (freshness(per_day, today) + volume(per_day) + outlets(core)
+            + id_churn(prev_members, new_members) + sizes(site) + privacy(out))
+
+
+def main(argv=None) -> int:
+    import argparse
+    p = argparse.ArgumentParser(prog="capraz_pipeline.publish_checks")
+    p.add_argument("out", type=Path)
+    p.add_argument("--prev", type=Path)
+    p.add_argument("--site", type=Path, required=True)
+    p.add_argument("--today", type=date.fromisoformat, default=datetime.now(UTC).date())
+    a = p.parse_args(argv)
+    failed = run(a.out, a.prev, a.site, a.today)
+    print("\n".join(failed) or "publish checks: all passed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

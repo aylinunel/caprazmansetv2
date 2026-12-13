@@ -14,7 +14,7 @@ cron, daily 01:41 UTC (04:41 Türkiye; after the 00:17 collection)  + manual wor
   1. checkout main; fetch backfill-data (collected exports) and pipeline-state (store, day caches,
      events-members.json, last core.bin)
   2. python -m capraz_pipeline run --from <exports> --since 2026-09-01 --no-validate
-     (ingest only new days; clustering/topics recomputed, ~15 min at current size)
+     (ingest only new days; clustering/topics recomputed; measured: 46 min cold on 731k headlines, see ADR-0003)
   3. publish checks (all must pass):
      - headline count within ±40 % of the previous build's last-7-day median
      - every active outlet present
@@ -31,7 +31,7 @@ cron, daily 01:41 UTC (04:41 Türkiye; after the 00:17 collection)  + manual wor
   they do not grow git history by ~60 MB a day.
 
 ## Cost
-About 15–20 Actions minutes a day for the analysis, plus about 900 a month for collection: roughly
+About one run a day for the analysis (timings in ADR-0003), plus about 900 a month for collection: roughly
 1,500 minutes a month from the plan's included minutes.
 
 ## Owner decisions (2026-12-13)

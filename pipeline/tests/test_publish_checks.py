@@ -1,0 +1,96 @@
+import gzip
+import json
+import tempfile
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+from capraz_pipeline import publish_checks as pc
+
+VALID = "10000000146"  # checksum-valid test number, not a real person
+TODAY = date(2026, 12, 13)
+
+
+def per_day(counts):
+    """counts for consecutive days ending today (today is the partial day)."""
+    return {(TODAY - timedelta(days=len(counts) - 1 - i)).isoformat(): n for i, n in enumerate(counts)}
+
+
+def write_build(d: Path, days, members, title="Haber", lede="Spot"):
+    d.mkdir(parents=True, exist_ok=True)
+    newest = max(days)
+    core = {"meta": {"perDay": days, "v2": {"activeSet": ["aa", "sabah"]}},
+            "FD": [{"s": "aa", "l": newest}, {"s": "sabah", "l": newest}]}
+    (d / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
+    (d / "a-2026-12.bin").write_bytes(gzip.compress(json.dumps({"t": [title]}).encode()))
+    (d / "l-2026-12.bin").write_bytes(gzip.compress(json.dumps({"l": [lede, None]}).encode()))
+    (d / "events-members.json").write_text(json.dumps(members))
+
+
+class PublishChecksTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.members = {f"s{i}": [f"h{i}"] for i in range(100)}
+
+    def check(self, days, members=None, prev_members=None, **kw):
+        out, prev = self.tmp / "out", self.tmp / "prev"
+        write_build(out, days, members or self.members, **kw)
+        write_build(prev, days, prev_members or self.members)
+        return pc.run(out, prev, out, TODAY)
+
+    def test_normal_build_passes(self):
+        self.assertEqual(self.check(per_day([100] * 9 + [10])), [])
+
+    def test_first_run_without_previous_build_passes(self):
+        write_build(self.tmp / "out", per_day([100] * 9 + [10]), self.members)
+        self.assertEqual(pc.run(self.tmp / "out", None, self.tmp / "out", TODAY), [])
+
+    def test_churn_against_seed_core_without_members_file(self):
+        out, prev = self.tmp / "out", self.tmp / "prev"
+        write_build(out, per_day([100] * 9 + [10]), {"s1": ["h1"]})
+        prev.mkdir()
+        core = {"E": [{"i": "s1", "a": ["h1"]}, {"i": "s2", "a": ["h2"]}]}
+        (prev / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
+        self.assertIn("event ids: 1 of 2", pc.run(out, prev, out, TODAY)[0])
+
+    def test_volume_drop_fails(self):
+        self.assertIn("volume", self.check(per_day([100] * 8 + [50, 10]))[0])
+
+    def test_volume_spike_fails(self):
+        self.assertIn("volume", self.check(per_day([100] * 8 + [150, 10]))[0])
+
+    def test_stale_collection_fails(self):
+        days = {(TODAY - timedelta(days=i)).isoformat(): 100 for i in range(2, 12)}
+        self.assertTrue(any(f.startswith("freshness") for f in self.check(days)))
+
+    def test_outlet_gone_fails(self):
+        days = per_day([100] * 9 + [10])
+        out = self.tmp / "out"
+        write_build(out, days, self.members)
+        core = pc._load(out / "core.bin")
+        core["FD"][1]["l"] = "2026-12-01"
+        (out / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
+        self.assertEqual(pc.run(out, None, out, TODAY), ["outlets: no stories since 2026-12-12 from sabah"])
+
+    def test_event_id_churn_fails(self):
+        kept = {k: v for k, v in list(self.members.items())[3:]}
+        self.assertIn("event ids: 3 of 100", self.check(per_day([100] * 9 + [10]), members=kept)[0])
+
+    def test_small_churn_passes(self):
+        kept = {k: v for k, v in list(self.members.items())[2:]}
+        self.assertEqual(self.check(per_day([100] * 9 + [10]), members=kept), [])
+
+    def test_national_id_fails(self):
+        self.assertIn("privacy: 1", self.check(per_day([100] * 9 + [10]), lede=f"Kimlik No {VALID}")[0])
+        self.assertIn("privacy: 1", self.check(per_day([100] * 9 + [10]), title=f"TC {VALID}")[0])
+
+    def test_oversized_file_fails(self):
+        out = self.tmp / "out"
+        write_build(out, per_day([100] * 9 + [10]), self.members)
+        with open(out / "big.bin", "wb") as f:
+            f.truncate(pc.PACK_MAX + 1)
+        self.assertEqual(pc.run(out, None, out, TODAY), [f"size: big.bin is {pc.PACK_MAX + 1} bytes"])
+
+
+if __name__ == "__main__":
+    unittest.main()
