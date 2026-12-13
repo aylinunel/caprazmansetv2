@@ -1,6 +1,6 @@
 # Daily analysis job — design (2026-12-13)
 
-Status: **draft, awaiting owner approval**. Implements architecture step 0
+Status: **approved by the owner on 2026-12-13**, with the decisions below. Implements architecture step 0
 (`.10x/decisions/architect/scalable-architecture.md` §4.5).
 
 ## Goal
@@ -34,15 +34,15 @@ cron, daily 01:41 UTC (04:41 Türkiye; after the 00:17 collection)  + manual wor
 About 15–20 Actions minutes a day for the analysis, plus about 900 a month for collection: roughly
 1,500 minutes a month from the plan's included minutes.
 
-## Open decisions (owner)
-1. **Where the public site is published:**
-   - GitHub Pages, which needs a paid plan for a private repo;
-   - Cloudflare Pages, free, needs a deploy token as a repository secret;
-   - the Final CM artifact, which cannot be updated from Actions, so it would be a manual snapshot.
-2. **Daily AI review (BiasGuard):**
-   - off at first, so new events show "henüz incelenmedi"; or
-   - on, with an LLM API key as a repository secret and the approved $5/day cap.
-3. **Time of day:** default 01:41 UTC.
+## Owner decisions (2026-12-13)
+1. **Site host: Cloudflare Pages.** The job deploys the checked build with Wrangler. The owner creates the
+   Cloudflare project and adds `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
+   The token is never sent in chat.
+2. **Daily AI review: off for now.** New events show "henüz incelenmedi". The existing BiasGuard results
+   are carried forward unchanged.
+3. **Time of day:** 01:41 UTC.
+4. **`public/` on `main` stays the frozen 8.2 snapshot** pinned by the provenance tests. The daily build goes
+   only to Cloudflare and the state branch.
 
 ## Tests
 - Workflow linted (actionlint) and listed in `tests_repo/test_ci.py`.
