@@ -68,7 +68,9 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
   - freshness: the newest collected day is at most yesterday (the collector has not stalled);
   - volume: the newest complete day is within ±40 % of the median of the 7 days before it;
   - outlets: every active outlet has stories from the last two days;
-  - event ids: under 2 % of the last checked build's ids disappear;
+  - event ids: under 2 % of the last checked build's ids disappear. The first run, against the frozen 8.2 seed, allows
+    10 %: moving from 8.2's corpus to the full backfill dissolved 287 borderline 5-outlet events and
+    re-identified 268 grown ones (555 of 9,230, 6.0 %; none had a BiasGuard review);
   - sizes: every file ≤ 24 MiB (32 MiB once base64-encoded for the artifact), the site ≤ 250 MiB;
   - privacy: no checksum-valid national ID number in any title or lede;
   - smoke render of the built page (the CI smoke test).
