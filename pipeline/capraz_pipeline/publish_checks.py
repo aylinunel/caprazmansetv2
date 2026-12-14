@@ -18,7 +18,7 @@ from .privacy import _ELEVEN, is_national_id
 VOLUME_BAND = 0.40          # newest complete day within ±40 % of the 7 days before it
 ID_CHURN_MAX = 0.02         # share of the last build's event ids that may disappear
 STALE_DAYS = 1              # newest collected day may be at most yesterday
-PACK_MAX = 25 * 2**20       # Cloudflare Pages per-file limit
+PACK_MAX = 24 * 2**20       # Claude artifacts take 32 MiB a file; packs grow by 4/3 as base64
 TOTAL_MAX = 250 * 2**20
 
 
