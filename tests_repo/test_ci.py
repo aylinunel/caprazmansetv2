@@ -23,6 +23,15 @@ class CiTest(unittest.TestCase):
         self.assertIn("contents: read", text)
         self.assertNotIn("secrets.", text)
 
+    def test_daily_job_checks_before_it_publishes(self):
+        text = (WORKFLOW.parent / "daily-analysis.yml").read_text(encoding="utf-8")
+        order = [text.index(step) for step in ("python -m capraz_pipeline run ",
+                                               "python -m capraz_pipeline.publish_checks",
+                                               "node site/tests/smoke.cjs",
+                                               "wrangler@", "git push -qf")]
+        self.assertEqual(order, sorted(order))
+        self.assertNotIn("public/data/", text.split("Restore the day store")[1])  # never writes the frozen site
+
 
 if __name__ == "__main__":
     unittest.main()
