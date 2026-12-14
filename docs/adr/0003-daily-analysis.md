@@ -1,6 +1,6 @@
-# ADR-0003: Daily analysis job, published to Cloudflare Pages
+# ADR-0003: Daily analysis job; the site stays the Final CM Claude artifact
 
-**Status:** Accepted (owner decisions recorded 2026-12-13)
+**Status:** Accepted (owner decisions recorded 2026-12-13; hosting revised 2026-12-14)
 **Date:** 2026-12-13
 **Deciders:** Aylin Unel
 **Spec:** `.10x/specs/2026-12-13-daily-analysis-design.md`
@@ -40,34 +40,36 @@ collection), also runnable by hand:
 
 ```
 backfill-data ──┐
-pipeline-state ─┼─▶ capraz_pipeline run ─▶ publish checks ─▶ smoke render ─▶ wrangler pages deploy
+pipeline-state ─┼─▶ capraz_pipeline run ─▶ publish checks ─▶ smoke render ─▶ run artifact `site` (7 days)
 Actions cache ──┘   (ingest new days,      (all must pass)                    │
  (day store)         full rebuild)                                            ▼
                                                                  force-push pipeline-state
 ```
 
-- **Hosting: Cloudflare Pages** (owner decision 1). Every file is under its 25 MiB limit; the
-  checks enforce that. `public/` on `main` stays the frozen 8.2 snapshot pinned by the provenance
-  tests (decision 4); the job never writes to `main`.
+- **Hosting: the Final CM Claude artifact, refreshed on request** (owner decision, 2026-12-14; replaces
+  the 2026-12-13 Cloudflare Pages decision). GitHub cannot publish a Claude artifact, so the job keeps
+  each checked build as the run's `site` artifact for 7 days, and a Claude session republishes Final CM
+  from the newest one when the owner asks. `public/` on `main` stays the frozen 8.2 snapshot pinned by
+  the provenance tests (decision 4); the job never writes to `main`.
 - **State is split by whether it can be rebuilt.**
-  - *Durable, small, not derivable:* the last published `core.bin` and `events-members.json`
+  - *Durable, small, not derivable:* the last checked `core.bin` and `events-members.json`
     (they keep event ids, and therefore links and reviews, stable) and the carried-forward
     BiasGuard results. They live on the private `pipeline-state` branch as one force-pushed
-    commit (≈7 MB), written only after a successful deploy, so the state always matches the live
-    site.
+    commit (≈7 MB), written only after every check passed, so each run compares against a good
+    build.
   - *Large, derivable:* the day store, embeddings and models (150 MB). They live in the Actions
     cache. A cache miss only costs a cold run.
   - The first run seeds the state from the frozen 8.2 `core.bin`, so 8.2's event ids and its
     BiasGuard reviews carry over.
 - **AI review off** (decision 2). The BiasGuard results in the state are carried forward unchanged;
   new events show "henüz incelenmedi".
-- **Publish checks** (`capraz_pipeline/publish_checks.py`, unit-tested). Any failure stops the
-  publish and leaves the last good site live:
+- **Publish checks** (`capraz_pipeline/publish_checks.py`, unit-tested). Any failure fails the job,
+  keeps no `site` artifact and saves no state:
   - freshness: the newest collected day is at most yesterday (the collector has not stalled);
   - volume: the newest complete day is within ±40 % of the median of the 7 days before it;
   - outlets: every active outlet has stories from the last two days;
-  - event ids: under 2 % of the last published ids disappear;
-  - sizes: every file ≤ 25 MiB, the site ≤ 250 MiB;
+  - event ids: under 2 % of the last checked build's ids disappear;
+  - sizes: every file ≤ 24 MiB (32 MiB once base64-encoded for the artifact), the site ≤ 250 MiB;
   - privacy: no checksum-valid national ID number in any title or lede;
   - smoke render of the built page (the CI smoke test).
 - `concurrency: daily-analysis`: two runs never overlap. Collection and analysis do not block
@@ -79,25 +81,26 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
   breaks the provenance pins of the frozen snapshot.
 - **Keep the whole store on a state branch.** Rejected: 150 MB force-pushed daily for data that can
   be rebuilt from `backfill-data`; the cache is the right home for it.
-- **GitHub Pages.** On a private repository it needs a paid GitHub plan; the owner chose Cloudflare
-  Pages, which deploys from the job and needs no public copy of the repository.
+- **A self-updating website** (Cloudflare Pages, or a small public repo on GitHub Pages; the data
+  repository itself must stay private). Deferred by the owner: Final CM stays the site for now.
+  Switching later changes only the step after the checks.
+- **A scheduled Claude session republishing Final CM daily.** Rejected for now: about 130 MB of
+  base64 data per refresh over several uploads, and a session a day, for an update the owner can ask
+  for when needed.
 - **Incremental clustering now (plan step 4).** Deferred: a full rebuild fits the time budget today,
   and step 4 is marked risky in the plan.
 
 ## Consequences
 
-- The site updates daily without anyone running anything. A failed check emails the owner (GitHub's
-  failed-workflow notice) and nothing is published.
+- The analysis runs daily without anyone running anything; Final CM changes only when refreshed. A failed check emails the owner (GitHub's
+  failed-workflow notice) and no build is kept.
 - Cost: about 45 minutes a day (≈1,400 minutes a month, growing with the corpus), plus about 900 a
   month for collection: about 2,300 Actions minutes a month.
-- The owner must create the Cloudflare Pages project and add the `CLOUDFLARE_API_TOKEN` and
-  `CLOUDFLARE_ACCOUNT_ID` repository secrets (and, if the project is not called `caprazmanset`, the
-  `CLOUDFLARE_PAGES_PROJECT` repository variable). Until then the job can run as a dry run
-  (`publish` off), which keeps the built site as a run artifact for 3 days.
+- Final CM is visible only to the owner until shared from claude.ai.
 - **To revisit:**
   - **memory first**: at 6.4 GB peak the job is the first thing to break as the corpus grows. If a run is
     killed for memory, add swap to the job or move to a larger runner, and bring plan step 4 forward;
   - when a cold run passes about 90 minutes, or the corpus passes about 1.5 M headlines: do plan
     step 4 (incremental clustering with weekly and monthly rebuilds);
-  - when a month's pack nears 25 MiB (November's lede pack is 15.3 MB): split packs by half-month;
+  - when a month's pack nears 24 MiB (November's lede pack is 15.3 MB): split packs by half-month;
   - the volume band if weekend dips or new sitemaps trip it falsely.

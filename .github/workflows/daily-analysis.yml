@@ -1,11 +1,12 @@
 name: Daily analysis
 
-# Once a day: analyse everything collected since 1 Sep (backfill-data), check the build, and
-# publish it to Cloudflare Pages only if every check passes. Otherwise the last good site stays.
+# Once a day: analyse everything collected since 1 Sep (backfill-data) and check the build. A build
+# that passes every check is kept as the run's `site` artifact (7 days); the Final CM Claude artifact
+# is refreshed from it on request (owner decision, 2026-12-14). Nothing is deployed from here.
 # See .10x/specs/2026-12-13-daily-analysis-design.md and docs/adr/0003-daily-analysis.md.
 #
 # State between runs:
-#   pipeline-state branch  the last published build's core.bin, events-members.json and the
+#   pipeline-state branch  the last checked build's core.bin, events-members.json and the
 #                          carried-forward BiasGuard results (keeps event ids and reviews stable);
 #                          one force-pushed commit, so history does not grow
 #   Actions cache          the day store and caches under pipeline-root (derivable from
@@ -15,11 +16,6 @@ on:
   schedule:
     - cron: '41 1 * * *'  # 04:41 Türkiye, after the 00:17 UTC collection
   workflow_dispatch:
-    inputs:
-      publish:
-        description: Deploy and save state (off = dry run; the site is kept as a run artifact)
-        type: boolean
-        default: true
 
 permissions:
   contents: write  # only the state push uses it, through a step-scoped token
@@ -32,8 +28,6 @@ jobs:
   analyse:
     runs-on: ubuntu-latest
     timeout-minutes: 150  # a cold run (no cache) took 46 min locally on 731k headlines
-    env:
-      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -102,29 +96,14 @@ jobs:
         run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
       - name: Smoke render
         run: node site/tests/smoke.cjs build-site /tmp/smoke
-      - name: Keep the dry-run site
-        if: env.PUBLISH != 'true'
+      - name: Keep the checked site
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: site
           path: build-site
-          retention-days: 3
-      - name: Deploy to Cloudflare Pages
-        if: env.PUBLISH == 'true'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PROJECT: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'caprazmanset' }}
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets, or run with publish off."
-            exit 1
-          fi
-          npx --yes wrangler@4.173.1 pages deploy build-site --project-name "$PROJECT" --branch main \
-            --commit-hash "$GITHUB_SHA" --commit-message "Daily analysis (run $GITHUB_RUN_ID)"
-      # Saved only after a successful deploy, so the state always matches the live site.
-      - name: Save the published state
-        if: env.PUBLISH == 'true'
+          retention-days: 7
+      # Saved only after every check passed, so the next run compares against a good build.
+      - name: Save the checked state
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -134,6 +113,6 @@ jobs:
           find . -maxdepth 1 -name '*.bin' ! -name core.bin -delete  # packs are rebuilt each run
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898285+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Published state (run $GITHUB_RUN_ID)"
+            commit -qm "Checked state (run $GITHUB_RUN_ID)"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
           git push -qf "https://github.com/$GITHUB_REPOSITORY.git" pipeline-state

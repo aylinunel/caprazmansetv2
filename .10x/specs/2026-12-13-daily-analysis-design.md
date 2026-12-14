@@ -6,7 +6,7 @@ Status: **approved by the owner on 2026-12-13**, with the decisions below. Imple
 ## Goal
 Every day, without anyone running anything, the site reflects the newest collected news. The analysis
 runs on the data `scraper-collect-recent` collects (every 6 h, into the private `backfill-data` branch),
-and only a build that passes every publish check goes live. The last good build stays live otherwise.
+and only a build that passes every publish check is kept for publishing (see the 2026-12-14 revision).
 
 ## Flow
 ```
@@ -22,8 +22,8 @@ cron, daily 01:41 UTC (04:41 Türkiye; after the 00:17 collection)  + manual wor
      - pack size budgets
      - privacy: no checksum-valid national ID in titles or ledes
      - smoke render of the built page (the CI smoke test)
-  4. pass  → save pipeline-state; publish the site (target: open decision 1)
-     fail  → job fails, GitHub emails the owner; nothing is published; state is not saved
+  4. pass  → keep the site as the run artifact `site` (7 days); save pipeline-state
+     fail  → job fails, GitHub emails the owner; no site is kept; state is not saved
 ```
 - `concurrency: daily-analysis` so two runs never overlap; collection and analysis do not block each other.
 - Freshness: the job also fails if the newest collected story is more than 36 h old (the collector stalled).
@@ -35,14 +35,14 @@ About 45 Actions minutes a day for the analysis (measured, ADR-0003), plus about
 about 2,300 minutes a month, growing with the corpus.
 
 ## Owner decisions (2026-12-13)
-1. **Site host: Cloudflare Pages.** The job deploys the checked build with Wrangler. The owner creates the
-   Cloudflare project and adds `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
-   The token is never sent in chat.
+1. ~~Site host: Cloudflare Pages.~~ **Revised 2026-12-14:** the site stays the Final CM Claude artifact.
+   GitHub cannot publish it, so each checked build is kept as a run artifact and Final CM is republished
+   from it by a Claude session when the owner asks. No Cloudflare account or secrets.
 2. **Daily AI review: off for now.** New events show "henüz incelenmedi". The existing BiasGuard results
    are carried forward unchanged.
 3. **Time of day:** 01:41 UTC.
 4. **`public/` on `main` stays the frozen 8.2 snapshot** pinned by the provenance tests. The daily build goes
-   only to Cloudflare and the state branch.
+   only to the run artifact and the state branch.
 
 ## Tests
 - Workflow linted (actionlint) and listed in `tests_repo/test_ci.py`.

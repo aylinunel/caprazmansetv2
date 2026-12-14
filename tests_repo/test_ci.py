@@ -28,7 +28,7 @@ class CiTest(unittest.TestCase):
         order = [text.index(step) for step in ("python -m capraz_pipeline run ",
                                                "python -m capraz_pipeline.publish_checks",
                                                "node site/tests/smoke.cjs",
-                                               "wrangler@", "git push -qf")]
+                                               "upload-artifact@", "git push -qf")]
         self.assertEqual(order, sorted(order))
         self.assertNotIn("public/data/", text.split("Restore the day store")[1])  # never writes the frozen site
 
