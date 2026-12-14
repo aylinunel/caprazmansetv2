@@ -28,5 +28,17 @@ class V7Inline(unittest.TestCase):
             self.assertLess(html.index("/*C*/"), html.index("</script>", app_start))
 
 
+class VendorCopied(unittest.TestCase):
+    def test_every_vendor_script_the_page_loads_is_in_the_built_site(self):
+        import re
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "data").mkdir()
+            out = site.assemble(t / "data", t / "out")
+            wanted = set(re.findall(r"vendor/([\w.-]+\.js)", out.read_text(encoding="utf-8")))
+            self.assertTrue(wanted)
+            self.assertEqual({p.name for p in (t / "out" / "vendor").iterdir()} & wanted, wanted)
+
+
 if __name__ == "__main__":
     unittest.main()

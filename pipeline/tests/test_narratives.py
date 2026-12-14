@@ -51,5 +51,15 @@ class CardConditionsTest(unittest.TestCase):
         self.assertEqual([f.name for f in files], ["batch-1.json", "batch-2.json", "batch-3.json"])
 
 
+class ReferenceNarratives(unittest.TestCase):
+    def test_smoke_event_keeps_its_coded_summary(self):
+        # site/tests/smoke.cjs opens #/olay?e=s4374 and expects its "Ayrışan nokta" split panels. The 8.2 coding
+        # of this event (and 23 others) lived only in the 8.2 core.bin until it was restored to this file.
+        from capraz_pipeline import narratives
+        n = json.loads(narratives.OUT.read_text(encoding="utf-8"))["N"]
+        self.assertEqual(n["w9-s4374"]["ev"], "s4374")
+        self.assertTrue(n["w9-s4374"]["q"]["differ"])
+
+
 if __name__ == "__main__":
     unittest.main()

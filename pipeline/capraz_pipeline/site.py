@@ -12,6 +12,7 @@ from pathlib import Path
 from .config import REPO, SCORER
 
 SITE = REPO / "site"
+VENDOR = REPO / "public" / "vendor"
 V7_ORDER = ["logic", "core", "graph", "viz", "dots", "fog", "press", "motion", "home", "anlati", "anlativ", "olay", "oruntu", "kurum", "parti", "yontem", "ilan", "yenilikler", "aiimza", "lens", "desk"]
 
 
@@ -49,4 +50,7 @@ def assemble(data_dir: Path, dest: Path, title: str = "Çapraz Manşet 8.2", fra
             (dest / "data" / (f.name + ".txt")).write_bytes(base64.b64encode(f.read_bytes()))
         elif f.resolve() != (dest / "data" / f.name).resolve():
             shutil.copy2(f, dest / "data" / f.name)
+    # The graph, motion and AI-signature views load these libraries from vendor/ at run time.
+    if VENDOR.resolve() != (dest / "vendor").resolve():
+        shutil.copytree(VENDOR, dest / "vendor", dirs_exist_ok=True)
     return dest / "index.html"
