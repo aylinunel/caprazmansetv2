@@ -31,8 +31,8 @@ cron, daily 01:41 UTC (04:41 Türkiye; after the 00:17 collection)  + manual wor
   they do not grow git history by ~60 MB a day.
 
 ## Cost
-About one run a day for the analysis (timings in ADR-0003), plus about 900 a month for collection: roughly
-1,500 minutes a month from the plan's included minutes.
+About 45 Actions minutes a day for the analysis (measured, ADR-0003), plus about 900 a month for collection:
+about 2,300 minutes a month, growing with the corpus.
 
 ## Owner decisions (2026-12-13)
 1. **Site host: Cloudflare Pages.** The job deploys the checked build with Wrangler. The owner creates the

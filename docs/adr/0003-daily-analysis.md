@@ -21,8 +21,8 @@ Measured on 2026-12-13 with the full `backfill-data` contents (`python -m capraz
 | unique headlines | 731,622 over 104 days (≈12,000/day in December, ≈3,000/day in September) |
 | events | 18,922 (140 hand-checked) |
 | cold run (empty store, no caches) | 46 min wall clock |
-| warm run (store and caches present) | WARM_TIME |
-| peak memory | PEAK_MEM |
+| warm run (store and caches present) | 44 min: the build recomputes everything, so caches save little |
+| peak memory | 6.4 GB (GitHub's private-repo runners have about 7–8 GB plus swap: little headroom) |
 | day store + caches (`--root`) | 150 MB |
 | published site | 100 MB (largest file 15.3 MB, `l-2026-11.bin`) |
 | state needed for stable ids | `core.bin` 3.9 MB + `events-members.json` 3.2 MB |
@@ -88,13 +88,15 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
 
 - The site updates daily without anyone running anything. A failed check emails the owner (GitHub's
   failed-workflow notice) and nothing is published.
-- Cost: one run a day, roughly the warm run time above, plus about 900 minutes a month for
-  collection.
+- Cost: about 45 minutes a day (≈1,400 minutes a month, growing with the corpus), plus about 900 a
+  month for collection: about 2,300 Actions minutes a month.
 - The owner must create the Cloudflare Pages project and add the `CLOUDFLARE_API_TOKEN` and
   `CLOUDFLARE_ACCOUNT_ID` repository secrets (and, if the project is not called `caprazmanset`, the
   `CLOUDFLARE_PAGES_PROJECT` repository variable). Until then the job can run as a dry run
   (`publish` off), which keeps the built site as a run artifact for 3 days.
 - **To revisit:**
+  - **memory first**: at 6.4 GB peak the job is the first thing to break as the corpus grows. If a run is
+    killed for memory, add swap to the job or move to a larger runner, and bring plan step 4 forward;
   - when a cold run passes about 90 minutes, or the corpus passes about 1.5 M headlines: do plan
     step 4 (incremental clustering with weekly and monthly rebuilds);
   - when a month's pack nears 25 MiB (November's lede pack is 15.3 MB): split packs by half-month;
