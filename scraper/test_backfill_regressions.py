@@ -113,6 +113,31 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'])
         self.assertEqual(len(status['errors']), 1)
 
+    async def test_refused_robots_is_asked_again_before_giving_up(self):
+        refused = aiohttp.ClientResponseError(None, (), status=403, message='Forbidden')
+        answers = [refused, refused, b'Sitemap: https://example.com/sitemap.xml\n']
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        async def fetch(_collector, _session, url, cache=False):
+            path = url.removeprefix(BASE)
+            value = answers.pop(0) if path == '/robots.txt' else maps.get(path)
+            if isinstance(value, Exception):
+                raise value
+            return (value, url) if value is not None else None
+        output = io.StringIO()
+        with patch.object(backfill.Backfill, 'fetch', fetch), patch('news.ROBOTS_REFUSED_WAITS', (0, 0)), \
+                contextlib.redirect_stdout(output):
+            code = await backfill.Backfill(self.args).run([SOURCE])
+        self.assertEqual(code, 0)
+        self.assertEqual([json.loads(line)['title'] for line in output.getvalue().splitlines()], ['First'])
+
+    async def test_robots_refused_every_time_still_blocks(self):
+        refused = aiohttp.ClientResponseError(None, (), status=403, message='Forbidden')
+        with patch('news.ROBOTS_REFUSED_WAITS', (0, 0)):
+            code, rows, _, hits = await self.run_maps({'/sitemap.xml': urls(('/first', '2026-09-02'))}, refused)
+        self.assertEqual(code, 2)
+        self.assertFalse(rows)
+        self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'] * 3)
+
     async def test_run_where_no_publisher_found_anything_fails(self):
         # A total outage must not pass as "some publishers partial" (exit 3), which CI accepts.
         other = dict(SOURCE, slug='other', name='Other')

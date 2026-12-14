@@ -76,6 +76,26 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
+class ClosedOutletTests(unittest.TestCase):
+    def test_closed_outlet_is_kept_for_older_days_only(self):
+        from datetime import date
+        closed = dict(SOURCE, slug="kapandi", closed="2026-10-14")
+        both = [dict(SOURCE), closed]
+        self.assertEqual([s["slug"] for s in news.open_on(both, date(2026, 10, 14))], ["test", "kapandi"])
+        self.assertEqual([s["slug"] for s in news.open_on(both, date(2026, 10, 15))], ["test"])
+
+    def test_closed_must_be_a_date(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.json"
+            path.write_text(json.dumps([dict(SOURCE, closed="October")]))
+            with self.assertRaisesRegex(ValueError, "closed must be a YYYY-MM-DD date"):
+                news.load_sources(path)
+
+    def test_registry_marks_halk_tv_closed(self):
+        sources = news.load_sources(Path(__file__).with_name("sources.json"))
+        self.assertEqual({s["slug"]: s.get("closed") for s in sources}["halktv"], "2026-10-14")
+
+
 class FeedTimeZoneTests(unittest.TestCase):
     def test_feed_that_labels_turkiye_time_as_gmt(self):
         rss = RSS.replace(b"Mon, 12 Oct 2026 12:00:00 +0300", b"Mon, 12 Oct 2026 12:00:00 GMT")
