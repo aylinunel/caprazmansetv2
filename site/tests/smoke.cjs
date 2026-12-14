@@ -605,8 +605,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const ph = await up.$eval('a[href^="#/git?a="]', (a) => a.getAttribute("href")).catch(() => null);
       if (!ph) fails.push("urls: no placeholder link before the URL packs arrived");
       else {
-        await up.click(`a[href="${ph}"]`); await sleep(6000);
-        const want = await up.evaluate((h) => { const id = new URLSearchParams(h.split("?")[1]).get("a"); return window.CM_ART[id] && window.CM_ART[id].u; }, ph);
+        await up.click(`a[href="${ph}"]`);
+        /* the click waits for the URL packs (13 MB a month in the daily build): allow 20 s on slow CI machines */
+        let want = null;
+        for (let t = 0; t < 40 && !(want && asked.includes(want)); t++) {
+          await sleep(500);
+          want = await up.evaluate((h) => { const id = new URLSearchParams(h.split("?")[1]).get("a"); return window.CM_ART[id] && window.CM_ART[id].u; }, ph);
+        }
         if (!want || !asked.includes(want)) fails.push(`urls: early click did not open its story (${want})`);
         const left = await up.$$eval('a[href^="#/git?a="]', (l) => l.length);
         if (left) fails.push(`urls: ${left} placeholder link(s) left after the URLs arrived`);
