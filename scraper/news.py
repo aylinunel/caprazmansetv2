@@ -32,6 +32,9 @@ LOG = logging.getLogger("news")
 MAX_BYTES = 5 * 1024 * 1024
 ROBOTS_TTL = 86400  # long polling runs re-read robots.txt once a day
 ROBOTS_RETRY = 300  # an unreadable robots.txt blocks its origin only until this retry
+# Some publishers' firewalls refuse robots.txt to cloud runners only some of the time (Aydınlık:
+# 403 on most runs, then a run gets through). Ask again after these pauses before giving up.
+ROBOTS_REFUSED_WAITS = (60, 180)
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
 TURKEY_TIME = timezone(timedelta(hours=3))
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
@@ -161,7 +164,17 @@ def load_sources(path: Path) -> list[dict]:
             if not isinstance(urls, list) or not all(isinstance(url, str) for url in urls):
                 raise ValueError(f"{label} must be an array of URL strings")
             source[key] = list(dict.fromkeys(canonical(url) for url in urls))
+        if "closed" in source:  # the outlet shut down: its last day of publishing (YYYY-MM-DD)
+            try:
+                datetime.fromisoformat(source["closed"])
+            except (TypeError, ValueError):
+                raise ValueError(f"closed must be a YYYY-MM-DD date: {source['slug']}") from None
     return sources
+
+
+def open_on(sources: list[dict], day) -> list[dict]:
+    """Sources still publishing on day (closed outlets stay in the registry for older dates)."""
+    return [s for s in sources if "closed" not in s or datetime.fromisoformat(s["closed"]).date() >= day]
 
 
 @dataclass
@@ -367,12 +380,17 @@ class Collector:
                 return cached[1:]
             policy, sitemaps, error = RobotFileParser(), [], None
             try:
-                try:
-                    result = await self.fetch(session, origin + "/robots.txt")
-                except aiohttp.ClientResponseError as exc:
-                    if exc.status not in {404, 410}:
-                        raise
-                    result = None  # no robots file: everything is allowed
+                for wait in (*ROBOTS_REFUSED_WAITS, None):
+                    try:
+                        result = await self.fetch(session, origin + "/robots.txt")
+                        break
+                    except aiohttp.ClientResponseError as exc:
+                        if exc.status in {404, 410}:
+                            result = None  # no robots file: everything is allowed
+                            break
+                        if exc.status not in {403, 429} or wait is None:
+                            raise
+                        await asyncio.sleep(wait)
                 lines = result[0].decode("utf-8", "replace") if result else ""
                 policy.parse(lines.splitlines())
                 spacing = policy.crawl_delay(USER_AGENT) or 0
@@ -673,7 +691,7 @@ def main():
     if args.interval < 0 or args.delay < 0 or args.cache_mb < 0 or min(args.limit, args.concurrency, args.per_site_concurrency, args.timeout, args.site_timeout) <= 0:
         parser.error("Limits and timeouts must be positive; interval and delay cannot be negative")
     try:
-        sources = load_sources(args.sources)
+        sources = open_on(load_sources(args.sources), datetime.now(TURKEY_TIME).date())
         if args.only:
             selected = set(args.only.split(","))
             unknown = selected - {s["slug"] for s in sources}

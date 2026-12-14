@@ -640,7 +640,7 @@ def main():
                              args.max_sitemaps, args.max_pages) <= 0 or args.lastmod_slack < 0:
         p.error("Limits and timeouts must be positive; delay and slack cannot be negative")
     args.limit, args.interval = args.max_pages, 0
-    sources = news.load_sources(args.sources)
+    sources = news.open_on(news.load_sources(args.sources), args.start)
     if args.only:
         wanted = set(args.only.split(","))
         unknown = wanted - {s["slug"] for s in sources}
