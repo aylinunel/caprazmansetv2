@@ -53,6 +53,17 @@ class PublishChecksTest(unittest.TestCase):
         (prev / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
         self.assertIn("event ids: 1 of 2", pc.run(out, prev, out, TODAY)[0])
 
+    def test_seed_allows_the_one_time_corpus_change_but_not_more(self):
+        out, prev = self.tmp / "out", self.tmp / "prev"
+        prev.mkdir()
+        core = {"E": [{"i": f"s{i}", "a": [f"h{i}"]} for i in range(100)]}
+        (prev / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
+        keep = lambda n: {f"s{i}": [f"h{i}"] for i in range(n, 100)}
+        write_build(out, per_day([100] * 9 + [10]), keep(6))       # 6 % lost: as measured
+        self.assertEqual(pc.run(out, prev, out, TODAY), [])
+        write_build(out, per_day([100] * 9 + [10]), keep(11))      # 11 % lost: still blocked
+        self.assertIn("event ids: 11 of 100", pc.run(out, prev, out, TODAY)[0])
+
     def test_volume_drop_fails(self):
         self.assertIn("volume", self.check(per_day([100] * 8 + [50, 10]))[0])
 

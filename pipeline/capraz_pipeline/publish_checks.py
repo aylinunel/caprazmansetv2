@@ -17,6 +17,10 @@ from .privacy import _ELEVEN, is_national_id
 
 VOLUME_BAND = 0.40          # newest complete day within ±40 % of the 7 days before it
 ID_CHURN_MAX = 0.02         # share of the last build's event ids that may disappear
+# First run only, against the frozen 8.2 seed: the corpus grew from 8.2's to the full backfill,
+# so word rarity shifts and borderline 5-outlet events dissolve. Measured 2026-12-14: 555 of
+# 9,230 (6.0 %), none with a BiasGuard review. Daily runs keep the 2 % limit.
+ID_CHURN_MAX_SEED = 0.10
 STALE_DAYS = 1              # newest collected day may be at most yesterday
 PACK_MAX = 24 * 2**20       # Claude artifacts take 32 MiB a file; packs grow by 4/3 as base64
 TOTAL_MAX = 250 * 2**20
@@ -52,11 +56,11 @@ def outlets(core: dict) -> list[str]:
     return [f"outlets: no stories since {cutoff} from {', '.join(sorted(gone))}"] if gone else []
 
 
-def id_churn(prev_members: dict, new_members: dict) -> list[str]:
+def id_churn(prev_members: dict, new_members: dict, limit: float = ID_CHURN_MAX) -> list[str]:
     if not prev_members:
         return []
     lost = set(prev_members) - set(new_members)
-    if len(lost) > ID_CHURN_MAX * len(prev_members):
+    if len(lost) > limit * len(prev_members):
         return [f"event ids: {len(lost)} of {len(prev_members)} previous ids disappeared"]
     return []
 
@@ -79,14 +83,14 @@ def privacy(out: Path) -> list[str]:
 def run(out: Path, prev: Path | None, site: Path, today: date) -> list[str]:
     core = _load(out / "core.bin")
     per_day = core["meta"]["perDay"]
-    prev_members = {}
+    prev_members, limit = {}, ID_CHURN_MAX
     if prev and (prev / "events-members.json").exists():
         prev_members = json.loads((prev / "events-members.json").read_text())
     elif prev and (prev / "core.bin").exists():   # seeded from the frozen site: ids are in core.bin
-        prev_members = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}
+        prev_members, limit = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}, ID_CHURN_MAX_SEED
     new_members = json.loads((out / "events-members.json").read_text())
     return (freshness(per_day, today) + volume(per_day) + outlets(core)
-            + id_churn(prev_members, new_members) + sizes(site) + privacy(out))
+            + id_churn(prev_members, new_members, limit) + sizes(site) + privacy(out))
 
 
 def main(argv=None) -> int:
