@@ -169,6 +169,8 @@ def load_sources(path: Path) -> list[dict]:
                 datetime.fromisoformat(source["closed"])
             except (TypeError, ValueError):
                 raise ValueError(f"closed must be a YYYY-MM-DD date: {source['slug']}") from None
+        if "google_news" in source and not re.fullmatch(r"[\w-]+", source["google_news"] if isinstance(source["google_news"], str) else ""):
+            raise ValueError(f"google_news must be a Google News publication id: {source['slug']}")
     return sources
 
 

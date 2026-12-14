@@ -78,6 +78,8 @@ python backfill.py --from 2026-09-01 --to 2026-10-10 \
 
 For windows touching the last three Türkiye calendar days, the backfill tries a public listing when sitemaps and feeds leave no candidates after section filtering. It checks configured `recent_pages` or the homepage and verifies dates on the article pages. T24 has dated story cards on its public Son Dakika page, so the collector can retain headline, URL, and publication time directly from up to 10 listing pages. `--full-text` requests the article pages as well. Listings and articles go through the backfill's existing robots checks.
 
+An outlet whose site refuses the collector (an HTTP error or an unreadable robots.txt, never a robots.txt rule that disallows us) can be read from its Google News publication page when sources.json gives its id: `"google_news": "CAAq…"`, the part after `/publications/` in the page's address. Google News' robots.txt allows `/publications/` for every user agent and disallows `/read/`, so the collector keeps the listed headline, time and Google link and never follows the link. The page shows only recent stories. These rows have `method` `google-news` and no lede.
+
 Use the bundled `sources.json` for the verified Posta, Vatan, Haber7, and DHA route overrides. If you supply a custom workbook, include the RSS URLs in its **Canlı Akışlar** sheet or use a JSON registry with the same overrides. RSS feeds roll over and the public listings are bounded. The new routes support recent collection, with historical coverage still dependent on publisher archives.
 
 ### Run on GitHub without a connected computer
