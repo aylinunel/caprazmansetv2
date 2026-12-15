@@ -1,0 +1,173 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kazanın çarpıcı yönü ('can pazarı') öne çıkarılıyor; ancak metin bu çarpıcılığın bir sıklık ya da risk yargısına dayanak yapıldığını göstermiyor.",
+   "alternative_explanation": "Kaza haberlerinde ağır görüntüyü vurgulamak olağan bir sunum tercihidir.",
+   "missing_context": [
+    "Çarpıcı ayrıntıyı bir genellemeye bağlayan ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anadolu Otoyolu'nda feci zincirleme kaza!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz nitelemeler var; ancak olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız tartıldığını gösteren bir değerlendirme yok.",
+   "alternative_explanation": "Bir trafik kazası haberinin olumsuz bir olaya odaklanması konunun doğasından kaynaklanır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[memurlar · 09:20] TAG Otoyolu'nda zincirleme kaza: 23 yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde birden çok zincirleme kaza haberi bulunuyor; ancak hiçbir metin akla kolay gelen örnekleri bir tahmin ya da genellemenin gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "Haberler tekil olayları aktarıyor; bir sıklık iddiası kurmuyor.",
+   "missing_context": [
+    "Kaza sıklığına ilişkin bir yargı içeren ifade"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir kişinin iç durumunun başkalarınca anlaşılabileceğine dair bir inanç atfı bulunmuyor.",
+   "alternative_explanation": "Kaza haberleri olgu aktarımıyla sınırlı.",
+   "missing_context": [
+    "Bir kişiye atfedilen, iç durumunun görünür olduğuna dair inanç"
+   ]
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde belirli bir eyleme bağlı ödül ya da ceza tanımlanmıyor.",
+   "alternative_explanation": "Kaza haberleri teşvik ya da ceza içermiyor.",
+   "missing_context": [
+    "Bir eyleme bağlı ödül/ceza tanımı"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir harcama, tahsis ya da risk kararı ve ilgili kaynak tanımlanmıyor.",
+   "alternative_explanation": "Kaza haberleri kaynak tahsisi içermiyor.",
+   "missing_context": [
+    "Bir kaynak tahsis kararı"
+   ]
+  }
+ ]
+}

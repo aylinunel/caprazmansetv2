@@ -1,0 +1,272 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk taraftarlara yönelik polis müdahalesinin ardından",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Batum'daki polis şiddeti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş taraftarına saldırı sonrası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı polis eylemi kurumların kendi sesinde 'müdahale', 'şiddet' ve 'saldırı' diye anılıyor; sözcükler meşruiyet ve suçlama bakımından belirgin biçimde farklı yan anlam taşıyor.",
+   "alternative_explanation": "Sözcük farkı kurumların erişebildiği görüntü ve tanıklıklara ya da Bakanlık açıklamasının ifadesine dayanıyor olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni",
+    "Olayın görüntüleri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş taraftarına saldırı sonrası Gürcistan Büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş-Hapoel Beer Sheva maçı krizi: Gürcistan'ın Ankara Büyükelçisi, Dışişleri Bakanlığı'na çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gürcistan Büyükelçisi Dışişleri Bakanlığı'na çağrıldı: Gereken hukuki işlemlerin yapılması talep edilmiştir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı çağrılma olgusunu bir başlık taraftarlara saldırı, biri maç 'krizi', biri Türkiye'nin hukuki talebi üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar aynı Bakanlık açıklamasının farklı unsurlarını seçmiş olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk taraftarlara saldırı...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Dışişleri'nden 'Gürcistan' hamlesi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gürcistan'ın Ankara Büyükelçisi Kalandia, Dışişleri Bakanlığına çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'saldırı...' ve 'hamlesi!' gibi değerlendirici sözcükler kullanıyor; başka bir kurum aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Saldırı' nitelemesi olayın görüntülerine ya da Bakanlık açıklamasına dayanıyor olabilir.",
+   "missing_context": [
+    "Olayın görüntüleri",
+    "Bakanlık açıklamasında kullanılan ifade"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye, olayın soruşturulmasını ve sorumlular hakkında hukuki işlem yapılmasını istedi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Olayın soruşturulması henüz talep aşamasındayken bir başlık sorumluluğu 'Batum'daki polis şiddeti' diyerek belirli bir aktöre yüklüyor; başka bir başlık 'saldırı' diyor. Bu atamalara 'iddia' ya da 'açıklamaya göre' gibi bir atıf işareti eşlik etmiyor.",
+   "alternative_explanation": "Görüntüler polis müdahalesini açıkça gösteriyor olabilir ve Türkiye'nin resmi tutumu bu nitelemeyi destekliyor olabilir.",
+   "missing_context": [
+    "Gürcistan makamlarının açıklaması",
+    "Bağımsız bir soruşturma bulgusu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gürcistan'ın Ankara Büyükelçisi Kalandia, Dışişleri Bakanlığına çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çağrılma olayı haber; ancak kurumlar onu benzer diplomatik krizler, önceki vakalar ya da bir eğilim içine yerleştirmiyor.",
+   "alternative_explanation": "Olayın kendisi tekil bir diplomatik adımdır.",
+   "missing_context": [
+    "Benzer olaylara dair bağlam bilgisi"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı ve pankartı açtıkları için Gürcistan polisinin saldırısına uğrayan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Maç öncesi ve sırasında Filistin'e destek pankartı açan Beşiktaşlı taraftarlara",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde polis müdahalesinin nedenini 'Filistin bayrağı ve pankartı açtıkları için' diye kesin olarak belirtiyor; metindeki dayanak yalnızca pankartın açılması ile müdahalenin art arda gerçekleşmesi.",
+   "alternative_explanation": "Kurum, metne yansımayan tanıklık ya da görüntülere dayanıyor olabilir.",
+   "missing_context": [
+    "Gürcistan polisinin müdahale gerekçesine dair açıklama",
+    "Haberin tam metni"
+   ]
+  }
+ ]
+}

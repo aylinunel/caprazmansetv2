@@ -1,0 +1,200 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartı asgari ödeme oranları güncellendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı BDDK kararını 'değişti' ya da 'düşürüldü' diye farklı sunuyor; ancak metinde bu sunum farkına bağlanan bir tercih veya yargı yok.",
+   "alternative_explanation": "Farklı fiiller, kararın farklı limit dilimlerini (100-200 bin arası düşüş, diğerleri sabit) öne çıkarmaktan kaynaklanabilir; bu, eşdeğer seçenekler arasında çerçeveye bağlı bir tercih değil.",
+   "missing_context": [
+    "Okurların ya da bir karar vericinin bu farklı sunumlara göre farklı karar verdiğine dair veri",
+    "Başlıkların tam metinleri"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Eski yüzde 40 oranı yalnızca karşılaştırma için anılıyor; sonraki bir tahmin ya da kararın bu çapaya bağlandığı görülmüyor.",
+   "alternative_explanation": "Önceki oranı vermek, düzenlemenin yönünü açıklamanın olağan gazetecilik yoludur.",
+   "missing_context": [
+    "Önceki oranın bir yargıyı haksız biçimde etkilediğine dair herhangi bir ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Milyonlarca' vurgusu göze çarpan bir ayrıntı olsa da bir yargı veya seçime bağlanmıyor.",
+   "alternative_explanation": "Etkilenen kişi sayısını vurgulamak haber değerini belirtmenin sıradan bir yoludur.",
+   "missing_context": [
+    "Etkilenen kart sahibi sayısına dair resmi veri",
+    "Vurgunun bir kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "loss-aversion",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir kaybı eşdeğer bir kazançla karşılaştırmıyor; yalnızca oran değişikliğini aktarıyor.",
+   "alternative_explanation": "Haberler düzenlemeyi bilgilendirme amacıyla veriyor; kayıp-kazanç tartımı yapılmıyor.",
+   "missing_context": [
+    "Kart sahiplerinin değişikliğe nasıl tepki verdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Limiti 100 bin ve altında olan kartlar için asgari ödeme yüzde 20 olarak uygulanmaya devam",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Limit dilimlerine göre farklı oranlar bir düzenleyici kuralı; eşdeğer kaynakların zihinsel kategoriyle farklı değerlendirildiği gösterilmiyor.",
+   "alternative_explanation": "Limite göre kademeli oran, risk yönetimine dayalı açık bir düzenleme tercihidir.",
+   "missing_context": [
+    "BDDK'nın kademelendirme gerekçesi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerin çoğu nötr ya da düşüşü vurgulayan bir dil kullanıyor; olumsuz kanıta orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Düzenleme haberi teknik bilgi olarak aktarılıyor.",
+   "missing_context": [
+    "Kararın olumsuz ve olumlu etkilerine ilişkin karşılaştırmalı değerlendirme"
+   ]
+  }
+ ]
+}

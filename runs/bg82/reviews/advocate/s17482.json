@@ -1,0 +1,151 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 14:31] Emre Sakçı tarih yazdı! Dünya şampiyonasında altın madalya Türkiye'nin",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstiklal Marşımızı okumak müthiş bir duyguydu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ulusal aidiyet dili ('Türkiye'nin', 'İstiklal Marşımızı') belirgin; ancak metinde grup üyeliğine bağlı farklı bir güvenilirlik, suçlama ya da seçim yargısı kurulmuyor.",
+   "alternative_explanation": "Milli sporcunun başarısını ulusal bir başarı olarak sunmak spor haberciliğinde olağan bir tercih; bir karar ya da kayırma içermiyor.",
+   "missing_context": [
+    "Başka ülkelerin sporcularına farklı standart uygulandığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gençlik ve Spor Bakanı Osman Aşkın Bak, şampiyon yüzücüyü tebrik etti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sporcunun bir alandaki başarısı aktarılıyor; ancak bu olumlu izlenimin farklı ve ilgisiz bir alanda olumlu bir yargıya bağlandığı görülmüyor.",
+   "alternative_explanation": "Bakanın tebriği aynı alandaki başarıya verilen doğrudan bir tepki.",
+   "missing_context": [
+    "Spor başarısının ilgisiz bir alandaki değerlendirmeye taşındığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 14:13] Türk spor tarihine geçti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başarının tarihsel boyutu öne çıkarılıyor; ancak metin bu vurgunun bir sıklık ya da karar yargısına dayanak yapıldığını göstermiyor.",
+   "alternative_explanation": "Bir ilk olan başarıyı vurgulamak olgusal bir önem göstergesidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 14:31] Emre Sakçı tarih yazdı! Dünya şampiyonasında altın madalya Türkiye'nin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 13:44] Emre Sakçı, Dünya Kısa Kulvar Şampiyonası'nda 50 metre kurbağalamada altın kazandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı altın madalya akit'te 'tarih yazdı' ve 'Türkiye'nin' çerçevesiyle, haberler'de yarış ve mesafe bilgisiyle sunuluyor; olgu eşdeğer, çerçeve farklı. Ancak metin bu farkın bir yargı ya da tercihi değiştirdiğini göstermiyor.",
+   "alternative_explanation": "Ulusal başarı vurgusu, organizasyon tarihindeki ilk altın olması gibi olgusal bir temele dayanıyor olabilir.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını etkilediğine dair veri"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 22:37] Netanyahu dönemi resmen bitti: İsrail'de Eisenkot hükümeti kurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 22:42] İsrail’de Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 12:53] İsrail'de Netanyahu dönemi sona mı eriyor?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gelişme Yeni Şafak'ta 'resmen bitti', Evrensel'de 'sona eriyor', A Haber'de 'sona mı eriyor?' olarak sunuluyor; olgu aynı, kesinlik derecesi farklı. Buna bağlanmış açık bir yargı metinde yok.",
+   "alternative_explanation": "Başlıklar farklı saatlerde ve farklı kaynaklarla yazılmış olabilir.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni gelişmeyle birlikte katil Netanyahu dönemi resmen sona erdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni hükümet, parlamentodan güvenoyu aldıktan sonra resmiyet kazanacak.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 22:42] İsrail’de Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sabah ledinde güçlü olumsuz bir nitelemeyle birlikte dönemin 'resmen sona erdiği' söyleniyor; TGRT aynı olgular için hükümetin güvenoyundan sonra resmiyet kazanacağını, Evrensel dönemin 'sona eriyor' olduğunu yazıyor. Duygunun kesinlik yargısını etkilediği metinde açıkça kurulmuyor.",
+   "alternative_explanation": "'Resmen sona erdi' ifadesi hükümetin kurulduğunun bildirilmesini kastediyor olabilir; duygudan bağımsız bir aceleci ifade de olabilir.",
+   "missing_context": [
+    "Güvenoyu tarihi ve sonucu",
+    "Kurumların aynı süreçteki diğer haberleri"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazze'deki saldırılar nedeniyle uluslararası alanda yoğun eleştirilerin hedefi olan Siyonist Binyamin Netanyahu'nun",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit Netanyahu'yu ideolojik bir etiketle anıyor; ancak bir değerlendirmedeki farkın grup üyeliğine bağlandığını ve karşılaştırılabilir vakalarda tutarsız ölçüt uygulandığını gösteren açık bir ifade yok. Eleştiri Gazze'deki eylemlere dayandırılıyor.",
+   "alternative_explanation": "Nitelendirme kişinin eylemlerine ilişkin değerlendirmeyi yansıtıyor; grup kimliğine dayalı bir ayrım gösterilmiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 22:37] Netanyahu dönemi resmen bitti: İsrail'de Eisenkot hükümeti kurdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni hükümet, parlamentodan güvenoyu aldıktan sonra resmiyet kazanacak.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Netanyahu yönetimini sonlandıracak koalisyon hükümetini kurduğunu duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yeni Şafak başlığı Netanyahu döneminin 'resmen bittiğini' söylerken TGRT hükümetin güvenoyuyla resmiyet kazanacağını, ledler ise hükümetin dönemi 'sonlandıracak' olduğunu yazıyor; beklenen sonucun kesinleşmiş gibi sunulması bir aşırı kesinlik işareti. Ancak bunun bir olumlu sonucu aşırı tahmin etme hatası olduğu açık değil.",
+   "alternative_explanation": "'Resmen bitti' ifadesi başlık kısaltması ya da koalisyonun sayısal çoğunluğuna dayanan makul bir beklenti olabilir.",
+   "missing_context": [
+    "Koalisyonun mecliste sahip olduğu sandalye sayısı",
+    "Güvenoyu sonucu"
+   ]
+  },
+  {
+   "card_id": "naive-realism",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir yazarın kendi yorumunu tek nesnel gerçeklik olarak sunup karşıt yorumları önyargı diye reddettiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir hükümet kurma duyurusunu aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "benjamin-franklin-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eisenkot'a başarılar dileyen Herzog, yeni hükümetin mümkün olduğunca geniş tabanlı olması gerektiğini vurguladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir aktörün isteğe bağlı bir iyilik yaptıktan sonra o kişiye yönelik değerlendirmesinin olumlu yönde değiştiğini gösteren bir karşılaştırma yok; Herzog'un iyi dilekleri bir iyilik ve sonrasındaki tutum değişimi değil.",
+   "alternative_explanation": "Cumhurbaşkanının iyi dilekleri protokol gereği bir nezaket ifadesi.",
+   "missing_context": []
+  }
+ ]
+}

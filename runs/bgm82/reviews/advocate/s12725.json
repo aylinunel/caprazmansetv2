@@ -1,0 +1,246 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 16:20] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 15:35] Anadolu Otoyolu'nda feci zincirleme kaza!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı Sakarya zincirleme kazası aksam'da kendi sesiyle 'can pazarı', posta'da 'feci zincirleme kaza', anka'da yalın 'zincirleme kaza' olarak adlandırılıyor. 'Can pazarı' ölüm kalım mücadelesi çağrışımı taşırken 'zincirleme kaza' olayı yalnızca tanımlıyor.",
+   "alternative_explanation": "'Can pazarı' ve 'feci' kaza haberlerinde kalıplaşmış ifadelerdir ve olay yerindeki karmaşayı betimlemek için kullanılmış olabilir.",
+   "missing_context": [
+    "Yaralanmaların ağırlık durumu"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 14:19] Sakarya'da zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:33] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sakarya'da Anadolu Otoyolu'nun Sapanca geçişinde sağanak nedeniyle kayganlaşan yolda 14 aracın karıştığı zincirleme kazada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı Sakarya kazasında hurriyet başlığı araç sayısını (14 araç), haberturk yaralı sayısını (14 yaralı) öne çıkarıyor; posta girişinde yolun sağanakla kayganlaşmasını öne alıyor. Başlıklar maddi ölçek, insan etkisi ve koşul gibi farklı boyutları ön plana koyuyor.",
+   "alternative_explanation": "Fark, kurumların farklı saatlerde farklı ilk bilgilere ulaşmasından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 20:20] TEM Otoyolu'nda feci kaza...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[kisadalga · 17:01] Anadolu Otoyolu'nda zincirleme kaza: 14 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "aksam kendi başlığında kazayı 'can pazarı', cumhuriyet 'feci kaza' diye niteliyor. kisadalga aynı Sakarya kazasını bu değerlendirici sözcükler olmadan, araç ve yaralı sayısıyla veriyor; yenisafak ise Bağcılar kazasındaki yaralıların 'hafif' yaralandığını bildiriyor.",
+   "alternative_explanation": "Bu nitelemeler kaza haberlerinin alışılmış dilidir ve olay yerinin ağırlığını aktarmak için kullanılmış olabilir.",
+   "missing_context": [
+    "Yaralıların durumuna ilişkin resmî bilgi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sağanak nedeniyle kayganlaşan yolda 14 aracın karıştığı zincirleme kazada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber tekil bir zincirleme kaza. Başlık ve girişler olayı koşulları (sağanak, kaygan yol) ile anlatıyor; ancak hiçbiri bir eğilim, dizi ya da kurumsal bağlam (kaza istatistikleri, önceki kazalar, yol politikası) içine yerleştirmiyor.",
+   "alternative_explanation": "Son dakika kaza haberleri doğası gereği olay odaklıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumların kendi sesiyle iki seçeneği tek seçenek olarak sunduğu bir ifade bulunmuyor.",
+   "alternative_explanation": "Kaza haberleri seçenek sunmuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[memurlar · 09:20] TAG Otoyolu'nda zincirleme kaza: 23 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 20:05] TEM Otoyolu'nda zincirleme kaza. 18 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Metindeki kurumlar kısa süre içinde farklı otoyollarda (TEM, TAG, Anadolu) birden çok zincirleme kazayı aktarıyor; her başlık ise yalnızca kendi olayını veriyor ve hiçbiri daha geniş bir örüntüye değinmiyor. Ancak bu kazaların yapısal bir sorunun parçası olduğunu gösteren bir bağlam (istatistik, kurumsal süreç) metinde yer almıyor.",
+   "alternative_explanation": "Birbirinden bağımsız kazalar tesadüfen aynı güne denk gelmiş olabilir; son dakika haberinin tekil olaya odaklanması olağandır.",
+   "missing_context": [
+    "Otoyollardaki zincirleme kaza sıklığına ilişkin veri",
+    "Kazaların ortak bir nedene (hava, yol yapısı) bağlanıp bağlanamayacağı"
+   ]
+  }
+ ]
+}

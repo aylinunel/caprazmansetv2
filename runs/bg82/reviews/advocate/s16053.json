@@ -1,0 +1,182 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaralılar var! Fabrikanın çevresi böyle görüntülendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar patlamanın görüntülerini ya da şiddetini öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık ifade yok.",
+   "alternative_explanation": "Görüntü ve hasar bilgisi olayın boyutunu anlatan ilgili bilgilerdir.",
+   "missing_context": [
+    "Bir değerlendirme ya da karar metinde yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız tartıldığını gösteren bir ifade metinde yok.",
+   "alternative_explanation": "Bir iş kazasının haberleştirilmesi olayın doğasından kaynaklanır.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilere dair veri yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:20] Kırklareli'nde fabrikada korkutan patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı patlama bir kurumda yalın, diğerinde 'korkutan' nitelemesiyle sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa dayandırıldığı açıkça kurulmuyor.",
+   "alternative_explanation": "Niteleme farkı kurumların üslup tercihinden kaynaklanabilir.",
+   "missing_context": [
+    "Okur tepkisi ya da bir karar sürecine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir patlamayı olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Olumlu bir değerlendirme metinde yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe bağlı ödül ve sonrasında gönüllü katılımın azaldığına dair bilgi yok.",
+   "alternative_explanation": "Olay bir iş kazasıdır.",
+   "missing_context": [
+    "Ödül ve davranış verisi yok."
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde sıralı bir dizinin hatırlanması ya da seçilmesine ilişkin bir ifade yok.",
+   "alternative_explanation": "Haberler tek bir olayı aktarıyor.",
+   "missing_context": [
+    "Sıralı bir liste ve hatırlama verisi yok."
+   ]
+  }
+ ]
+}

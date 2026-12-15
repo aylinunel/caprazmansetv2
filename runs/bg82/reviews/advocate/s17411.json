@@ -1,0 +1,229 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 21:44] Kooperatif davası. Tunç Soyer dahil 14 sanığa tahliye kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tahliye Bianet'te '518 gün sonra özgür', Sabah'ta 'zimmet davasında tahliye', NTV'de yalın biçimde sunuluyor; olgu aynı, sunum farklı. Buna bağlanmış açık bir yargı metinde yok.",
+   "alternative_explanation": "Kurumlar tutukluluk süresini ya da suçlamanın adını vermeyi seçmiş olabilir; ikisi de olgusal bilgi.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 18:23] Tunç Soyer hakkında 17 ay sonra tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 21:44] Kooperatif davası. Tunç Soyer dahil 14 sanığa tahliye kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "sol.org.tr ve Bianet tutukluluk süresini (17 ay, 518 gün) başlığa taşırken NTV yalnızca kararı veriyor; karşılaştırma vurgu farkı gösteriyor, ancak bu ayrıntının bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Uzun tutukluluk süresi kararın haber değerini belirleyen olgusal bir bilgi.",
+   "missing_context": []
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir yardım ya da kaynak dağıtım kararı ve bunun tanımlanabilir bir kişi ile daha geniş bir grup arasında karşılaştırmalı verilişi yok; mahkeme kararı tüm tutuklu sanıkları kapsıyor.",
+   "alternative_explanation": "Başlıkların tanınmış kişiyi öne çıkarması haber değeriyle açıklanabilir; bir dağıtım kararı söz konusu değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "bianet: yerleşim yok",
+     "kind": "statement"
+    },
+    {
+     "source": "context",
+     "quote": "sabah: sağ (80)",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam kurumların yerleşimini veriyor; sağ yerleşimli Sabah suçlamanın adını ('zimmet davası') başlığa taşırken Bianet 'özgür' sözcüğünü kullanıyor. Farkın grup üyeliğine bağlandığı ve haksız olduğu metinde açık değil.",
+   "alternative_explanation": "Kurumların farklı haber dilleri grup kayırmacılığı olmadan da açıklanabilir.",
+   "missing_context": [
+    "Kurumların benzer davalarda farklı siyasi kimlikteki sanıklar için kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok; sanığın eski görevi yalnızca kimlik bilgisi olarak geçiyor.",
+   "alternative_explanation": "Unvan kullanımı tanımlayıcı bir bilgidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe içsel motivasyonla katılım, bu etkinliğe bağlanmış beklenen bir dış ödül ya da ödül kaldırıldıktan sonra katılımda düşüş gösteren hiçbir ifade yok; haber satırları yalnızca olayı aktarıyor.",
+   "alternative_explanation": "Haberler bir olayı bildiriyor; motivasyon ve ödül ilişkisi bu haber metinlerinin konusu değil.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyine dair kayıt",
+    "Beklenen dış ödülün tanımı",
+    "Ödül kaldırıldıktan sonraki katılım ölçümü"
+   ]
+  }
+ ]
+}

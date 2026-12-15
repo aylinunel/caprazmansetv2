@@ -1,0 +1,167 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kürt Halk Önderi Abdullah Öcalan ile görüştükten sonra",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "terörist başı Abdullah Öcalan ile görüşmek üzere",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların aynı kişiye farklı adlar vermesi farklı siyasi konumlanmaları yansıtıyor olabilir; ancak metin bir kararın ya da yargının grup üyeliğine göre farklı standartla verildiğini göstermiyor.",
+   "alternative_explanation": "Kurumların bir partiye ya da gruba odaklanması haber akışı ve kaynak erişimiyle açıklanabilir; metin grup üyeliğine dayalı tutarsız bir standart göstermiyor.",
+   "missing_context": [
+    "Grup üyeliğine göre farklı standart uygulandığını gösteren karşılaştırmalı vaka",
+    "Kararın grup kimliğine dayandığına dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmralı Adası'na giderek terörist başı Abdullah Öcalan ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kürt Halk Önderi Abdullah Öcalan ile görüştükten sonra İmralı'dan döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "PKK lideri Abdullah Öcalan ile görüşmek üzere İmralı Adası'na hareket etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görüşme olgusu, görüşülen kişi 'terörist başı', 'Kürt Halk Önderi' ve 'PKK lideri' diye anılarak farklı çerçevelerle sunuluyor; ancak metin bu farka bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti heyeti 18.kez İmralı'ya gitti: Gündem İzleme Komisyonu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ziyaret sayısını öne çıkarıyor; bu ayrıntının bir yargıyı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TBMM Başkanvekili Pervin Buldan, Şanlıurfa Milletvekili Mithat Sancar ve avukat Özgür Faik Erol'dan oluşan DEM Parti İmralı Heyeti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Heyet üyelerinin unvanları tanıtıcı olarak veriliyor; bir iddiaya ya da karara statü nedeniyle belirleyici ağırlık verildiği gösterilmiyor.",
+   "alternative_explanation": "Yetkili kişinin açıklamasına yer vermek olağan kaynak kullanımıdır; metin bu statünün bir karara haksız biçimde belirleyici ağırlık verdiğini göstermiyor.",
+   "missing_context": [
+    "Karar gerekçesinin yalnızca statüye dayandığını gösteren ifade",
+    "Karşıt kanıtın ya da kaygının ele alınmadan geçildiğine dair bilgi"
+   ]
+  }
+ ]
+}
