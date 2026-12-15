@@ -58,7 +58,8 @@ function orEnd(list) {
 }
 function orPage(q, finds, ex) {
   var t = OR_PAGES[q];
-  return '<div class="wrap page or"><div class="phead"><div class="eyebrow">Örüntüler</div><h1>' + t[0] + '</h1><p class="lede">' + esc(t[1]) + "</p></div>" +
+  return '<div class="wrap page or"><div class="phead"><div class="eyebrow">Örüntüler</div><h1>' + t[0] + '</h1><p class="lede">' + esc(t[1]) + "</p>" +
+    (q === "anlati" ? v7CodedNote() : "") + "</div>" +
     finds.filter(Boolean).map(findingBlock).join("") + (ex && ex.length ? orEnd(ex) : "") + "</div>";
 }
 

@@ -63,3 +63,35 @@ class ReferenceNarratives(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WeeklyTest(unittest.TestCase):
+    def test_weeks_after_w11_are_whole_saturday_to_friday_weeks(self):
+        from capraz_pipeline.narratives import weeks
+        self.assertEqual(weeks("2026-11-19")[-1][0], "w11")
+        got = weeks("2026-12-11")[-4:]
+        self.assertEqual([w[0] for w in got], ["w12", "w13", "w14", "w15"])
+        self.assertEqual(got[0], ("w12", "14–20 Kasım", "2026-11-14", "2026-11-20"))
+        self.assertEqual(got[2][1], "28 Kasım–4 Aralık")
+
+    def test_finalize_writes_only_the_new_week_and_keeps_the_others(self):
+        from unittest import mock
+        from capraz_pipeline import narratives
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            out = d / "out.json"
+            old = {"N": {"w11-e1": {"w": "w11", "rows": []}}, "NW": [{"k": "w11", "l": "x", "keys": ["w11-e1"], "pool": 1}]}
+            out.write_text(json.dumps(old))
+            hl = [{"s": s, "hl": f"başlık {s}"} for s in ("a", "b", "c")]
+            (d / "candidates.json").write_text(json.dumps([
+                {"event": "e1", "week": "w11", "headlines": hl}, {"event": "e2", "week": "w12", "headlines": hl}]))
+            (d / "coded").mkdir()
+            rows = [{"s": s, "frame": f, "blame": b} for s, f, b in (("a", "ekonomi", "hükümet"), ("b", "güvenlik", "muhalefet"), ("c", "ekonomi", "dış güçler"))]
+            for e in ("e1", "e2"):
+                (d / "coded" / f"{e}.json").write_text(json.dumps({"q": {"happened": "olay"}, "rows": rows}))
+            with mock.patch.object(narratives, "OUT", out):
+                self.assertEqual(narratives.finalize(d), {"w12": (1, 1)})
+            got = json.loads(out.read_text())
+            self.assertEqual([w["k"] for w in got["NW"]], ["w11", "w12"])
+            self.assertEqual(got["N"]["w11-e1"], old["N"]["w11-e1"])  # w11 not recoded
+            self.assertEqual(got["N"]["w12-e2"]["status"], "agent_coded")
