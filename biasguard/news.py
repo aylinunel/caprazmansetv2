@@ -57,7 +57,8 @@ def write_atomic(path: Path, data: bytes) -> None:
         raise
 
 
-def event_inputs(build: Path, top: int) -> list[dict[str, Any]]:
+def event_inputs(build: Path, top: int, since: str = "", skip: frozenset[str] = frozenset()) -> list[dict[str, Any]]:
+    """The top most-covered events, only those first seen on or after since (YYYY-MM-DD) and not in skip."""
     core = _load(build / "core.bin")
     packs = core["meta"]["packs"]
     arts: dict[str, dict] = {}
@@ -73,7 +74,7 @@ def event_inputs(build: Path, top: int) -> list[dict[str, Any]]:
                     arts[i]["l"] = lede
     lean = {s["s"]: s.get("lean") for s in core.get("S", [])}
     active = set(core["meta"]["v2"]["activeSet"])
-    events = sorted(core["E"], key=lambda e: (-len(e["s"]), -e["n"], e["i"]))[:top]
+    events = sorted((e for e in core["E"] if e["f"] >= since and e["i"] not in skip), key=lambda e: (-len(e["s"]), -e["n"], e["i"]))[:top]
     out = []
     for e in events:
         first: dict[str, dict] = {}
@@ -166,10 +167,10 @@ def prompts(stage: str, role: str | None = None, examples: bool = False) -> str:
 
 
 def write_tasks(run: Path, stage: str, batch: int, bg: BiasGuard | None = None,
-                examples: dict[str, list[dict]] | None = None) -> list[Path]:
+                examples: dict[str, list[dict]] | None = None, tasks_dir: Path | None = None) -> list[Path]:
     bg = bg or BiasGuard()  # a caller may supply another catalogue (the validation lab does)
     items = _inputs(run)
-    tdir = run / "tasks" / stage
+    tdir = (tasks_dir or run / "tasks") / stage
     tdir.mkdir(parents=True, exist_ok=True)
     card_by_id = {c["id"]: c for c in bg.cards}
     todo = []
@@ -433,18 +434,26 @@ def main() -> None:
     p.add_argument("--catalog", choices=["behavioural", "media"], default="behavioural",
                    help="media = the Medyanın oyunları cards (use a separate run folder, e.g. runs/bg-media)")
     p.add_argument("--media-run", type=Path, help="pack: the media run folder whose explanations to merge into BGM")
+    p.add_argument("--since", default="", help="inputs: add the top events first seen on or after this day (YYYY-MM-DD) "
+                                              "to the run's inputs.jsonl, keeping the events it already holds")
+    p.add_argument("--tasks-dir", type=Path, help="tasks: write here instead of <run>/tasks (keeps earlier batches)")
     a = p.parse_args()
     a.run.mkdir(parents=True, exist_ok=True)
     if a.cmd == "inputs":
-        items = event_inputs(a.build, a.top)
-        (a.run / "inputs.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in items))
+        held = _inputs(a.run) if a.since and (a.run / "inputs.jsonl").exists() else []
+        items = event_inputs(a.build, a.top, a.since, frozenset(x["event"] for x in held))
+        (a.run / "inputs.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in held + items))
         print(json.dumps({"events": len(items), "maxChars": max(len(x["text"]) + len(x["context"]) for x in items)}))
     elif a.cmd == "tasks":
         if a.catalog == "media" and not load_media_cards():
             print("media catalogue is empty: no card has been approved and passed the lab yet")
             return
         ex = json.loads(a.examples.read_text(encoding="utf-8")) if a.examples else None
-        for path in write_tasks(a.run, a.stage, a.batch, bg=BiasGuard(cards=catalog_cards(a.catalog)), examples=ex):
+        # a media run keeps the catalogue it was reviewed against (see apply); new events get the same cards
+        own = a.run / "catalog.json"
+        cards = (validate_cards(json.loads(own.read_text(encoding="utf-8"))) if a.catalog == "media" and own.exists()
+                 else catalog_cards(a.catalog))
+        for path in write_tasks(a.run, a.stage, a.batch, bg=BiasGuard(cards=cards), examples=ex, tasks_dir=a.tasks_dir):
             print(path)
     elif a.cmd == "pack":
         # Same keys build.py adds, without re-running the 20-minute pipeline.
