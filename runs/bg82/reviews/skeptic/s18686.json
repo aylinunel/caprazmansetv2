@@ -1,0 +1,139 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Artıları eksileriyle Necati Akpınar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar ölümü farklı çerçevelerle veriyor; ancak eşdeğer seçenekler arasında sunuma bağlı bir tercih kaydedilmiyor.",
+   "alternative_explanation": "Farklı içerik türleri (haber, değerlendirme yazısı) farklı başlıklar gerektirir.",
+   "missing_context": [
+    "Sunuma bağlanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bıraktığı veda mektubu Yılmaz Erdoğan'ı ağlattı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal ayrıntılar öne çıkarılıyor; bunların bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Cenazedeki duygusal anlar haber değeri taşır.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Akpınar'ın vefatı sanat dünyasını yasa boğdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yas ifadesi var; ancak duygu bir risk ya da fayda tahminine bağlanmıyor.",
+   "alternative_explanation": "Ölüm haberinde yas dile getirmek bir duygusal tepkidir, karar değildir.",
+   "missing_context": [
+    "Duyguya dayalı bir risk/fayda yargısı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı. Bizde ölünün arkasından kötü konuşulmaz.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir metin olumsuz özellikleri anıyor; ancak başlığı \"artıları eksileriyle\" diyerek olumlu yanları da kapsadığını belirtiyor ve orantısız ağırlıklandırma gösterilmiyor.",
+   "alternative_explanation": "Bu muhtemelen bir değerlendirme yazısıdır; olumlu ve olumsuz yanları birlikte ele alıyor olabilir.",
+   "missing_context": [
+    "Yazının tam metni ve olumlu/olumsuz içerik dengesi"
+   ]
+  }
+ ]
+}

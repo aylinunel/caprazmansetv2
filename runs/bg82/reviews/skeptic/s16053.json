@@ -1,0 +1,211 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fabrikanın demir parmaklıkları yola savruldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı hasar ayrıntısı veriliyor; bunun bir sıklık ya da risk yargısına kanıt yapıldığı gösterilmiyor.",
+   "alternative_explanation": "Hasar ayrıntısı patlamanın şiddetini anlatan olgusal bir bilgidir.",
+   "missing_context": [
+    "Ayrıntıya dayanan bir genelleme"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir olay aktarılıyor; karşılaştırılabilir olumlu bilgiye göre orantısız ağırlıklandırma gösterilmiyor.",
+   "alternative_explanation": "Bir iş kazasını haberleştirmek olayın doğasından kaynaklanır.",
+   "missing_context": [
+    "Karşılaştırmalı ağırlıklandırma kanıtı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli OSB'de korkutan patlama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar farklı tonla veriliyor; ancak eşdeğer tanımlar arasında sunuma bağlı bir tercih kaydedilmiyor.",
+   "alternative_explanation": "Ton farkı editoryal üsluptur.",
+   "missing_context": [
+    "Sunuma bağlanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde mama fabrikasında patlama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumlu bir izlenim ve ona bağlanan ikinci bir yargı yok.",
+   "alternative_explanation": "Haber olgusal bir kaza bildirimidir.",
+   "missing_context": [
+    "Olumlu izlenim"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde mama fabrikasında patlama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, beklenen ödül ya da ödül sonrası düşüş yok.",
+   "alternative_explanation": "Konu bir kazadır.",
+   "missing_context": [
+    "Ödül öncesi/sonrası davranış verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde fabrikada patlama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıralı bir listede konuma bağlı hatırlama ya da seçim bildirilmiyor.",
+   "alternative_explanation": "Haber bellek etkisi içermez.",
+   "missing_context": [
+    "Konuma bağlı hatırlama verisi"
+   ]
+  }
+ ]
+}

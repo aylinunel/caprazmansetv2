@@ -1,0 +1,251 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Akpınar'ın vefatı sanat dünyasını yasa boğdu.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "64 yaşında kansere yenik düştü. Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 16:04] Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar \"yasa boğdu\" ya da \"bir türlü bırakamamıştı\" gibi değerlendirici ifadeler kullanıyor; diğerleri aynı ölümü düz biçimde veriyor.",
+   "alternative_explanation": "\"Yasa boğdu\" ölüm haberlerinde kalıplaşmış bir ifadedir; \"artıları eksileriyle\" metni ise imzalı bir değerlendirme yazısı olabilir ve kart bunu istisna sayar.",
+   "missing_context": [
+    "Sabah metninin bir köşe yazısı olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Artıları eksileriyle Necati Akpınar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Güldür Güldür ve Aile Arasında'nın Yapımcısıydı: BKM'nin Kurucularından Necati Akpınar Hayatını Kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Necati Akpınar Metin Akpınar akraba mı, nesi oluyor?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölümü veren başlıklar farklı boyutları öne çıkarıyor: yapımcılık eserleri, kurucu ortaklık, akrabalık sorusu ve artı-eksi değerlendirmesi.",
+   "alternative_explanation": "Bu farklar haber, biyografi ve değerlendirme gibi farklı içerik türlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Her metnin türü (haber, köşe yazısı, arama odaklı içerik)"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Necati Akpınar 64 yaşında hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "BKM’nin kurucu ortağı Necati Akpınar yaşamını yitirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "64 yaşında kansere yenik düştü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ölüm için \"hayatını kaybetti\", \"yaşamını yitirdi\", \"yenik düştü\" deniyor; bunlar yerleşik eş anlamlı kalıplar ve çağrışım farkı sınırlı.",
+   "alternative_explanation": "\"Kansere yenik düşmek\" ölüm haberlerinde kalıplaşmış bir ifadedir.",
+   "missing_context": [
+    "Belirgin çağrışım farkı taşıyan bir sözcük"
+   ]
+  },
+  {
+   "card_id": "ad-hominem",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişinin alışkanlığı anılıyor; ancak yanıtlanan bir iddia, karar ya da eylem yok.",
+   "alternative_explanation": "Bir ölüm sonrası değerlendirme yazısı kişinin hayatını anlatır; bir iddiayı çürütmeye çalışmaz.",
+   "missing_context": [
+    "Kişinin bir iddiasına karakter üzerinden verilen yanıt"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1994 yılında Yılmaz Erdoğan ile birlikte Beşiktaş Kültür Merkezi'ni (BKM) kuran ünlü yapımcı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Biyografik arka plan veriliyor; ancak olay bir eğilim, seri ya da kurumsal sürece yerleştirilmiyor.",
+   "alternative_explanation": "Ölüm haberinde biyografi standarttır.",
+   "missing_context": [
+    "Eğilim ya da kurumsal bağlam"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Necati Akpınar Metin Akpınar'ın oğlu mu, kardeşi mi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soru başlığı iki seçenek sunuyor; ancak metin başka bir seçeneği göstermiyor ve bu bir sorunun daraltılması değil, akrabalık sorusu.",
+   "alternative_explanation": "Arama motoru odaklı soru başlığı okurun merakını yansıtıyor.",
+   "missing_context": [
+    "İki kişi arasındaki gerçek akrabalık ilişkisi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'de fabrikada patlama! Yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olayda 7 kişi yaralanırken fabrika ve çevredeki araçlarda hasar oluştu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı patlamayı veriyor; farklar çoğunlukla yaralı sayısının bilinip bilinmemesi ve hasar ayrıntısından ibaret.",
+   "alternative_explanation": "\"Yaralılar var\" ile \"7 işçi yaralandı\" arasındaki fark bilgi akışının farklı anlarını yansıtıyor; farklı boyutlar değil.",
+   "missing_context": [
+    "Her kurumun yayın saatinde mevcut bilgi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olayda 7 kişi yaralanırken",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yaralılar bir kurumda \"işçi\", diğerinde \"kişi\" olarak anılıyor; \"işçi\" olayı iş kazası boyutuna bağlıyor ama çağrışım farkı sınırlı.",
+   "alternative_explanation": "İki sözcük de doğru; fark kesinlik düzeyinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Yaralıların tamamının fabrika çalışanı olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli'nde fabrikada korkutan patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesiyle \"korkutan\" sıfatını ekliyor; başka bir kurum aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Korkutan\" Türkçe haber başlıklarında kalıplaşmış bir sıfattır ve patlamanın çevreye etkisini anlatıyor olabilir.",
+   "missing_context": [
+    "Patlamanın çevrede yarattığı etkiye dair tanık bilgisi"
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırklareli OSB'de korkutan patlama",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Olayda yaralanan 7 işçi, ambulanslarla Kırklareli Devlet Hastanesine kaldırıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Felaket ya da dehşet gibi tehdit sözcükleri yok; \"korkutan\" ifadesi 7 yaralılı bir patlama ölçeğiyle orantısız değil.",
+   "alternative_explanation": "Ölçek metinde veriliyor ve dil olayla orantılı.",
+   "missing_context": [
+    "Yaralıların durumunun ağırlığı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "henüz belirlenemeyen nedenle meydana gelen patlamada yedi işçi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar patlamayı bir eğilime, önceki kazalara ya da kurumsal sürece yerleştirmiyor.",
+   "alternative_explanation": "İlk haberlerde bağlam henüz eklenmemiş olabilir.",
+   "missing_context": [
+    "İş kazası istatistikleri veya önceki olaylar"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Patlama nedeniyle mama fabrikasının yanı sıra",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "sebebi henüz belirlenemeyen patlama ve yangın meydana geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Nedensellik ifadesi patlamanın doğrudan fiziksel hasarına ilişkin; patlamanın nedeni ise açıkça belirsiz bırakılıyor.",
+   "alternative_explanation": "Patlamanın çevreye hasar vermesi doğrudan gözlenen bir olgudur.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}
