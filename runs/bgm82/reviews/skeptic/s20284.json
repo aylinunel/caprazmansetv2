@@ -1,0 +1,231 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sürece işaret etti: \"Yeni iadeler olabilir\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklamayı birgün 'sürece bağladı', mynet 'sürece işaret etti' diye veriyor; 'bağladı' koşula tabi kılmayı vurgularken 'işaret etti' daha nötr.",
+   "alternative_explanation": "Fark büyük ölçüde üslup düzeyinde olabilir; bakanın ifadesi zaten 'sürecin ilerlemesine bağlı' diyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "“8 DEM’li 3 CHP’li belediye var, yeni iadeler olabilir”",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı açıklamada evrensel kalan belediye sayısını, birgün iadelerin koşula bağlanmasını, ntv ise olası yeni iadeleri öne çıkarıyor.",
+   "alternative_explanation": "Farklı vurgular açıklamanın farklı cümlelerinin seçilmesinden kaynaklanıyor; hepsi bakanın sözlerine dayanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Sayın Mustafa Çiftçi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Mustafa Çiftçi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tgrt bakanı kendi sesiyle 'Sayın' sıfatıyla anarken diğer kurumlar yalnızca unvanını kullanıyor.",
+   "alternative_explanation": "'Sayın' bir nezaket hitabıdır; aktörün meşruiyetine dair bir yargı taşıyıp taşımadığı belirsiz, kurum üslubu olabilir.",
+   "missing_context": [
+    "Tgrt'nin diğer bakanlar için de aynı hitabı kullanıp kullanmadığı."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek bir kurumun başlık ve özünde aynı yöne işaret eden en az iki ayrı sunum tercihi açıkça saptanamıyor.",
+   "alternative_explanation": "Başlıklar büyük ölçüde bakanın sözlerini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Belediyelerde yeni göreve iadeler olabilir",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ile Sofya Alağaş'ın görevlerine iade edilmesinin ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar ve diğer bazı kurumlar açıklamayı Ahmet Türk ve Sofya Alağaş'ın iadesiyle başlayan bir sürecin parçası olarak sunuyor.",
+   "alternative_explanation": "Önceki iadelere atıf açıklamanın anlaşılması için gerekli bağlam; seçilen bağlam okumayı etkileyebilir ama kusur değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Önümüzdeki günlerde yeni iadeler olabilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu yalnızca iki seçenekli bir yapıya indirgemiyor; ifadeler olasılık bildiriyor.",
+   "alternative_explanation": "Bir olasılık haberi seçenek ikilemi kurmuyor.",
+   "missing_context": []
+  }
+ ]
+}

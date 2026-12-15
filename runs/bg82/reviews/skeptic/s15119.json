@@ -1,0 +1,201 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar serbest bırakılmayı Erdoğan'ın talimatına ya da Fidan'ın girişimine bağlıyor; ancak bir iddianın yalnızca statü nedeniyle belirleyici kabul edildiği ya da karşıt kanıtın göz ardı edildiği bir akıl yürütme açıkça görülmüyor.",
+   "alternative_explanation": "Kurumlar resmi açıklamaları aktarıyor olabilir; üst düzey yetkililerin diplomatik süreçte rol alması olağandır.",
+   "missing_context": [
+    "Gürcistan makamlarının serbest bırakma gerekçesi metinde yok.",
+    "Kredinin hangi resmi açıklamaya dayandığı belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "polisin tribünlerdeki saldırısının ardından gözaltına alınan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaşanan tribün olaylarının ardından gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar taraftarları 'vatandaşlarımız' olarak anıyor ve olayları farklı biçimde ('polisin saldırısı' / 'tribün olayları') tanımlıyor; ancak metin bu farkı açıkça grup üyeliğine bağlamıyor ve haksız bir standart farkı göstermiyor.",
+   "alternative_explanation": "'Vatandaşlarımız' ifadesi yurt dışındaki Türk vatandaşlarına ilişkin olağan bir haber dilidir; olay tanımlarındaki fark farklı kaynaklara dayanabilir.",
+   "missing_context": [
+    "Olayların bağımsız bir anlatımı ya da Gürcü makamların açıklaması yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı gelişmeyi Filistin bayrağı bağlamıyla ya da yalın biçimde veriyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Bağlam farkları kurumların farklı bilgi kaynaklarından ve haber açısı tercihlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Okur yargısına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol, Filistin bayrağı ve saldırı ayrıntısını öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız etkilediği metinde açıkça gösterilmiyor.",
+   "alternative_explanation": "Bayrak olayı gözaltıların bağlamı olarak haber değeri taşıyan bir bilgidir.",
+   "missing_context": [
+    "Gözaltıların resmi gerekçesi metinde yok."
+   ]
+  },
+  {
+   "card_id": "self-serving-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "polisin tribünlerdeki saldırısının ardından gözaltına alınan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu sonuç (serbest bırakma) Türk yetkililerine, olumsuz olay (gözaltı) Gürcü polisine bağlanıyor; ancak bu atıflar aktörün kendisinin değil, farklı kurumların ve tek tek ifadelerdir, karşılaştırılabilir eşleşmiş atıf gösterilmiyor.",
+   "alternative_explanation": "Gözaltının Gürcü makamlarınca yapılması olgusal bir bilgidir; serbest bırakmanın diplomatik girişimle ilişkilendirilmesi resmi açıklamalara dayanabilir.",
+   "missing_context": [
+    "Türk yetkililerin kendi açıklamaları ve serbest bırakmanın Gürcü tarafındaki gerekçesi yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi'den yeni kayyum mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklama karar'da 'kayyum mesajı', ntv'de 'göreve iadeler' olarak sunuluyor; ancak metin bu farka bağlanan bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Farklı başlıklar aynı açıklamanın farklı yönlerini özetliyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Muhtemel ki önümüzdeki günlerde sürecin ilerlemesine bağlı olarak yeni iadeler olabilir\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan olumlu bir olasılık dile getiriyor; ancak metin buna karşı bir taban oranı veya karşı kanıt sunmuyor ve beklenti 'sürecin ilerlemesine bağlı' koşuluyla sınırlanıyor.",
+   "alternative_explanation": "Koşullu ve olasılık bildiren ifade ('muhtemel', 'olabilir') temkinli bir öngörüdür; iyimserlik hatası göstermez.",
+   "missing_context": [
+    "Önceki iade süreçlerine ilişkin taban oranları.",
+    "Bakanın öngörüsünün sonradan doğrulanıp doğrulanmadığı."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kayyım yönetimindeki belediyelerle ilgili açıklama! Bakan Çiftçi: Yeni iadeler olabilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar 'yeni iadeler' olasılığını öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız biçimde yönlendirdiği metinde gösterilmiyor.",
+   "alternative_explanation": "Açıklamanın haber değeri taşıyan kısmı zaten olası yeni iadeler; öne çıkarılması olağan.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Mustafa Çiftçi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan yetkili kaynak olarak alıntılanıyor; ancak statüsünün karşı bir iddianın yerine belirleyici kabul edildiği metinde yok.",
+   "alternative_explanation": "Kayyum atamaları ve iadeleri İçişleri Bakanlığı'nın yetki alanında; bakanı kaynak almak konuyla ilgili ve yerinde.",
+   "missing_context": [
+    "Muhalefet ya da görevden alınan başkanların açıklamaları."
+   ]
+  },
+  {
+   "card_id": "status-quo-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geriye 8 tane DEM'li belediye ve 3 tane de CHP'li belediye var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mevcut durum (kayyum yönetimi) ve bir alternatif (göreve iade) belirtiliyor; ancak tercihin varsayılan durum çerçevesine bağlandığı bir ifade yok.",
+   "alternative_explanation": "Kararın 'sürecin ilerlemesine' bağlanması gerekçeli bir koşul olabilir; mevcut durumu koruma eğilimi göstermez.",
+   "missing_context": [
+    "İade kararlarının gerekçeleri ve kriterleri."
+   ]
+  }
+ ]
+}

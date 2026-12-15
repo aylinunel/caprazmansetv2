@@ -1,0 +1,207 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ve vurgulu dil var; ancak olumsuz kanıta karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Kritik bir güvenlik açığı uyarısı doğası gereği olumsuz haberdir.",
+   "missing_context": [
+    "Açığın gerçek etkisine ve yamaların varlığına dair bilgi."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'de siber güvenlik alarmı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ifade öne çıkarılıyor; ancak bunun bir yargıyı ya da sıklık tahminini haksız biçimde yönlendirdiği metinde yok.",
+   "alternative_explanation": "Kurumun 'kritik' nitelemesi ve ulusal tarama başlatılması vurguyu kısmen haklı kılıyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ulusal çapta alarm verildi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı, Microsoft yazılımındaki güvenlik açığına karşı uyardı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı uyarı 'alarm' ya da 'uyardı' diye farklı sunuluyor; ancak bu farka bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Farklı ifadeler kurum üslubunu yansıtıyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kritik güvenlik açığına karşı ulusal ölçekte güvenlik taramalarının başlatıldığını bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akılda kalıcılık ya da yakın tarihli örneklerin bir tahmine gerekçe yapıldığı bir ifade metinde yok.",
+   "alternative_explanation": "Haberler resmi bir uyarıyı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Siber Güvenlik Başkanlığı yetkili kaynak olarak anılıyor; ancak statüsünün ilgili kanıtın yerine geçtiği veya karşı görüşü bastırdığı gösterilmiyor.",
+   "alternative_explanation": "Güvenlik açığı uyarısında yetkili kurumu kaynak almak konuyla ilgili uzmanlığa dayanır; CVE kodu gibi teknik ayrıntılar da veriliyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "zero-risk-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kamu ve özel sektördeki kuruluşlara sistemlerini güncellemeleri yönünde acil uyarı gönderildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir riski sıfırlamaya yönelik tercih ile daha büyük toplam risk azaltımı sağlayan bir alternatif arasındaki karşılaştırma metinde yok.",
+   "alternative_explanation": "Güncelleme çağrısı standart bir güvenlik önlemidir.",
+   "missing_context": [
+    "Alternatif önlemler ve bunların risk azaltımına etkisi."
+   ]
+  }
+ ]
+}

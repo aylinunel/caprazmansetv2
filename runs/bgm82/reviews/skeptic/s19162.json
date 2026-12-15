@@ -1,0 +1,256 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ulusal çapta alarm verildi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "kritik güvenlik açığına karşı ulusal ölçekte güvenlik taramalarının başlatıldığını bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit 'dev tehlike alarmı', star 'ulusal çapta alarm' gibi tehdit sözcükleri kullanıyor; kaynak (Siber Güvenlik Başkanlığı) ve ölçek (kritik açık, ulusal tarama) diğer kurumlarca veriliyor.",
+   "alternative_explanation": "Kurumun kendisi açığı 'kritik' olarak niteleyip ulusal tarama başlattığı için 'alarm' dili riskle orantısız olmayabilir; orantısızlık metinden belirlenemiyor.",
+   "missing_context": [
+    "Açığın istismar edildiğine dair kanıt ve etkilenen sistem sayısı.",
+    "Microsoft'un yama yayımlayıp yayımlamadığı."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansürcü Siber Güvenlik Başkanlığı, Microsoft altyapısıyla çalışan sunucularda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı, Microsoft altyapısıyla çalışan sunucularda kimlik doğrulaması olmadan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol kendi sesiyle kurumu 'Sansürcü' diye niteliyor; evrensel neredeyse aynı özü bu değerlendirici sözcük olmadan, aynı olgularla veriyor.",
+   "alternative_explanation": "Nitelemenin kurumun başka faaliyetlerine yönelik bir eleştiriye dayanması mümkün; yine de bu haberin olgularıyla ilgili değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı alarma geçti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı, Microsoft yazılımındaki güvenlik açığına karşı uyardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft sistemlerinde tehlikeli açık",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı eylem takvim'de 'alarma geçti', haberturk'te 'uyardı' olarak adlandırılıyor; 'alarm' acil tehdit çağrışımı taşırken 'uyarı' daha ölçülü.",
+   "alternative_explanation": "Kurumun 'kritik' ve 'acil' nitelemeleri 'alarm' sözcüğüne zemin hazırlamış olabilir; fark kısmen yoğunluk düzeyinde.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı uyarıda t24 açığın kendisini, ntv devletin tarama işlemini, onedio olası saldırı sonucunu başlığa taşıyor.",
+   "alternative_explanation": "Vurgular okur kitlesine göre açıklayıcılık tercihlerinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansürcü Siber Güvenlik Başkanlığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum aa'da 'Cumhurbaşkanlığı Siber Güvenlik Başkanlığı', sol'da kendi sesiyle 'Sansürcü Siber Güvenlik Başkanlığı' olarak anılıyor; 'Sansürcü' kurumun meşruiyetine dair bir yargı taşıyor.",
+   "alternative_explanation": "Sol'un nitelemesi kurumun erişim engelleme yetkilerine yönelik genel bir tutumu yansıtıyor olabilir; bu haberle doğrudan ilgili değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından kritik ASP.NET güvenlik açığı uyarısı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçenekli bir yapıya indirgemiyor.",
+   "alternative_explanation": "Uyarı haberi seçenek ikilemi kurmuyor.",
+   "missing_context": []
+  }
+ ]
+}
