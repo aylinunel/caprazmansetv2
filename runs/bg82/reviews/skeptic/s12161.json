@@ -1,0 +1,205 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı mahkeme kararını farklı unsurları öne çıkararak veriyor; ancak metinde eşdeğer sunumlara dayalı bir tercih veya yargı açıkça kurulmuyor.",
+   "alternative_explanation": "Başlık seçimleri editoryal öncelik ve haberin hangi aşamada yazıldığına bağlı olabilir; bir karar vericinin çerçeveye dayalı akıl yürütmesi değildir.",
+   "missing_context": [
+    "Okurların veya karar vericilerin farklı sunumlara verdiği tepkiye dair veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu siyasi yasaklı hale geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Siyasi yasak çoğu başlıkta öne çıkıyor; ancak bu belirginliğin bir yargıya gerekçe yapıldığı ya da karşı kanıtın göz ardı edildiği görünmüyor.",
+   "alternative_explanation": "Siyasi yasak, tanınmış bir siyasetçi için kararın en sonuç doğurucu unsurudur; öne çıkarılması orantılı olabilir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin karşılaştırmalı ağırlıklandırılmasına dair anlatım yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mahkeme, İmamoğlu hakkında 2 yıl 1'er ay hapisle cezalandırılmasına karar verdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir mahkeme kararını aktarıyor; ancak statüye belirleyici ağırlık verildiğini veya ilgili karşı kanıtın statü nedeniyle göz ardı edildiğini gösteren bir akıl yürütme yok.",
+   "alternative_explanation": "Bir mahkeme kararını haberleştirmek, otoriteye haksız bir itaat değil, olgusal bir aktarımdır.",
+   "missing_context": [
+    "Kararın gerekçesi ve itiraz süreci metinde yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cemil Tugay'a beraat",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde grup üyeliğine dayanarak tutarsız standart uygulandığını gösteren açık bir anlatım yok.",
+   "alternative_explanation": "Sanıklar arasındaki farklı sonuçlar dosyadaki delillere bağlı olabilir.",
+   "missing_context": [
+    "Sanıklara yönelik delillerin karşılaştırılması metinde yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar cezayı ve yasağı öne çıkarıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlıklandırıldığı belgelenmiyor.",
+   "alternative_explanation": "Beraat kararlarını da veren kurumlar var; ceza ve yasak kararın ana sonucu olduğu için öne çıkması orantılı olabilir.",
+   "missing_context": [
+    "Beraat haberinin hangi kurumlarda gövdede yer aldığı tam olarak bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir mahkeme kararıdır; bir etkinliğe bağlı dış ödül veya ödül sonrası katılım düşüşü yok.",
+   "alternative_explanation": "Kartın koşulları bu olay türüyle ilgisizdir.",
+   "missing_context": [
+    "Ödül ve önceki katılım düzeyine dair bilgi yok."
+   ]
+  }
+ ]
+}

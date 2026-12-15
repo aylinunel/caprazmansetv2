@@ -1,0 +1,236 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması: Şahap Kavcıoğlu’na yurt dışına çıkış yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı soruşturma dosyası için kendi seslerinde 'fon vurgunu' ve 'fon soruşturması' ifadelerini kullanıyor; ilki suçun gerçekleştiğini ima eden bir çağrışım taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda dosyanın yaygın adı olabilir; kurum bunu kısa bir etiket olarak kullanıyor olabilir.",
+   "missing_context": [
+    "İfadenin resmi bir belgeden alınıp alınmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fonlara para yatırması için Türkiye Sigorta'ya müdahale ettiği ve Adil Katılım'a usulsüz izin verdiği iddia edilen Şahap Kavcıoğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; ancak başlıklar kişiye bir eylem atayan bir dilbilgisi kurmuyor ve kişiye yönelik eylemler bir kurumda 'iddia edilen' kaydıyla aktarılıyor.",
+   "alternative_explanation": "'Adı geçen' ifadesi kişiyi sorumlu tutmadan dosyayla ilişkisini belirtiyor; tedbir kararı mahkemenin işlemi olarak veriliyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eski BDDK Başkanı Kavcıoğlu'na yurt dışı çıkış yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında 'vurgun' sözcüğünü kullanıyor; diğer kurumlar aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "Sözcük dosyanın kamuoyundaki adı olarak kullanılmış olabilir; yine de iddia aşamasındaki bir dosyayı kesinleşmiş bir suç gibi niteliyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası (MB) başkanlığından alınarak Haziran 2023’te BDDK’nın başına getirilen Kavcıoğlu fon soruşturması sürerken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmaları kapsamında hakkında soruşturma izni istenen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar tedbiri süren fon soruşturması ve önceki soruşturma izni talebi süreci içine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam olayın parçası olan kurumsal süreçtir; bir kusur değildir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Soruşturma izni istenmişti: Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu kimdir? BDDK eski başkanı Şahap Kavcıoğlu nereli, kaç yaşında, eşi kim?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı tedbiri bir kurum kişinin önceki görevleriyle, bir başkası önceki soruşturma izni talebiyle, bir diğeri kişinin biyografisiyle başlığa taşıyor.",
+   "alternative_explanation": "Tüm boyutlar olgusaldır; seçim farkları okur ilgisi ve arka plan bilgisi tercihine bağlı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde bir konuyu birbirini dışlayan yalnızca iki seçeneğe indiren bir ifade yok.",
+   "alternative_explanation": "Haberler bir tedbir kararını olgusal olarak aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

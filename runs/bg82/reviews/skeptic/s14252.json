@@ -1,0 +1,226 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu operasyonu: 1 kişi tutuklandı, 9 kişi serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ceylan Kaya tutuklandı! 9 isme yurt dışı yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar 'serbest' ve 'yurt dışı yasağı' vurgularıyla veriliyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özcan Deniz dahil birçok ünlü isme gözaltı kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ünlü isimler başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu soruşturmasında 3 tutuklama! Burak Yeter ve 9 kişi serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutuklama ve serbest bırakılma birlikte veriliyor; olumsuz kanıta orantısız ağırlık belgelenmiyor. Metinde olumsuz olgular öne çıkıyor; fakat olumsuz kanıta karşılaştırılabilir olumlu kanıttan orantısız ağırlık verildiği ve bunun bir değerlendirmeyi haksız biçimde etkilediği açıkça belgelenmiyor.",
+   "alternative_explanation": "Olumsuz ayrıntılar (yaralı sayısı, suçlama, yenilgi) olayın asıl haber değeri olabilir; buna orantılı ilgi hata değildir.",
+   "missing_context": [
+    "Olumlu ve olumsuz kanıtın nasıl ağırlıklandırıldığını gösteren karşılaştırma",
+    "Orantısız ağırlığın bir kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "aralarında oyuncu Özcan Deniz ve Deniz Çakır'ın da bulunduğu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ünlülük vurgulanıyor; bunun ilgisiz bir yargıya taşındığı gösterilmiyor. Metinde bir alanda olumlu izlenim (başarı, ödül, ün) var; ancak bunun ilgisiz başka bir alandaki olumlu yargıya açıkça taşındığı gösterilmiyor.",
+   "alternative_explanation": "Olumlu nitelemeler aynı alandaki (ör. oyunculuk, spor) olgusal başarıları özetliyor olabilir.",
+   "missing_context": [
+    "Bir alandaki izlenimin ilgisiz başka bir yargıyı belirlediğini gösteren açık bağ",
+    "Alanların karar için ilgisiz olduğuna dair kanıt"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "35 şüpheliden 19'u gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 24 kişiden",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "35 gözaltı kararı sonraki sayılara referans olabilir; ancak sonraki yargı bu değere bağlanmıyor. Metinde önceki bir sayı ya da değer var; ancak sonraki bir tahminin bu değere açıkça bağlandığı ve gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Önceki değerler güncellenen olgusal bilgi veya bağlam olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Sonraki yargının önceki değere açıkça dayandığını gösteren ifade",
+    "Çapanın gerekçesiz etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Uyuşturucu' soruşturmasında ünlü isimler gözaltına alınmıştı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki gözaltılar bağlam olarak hatırlatılıyor. Metinde akılda kalıcı veya yakın tarihli örnekler anılıyor; ancak hatırlanabilirliğin bir tahmin ya da genellemeye gerekçe yapıldığı açıkça görülmüyor.",
+   "alternative_explanation": "Önceki gelişmeler bağlam bilgisi olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Kolay hatırlanan örneğin sıklık veya risk tahminine dayanak yapıldığını gösteren ifade",
+    "Daha güçlü sıklık kanıtıyla çelişen bir çıkarım"
+   ]
+  }
+ ]
+}

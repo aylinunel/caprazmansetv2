@@ -1,0 +1,219 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mardin ve Siirt'te kayyım yönetimleri bitiyor: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı duyurdu: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı farklı açılardan (kayyımın sona ermesi / bakanlık duyurusu) veriyor; ancak bir tercihin bu sunum farkına bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Vurgu farkı editoryal tercih olabilir; bir değerlendirme ya da karar kaydedilmemiş.",
+   "missing_context": [
+    "Sunum farkına bağlanan açık bir yargı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk'ten Devlet Bahçeli'ye teşekkür",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum teşekkür ayrıntısını öne çıkarıyor; bunun bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Teşekkür açıklaması haber değeri taşıyan, olgusal bir gelişmedir.",
+   "missing_context": [
+    "Bu ayrıntıya dayanan bir sonuç veya çıkarım"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM'li iki başkan göreve iade",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "görevden uzaklaştırılan DEM Partili Mardin Büyükşehir Belediye Başkanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar parti bilgisini veriyor; ancak grup üyeliğine göre farklı muamele ya da tutarsız standart gösterilmiyor.",
+   "alternative_explanation": "Parti bilgisi olgusal bir tanımlayıcıdır.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda kullanılan standartlar"
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakanlık, kararın 5393 sayılı Belediye Kanunu'nun 47'nci maddesi kapsamında yapılan inceleme sonucunda alındığını duyurdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar bakanlığa atfediliyor; ancak bir iddianın kaynağın kimliği yüzünden kabul ya da reddedildiği gösterilmiyor.",
+   "alternative_explanation": "Resmi kararın kaynağını belirtmek olağan habercilik pratiğidir.",
+   "missing_context": [
+    "Kaynağa göre farklı değerlendirilen bir iddia"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandan diğerine taşınan olumlu bir izlenim yok.",
+   "alternative_explanation": "Haberler idari bir kararı olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Olumlu izlenim ve ona bağlanan ikinci bir yargı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyonla yapılan bir etkinlik, beklenen ödül ya da ödül sonrası düşüş yok.",
+   "alternative_explanation": "Konu bir idari karardır; motivasyon etkisiyle ilgisi yoktur.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

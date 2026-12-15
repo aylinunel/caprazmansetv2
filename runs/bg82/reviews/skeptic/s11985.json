@@ -1,0 +1,198 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti Grup toplantısına bu yüzden mi katılmadı?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit iki olay arasında soru biçiminde bir bağlantı ima ediyor; ancak ilişki açıkça ileri sürülmüyor ve metin seçilmiş rastlantılardan çıkarım yapıldığını göstermiyor.",
+   "alternative_explanation": "Soru biçimli başlık okurun ilgisini çekmeye yönelik bir üslup tercihi olabilir; ilişki iddiası değildir.",
+   "missing_context": [
+    "Grup toplantısına katılmama nedenine dair açıklama"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Hayati Yazıcı'nın oğlu Mustafa Yazıcı'nın şirketine kayyum atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin şüphelinin babasının parti üyeliğini açıkça belirtiyor; ancak bir karar ya da yargının bu grup üyeliğine bağlanarak tutarsız standartla verildiği gösterilmiyor.",
+   "alternative_explanation": "Siyasi akrabalık bilginin haber değeri taşıdığı için öne çıkarıldığı düşünülebilir.",
+   "missing_context": [
+    "Savcılığın ifadeye çağırma gerekçesi",
+    "Soruşturmadaki diğer şüphelilere uygulanan işlemler"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması AK Parti'nin üst yönetimine uzandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı gelişmeyi farklı vurgularla veriyor; metin eşdeğer seçeneklerin açıkça tanımlanıp sunuma bağlı bir tercih oluştuğunu göstermiyor.",
+   "alternative_explanation": "Siyasi bağlantının vurgulanması ya da vurgulanmaması editoryal haber değeri tercihi olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hayati Yazıcı'nın oğlu kim, Mustafa Yazıcı kimdir?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar şüphelinin babasını öne çıkarıyor; metin bu öne çıkan ayrıntının bir yargıyı haksız biçimde etkilediğini göstermiyor.",
+   "alternative_explanation": "Babasının kamusal görevi okurun şüpheliyi tanıması için en bilinen tanımlayıcı olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı farklı tonla veriyor; ancak bir tercihin sunum farkına bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Ton farkı editoryal üsluptur; bir değerlendirme ya da karar kaydedilmemiş.",
+   "missing_context": [
+    "Sunuma bağlanan açık bir yargı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı ayrıntılar (UYAP, oy birliği) öne çıkarılıyor; bunun bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Bu ayrıntılar kararın kesinleştiğini belgeleyen olgusal bilgilerdir.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tutuklu Ekrem İmamoğlu’nun lisans diplomasının iptaline ilişkin mahkeme kararını oy birliğiyle onadı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde grup üyeliğine göre farklı standart uygulandığını gösteren bir karşılaştırma yok.",
+   "alternative_explanation": "Mahkeme kararının aktarımı grup kimliğine dayanmıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir davalarda uygulanan standartlar"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Danıştay 8. Dairesi, Ekrem İmamoğlu’nun lisans diplomasının iptaline ilişkin mahkeme kararını onadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Danıştay yetkili bir yargı merciidir; ancak kararının statü nedeniyle kanıtın yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Kesinleşmiş bir yargı kararını aktarmak, yetkili merciin hukuki sonucunu bildirmektir; ertelemenin gerekçesi alandaki yetkidir.",
+   "missing_context": [
+    "Kararın gerekçesi ve tarafların itirazları"
+   ]
+  }
+ ]
+}

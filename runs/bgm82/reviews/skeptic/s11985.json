@@ -1,0 +1,246 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adil Varlık Yönetim Kurulu Başkan Vekili Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi bazı kurumlarca babasının partili kimliğiyle, bazılarınca şirket unvanıyla tanımlanıyor; ancak her iki tanım da olgusal ve tanımlama ötesinde açık bir değerlendirme sözcüğü içermiyor.",
+   "alternative_explanation": "Tanımlayıcı seçimi, okurun kişiyi hangi kimlikle tanıyacağına dair editoryal bir tercih olabilir; fark etiketleme değil vurgu düzeyinde kalabilir.",
+   "missing_context": [
+    "Kurumların diğer partilerden siyasetçilerin yakınlarını nasıl andığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması AK Parti'nin üst yönetimine uzandı: Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Mustafa Yazıcı'ya adli kontrol kararı... 6 saat ifade verdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Yazıcı'nın ifade işlemi başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ifade sürecini karar soruşturmanın iktidar partisi yönetimine uzanması, takvim ifadenin süresi ve sonucu, ahaber ise yalnızca usul adımı üzerinden veriyor.",
+   "alternative_explanation": "Haberlerin yayın saatleri farklı olduğundan bazı kurumlar sürecin farklı aşamalarını aktarmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununa yönelik soruşturmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası işlemlerine yönelik yürütülen soruşturmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma sol'da \"fon vurgunu\", haberturk'te \"sermaye piyasası işlemlerine yönelik soruşturma\", çoğu kurumda \"fon soruşturması\" olarak anılıyor; \"vurgun\" suçun işlendiğini varsayan bir çağrışım taşırken diğeri teknik ve nötr.",
+   "alternative_explanation": "\"Fon vurgunu\" kamuoyunda yaygınlaşmış bir dosya adı olabilir; \"kayyum/kayyım\" farkı ise yalnızca yazım farkıdır.",
+   "missing_context": [
+    "Resmi soruşturma adı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ak Partili Hayati Yazıcı’nın oğlu Mustafa Yazıcı’nın şirketine kayyum atandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında kayyum atanan şirketlerin sayısı artarken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 şirkete TMSF el koydu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "10haber ve evrensel kayyum atamasını, soruşturmada el konulan şirketlerin artan sayısı içine yerleştiriyor.",
+   "alternative_explanation": "Bu cümleler okura dosyanın kapsamını hatırlatan kısa bağlam bilgisi olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununa yönelik soruşturmada",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Mustafa Yazıcı ifadeye çağırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol kendi sesiyle \"vurgun\" kelimesini kullanıyor ve aynı olgu başka kurumlarca bu kelime olmadan veriliyor; ancak kelime dosyanın yerleşik adı olarak da kullanıldığından değerlendirme işlevi tartışmalı.",
+   "alternative_explanation": "\"Fon vurgunu\" ifadesi sağ yönelimli karar dahil birçok kurumda dosya adı olarak geçiyor olabilir.",
+   "missing_context": [
+    "Terimin resmi belgelerde ya da iddianamede geçip geçmediği"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun kendi ifadesinde yalnızca iki seçenek sunan bir yapı bulunmuyor.",
+   "alternative_explanation": "Haber bir soruşturma adımını aktarıyor; seçenek sunumu içermiyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görüşme 'Terörsüz Türkiye süreci' ve 'cezaevi sorunları' vurgusuyla veriliyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MHP Genel Başkanı Bahçeli, DEM Parti heyetiyle görüştü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti, Adalet Bakanı Gürlek ile görüştü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti ve heyet üyelikleri açıkça belirtiliyor; ancak bir yargı farkı bu üyeliğe bağlanmıyor. Metin grupları (takımlar, partiler, kurumlar) anıyor; ancak bir güvenilirlik, suç ya da fayda farkının grup üyeliğine bağlandığı ve bunun haksız olduğu açıkça gösterilmiyor.",
+   "alternative_explanation": "Grup adları olayın doğal tarafları olduğu için anılıyor olabilir; 'temsilcimiz' gibi ifadeler de yerleşik spor dili kalıbı olabilir.",
+   "missing_context": [
+    "Benzer durumların grup kimliğine göre farklı ölçütlerle değerlendirildiğini gösteren karşılaştırma",
+    "Grup üyeliğiyle bir yargı farkı arasında açık bağ"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti, Adalet Bakanı Sayın Akın Gürlek ile görüştü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakanın unvanı ve 'Sayın' hitabı kullanılıyor; bu bir iddiaya kanıt olarak sunulmuyor. Metinde yetkili bir kişi veya kurum (bakan, mahkeme, hakem, savcılık) anılıyor; ancak bu statünün bir iddiaya kanıt yerine belirleyici ağırlık olarak verildiği ve karşı kanıtın görmezden gelindiği açıkça görülmüyor.",
+   "alternative_explanation": "Resmî kaynakların aktarılması olayın bilgisini veren yetkili kaynağa atıf yapmaktır; bu tek başına otorite yanlılığı değildir.",
+   "missing_context": [
+    "Otoritenin yalnızca statüsü nedeniyle izlendiğini gösteren ifade",
+    "Karşı kanıtın ele alınmadan geçersiz sayıldığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye\" süreci kapsamında Ankara'da siyasi temaslar hız kazandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Temasların hızlandığı vurgulanıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Teyit-tespit raporu süreç için bir engele dönüşmemeli",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "DEM Parti açıklaması aktarılıyor; bu bir kaynağın beyanıdır ve duyguya dayalı bir risk tahmini olarak kurulmuyor. Metinde duygusal ifadeler var; ancak bir duygunun belirli bir risk/fayda tahminine veya karara açıkça bağlandığı ve kanıtın yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Duygusal sözcükler haber türünün (taziye, spor, siyaset) yerleşik dilinden kaynaklanabilir; duygu tek başına hata kanıtı değildir.",
+   "missing_context": [
+    "Duygunun bir tahmini ya da kararı belirlediğini gösteren açık bağ",
+    "Olgular sabitken tahminin duyguyla değiştiğini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "social-norms",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Heyet, Bahçeli ile son olarak 9 Ekim’de görüşmüştü.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki görüşme anılıyor; bir norm tanımlanmıyor. Metinde bir grubun davranışı veya beklentisi açıkça bir norm olarak tanımlanıp belirli bir seçime bağlanmıyor.",
+   "alternative_explanation": "Taraflar arasındaki görüşmeler olağan siyasi temaslar olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Algılanan bir normun bir seçime gerekçe yapıldığını gösteren ifade",
+    "Norm kaynaklı sapmaya dair karşılaştırmalı davranış kanıtı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "ad-hominem",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Anayasa Mahkemesi Başkanı Muhterem İnce oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce, bir dönem Süleyman Soylu'ya yakın isimlerdendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol, seçilen kişiyi kendi sesiyle eğitim geçmişi ve siyasi yakınlığı üzerinden niteliyor; ancak bu nitelemeler bir iddianın içeriğinin yerine geçmiyor, aksine görevle ilgili yeterlilik bilgisi olarak okunabilir.",
+   "alternative_explanation": "Hukuk eğitimi ve siyasi yakınlık, anayasa mahkemesi başkanlığı için ilgili ölçütler olarak görülebilir; bu durumda kişiye saldırı değil, yeterlilik tartışmasıdır.",
+   "missing_context": [
+    "İnce'nin eğitim geçmişine dair resmi kayıt",
+    "Seçimde tartışılan başka bir iddia ya da program"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce, bir dönem Süleyman Soylu'ya yakın isimlerdendi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "üye Muhterem İnce, Yüksek Mahkeme'nin yeni başkanı oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Daha önce İçişleri Bakan Yardımcılığı ve Sayıştay üyeliği görevlerinde bulunan İnce",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiyi anka \"üye\", cnnturk görev unvanlarıyla tanımlarken sol kendi sesiyle \"imam hatipli\" ve \"Soylu'ya yakın\" nitelemelerini kullanıyor; ikincisi tanımlamanın ötesinde değerlendirme taşıyor.",
+   "alternative_explanation": "\"İmam hatipli\" bir eğitim geçmişi tanımı olabilir; siyasi yakınlık bilgisi kamuya açık bir arka plan olarak sunulmuş olabilir.",
+   "missing_context": [
+    "Yakınlık nitelemesinin dayandığı kaynak"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "atanması \"hülle\" olarak nitelenen Muhterem İnce",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "En yüklü kelime olan \"hülle\" tırnak içinde ve \"olarak nitelenen\" kalıbıyla başkalarına atfediliyor; kurumun kendi sesiyle kullandığı açık bir değerlendirme sözcüğü bulunmuyor.",
+   "alternative_explanation": "Atfedilen niteleme kurumun tekniği sayılmaz; diğer başlıklar olguyu yalın biçimde veriyor.",
+   "missing_context": [
+    "\"Hülle\" nitelemesini ilk kimin yaptığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İnce, kritik bireysel başvurularda verdiği karşı oylarla da dikkat çekiyor.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi sol İnce'nin mahkemeye giriş yolu, takvim seçimin ilk turda bitmesi, dwturkce ise İnce'nin karşı oyları üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar farklı okur ilgilerine göre kişinin farklı yönlerini öne çıkarmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakan Yardımcılığından Sayıştay üzerinden 98 günde Anayasa Mahkemesi'ne taşınan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Anayasa Mahkemesi (AYM) Genel Kurulu'nda yapılan seçimde 9 oy alarak salt çoğunluğu sağlayan Muhterem İnce",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Sol'un başlık ve girişinde seçilmiş bir süre (\"98 günde\"), giriş yoluna dair vurgu ve eğitim geçmişine dair niteleme aynı eleştirel yöne işaret ediyor; yeniasya aynı seçimi bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Bu bilgiler biyografik olgular olarak verilmiş olabilir; eleştirel yön, haberin \"kimdir\" formatının doğal sonucu olabilir.",
+   "missing_context": [
+    "98 günlük sürenin olağan atama süreleriyle karşılaştırılması"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sayıştay üzerinden 98 günde Anayasa Mahkemesi'ne taşınan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sayıştay üyeliğinden 98 gün sonra AYM'ye seçilmişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı geçiş için sol \"taşınan\", dwturkce \"seçilmişti\" diyor; \"taşınan\" edilgen ve dışarıdan yerleştirilme çağrışımı taşıyabilir, ancak fark üslup düzeyinde de okunabilir.",
+   "alternative_explanation": "\"Taşınmak\" Türkçede görev değişikliği için gündelik bir ifade olarak da kullanılır.",
+   "missing_context": [
+    "Kurumun benzer atamalarda aynı fiili kullanıp kullanmadığı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray - Aston Villa maçına Alman hakem!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şampiyonlar Ligi'nde kritik maç",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hakemin uyruğu ve 'kritik maç' ifadesi başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonuç 'mağlup etti', 'tek golle geçti' gibi farklı ifadelerle veriliyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İngiliz ekibi Aston Villa ile karşılaşacak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "sarı-kırmızılılar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takımlar ve ülkeleri anılıyor. Metin grupları (takımlar, partiler, kurumlar) anıyor; ancak bir güvenilirlik, suç ya da fayda farkının grup üyeliğine bağlandığı ve bunun haksız olduğu açıkça gösterilmiyor.",
+   "alternative_explanation": "Grup adları olayın doğal tarafları olduğu için anılıyor olabilir; 'temsilcimiz' gibi ifadeler de yerleşik spor dili kalıbı olabilir.",
+   "missing_context": [
+    "Benzer durumların grup kimliğine göre farklı ölçütlerle değerlendirildiğini gösteren karşılaştırma",
+    "Grup üyeliğiyle bir yargı farkı arasında açık bağ"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray-Aston Villa maçı nerede, hangi statta oynanacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların bir kısmı yayın/stat bilgisine, bir kısmı sonuca odaklanıyor. Kurumların olayın farklı yönlerine farklı ilgi gösterdiği görülüyor; ancak bu eşitsiz ilginin belirli bir sonuca yol açtığı ve haksız olduğu gösterilmiyor.",
+   "alternative_explanation": "Kurumlar haberi farklı aşamalarda ya da farklı okur ihtiyacına göre (yayın bilgisi, sonuç, kadro) vermiş olabilir; tek bir başlıktaki eksiklik dikkat yanlılığı göstermez.",
+   "missing_context": [
+    "Dikkat/girdi kayıtları veya ilginin bir sonuca etkisini gösteren karşılaştırma",
+    "Eşitsiz ilginin yol açtığı hatayı açıkça belirten anlatım"
+   ]
+  },
+  {
+   "card_id": "outcome-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Okan Buruk'un planı hazır!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maç öncesi plan ve sonradan bilinen sonuç ayrı başlıklarda yer alıyor; planın kalitesi sonuçla yargılanmıyor. Metinde sonucu sonradan bilinen bir olay var; fakat bir değerlendiricinin önceki kararın kalitesini sonuca bakarak yargıladığı ve süreç değişmediği halde yargının sonuçla değiştiği açıkça yazılmıyor.",
+   "alternative_explanation": "Sonuç haberleri yalnızca olanı aktarıyor; karar kalitesi hakkında bir değerlendirme yapılmıyor.",
+   "missing_context": [
+    "Kararın verildiği andaki bilgi ve sürecin değerlendirmesi",
+    "Sonuca dayanarak karar kalitesine dair açık bir yargı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son 7 resmi maçını kazanan sarı-kırmızılılar",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Avrupa'da da Lille ve Stuttgart galibiyetleriyle çıkışa geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki galibiyet serisi aynı alanda (futbol performansı) aktarılıyor. Metinde bir alanda olumlu izlenim (başarı, ödül, ün) var; ancak bunun ilgisiz başka bir alandaki olumlu yargıya açıkça taşındığı gösterilmiyor.",
+   "alternative_explanation": "Olumlu nitelemeler aynı alandaki (ör. oyunculuk, spor) olgusal başarıları özetliyor olabilir.",
+   "missing_context": [
+    "Bir alandaki izlenimin ilgisiz başka bir yargıyı belirlediğini gösteren açık bağ",
+    "Alanların karar için ilgisiz olduğuna dair kanıt"
+   ]
+  }
+ ]
+}

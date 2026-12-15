@@ -1,0 +1,268 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de katil Netanyahu dönemi sona erdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazze kasabı Binyamin Netanyahu dönemi resmen sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Binyamin Netanyahu'nun dört yıllık iktidarı sona erdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar aynı kişiyi kendi seslerinde 'katil' ve 'Gazze kasabı' diye anarken diğerleri yalnızca adını ve görevini kullanıyor.",
+   "alternative_explanation": "Bu nitelemeler Gazze'deki savaşa ilişkin yaygın bir kamuoyu değerlendirmesini yansıtıyor olabilir; yine de kurumun kendi sesinde yargı taşıyan bir etiket olarak kullanılıyor.",
+   "missing_context": [
+    "Bu kurumların aynı kişiye önceki haberlerde hangi etiketleri kullandığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CANLI Soykırımcı Netanyahu dönemi resmen sona erdi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de katil Netanyahu'nun aşırı sağcı iktidarı sona erdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi sona erdi: Eisenkot hükümeti güvenoyu aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumların kendi başlıklarında 'soykırımcı' ve 'katil' gibi değerlendirici sözcükler var; diğer kurumlar aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Kurumlar bu nitelemeleri uluslararası yargı süreçleri veya kamuoyu değerlendirmelerine dayandırıyor olabilir; metin bunu bir atıfla işaretlemiyor.",
+   "missing_context": [
+    "Nitelemelerin bir kaynağa veya yargı kararına atfedilip atfedilmediği metinde yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Binyamin Netanyahu liderliğindeki 4 yıllık aşırı sağcı iktidar son buldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Binyamin Netanyahu liderliğindeki dört yıllık hükümet dönemi sona erdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı yönetimi 'aşırı sağcı iktidar' ve 'hükümet dönemi' gibi farklı ifadelerle anıyor.",
+   "alternative_explanation": "'Aşırı sağcı' uluslararası basında koalisyonu tanımlamak için yaygın kullanılan siyasal bir sınıflandırma olabilir; birçok kurum aynı ajans metnini kullanıyor gibi görünüyor, bu da farkı kurumsal bir tercihten çok kaynak metne bağlayabilir.",
+   "missing_context": [
+    "Ortak ajans metninin kaynağı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CANLI Soykırımcı Netanyahu dönemi resmen sona erdi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gazze'de Filistinlilere yönelik soykırımın baş sorumlularından katil Benjamin Netanyahu'nun iktidarı sona erdi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi sona erdi — İsrail'de Yashar Partisi Başkanı Gadi Eisenkot liderliğindeki koalisyonun Meclis'te güvenoyu almasıyla",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun başlığı ve ledesi değerlendirici bir etiket, yüklü sözcükler ve sorumluluk atfını bir arada kullanıyor; hepsi aynı olumsuz yöne işaret ediyor. Başka bir kurum aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Kurum bu değerlendirmeleri savaşa ilişkin kamuoyu tartışmasına dayandırıyor olabilir; yine de seçimler tek yönlü bir okuma oluşturuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Eisenkot hükümeti güvenoyu aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı güven oylamasını kurumların çoğu Netanyahu döneminin sonu olarak, bazıları yeni hükümetin onaylanması olarak, biri de Netanyahu'nun başarısız çabaları olarak başlığa taşıyor.",
+   "alternative_explanation": "Uzun süreli bir liderin görevden ayrılması doğal olarak haberin en tanınır boyutudur; vurgu farkları okur ilgisine göre olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eisenkot hükümeti İsrail'de yarın güvenoyu alırsa Netanyahu iktidarı kaybedecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde bir konuyu birbirini dışlayan yalnızca iki seçeneğe indiren açık bir ifade yok.",
+   "alternative_explanation": "Koşullu bir başlık olası bir sonucu aktarıyor; seçenekleri yapay olarak daraltmıyor.",
+   "missing_context": []
+  }
+ ]
+}

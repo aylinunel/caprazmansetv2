@@ -1,0 +1,220 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye’nin ilk insansız savaş uçağı KIZILELMA envantere girdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı teslimatı farklı vurgularla sunuyor; ancak metin okurun ya da bir karar vericinin bu sunum farkına göre tercih değiştirdiğini göstermiyor.",
+   "alternative_explanation": "Farklı vurgular editoryal üslup farkıdır; bir seçim ya da değerlendirme kaydedilmemiş.",
+   "missing_context": [
+    "Sunum farkına bağlanan açık bir tercih veya yargı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti Genel Başkan Yardımcısı ve Parti Sözcüsü Ömer Çelik, milli insansız savaş uçağı KIZILELMA’nın 3 adetinin güvenlik güçlerinin envanterine girdiğini açıkladı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sanayi ve Teknoloji Bakanı Mehmet Fatih Kacır, dünyada ilk kez bir insansız savaş uçağının envantere kazandırıldığını belirterek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar bilgiyi yetkililere atfediyor; ancak bir iddianın yalnızca statü nedeniyle kabul edildiği ve ilgili kanıtın göz ardı edildiği gösterilmiyor.",
+   "alternative_explanation": "Resmi teslimat bilgisini yetkili ağızdan aktarmak olağan habercilik pratiğidir; kaynak gösterme yanlılık değildir.",
+   "missing_context": [
+    "\"Dünyada ilk\" iddiasının bağımsız doğrulaması",
+    "Statünün belirleyici gerekçe yapıldığına dair ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Baykar tarafından yerli ve millî imkânlarla geliştirilen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Yerli ve millî\" vurgusu ulusal aidiyete işaret ediyor; ancak grup üyeliğine göre farklı standart uygulandığını gösteren karşılaştırma yok.",
+   "alternative_explanation": "Yerli üretim vurgusu ürünün kökenine dair olgusal bir bilgidir.",
+   "missing_context": [
+    "Benzer yabancı sistemlerin aynı kurumlarca nasıl haberleştirildiği"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın sağlam iradesiyle Türkiye, savunma sanayiinde eşsiz başarılara imza atıyor.\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan başarıyı liderliğe bağlıyor; bu bir konuşmacı alıntısıdır ve bir alandaki izlenimin ilgisiz başka bir yargıya taşındığı metinde kanıtlanmıyor.",
+   "alternative_explanation": "Siyasi yetkililerin projeleri hükümet politikasına bağlaması olağan bir siyasi iddiadır; iki alan ilgisiz değildir.",
+   "missing_context": [
+    "Projenin finansman ve karar süreçleri",
+    "İki alanın ilgisiz olduğuna dair açık kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"3 adet KIZILELMA’mızı güvenlik güçlerimize teslim etmenin gururunu yaşıyoruz\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gurur ifadesi var; ancak bu duygu herhangi bir risk ya da fayda tahminine bağlanmıyor.",
+   "alternative_explanation": "Bir teslimat töreninde gurur dile getirmek duygusal tepkidir, risk değerlendirmesi değildir.",
+   "missing_context": [
+    "Duyguya dayalı bir risk/fayda yargısı"
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kaynağı akrabalık bağıyla anıyor; ancak bunun bir iddianın değerlendirmesini değiştirdiği gösterilmiyor; teslimat bilgisi aynı şekilde aktarılıyor.",
+   "alternative_explanation": "Akrabalık bilgisi olgusaldır ve haberin içeriğini reddetmek için kullanılmıyor.",
+   "missing_context": [
+    "Kaynağa göre değişen bir iddia değerlendirmesi"
+   ]
+  }
+ ]
+}

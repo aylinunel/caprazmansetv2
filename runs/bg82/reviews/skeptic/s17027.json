@@ -1,0 +1,217 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 01:48] Cafer Mahiroğlu'na yönelik soruşturmada yeni gelişme: Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 01:48] Mahiroğlu soruşturmasında yeni gözaltı: Hakan Kürşad Oğuz havalimanında yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol yerleşimli kurumlar Oğuz'u 'Gazeteci' diye anıp ödül dönüşünü vurgularken bazı sağ yerleşimli kurumlar Mahiroğlu soruşturmasını öne çıkarıyor; ancak hiçbir metin bir yargıyı açıkça grup üyeliğine bağlamıyor.",
+   "alternative_explanation": "Kurumlar arasındaki ton farkı yayın çizgisi, kaynak seçimi ya da ajans metni kullanımıyla açıklanabilir; grup kayırmacılığı başlıktan çıkarılamaz.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda aynı kurumların nasıl haber yaptığına dair veri yok.",
+    "Bağlamdaki yerleşim puanları tek başına bir kayırmacılık kanıtı değil."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yurt dışındaki ödül töreninden dönen Kürşad Oğuz gözaltına alındı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet ödül töreni dönüşünde gözaltını öne çıkarıyor; bu çarpıcı bir ayrıntı, ancak bir sıklık tahminine ya da karşı kanıtı yok sayan bir yargıya bağlanmıyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV'nin eski Haber Koordinatörü Kürşad Oğuz, kanala verilen Basın Özgürlüğü Ödülü’nü almak için gittiği yurt dışından dönüşünde havalimanında gözaltına alındı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Evrensel, Oğuz'un Basın Özgürlüğü Ödülü almak için gittiği yolculuktan dönüşte gözaltına alındığını aktarıyor; ancak metin bu ödülden suçlamalar hakkında bir yargıya açıkça geçiş yapmıyor.",
+   "alternative_explanation": "Ödül bilgisi gözaltının zamanlamasını ve koşullarını açıklayan olgusal bir ayrıntı olabilir.",
+   "missing_context": [
+    "İki ayrı alandaki değerlendirmeyi ilişkilendiren bir ifade ya da karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İş insanı Cafer Mahiroğlu'na yönelik \"rüşvet\" ve \"ihaleye fesat karıştırma\" soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar resmi kurumlara atıf yapıyor; ancak bir iddianın yalnızca otoritenin statüsü nedeniyle kabul edildiğini ve karşı kanıtın göz ardı edildiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Resmi bir açıklamayı kaynağıyla aktarmak olağan ve uygun bir habercilik pratiğidir; ilgili yetkili kurumun açıklaması doğal birincil kaynaktır.",
+   "missing_context": [
+    "Resmi açıklamaya karşı çıkan bir kanıtın varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV'nin eski Haber Koordinatörü Kürşad Oğuz, kanala verilen Basın Özgürlüğü Ödülü’nü almak için gittiği yurt dışından dönüşünde havalimanında gözaltına alındı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir 'ödül' geçiyor; ancak bu bir etkinliğe bağlanmış beklenen bir dış ödül değil ve ödül sonrası katılım düşüşüne dair hiçbir veri yok.",
+   "alternative_explanation": "Haber bir motivasyon süreci değil, bir olayı aktarıyor; kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası katılım ya da istek ölçümü yok."
+   ]
+  }
+ ]
+}

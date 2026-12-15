@@ -1,0 +1,238 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu! Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Adalet Bakanı Bekir Bozdağ vefat etti... Başkan Erdoğan'dan taziye mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı vefatı takvim 15 Temmuz'daki rolü, sabah hastalığı, aksam Cumhurbaşkanının taziyesi, mynet ise son sosyal medya paylaşımı üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Vefat haberlerinde farklı yayın saatlerinde farklı ayrıntıların öne çıkması olağandır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ yaşamını yitirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Vefat etti\", \"hayatını kaybetti\" ve \"yaşamını yitirdi\" aynı olgu için kullanılan saygılı eşanlamlılar; fark çağrışımdan çok üslup düzeyinde.",
+   "alternative_explanation": "Bu ifadeler Türk basınında birbirinin yerine kullanılan kalıplardır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski Adalet Bakanı ve AKP Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Adalet Bakanı ve AK Parti Şanlıurfa Milletvekili Bekir Bozdağ",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar partiyi \"AKP\", bazıları \"AK Parti\" diye anıyor; bu farkın tanımlama ötesinde bir değerlendirme taşıyıp taşımadığı metinden çıkarılamıyor, kişiye yönelik unvanlar ise olgusal.",
+   "alternative_explanation": "\"AKP\" kısaltması yaygın bir kısaltma olarak da kullanılır; değerlendirme yükü bağlama göre değişir.",
+   "missing_context": [
+    "Kurumların bu kısaltmayı yerleşik yazım kuralı olarak mı kullandığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2016 yılında FETÖ'nün hain darbe girişimi sırasında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Adalet Bakanı Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hurriyet kendi sesiyle \"hain\", takvim \"direniş\" ve \"hafızalara kazındı\" gibi değerlendirme içeren ifadeler kullanıyor; diğer kurumlar aynı vefatı bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "\"Hain darbe girişimi\" ve \"15 Temmuz direnişi\" resmi söylemde yerleşik kalıplar olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler vefatı biyografik bilgiyle veriyor; olayı bir eğilim, dizi ya da kurumsal süreç içine yerleştiren bir çerçeve yok.",
+   "alternative_explanation": "Biyografi tematik çerçeve değil, kişisel arka plan bilgisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun ifadesinde iki seçeneği tek seçenek olarak sunan bir yapı bulunmuyor.",
+   "alternative_explanation": "Vefat haberi seçenek sunumu içermez.",
+   "missing_context": []
+  }
+ ]
+}

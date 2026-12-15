@@ -1,0 +1,194 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaya'nın tahliyesiyle birlikte AKP'nin \"fon soygununun üzerine gidiyoruz\" adlı sahte masalı da tümden sona",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol tahliyeyi önceden var olduğu ima edilen bir görüşü doğrulayan bir gelişme olarak sunuyor; ancak açıkça belirtilmiş bir ön kabul ve karşıt kanıtın seçici biçimde dışlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Kurumun yorumu, tahliye kararını siyasi bir söylemle karşılaştıran açık bir görüş yazısı niteliğinde olabilir; bu, kanıtın asimetrik işlenmesi anlamına gelmez.",
+   "missing_context": [
+    "Tahliye kararının gerekçesi",
+    "Soruşturmadaki diğer şüphelilerin durumu"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sadece 19 gün tutuklu kaldı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı tahliyeyi farklı vurgularla veriyor; ancak metin eşdeğer seçeneklerin açıkça tanımlanıp sunuma bağlı bir yargı ya da tercih oluştuğunu göstermiyor.",
+   "alternative_explanation": "Tutukluluk süresinin vurgulanması kamuoyu ilgisine yönelik editoryal bir tercih olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski AKP Genel Başkan Yardımcısı Fatma Betül Sayan Kaya",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin şüphelinin parti geçmişini belirtiyor; ancak tahliye kararının bu grup üyeliğine bağlandığı veya benzer dosyalara farklı standart uygulandığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Tahliye avukatın sağlık gerekçeli itirazı gibi dosyaya özgü nedenlere dayanıyor olabilir.",
+   "missing_context": [
+    "Hakimliğin tahliye gerekçesi",
+    "Aynı soruşturmadaki diğer şüphelilere uygulanan tedbirler"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cezaevinde bayılmıştı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum cezaevinde bayılma ayrıntısını öne çıkarıyor; metin bu ayrıntının bir yargıyı haksız biçimde etkilediğini göstermiyor.",
+   "alternative_explanation": "Sağlık durumu, tahliye itirazının gerekçesiyle ilgili olduğundan öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AFAD duyurdu: Erzurum'da korkutan deprem",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Erzurum'un Çat ilçesi merkezli 3.9 büyüklüğünde bir deprem meydana geldi. AFAD depremin saat 20.22 sıralarında gerçekleştiğini ve derinliğinin ise 7 kilometre olduğunu bildirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Posta ve cnnturk 3,9 büyüklüğündeki bir deprem için \"korkutan\" diyor ve ölçek ile kaynak veriliyor; ancak \"korkutan\" listedeki felaket sözcüklerinden daha hafif ve hissedenlerin tepkisini anlatıyor olabilir, orantısızlık kesin değil.",
+   "alternative_explanation": "\"Korkutan deprem\" Türk basınında hissedilen depremler için kalıplaşmış bir başlık ifadesi olabilir.",
+   "missing_context": [
+    "Depremin halk tarafından ne ölçüde hissedildiği",
+    "Hasar ya da panik bildirimi olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erzirom’da 3.9 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erzurum 3,9 büyüklüğünde deprem! Açıklama geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı deprem için yeniyasam kendi sesiyle \"Erzirom\", diğer kurumlar \"Erzurum\" yer adını kullanıyor; farkın bir çağrışım farkı mı yoksa dil/yazım tercihi mi olduğu metinden belirlenemiyor.",
+   "alternative_explanation": "Yer adının yerel dildeki karşılığının kullanılması kurumun yayın dili tercihi olabilir.",
+   "missing_context": [
+    "Kurumun yer adlarını sistematik olarak bu biçimde yazıp yazmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bodrum'da 4.2 büyüklüğünde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ege Denizi'nde 4,2 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Muğla Bodrum açıklarında 4,2 büyüklüğünde deprem! AFAD sarsıntının detaylarını paylaştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı Ege depremini ya merkez üssü (Ege Denizi) ya da en yakın kent (Bodrum) üzerinden veriyor; bu, maliyet/fayda ya da kazanan/kaybeden gibi farklı boyutların öne çıkarılmasından çok yer tanımlama farkı.",
+   "alternative_explanation": "Bodrum'un anılması okurun depremin yerini tanıması için kullanılan bir referans noktası olabilir.",
+   "missing_context": [
+    "Depremin Bodrum'da hissedilip hissedilmediği"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Muğla'da 4,6 büyüklüğünde deprem",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ve girişler depremleri tekil bildirimler olarak veriyor; bölgesel bir eğilim, dizi ya da kurumsal süreç bağlamı kurulmuyor. Kümede ayrıca farklı tarih ve yerlerdeki üç ayrı deprem bulunuyor.",
+   "alternative_explanation": "Kısa deprem bildirimleri doğası gereği bağlam içermez.",
+   "missing_context": [
+    "Kümenin ayrı depremleri tek olay olarak birleştirip birleştirmediği"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir başlıkta iki seçeneği tek seçenek olarak sunan bir yapı yok.",
+   "alternative_explanation": "Haberler olay bildirimi niteliğinde.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi bulunmuyor.",
+   "alternative_explanation": "Haberler yalnızca ölçüm verilerini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

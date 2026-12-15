@@ -1,0 +1,218 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD Başkanı Trump duyurdu: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kabul ettiğini öne sürerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar bir devlet başkanının açıklamasını aktarıyor; ancak açıklamanın yalnızca statü nedeniyle doğru kabul edildiğini veya karşı kanıtın göz ardı edildiğini gösteren bir akıl yürütme yok.",
+   "alternative_explanation": "Bir devlet başkanının resmi açıklamasını haberleştirmek haber değeri taşıyan bir olgunun aktarımıdır; bazı kurumlar 'öne sürerek' gibi mesafeli ifadeler de kullanıyor.",
+   "missing_context": [
+    "Açıklamanın doğruluğuna ilişkin bağımsız kaynak metinde yok."
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Olacak olan şey şu: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'ü ellerinde tutarlarsa bunu gerçekleştiremeyiz.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir konuşmacı olumlu bir sonuç beklentisi dile getiriyor; ancak metin bu beklentinin karşı kanıtı göz ardı ettiğini göstermiyor, konuşmacı bir koşula da değiniyor.",
+   "alternative_explanation": "Açıklama bir siyasi niyet beyanı ve koşul bildirimi olabilir; olasılık tahmini değildir.",
+   "missing_context": [
+    "Teslimat sürecine ilişkin taban oranı veya karşı kanıt metinde yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye’ye F-35’leri sağlayacağız",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı açıklamayı benzer sözcüklerle veriyor; sunuma dayalı bir tercih veya yargı metinde yok.",
+   "alternative_explanation": "Küçük sözcük farkları çeviri tercihlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Okur tepkisine dair karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Washington'dan savunma gündemine damga vuran F-35 açıklaması!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık açıklamayı çarpıcı biçimde sunuyor; ancak çarpıcılığın bir yargıya gerekçe yapıldığı metinde görünmüyor.",
+   "alternative_explanation": "Uzun süredir tartışılan bir savunma konusu olduğundan vurgulanması haber değeriyle açıklanabilir.",
+   "missing_context": [
+    "Ağırlıklandırmayı karşılaştıran bir anlatım yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin farklı bir alandaki yargıya taşındığını gösteren bir bağlantı yok.",
+   "alternative_explanation": "Haberler bir açıklamayı aktarıyor; başka bir alan için olumlu bir çıkarım yapmıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir siyasi açıklamadır; içsel motivasyonla yürütülen bir etkinliğe bağlı dış ödül ve sonrasında katılım düşüşü yok.",
+   "alternative_explanation": "Kartın koşulları bu olay türüyle ilgisizdir.",
+   "missing_context": []
+  }
+ ]
+}

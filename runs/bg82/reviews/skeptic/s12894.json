@@ -1,0 +1,206 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:46] Uluslararası seviyede aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit'in başlığı 'kıskıvrak' ve 'enselendi' gibi duygu yüklü sözcükler içeriyor; ancak metin bir duyguyu bir risk ya da fayda tahminine açıkça bağlamıyor.",
+   "alternative_explanation": "Duygusal ton olayın niteliğinden ya da alıntılanan konuşmacıdan kaynaklanıyor olabilir; duygu tek başına hata kanıtı değildir.",
+   "missing_context": [
+    "Duyguya göre değişen bir tahmin ya da karar gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı, \"Sermaye Piyasası Kanuna muhalefet ve suçtan kaynaklanan mal varlığı değerlerini aklama\" suçlarından difüzyonla, uluslararası seviyede aranan Serdar Altınbaş'ın Çekya'da yakaladığını bildirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar yakalamayı İçişleri Bakanlığı açıklamasına dayandırıyor; ancak bu, yetkili kurumun açıklamasının aktarılması ve karşı bir kanıtın statü nedeniyle göz ardı edildiği gösterilmiyor.",
+   "alternative_explanation": "Resmi bir açıklamayı kaynağıyla aktarmak olağan ve uygun bir habercilik pratiğidir; ilgili yetkili kurumun açıklaması doğal birincil kaynaktır.",
+   "missing_context": [
+    "Resmi açıklamaya karşı çıkan bir kanıtın varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 22:49] Uluslararası seviyede aranıyordu! Fon firarisi Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar olumsuz sözcükler kullanıyor; ancak olumsuz bilgiye karşılaştırılabilir olumlu bilgiden orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi haksız biçimde etkilediğini gösteren kanıt yok.",
+   "alternative_explanation": "Olayın kendisi olumsuz nitelikte olabilir; olumsuz sözcük seçimi olayın içeriğini yansıtıyor olabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 22:25] Fon soruşturmasının kritik ismi Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön kanı ve buna göre kanıtların seçici ele alındığını gösteren bir ifade bulunmuyor.",
+   "alternative_explanation": "Kurumların farklı ayrıntıları seçmesi kaynak erişimi ve editoryal önceliklerle açıklanabilir; ön kanı başlıktan çıkarılamaz.",
+   "missing_context": [
+    "Kurumun önceki tutumu ve karşı kanıtları nasıl ele aldığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 22:19] Nokta operasyon!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki olumlu yargıya taşındığını açıkça kuran bir ifade bulunmuyor.",
+   "alternative_explanation": "Kişi ya da kurumların unvan ve görevleriyle anılması tanımlayıcı habercilik pratiğidir; olumlu bir yargının yayıldığını göstermez.",
+   "missing_context": [
+    "İki ayrı alandaki değerlendirmeyi ilişkilendiren bir ifade ya da karşılaştırmalı veri yok."
+   ]
+  }
+ ]
+}

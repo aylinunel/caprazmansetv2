@@ -1,0 +1,217 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:09] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı partideki görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 20:09] Son Dakika... AKP'de ikinci 'fon skandalı' depremi: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet 'fon skandalı' ve 'depremi' gibi olumsuz ifadeler kullanıyor; ancak olumsuz bilgiye karşılaştırılabilir olumlu bilgiden orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi haksız etkilediğini gösteren kanıt yok.",
+   "alternative_explanation": "Olayın kendisi olumsuz nitelikte olabilir; olumsuz sözcük seçimi olayın içeriğini yansıtıyor olabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oğlunun adı fon vurgununa karışmıştı: Hayati Yazıcı AKP'deki görevlerinden istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yazıcı, kararının gerekçesini partiye zarar verilmesini önlemek olarak açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol başlığı istifayı oğlunun fon soruşturmasıyla ilişkilendiriyor; ancak bu ilişki diğer kurumların da aktardığı belgelenmiş bir bağlam ve yanıltıcı olduğunu gösteren karşılaştırmalı kanıt yok.",
+   "alternative_explanation": "Türkiyegazetesi'ne göre Yazıcı kararını partiye zarar verilmesini önlemekle gerekçelendirdi; istifa ile soruşturma arasında gerçek bir bağlantı bulunması olası.",
+   "missing_context": [
+    "Yazıcı'nın istifa açıklamasının tam metni yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oğlunun adı fon vurgununa karışmıştı: Hayati Yazıcı AKP'deki görevlerinden istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntıyı bir yargıya ya da sıklık tahminine açıkça bağlamıyor ve karşı kanıtın göz ardı edildiğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:09] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı partideki görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların siyasi yerleşimleri bağlamda veriliyor; ancak hiçbir metin bir yargıyı açıkça grup üyeliğine bağlayıp tutarsız ölçüt uyguladığını göstermiyor.",
+   "alternative_explanation": "Kurumlar arasındaki ton farkı yayın çizgisi, kaynak seçimi ya da ajans metni kullanımıyla açıklanabilir; grup kayırmacılığı başlıktan çıkarılamaz.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda aynı kurumların nasıl haber yaptığına dair veri yok.",
+    "Bağlamdaki yerleşim puanları tek başına bir kayırmacılık kanıtı değil."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 20:17] Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti: \"Alnım ak başım dik\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim, Yazıcı'nın 'Alnım ak başım dik' sözünü başlığa taşıyor; bu bir alıntı ve metin bir alandaki olumlu izlenimi başka bir alandaki yargıya bağlamıyor.",
+   "alternative_explanation": "Kişi ya da kurumların unvan ve görevleriyle anılması tanımlayıcı habercilik pratiğidir; olumlu bir yargının yayıldığını göstermez.",
+   "missing_context": [
+    "İki ayrı alandaki değerlendirmeyi ilişkilendiren bir ifade ya da karşılaştırmalı veri yok."
+   ]
+  }
+ ]
+}

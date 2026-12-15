@@ -1,0 +1,227 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Açıklandı' ile 'erişime açıldı' aynı olguyu anlatıyor; fark yan anlamda değil ifade biçiminde.",
+   "alternative_explanation": "Her iki ifade de ÖSYM duyurusunun nötr aktarımı.",
+   "missing_context": [
+    "Uygulanamaz: yan anlam farkı taşıyan bir sözcük çifti yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:27] Saatler kaldı! KPSS 2026 ortaöğretim sonuçları ne zaman açıklanacak?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaklaşık 3 milyon lise mezunu adayın sonuç heyecanı dorukta",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Saatler kaldı!' ve 'heyecanı dorukta' gibi ifadeler aciliyet ve ilgi uyandırıyor; ancak olayı olumlu ya da olumsuz değerlendiren sözcükler değil.",
+   "alternative_explanation": "Bu ifadeler sınav sonucu haberlerinde trafik çekmeye yönelik yaygın üslup kalıplarıdır.",
+   "missing_context": [
+    "Uygulanamaz: olayı değerlendiren sözcük bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:27] Saatler kaldı! KPSS 2026 ortaöğretim sonuçları ne zaman açıklanacak?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı sonuç duyurusunu veriyor; başlık farkları açıklanma zamanı, sorgulama yöntemi ve 'ne zaman' sorusu arasında. Bunlar maliyet-fayda ya da kazanan-kaybeden gibi farklı boyutlar değil, aynı hizmet bilgisinin farklı anları.",
+   "alternative_explanation": "Başlıklar haberin yayımlandığı saatte bilinene göre değişiyor; sonuç açıklanmadan önceki başlıklar 'ne zaman' sorusunu soruyor.",
+   "missing_context": [
+    "Başlıkların yayım saatleri farklı günlere yayılmış; aynı anda karşılaştırma yapılamıyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Lise mezunu adayların kamuda görev alabilmesi için düzenlenen KPSS ortaöğretim sınavı sonrasında, sonuç tarihi de belli oldu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 21:57] 2026 KPSS ortaöğretim sonuçları açıklandı mı? KPSS lise puanı kaç yıl geçerli olacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "NTV sınavı kamuda görev alma amacıyla, Milli Gazete puan geçerlilik süresiyle anıyor; bunlar kurumsal bağlam ögeleri, ancak bir eğilim, dizi ya da politika süreci içine yerleştirme olarak yeterince açık değil.",
+   "alternative_explanation": "Bu ifadeler okur için açıklayıcı arka plan bilgisi; olayı bir sürecin parçası olarak yorumlamıyor olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri yok."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar olayın kendisini (sonuçların açıklanması) ya da açıklanma tarihini veriyor; ana cümle bir sonuç ya da beklenen etki öne sürmüyor.",
+   "alternative_explanation": "Sınav sonucu duyurusu doğrudan olayın kendisidir.",
+   "missing_context": [
+    "Uygulanamaz."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 06:49] KPSS Ortaöğretim sonuçları açıklandı! Tıkla, öğren...",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir başlık ya da lede bir olguyu başka bir olgunun nedeni olarak sunmuyor.",
+   "alternative_explanation": "Haber bir duyuruyu aktarıyor; nedensellik iddiası yok.",
+   "missing_context": [
+    "Uygulanamaz."
+   ]
+  }
+ ]
+}

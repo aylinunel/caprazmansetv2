@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağında patlama! Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay kurtarma ve kayıp vurgusuyla farklı başlıklandırılıyor; rakamlar da kurumlar arasında farklı. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtulan işçi yaşadıklarını anlattı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağında patlama: 'İki işçinin durumu ciddi'",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tanıklık ve ağır yaralılar başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "46 işçi kurtarıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar kayıp ve yaralıyı, bazıları kurtarılanları öne çıkarıyor. Metinde olumsuz olgular öne çıkıyor; fakat olumsuz kanıta karşılaştırılabilir olumlu kanıttan orantısız ağırlık verildiği ve bunun bir değerlendirmeyi haksız biçimde etkilediği açıkça belgelenmiyor.",
+   "alternative_explanation": "Olumsuz ayrıntılar (yaralı sayısı, suçlama, yenilgi) olayın asıl haber değeri olabilir; buna orantılı ilgi hata değildir.",
+   "missing_context": [
+    "Olumlu ve olumsuz kanıtın nasıl ağırlıklandırıldığını gösteren karşılaştırma",
+    "Orantısız ağırlığın bir kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Çiftçi açıkladı: 46 işçi kurtarıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bağımsız Maden İş, 13 madencinin yaralı olarak hastaneye kaldırıldığını",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan ve sendika kaynak olarak anılıyor; farklı rakamlar bulunmasına karşın bir kaynağın yalnızca statüsü nedeniyle tercih edildiği açıkça yazılmıyor. Metinde yetkili bir kişi veya kurum (bakan, mahkeme, hakem, savcılık) anılıyor; ancak bu statünün bir iddiaya kanıt yerine belirleyici ağırlık olarak verildiği ve karşı kanıtın görmezden gelindiği açıkça görülmüyor.",
+   "alternative_explanation": "Resmî kaynakların aktarılması olayın bilgisini veren yetkili kaynağa atıf yapmaktır; bu tek başına otorite yanlılığı değildir.",
+   "missing_context": [
+    "Otoritenin yalnızca statüsü nedeniyle izlendiğini gösteren ifade",
+    "Karşı kanıtın ele alınmadan geçersiz sayıldığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlk gelen bilgilere göre 16 madenci yaralı kurtarıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ilk bilgilere göre 14 madencinin yaralı olarak kurtarıldığını",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk bilgiler sonraki rakamlara referans olabilir; ancak sonraki yargının bunlara bağlandığı gösterilmiyor. Metinde önceki bir sayı ya da değer var; ancak sonraki bir tahminin bu değere açıkça bağlandığı ve gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Önceki değerler güncellenen olgusal bilgi veya bağlam olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Sonraki yargının önceki değere açıkça dayandığını gösteren ifade",
+    "Çapanın gerekçesiz etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağır yaralanan madencilerden biri Ankara'ya, diğeri Kocaeli'ye sevk edildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yaralıların sevki aktarılıyor; bir karar vericinin tanımlanabilir kişi ile grup arasında öncelik farkı yaptığı belgelenmiyor. Metinde bir kaynak tahsisi/yardım kararı ve bunu veren kişi ile tanımlanabilir kişi–grup karşılaştırması bulunmuyor.",
+   "alternative_explanation": "Kurtarılan işçilerin sayısının ve durumunun aktarılması olgusal kurtarma bilgisidir.",
+   "missing_context": [
+    "Belirli bir karar vericinin tahsis kararı",
+    "Tanımlanabilir kişi ile grup arasında karşılaştırmalı yanıt verisi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,267 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yerlerine kayyum atanan seçilmiş Mardin Büyükşehir Belediye Başkanı Ahmet Türk",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mêrdîn Büyükşehir Belediyesi Eşbaşkanı Ahmet Türk",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM'li iki başkan göreve iade",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı, Mardin Büyükşehir Belediye Başkanı Ahmet Türk ile Siirt Belediye Başkanı Sofya Alağaş'ın görevlerine iade edildiğini duyurdu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler kurumlara göre \"seçilmiş belediye başkanı\", \"Eşbaşkan\", \"DEM'li başkan\" veya yalnızca \"Belediye Başkanı\" olarak anılıyor; \"seçilmiş\" ve \"Eşbaşkan\" meşruiyete ilişkin bir yargı taşıyor.",
+   "alternative_explanation": "\"Seçilmiş\" olgusal olarak doğrudur; \"Eşbaşkan\" partinin kendi unvan sistemidir ve kurum bunu tanımlayıcı olarak kullanıyor olabilir.",
+   "missing_context": [
+    "Eşbaşkanlık unvanının yasal statüsü",
+    "Kurumların bu unvanları genel kullanım politikası"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mardin ve Siirt'te kayyım yönetimleri bitiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "görevden uzaklaştırılan Mardin Büyükşehir Belediye Başkanı Ahmet Türk",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum süreci \"kayyım yönetimi\" üzerinden, diğerleri \"görevden uzaklaştırma\" üzerinden adlandırıyor; ancak bunlar aynı eylemin farklı adları değil, sürecin farklı halkaları olabilir.",
+   "alternative_explanation": "Görevden uzaklaştırma ve kayyım atanması ayrı olgulardır; fark sözcük seçiminden çok vurgudan kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Her iki belediyede kayyım atamasının resmi kaydı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mardin ve Siirt'te kayyım yönetimleri bitiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! Türk'ten Devlet Bahçeli'ye teşekkür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM'li iki başkan göreve iade",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı duyurdu: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı iade kararını veren başlıklar farklı boyutları öne çıkarıyor: kayyım döneminin sonu, Bahçeli'ye teşekkür, başkanların partisi ve bakanlık duyurusu.",
+   "alternative_explanation": "Teşekkür açıklaması daha sonra gelmiş olabilir; farklar gelişen haberin farklı anlarını yansıtabilir.",
+   "missing_context": [
+    "Teşekkür açıklamasının saati"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahmet Türk nihayet görevine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 04:46] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesiyle \"nihayet\" diyerek kararın gecikmiş olduğu yargısını ekliyor; diğer kurumlar aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Nihayet\" ölçülü bir zaman zarfıdır; iade için uzun bir bekleyiş yaşandığı olgusu da yansıtılmış olabilir.",
+   "missing_context": [
+    "Görevden alma ile iade arasındaki sürenin haberde nasıl verildiği"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2024 yılında Mardin Büyükşehir Belediye Başkanlığı görevinden alınan Ahmet Türk ile 2025 yılında Siirt Bel",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakanlık, kararın 5393 sayılı Belediye Kanunu'nun 47'nci maddesi kapsamında yapılan inceleme sonucunda alındığını duyurdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kararı görevden alma tarihlerine ve yasal inceleme sürecine yerleştiriyor.",
+   "alternative_explanation": "Yasal dayanak bakanlık açıklamasından aktarılmış olabilir; tarihler okur için gerekli arka plandır.",
+   "missing_context": [
+    "Diğer kurumların bu arka planı verip vermediği"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk'ten Devlet Bahçeli'ye teşekkür",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar iade ile teşekkür arasında kendi seslerinde bir nedensellik kurmuyor; teşekkür Türk'e atfediliyor.",
+   "alternative_explanation": "Teşekkür bir konuşmacı ifadesidir; neden-sonuç iddiası kurumun değildir.",
+   "missing_context": [
+    "Kurumun nedensellik ifadesi kullandığı bir cümle"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yurt dışındaki ödül töreninden dönen Kürşad Oğuz gözaltına alındı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 01:48] Cafer Mahiroğlu'na yönelik soruşturmada yeni gelişme: Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı için Evrensel 'Halk TV operasyonu' ve gazeteci kimliğini, Cumhuriyet ödül töreni dönüşünü, Posta ise Mahiroğlu soruşturmasındaki 'yeni gelişmeyi' başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar soruşturmayı farklı resmi ve kamusal adlarla izliyor olabilir; ödül ayrıntısı gözaltının zamanlamasını açıklayan olgusal bir bilgi.",
+   "missing_context": [
+    "Savcılığın suçlama içeriğine dair tam açıklama yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 04:33] Cafer Mahiroğlu soruşturması: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "eski Halk TV program koordinatörü Hakan Kürşad Oğuz, İstanbul Havalimanı’nda gözaltına alındı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi sol'da 'Gazeteci', Akit'te 'eski Halk TV program koordinatörü' olarak anılıyor; ancak her iki ifade de mesleki tanımlama ve birinin meşruiyet değerlendirmesi taşıdığı açık değil.",
+   "alternative_explanation": "'Gazeteci' ve 'program koordinatörü' aynı mesleki geçmişin farklı düzeyde betimlenmesi olabilir.",
+   "missing_context": [
+    "Kişinin kendi mesleki tanımı ve kurumların yazım kılavuzları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 01:48] Mahiroğlu soruşturmasında yeni gözaltı: Hakan Kürşad Oğuz havalimanında yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 04:33] Cafer Mahiroğlu soruşturması: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 01:40] Cafer Mahiroğlu soruşturmasında Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı olay için Akit 'yakalandı', diğerleri 'gözaltına alındı'; Evrensel 'Halk TV operasyonu', Sözcü 'Cafer Mahiroğlu soruşturması' diyor. 'Yakalandı' kaçan birinin ele geçirildiği yan anlamını taşıyor, oysa diğer metinler kişinin yurt dışından dönüşünde gözaltına alındığını aktarıyor.",
+   "alternative_explanation": "'Yakalandı' Türkçe asayiş haberlerinde gözaltı için gündelik bir eşanlamlı olarak da kullanılıyor; soruşturma adlandırması resmi dosya adına göre değişebilir.",
+   "missing_context": [
+    "Kişinin dönüşünün gönüllü olup olmadığı açıkça belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV'ye yönelik üçüncü dalga operasyonda hakkında gözaltı kararı verilen gazeteci Kürşad Oğuz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "14 Ekim'de kayyım atanan Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "DW Türkçe gözaltıyı 'üçüncü dalga operasyon' içine, ANKA ise Halk TV'ye 14 Ekim'de kayyım atanması bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam bilgisi soruşturmanın aşamalarını olgusal olarak aktarıyor; kendi başına bir kusur değil.",
+   "missing_context": [
+    "Önceki dalgaların kapsamı bu metinde verilmemiş."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 01:48] Cafer Mahiroğlu'na yönelik soruşturmada yeni gelişme: Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; ancak başlıklar edilgen 'gözaltına alındı' yapısını kullanıyor ve Oğuz'a başlık dilbilgisiyle bir suç ya da sorumluluk atfetmiyor.",
+   "alternative_explanation": "Gözaltı haberi bir usul işlemini aktarıyor; suç atfı yok.",
+   "missing_context": [
+    "Suçlamaların içeriği ve delil durumu bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milligazete · 09:19] Halk TV soruşturmasında yeni gözaltı! Kürşad Oğuz yurt dışından döner dönmez gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Milli Gazete 'döner dönmez', Evrensel 'operasyon' gibi ifadeler kullanıyor; bunlar zamanlama ve işlem türünü anlatıyor, olayı açıkça olumlu ya da olumsuz değerlendiren sözcükler değil.",
+   "alternative_explanation": "'Operasyon' kolluk işlemleri için yaygın bir haber terimi.",
+   "missing_context": [
+    "Değerlendirici sözcük bulunmadığından karşılaştırma uygulanamıyor."
+   ]
+  }
+ ]
+}
