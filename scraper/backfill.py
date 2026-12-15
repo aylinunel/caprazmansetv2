@@ -272,6 +272,12 @@ class Backfill(news.Collector):
             url = news.canonical(urljoin(GOOGLE_NEWS + "/", link.get("href")))  # ./read/ is relative to the site root
             candidates.setdefault(url, {"loc": url, "lastmod": "", "title": news.clean(link.text_content()),
                                         "published": stamp, "method": "google-news"})
+        if result and not candidates:
+            # The page's shape only, never its text: tells a changed layout from a page built by scripts.
+            shape = ", ".join(f"{name}={result[0].count(mark)}" for name, mark in (
+                ("article", b"<article"), ("read_links", b"/read/"), ("time", b"<time"), ("script", b"<script"),
+                ("data_callbacks", b"AF_initDataCallback")))
+            status["errors"].append({"url": page, "error": f"No stories in window: {shape}, bytes={len(result[0])}"})
         return candidates
 
     async def collect(self, session, source):

@@ -76,6 +76,17 @@ class GoogleNewsTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn(PAGE, hits)
         self.assertEqual(status['skipped_robots'], 1)
 
+    async def test_empty_publication_page_reports_its_shape(self):
+        global LISTING
+        listing, LISTING = LISTING, b'<html><script>AF_initDataCallback({})</script></html>'
+        try:
+            rows, status, _ = await self.run_source(FORBIDDEN)
+        finally:
+            LISTING = listing
+        self.assertFalse(rows)
+        self.assertIn({'url': PAGE.replace('%3A', ':'), 'error': 'No stories in window: article=0, read_links=0, time=0, script=1, '
+                                             'data_callbacks=1, bytes=53'}, status['errors'])
+
     async def test_outlet_without_publication_id_never_contacts_google(self):
         del self.source['google_news']
         _, _, hits = await self.run_source(FORBIDDEN)
