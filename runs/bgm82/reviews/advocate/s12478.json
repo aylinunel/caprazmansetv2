@@ -1,0 +1,296 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türk savunma sanayisinde tarihi bir başarıya daha imza atıldı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 08:07] Türkiye’nin gurur günü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:12] Türkiye’nin ilk insansız savaş uçağı KIZILELMA envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 23:10] Savunma sanayiinde dev adım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'tarihe geçti', 'tarihi bir başarı', 'gurur günü', 'dev adım' gibi değerlendirici sözcükler kullanıyor; aynı teslimat başka bir kurumda bu sözcükler olmadan, aynı olgularla veriliyor.",
+   "alternative_explanation": "Kurumlar teslimatı nesnel olarak önemli bir aşama sayıp bunu vurgulamış olabilir.",
+   "missing_context": [
+    "'Dünyada ilk' iddiasının bağımsız doğrulaması metinde yok."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türk savunma sanayisinde tarihi bir başarıya daha imza atıldı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:12] Türkiye’nin ilk insansız savaş uçağı KIZILELMA envantere girdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurumun başlığında 'Dünya havacılık tarihinde bir ilk' ve 'Türkiye tarihe geçti' seçimleri, ledede 'tarihi bir başarı' nitelemesiyle birleşiyor ve hepsi aynı olumlu yöne işaret ediyor; başka bir kurum aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Kurum resmi açıklamalardaki vurguyu aktarmış olabilir.",
+   "missing_context": [
+    "Kurumun bu ifadeleri resmi bir açıklamadan alıp almadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 21:53] Bakan Kacır'dan KIZILELMA paylaşımı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 18:03] KIZILELMA'da ilk teslimat: 3 insansız savaş uçağı Türk Hava Kuvvetlerine verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı teslimat olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: geliştiren kişinin akrabalık bağı, bir bakanın paylaşımı, teslim edilen adet ya da ülkenin tarihe geçmesi.",
+   "alternative_explanation": "Kurumlar haberin farklı aşamalarındaki farklı açıklamalara ulaşmış olabilir.",
+   "missing_context": [
+    "Kurumların haber yazım saatindeki bilgi kaynakları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Baykar Yönetim Kurulu Başkanı Selçuk Bayraktar, insansız savaş uçağı KIZILELMA'nın envantere girdiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda kendi sesiyle 'Damat Bayraktar', başka bir kurumda 'Baykar Yönetim Kurulu Başkanı Selçuk Bayraktar' olarak anılıyor; 'Damat' etiketi kimlik tespitinin ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "Akrabalık bağı kamuca bilinen bir olgudur ve ilgili bağlam olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Kurumun bu etiketi başka haberlerinde de sürekli kullanıp kullanmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:12] Türkiye’nin ilk insansız savaş uçağı KIZILELMA envantere girdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Uçak bir kurumda 'Damat Bayraktar'ın', diğerlerinde 'Türkiye'nin' uçağı olarak niteleniyor; sahiplik sözcüğündeki fark farklı çağrışım taşıyor, ancak bu daha çok aktör etiketlemesine ilişkin.",
+   "alternative_explanation": "İyelik farkı uçağın geliştiricisi ile kullanıcısının farklı vurgulanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Diğer eylem ve nesneler için belirgin bir sözcük farkı metinde yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geleceğin savaşlarının füzelerle, insansız savaş araçlarıyla yapılacağı şimdiden kesin gibi; çünkü günümüzde yaşanan iki büyük savaşta manzara zaten bu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Millî Teknoloji Hamlesi’nin en kritik adımlarından biri olan Bayraktar KIZILELMA",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar teslimatı süren savaşlardaki insansız araç kullanımı eğilimine ya da 'Millî Teknoloji Hamlesi' politika sürecine yerleştiriyor.",
+   "alternative_explanation": "Bağlam eklemek okura olayın önemini anlatmak için olağan bir habercilik pratiğidir.",
+   "missing_context": [
+    "Seçilen bağlamın neden diğerlerine tercih edildiği bilinmiyor."
+   ]
+  }
+ ]
+}

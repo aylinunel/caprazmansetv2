@@ -1,0 +1,240 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 20:49] Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 20:55] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüşecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 21:10] Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la İstanbul’da görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiye ahaber (ve sabah, takvim, aksam) kendi sesiyle 'Başkan Erdoğan', hurriyet 'Cumhurbaşkanı Erdoğan', cumhuriyet ise unvansız 'Erdoğan' diyor; aynı başlıkta Tasulas'a 'Yunanistan Cumhurbaşkanı' unvanını veriyor. 'Başkan' resmî unvanın ötesinde bir yakınlık/saygınlık vurgusu taşıyor, unvanın düşürülmesi ise kişiyi resmî konumundan bağımsız anıyor.",
+   "alternative_explanation": "Unvan seçimleri kurumların yerleşik üslup tercihleri olabilir; 'Başkan' ve unvansız kullanım başlık kısaltması olarak da açıklanabilir.",
+   "missing_context": [
+    "Kurumların üslup kılavuzlarındaki unvan kuralları"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 20:49] Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti! Ege ve Doğu Akdeniz mesajı: İstikrar ve refah havzası olmalı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 17:46] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la bir araya geldi — Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Konstantinos Tasulas ile Cumhurbaşkanlığı Dolmabahçe Çalışma Ofisi’nde bir araya geldi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:21] Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı görüşmede ahaber Erdoğan'ın 'Ege ve Doğu Akdeniz mesajı'nı ve 'kabul etti' ilişkisini, karar buluşmanın yerini, haberturk görüşmenin bittiğini başlığa taşıyor. Başlıklar mesaj, mekân ve süreç gibi farklı boyutları öne çıkarıyor.",
+   "alternative_explanation": "Fark, kurumların haberi farklı saatlerde ve farklı bilgi düzeyiyle güncellemesinden kaynaklanıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la bir araya geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 21:01] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanını İstanbul'da ağırlayacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı buluşma ahaber'de 'kabul etti', karar'da 'bir araya geldi', mynet'te 'ağırlayacak' fiiliyle veriliyor. 'Kabul etmek' ve 'ağırlamak' Erdoğan'ı ev sahibi/kabul eden konumuna yerleştirirken 'bir araya gelmek' iki tarafı eşit konumda gösteriyor.",
+   "alternative_explanation": "'Kabul etti' devlet protokolünde ev sahibi için kullanılan standart ifadedir; fark yalnızca kurumsal alışkanlık olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görüşmede iki ülke ilişkileri ve küresel gelişmelerin ele alınması beklenirken en son Türkiye-Libya'nın Akdeniz için vardığı mutabakatın da ele alınacağı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Haber, iki cumhurbaşkanının görüşmesi. tgrt kendi girişinde bunu Türkiye-Libya Akdeniz mutabakatı süreci ve iki ülke ilişkileri bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bölgesel politika bağlamı okura görüşmenin gündemini anlatmak için verilmiş olabilir.",
+   "missing_context": [
+    "Mutabakatın görüşme gündeminde fiilen yer alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ege ve Doğu Akdeniz mesajı: İstikrar ve refah havzası olmalı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumların kendi sesiyle iki seçeneği tek seçenek olarak sunan bir 'ya… ya…' kalıbı bulunmuyor.",
+   "alternative_explanation": "Haberler bir görüşmeyi ve mesajını aktarıyor; ikili bir seçim dayatmıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'a gelen Yunanistan Cumhurbaşkanı soluğu orada aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi bulunmuyor; olaylar sırayla aktarılıyor.",
+   "alternative_explanation": "Ziyaret programının sıralı aktarımı nedensellik iddiası taşımaz.",
+   "missing_context": []
+  }
+ ]
+}

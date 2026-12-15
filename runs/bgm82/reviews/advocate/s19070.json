@@ -1,0 +1,237 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 23:07] Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 02:53] Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı Fed artırımında aksam kararı Trump'ın kaybı olarak, ntv Trump'ın indirim çağrısıyla birlikte, haberturk ise beklentilerle uyum boyutuyla başlığa/girişe taşıyor. Başlıklar siyasi aktör boyutunu ve piyasa beklentisi boyutunu farklı ölçüde öne çıkarıyor.",
+   "alternative_explanation": "Trump'ın açıklamaları haber değeri taşıdığından bazı kurumların bu boyutu öne çıkarması olağan bir seçim olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:34] ABD Merkez Bankası Fed, faiz kararını açıkladı! Yılın son ayında sürpriz...",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed, politika faizini beklentiler doğrultusunda 25 baz puan artırarak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı 25 baz puanlık artırım haber7'de kendi sesiyle 'sürpriz', haberturk'te 'beklentilere paralel', cumhuriyet'te 'beklentiler doğrultusunda' olarak niteleniyor. 'Sürpriz' beklenmedik bir gelişme, diğerleri öngörülmüş bir adım çağrışımı taşıyor.",
+   "alternative_explanation": "haber7'nin 'sürpriz'i kararın kendisini değil açıklamanın başka bir yönünü kastediyor olabilir.",
+   "missing_context": [
+    "haber7 haberinin gövdesinde 'sürpriz'in neye atfedildiği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:34] ABD Merkez Bankası Fed, faiz kararını açıkladı! Yılın son ayında sürpriz...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 09:00] Merakla bekleniyordu!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 22:00] ABD Merkez Bankası (Fed) faiz kararını açıkladı — ABD Merkez Bankası (Fed) politika faizini 25 baz puan artırarak yüzde 4-4,25 aralığına çıkardı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "haber7 kendi başlığında kararı 'sürpriz' diye niteliyor; aynı metinlerde diğer kurumlar kararın beklentilere paralel olduğunu bildiriyor. tgrt aynı olguyu değerlendirici sözcük olmadan, artırım miktarı ve aralıkla veriyor.",
+   "alternative_explanation": "'Sürpriz' ve 'merakla bekleniyordu' finans haberciliğinin dikkat çekme kalıpları olabilir; olayı olumlu ya da olumsuz bir yöne çekmekten çok ilgi uyandırmaya yöneliktir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Böylece Fed, 2026 yılında ikinci kez faiz artırımına gitmiş oldu. Bugün kararla birlikte yayımlanan nokta grafiği Fed üyelerinin 2027'de 2 faiz artırımı daha beklediğine işaret etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Banka, üst üste ikinci kez faiz artırımına gitti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber, Fed'in faiz kararı. haberturk kendi girişinde kararı yıl içindeki ikinci artırım ve 2027 beklentileri dizisine yerleştiriyor; yenisafak da Kanada Merkez Bankası kararını üst üste ikinci artırım olarak bir eğilim içinde veriyor.",
+   "alternative_explanation": "Zaman içindeki faiz patikasını vermek ekonomi haberciliğinde standart bağlamdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumların kendi sesiyle iki seçeneği tek seçenek olarak sunduğu bir ifade bulunmuyor.",
+   "alternative_explanation": "Faiz kararı haberleri seçenekleri (artırım, sabit, indirim) açık bırakıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kanada Merkez Bankası, enflasyonist baskılar ve ekonomik toparlanma nedeniyle politika faizini 25 baz puan artırarak yüzde 2,75'e yükseltti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "yenisafak artırımı açık bir nedensellik ifadesiyle ('nedeniyle') enflasyonist baskılar ve toparlanmaya bağlıyor ve bunu bir kaynağa atfetmiyor. Ancak metin bu bağın yalnızca birliktelik ya da zaman sırasına dayandığını göstermiyor; gerekçe bankanın kendi açıklamasından alınmış olabilir.",
+   "alternative_explanation": "Merkez bankaları karar gerekçelerini açıklamalarında belirtir; 'nedeniyle' bu resmî gerekçenin özeti olabilir.",
+   "missing_context": [
+    "Kanada Merkez Bankası'nın karar açıklamasındaki gerekçe"
+   ]
+  }
+ ]
+}

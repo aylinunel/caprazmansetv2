@@ -1,0 +1,189 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 14:07] Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 17:07] AK Parti’ye geçeceği konuşulan Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa bir kurumda parti içi kavga gerekçesiyle, diğerinde olası parti değişikliğiyle sunuluyor; ancak bu farka bağlanan bir okur tercihi ya da yargısı metinde yok.",
+   "alternative_explanation": "Kurumlar istifanın farklı haber değeri taşıyan yönlerini seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının okur yargısını değiştirdiğine dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ayrıntı ('üç gündür ulaşılamıyordu') başlığın başına taşınmış; ancak bu ayrıntının bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Ulaşılamama durumu istifa sürecine dair gerçek ve ilgili bir bilgi olabilir.",
+   "missing_context": [
+    "Ayrıntının istifa ile ilgisine dair açıklama",
+    "Okur yargısına etkisini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir uyaranın sonraki belirli bir tepkiyi etkilediğini gösteren sıra ve kanıt yok.",
+   "alternative_explanation": "Başlıklar istifa haberini aktarıyor.",
+   "missing_context": [
+    "Karşılaştırmalı maruziyet verisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Parti içindeki tartışma ve ayrışmaların yerel yönetim çalışmalarını olumsuz etkilediğini belirten Karaahmetoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti üyeliği ve ayrılık anılıyor; ancak grup üyeliğine bağlı tutarsız bir standart ya da gerekçesiz avantajı gösteren bir yargı yok.",
+   "alternative_explanation": "İstifa gerekçesi kişinin kendi açıkladığı yönetimsel kaygılardır.",
+   "missing_context": [
+    "Benzer durumlara farklı standart uygulandığını gösteren bilgi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıta orantısız ağırlık verildiğini gösteren açık bir karşılaştırma yok.",
+   "alternative_explanation": "İstifa gerekçesi olarak parti içi sorunların anılması kişinin kendi beyanıdır.",
+   "missing_context": [
+    "Kişinin olumlu deneyimlerine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir tercihin popülerliğe ya da çoğunluğun benimsemesine bağlandığı bir ifade yok.",
+   "alternative_explanation": "İstifa kişisel bir karar olarak aktarılıyor.",
+   "missing_context": [
+    "Diğer istifalara atıf yapılıp yapılmadığı"
+   ]
+  }
+ ]
+}

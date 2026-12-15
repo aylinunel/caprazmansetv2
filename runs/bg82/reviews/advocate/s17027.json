@@ -1,0 +1,244 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 01:48] Mahiroğlu soruşturmasında yeni gözaltı: Hakan Kürşad Oğuz havalimanında yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 09:06] Cafer Mahiroğlu soruşturması. Kürşad Oğuz gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gözaltı Evrensel'de 'Halk TV operasyonu' ve 'Gazeteci' sıfatıyla, Akit'te 'Mahiroğlu soruşturmasında yeni gözaltı' ve 'yakalandı' fiiliyle sunuluyor; olgular eşdeğer, çerçeve farklı. Bu farka bağlanmış açık bir yargı metinde yok.",
+   "alternative_explanation": "Soruşturma hem Mahiroğlu'na hem Halk TV'ye ilişkin; kurumlar soruşturmanın farklı adlarını kullanıyor olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı ve kapsamı",
+    "Sunum farkının okur yargısına etkisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "evrensel: yerleşim yok",
+     "kind": "statement"
+    },
+    {
+     "source": "context",
+     "quote": "birgun: sol (16)",
+     "kind": "statement"
+    },
+    {
+     "source": "context",
+     "quote": "akit: sağ (92)",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 08:34] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 01:48] Mahiroğlu soruşturmasında yeni gözaltı: Hakan Kürşad Oğuz havalimanında yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam kurumların yerleşimini veriyor; sol yerleşimli BirGün 'Gazeteci' ve 'operasyon' sözcüklerini, sağ yerleşimli Akit 'yakalandı' ve 'Mahiroğlu soruşturması' ifadesini kullanıyor. Farkın grup üyeliğine bağlandığı ve haksız olduğu metinde açık değil.",
+   "alternative_explanation": "Kurumların farklı haber kaynakları ve önceki haberleriyle tutarlı adlandırmalar kullanması grup kayırmacılığı olmadan da açıklanabilir.",
+   "missing_context": [
+    "Kurumların benzer soruşturmalarda karşı görüşteki gazeteciler için kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kanala verilen Basın Özgürlüğü Ödülü’nü almak için gittiği yurt dışından dönüşünde havalimanında gözaltına alındı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 07:44] Halk TV soruşturmasında Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Basın özgürlüğü ödülü dönüşü gözaltı gibi çarpıcı bir ayrıntı bazı kurumlarda öne çıkıyor, diğerlerinde hiç yer almıyor; karşılaştırma bir vurgu farkı gösteriyor, ancak bu ayrıntının bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Ödül dönüşünde gözaltı olgusal ve haber değeri yüksek bir ayrıntı.",
+   "missing_context": [
+    "Gözaltı kararının ödül töreninden önce verilip verilmediği"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kanala verilen Basın Özgürlüğü Ödülü’nü almak için gittiği yurt dışından dönüşünde havalimanında gözaltına alındı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yurt dışındaki ödül töreninden dönen Kürşad Oğuz gözaltına alındı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar basın özgürlüğü ödülünü gözaltı haberinin yanına koyuyor; ancak ödülün başka bir alandaki (suçlamalar hakkındaki) bir yargıya açıkça taşındığını gösteren ifade yok.",
+   "alternative_explanation": "Ödül bilgisi gözaltının zamanlamasını açıklayan olgusal bir ayrıntı.",
+   "missing_context": [
+    "Kurumların suçlamalar hakkında bir değerlendirme yapıp yapmadığı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir otoritenin statüsünün bir iddiaya haksız belirleyici ağırlık verdiğini gösteren bir akıl yürütme yok; haberler savcılık işlemlerini aktarıyor.",
+   "alternative_explanation": "Soruşturma bilgisinin savcılığa dayanması olağan bir kaynak kullanımıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe içsel motivasyonla katılım, bu etkinliğe bağlanmış beklenen bir dış ödül ya da ödül kaldırıldıktan sonra katılımda düşüş gösteren hiçbir ifade yok; haber satırları yalnızca olayı aktarıyor.",
+   "alternative_explanation": "Haberler bir olayı bildiriyor; motivasyon ve ödül ilişkisi bu haber metinlerinin konusu değil.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyine dair kayıt",
+    "Beklenen dış ödülün tanımı",
+    "Ödül kaldırıldıktan sonraki katılım ölçümü"
+   ]
+  }
+ ]
+}

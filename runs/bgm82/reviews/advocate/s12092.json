@@ -1,0 +1,231 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "teknoloji bağımlılığına ilişkin endişelerin artması nedeniyle",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi Haberler yapay zekâ çağı boyutuyla, A Haber Bill Gates'in yorumuyla, AA ise teknoloji bağımlılığı endişesiyle öne çıkarıyor.",
+   "alternative_explanation": "Farklı boyutlar sözlüğün açıklamasının farklı bölümlerinin aktarılmasından kaynaklanabilir.",
+   "missing_context": [
+    "Cambridge Sözlüğü'nün açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zekânın giderek yaygınlaşması, insan olmanın ne anlama geldiğine ilişkin tartışmaları da beraberinde getirdi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İngilizce dilinde her yılın son günleri, çeşitli büyük sözlüklerin ‘yılın kelimesi’ni seçme günleri.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi spotunda seçimi kendi sesiyle yapay zekânın yaygınlaşması sürecine, 10haber ise sözlüklerin her yıl yaptığı yılın kelimesi seçimleri dizisine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam seçimin gerekçesini açıklayan olgusal bilgidir; kendi başına bir kusur değildir.",
+   "missing_context": [
+    "Sözlüğün kendi gerekçe metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 08:22] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Mynet seçimi kendi sesiyle 'şaşırtan' diye niteliyor; DHA aynı olguyu değerlendirici sözcük olmadan veriyor.",
+   "alternative_explanation": "'Şaşırtan' sıfatı okuyucu ilgisini çekmeye yönelik yaygın bir başlık kalıbı olabilir.",
+   "missing_context": [
+    "Mynet haberinin spotu ve gövdesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini seçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 08:22] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı eylem için 'seçti', 'açıkladı', 'belirledi' gibi farklı fiiller kullanıyor; bu farklar büyük ölçüde üslup farkı. Mynet'in 'şaşırtan seçim' ifadesi çağrışım farkı taşıyabilir.",
+   "alternative_explanation": "Fiil farkları kurumların standart dil tercihlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Çağrışım farkını gösteren belirgin sözcük karşıtlığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir seçim duyurusunu aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İngilizce dilinde her yılın son günleri, çeşitli büyük sözlüklerin ‘yılın kelimesi’ni seçme günleri.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "10haber seçimin her yıl yinelenen bir süreç olduğunu belirtiyor; ancak haber tek bir kişi ya da vaka üzerinden yapısal bir sorunu anlatmıyor ve bazı kurumlar geniş bağlama zaten değiniyor.",
+   "alternative_explanation": "Yılın kelimesi duyurusu tek bir olay olarak haberleştirilmiş.",
+   "missing_context": []
+  }
+ ]
+}

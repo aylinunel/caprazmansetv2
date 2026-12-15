@@ -1,0 +1,156 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'ın dört projesinde ruhsata aykırılık tespiti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ruhsata aykırılıklar bulunduğu iddiasıyla yürütülen soruşturma",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı soruşturma olgusu bir kurumda 'tespit', diğerlerinde 'iddia' olarak sunuluyor; olgu eşdeğer, sunum farklı.",
+   "alternative_explanation": "Kurum savcılık açıklamasındaki ifadeyi aynen aktarmış olabilir; bir yargının bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu'nun akrabasına gözaltı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar gözaltına alınan kişiyi tutuklu bir siyasetçiyle akrabalığı üzerinden öne çıkarıyor; bu, iki kişi arasında bir ilişki izlenimi doğurabilir, ancak açık bir ilişki iddiası yok.",
+   "alternative_explanation": "Akrabalık bağı, haberin kamuoyu ilgisini açıklayan tanıtıcı bir bilgi olabilir; bir ilişki iddiası olarak ileri sürülmüyor.",
+   "missing_context": [
+    "Akrabalık ile soruşturma konusu arasında açık bir bağ kuran ifade yok.",
+    "İlişkiyi destekleyen ya da çürüten karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "representativeness-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'a soruşturma",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler bir şirkete yönelik soruşturmayı aktarıyor; ancak bir prototipe benzerliğin olasılık ya da kategori yargısına gerekçe yapıldığı görülmüyor.",
+   "alternative_explanation": "Şirket adı ve soruşturmanın konusu olgusal bilgidir.",
+   "missing_context": [
+    "Benzerliğe dayanarak bir olasılık yargısı veren açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum başlığında çarpıcı bir itirafçı ayrıntısını öne çıkarıyor.",
+   "alternative_explanation": "İtirafçı ifadesi soruşturmanın gerçek bir unsuru olabilir; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  }
+ ]
+}

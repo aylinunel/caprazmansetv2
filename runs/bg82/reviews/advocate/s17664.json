@@ -1,0 +1,146 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:52] İSTANBUL'A KAR GELİYOR!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Beklenen kar yağışı büyük harf ve 'alarm' sözcüğüyle öne çıkarılıyor; ancak metin bu çarpıcı ayrıntının bir sıklık ya da risk yargısının dayanağı yapıldığını açıkça göstermiyor.",
+   "alternative_explanation": "Hava olayı haberlerinde dikkat çekici başlık olağan bir sunum tercihi; okul kararı gibi pratik bir soruya yanıt arayan okura yöneliyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir karar ya da tahmine bağlandığını gösteren ifade",
+    "Meteorolojik uyarı düzeyiyle başlık arasındaki ilişkinin değerlendirildiği bir metin"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sibirya soğuklarının etkisi altına giren İstanbul'da",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz hava vurgusu var; fakat olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız ağırlık aldığını belgeleyen bir ifade ya da tekrarlanan davranış yok.",
+   "alternative_explanation": "Soğuk hava ve kar haberinin olumsuz koşullara odaklanması konunun doğasından kaynaklanıyor.",
+   "missing_context": [
+    "Olumlu ve olumsuz bilgilerin karşılaştırmalı ağırlığını gösteren veri"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 21:03] İstanbul'da yarın okullar tatil mi? Valilikten 7 Aralık Pazartesi kararı — İstanbul Valisi Davut Gül, sosyal medya hesabından yaptığı paylaşımda, kentte yarın hayatı olumsuz etkileyecek bir kar yağışı beklenmediğini",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların bir kısmı valinin kararını, bir kısmı yalnızca soruyu başlığa taşıyor; ancak bu farkın belirli bir sonuca ya da eyleme bağlanan haksız bir dikkat dengesizliği olduğunu gösteren kanıt yok.",
+   "alternative_explanation": "Başlıklar farklı saatlerde, karar açıklanmadan önce ve sonra atıldığı için içerik farkı zamanlamadan kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Aynı saatte erişilebilen bilgilerin hangi kurumlarca neden atlandığına dair kayıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 21:54] İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı — İstanbul Valisi Davut Gül, kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı akşam aynı vali açıklaması cnnturk'te 'kar alarmı' çerçevesiyle, star'da 'hayatı olumsuz etkileyecek kar yağışı beklenmediği' çerçevesiyle veriliyor. Olgu eşdeğer, sunum farklı; ancak metin bu farkın bir tercih ya da yargıyı değiştirdiğini göstermiyor.",
+   "alternative_explanation": "cnnturk girişi Meteoroloji uyarılarını da aktarıyor; farklı sunum farklı bilgi katmanlarını öne çıkarmaktan kaynaklanabilir.",
+   "missing_context": [
+    "Okurların okul kararına ya da risk algısına ilişkin tepkisini gösteren veri"
+   ]
+  }
+ ]
+}

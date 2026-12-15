@@ -1,0 +1,266 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 20:28] Fon soruşturması: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "oğlu Mustafa Yazıcı hakkındaki iddialara yanıt vererek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma BirGün'de 'fon vurgunu', Bianet'te 'fon soruşturması', Haber7'de 'iddialar' olarak adlandırılıyor; 'vurgun' yağma çağrışımı taşırken 'soruşturma' ve 'iddia' daha nötr ya da kuşkucu bir ton taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda soruşturmanın yerleşik adı olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı",
+    "Kurumların önceki haberlerindeki adlandırma"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon vurgunu soruşturması AK Parti yönetiminde ikinci istifayı getirdi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AKP'de ikinci 'fon skandalı' depremi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 20:08] Hayati Yazıcı, AK Parti'deki görevlerinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karar 'Türkiye'yi sarsan', Cumhuriyet 'skandal' ve 'deprem' gibi değerlendirici sözcükler kullanıyor; aynı istifa Habertürk'te bu sözcükler olmadan aynı olgularla veriliyor.",
+   "alternative_explanation": "Soruşturmanın kapsamı büyükse 'sarsan' gibi sözcükler olayın kamusal etkisini betimliyor olabilir.",
+   "missing_context": [
+    "Soruşturmanın boyutuna dair olgusal veriler"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'de ikinci 'fon skandalı' depremi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon vurgunu soruşturması",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet istifayı 'deprem', Karar soruşturmayı 'sarsan' bir olay olarak anlatıyor; ancak 'istifa depremi' siyasi dilde yerleşik bir deyime yakın ve bir rol ya da eylem yolu atadığı açık değil.",
+   "alternative_explanation": "'Deprem' Türk siyasi haberciliğinde ani ve büyük değişimler için kalıplaşmış bir ifade.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oğlu fon soruşturmasında iki defa sorgulanan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 16:02] Oğlunun adı fon vurgununa karışmıştı:",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken (oğlu sorgulanıyor) sol.org.tr başlığı, 'iddia' gibi bir atıf işareti olmadan oğlunun adını doğrudan 'fon vurgununa karışmış' olarak kuruyor.",
+   "alternative_explanation": "Başlık yalnızca adın soruşturmada geçtiğini anlatmak istiyor olabilir; 'adı karışmak' görece temkinli bir ifade.",
+   "missing_context": [
+    "Soruşturmanın aşaması ve iddianame durumu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 20:09] AKP yönetiminde ikinci fon krizi istifası:",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununda AK Parti'den ikinci istifa: Hayati Yazıcı da görevini bıraktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "T24 ve Karar istifayı 'ikinci istifa' olarak bir dizi içine yerleştiriyor ve daha önceki bir istifaya bağlıyor.",
+   "alternative_explanation": "Aynı soruşturma bağlamında ikinci bir istifa olması olgusal bir bilgi; dizi bağlamı okura yardımcı oluyor.",
+   "missing_context": [
+    "İlk istifanın ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti'nin kurucu isimlerinden, Siyasi ve Hukuki İşlerden Sorumlu Genel Başkan Yardımcısı Hayati Yazıcı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oğlu adli kontrolle bırakılan Genel Başkan Yardımcısı Hayati Yazıcı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi Mynet'te 'AK Parti'nin kurucu isimlerinden', T24'te 'Oğlu adli kontrolle bırakılan Genel Başkan Yardımcısı' olarak tanıtılıyor; ilki kıdem ve meşruiyet, ikincisi soruşturma ilişkisi çağrıştıran bir nitelendirme.",
+   "alternative_explanation": "Her iki nitelendirme de olgusal bilgiler içeriyor; kurumlar farklı arka plan bilgisini seçmiş olabilir.",
+   "missing_context": []
+  }
+ ]
+}

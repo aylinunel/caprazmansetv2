@@ -1,0 +1,213 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da iki bozayının vurulması infial uyandırmıştı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaşanan katliam tepki çekmişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mynet ve Sol olayın 'infial' ve 'tepki' uyandırdığını belirtip ardından görevden almayı veriyor; ancak kamuoyu duygusunun görevden alma kararını belirlediği metinde açıkça bağlanmıyor.",
+   "alternative_explanation": "Görevden alma, Bakanlığın ön incelemesine dayanan idari bir karar olabilir.",
+   "missing_context": [
+    "Görevden alma kararının resmi gerekçesi",
+    "Kamuoyu tepkisinin karara etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yavru ayıların güvenliği için 25 kişilik uzman ekibin görevlendirildiğini",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakanlığın yavru ayılar için 25 kişilik uzman ekip görevlendirmesi belirli bir karar vericinin kaynak tahsisidir; ancak aynı karar vericinin daha az tanımlanabilir benzer ihtiyaçlara verdiği yanıtla karşılaştırma yok.",
+   "alternative_explanation": "Ekip görevlendirmesi koruma altındaki türler için olağan bir uygulama olabilir.",
+   "missing_context": [
+    "Benzer yaban hayatı olaylarına ayrılan kaynaklar"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 10:04] 2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay Sol'da 'katledildi', DHA'da 'vurulduğu' diye sunuluyor; ancak bu sunum farkının bir yargıya ya da tercihe bağlandığı metinde yok.",
+   "alternative_explanation": "Sözcük farkları yayın üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız tartıldığını gösteren bir belge yok.",
+   "alternative_explanation": "Hayvanların öldürülmesi haberinde olumsuz ton olayın kendisinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "fundamental-attribution-error",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde müdürün ya da başka bir kişinin davranışını kalıcı bir kişilik özelliğine bağlayan bir ifade yok.",
+   "alternative_explanation": "Görevden alma idari bir işlem olarak aktarılıyor.",
+   "missing_context": [
+    "Görevden alınan müdüre yöneltilen somut kusur"
+   ]
+  },
+  {
+   "card_id": "outcome-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ön inceleme neticesinde Soğuksu Milli Park Müdürünün görevden alındığını bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haberler başlığı görevden almayı doğrudan ayıların vurulması sonucuna bağlıyor; ancak TRT Haber kararın ön inceleme sonucunda alındığını belirtiyor ve müdürün önceden verdiği bir karar metinde tanımlanmıyor.",
+   "alternative_explanation": "Görevden alma, ön incelemede tespit edilen yönetim eksikliklerine dayanıyor olabilir.",
+   "missing_context": [
+    "Ön incelemenin bulguları",
+    "Müdürün sorumluluk alanındaki önceki kararları"
+   ]
+  }
+ ]
+}

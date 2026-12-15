@@ -1,0 +1,205 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "asgari ödeme tutarına yüzde 30 limitini de ekledi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartı asgari ödeme oranları güncellendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı BDDK kararı bir kurumda 'düşürüldü', bir başkasında 'limit eklendi', bir diğerinde 'güncellendi' diye sunuluyor; olgular eşdeğer, çerçeve farklı. Ancak bu çerçeve farkına bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Kurumlar aynı kararın farklı yönlerini (100-200 bin aralığındaki indirim ya da yeni kademe eklenmesi) doğru biçimde öne çıkarmış olabilir; bu bir çerçeve hatası değil, kısa başlık seçimi olabilir.",
+   "missing_context": [
+    "Okurların bu farklı başlıklara göre kararı farklı değerlendirdiğine dair veri",
+    "Önceki kademe yapısının tam metni"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ödeme oranı yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki yüzde 40 oranı bir referans noktası olarak anılıyor, fakat sonraki bir tahmin ya da yargının bu değere yanlış biçimde bağlandığı görülmüyor.",
+   "alternative_explanation": "Eski oranın anılması değişikliği açıklamak için gereken olgusal bilgidir.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin bu referansla yaptığı bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık kararın geniş kitleyi ilgilendirdiğini vurguluyor; ancak bu çarpıcılığın bir yargıyı haksız biçimde yönlendirdiği metinde gösterilmiyor.",
+   "alternative_explanation": "Geniş kitleyi etkileyen bir düzenlemenin bu yönünü vurgulamak olağan haber değeri seçimidir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "loss-aversion",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde eşdeğer bir kayıp ile kazancın karşılaştırıldığı bir karar ya da değerlendirme yok.",
+   "alternative_explanation": "Haberler düzenlemenin içeriğini aktarıyor; kayıp ve kazanç ağırlıklandırması yapılmıyor.",
+   "missing_context": [
+    "Kart sahiplerinin ya da BDDK'nın gerekçesi"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kredi kartlarında asgari ödeme tutarını kart limitine göre belirledi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kart limitine göre farklı asgari ödeme oranı belirlenmesi bir kaynak kararıdır; ancak eşdeğer kaynakların zihinsel bir kategori yüzünden farklı değerlendirildiği gösterilmiyor.",
+   "alternative_explanation": "Limite göre kademelendirme düzenleyicinin risk yönetimi gerekçesine dayanabilir.",
+   "missing_context": [
+    "BDDK'nın kademelendirme gerekçesi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta orantısız ağırlık verildiğini belgelemiyor; başlıkların çoğu nötr ya da indirimi vurgulayan bir dil kullanıyor.",
+   "alternative_explanation": "Haberler düzenlemeyi betimliyor; olumsuz bir değerlendirme öne çıkmıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

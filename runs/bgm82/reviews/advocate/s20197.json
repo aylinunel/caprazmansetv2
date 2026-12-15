@@ -1,0 +1,280 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan G20 Liderler Zirvesi için ABD'ye gidiyor!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP’li Cumhurbaşkanı Erdoğan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı aktör kurumların kendi sesinde 'Başkan Erdoğan', 'AKP’li Cumhurbaşkanı Erdoğan' ve 'Cumhurbaşkanı Erdoğan' diye anılıyor; 'Başkan' ve 'AKP’li' nitelemeleri tanımlamanın ötesinde siyasi bir konumlandırma taşıyor.",
+   "alternative_explanation": "'Başkan' hitabı kurumun yerleşik üslubu, 'AKP’li' ise parti üyeliğini belirten olgusal bir bilgi olarak görülebilir.",
+   "missing_context": [
+    "Kurumların genel üslup kılavuzları"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA: Cumhurbaşkanı Erdoğan kritik zirve için ABD'ye gidiyor!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan kritik zirve için ABD'ye gidecek",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, G20 Liderler Zirvesi için ABD'ye gidecek — Cumhurbaşkanı Recep Tayyip Erdoğan, 14-15 Aralık'ta Miami'de",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar zirveyi kendi seslerinde 'kritik' diye niteliyor; başka bir kurum aynı olguyu bu değerlendirme olmadan, zirvenin adıyla veriyor.",
+   "alternative_explanation": "'Kritik' nitelemesi zirvenin gündemindeki konuların önemine dair yaygın bir haber dili olabilir.",
+   "missing_context": [
+    "Zirvenin gündemi",
+    "Nitelemenin bir kaynağa dayanıp dayanmadığı"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Başlığın ana cümlesi zirvenin F-35 sorununu 'çözecek' olduğunu öngörü olarak öne koyuyor; ancak ziyaret olayı da başlığın ikinci cümlesinde yer aldığından olayın yalnızca spotta kaldığı koşulu tam karşılanmıyor.",
+   "alternative_explanation": "Başlık, beklenen görüşme gündemini vurgulamak için öngörüyü öne almış olabilir; bir kaynağa dayanıyor olabilir.",
+   "missing_context": [
+    "Öngörünün bir yetkiliye atfedilip atfedilmediği",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan kritik zirve için ABD'ye gidecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, G20 Liderler Zirvesi için ABD'ye gidecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı zirve bir kurumda 'kritik zirve', diğerinde 'G20 Liderler Zirvesi' diye anılıyor; 'kritik' sözcüğü aciliyet ve önem yan anlamı ekliyor.",
+   "alternative_explanation": "Fark yalnızca başlık uzunluğu ve üslup tercihinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Kurumun zirve gündemine ilişkin dayanağı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan ABD'ye gidiyor. Erdoğan-Trump görüşmesi pazartesi günü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, G20 Zirvesi'ne katılmak üzere ABD'ye gitti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ziyaret olgusunu bir başlık Trump görüşmesi, biri F-35 sorunu, biri zirveye katılım üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Trump görüşmesi bilgisi Beyaz Saray açıklamasıyla sonradan ortaya çıkmış olabilir; kurumlar farklı anları aktarıyor olabilir.",
+   "missing_context": [
+    "Görüşme açıklamasının saati"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "21'inci G20 Liderler Zirvesi'ne katılmak üzere",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Ziyaret olayı bir kurumun kendi başlığında süregelen F-35 anlaşmazlığı bağlamına yerleştiriliyor.",
+   "alternative_explanation": "F-35 bağlamı resmi gündemden ya da ajans bilgisinden gelmiş olabilir.",
+   "missing_context": [
+    "F-35 konusunun resmi gündemde olup olmadığı"
+   ]
+  }
+ ]
+}

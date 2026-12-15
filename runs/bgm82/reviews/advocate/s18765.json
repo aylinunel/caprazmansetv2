@@ -1,0 +1,204 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı sonuç \"yenildi\", \"mağlup oldu\" ve \"farklı mağlubiyet\" ile anılıyor; farkın çağrışım mı yoksa yalnızca üslup mu olduğu belirsiz.",
+   "alternative_explanation": "Bu sözcükler spor dilinde eş anlamlı kullanılıyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 09:57] Beşiktaş, Bayer Leverkusen deplasmanına üç eksikle çıkacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 14:37] Beşiktaş'ın Bayer Leverkusen maçı kamp kadrosu belli oldu: Üç yıldız listede yer almadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kadro eksikliğini birgun sayı (\"üç eksik\"), cumhuriyet oyuncuların statüsü (\"üç yıldız\") üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Fark başlık üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bayer Leverkusen'de Beşiktaş alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bu mücadele öncesi taraftarlarımızın bilet talebinde yaşanan yoğunluğun ardından Leverkusen yönetimi harekete geçti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber7 başlığı kendi sesiyle \"alarm\" sözcüğünü kullanıyor; lede aynı olguyu bilet talebi yoğunluğu ve yönetimin harekete geçmesi olarak bu sözcük olmadan anlatıyor.",
+   "alternative_explanation": "\"Alarm\" spor basınında hareketliliği anlatan yaygın bir abartı kalıbı.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler maç bilgilendirmesi.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "polisin yanlış yönlendirmesi dolayısıyla stattaki yerini planlanandan 25 dakika geç aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Posta gecikmeyi açık bir nedensellik ifadesiyle polisin yönlendirmesine bağlıyor; bu bağın dayanağının ne olduğu metinde belirtilmiyor.",
+   "alternative_explanation": "Bilgi kulüp veya UEFA açıklamasına dayanıyor olabilir.",
+   "missing_context": [
+    "Gecikmenin kaynağına ilişkin resmi açıklama"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin ve bağlam, konunun yinelenen veya yapısal bir sorun olduğunu göstermiyor.",
+   "alternative_explanation": "Haberler tek bir maça ilişkin.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

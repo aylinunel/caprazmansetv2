@@ -1,0 +1,224 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sefer Karaahmetoğlu, zehir zemberek sözlerle CHP'den istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:41] CHP'de istifa depremi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:05] Karaahmetoğlu CHP'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumların kendi sesindeki 'zehir zemberek' ve 'istifa depremi' ifadeleri istifayı olgunun ötesinde sert ve sarsıcı bir olay olarak sunuyor; başka kurumlar aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "İstifa açıklamasının sert içeriği bu nitelemeye yol açmış olabilir.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'de istifa depremi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurum istifayı 'deprem' metaforuyla anlatıyor; metafor sarsıntı ve yıkım çağrışımı taşıyor.",
+   "alternative_explanation": "'X depremi' Türkçe siyasi habercilikte kalıplaşmış bir deyim olabilir ve belirli roller atamayabilir.",
+   "missing_context": [
+    "Kurumun bu kalıbı ne sıklıkla kullandığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşulan Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: parti içi kavga gerekçesi, olası AK Parti'ye geçiş ve ulaşılamama.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgilere sahip olmuş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'den istifa etti, AKP'ye geçebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşulan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı parti kurumların kendi sesinde bir yerde 'AKP', başka yerde 'AK Parti' olarak adlandırılıyor; bu iki ad siyasal olarak farklı çağrışım taşıyor.",
+   "alternative_explanation": "Kısaltma tercihi kurumun yerleşik yazım kuralından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların yazım kılavuzları"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumluluğu belirsiz bir soruşturma ya da yargı süreci söz konusu değil; istifa kişinin kendi açıkladığı bir eylem.",
+   "alternative_explanation": "Haber gönüllü bir istifayı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediye Başkanı İnan Güney'in tutuklanarak görevden uzaklaştırılması sonrasında başkanvekilliği görevini yürüten Sefer Karaahmetoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Kurum istifayı belediye başkanının tutuklanması ve görevden uzaklaştırılmasıyla başlayan sürecin içine yerleştiriyor.",
+   "alternative_explanation": "Bu bilgi kişinin neden başkanvekili olduğunu açıklamak için verilmiş olabilir.",
+   "missing_context": []
+  }
+ ]
+}

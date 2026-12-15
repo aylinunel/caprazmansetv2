@@ -1,0 +1,312 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "hakkında gözaltı kararı bulunan iş insanı Murat Gülibrahimoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "şüpheli Murat Gülibrahimoğlu hakkında kırmızı bülten talebinde bulunuldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumların kendi seslerinde 'SİSTEM'in iki numarası', 'İmamoğlu'nun Londra kasası', 'firari', 'iş insanı' ve 'şüpheli' olarak anılıyor; ilk etiketler kimliklemenin ötesinde suç örgütündeki rolü değerlendiriyor.",
+   "alternative_explanation": "'Firari' hukuki durumu betimleyen bir terim olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Savcılığın Gülibrahimoğlu'na yönelttiği suçlamaların resmi metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Takvim narko-fuhuş dosyasını açtı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Londra'ya jetlerle kaçırılan hafriyat paralarının kilit ismi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'narko-fuhuş', 'kasa', 'kaçırılan paralar' gibi değerlendirici sözcükler kullanıyor; başka kurumlar aynı kırmızı bülten talebini bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Kurum soruşturma dosyasındaki iddiaları özetliyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen İBB soruşturması dosyası kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Londra'ya jetlerle kaçırılan hafriyat paralarının kilit ismi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken bir kurum başlık ve girişinde suç rolünü adı geçen kişilere ('SİSTEM'in iki numarası', 'kilit ismi') doğrudan yüklüyor ve 'iddia' gibi bir atıf işareti kullanmıyor.",
+   "alternative_explanation": "Kurum savcılık dosyasındaki tespitleri kısaltarak aktarıyor olabilir; atıf işareti haberin devamında yer alabilir.",
+   "missing_context": [
+    "Haberin tam metninde atıf işareti olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında aranan Murat Gülibrahimoğlu için kırmızı bülten formu düzenlendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu odaklı 'kara para' soruşturması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi ve soruşturma için kurumlar 'firari' ile 'aranan', 'İmamoğlu odaklı kara para soruşturması' ile 'İBB soruşturması' gibi farklı sözcükler seçiyor; 'firari' kaçma, 'kara para' suç yan anlamını öne çıkarıyor.",
+   "alternative_explanation": "'Firari' ve 'aranan' hukuken yakın anlamda kullanılabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "41,6 milyar liralık kripto para ağının merkezinde olan Gülibrahimoğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "41,6 milyar liralık kripto para iddiasının yanı sıra şüpheli Murat Gülibrahimoğlu hakkında kırmızı bülten talebinde bulunuldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum başlıkta değerlendirici bir etiket, girişte seçilmiş büyük bir rakam kullanıyor; ikisi de kişiyi suç ağının merkezine yerleştiriyor. Başka bir kurum aynı rakamı 'iddia' diyerek ve etiket olmadan veriyor.",
+   "alternative_explanation": "Rakam ve rol nitelemesi savcılık dosyasından aktarılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasının firarisi Yunanistan'da! Türkiye Murat Gülibrahimoğlu için harekete geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu odaklı 'kara para' soruşturması: Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kırmızı bülten talebini bir başlık kişinin kaçak olması ve konumuyla, bir başkası İmamoğlu bağlantısıyla, bir diğeri kripto para iddiasıyla öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar soruşturmanın farklı yönlerini okurlarının ilgisine göre seçmiş olabilir.",
+   "missing_context": []
+  }
+ ]
+}

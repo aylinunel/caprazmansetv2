@@ -1,0 +1,163 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanabilirlik ya da yakın zamanlı örneklerin bir tahmin ya da risk yargısına gerekçe yapıldığı bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verilerini aktarıyor.",
+   "missing_context": [
+    "Bir risk tahmini ve buna gerekçe yapılan örnekler"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 19:08] Van Gölü'nde 4,3 büyüklüğünde deprem! AFAD duyurdu: Gevaş açıklarında peş peşe sarsıntılar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum ardışık sarsıntıları başlıkta öne çıkarıyor; ancak bu belirgin ayrıntının bir yargıya bağlandığı ya da haksız etki yarattığı metinde görülmüyor.",
+   "alternative_explanation": "Ardışık sarsıntılar bölge halkı için ilgili bir bilgi olabilir.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kent genelinde herhangi bir olumsuzluk bildirilmedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz kanıta orantısız ağırlık verildiği belgelenmiyor; girişlerde hasar bildirilmediği de aktarılıyor.",
+   "alternative_explanation": "Haberler deprem verisini olgusal biçimde veriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya bağlandığı bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde seçenekler arasında tek bir ipucuyla yapılmış bir seçim aktarılmıyor.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, ödül ve ödül sonrası davranışa ilişkin bilgi yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

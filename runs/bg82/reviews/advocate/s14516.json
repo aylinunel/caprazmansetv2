@@ -1,0 +1,150 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 11:18] Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı Danıştay kararı bir kurumda 'son noktayı koydu' kesinlik vurgusuyla, başka bir kurumda 'oy birliğiyle onadı' biçiminde sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa bağlandığı metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Kurumlar aynı yargı kararının farklı hukuki yönlerini vurgulamış olabilir.",
+   "missing_context": [
+    "Okur ya da karar verici değerlendirmesine ilişkin veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bu karar İmamoğlu için cumhurbaşkanlığı adaylığı yolunun kapanması anlamına geliyor.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kararın cumhurbaşkanlığı adaylığına etkisini öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık ifade yok.",
+   "alternative_explanation": "Kararın siyasi sonucunun belirtilmesi okur için ilgili bir bilgidir.",
+   "missing_context": [
+    "Adaylık koşullarına ilişkin hukuki bağlam metinde yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde grup üyeliğine dayalı farklı bir değerlendirme ya da muamele gösteren açık bir ifade yok.",
+   "alternative_explanation": "Haberler bir yargı kararını aktarıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir davalarda farklı standart uygulandığına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 10:36] İmamoğlu'nun diplomasının iptali kesinleşti! Danıştay son sözü söyledi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar Danıştay kararını 'son söz' ve 'son nokta' olarak sunuyor; yetkili bir merci tanımlanıyor, ancak bu statünün ilgili gerekçelerin yerine geçtiği ya da haksız biçimde belirleyici kılındığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Yüksek mahkeme kararının kesinleştirici olduğunun belirtilmesi hukuken doğru ve ilgili bir bilgidir.",
+   "missing_context": [
+    "Bireysel başvuru yolunun açık olduğu bilgisi her başlıkta yer almıyor; kararın gerekçesi metinde yok."
+   ]
+  }
+ ]
+}

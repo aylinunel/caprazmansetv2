@@ -1,0 +1,248 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasında yeni gelişme: 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma kurumların kendi sesinde 'fon vurgunu', 'fon' ve 'sermaye piyasası' soruşturması olarak adlandırılıyor; 'vurgun' yağma ve suç çağrışımı taşıyor, diğerleri nötr.",
+   "alternative_explanation": "'Fon vurgunu' kurumun bu soruşturma için önceki haberlerde benimsediği yerleşik ad olabilir.",
+   "missing_context": [
+    "Savcılığın soruşturmayı adlandırma biçimi"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 kişi adliyeye sevk edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 şüpheli adliyeye sevk edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişiler bir kurumda 'kişi', diğerlerinde 'şüpheli' olarak anılıyor.",
+   "alternative_explanation": "'Şüpheli' hukuki bir statüyü belirten tanımlayıcı bir terim olup meşruiyet yargısı taşımayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığınca yürütülen fon vurgunu soruşturması",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 23:33] \"Fon soruşturması\"nda gözaltına alınan 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumun kendi sesindeki 'vurgun' sözcüğü, savcılığın henüz sonuçlanmamış soruşturmasını olgunun ötesinde bir suç değerlendirmesiyle sunuyor; başka kurum aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "'Vurgun' sözcüğü soruşturmanın kamuoyunda yerleşmiş adı olabilir.",
+   "missing_context": [
+    "Soruşturmadaki iddiaların içeriği"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni dalga: 4 şüpheliye tutuklama kararı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutuklamalar 'dalga' metaforuyla anlatılıyor; metafor ardışık operasyonlar çağrışımı taşıyor.",
+   "alternative_explanation": "'Dalga' Türk adli haberciliğinde operasyon serileri için kalıplaşmış bir deyim; belirli roller atamayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 08:30] SON DAKİKA | Fon soruşturmasında 4 yeni tutuklama kararı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şüphelilerden 4'ü tutuklanırken, 2 şüpheli adli kontrol şartıyla serbest bırakıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:03] Fon soruşturmasında yeni gelişme! 4 şüpheli daha tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutuklama kararını veren kurumlar farklı boyutları öne çıkarıyor: biri tutuklamaların yeniliğini ve birikimini ('yeni', 'daha'), biri serbest bırakılanları da içeren tabloyu veriyor.",
+   "alternative_explanation": "Vurgu farkı kurumların soruşturmayı önceki aşamalarıyla birlikte izlemesinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin gündeminden düşmeyen fon soruşturmasında adliyeye sevk edilen 6 kişiden 4'ü tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme! 4 şüpheli daha tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar tutuklamaları süregiden bir soruşturma dizisinin yeni bir halkası olarak konumlandırıyor.",
+   "alternative_explanation": "Soruşturmanın önceki aşamaları olduğu için bağlam vermek olgusal bir gerekliliktir.",
+   "missing_context": []
+  }
+ ]
+}

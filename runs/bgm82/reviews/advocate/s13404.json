@@ -1,0 +1,205 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 08:28] Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi, 3 kişinin durumu ağır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 08:22] Küçükçekmece'de 5 katlı binada yangın: Yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 08:52] İstanbul Küçükçekmece'de 5 katlı binada yangın paniği! Yaralılar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı yangını veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri can kaybını, biri yalnızca yaralıları, biri paniği.",
+   "alternative_explanation": "Can kaybı bilgisi farklı saatlerde doğrulanmış olabilir; bazı kurumlar başlıklarını güncellememiş olabilir.",
+   "missing_context": [
+    "Can kaybının resmi olarak açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir oran ya da pay sunmuyor; yalnızca ölü ve yaralı sayıları veriliyor.",
+   "alternative_explanation": "Sayılar olayın olgusal bilançosu.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumlar, bina yangınlarının tekrarlayan ya da yapısal bir sorun olduğunu gösteren bir bilgi içermiyor.",
+   "alternative_explanation": "Haber tek bir yangını aktarıyor.",
+   "missing_context": [
+    "Bodrum katı yangınlarına dair istatistik"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Küçükçekmece'de korkutan yangın!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "5 katlı binada yangın paniği!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[cnnturk · 09:02] Küçükçekmece'de 5 katlı binada yangın",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumların kendi sesindeki 'korkutan' ve 'paniği' sözcükleri yangını olgunun ötesinde duygusal bir değerlendirmeyle sunuyor; başka kurum aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Panik ve korku olay yerindeki gerçek durumu betimliyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "cherry-picking",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 08:28] Küçükçekmece'de bir binada yangın çıktı: Yaralılar var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar yalnızca yaralıları anıp can kaybını vermiyor; ancak seçilen göstergeler genel bir sonucu desteklemek için kullanılmıyor.",
+   "alternative_explanation": "Can kaybı bilgisi o saatte doğrulanmamış olabilir.",
+   "missing_context": [
+    "Can kaybının kesinleştiği saat"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tanımlanabilir; ancak hiçbir kurum onu daha geniş bir eğilim ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Son dakika yangın haberleri genellikle bağlam içermez.",
+   "missing_context": []
+  }
+ ]
+}

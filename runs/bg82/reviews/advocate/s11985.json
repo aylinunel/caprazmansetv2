@@ -1,0 +1,212 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 15:04] AK Parti Grup toplantısına bu yüzden mi katılmadı?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, bir siyasetçinin toplantıya katılmaması ile oğlunun ifadeye çağrılması arasında soru biçiminde bir ilişki ima ediyor; ilişki açıkça ileri sürülmüyor ve yanıltıcı olduğunu gösteren karşılaştırmalı kanıt da yok.",
+   "alternative_explanation": "Soru biçimi yalnızca okurun dikkatini çekmeye yönelik olabilir; iki olay arasında gerçek bir ilişki de bulunabilir.",
+   "missing_context": [
+    "Toplantıya katılmama nedenine ilişkin açıklama"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti Genel Başkan Yardımcısı ve Siyasi ve Hukuki İşler Başkanı Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 19:20] Fon soruşturmasında Mustafa Yazıcı ifadeye çağırıldı — İstanbul'da devam eden fon soruşturması kapsamında Adil Varlık Yönetim Kurulu Başkan Vekili Mustafa Yazıcı ifadeye çağrıldı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir ifadeye çağırma kararını ve kişinin siyasi aile bağını açıkça belirtiyor; bazı kurumlar bu bağı anarken bazıları yalnızca şirket unvanını veriyor. Ancak bir karar ya da değerlendirmenin grup üyeliğine göre farklılaştığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Aile bağının anılıp anılmaması haber değeri ya da kısalık tercihiyle açıklanabilir.",
+   "missing_context": [
+    "Benzer şüphelilere ilişkin haberlerde aile/parti bağının nasıl ele alındığı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 14:57] Fon soruşturması AK Parti'nin üst yönetimine uzandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:57] Mustafa Yazıcı ifadeye çağırıldı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ifadeye çağrılma olgusu bir başlıkta soruşturmanın parti yönetimine ulaşması, diğerinde yalnızca kişinin çağrılması olarak sunuluyor; bunun bir yargıya bağlandığı metinde görülmüyor.",
+   "alternative_explanation": "Farklı başlıklar haber değeri değerlendirmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Çerçeveye bağlı bir yargı ya da tercih"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 16:57] AKP'li Hayati Yazıcı'nın oğlu Mustafa Yazıcı'nın şirketine kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar kişinin kendisinden çok babasının siyasi kimliğini öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız biçimde etkilediği metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Siyasi bağlantı kamu yararı açısından haber değeri taşıyan bir bilgi olabilir.",
+   "missing_context": [
+    "Belirgin ayrıntının bir yargıya bağlandığı açık ifade"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön kanaat ve buna göre kanıtın seçici ele alınması gözlenmiyor.",
+   "alternative_explanation": "Haberler bir soruşturma adımını aktarıyor.",
+   "missing_context": [
+    "Açık bir ön inanç"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, ödül ve ödül sonrası davranış değişikliğine ilişkin bilgi yok.",
+   "alternative_explanation": "Haberler bir soruşturma adımını aktarıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

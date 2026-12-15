@@ -1,0 +1,234 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davasında karar günü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar bekleniyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'ye çökme davasında İmamoğlu'na siyasi yasak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı dava kimi kurumlarda 'şaibeli kurultay davası' ya da 'CHP'ye çökme davası', kimilerinde yalın 'kurultay davası' olarak sunuluyor.",
+   "alternative_explanation": "Farklı adlandırmalar kurumların davaya ilişkin önceki haber dilini sürdürmesinden kaynaklanabilir; okurun yargısının bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların çoğu kararın siyasi yasak boyutunu ve İmamoğlu'nu öne çıkarıyor; diğer sanıklar ve beraatler geri planda kalıyor.",
+   "alternative_explanation": "İmamoğlu'nun kamuoyundaki ağırlığı, onu öne çıkarmayı haber değeri açısından gerekçelendirebilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mahkeme, İmamoğlu hakkında 2 yıl 1'er ay hapisle cezalandırılmasına karar verdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler mahkeme kararını aktarıyor; ancak bir otoritenin statüsünün bir iddianın değerlendirilmesinde belirleyici kılındığı bir akıl yürütme yok.",
+   "alternative_explanation": "Mahkeme kararını aktarmak haberciliğin olağan işlevidir; kararın kendisi ilgili yetkili merciin işlemidir.",
+   "missing_context": [
+    "Otoriteye dayanarak karşıt kanıtın göz ardı edildiğini gösteren ifade yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davasında karar günü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "context",
+     "quote": "ahaber: sağ (85)",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şaibeli kurultay davasında karar çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "context",
+     "quote": "star: sağ (80)",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Şaibeli' nitelemesi bağlamda sağa yerleştirilmiş kurumlarda görülüyor; bu, grup konumuyla dil farkı arasında olası bir örüntüye işaret ediyor.",
+   "alternative_explanation": "Nitelemenin kurumların yayın çizgisinden ya da davaya ilişkin önceki haberlerinden gelmesi mümkün; grup kayırmacılığı açıkça gösterilmiyor.",
+   "missing_context": [
+    "Kurumların grup aidiyetini ve bunun bir değerlendirmeyi değiştirdiğini açıkça gösteren ifade yok.",
+    "Benzer davalarda aynı kurumların kullandığı dil bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "9 sanığa 2 yıl 1’er ay hapis, İmamoğlu’na siyasi yasak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler olumsuz sonuçları (hapis, yasak) öne çıkarıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlık aldığı gösterilmiyor.",
+   "alternative_explanation": "Bir mahkûmiyet kararını aktarmak olayın kendisini yansıtır; olumsuz içeriğin öne çıkması orantılıdır.",
+   "missing_context": [
+    "Olumsuz ve olumlu bilginin tartılışını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinlik, ödül ya da ödülün kaldırılmasına ilişkin bilgi yok.",
+   "alternative_explanation": "Haber bir mahkeme kararıdır; motivasyon etkisiyle ilgisizdir.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası gönüllü katılıma dair veri yok."
+   ]
+  }
+ ]
+}

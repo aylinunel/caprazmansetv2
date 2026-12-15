@@ -1,0 +1,270 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 16:33] Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı fezlekeyi takvim suçlamaların içeriği, ahaber yasal sürecin işleyişi boyutuyla başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar okurun farklı sorularına yanıt vermeyi seçmiş olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara Başsavcılığından dokunulmazlık hamlesi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke hazırlandı — Erzincan milletvekili",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Dwturkce savcılık işlemini kendi sesiyle \"hamle\" olarak niteliyor; haberturk aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Hamle\" gazetecilik dilinde nötr biçimde \"adım\" anlamında kullanılabiliyor.",
+   "missing_context": [
+    "Kurumun benzer işlemler için kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara Başsavcılığından dokunulmazlık hamlesi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "dokunulmazlığının kaldırılması talepli fezleke bakanlığa sevk edildi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı savcılık işlemi \"hamle\", \"hazırlandı\" ve \"sevk edildi\" sözcükleriyle anılıyor; \"hamle\" stratejik bir hareket çağrışımı taşıyor.",
+   "alternative_explanation": "Sözcük farkı üslup tercihinden kaynaklanabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "çocuk istismarı iddiası dahil 5 ayrı suçlama!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar suçlamaları \"iddia\" ve \"suçlama\" sözcükleriyle aktarıyor, yani atıf işaretleri mevcut.",
+   "alternative_explanation": "Başlıklar savcılığın işlemini aktarıyor, sorumluluğu kesinleşmiş gibi sunmuyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bağımsız Erzincan Milletvekili Mustafa Sarıgül",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "28. Dönem Erzincan Milletvekili Mustafa Sarıgül",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sarıgül farklı kurumlarda \"bağımsız milletvekili\" ve \"28. Dönem milletvekili\" diye anılıyor; bu sıfatlar tanımlayıcı, değerlendirme taşımıyor.",
+   "alternative_explanation": "Sıfatlar resmi statüyü aktarıyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim başlığında ünlemli vurgu ile suçlamalardan cinsel saldırının en başa alınması birlikte kullanılıyor; ikisi de olumsuz yönde. Haber7 aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Suçlamaların sırası haber değerine göre belirlenmiş olabilir.",
+   "missing_context": [
+    "Savcılık açıklamasındaki suçlama sırası"
+   ]
+  }
+ ]
+}

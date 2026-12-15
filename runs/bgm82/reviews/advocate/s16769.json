@@ -1,0 +1,229 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karadeniz'de film gibi kurtarma operasyonu!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kilyos'ta karaya oturan gemideki 10 mürettebat tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kurtarmayı kendi sesinde 'film gibi' diye niteliyor; başka bir kurum aynı olguyu değerlendirme olmadan 'tahliye edildi' diye veriyor.",
+   "alternative_explanation": "İfade, kurtarma görüntülerinin dramatik niteliğini betimlemek için kullanılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaya oturan gemide zamanla yarış!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "10 mürettebat için zamana karşı mücadele!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar kurtarmayı 'zamanla yarış' ve 'zamana karşı mücadele' metaforlarıyla anlatıyor; ancak bunların yerleşik deyim mi yoksa rol atayan bir metafor mu olduğu belirsiz.",
+   "alternative_explanation": "'Zamanla yarış' Türkçede kurtarma haberlerinde sık kullanılan yerleşik bir deyimdir.",
+   "missing_context": [
+    "Valiliğin mürettebatın sağlık durumunu iyi olarak açıklaması aciliyet iddiasıyla birlikte değerlendirilmeli"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemideki 10 kişinin kurtarılmayı beklediği anlar kamerada!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı bekleyişi bir başlık mahsur kalma (tehlike), bir başkası hayati tehlike olmaması (güvence), bir diğeri görüntü ile öne çıkarıyor.",
+   "alternative_explanation": "Başlıklar farklı saatlerde gelen farklı resmi bilgileri yansıtıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "10 personel mahsur kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "10 mürettebat kaptan köşkünde tahliye bekliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "tahliye çalışmalarına ara verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemide tahliye ertelendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı durum için kurumlar kendi seslerinde 'mahsur kaldı' ile 'tahliye bekliyor' sözcüklerini kullanıyor; 'mahsur' çaresizlik ve tehlike, 'bekliyor' düzenli bir süreç yan anlamı taşıyor.",
+   "alternative_explanation": "'Mahsur kalmak' denizde gemiden çıkamayan kişiler için olgusal olarak da doğru bir betimlemedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karadeniz'de etkili olan fırtına, Ukrayna'dan İtalya'ya tahıl taşıyan 'Alya Beren' isimli kargo gemisini Kilyos açıklarında karaya sürükledi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler olayı fırtına ve geminin rotası gibi anlık bağlamla veriyor; zaman içinde bir eğilim, önceki benzer kazalar ya da bir politika süreci bağlamı kurulmuyor.",
+   "alternative_explanation": "Olay tekil bir kaza olarak aktarılıyor.",
+   "missing_context": [
+    "Bölgedeki önceki gemi kazalarına dair bilgi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sesinde yalnızca iki seçenek sunan bir ifade kullanmıyor.",
+   "alternative_explanation": "Haberler bir kurtarma operasyonunu aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yalnızlığıyla Tüm Dünyayı Kahreden ve Oyuncağıyla Fenomen Olan Maymun Punch Hayatını Kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Dünyanın sevgilisi yavru maymun Punch hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'tüm dünyayı kahreden', 'milyonları ağlatan', 'dünyanın sevgilisi' gibi duygusal değer yüklü ifadeler kullanıyor; başka bir kurum aynı ölümü bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Hayvanın sosyal medyadaki ünü ve gerçekten geniş bir duygusal tepki uyandırmış olması bu dili olgusal bir betimleme gibi gösterebilir.",
+   "missing_context": [
+    "Kamuoyu tepkisinin ölçüsüne dair veri",
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hayvanın son zamanlarda iştahsız olduğu, ilaç tedavisine başlandığı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek bir hayvana odaklanıyor; ancak bağlam ya da diğer kurumlar konunun yinelenen ya da yapısal bir sorun olduğunu göstermiyor.",
+   "alternative_explanation": "Tek bir hayvanın ölümü kendiliğinden tekil bir olaydır.",
+   "missing_context": [
+    "Hayvanat bahçelerinde benzer ölümlere dair veri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Annesinin reddettiği, peluş bir orangutana sarılarak büyüyen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Annesi yapayalnız bırakmış",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Annesinin doğumunun ardından bakımını üstlenmediği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "annesi tarafından terk edildikten sonra",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Annenin yavruya bakmaması olgusu kurumların kendi sesinde 'reddettiği', 'yapayalnız bırakmış', 'bakımını üstlenmediği' ve 'terk edildikten' diye anlatılıyor; sözcükler suçlama ve duygusallık bakımından farklı yan anlam taşıyor.",
+   "alternative_explanation": "Farklı ajans çevirileri farklı sözcükler üretmiş olabilir; 'bakımını üstlenmedi' daha teknik bir betimleme olabilir.",
+   "missing_context": [
+    "Kaynak ajans metinleri (AFP, Reuters) ve özgün ifadeleri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peluş oyuncağı artık yalnız kaldı: Sosyal medya fenomeni yavru maymun Punch yaşamını yitirdi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm olgusunu bir başlık sosyal medya ünü, biri ölüm nedeni, biri yalnız kalan oyuncak üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar ölüm nedeni gibi farklı anlarda ortaya çıkan bilgileri aktarıyor olabilir.",
+   "missing_context": [
+    "Ölüm nedeninin açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ölüm olayı haber, ancak hiçbir başlık ya da spot olayı daha geniş bir eğilim, seri ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Tekil bir hayvan ölümünde daha geniş bağlam haberin konusu değil.",
+   "missing_context": [
+    "Hayvanat bahçesi ölümlerine dair eğilim verisi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir ölümü aktarıyor; ikili seçim yok.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  }
+ ]
+}

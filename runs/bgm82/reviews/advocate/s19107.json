@@ -1,0 +1,250 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5,8 milyon dolara (4,4 milyon sterlin) alıcı buldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin tutarlar veriyor; bir oran ya da pay ve buna ait payda sunulmuyor.",
+   "alternative_explanation": "Tutar farkları komisyonun dahil edilip edilmemesinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın \"intikam elbisesi\" için dudak uçuklatan ücret!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın intikam elbisesi servet değerine ulaştı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 20:56] Diana'nın ikonik 'intikam elbisesi' 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumların kendi sesindeki 'dudak uçuklatan' ve 'servet değerine' ifadeleri satış fiyatını olgunun ötesinde abartılı bir değerlendirmeyle sunuyor; başka kurum aynı olguyu tutarla veriyor.",
+   "alternative_explanation": "Fiyatın tahminin çok üstünde olması bu vurguya olgusal bir dayanak sağlayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milliyet · 09:50] İhanet itirafının simgesiydi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 20:12] Prenses Diana'nın \"İntikam Elbisesi\" New York'ta 5,8 Milyon Dolara Satıldı: Tahmin 300 Bin Dolardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 20:34] Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı satışı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: elbisenin arkasındaki ihanet hikâyesi, tahminle fark, ya da komisyon dahil toplam tutar.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgilere erişmiş olabilir; satış öncesi ve sonrası haberler doğal olarak farklıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Charles’ın sadakatsizliğini itiraf ettiği gün",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Charles'ın evlilik dışı ilişkisini itiraf ettiği gece",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Charles'ın kendisini aldattığını açıkladığı gece",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İhanet itirafının simgesiydi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı itiraf kurumların kendi sesinde 'sadakatsizlik', 'evlilik dışı ilişki', 'aldatma' ve 'ihanet' sözcükleriyle veriliyor; 'ihanet' ve 'aldatma' daha yüklü, 'evlilik dışı ilişki' daha nötr bir çağrışım taşıyor.",
+   "alternative_explanation": "Sözcük farkları çeviri kaynaklarının farklılığından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumlar, konunun tekrarlayan ya da yapısal bir sorun olduğunu gösteren bir bilgi vermiyor.",
+   "alternative_explanation": "Haber tek bir müzayede satışını aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 09:48] Prenses Diana'nın intikam elbisesi servet değerine ulaştı! 300 bin dolar bekleniyordu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 21:29] Diana'nın 'intikam elbisesi' 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı başlıkta değerlendirici bir ifade ('servet değerine') ile seçilmiş bir karşılaştırma rakamı ('300 bin dolar bekleniyordu') birlikte yer alıyor ve ikisi de fiyatın olağanüstülüğü yönüne işaret ediyor; başka kurum aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Tahmin rakamı satışın haber değerini açıklayan olgusal bir karşılaştırmadır.",
+   "missing_context": []
+  }
+ ]
+}

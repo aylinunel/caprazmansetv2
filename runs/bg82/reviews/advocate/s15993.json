@@ -1,0 +1,201 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kamuoyunda “Terörsüz Türkiye” olarak bilinen süreç",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde yeni aşama AK Parti’nin, İzleme Komisyonu üyeleri netleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Barış ve Demokratik Toplum Süreci kapsamında kurulacak olan Meclis İzleme Komisyonu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı süreç kurumlarca 'Terörsüz Türkiye', 'kamuoyunda ... olarak bilinen' ve 'Barış ve Demokratik Toplum Süreci' gibi farklı çerçevelerle anılıyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık partilerin üye vermemesini öne çıkarıyor; bu ayrıntının bir yargı ya da kararı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti, farklı bölgelerden milletvekillerini görevlendirirken Doğu ve Güneydoğu Anadolu’dan dört isme listesinde yer verdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir partinin üye seçimini ve bölgesel dağılımı aktarıyor; seçimde grup üyeliğine dayalı farklı bir standart uygulandığı gösterilmiyor.",
+   "alternative_explanation": "Kurumların bir partiye ya da gruba odaklanması haber akışı ve kaynak erişimiyle açıklanabilir; metin grup üyeliğine dayalı tutarsız bir standart göstermiyor.",
+   "missing_context": [
+    "Grup üyeliğine göre farklı standart uygulandığını gösteren karşılaştırmalı vaka",
+    "Kararın grup kimliğine dayandığına dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti’nin izleme komisyonu üyeleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu'nda görev alacak 15 milletvekili belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların başlıkları karşılaştırıldığında aynı komisyon için kimi kurum DEM Parti'nin, kimi AK Parti'nin, kimi tüm partilerin listesini öne çıkarıyor; bu dikkat farkının haksız bir sonuca bağlandığı ise gösterilmiyor.",
+   "alternative_explanation": "Farklı kurumların farklı unsurlara odaklanması yayın zamanı ve kaynak farkından kaynaklanabilir; metin haksız bir sonuca yol açan seçici dikkat göstermiyor.",
+   "missing_context": [
+    "Hangi bilginin mevcut olup hangisine dikkat edildiğine dair kayıt",
+    "Seçici dikkatin haksız bir sonuca yol açtığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe bağlı ödül, önceki içsel ilgi ya da ödül sonrası değişim yer almıyor.",
+   "alternative_explanation": "Metinde bir ödül, önceki içsel ilgi ya da ödül sonrası davranış düşüşü yer almıyor; bu kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyi",
+    "Ödülün kaldırılması sonrası davranışa ilişkin karşılaştırmalı veri"
+   ]
+  }
+ ]
+}

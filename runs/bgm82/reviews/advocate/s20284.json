@@ -1,0 +1,260 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "belediyelere atanan kayyumların geri çekilmesini",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kayyım yönetimindeki belediyelerle ilgili açıklama!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "görevine iade edilen belediye başkanlarına ilişkin açıklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı işlemi bir kurum kendi sesinde 'kayyumların geri çekilmesi', başka kurumlar 'belediye başkanlarının göreve iadesi' diye adlandırıyor; ilki atanmış yönetimin geri alınmasını, ikincisi bir başkanın görevine dönüşünü vurguluyor.",
+   "alternative_explanation": "İki ifade aynı hukuki işlemin iki ucunu betimliyor; yan anlam farkı sınırlı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "“8 DEM’li 3 CHP’li belediye var, yeni iadeler olabilir”",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı duyurdu: Kayyum atanan belediyelerde yeni iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı açıklamayı bir başlık kalan belediye sayısı ve partilerle, bir başkası iadenin koşula bağlanmasıyla, bir diğeri bakanın duyurusuyla öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar uzun bir açıklamanın farklı cümlelerini başlığa taşımış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Sayın Mustafa Çiftçi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Mustafa Çiftçi Iğdır'da",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakanı Çiftçi: Önümüzdeki günlerde yeni iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı bakan bir kurumun kendi sesinde 'Sayın' sıfatıyla, diğerlerinde yalnızca unvan ve adla anılıyor; 'Sayın' kimliklemenin ötesinde saygı bildiren bir değerlendirme ekliyor.",
+   "alternative_explanation": "'Sayın' sözcüğü kurumsal metinlerden aynen alınmış bir nezaket kalıbı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Iğdır'da MHP İl Başkanlığı ziyaretinin ardından gazetecilerin sorularını yanıtlayan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi'den görevine iade edilen belediye başkanlarına ilişkin açıklama: Yeni iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum başlıkta 'sürece' sözcüğünü tırnak içine alıyor ve girişte açıklamanın bir parti il başkanlığı ziyareti sonrasında yapıldığını seçiyor. İki tercihin aynı değerlendirme yönüne işaret ettiği metinden kesin olarak çıkmıyor.",
+   "alternative_explanation": "Tırnak, bakanın kullandığı sözcüğü aktarmak için; mekân bilgisi ise olağan bağlam bilgisi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Kurumun haberin devamındaki değerlendirmesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Belediyelerde yeni göreve iadeler olabilir",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye süreci ile ilgili gerçekleştirilen 3. Valiler Buluşmasının ardından önemli açıklamalar yaptı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ile Sofya Alağaş'ın görevlerine iade edilmesinin ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar açıklamayı 'Terörsüz Türkiye' politika süreci ve önceki göreve iadeler dizisi içine yerleştiriyor.",
+   "alternative_explanation": "Önceki iadeler ve sürecin anılması açıklamanın kendisini anlamak için gerekli bağlamdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sesinde yalnızca iki seçenek sunan bir ifade kullanmıyor.",
+   "alternative_explanation": "Haberler bir olasılık açıklamasını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

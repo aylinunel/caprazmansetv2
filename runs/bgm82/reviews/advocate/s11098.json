@@ -1,0 +1,250 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson yeni James Bond oldu: Alacakaranlık'ın vampiri smokini giydi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni James Bond resmen açıklandı: Denis Villeneuve imzalı \"Bond 26\"nın başrolü Robert Pattinson'un oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim olgusunu bir başlık oyuncunun vampir rolü, biri rakibinin magazin kimliği, biri yönetmen ve film üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Farklı kurumlar farklı okur kitlelerine yönelik olarak farklı bağlam bilgilerini seçmiş olabilir.",
+   "missing_context": [
+    "Kurumların okur profili"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlü oyuncu Robert Pattinson, dev rakiplerini geride bırakarak sinema tarihinin en prestijli rollerinden birini resmen devraldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İngiliz oyuncu Robert Pattinson, Amazon MGM Studios'un yeni James Bond filminde \"007\" karakterini canlandıracak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim bir kurumda 'dev rakiplerini geride bırakarak ... devraldı', diğerinde 'karakterini canlandıracak' diye anlatılıyor; ilki rekabet ve zafer yan anlamı taşıyor.",
+   "alternative_explanation": "Fark üslup ve başlık uzunluğundan kaynaklanabilir; rekabet bilgisi yaygın biçimde aktarılmış olabilir.",
+   "missing_context": [
+    "Seçim sürecine dair resmi bilgi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yıllar süren bekleyiş sona erdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "dev rakiplerini geride bırakarak sinema tarihinin en prestijli rollerinden birini",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İngiliz oyuncu Robert Pattinson, Amazon MGM Studios'un yeni James Bond filminde \"007\" karakterini canlandıracak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'dev rakiplerini geride bırakarak', 'en prestijli rollerinden biri' gibi değer yüklü ifadeler kullanıyor; başka kurumlar aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Eğlence haberciliğinde övgü dili yerleşik bir türdür; rolün prestiji yaygın kabul gören bir değerlendirme olabilir.",
+   "missing_context": [
+    "Haberin türü (eğlence köşesi olup olmadığı)"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pattinson bu rolü oynayan yedinci oyuncu olacak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daniel Craig'in yerine '007' rolünü kimin devralacağına dair yıllardır süren spekülasyon son buldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Seçim olayı kurumların kendi spotlarında serinin oyuncu geçmişi ve yıllardır süren arayış içine yerleştiriliyor.",
+   "alternative_explanation": "Bu arka plan ajans ya da yapımcı açıklamasından aktarılmış olabilir.",
+   "missing_context": [
+    "Arka plan bilgisinin ortak ajans metninde bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum izleyicinin ikiye bölündüğünü yazıyor; ancak bu, iki seçeneği tek seçenek olarak sunan bir 'ya ... ya ...' kuruluşu değil.",
+   "alternative_explanation": "Tepkilerin ikiye ayrıldığını betimlemek ikili seçim dayatmak değildir.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni James Bond’un Robert Pattinson olması büyük yankı uyandırdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde seçim kararının izleyiciyi 'ikiye böldüğünü' ve 'yankı uyandırdığını' nedensel olarak bildiriyor; metin bu bağ için bir kanıt sunmuyor, yalnızca kararı ve ardından gelen tepkileri yan yana koyuyor.",
+   "alternative_explanation": "Tepkilerin karar sonrasında sosyal medyada gözlemlenmesi bu ifadeyi olgusal bir betimleme yapabilir.",
+   "missing_context": [
+    "Tepkilere dair veri ya da kaynak",
+    "Haberin tam metni"
+   ]
+  }
+ ]
+}

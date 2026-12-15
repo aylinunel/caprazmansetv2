@@ -1,0 +1,165 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 00:49] Fon vurgunu soruşturmasında yeni gelişme: 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 23:04] Sermaye piyasası soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tutuklama talebi bir kurumda 'fon vurgunu', diğerinde 'sermaye piyasası soruşturması' olarak sunuluyor; ancak bu farka bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Adlandırma farkı kurumların soruşturmayı daha önceki haberlerde nasıl adlandırdığından kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okur yargısını değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | Fon soruşturmasında 4 yeni tutuklama kararı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutuklamalar ünlemle öne çıkarılıyor; ancak belirgin ayrıntının bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Ünlem son dakika haberlerinde yaygın bir biçim.",
+   "missing_context": []
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin gündeminden düşmeyen fon soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturmanın süregiden gündemi anılıyor; ancak önceki bir maruziyetin sonraki belirli bir tepkiyi etkilediğine dair kanıt yok.",
+   "alternative_explanation": "İfade okura soruşturmanın arka planını hatırlatmak için kullanılmış olabilir.",
+   "missing_context": [
+    "Önceki haberlere maruziyet ve sonraki yargıya dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 7 şüpheliden 4'ü tutuklama talebiyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gözaltı sayısı bir referans değer olarak anılıyor; ancak sonraki bir yargının bu değere bağlandığı ya da ona haksız biçimde takıldığı gösterilmiyor.",
+   "alternative_explanation": "Sayılar sürecin aşamalarını aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıta orantısız ağırlık verildiğini gösteren bir karşılaştırma ya da yargı yok.",
+   "alternative_explanation": "Tutuklama haberi bir yargı sürecini aktarıyor.",
+   "missing_context": [
+    "Serbest bırakılan şüphelilere ne ölçüde yer verildiği"
+   ]
+  }
+ ]
+}

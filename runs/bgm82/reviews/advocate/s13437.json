@@ -1,0 +1,293 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emekli emniyet mensupları dahil 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski belediye başkanı dahil 20 kişi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Müdüründen özel kalemine çok sayıda gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı operasyon ve 20 gözaltı olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri emekli emniyet mensuplarını, biri eski belediye başkanını, biri müdür ve özel kalem düzeyini, diğeri yalnızca sayıyı.",
+   "alternative_explanation": "Farklı vurgular, kurumların farklı saatlerde farklı bilgi kırıntılarına ulaşmasından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Kurumların haber yazım saatinde hangi bilgilere sahip olduğu bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "suçlarından 20 zanlı gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Operasyonda 20 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı belediye bir kurumda parti etiketiyle ('CHP'li'), diğerlerinde yalın adla anılıyor; gözaltındakiler de 'zanlı', 'şüpheli' ve 'kişi' olarak farklı adlandırılıyor. Bu etiketlerin meşruiyet yargısı taşıyıp taşımadığı belirsiz.",
+   "alternative_explanation": "'CHP'li' ifadesi olgusal bir parti bilgisidir; 'zanlı' ile 'şüpheli' hukuken eş anlamlı terimlerdir.",
+   "missing_context": [
+    "Parti etiketinin kurumların diğer belediye haberlerinde de tutarlı kullanılıp kullanılmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yürütülen soruşturma kapsamında yapılan baskınlarda 20 kişi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "eş zamanlı operasyonda 20 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 15:14] Antalya Kepez Belediyesi'ne soruşturma: 20 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı olgusu için bir kurum kendi sesiyle 'baskın', diğerleri 'operasyon' ya da 'soruşturma' sözcüğünü kullanıyor; 'baskın' daha sert bir çağrışım taşıyor.",
+   "alternative_explanation": "Sözcük farkı kurumların üslup tercihlerinden veya ajans metinlerinden kaynaklanabilir; 'baskın' teknik olarak eş zamanlı adres aramalarını tarif ediyor olabilir.",
+   "missing_context": [
+    "Kurumların kaynak aldığı ajans metinleri bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milligazete · 11:53] Kepez Belediyesi'ne rüşvet operasyonu! 20 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "\"Rüşvet\" ve \"irtikap\" iddiaları kapsamında gerçekleştirildiği aktarılan operasyona ilişkin henüz resmi bir açıklama yapılmadı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[dirilis · 11:45] Kepez Belediyesi'ne rüşvet ve irtikap operasyonu: 20 gözaltı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken bazı başlıklar 'rüşvet operasyonu' kalıbını iddia işareti olmadan kullanıyor; ancak başlık dilbilgisi belirli bir aktörü özne yaparak suçu ona yüklemiyor, bu nedenle koşul tam karşılanmıyor.",
+   "alternative_explanation": "'Rüşvet operasyonu' soruşturmanın konusunu belirten yerleşik bir haber kalıbıdır, suçu kesinleştirmez.",
+   "missing_context": [
+    "Başlıkların ledelerinde iddia ifadesinin geçip geçmediği her kurum için görülmüyor."
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da Kepez Belediyesi'ne operasyon: 10 gözaltı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde gözaltı sayıları farklı veriliyor ancak bir oran ya da pay ve onun paydası sunulmuyor.",
+   "alternative_explanation": "Sayı farkı habere ilk ulaşan bilgiyle sonraki güncellemeler arasındaki farktan kaynaklanıyor.",
+   "missing_context": [
+    "Karşılaştırma nüfusu bağlamda belgelenmemiş."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 08:35] Son dakika! Kartal Belediyesi'ne operasyon: 10 kişi gözaltında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde başka bir belediyeye yönelik ayrı bir operasyon da yer alıyor ama bağlam konunun yapısal bir örüntü olduğunu açıkça göstermiyor; haberler tek bir olayın ilk duyurusu niteliğinde.",
+   "alternative_explanation": "Son dakika niteliğindeki bir operasyon haberinde genel örüntünün başlıkta yer almaması olağandır.",
+   "missing_context": [
+    "Benzer belediye soruşturmalarına ilişkin sayısal veya kurumsal bağlam metinde yok."
+   ]
+  }
+ ]
+}

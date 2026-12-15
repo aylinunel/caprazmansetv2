@@ -1,0 +1,142 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "’yurt dışına çıkmamak’ şeklinde adli kontrol tedbiri uygulandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tedbir bir kurumda 'fon vurgunu' çerçevesiyle, başka bir kurumda teknik 'adli kontrol tedbiri' diliyle veriliyor.",
+   "alternative_explanation": "Teknik ya da sert dil kurumların hukuki terminoloji tercihlerinden kaynaklanabilir; bir yargının bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 11:18] Şahap Kavcıoğlu'na yurt dışı çıkış yasağı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "milyarlarca liralık şüpheli işlemleri kapsayan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar ünlem ve büyük rakamlarla tedbiri çarpıcı biçimde öne çıkarıyor.",
+   "alternative_explanation": "Ünlem ve ölçek bilgisi haberin önemini aktarmak için kullanılmış olabilir; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizinde adı geçen Şahap Kavcıoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kişiyi daha önceki haberlerdeki adıyla tanıtıyor; ancak hatırlanabilirliğin bir olasılık ya da yargı gerekçesi yapıldığı görülmüyor.",
+   "alternative_explanation": "Önceki haberlere atıf bağlam sağlamak için yapılmış olabilir.",
+   "missing_context": [
+    "Kolay hatırlanan örneklerin bir tahmine dayanak yapıldığını gösteren açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler olumsuz bir tedbiri aktarıyor; olumsuz bilginin orantısız ağırlık aldığına dair karşılaştırma yok.",
+   "alternative_explanation": "Bir adli kontrol tedbirini aktarmak orantılı bir haberciliktir.",
+   "missing_context": [
+    "Olumsuz ve olumlu bilginin tartılışını karşılaştıran bir kayıt yok."
+   ]
+  }
+ ]
+}

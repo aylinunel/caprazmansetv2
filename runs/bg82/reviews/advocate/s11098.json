@@ -1,0 +1,230 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson yeni James Bond oldu: Alacakaranlık'ın vampiri smokini giydi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık oyuncunun eski bir rolünü çarpıcı bir imgeyle öne çıkarıyor; bu ayrıntının bir yargı ya da tahmini belirlediği gösterilmiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin izleyici tepkisini aktarıyor; bir kararın ya da inancın popülerliğe dayandırıldığı bir gerekçe yok.",
+   "alternative_explanation": "Destek ya da yaygınlık bilgisi bağlam olarak verilmiş olabilir; metin popülerliğin doğruluk ya da uygunluk kanıtı sayıldığını göstermiyor.",
+   "missing_context": [
+    "Popülerliğin belirleyici gerekçe olarak sunulduğunu gösteren ifade",
+    "Bağımsız gerekçelerin yokluğunu ya da göz ardı edildiğini gösteren bilgi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Twilight serisi ile adını duyuran ve son dönemde rol aldığı yapımlarla adından sıkça söz ettiren İngiliz aktör Robert Pattinson'ın yeni James Bond olarak seçildiği açıklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Robert Pattinson: Alacakaranlık yıldızı nasıl 007 oldu?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin oyuncunun önceki ününü ve başarılarını (bir alan) seçilme kararıyla (ayrı bir yargı) yan yana veriyor; ancak ünün seçimi belirlediği açıkça kurulmuyor ve alanlar karar için ilgisiz değil.",
+   "alternative_explanation": "Olumlu nitelemeler tanıtıcı bilgi olarak verilmiş olabilir; ikinci bir alandaki yargının bu izlenime dayandığı metinde kurulmuyor.",
+   "missing_context": [
+    "Bir alandaki olumlu izlenimin başka bir alandaki yargıyı belirlediğine dair açık bağlantı",
+    "Alanların karar için ilgisiz olduğunu gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Puck'a göre Robert Pattinson'a rakiplerinden yüksek ücret ve 3 filmlik anlaşma teklif edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bilgi açıkça bir kaynağa atfediliyor; kaynak ile içerik arasında bir uyumsuzluk ya da düzeltme yok.",
+   "alternative_explanation": "Kurumların bilgiyi farklı kaynaklara atfetmesi olağan haberciliktir; metinde açık bir kaynak karışıklığı ya da düzeltmesi yok.",
+   "missing_context": [
+    "Hatırlanan bir bilginin atfedilen kaynağı ve bununla çelişen kayıt",
+    "Yanlış atfın bir iddiayı belirlediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin iki belirli aday arasında gerçek bir seçim yapıldığını gösteriyor; ancak seçimin tek bir ipucuna dayandığına dair bir ifade yok.",
+   "alternative_explanation": "Metinde iki seçenek arasında tek bir ipucuyla yapılmış bir seçim anlatılmıyor.",
+   "missing_context": [
+    "İki seçenek arasında yapılmış gerçek bir seçim",
+    "Tek bir ipucunun seçimi belirlediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "bounded-rationality",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Amazon MGM Studios, İngiliz oyuncu Robert Pattinson'ın 007 karakterini canlandıracağını resmen duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir seçim kararı duyuruluyor, ancak hedef, ölçüt ya da bir zaman/bilgi sınırına bağlı yeterlilik eşiği belirtilmiyor.",
+   "alternative_explanation": "Metinde zaman ya da bilgi sınırına bağlanan bir yeterlilik eşiği kararı anlatılmıyor.",
+   "missing_context": [
+    "Bir karar süreci ve hedefi",
+    "Zaman/bilgi sınırının yeterlilik eşiğine bağlandığı ifade"
+   ]
+  }
+ ]
+}

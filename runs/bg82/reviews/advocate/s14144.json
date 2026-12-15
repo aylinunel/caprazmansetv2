@@ -1,0 +1,158 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gözaltı olgusu bir kurumda 'fon vurgunu', bir başkasında 'sermaye piyasası soruşturması' çerçevesiyle veriliyor; olgu eşdeğer, sunum farklı. Bu farka bağlı bir yargı ya da tercih metinde yer almıyor.",
+   "alternative_explanation": "'Fon vurgunu' ifadesi kamuoyunda soruşturmanın yerleşik adı olarak kullanılıyor olabilir; çerçeve farkı bir yargı kayması üretmeyebilir.",
+   "missing_context": [
+    "Okurların bu başlıklara göre şüpheli hakkında farklı yargıya vardığına dair veri",
+    "Soruşturmanın resmi adı ve iddianame durumu"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya 3. kez gözaltında!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık tekrarlanan gözaltıyı ünlemle öne çıkarıyor; ancak bu çarpıcılığın bir yargıyı ya da sıklık tahminini haksız biçimde yönlendirdiği metinde gösterilmiyor.",
+   "alternative_explanation": "Üçüncü gözaltı olgusal olarak haber değeri taşıyan bir ayrıntıdır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini belgelemiyor.",
+   "alternative_explanation": "Gözaltı haberi doğası gereği olumsuz bir olayı aktarır; bu orantısız ağırlık anlamına gelmez.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanabilirlik ya da yakın tarihli örnekler bir tahmin ya da genelleme gerekçesi olarak kullanılmıyor.",
+   "alternative_explanation": "Önceki gözaltılardan söz edilmesi olayın arka planını vermek içindir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "illusory-truth-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fon vurgunu soruşturması kapsamında yeniden gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Fon vurgunu' nitelemesi birden çok kurumda tekrarlanıyor; ancak bu önermenin yanlış ya da desteksiz olduğu bağımsız olarak ortaya konmuyor ve tekrarın kabulü artırdığı gösterilmiyor.",
+   "alternative_explanation": "Ortak ifade, kurumların aynı ajans metnini kullanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Soruşturmanın sonucu ve iddiaların doğrulanma durumu",
+    "Okurların bu ifadeye maruz kalma geçmişi"
+   ]
+  }
+ ]
+}

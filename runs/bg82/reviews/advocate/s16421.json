@@ -1,0 +1,232 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump son noktayı koydu, Türkiye'ye F-35'leri vereceğiz!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ABD Başkanı Donald Trump",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ankara'ya F-35 savaş uçaklarını satabileceklerini söyledi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum ABD Başkanı'nın sözünü 'son noktayı koydu' diyerek meseleyi kesinleştiren bir hüküm gibi sunuyor; başka bir kurum aynı sözü daha temkinli aktarıyor.",
+   "alternative_explanation": "'Son noktayı koydu' ifadesi açıklamanın siyasi önemini vurgulayan bir anlatım biçimi olabilir; statünün karşıt kanıtı bastırdığı açıkça gösterilmiyor.",
+   "missing_context": [
+    "Açıklamanın karşısında belirtilen ve göz ardı edilen bir kanıt ya da itiraz yok.",
+    "Kurumun bu kesinliği neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "uzun süredir beklenen F-35 savaş uçakları meselesine ilişkin tarihi bir çıkış yaptı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'ü ellerinde tutarlarsa bunu gerçekleştiremeyiz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum teslimatı kesinleşmiş olumlu bir sonuç gibi sunuyor; aynı metinde koşul içeren alıntı bulunuyor ama bu koşulun göz ardı edildiği açıkça gösterilmiyor.",
+   "alternative_explanation": "Kurumlar yalnızca bir açıklamayı aktarıyor olabilir; olasılık hatası yapıldığına dair taban oranı ya da karşılaştırma metinde yok.",
+   "missing_context": [
+    "Benzer açıklamaların geçmişte gerçekleşme oranı metinde yok.",
+    "Teslimatın gerçekleşme olasılığına dair bağımsız değerlendirme yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin Rusya'dan aldığı hava savunma sistemlerinden vazgeçmeyi kabul ettiğini öne sürerek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'nin S-400 hava savunma sistemlerinden vazgeçmeyi kabul ettiğini belirterek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklama bir kurumda 'öne sürerek', başka bir kurumda 'belirterek' fiiliyle aktarılıyor; olgu eşdeğer, çerçeve farklı.",
+   "alternative_explanation": "Fiil seçimi kurumların doğrulanmamış iddialara yaklaşımındaki üslup farkı olabilir; bir yargının buna göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Washington'dan savunma gündemine damga vuran F-35 açıklaması!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum açıklamayı 'damga vuran' ve 'tarihi' nitelemeleriyle çarpıcı biçimde öne çıkarıyor.",
+   "alternative_explanation": "Açıklamanın gerçek haber değeri bu vurguyu açıklayabilir; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in Pentagon'da gerçekleştirdiği kritik temasların hemen ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum açıklamayı bakanın temaslarıyla ilişkilendiriyor; ancak bir alandaki olumlu izlenimin ilgisiz bir yargıya taşındığı gösterilmiyor.",
+   "alternative_explanation": "Zaman sırasını belirtmek bağlam vermek için yapılmış olabilir.",
+   "missing_context": [
+    "Bir niteliğe dayanılarak başka bir niteliğe dair yargı verildiğini gösteren açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyonla yapılan bir etkinlik ve ona bağlanan bir ödül bulunmuyor.",
+   "alternative_explanation": "Silah satışı pazarlığı motivasyon etkisiyle ilgisizdir.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası gönüllü katılıma dair veri yok."
+   ]
+  }
+ ]
+}

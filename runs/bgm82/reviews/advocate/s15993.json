@@ -1,0 +1,256 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Barış ve Demokratik Toplum Süreci kapsamında kurulacak olan Meclis İzleme Komisyonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye hedefi kapsamında kurulacak İzleme Komisyonu'nda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kadın Meclisi Sözcüsü Halide Türkoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Diyarbakır Milletvekilleri Halide Türkoğlu ve Cengiz Çandar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi için 'Kadın Meclisi Sözcüsü' ve 'Diyarbakır Milletvekili' gibi farklı unvanlar kullanılıyor, ancak bunlar tanıtıcı ve nötr; değer yüklü ad farkı bir aktörden çok sürecin adlandırılmasında ('Barış ve Demokratik Toplum Süreci' / 'Terörsüz Türkiye') görülüyor.",
+   "alternative_explanation": "Kişi unvanlarındaki fark bilgi eksikliği ya da farklı kaynak kullanımıyla açıklanabilir; süreç adları resmi ve parti dilinden aktarılmış olabilir.",
+   "missing_context": [
+    "Halide Türkoğlu'nun resmi unvanı",
+    "Süreç adlarının kurumların kendi sesi mi yoksa resmi ad mı olduğu"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde kritik gelişme: AK Parti'nin \"izleme komisyonu\" üyeleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Üye listelerinin bildirilmesi olgusu başlıklarda farklı boyutlarıyla öne çıkıyor: bir başlık katılmayan partileri, biri sürecin 'kritik gelişme'sini, biri AK Parti'nin milletvekili sayısını öne koyuyor.",
+   "alternative_explanation": "Kurumlar farklı anlara ait farklı bilgileri (yalnız AK Parti listesi ya da tüm partilerin bildirimi) aktarıyor olabilir.",
+   "missing_context": [
+    "Başlıkların hangi bildirime ve hangi saate ait olduğu"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti'den Barış ve Demokratik Toplum Süreci kapsamında kurulacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye hedefi kapsamında kurulacak İzleme Komisyonu'nda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "kamuoyunda “Terörsüz Türkiye” olarak bilinen süreç",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süreç kapsamında kurulacak İzleme Komisyonu için",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç kurumların kendi sesinde 'Barış ve Demokratik Toplum Süreci', 'Terörsüz Türkiye hedefi', 'kamuoyunda ... olarak bilinen süreç' ve yalnızca 'süreç' diye anılıyor; adlar barış ya da güvenlik vurgusu bakımından farklı yan anlam taşıyor.",
+   "alternative_explanation": "Adlar tarafların resmi söyleminden alınmış olabilir; 'süreç' kısaltması yer tasarrufu için seçilmiş olabilir.",
+   "missing_context": [
+    "Sürecin resmi adı",
+    "Kurumların genel adlandırma politikası"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde yeni aşama AK Parti’nin, İzleme Komisyonu üyeleri netleşti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde yeni bir aşamaya geçiliyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Üye listelerinin açıklanması olayı, kurumların kendi başlık ve spotlarında daha geniş bir sürecin 'yeni aşama'sı olarak konumlandırılıyor.",
+   "alternative_explanation": "Komisyonun yasayla kurulduğu süreç zaten olayın kendisinin parçası; bu bağlam ajans metninden gelmiş olabilir.",
+   "missing_context": [
+    "Bu bağlamın ortak ajans metninde aynı sözcüklerle bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir kurum ifadesi yok.",
+   "alternative_explanation": "Haberler üye listelerini aktarıyor; ikili bir seçim sunulmuyor.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumun kendi sesinde açık bir nedensellik iddiası bulunmuyor.",
+   "alternative_explanation": "Haberler üye bildirimini olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Açık bir nedensellik ifadesi"
+   ]
+  }
+ ]
+}

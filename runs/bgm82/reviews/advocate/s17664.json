@@ -1,0 +1,282 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "megakent İstanbul'da kar yağışı alarmına geçildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:52] İSTANBUL'A KAR GELİYOR!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yüksek kesimlerde karla karışık yağmur ve yer yer kar yağışı görüleceğini",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul dahil 43 il için sarı kodlu uyarıda bulundu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kentte yarın hayatı olumsuz etkileyecek bir kar yağışı beklenmediğini",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "mechanism": "cnnturk kendi başlık ve girişinde 'kar alarmı' ve 'alarmına geçildi', hurriyet ve birgun da başlıkta 'kar alarmı' diyor. Aynı metinler ve diğer kurumlar riskin ölçeğini veriyor: İstanbul için sarı kodlu uyarı, yüksek kesimlerde karla karışık yağmur ve yer yer kar, valiye göre hayatı olumsuz etkileyecek kar yağışı beklenmiyor. 'Alarm' sözcüğü bu ölçeğin üzerinde kalıyor.",
+   "alternative_explanation": "'Kar alarmı' hava uyarısı haberlerinde kalıplaşmış bir başlık ifadesi; sarı kod da resmî bir uyarı düzeyi olduğundan okuru hazırlıklı olmaya çağırmak orantılı sayılabilir.",
+   "missing_context": [
+    "Sarı kodun resmî tanımı ve olası etkileri",
+    "Kar yağışının gerçekleşen etkisi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 07:49] İstanbul'da kar alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sibirya soğuklarının etkisi altına giren İstanbul'da",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 19:55] İstanbul'da pazartesi okullar tatil mi? Vali Davut Gül açıklama yaptı! Kar yağışına geri sayım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "hurriyet kendi başlığında 'kar alarmı', karar girişinde 'Sibirya soğuklarının etkisi altına giren İstanbul' ifadelerini kullanıyor. sabah aynı olayı 'alarm' ve 'Sibirya soğukları' nitelemeleri olmadan, valinin açıklaması ve yaklaşan kar yağışı olarak veriyor.",
+   "alternative_explanation": "Bu ifadeler hava durumu haberlerinin yerleşik ve renkli dili; olayı olumlu ya da olumsuz bir değerlendirmeyle sunmaktan çok dikkat çekmeye yönelik olabilir.",
+   "missing_context": [
+    "Meteorolojinin soğuk hava dalgasını nasıl adlandırdığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 21:54] İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı — İstanbul Valisi Davut Gül, kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aydinlik · 21:23] İstanbul'da yarın okullar tatil olacak mı? Vali Davut Gül yanıtladı — İstanbul Valisi Davut Gül, meteorolojik verilerin incelenmesinin ardından yarın kentteki 39 ilçede okulların açık olacağını duyurdu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı akşam aynı vali açıklaması üç kurumda farklı boyutla öne çıkarılıyor: cnnturk tehdidi ('kar alarmı'), star eğitimin süreceğini, aydinlik okulların açık kalacağı ilçe sayısını başlık/girişin merkezine koyuyor.",
+   "alternative_explanation": "Fark yayın saatindeki bilgi düzeyinden ve kurumların okur kitlesinin pratik sorusuna yanıt verme tercihinden doğmuş olabilir.",
+   "missing_context": [
+    "cnnturk haberinin gövdesinde valinin kararının yer alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da okul var mı, yok mu?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yarın kentteki 39 ilçede okulların açık olacağını duyurdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "11 ilin tamamında, 19 ilin çeşitli ilçelerinde eğitime 1 gün ara",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "haberturk okul konusunu 'var mı, yok mu?' ikiliğiyle soruyor; oysa aydinlik ve hurriyet ilçe bazında kısmi tatil ve kısmi açıklık seçeneğinin de bulunduğunu gösteriyor. Ancak ikili ifade bir iddia değil soru biçiminde ve diğer seçenekleri dışlayan 'tek yol' türü bir anlatım içermiyor.",
+   "alternative_explanation": "Evet/hayır sorusu okurun en sık sorduğu soruyu yansıtan arama odaklı bir başlık kalıbıdır.",
+   "missing_context": [
+    "haberturk haberinin gövdesinde ilçe bazlı kararlara yer verilip verilmediği"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Meteoroloji Genel Müdürlüğü, bugün beklenen kuvvetli yağış nedeniyle 6 il için turuncu, İstanbul dahil 43 il için sarı kodlu uyarıda bulundu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İşte il il kar tatili ve valilik açıklamaları",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber, İstanbul Valisi'nin okul tatili açıklaması. hurriyet kendi girişinde bunu ülke çapındaki turuncu/sarı kod uyarıları ve başka illerde verilen tatiller bağlamına, vatan ise 'il il kar tatili' dizisine yerleştiriyor.",
+   "alternative_explanation": "Ülke geneli bilgi vermek okura yararlı bağlam sağlar; bu kendi başına bir kusur değildir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AKOM'un sarı kodlu uyarısının ardından İstanbul'da milyonlarca öğrenci ve veli tek bir soruya odaklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "star'daki nedensel bağ ('beklenmediğinden') valinin kendi gerekçesi olarak 'bildirdi' ile aktarılıyor ve dayanağı meteorolojik tahmin; yalnızca birliktelik ya da zaman sırası değil. yenisafak'taki 'ardından' ise yalnızca sıralama bildiriyor, açık bir nedensellik iddiası taşımıyor.",
+   "alternative_explanation": "Resmî kararın gerekçesinin aktarılması, kurumun kendi nedensellik iddiası değildir.",
+   "missing_context": [
+    "Valilik açıklamasının tam metni"
+   ]
+  }
+ ]
+}

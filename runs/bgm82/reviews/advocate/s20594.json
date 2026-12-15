@@ -1,0 +1,174 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:01] Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 10:01] Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 10:03] Son dakika: Fenerbahçe ve iş dünyasının acı günü...",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberini bir başlık kişinin siyasi bir sözü, biri girişimcilik öyküsü, biri spor ve iş dünyasının kaybı üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar kişinin hayatının farklı gerçek yönlerini seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:21] Tekstil patronu Abdullah Kiğılı öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 10:01] İş insanı Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:33] Kiğılı Yönetim Kurulu Başkanı Abdullah Kiğılı vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi ve aynı ölüm kurumların kendi seslerinde \"tekstil patronu ... öldü\", \"iş insanı ... hayatını kaybetti\" ve \"vefat etti\" diye veriliyor; \"patron\" sınıfsal bir çağrışım taşırken \"iş insanı\" nötr.",
+   "alternative_explanation": "Sözcük farkı kurumların genel üslup kurallarından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:58] Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber bir ölüm olayıdır; başlık ve girişler onu daha geniş bir eğilim ya da kurumsal süreç içinde konumlandırmıyor, yalnızca biyografi veriyor.",
+   "alternative_explanation": "Biyografik bilgiler eğilim değil kişisel geçmiştir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi seslerinde açık bir nedensellik iddiası yok; ölüm nedeni yalnızca soru olarak geçiyor.",
+   "alternative_explanation": "Soru biçimindeki başlıklar bir iddia içermiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer haberler konunun yinelenen ya da yapısal bir sorun olduğunu göstermiyor.",
+   "alternative_explanation": "Bir kişinin ölümü yapısal bir sorun olarak sunulmuyor.",
+   "missing_context": []
+  }
+ ]
+}

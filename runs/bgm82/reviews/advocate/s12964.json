@@ -1,0 +1,247 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartı asgari ödeme oranları güncellendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "asgari ödeme tutarına yüzde 30 limitini de ekledi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı BDDK kararı için kurumlar kendi seslerinde 'düşürüldü', 'güncellendi' ve 'limit ekledi' fiillerini kullanıyor; 'düşürüldü' kart sahibi lehine bir yön bildirirken 'güncellendi' yönsüz ve nötr kalıyor.",
+   "alternative_explanation": "'Düşürüldü' 100-200 bin aralığı için olgusal olarak doğru bir betimleme olabilir; fark yan anlamdan çok hangi kademenin anlatıldığından kaynaklanabilir.",
+   "missing_context": [
+    "Önceki düzenlemede 100-200 bin aralığına hangi oranın uygulandığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartında asgari ödeme değişti: 200 bin lira limitte yüzde 30",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranları değişti: Konut kredilerinde de düzenleme yapıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı bir başlık etkilenen kişi sayısıyla, bir başkası somut oran rakamıyla, bir diğeri konut kredisi boyutuyla öne çıkarıyor.",
+   "alternative_explanation": "Farklı başlıklar okur kitlelerinin ilgisine göre yapılmış haber değeri seçimleri olabilir.",
+   "missing_context": [
+    "Tam haber metinlerinin içeriği"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK kararıyla kredi kartlarının asgari ödeme oranı değişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay (BDDK kararı) başlıkların ana cümlesinde yer alıyor; başlık beklenen bir sonucu öne koymuyor.",
+   "alternative_explanation": "Başlıklar kararın kendisini bildiriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kritik bir karara imza attı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK kredi kartı asgari ödeme oranlarını değiştirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde kararı 'kritik' diye niteliyor ve başlıkta ünlem kullanıyor; başka bir kurum aynı olguyu değerlendirme sözcüğü olmadan veriyor.",
+   "alternative_explanation": "'Kritik' sözcüğü milyonlarca kişiyi etkileyen bir kararın önemini betimleyen yerleşik bir haber dili olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "dönem borcunun yüzde 30’u asgari tutar olarak uygulanacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüzdeler bir istatistik oranı değil, düzenleyici parametredir; karşılaştırma nüfusu ya da payda tartışması yok.",
+   "alternative_explanation": "Oranlar düzenlemenin içeriğidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK kredi kartı asgari ödeme oranlarını değiştirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daha önce uygulanan yüzde 20 ve yüzde 40 oranlarına ek olarak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "asgari ödeme oranı yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar haberi önceki oranlarla karşılaştırarak zaman içindeki değişim ve düzenleme süreci bağlamına yerleştiriyor.",
+   "alternative_explanation": "Önceki oranlara değinmek değişikliğin ne olduğunu açıklamak için zorunlu olabilir; geniş bir eğilim kurgusu sayılmayabilir.",
+   "missing_context": []
+  }
+ ]
+}

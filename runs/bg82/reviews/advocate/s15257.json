@@ -1,0 +1,114 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 19:24] Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 20:55] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görüşme duyurusu haber7'de 'kritik ziyaret' olarak, hurriyet'te yalın bir görüşme olarak sunuluyor. Olgu eşdeğer, sunum farklı; ancak metin bu farkın bir değerlendirmeyi ya da tercihi değiştirdiğini göstermiyor.",
+   "alternative_explanation": "'Kritik' sıfatı iki ülke ilişkilerinin bilinen gerginlikleri nedeniyle önem belirtmek için kullanılmış olabilir.",
+   "missing_context": [
+    "Görüşmenin önemine ilişkin okur ya da karar verici yargılarındaki farkı gösteren veri"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı İletişim Başkanı Burhanettin Duran, Cumhurbaşkanı Recep Tayyip Erdoğan'ın İstanbul'da Yunanistan Cumhurbaşkanı Konstantinos Tasulas ile görüşeceğini bildirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin görüşme bilgisini resmî bir kaynağa (İletişim Başkanı) dayandırıyor; ancak bu, bir iddianın değerlendirilmesinde statüye belirleyici ağırlık verildiğini değil, bir program duyurusunun kaynağını gösteriyor.",
+   "alternative_explanation": "Resmî bir görüşme takvimi için yetkili kaynağa başvurmak doğru ve gerekli bir pratiktir.",
+   "missing_context": [
+    "Statünün karşı kanıtı ezdiğini gösteren bir ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Cumhurbaşkanımız' ifadesi bir aidiyet dili taşıyor ama posta'da Duran'ın açıklamasından alıntı olarak yer alıyor; metin grup üyeliğine bağlı farklı bir güvenilirlik ya da suçlama yargısı kurmuyor.",
+   "alternative_explanation": "Resmî açıklamalarda 'Cumhurbaşkanımız' kalıbı protokol dilidir.",
+   "missing_context": [
+    "İki ülke tarafına farklı standart uygulandığını gösteren karşılaştırma"
+   ]
+  }
+ ]
+}

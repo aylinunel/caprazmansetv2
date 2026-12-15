@@ -1,0 +1,208 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin acı kaybı: Eski TBMM Başkanı Hikmet Çetin vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 17:30] Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm haberi bir kurumda duygusal bir çerçeveyle ('acı kaybı'), başka bir kurumda yalın biçimde sunuluyor.",
+   "alternative_explanation": "Taziye dili ölüm haberlerinde gelenekseldir; bir değerlendirmenin bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, ölüm haberinde siyasi taziye mesajını başlığa taşıyarak bu ayrıntıyı öne çıkarıyor.",
+   "alternative_explanation": "Taziye mesajları ölüm haberlerinin olağan bir unsurudur; bir yargıyı haksız biçimde yönlendirdiği görülmüyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "rosy-retrospection",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin duayen isimlerinden",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum merhumu olumlu bir sıfatla anıyor; ancak geçmişin bugünden daha iyi olduğuna dair karşılaştırmalı bir iddia yok.",
+   "alternative_explanation": "Ölüm haberlerinde merhumu olumlu sıfatlarla anmak bir anma geleneğidir.",
+   "missing_context": [
+    "Geçmiş dönemle bugünü karşılaştıran bir iddia yok.",
+    "Dönemin kayıtlarıyla karşılaştırma imkânı sunan bir veri yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Devlet adamlığıyla, siyasi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aktarılan taziye ifadesinde kişinin bir niteliği övülüyor; ancak bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığı gösterilmiyor.",
+   "alternative_explanation": "İfade bir siyasetçiye ait taziye sözüdür; kurumun kendi değerlendirmesi değildir.",
+   "missing_context": [
+    "Bir niteliğe dayanılarak ilgisiz bir niteliğe dair yargı verildiğini gösteren ifade yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinlik, ödül ya da ödülün kaldırılmasına ilişkin bilgi yok.",
+   "alternative_explanation": "Haber bir ölüm duyurusudur; içsel motivasyon ve dış ödül konusu ilgisizdir.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası gönüllü katılıma dair veri yok."
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ecevit hükümetinde başbakan yardımcılığı, Demirel ve Çiller hükümetlerinde dışişleri bakanlığı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kariyer basamaklarını sıralı veriyor; ancak sıradaki konumun hatırlama ya da seçimle ilişkilendirildiği bir ifade yok.",
+   "alternative_explanation": "Kronolojik biyografi aktarımı sıralı bir liste olsa da konum etkisine işaret etmez.",
+   "missing_context": [
+    "Sıradaki konuma bağlı hatırlama ya da seçim farkı gösteren bir veri yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray - Aston Villa maçına Alman hakem!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklarda hakem, kanal ve muhtemel 11 gibi ayrıntılar öne çıkıyor; ancak bu ayrıntıların bir yargıya veya seçime gerekçe yapıldığı yazılmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı sonuç farklı sözcüklerle (mağlup etti, geçti, yendi) veriliyor; metin bu sunum farkına bağlanan bir tercih veya öneri içermiyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son 7 resmi maçını kazanan sarı-kırmızılılar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Sarı-kırmızılılar\" gibi takım adlandırmaları var; grup üyeliğine bağlı farklı bir değerlendirme ya da tutarsız standart görünmüyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray’da Aston Villa maçı sonrası zemin planı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar maçın farklı yönlerine (yayın, kadro, zemin) yer veriyor; eşit olmayan ilginin belirli bir sonucu etkilediğine dair kanıt yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "outcome-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray-Aston Villa maçı sonrası Emery'den itiraf! 'Durduramadık'",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maç sonucu haberleştiriliyor; bir kararın kalitesinin sonuca göre yeniden değerlendirildiği bir ifade bulunmuyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "üst üste üçüncü galibiyetini alarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Seri galibiyetler aktarılıyor; bu olumlu izlenimin başka bir alandaki yargıya taşındığı yazılmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  }
+ ]
+}

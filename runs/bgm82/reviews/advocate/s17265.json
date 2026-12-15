@@ -1,0 +1,278 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlim adamı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı’nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumların kendi seslerinde 'Ömrünü ilme adayan', 'İlim adamı' ve 'İlahiyatçı' olarak; Cumhurbaşkanı ise 'Başkan Erdoğan' ve yalnızca 'Erdoğan' olarak anılıyor. 'Ömrünü ilme adayan' kimliklemenin ötesinde övgü içeriyor.",
+   "alternative_explanation": "Övgü ifadeleri ölüm haberlerinde yerleşik anma kalıplarıdır; 'Başkan' bazı kurumların sabit üslubudur.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde değerlendirici bir övgü ifadesi ve ünlem kullanıyor; başka bir kurum aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Ölüm haberlerinde merhumu övmek olağan bir anma geleneğidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Modern dünyada bir fakih: Yusuf Ziya Kavakçı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölümü bir başlık Cumhurbaşkanının katılımıyla, bir başkası kızının kimliğiyle, bir diğeri kişinin ilmi kimliğiyle öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar farklı aşamalarda (ölüm, taziye, cenaze) haber yaptığı için farklı boyutlar öne çıkmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı Hakk'a yürüdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm için kurumlar kendi seslerinde 'Hakk'a yürüdü', 'vefat etti' ve 'hayatını kaybetti' fiillerini kullanıyor; 'Hakk'a yürüdü' dini bir saygınlık yan anlamı taşıyor.",
+   "alternative_explanation": "Fark büyük ölçüde üslup ve sicil farkı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti! Başkan Erdoğan'dan taziye",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum başlıkta hem merhum için bir övgü etiketi hem de Cumhurbaşkanının taziyesini 'Başkan' unvanıyla birleştiriyor; ikisi de olumlu yönde. Başka bir kurum aynı ölümü bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Taziyenin başlığa alınması haberin olgusal bir parçası olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski milletvekilleri Merve Kavakçı ve Ravza Kavakçı Kan’ın babası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar kişinin aile bağlarını ve taziyeleri veriyor; olayı zaman içindeki bir eğilim, önceki benzer olaylar dizisi ya da bir politika süreci içine yerleştirmiyorlar.",
+   "alternative_explanation": "Ölüm haberi tekil bir olay olarak aktarılıyor.",
+   "missing_context": []
+  }
+ ]
+}

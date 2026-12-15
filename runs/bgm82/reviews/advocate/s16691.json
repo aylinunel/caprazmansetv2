@@ -1,0 +1,246 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin insanlarından, \"Omaha kahini\" lakaplı ABD'li kapitalist Warren Buffett, 96 yaşında öldü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABD'li milyarder iş insanı ve hayırsever Warren Buffett, 96 yaşında hayatını kaybetti.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yatırım dünyasının efsane ismi Warren Buffett",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi Evrensel'de 'kapitalist', BBC Türkçe'de 'hayırsever', Akit'te 'Borsanın babası', Türkiye Gazetesi'nde 'efsane ismi' olarak anılıyor; etiketler olumsuzdan yüceltmeye uzanan değerlendirmeler taşıyor.",
+   "alternative_explanation": "Etiketlerin bir kısmı kamuoyunda yerleşik lakaplar ya da olgusal tanımlar olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Warren Buffett 96 yaşında öldü — Dünyanın",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 06:33] Milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olgu Evrensel'de 'öldü', TRT Haber'de 'hayatını kaybetti' fiiliyle veriliyor; fark saygı düzeyi çağrışımı taşıyabilir ama yalnızca üslup farkı da olabilir.",
+   "alternative_explanation": "'Öldü' Türkçe haber dilinde yaygın ve nötr bir fiil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 20:41] Finans dünyasının efsane ismi Warren Buffett hayatını kaybetti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 06:33] Milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akit 'Borsanın babası', A Haber 'efsane ismi' gibi yüceltici değerlendirmeler kullanıyor; TRT Haber aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Ünlü bir yatırımcının ölümünde bu sözcükler kamuoyundaki yaygın değerlendirmeyi yansıtıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[onedio · 07:05] ABD'li Milyarder Yatırımcı Warren Buffett 96 Yaşında Öldü: 158 Milyar Dolarlık Serveti Ne Olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 02:50] \"Omaha kahini\": Dünyanın en zengin insanlarından Warren Buffett 96 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 03:34] Warren Buffett 96 yaşında yaşamını yitirdi. Dünyanın en zengin 10 insanından biriydi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölümü Onedio servetin geleceğiyle, NTV zenginlik sıralamasıyla, Evrensel lakabıyla başlığa taşıyor; başlıklar olgunun farklı boyutlarını öne alıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaklaşık 60 yıl boyunca Berkshire Hathaway'i yöneten Buffett, şirketi 1 trilyon dolarlık değerlemeye taşımıştı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar ölümü kişinin uzun kariyeri içinde anlatıyor; ancak bu bir eğilim, dizi ya da kurumsal süreç bağlamından çok biyografik bilgi.",
+   "alternative_explanation": "Ölüm haberlerinde kariyer özeti standart bir unsur.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber bir kişinin ölümünü aktarıyor; yapısal ya da tekrarlayan bir sorunun tek bir vakayla sunulduğunu gösteren bir bağlam yok.",
+   "alternative_explanation": "Bir ölüm haberi doğası gereği tek bir kişiyi konu alır.",
+   "missing_context": []
+  }
+ ]
+}

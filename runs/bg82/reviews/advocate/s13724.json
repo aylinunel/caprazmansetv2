@@ -1,0 +1,245 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia, Jensen Huang'ı CEO'luk görevine yeniden getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "context",
+     "quote": "Olay: Jensen Huang yeniden Nvidia CEO'su oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı atama olgusu bir kurumda 'skandal unutuldu' çerçevesiyle, diğerinde yalın biçimde sunuluyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Çin casusu' ile ilişkisi ortaya çıktıktan sonra istifa etmişti; Nvidia, Jensen Huang'ı yeniden CEO olarak atadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia'da Jensen Huang yeniden CEO oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum çarpıcı 'Çin casusu' ayrıntısını başlığın başına taşırken diğeri yalın atamayı veriyor; bu karşılaştırma öne çıkarmayı gösteriyor ama bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Nvidia'nın kurucu ortağı Jensen Huang, 12 Kasım'daki istifasından 11 gün sonra şirkete geri döndü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurucu ortaklık tanıtıcı bilgi olarak geçiyor; bu izlenimin yeniden atama yargısını belirlediğine dair açık bağlantı yok.",
+   "alternative_explanation": "Olumlu nitelemeler tanıtıcı bilgi olarak verilmiş olabilir; ikinci bir alandaki yargının bu izlenime dayandığı metinde kurulmuyor.",
+   "missing_context": [
+    "Bir alandaki olumlu izlenimin başka bir alandaki yargıyı belirlediğine dair açık bağlantı",
+    "Alanların karar için ilgisiz olduğunu gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump çağrı yapmıştı: Nvidia, Jensen Huang’ı yeniden CEO olarak atadı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ABD Başkanı Donald Trump'ın Jensen Huang'ın yeniden göreve getirilmesi yönündeki çağrısının ardından Nvidia Yönetim Kurulu kararını verdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin ABD Başkanı'nın çağrısını yönetim kurulu kararıyla art arda veriyor; ancak bu statünün kararda belirleyici ağırlık taşıdığı ya da ilgili kanıtın göz ardı edildiği gösterilmiyor, yalnızca zaman sırası var.",
+   "alternative_explanation": "Yetkili kişinin açıklamasına yer vermek olağan kaynak kullanımıdır; metin bu statünün bir karara haksız biçimde belirleyici ağırlık verdiğini göstermiyor.",
+   "missing_context": [
+    "Karar gerekçesinin yalnızca statüye dayandığını gösteren ifade",
+    "Karşıt kanıtın ya da kaygının ele alınmadan geçildiğine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geçtiğimiz hafta Huang'ın dönüşüne kapıyı kapatan yönetim kurulu, bugün kararını değiştirerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yönetim kurulunun karar değişikliği aktarılıyor; olumsuz kanıta orantısız ağırlık verildiğini gösteren karşılaştırmalı bir kayıt yok.",
+   "alternative_explanation": "Olumsuz ayrıntılara yer vermek olayın niteliğiyle orantılı olabilir; metin olumlu kanıtla karşılaştırmalı bir ağırlıklandırma hatası göstermiyor.",
+   "missing_context": [
+    "Olumsuz ve olumlu kanıtın karşılaştırmalı ağırlıklandırıldığını gösteren veri",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi haksız biçimde etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Elon Musk'ın da desteklediği ve 200 binin üzerinde imza toplanan dilekçeyle gündeme gelen süreç, yönetim kurulunun Huang'ı yeniden CEO",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yeniden atama sürecini 200 binin üzerinde imzalı dilekçe ve tanınmış desteklerle ilişkilendiriyor; ancak bu desteğin kararın belirleyici gerekçesi sayıldığı ya da liyakat kanıtı yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Destek ya da yaygınlık bilgisi bağlam olarak verilmiş olabilir; metin popülerliğin doğruluk ya da uygunluk kanıtı sayıldığını göstermiyor.",
+   "missing_context": [
+    "Popülerliğin belirleyici gerekçe olarak sunulduğunu gösteren ifade",
+    "Bağımsız gerekçelerin yokluğunu ya da göz ardı edildiğini gösteren bilgi"
+   ]
+  }
+ ]
+}

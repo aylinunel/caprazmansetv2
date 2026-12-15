@@ -1,0 +1,233 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Çok sayıda yaralı var — Son dakika haberi: İstanbul'un Gaziosmanpaşa ilçesinde yolcusu bulunmayan İETT otobüsü ile özel servis aracı çarpıştı. Kazada, 7 kişi yaralandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'korkutan kaza!' ve 7 yaralı için 'çok sayıda yaralı' gibi değerlendirici ifadeler kullanıyor; başka bir kurum aynı olguyu sayıyla, bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "'Çok sayıda' ilk anlarda yaralı sayısı belirsizken kullanılmış olabilir; kaza görüntüleri gerçekten çarpıcı olabilir.",
+   "missing_context": [
+    "Başlığın yayınlandığı andaki yaralı bilgisi",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul’da sabah trafiğinde kaza: İETT otobüsü ile servis aracı çarpıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa'da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Gaziosmanpaşa kazasını bir başlık 'sabah trafiği' zamanlaması, diğeri yaralı sayısı üzerinden veriyor; ancak boyut farkı sınırlı ve kümedeki başlıkların bir kısmı farklı bir kazaya (Mecidiyeköy) ait.",
+   "alternative_explanation": "Başlıklar iki ayrı kazayı aktarıyor; farklılıkların bir kısmı farklı olgulardan kaynaklanıyor.",
+   "missing_context": [
+    "Kümedeki iki kazanın ayrıştırılması"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü kaza yaptı: 10 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Mecidiyeköy çarpışması bir kurumda 'İETT otobüsü kaza yaptı', diğerinde 'otobüs ile otomobil çarpıştı' diye anlatılıyor; ilk ifade kazayı tek bir araca yükleyen bir yan anlam taşıyor.",
+   "alternative_explanation": "'Kaza yaptı' kısa başlık için seçilmiş gündelik bir kalıp olabilir ve suç atfetme amacı taşımayabilir.",
+   "missing_context": [
+    "Kazanın oluş biçimi ve kusur durumu"
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yaralıların hayati tehlikesinin bulunmadığı öğrenilirken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'korkutan' sözcüğünü kullanıyor; başka bir kurum yaralıların hayati tehlikesinin olmadığını bildiriyor. 'Korkutan' sözcüğünün bu ölçeğe göre orantısız olup olmadığı açık değil.",
+   "alternative_explanation": "'Korkutan' ağır felaket sözcüklerinden daha hafif; bir otobüs kazasının görüntüsü için olağan bir nitelemedir.",
+   "missing_context": [
+    "Kaza görüntüleri",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul’da sabah trafiğinde kaza",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kaza olayı haber; ancak hiçbir başlık ya da spot onu kaza istatistikleri, önceki vakalar ya da bir politika süreci içine yerleştirmiyor.",
+   "alternative_explanation": "İlk anda verilen kaza haberlerinde genel bağlam beklenmez.",
+   "missing_context": [
+    "İETT kazalarına ilişkin eğilim verisi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir kazayı aktarıyor; ikili seçim yok.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  }
+ ]
+}

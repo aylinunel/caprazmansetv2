@@ -1,0 +1,249 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 09:39] Ünlülere yönelik uyuşturucu operasyonunda 1 tutuklama: Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 09:18] Ünlülere yönelik soruşturmada Ceylan Kaya tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 16:28] Ünlülere yönelik uyuşturucu operasyonu: 1 kişi tutuklandı, 9 kişi serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı hâkimlik kararını yenisafak tanınmış iki isim, haberler tutuklanan kişi, 10haber tutuklanan ve serbest kalan sayısı üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı unsurları seçmiş olabilir.",
+   "missing_context": [
+    "Hâkimlik kararının tam listesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1 kişi tutuklandı, 9 kişi serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ceylan Kaya tutuklandı! 9 isme yurt dışı yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 9 kişiye ilişkin kararı 10haber \"serbest\", turkiyegz \"yurt dışı yasağı\" diye veriyor; biri serbestliği, diğeri kısıtlamayı çağrıştırıyor.",
+   "alternative_explanation": "İki ifade adli kontrolün farklı yönlerini doğru biçimde anlatıyor olabilir.",
+   "missing_context": [
+    "Adli kontrol kararının içeriği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik soruşturmada yeni gelişme! 1 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Yenisafak kararı kendi sesiyle \"flaş\" diye niteliyor; star aynı gelişmeyi bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Flaş\" son dakika haberlerinde yaygın bir kalıp.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "haklarında gözaltı kararı verilen 35 şüpheliden 19'u gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Pay ve payda veriliyor; bağlamda karşılaştırılabilir farklı bir nüfus belgelenmiyor.",
+   "alternative_explanation": "Oran sürecin aşamasını anlatan basit bir bilgi.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu ve fuhuş operasyonu! Özcan Deniz dahil birçok ünlü isme gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlık adı geçen kişiyi soruşturmayla ilişkilendiriyor, ancak başlık dilbilgisi ona açıkça fail rolü yüklemiyor.",
+   "alternative_explanation": "Gözaltı kararı resmi bir işlemin aktarımı.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "aralarında Sanatçı Özcan Deniz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "aralarında oyuncu Özcan Deniz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda \"sanatçı\", diğerinde \"oyuncu\" diye anılıyor; sıfatların tanımlama ötesinde bir değerlendirme taşıyıp taşımadığı belirsiz.",
+   "alternative_explanation": "İki sıfat da mesleki tanımlama olabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

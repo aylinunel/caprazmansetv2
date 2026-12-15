@@ -1,0 +1,172 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin akılda kalıcılığı ya da yakın örnekleri bir tahmin veya genelleme gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "Haberler tek bir depremi aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Panik vurgusu başlığa taşınmış; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Panik ifadesi başkentteki tepkileri betimliyor olabilir.",
+   "missing_context": [
+    "Lima'daki tepkilere dair kaynak"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde şiddetli deprem! Yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum yaralıları ve şiddeti, diğeri kayıp bildirilmediğini öne çıkarıyor; ancak bu farkın olumsuz bilgiye orantısız ağırlık verilmesinden kaynaklandığı ve bir değerlendirmeyi haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Yaralı bilgisi sonradan açıklanmış olabilir; farklı saatlerdeki haberler farklı bilgilere dayanıyor.",
+   "missing_context": [
+    "Yaralı sayısının açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Başkentten de hissedildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğenin kaynağının karıştırıldığını gösteren bir anlatım ya da belgelenmiş bir kaynak uyuşmazlığı yok.",
+   "alternative_explanation": "Haberler USGS ve INDECI gibi kaynaklara açıkça dayanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonraki bir yargının önceki bir değere bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "parasocial-trust-in-ai",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde konuşma yapay zekâsı ya da ona yönelik bir ilişki algısı yer almıyor.",
+   "alternative_explanation": "Haberler bir depremi aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

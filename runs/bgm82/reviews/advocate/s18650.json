@@ -1,0 +1,282 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 23:33] İçişleri Bakanlığı duyurdu: AKP'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 00:29] İçişleri Bakanlığı açıkladı: AK Parti'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 23:42] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda 'AKP'li belediye başkanı', başka bir kurumda 'AK Parti'li belediye başkanı', bir diğerinde yalnızca 'Karakeçili Belediye Başkanı' olarak anılıyor; partinin 'AKP' ya da 'AK Parti' olarak adlandırılması siyasi çağrışım farkı taşıyor.",
+   "alternative_explanation": "'AKP' kısaltması yaygın bir kısaltma olarak üslup gereği kullanılmış olabilir.",
+   "missing_context": [
+    "Kurumların parti adlandırma politikaları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 23:30] 2 sağlık çalışanını darp etmekten tutuklanmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 23:32] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 23:34] Kasten yaralama suçundan tutuklanmıştı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 23:37] Kırıkkale'de hastanede sağlık çalışanlarını yaralayan Belediye Başkanı görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı görevden uzaklaştırmayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: sağlık çalışanlarının darp edilmesi, Bakanlık duyurusu ya da suçun hukuki adı.",
+   "alternative_explanation": "Farklı vurgular kurumların farklı kaynak metinleri kullanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların kaynak aldığı metinler bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 23:37] Kırıkkale'de hastanede sağlık çalışanlarını yaralayan Belediye Başkanı görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "sağlık personeliyle yaşanan tartışmanın kavgaya dönüşmesi üzerine gözaltına alınan Belediye Başkanı Hüseyin Özçelik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olay bir kurumda 'darbeden', birinde 'yaralayan', bir diğerinde 'tartışmanın kavgaya dönüşmesi' sözcükleriyle anlatılıyor; 'darp' tek taraflı saldırı, 'kavga' karşılıklı çatışma çağrışımı taşıyor.",
+   "alternative_explanation": "Sözcük farkı kurumların farklı kaynaklardan bilgi almasından kaynaklanabilir.",
+   "missing_context": [
+    "Olayın oluş biçimine ilişkin resmi tespit metinde yok."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sağlık çalışanlarına yönelik darp olayıyla ilgili yürütülen soruşturma kapsamında tutuklanan Belediye Başkanı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 23:37] Kırıkkale'de hastanede sağlık çalışanlarını yaralayan Belediye Başkanı görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken bazı kurumların başlıkları 'darbeden' ve 'yaralayan' sıfat-fiilleriyle eylemi doğrudan başkana yüklüyor ve başlıkta 'iddia' gibi bir atıf işareti bulunmuyor.",
+   "alternative_explanation": "Tutuklama kararı ve görgü tanıklıkları kurumlara eylemi olgu olarak sunma gerekçesi vermiş olabilir.",
+   "missing_context": [
+    "Kovuşturmanın aşaması ve iddianame bilgisi metinde yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anayasanın 127'nci maddesi ile 5393 sayılı Belediye Kanunu'nun 47'nci",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar görevden uzaklaştırmanın yasal dayanağını aktarıyor; ancak bu bilgi Bakanlık açıklamasından alıntı olarak veriliyor ve kurumun kendi sesiyle bir eğilim ya da dizi bağlamı kurulmuyor.",
+   "alternative_explanation": "Yasal dayanak bilgisi resmi açıklamanın bir parçasıdır.",
+   "missing_context": [
+    "Benzer görevden uzaklaştırmalara ilişkin bağlam metinde yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iki sağlık çalışanının darbedilmesi nedeniyle tutuklanan Belediye Başkanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Metindeki nedensellik ifadesi tutuklamanın gerekçesini anlatıyor; bu bağ bir mahkeme kararına (tutuklama) dayanıyor, yalnızca birliktelik ya da sıraya değil.",
+   "alternative_explanation": "Tutuklama kararının gerekçesinin aktarılması olağan bir haber pratiğidir.",
+   "missing_context": [
+    "Tutuklama kararının metni haberde yer almıyor."
+   ]
+  }
+ ]
+}

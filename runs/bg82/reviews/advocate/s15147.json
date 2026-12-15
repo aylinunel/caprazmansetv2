@@ -1,0 +1,219 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 01:48] BDDK'nın zirvesinde görev değişimi! Yeni başkan Yusuf Kenan Bağır oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 01:46] BDDK Başkanlığına Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı atama T24'te selefin soruşturma izniyle, Takvim'de 'zirvede görev değişimi' olarak, Haberler'de yalın biçimde sunuluyor; olgu aynı, sunum farklı. Buna bağlı açık bir yargı metinde yok.",
+   "alternative_explanation": "Kurumlar atamanın arka planını farklı derecelerde vermeyi seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizi üzerine istifa etmek zorunda kalan Şahap Kavcıoğlu'nun yerine BDDK Başkanı olarak Yusuf Kenan Bağır atandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şimşek'in açıklamasından sonra atama kararı geldi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 02:10] Fon vurgununun ardından BDDK’da yeni dönem: Şahap Kavcıoğlu’nun yerine Yusuf Kenan Bağır atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı haberler atamayı ve önceki başkanın ayrılışını fon soruşturmasıyla ya da bir bakan açıklamasıyla ilişkilendiriyor; ancak bu ilişkinin yanılsama olduğunu gösteren karşılaştırmalı kanıt metinde yok.",
+   "alternative_explanation": "Selefin soruşturma izni sonrasında ayrılması ve yerine atama yapılması gerçek bir süreç bağı olabilir.",
+   "missing_context": [
+    "Kavcıoğlu'nun istifa gerekçesi",
+    "Atama kararının tarihi ile Şimşek açıklamasının içeriği"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Recep Tayyip Erdoğan'ın imzasıyla Resmi Gazete'de yayımlanan karara göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler atamanın Cumhurbaşkanı imzasıyla yapıldığını belirtiyor; ancak bu statünün bir iddiaya haksız belirleyici ağırlık verdiğini gösteren bir akıl yürütme yok.",
+   "alternative_explanation": "Atamanın yetkili makamca yapıldığını belirtmek olgusal bir bilgidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 04:09] BDDK Başkanlığına Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "T24 selefle ilgili soruşturma izni ayrıntısını başlığın başına taşırken NTV yalın veriyor; karşılaştırma vurgu farkı gösteriyor, ancak bu ayrıntının bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Selefin ayrılış koşulları atamanın haber değerinin önemli bir parçası.",
+   "missing_context": []
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "sol: yerleşim yok",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan'ın imzasıyla",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan'la da yakın olduğu iddia edildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sol.org.tr Cumhurbaşkanı'nı parti kimliğiyle anıyor, BirGün atanan kişinin Bilal Erdoğan'la yakınlığına ilişkin bir iddiayı aktarıyor; ancak atama kararının grup üyeliğine bağlandığını ve haksız olduğunu gösteren açık bir ifade yok.",
+   "alternative_explanation": "Yakınlık iddiası atıflı aktarılıyor; atanan kişinin mesleki geçmişi de haberlerde yer alıyor.",
+   "missing_context": [
+    "Atanan kişinin nitelikleri ve seçim ölçütleri",
+    "Yakınlık iddiasının kaynağı"
+   ]
+  }
+ ]
+}

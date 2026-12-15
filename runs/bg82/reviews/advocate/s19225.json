@@ -1,0 +1,233 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 15:03] Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 14:26] \"Onlar TV\"ye erişim engeli getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı erişim engeli kararı sol'da basına sansürün yeni halkası, star'da başsavcılığın harekete geçmesi, haberturk'te yalın bir engel olarak sunuluyor. Olgular eşdeğer, çerçeve farklı; ama metin bu farkın bir okur ya da karar verici yargısını değiştirdiğini göstermiyor.",
+   "alternative_explanation": "Farklı sunumlar kurumların basın özgürlüğü ya da kamu düzeni konusundaki bilinen yayın çizgilerinden doğabilir; bu bir çerçeve hatası değil, açık bir görüş beyanı olabilir.",
+   "missing_context": [
+    "Farklı başlıkları okuyanların karara bakışının değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Sansür tam gaz' gibi duygu yüklü dil var; ancak bir duygunun belirli bir risk ya da fayda tahminine bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "Duygusal dil, kararı eleştiren bir görüşün ifadesi olabilir; kanıtın yerine geçtiğini göstermez.",
+   "missing_context": [
+    "Duygu ile risk/fayda yargısını bağlayan açık ifade"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara Cumhuriyet Başsavcılığı, YouTube ve X üzerinden yayın yapan Onlar TV hakkında resen soruşturma başlattı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kamu düzenini bozmaya elverişli, gerçeğe aykırı bilgiler içerdiğinin tespit edildiği belirtildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 15:03] Başsavcılık harekete geçti!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin Başsavcılığı karar veren yetkili kaynak olarak tanımlıyor; tgrt girişinde içeriklerin 'gerçeğe aykırı' olduğu tespiti başsavcılık açıklamasına dayanılarak aktarılıyor. Ancak bu statünün tek başına belirleyici kabul edildiği ya da karşı kanıtın açıkça ezildiği gösterilmiyor.",
+   "alternative_explanation": "Resmî açıklamayı 'belirtildi' kalıbıyla aktarmak kaynak gösterme pratiğidir; yetkinin iddiayı doğruladığı varsayımını içermeyebilir.",
+   "missing_context": [
+    "Onlar TV'nin itirazının aynı haberde aktarılıp aktarılmadığı",
+    "Tespitin hangi içeriklere dayandığı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "muhalefetin sözcülüğünü yapan Onlar TV'nin YouTube ve X platformlarındaki hesapları",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve yayınlarıyla bilinen Onlar TV",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "takvim Onlar TV'yi açıkça bir gruba ('muhalefetin sözcülüğünü yapan') yerleştiriyor ve bunu soruşturma kararıyla aynı cümlede veriyor; karar ise kanalı yaptığı haberlerle tanımlıyor. Ancak metin, grup üyeliğinin kararın değerlendirilmesinde farklı bir standart doğurduğunu açıkça kurmuyor.",
+   "alternative_explanation": "Kanalı muhalefetle ilişkilendirmek okura yayın çizgisi hakkında bilgi verme amaçlı bir tanım olabilir.",
+   "missing_context": [
+    "Benzer içerikli başka kanallara aynı kurumların nasıl yaklaştığına dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına dönük sansür uygulamalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir dizi vurgusu var; ancak olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız ağırlık aldığını belgeleyen bir ifade yok.",
+   "alternative_explanation": "Kararın eleştirilmesi, olumsuz bir gelişmeye orantılı bir tepki olabilir.",
+   "missing_context": [
+    "Olumlu ve olumsuz kanıtın tartıldığı bir değerlendirme metni"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 15:37] Onlar TV kapandı mı? Onlar TV'ye neden erişim engeli geldi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "haberler 'kapandı mı?' sorusuyla çarpıcı bir olasılığı başlığa taşıyor; ancak metin bu çarpıcılığın bir yargıya dayanak yapıldığını göstermiyor.",
+   "alternative_explanation": "Soru başlığı arama motoru sorgularını karşılamaya yönelik olabilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntıyı bir sonuca bağlayan ifade"
+   ]
+  }
+ ]
+}

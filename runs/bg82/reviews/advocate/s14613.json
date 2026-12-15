@@ -1,0 +1,212 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görüşme farklı kurumlarda farklı gündem maddeleriyle veriliyor; metinde bu sunum farkına bağlanan bir tercih bulunmuyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MHP lideri Bahçeli, DEM heyeti ile görüşecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti üyelikleri açıkça belirtiliyor; ancak bu üyeliğe bağlı farklı güvenilirlik veya suçlama yargısı yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Sayın Akın Gürlek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kişi makamıyla ve saygı hitabıyla tanıtılıyor; bu statünün bir iddiayı değerlendirmede belirleyici ağırlık aldığına dair gerekçe metinde yok.",
+   "alternative_explanation": "Unvan ve hitap kurumsal yazım tercihi olabilir.",
+   "missing_context": [
+    "Kurumun diğer bakanlar için de aynı hitabı kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "hasta tutuklular ve infaz sorunları",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hasta tutuklular gibi ayrıntılar bazı ledelerde yer alıyor; bu ayrıntının bir yargıya gerekçe yapıldığı yazılmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir duygunun belirli bir risk veya fayda tahminine bağlandığı bir ifade bulunmuyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "social-norms",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Terörsüz Türkiye\" süreci kapsamında Ankara'da siyasi temaslar hız kazandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Siyasi temasların yoğunlaştığı aktarılıyor; bir grubun davranışının belirli bir seçime gerekçe yapıldığı yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  }
+ ]
+}

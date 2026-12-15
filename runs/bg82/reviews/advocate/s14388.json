@@ -1,0 +1,207 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 13:24] SON DAKİKA! Ünlülere dev uyuşturucu operasyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 23:18] Ünlülere uyuşturucu soruşturmasında yeni operasyon!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ünlü isimler ve operasyonun büyüklüğü başlıklarda öne çıkarılıyor; ancak metin bu çarpıcı ayrıntının bir sıklık ya da suç yaygınlığı yargısına dayanak yapıldığını açıkça göstermiyor.",
+   "alternative_explanation": "Tanınmış kişilerin adlarını başlığa taşımak haber değeri yüksek bilgiyi öne çıkaran olağan bir tercih.",
+   "missing_context": [
+    "Çarpıcı ayrıntıyı bir genelleme ya da risk yargısına bağlayan ifade"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 23:38] Ünlülere yönelik zehir operasyonu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Zehir' sözcüğü olumsuz duygu yüklü; ancak metinde bu duygunun belirli bir risk ya da suçluluk tahminine bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "'Zehir' uyuşturucu için yerleşik bir gazete argosudur ve bir değerlendirme hatası göstermez.",
+   "missing_context": [
+    "Duygu ile risk/suç yargısı arasında açık bağ kuran ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Soruşturma kapsamında 35 ünlü isim hakkında gözaltı kararı verildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı, ünlülere yönelik uyuşturucu ve fuhuş soruşturmasında 35 şüpheli hakkında gözaltı kararı verildiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı 35 kişilik gözaltı kararı ahaber'de '35 ünlü isim', hurriyet'te '35 şüpheli' olarak sunuluyor; olgu eşdeğer, çerçeve farklı. Ancak metin bu farkın bir yargıyı değiştirdiğini göstermiyor.",
+   "alternative_explanation": "Fark ajans metninin kısaltılması ya da başlık uzunluğu gibi editoryal nedenlerden kaynaklanabilir.",
+   "missing_context": [
+    "Gözaltı kararı verilen 35 kişinin kaçının kamuoyunca tanınan kişiler olduğu",
+    "Okurların yargısına etkiyi gösteren veri"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir iş dünyası unvanı aktarılıyor; ancak metinde bu unvanın başka bir alanda olumlu bir yargıya bağlandığı yok.",
+   "alternative_explanation": "Unvan, kişiyi tanımlamak için verilen olgusal bilgi olabilir.",
+   "missing_context": [
+    "Bir alandaki olumlu izlenimin başka bir yargıyı etkilediğini gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Üç isim de ifadelerinde uyuşturucu madde kullanmadıklarını söyleyerek suçlamaları reddetti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ertesi gün dha ve birgun gözaltındakilerin suçlamaları reddettiğini aktarıyor; ancak metin olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız ağırlık aldığını belgelemiyor.",
+   "alternative_explanation": "İlk haberlerde savunmanın bulunmaması, ifadelerin o saatte henüz alınmamış olmasından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Aynı kurumların savunma ifadelerine ne kadar yer verdiğine dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlü isimlere yönelik yürütülen uyuşturucu soruşturmasında yeni bir operasyon başlatıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki operasyonlara 'yeni' sözcüğüyle göndermede bulunuluyor; ancak metin akla kolay gelen örnekleri bir tahmin ya da genellemenin gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "'Yeni operasyon' ifadesi soruşturmanın sürekliliğine ilişkin olgusal bir bilgi olabilir.",
+   "missing_context": [
+    "Hatırlanabilirliğe dayanan bir genelleme ya da tahmin"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "şehit Hava Piyade Astsubay Kıdemli Çavuş Mehmet Alp Gürdağ ile",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum hayatını kaybeden askerlerden birini adıyla öne çıkarıyor; ancak bir kaynak ya da yardım dağıtım kararı ve karşılaştırması yok.",
+   "alternative_explanation": "Kurbanların adlarını vermek ölüm haberlerinde olağan bir uygulamadır.",
+   "missing_context": [
+    "Bir yardım ya da öncelik kararına dair bilgi yok."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 eve ateş düştü!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum yası duygusal bir deyimle aktarıyor; ancak bir duygunun risk ya da fayda tahminine dönüştüğü görülmüyor.",
+   "alternative_explanation": "Yas ifadesi bir kaybın doğal anlatımıdır.",
+   "missing_context": [
+    "Duygunun bir karar ya da tahminle bağlantılandığı açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 askerimiz şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar 'askerimiz' diyerek grup aidiyeti dili kullanıyor; ancak grup üyeliğine göre farklı bir değerlendirme görülmüyor.",
+   "alternative_explanation": "Ulusal ordunun askerlerini sahiplenen dil yerleşik bir habercilik geleneğidir.",
+   "missing_context": [
+    "Karşılaştırılabilir durumlarda farklı standart uygulandığını gösteren veri yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm olgusu bir kurumda 'hayatını kaybetti', başka bir kurumda 'şehit oldu' ifadesiyle sunuluyor.",
+   "alternative_explanation": "Kurumların terim tercihi yerleşik üslup kurallarından kaynaklanabilir; bir yargının bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, kayıpların kişisel görüntülerini öne çıkararak olayın duygusal yönünü belirgin kılıyor.",
+   "alternative_explanation": "Kişisel görüntüler bir anma biçimi olabilir; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,217 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kurultayın önü açıldı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı Yargıtay kararı farklı başlıklarda farklı referans noktalarıyla veriliyor; ancak metin bu sunum farkına bağlanan bir tercih ya da öneri içermiyor.",
+   "alternative_explanation": "Kurumlar kararın farklı sonuçlarını haber değeri açısından öne çıkarmış olabilir.",
+   "missing_context": [
+    "Kurumların karar sonrası yorum yazıları"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel yönetiminin görevden uzaklaştırılmasına",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti içi gruplar (Özel, Kılıçdaroğlu yönetimi) anılıyor; grup üyeliğine bağlı farklı bir değerlendirme açıkça kurulmuyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay 3. Hukuk Dairesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir yargı makamı karar veren otorite olarak tanıtılıyor; bu statünün bir iddiayı değerlendirmede belirleyici ağırlık aldığına dair gerekçe yok.",
+   "alternative_explanation": "Mahkeme kararının aktarılması haberin konusudur.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açık bir ön kanaat ve seçici kanıt kullanımı yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karara tepki gösteren Yeni Parti Genel Başkanı Özgür Özel",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir tepki aktarılıyor; duygunun bir risk veya karar tahminine bağlandığı yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Lütfü Savaş detayı\" gibi ayrıntılar öne çıkarılıyor; bunun bir yargıya gerekçe yapıldığı yazılmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Belediye Başkanı Kou Tanaka, Punch'ın cansız bedeninin yanına",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin adı bilinen bir hayvanın ölümünü ve bir yetkilinin tepkisini aktarıyor; bir yardım ya da kaynak dağıtım kararı ve karşılaştırılabilir bir grup yok.",
+   "alternative_explanation": "Tek bir hayvanın öyküsüne odaklanmak haberin konusunun kendisidir; metin bir kaynak dağıtım kararı ya da karşılaştırılabilir bir grup sunmuyor.",
+   "missing_context": [
+    "Bir kaynak dağıtım ya da yardım kararı ve karar verici",
+    "Tanımlanabilir birey ile karşılaştırılabilir bir grup arasında karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal ifade yoğun, ancak bir duygunun belirli bir risk ya da fayda tahminine bağlandığı bir yargı yok.",
+   "alternative_explanation": "Duygusal dil haberin konusuna eşlik ediyor olabilir; metin bir duygunun risk ya da fayda tahminini çarpıttığını göstermiyor.",
+   "missing_context": [
+    "Bir duygunun belirli bir risk/fayda tahminine açıkça bağlandığı ifade",
+    "Olgular sabitken duyguya göre değişen tahminleri gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görüntüleri tüm dünyayı duygulandırmıştı: Fenomen yavru maymun Punch öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kimi başlıklar duygusal görüntüleri öne çıkarıyor, kimi yalın ölüm bilgisini veriyor; ancak çarpıcı ayrıntının bir yargıyı ya da tahmini belirlediği gösterilmiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ölüm haberi olumsuz bir olayı olduğu gibi aktarıyor; olumsuz kanıta orantısız ağırlık verildiğini gösteren bir karşılaştırma yok.",
+   "alternative_explanation": "Olumsuz ayrıntılara yer vermek olayın niteliğiyle orantılı olabilir; metin olumlu kanıtla karşılaştırmalı bir ağırlıklandırma hatası göstermiyor.",
+   "missing_context": [
+    "Olumsuz ve olumlu kanıtın karşılaştırmalı ağırlıklandırıldığını gösteren veri",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi haksız biçimde etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "ikea-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sarıldığı IKEA oyuncağından teselli bekleyen yavru maymun Punch",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oyuncağın markası anılıyor, ancak kimsenin kendi yaptığı bir ürünü değerlendirdiği bir karar yok; kart koşulları karşılanmıyor.",
+   "alternative_explanation": "Metinde birinin kendi yaptığı bir şeyi aşırı değerlendirmesine ilişkin bir karar yer almıyor.",
+   "missing_context": [
+    "Kişinin kendi emeğiyle yaptığı bir ürün ve buna ilişkin değerlendirme",
+    "Karşılaştırma ölçütü ya da piyasa değeri"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın sevgilisi yavru maymun Punch hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu niteleme var, ancak bu izlenimin başka bir alandaki ayrı bir yargıyı belirlediği gösterilmiyor.",
+   "alternative_explanation": "Olumlu nitelemeler tanıtıcı bilgi olarak verilmiş olabilir; ikinci bir alandaki yargının bu izlenime dayandığı metinde kurulmuyor.",
+   "missing_context": [
+    "Bir alandaki olumlu izlenimin başka bir alandaki yargıyı belirlediğine dair açık bağlantı",
+    "Alanların karar için ilgisiz olduğunu gösteren kanıt"
+   ]
+  }
+ ]
+}

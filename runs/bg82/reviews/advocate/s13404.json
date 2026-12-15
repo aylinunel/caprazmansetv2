@@ -1,0 +1,159 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıta karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini gösteren bir anlatım yok.",
+   "alternative_explanation": "Yangın haberi doğası gereği olumsuzdur.",
+   "missing_context": []
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin akılda kalıcılığı ya da yakın örnekleri bir tahmin veya genelleme gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "Haber tek bir yangını aktarıyor.",
+   "missing_context": [
+    "Bölgedeki yangın sıklığına dair veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Küçükçekmece'de 5 katlı binada yangın paniği!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Panik vurgusu öne çıkarılıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Panik ifadesi olay yerindeki durumu betimliyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonraki bir yargının önceki bir değere bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Kayıp ve yaralı sayıları bilgi akışıyla güncelleniyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yangında ölü ve yaralıların olduğu söyleniyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bilgi 'söyleniyor' diye duyuma dayandırılıyor; ancak bu, hatırlanan bir öğenin kaynağının karıştırıldığını gösteren bir anlatım değil ve kaynak uyuşmazlığı belgelenmiyor.",
+   "alternative_explanation": "İlk saatlerde doğrulanmamış bilgiyi bu şekilde işaretlemek olağan bir habercilik pratiğidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin hiç kimseye, iç durumunun başkalarınca anlaşılabileceği inancını atfetmiyor.",
+   "alternative_explanation": "Haberler bir yangını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

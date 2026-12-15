@@ -1,0 +1,226 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı operasyon bazı kurumlarca belediyenin partisi öne çıkarılarak, bazılarınca yalnızca kurum adıyla veriliyor; sunuş farkı gözlenebilir ancak bir tercih ya da yargının bu sunuşa bağlandığı metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Parti bilgisi okur için ilgili bir bağlam olarak eklenmiş olabilir; başlık uzunluğu ve ajans metni farkları da sunuşu açıklayabilir.",
+   "missing_context": [
+    "Okurların ya da kurumların bu sunuşa dayanarak bir değerlendirme yaptığına dair açık ifade yok.",
+    "Kurumların başlık seçimlerine ilişkin editoryal gerekçe veya açıklama metinde yok.",
+    "Resmi açıklama ve soruşturma dosyasının içeriği metinde yer almıyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 08:05] Antalya'da Kepez Belediyesi'ne operasyon! Emekli emniyet mensupları dahil 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 11:27] Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar gözaltılar arasından farklı çarpıcı ayrıntıları (emekli emniyet mensupları, eski belediye başkanı) başlığa taşıyor; bu öne çıkarmanın bir yargıyı haksız biçimde belirlediği açıkça gösterilmiyor.",
+   "alternative_explanation": "Haber değeri yüksek ayrıntıların başlığa taşınması olağan bir editoryal uygulamadır ve olgusal olarak doğru olabilir.",
+   "missing_context": [
+    "Gözaltına alınanların tam listesi ve rolleri metinde yok.",
+    "Kurumların başlık seçimlerine ilişkin editoryal gerekçe veya açıklama metinde yok.",
+    "Resmi açıklama ve soruşturma dosyasının içeriği metinde yer almıyor."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesi’ne yönelik 'Rüşvet'",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı sağ yerleşimli kurumlar belediyeyi 'CHP'li' diye niteleyip parti kimliğini öne çıkarırken diğerleri bunu yapmıyor; grup kimliği vurgulanıyor ancak bir değerlendirmenin bu kimlik yüzünden farklılaştığı ve haksız olduğu metinde açık değil.",
+   "alternative_explanation": "Belediyenin hangi partiden olduğu kamu yararı açısından ilgili bir olgu olarak verilmiş olabilir.",
+   "missing_context": [
+    "Aynı kurumların başka partilerden belediyelere yönelik benzer operasyonları nasıl verdiğine dair karşılaştırma yok.",
+    "Kurumların başlık seçimlerine ilişkin editoryal gerekçe veya açıklama metinde yok.",
+    "Resmi açıklama ve soruşturma dosyasının içeriği metinde yer almıyor."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da Kepez Belediyesi'ne operasyon: 10 gözaltı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk haberlerde 10 gözaltı, sonrakilerde 20 gözaltı bildiriliyor; ancak sonraki bir tahminin ilk rakama bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Rakam farkı haberin gelişen bilgisinden ve 'ilk bilgilere göre' yapılan erken aktarımdan kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Rakamların hangi kaynaktan ve hangi saatte alındığı metinde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz bir olayın haberi var; olumlu ve olumsuz kanıtların karşılaştırmalı olarak tartıldığını gösteren bir ifade yok.",
+   "alternative_explanation": "Bir rüşvet operasyonunun haberleştirilmesi, olayın kendisinin olumsuz olmasından kaynaklanır.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilere nasıl yer verildiğine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler olgusal gözaltı bilgisini aktarıyor.",
+   "missing_context": [
+    "Herhangi bir aktör hakkında olumlu değerlendirme ve buna bağlı ikinci bir yargı metinde yok."
+   ]
+  }
+ ]
+}

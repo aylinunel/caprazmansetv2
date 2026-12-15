@@ -1,0 +1,299 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 11:16] ABD'nin Milwaukee kentinde camiye düzenlenen silahlı saldırıda 1 kişi öldü, 1 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Saldırganı durduran müdahale kamerada | Üzerinden Nazi sembolü çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 13:52] ABD'de camiye saldırı: 19 yaşındaki saldırgan öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Aynı saldırıyı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: can kaybı sayısı, saldırganın üzerindeki Nazi sembolü, saldırının Müslümanları hedef alması, önceden yapılan tehdit ya da saldırganın yaşı.",
+   "alternative_explanation": "Kurumlar haberin farklı aşamalarında ortaya çıkan farklı bilgilere ulaşmış olabilir.",
+   "missing_context": [
+    "Bilgilerin hangi saatte doğrulandığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:12] ABD'de camiye silahlı saldırı! Çok sayıda kişi vuruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ilk belirlemelere göre 1 kişinin hayatını kaybettiği, 1 kişinin yaralandığı bildirildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "bir kişinin hayatını kaybettiği, çok sayıda kişinin ise yaralandığı aktarıldı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar 'çok sayıda kişi vuruldu' ya da 'çok sayıda kişi yaralandı' ifadelerini kullanırken metinde 1 ölü ve 1 yaralı bildiriliyor; ancak kullanılan sözcükler kartın tanımladığı tehdit ya da felaket sözcükleri değil.",
+   "alternative_explanation": "İfadeler ilk anda yetkililerin yaptığı açıklamaları aktarıyor olabilir.",
+   "missing_context": [
+    "İlk açıklamaların içeriği ve saati her kurum için belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 13:52] ABD'de camiye saldırı: 19 yaşındaki saldırgan öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Saldırgan bir gönüllü güvenlik görevlisi tarafından etkisiz hale getirildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "1 kişi can verdi, 1 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Saldırganın ölümü bir kurumda 'öldürüldü', birinde 'öldü', birinde 'etkisiz hale getirildi' sözcükleriyle anlatılıyor; bu sözcükler eylemin failine ve sonucuna dair farklı çağrışımlar taşıyor.",
+   "alternative_explanation": "Farklı sözcükler haberin farklı aşamalarındaki bilgi düzeyini yansıtıyor olabilir.",
+   "missing_context": [
+    "Saldırganın ölüm koşullarına ilişkin kesin bilgi metinde yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 10:32] ABD'de camiye silahlı saldırı: 1'i şüpheli 2 ölü, 1 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Polis, saldırgan olduğuna inandığı şüphelinin olayda hayatını kaybettiğini",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda kendi sesiyle 'Müslümanları hedef alan saldırgan', başka bir kurumda 'şüpheli' olarak anılıyor; 'saldırgan' etiketi faillik konusunda kesin bir değerlendirme taşırken 'şüpheli' bunu askıda bırakıyor.",
+   "alternative_explanation": "'Saldırgan' görgü tanıklıklarına dayanan yaygın bir habercilik terimi olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Failliğin resmi olarak tespit edilip edilmediği metinde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumların haberleri camilere yönelik saldırıların tekrarlayan ya da yapısal bir sorun olduğunu göstermiyor; haberler son dakika niteliğinde.",
+   "alternative_explanation": "İlk raporlarda genel örüntünün yer almaması olağandır.",
+   "missing_context": [
+    "Benzer saldırılara ilişkin sayısal veya tarihsel bağlam metinde yok."
+   ]
+  },
+  {
+   "card_id": "ad-hominem",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Saldırganı durduran müdahale kamerada | Üzerinden Nazi sembolü çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum saldırganın üzerinden Nazi sembolü çıktığını başlığa taşıyor; ancak bu nitelendirme bir iddianın yerine geçmiyor, yanıtlanan bir iddia ya da görüş yok.",
+   "alternative_explanation": "Saldırganın üzerindeki sembol, saldırının niteliğine ilişkin ilgili bir olgudur.",
+   "missing_context": [
+    "Sembol bilgisinin kaynağı başlıkta belirtilmiyor."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Endonezya şiddetli bir depremle sarsıldı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "6,8 büyüklüğündeki depremin ardından tsunami tehlikesinin bulunmadığı açıklandı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum \"şiddetli ... sarsıldı\" ifadesini kullanıyor ve büyüklük ile tsunami tehlikesi olmadığı bilgisini de veriyor; ifade belirgin bir felaket sözcüğü değil ve ölçekle orantısızlığı açık değil.",
+   "alternative_explanation": "6,8 büyüklüğündeki bir deprem için \"şiddetli\" nitelemesi ölçekle uyumlu sayılabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 02:33] Endonezya'da 6,8 büyüklüğünde deprem oldu — Endonezya şiddetli bir depremle sarsıldı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 02:21] Endonezya'da 6,6 büyüklüğünde deprem — Endonezya’nın Tual kentinin 148 kilometre güneybatısında 6,6 büyüklüğünde deprem meydana geldi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı deprem bir kurumda \"şiddetli bir depremle sarsıldı\", diğerinde \"deprem meydana geldi\" diye veriliyor; ilki yoğunluk çağrışımı taşırken ikincisi nötr.",
+   "alternative_explanation": "Farklı ajans kaynaklarından gelen metinlerin üslubu farklı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 19:08] Van Gölü'nde 4,3 büyüklüğünde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Saat 18.57'de kaydedilen sarsıntının ardından bölgede yaşanan diğer depremler de dikkat çekti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber Van'daki depremdir; bir kurumun girişi onu bölgedeki ardışık sarsıntılar dizisi içinde konumlandırıyor.",
+   "alternative_explanation": "Ardışık sarsıntılar aynı olayın parçası olarak da görülebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi seslerinde açık bir nedensellik iddiası yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi seslerinde olay ya da aktörler için bir metafor kullanılmıyor.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 23:42] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görevden uzaklaştırma bazı kurumlarda darp eylemi ve parti kimliğiyle, bazılarında yalnızca Bakanlık duyurusuyla sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa dayandırıldığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Kurumlar olayın gerekçesini okura aktarmak için farklı ayrıntıları başlığa taşımış olabilir.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 23:33] İçişleri Bakanlığı duyurdu: AKP'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 23:42] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 00:29] İçişleri Bakanlığı açıkladı: AK Parti'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol yerleşimli bazı kurumlar başkanın parti kimliğini ('AKP'li') başlığa taşırken sağ yerleşimli bazı kurumlar bunu başlıkta vermiyor; grup kimliğinin vurgusu kurumlara göre farklılaşıyor, ancak bir değerlendirmenin grup üyeliği nedeniyle haksız biçimde değiştiği metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Parti bilgisi kamu yararı açısından ilgili bir olgu olabilir; bazı sağ yerleşimli kurumlar da parti bilgisini veriyor.",
+   "missing_context": [
+    "Aynı kurumların karşı partiden başkanlara ilişkin benzer haberlerdeki tutumuna dair karşılaştırma bu olayın metninde yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar sağlık çalışanlarının darp edilmesi ayrıntısını öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık ifade yok.",
+   "alternative_explanation": "Tutuklamanın gerekçesi olan olayın başlıkta belirtilmesi ilgili bir bilgidir.",
+   "missing_context": [
+    "Kurumların başlık seçimine dair gerekçe yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız tartıldığını gösteren bir ifade metinde yok.",
+   "alternative_explanation": "Haber bir görevden uzaklaştırma kararını aktarıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilere dair veri yok."
+   ]
+  }
+ ]
+}

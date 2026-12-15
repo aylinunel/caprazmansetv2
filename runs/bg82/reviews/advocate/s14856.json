@@ -1,0 +1,207 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 09:05] Fon soruşturması bürokrasinin tepesine uzandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 09:06] Bakan Şimşek, eski BDDK Başkanı Şahap Kavcıoğlu hakkında soruşturma izni verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı soruşturma izni kararı bir kurumda soruşturmanın \"bürokrasinin tepesine uzanması\", diğerinde bakanın verdiği bir izin olarak sunuluyor; eşdeğer olgunun farklı çerçevelendiği gözlenebiliyor.",
+   "alternative_explanation": "Farklı başlıklar haber değeri ve okur kitlesine yönelik editoryal tercihlerden kaynaklanabilir; metin hiçbir yargı ya da tercihin bu sunuma bağlandığını göstermiyor.",
+   "missing_context": [
+    "Okurların ya da kurumların bu çerçevelere dayanarak vardığı bir yargı veya karar bilgisi",
+    "Çerçeve farkının bir tercihe yol açtığını gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "vurguncu şirketleri kurtarmak için usulsüz işlemlerine onay verdiği ve rüşvet aldığı belirtilen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurumun girişinde olumsuz iddialar öne çıkarılıyor; ancak olumlu kanıtla karşılaştırmalı orantısız ağırlıklandırma metinde belgelenmiyor.",
+   "alternative_explanation": "Olumsuz iddiaların aktarılması soruşturmanın konusunu açıklamak için gerekli olabilir; olumsuz sözcük kullanımı tek başına yeterli değil.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu kanıtın varlığı ve nasıl ele alındığı",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 06:22] Mehmet Şimşek onayladı:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 09:59] Şahap Kavcıoğlu hakkında soruşturma izni verildi! Mehmet Şimşek kararı onayladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar bakanın onayını başlığın başına taşıyarak öne çıkarıyor; bu öne çıkarmanın bir yargıyı haksız biçimde etkilediği metinde açıkça gösterilmiyor.",
+   "alternative_explanation": "Onayı veren makamı başlıkta belirtmek standart haber pratiği olabilir.",
+   "missing_context": [
+    "Öne çıkan ayrıntının bir yargıya bağlandığına dair açık ifade",
+    "Belirgin ve daha az belirgin bilgilerin karşılaştırmalı ağırlıklandırması"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde grup üyeliğini açıkça kuran ve buna bağlı farklı bir muamele gösteren ifade bulunmuyor.",
+   "alternative_explanation": "Haberler bir soruşturma izni kararını aktarıyor; grup kimliğine dayalı bir değerlendirme yok.",
+   "missing_context": [
+    "Grup üyeliğine ilişkin açık bilgi",
+    "Gruba göre farklılaşan değerlendirme kanıtı"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön kanaat ve buna göre seçici kanıt kullanımı gözlenmiyor.",
+   "alternative_explanation": "Haberler resmi bir kararın bildirimidir.",
+   "missing_context": [
+    "Açıkça ifade edilmiş bir ön inanç",
+    "Karşıt kanıtın asimetrik ele alındığına dair metin"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanı Mehmet Şimşek, Bakanlık Teftiş Başkanlığı tarafından yapılan ön inceleme sonucu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar bakanın makamıyla ilişkilendiriliyor; ancak metin kararın ön inceleme raporuna dayandığını da belirtiyor, statünün belirleyici ağırlık taşıdığı gösterilmiyor.",
+   "alternative_explanation": "Soruşturma izni yasal olarak yetkili makam tarafından verilir; makamın anılması usule ilişkin bir bilgidir.",
+   "missing_context": [
+    "Statünün gerekçelerin yerine geçtiğine dair açık ifade",
+    "Göz ardı edilen karşıt kanıt veya itiraz"
+   ]
+  }
+ ]
+}

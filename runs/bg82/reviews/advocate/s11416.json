@@ -1,0 +1,99 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:27] Saatler kaldı! KPSS 2026 ortaöğretim sonuçları ne zaman açıklanacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar 'Saatler kaldı!' ya da 'heyecanlı bekleyiş' gibi dikkat çekici ifadeler kullanıyor; ancak bu canlılığın bir yargı ya da seçime bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Sınav sonucu haberleri okurun bilgi ihtiyacına yönelik; dikkat çekici başlıklar bir değerlendirme hatası değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların aynı sorulara benzer dikkat verdiği görülüyor; eşit olmayan dikkatin bir sonuca bağlandığını gösteren karşılaştırma ya da kayıt yok.",
+   "alternative_explanation": "Haberler okurların aradığı bilgiyi (sonuç tarihi, sorgulama ekranı) karşılıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:09] 2026 KPSS Ortaöğretim sınav sonuçları açıklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "KPSS ortaöğretim sonuçları henüz açıklanmadı; ÖSYM sonuç tarihini 19 Kasım 2026 olarak belirledi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar sonuçların açıklanıp açıklanmadığını farklı biçimde sunuyor (biri 'açıklandı!', diğeri 'henüz açıklanmadı'); ancak bu olgusal bir zamanlama farkıdır, eşdeğer olguların farklı sunumu ve buna bağlı bir tercih gösterilmiyor.",
+   "alternative_explanation": "Başlıklar farklı zamanlarda yazılmış ya da arama trafiğine yönelik hazırlanmış olabilir.",
+   "missing_context": [
+    "Haberlerin yayımlanma tarihleri"
+   ]
+  }
+ ]
+}

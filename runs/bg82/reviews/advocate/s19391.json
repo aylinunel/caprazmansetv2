@@ -1,0 +1,215 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "hakkında gözaltı kararı bulunan iş insanı Murat Gülibrahimoğlu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kırmızı bülten talebi bir kurumda kişiyi 'SİSTEM'in iki numarası' olarak, bir başkasında yalnızca soruşturma şüphelisi ya da 'iş insanı' olarak sunuyor; olgu aynı, çerçeve farklı. Bu çerçeveye bağlı bir yargı metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Bazı kurumlar soruşturma dosyasındaki iddialara daha geniş yer vermiş olabilir; fark yalnızca ayrıntı düzeyinden kaynaklanabilir.",
+   "missing_context": [
+    "Okurların bu sunumlara göre şüpheli hakkında farklı yargıya vardığına dair veri",
+    "İddianamenin içeriği"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul başsavcılığı ‘İmamoğlu liderliğinde kurulan çıkar amaçlı suç örgütü’nün",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık yetkili kaynak olarak anılıyor ve nitelemesi tırnak içinde aktarılıyor; ancak bu statünün bir yargıya belirleyici ağırlık olarak verildiği ya da karşı kanıtın görmezden gelindiği metinde görülmüyor.",
+   "alternative_explanation": "Savcılığın nitelemesini tırnakla aktarmak kaynak göstermektir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Takvim narko-fuhuş dosyasını açtı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kendi önceki dosya haberine atıf yapıyor; ancak açıkça belirtilmiş bir ön inanç ve kanıtın asimetrik ele alındığı metinde gösterilmiyor.",
+   "alternative_explanation": "Kurum kendi araştırma haberini tanıtıyor olabilir.",
+   "missing_context": [
+    "Kurumun önceki haberinin içeriği ve dayandığı kanıtlar"
+   ]
+  },
+  {
+   "card_id": "illusory-truth-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "41,6 milyar liralık kripto para iddiasının yanı sıra",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "41,6 milyar liralık kripto para iddiası birden çok kurumda tekrarlanıyor; ancak iddianın yanlış ya da desteksiz olduğu bağımsız olarak ortaya konmuyor ve tekrarın kabulü artırdığı gösterilmiyor.",
+   "alternative_explanation": "Kurumlar aynı savcılık bilgisini aktarıyor.",
+   "missing_context": [
+    "İddianın yargısal sonucu",
+    "Okurların maruz kalma geçmişi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki olumlu yargıya bağlandığı görülmüyor.",
+   "alternative_explanation": "Haberler bir adli işlemi aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "fundamental-attribution-error",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kişiyi 'firari' diye niteliyor; ancak gözlenen bir davranışın durumsal etkenler göz ardı edilerek kalıcı bir karaktere bağlandığı metinde açıkça görülmüyor.",
+   "alternative_explanation": "'Firari' hakkında yakalama kararı bulunup yurt dışında olan kişi için kullanılan hukuki-gündelik bir terimdir.",
+   "missing_context": [
+    "Gülibrahimoğlu'nun yurt dışına çıkış koşulları"
+   ]
+  }
+ ]
+}

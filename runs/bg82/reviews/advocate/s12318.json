@@ -1,0 +1,197 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 14:54] Gizli tanık 'para karşılığı yayın' dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı iddianame bir kurumda gizli tanık beyanıyla, diğerinde ceza istemiyle sunuluyor; ancak bu sunum farkına bağlı bir tercih ya da yargı metinde yer almıyor.",
+   "alternative_explanation": "Kurumlar iddianamenin farklı ve haber değeri taşıyan yönlerini öne çıkarmış olabilir; bu bir okur yargısı değil, editoryal seçimdir.",
+   "missing_context": [
+    "Okurların farklı başlıklara göre farklı yargıya vardığını gösteren karşılaştırmalı veri",
+    "Başlık seçiminin gerekçesine dair editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "28 milyonluk transfer: Gizli tanık ne dedi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir tutar ve gizli tanık vurgusu başlığa taşınmış; ancak metin bu çarpıcı ayrıntının bir yargıyı haksız biçimde etkilediğini göstermiyor.",
+   "alternative_explanation": "Tutar iddianamenin somut ve haber değeri yüksek bir unsuru olabilir.",
+   "missing_context": [
+    "Tutarın iddianamedeki yeri ve diğer delillerle ilişkisi",
+    "Okur yargısına etkisine dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Savcılık kaynak olarak anılıyor; ancak metinde bir iddianın yalnızca kaynağın statüsü nedeniyle kabul edildiğini gösteren bir gerekçe yok.",
+   "alternative_explanation": "Savcılığın anılması haberin resmi kaynağını belirtmekten ibarettir.",
+   "missing_context": [
+    "İddianamenin değerlendirilme biçimine dair açık bir gerekçe"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önce gelen bir uyaranın sonraki belirli bir tepkiyi etkilediğini gösteren bir sıra veya kanıt yok.",
+   "alternative_explanation": "Başlıklar yalnızca iddianame haberini aktarıyor.",
+   "missing_context": [
+    "Önceki maruziyet ve sonraki tepkiye dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "illusory-truth-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gizli tanık 'para karşılığı yayın' dedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İddia çok sayıda kurumda tekrarlanıyor; ancak iddianın yanlış olduğu bağımsız olarak kanıtlanmamış ve tekrarın kabulü artırdığına dair kanıt yok.",
+   "alternative_explanation": "Aynı iddianame içeriğinin birçok kurumda yer alması olağan haber dolaşımıdır.",
+   "missing_context": [
+    "İddianın doğruluğuna dair bağımsız bilgi",
+    "Tekrarın kabulü etkilediğini gösteren boylamsal veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini gösteren bir anlatım yok.",
+   "alternative_explanation": "Ceza istemi haberi doğası gereği olumsuz bir olgudur.",
+   "missing_context": [
+    "Sanık savunmalarına ya da lehe unsurlara yer verilip verilmediğine dair bilgi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı, yıllardır faili meçhul kalan cinayete ilişkin dosyayı yeniden incelemeye aldı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye’nin yıllardır aydınlatılmasını beklediği faili meçhul dosyalardan biri olan Çağla Tuğaltay cinayetiyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, savcılığın adı bilinen bir kurbanın dosyasını yeniden incelemeye alma kararını aktarıyor ve onu başka faili meçhul dosyalar arasında anıyor; ancak benzer dosyalara verilen tepkiyle bir karşılaştırma ya da önceliğin haksız biçimde değiştiğine dair kanıt yok.",
+   "alternative_explanation": "Dosyanın yeniden açılması yeni delil ya da teknik olanaklar (DNA analizi) gibi ilgili ölçütlere dayanıyor olabilir.",
+   "missing_context": [
+    "Diğer faili meçhul dosyalara ayrılan kaynaklar",
+    "Dosyanın yeniden açılma gerekçesi"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Sayın Akın Gürlek, 26 yıl önce",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 07:21] Bakan Gürlek duyurdu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar gelişmeyi bakanın makamı ve duyurusu üzerinden veriyor, birinde \"Sayın\" hitabı kullanılıyor; ancak statünün bir iddianın değerlendirilmesinde belirleyici ağırlık taşıdığı gösterilmiyor.",
+   "alternative_explanation": "Bilginin kaynağı bakanın açıklaması olduğundan onun adının anılması olağan kaynak gösterimidir.",
+   "missing_context": [
+    "Bakanın açıklamasıyla çelişen ve göz ardı edilen bir bilgi",
+    "Statünün gerekçe yerine geçtiğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Henüz 14 yaşındayken kendi evinde hayattan koparılan Çağla Tuğaltay’ın",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şişli'deki evinde boğazı kesilerek öldürülmesine",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı girişlerde cinayetin canlı ve duygusal ayrıntıları öne çıkarılıyor; bu ayrıntıların bir yargı ya da seçimi haksız biçimde etkilediği metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Ayrıntılar olayın niteliğini aktarmak için verilmiş olabilir.",
+   "missing_context": [
+    "Canlı ayrıntının bir yargıya bağlandığı açık ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 07:54] 234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 07:21] Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gözaltı olgusu bir başlıkta adli delil sayılarıyla, diğerinde bakanın duyurusuyla çerçeveleniyor; bu sunumun bir tercihe bağlandığı metinde görülmüyor.",
+   "alternative_explanation": "Başlık farkları kurumların farklı ayrıntıları haber değeri yüksek bulmasından kaynaklanabilir.",
+   "missing_context": [
+    "Çerçeve farkına bağlı bir yargı ya da tercih"
+   ]
+  }
+ ]
+}

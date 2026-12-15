@@ -1,0 +1,231 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 15:02] Son dakika: AKP'li Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adil Varlık Yönetim Kurulu Başkan Vekili Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda \"AKP'li Hayati Yazıcı'nın oğlu\", diğerinde şirket unvanıyla anılıyor; ilk etiket kişiyi siyasi bir aile bağı üzerinden tanımlayarak tanımlamanın ötesinde bir çağrışım taşıyor.",
+   "alternative_explanation": "Aile bağı olgusal bir bilgidir ve kişinin kamuoyunca tanınmasını sağlamak için verilmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 14:57] Fon soruşturması AK Parti'nin üst yönetimine uzandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:57] Mustafa Yazıcı ifadeye çağırıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 15:04] AK Parti Grup toplantısına bu yüzden mi katılmadı?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ifadeye çağrılmayı bir başlık soruşturmanın parti yönetimine uzanması, biri yalnızca kişinin çağrılması, biri babanın toplantıya katılmaması üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar olayın farklı gerçek boyutlarını seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununa yönelik soruşturmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası işlemlerine yönelik yürütülen soruşturmada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma bir kurumda \"fon vurgunu\", diğerinde \"sermaye piyasası işlemlerine yönelik soruşturma\" diye anılıyor; \"vurgun\" yağma çağrışımı taşırken diğeri teknik.",
+   "alternative_explanation": "\"Fon vurgunu\" kamuoyunda yerleşik bir dosya adı olabilir.",
+   "missing_context": [
+    "Dosyanın resmi adı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 14:57] Fon soruşturması AK Parti'nin üst yönetimine uzandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında kayyum atanan şirketlerin sayısı artarken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber ifadeye çağrılmadır; kurumlar bunu genişleyen bir soruşturma ve artan kayyum atamaları dizisi içinde konumlandırıyor.",
+   "alternative_explanation": "Bağlam okura soruşturmanın kapsamını anlatmak için verilmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:09] Fon soruşturması: AKP'li Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı — Fon vurgununa yönelik soruşturmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 19:20] Fon soruşturmasında Mustafa Yazıcı ifadeye çağırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun girişinde \"vurgun\" sözcüğü kullanılıyor; başka bir kurum aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Fon vurgunu\" yaygınlaşmış bir dosya adı olarak kullanılıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir soruşturma adımını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

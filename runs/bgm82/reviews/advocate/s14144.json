@@ -1,0 +1,241 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında Bulls Yatırım Yönetim Kurulu Başkanı yeniden gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturmayı kurumlar kendi seslerinde 'fon vurgunu soruşturması', 'fon soruşturması' ve 'sermaye piyasası soruşturması' diye adlandırıyor; 'vurgun' yağma ve haksız kazanç yan anlamı taşırken diğerleri nötr.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda soruşturmanın yerleşik adı olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Savcılığın soruşturmaya verdiği resmi ad"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda yeni gelişme",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında olayı 'fon vurgunu' diye niteliyor; başka bir kurum aynı gözaltını değerlendirme içermeyen 'sermaye piyasası soruşturması' ifadesiyle veriyor.",
+   "alternative_explanation": "Sözcük, soruşturmanın kamuoyundaki yaygın adı olarak benimsenmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya 3. kez gözaltında!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 tutuklama daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: Kemal Akkaya dahil 3 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gelişmeyi bir başlık kişinin tekrarlanan gözaltısıyla, bir başkası tutuklama sayısıyla, bir diğeri toplam gözaltı sayısıyla öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgiye ulaşmış olabilir; vurgu farkı bilgi akışından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; bir başlık 'fon vurgunu' ifadesini iddia işareti olmadan kullanıp adı geçen kişiyle yan yana koyuyor. Ancak başlık dilbilgisel olarak suçu doğrudan bu kişiye yüklemiyor.",
+   "alternative_explanation": "Gözaltı edilgen yapıda veriliyor; 'vurgun' soruşturmanın adı olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Akkaya hakkındaki suçlamanın içeriği"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daha önce iki kez gözaltına alınan Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya, soruşturma kapsamında üçüncü kez",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "soruşturma derinleşerek devam ediyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar gözaltıyı önceki gözaltılar ve süren geniş bir soruşturma süreci içine yerleştiriyor.",
+   "alternative_explanation": "Önceki gözaltılardan söz etmek olayın kendisini anlamak için gerekli arka plan bilgisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sesinde yalnızca iki seçenek sunan bir ifade kullanmıyor.",
+   "alternative_explanation": "Haberler gözaltı olgusunu aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

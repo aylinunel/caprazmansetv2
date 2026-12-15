@@ -1,0 +1,173 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 10:23] Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:22] Asgari ücrette ilk toplantı tarihi belli oldu! İşte milyonların beklediği haber",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı toplantı tarihi bir kurumda 'pazarlık' olarak, diğerinde 'milyonların beklediği haber' olarak sunuluyor; ancak bu farka bağlı bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Kurumlar sürecin farklı yönlerini (müzakere, kamuoyu beklentisi) haber değeri açısından seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının okur yargısını etkilediğine dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "28 bin 75 lira olan asgari ücret değişiyor!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mevcut ücret tutarı başlığa taşınmış; ancak bu belirgin ayrıntının bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Mevcut tutar okura bağlam sağlamak için verilmiş olabilir.",
+   "missing_context": [
+    "Tutarın bir değerlendirmeye bağlandığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu, ilk toplantısını 3 Aralık’ta yapacak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu ilk toplantısını 4 Aralık Cuma günü yapacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar İzleme Komisyonu toplantısı için farklı tarihler veriyor; ancak bu, hatırlanan bir öğenin kaynağının karıştırıldığını gösteren bir anlatım değil ve kaynak uyuşmazlığı belgelenmiyor.",
+   "alternative_explanation": "Tarih farkı güncellenen bir duyurudan ya da yazım hatasından kaynaklanabilir.",
+   "missing_context": [
+    "TBMM'nin resmi duyurusu"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir uyaranın sonraki belirli bir tepkiyi etkilediğini gösteren sıra ve kanıt yok.",
+   "alternative_explanation": "Haberler bir toplantı tarihini duyuruyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonların Beklediği Haber Geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çok sayıda kişinin beklentisi anılıyor; ancak bir inanç ya da tercih bu popülerliğe dayandırılmıyor.",
+   "alternative_explanation": "İfade haberin geniş bir kitleyi ilgilendirdiğini belirtmek için kullanılmış olabilir.",
+   "missing_context": []
+  }
+ ]
+}

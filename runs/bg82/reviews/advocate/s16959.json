@@ -1,0 +1,192 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza! İETT otobüsü ile otomobil çarpıştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık kazayı 'korkutan' diye niteliyor; ancak olumsuz kanıta olumlu kanıta göre orantısız ağırlık verilen bir değerlendirme ya da karar yok.",
+   "alternative_explanation": "Olumsuz ayrıntılara yer vermek olayın niteliğiyle orantılı olabilir; metin olumlu kanıtla karşılaştırmalı bir ağırlıklandırma hatası göstermiyor.",
+   "missing_context": [
+    "Olumsuz ve olumlu kanıtın karşılaştırmalı ağırlıklandırıldığını gösteren veri",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi haksız biçimde etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da İETT otobüsü ile servis aracı çarpıştı! Çok sayıda yaralı var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı 7 yaralılı kaza bir başlıkta 'çok sayıda yaralı', diğerinde sayıyla veriliyor; bu bir sunum farkı, ancak çarpıcılığın bir yargı ya da tahmini belirlediği gösterilmiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kolay hatırlanan örneklerin bir tahmin ya da genellemeye gerekçe yapıldığı bir ifade yok.",
+   "alternative_explanation": "Akılda kalan örneklere değinmek tek başına bir tahmin hatası göstermez; metin kolay hatırlanmanın bir tahmine gerekçe yapıldığını göstermiyor.",
+   "missing_context": [
+    "Kolay hatırlanan örneklerin bir tahmine gerekçe yapıldığına dair ifade",
+    "Sıklık ya da karşılaştırma verisi"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı — İstanbul Mecidiyeköy'de otomobil ile özel halk otobüsünün çarpışması sonucu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurumun başlığında 'İETT otobüsü', spotunda 'özel halk otobüsü' deniyor; bu bir tutarsızlık olabilir, ancak hatırlanan bir bilginin kaynağının yanlış atfedildiğine dair açık bir kayıt yok.",
+   "alternative_explanation": "Kurumların bilgiyi farklı kaynaklara atfetmesi olağan haberciliktir; metinde açık bir kaynak karışıklığı ya da düzeltmesi yok.",
+   "missing_context": [
+    "Hatırlanan bir bilginin atfedilen kaynağı ve bununla çelişen kayıt",
+    "Yanlış atfın bir iddiayı belirlediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kimsenin iç durumunun başkalarınca algılandığına inandığına dair bir ifade yok.",
+   "alternative_explanation": "Metinde kimsenin iç durumunun başkalarınca anlaşıldığına inandığına dair bir ifade yok.",
+   "missing_context": [
+    "Bir kişinin iç durumunun başkalarınca algılanabildiğine inandığına dair ifade"
+   ]
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir davranışa bağlı ödül ya da ceza anlatılmıyor.",
+   "alternative_explanation": "Metinde bir davranışa bağlı ödül ya da ceza ve bunun davranışa etkisi anlatılmıyor.",
+   "missing_context": [
+    "Belirli bir davranışa bağlı ödül/ceza",
+    "Teşvikin davranışı değiştirdiğine dair karşılaştırmalı veri"
+   ]
+  }
+ ]
+}

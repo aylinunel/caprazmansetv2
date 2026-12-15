@@ -1,0 +1,169 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemideki 10 kişinin kurtarılmayı beklediği anlar kamerada!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık görüntülü ve çarpıcı bir anı öne çıkarıyor; ancak bu çarpıcılığın bir yargıya ya da karara bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Görüntü bulunması haberin olağan bir unsuru olarak öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı durum bir kurumda 'mahsur kaldı', bir başkasında 'hayati tehlikesi yok' çerçevesiyle veriliyor; olgu aynı, vurgu kayıp/güvence yönünde farklı. Bu çerçeveye bağlı bir yargı metinde yer almıyor.",
+   "alternative_explanation": "İki başlık durumun iki gerçek yönünü (gemiden çıkamama ve sağlık durumunun iyi olması) aktarıyor; bu bir çerçeve hatası olmayabilir.",
+   "missing_context": [
+    "Okurların farklı başlıklara göre riski farklı algıladığına dair veri"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hava şartları kurtarmaya elverişli değil. Yarın öğlene doğru havanın normalleşmesiyle mürettebat kurtulacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Vali kurtarma çalışmasına ara verme kararını açıklıyor; ancak tanımlanabilir kişilere yönelik tepkinin karşılaştırılabilir bir gruba yönelik tepkiyle kıyaslandığı bir kanıt yok.",
+   "alternative_explanation": "Kurtarma kararı hava koşullarına dayandırılıyor.",
+   "missing_context": [
+    "Benzer durumlarda kaynak tahsisine dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini belgelemiyor; olumlu sağlık bilgisi de haberlerde yer alıyor.",
+   "alternative_explanation": "Kurtarma haberi doğası gereği risk içerir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaya oturan gemide zamanla yarış!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık aciliyet duygusu yaratan bir dil kullanıyor; ancak belirtilen bir duygunun belirli bir risk ya da fayda tahminine bağlandığı metinde yok.",
+   "alternative_explanation": "Kurtarma haberlerinde aciliyet vurgusu olağan bir üsluptur.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

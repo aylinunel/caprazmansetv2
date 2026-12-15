@@ -1,0 +1,173 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 10:12] 60 KPSS puanıyla kamuya girme fırsatı: İçişleri Bakanlığı 1170 personel alacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 04:56] 1170 sözleşmeli personel için İçişleri Bakanlığı sözlü sınav düzenleyecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ilan bir kurumda 'fırsat', diğerinde sözlü sınav yöntemiyle sunuluyor; ancak bu farka bağlanan bir okur tercihi ya da yargısı metinde yok.",
+   "alternative_explanation": "Kurumlar ilanın okurları için en ilgili bulduğu yönünü seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının başvuru kararlarını etkilediğine dair veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı’ndan dev personel alımı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Alım 'dev' sıfatıyla öne çıkarılıyor; ancak bu vurgunun bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Sıfat başlığı dikkat çekici kılmak için kullanılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "60 KPSS puanıyla kamuya girme fırsatı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlan olumlu bir fırsat olarak sunuluyor; ancak bir olasılık tahmini ve buna karşıt bir taban oranı metinde yer almıyor.",
+   "alternative_explanation": "'Fırsat' ilanın içeriğini okura duyurmanın olağan bir yolu olabilir.",
+   "missing_context": [
+    "Başvuru sayısı ve kontenjan oranına dair veri"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonraki bir yargının önceki bir değere bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir ilanı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "başvuruların 1-11 Aralık 2026 tarihleri arasında e-Devlet üzerinden alınacağı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "başvurular 7-11 Aralık tarihleri arasında e-Devlet üzerinden gerçekleştirilecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar farklı başvuru tarihleri veriyor; ancak bu, hatırlanan bir öğenin kaynağının karıştırıldığını gösteren bir anlatım değil ve kaynak uyuşmazlığı belgelenmiyor.",
+   "alternative_explanation": "Fark bir yazım hatasından kaynaklanabilir.",
+   "missing_context": [
+    "Resmi Gazete ilanının metni"
+   ]
+  }
+ ]
+}

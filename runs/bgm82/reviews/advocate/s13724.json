@@ -1,0 +1,321 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump çağrı yapmıştı: Nvidia, Jensen Huang’ı yeniden CEO olarak atadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia Yönetim Kurulu, soruşturma sürerken Jensen Huang'ı yeniden CEO'luğa getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "'Çin casusu' ile ilişkisi ortaya çıktıktan sonra istifa etmişti; Nvidia, Jensen Huang'ı yeniden CEO olarak atadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı yeniden atama olgusu başlıklarda farklı boyutlarıyla öne çıkarılıyor: bir başlık Trump'ın çağrısını, biri hisse artışını, biri süren soruşturmayı, biri 'Çin casusu' ilişkisini başa koyuyor.",
+   "alternative_explanation": "Kurumlar olayın farklı anlarını ya da farklı ajans metinlerini kullanmış olabilir; hisse artışı gibi bazı bilgiler sonradan ortaya çıkmış olabilir.",
+   "missing_context": [
+    "Kurumların kullandığı ajans ve kaynak metinleri",
+    "Başlıkların yayınlandığı andaki mevcut bilgi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk skandalı unutuldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia'da \"casusluk iddiası\" sonrası sürpriz geri dönüş",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Alice Huang ile yasak aşk yaşadığı ortaya çıkınca",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "evlilik dışı ilişkisiyle ilgili tartışmaların ardından",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu kurumların kendi sesinde farklı sözcüklerle adlandırılıyor: 'casusluk skandalı' ile 'casusluk iddiası', 'yasak aşk' ile 'evlilik dışı ilişki'. Sözcükler kesinlik ve ahlaki yan anlam bakımından ayrışıyor.",
+   "alternative_explanation": "Bazı ifadeler kaynak ajans metninden aktarılmış olabilir; 'skandal' sözcüğü kamuoyunda yerleşmiş bir adlandırmayı yansıtıyor olabilir.",
+   "missing_context": [
+    "Kurumların aktardığı özgün ajans metinleri",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk skandalı unutuldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Nvidia'da sürpriz karar!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "12 gün sonra gelen karar hisseleri uçurdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Jensen Huang yeniden Nvidia CEO'su oldu — Nvidia, Jensen Huang'ın derhal geçerli olmak üzere",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'skandal', 'sürpriz karar!' ve 'uçurdu' gibi değer yüklü sözcükler kullanıyor; başka bir kurum aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Sürpriz' nitelemesi yönetim kurulunun önceki tutumunu değiştirmesini betimliyor olabilir; 'uçurdu' yüzde 30'luk artışın günlük dildeki karşılığı olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Sözcüklerin bir kaynağa atfedilip atfedilmediği"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "NVIDIA'da Jensen Huang yeniden CEO oldu! 12 gün sonra gelen karar hisseleri uçurdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Jensen Huang yeniden Nvidia CEO'su: Şirketin hisseleri yüzde 30 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hisse artışı başlıkta yer alıyor ancak atama olayı da başlığın içinde ve artış bir öngörü değil, gerçekleşmiş olarak aktarılıyor.",
+   "alternative_explanation": "Gerçekleşmiş bir piyasa tepkisi haberin parçası olarak verilmiş.",
+   "missing_context": [
+    "Hisse artışının yayın anında gerçekleşmiş olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Öte yandan ABD'de casusluk iddialarıyla gündeme gelen Alice Huang'ın Çinli istihbarat yetkilisiyle iletişim kurduğu öne sürüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Jensen Huang yeniden Nvidia CEO'su oldu — Nvidia, Jensen Huang'ın derhal geçerli olmak üzere",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurumun başlığındaki 'casusluk skandalı unutuldu' etiketi ile spotta seçilen casusluk ayrıntısı aynı olumsuz yöne işaret ediyor; başka bir kurum aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Spot ayrıntısı olayın arka planını aktarmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Haberin tam metni",
+    "Spottaki iddianın kaynağı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yabancı bir istihbarat faaliyetinin hedefi olduğu iddialarına ilişkin başlatılan soruşturma devam ederken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "'Çin casusu' ile ilişkisi ortaya çıktıktan sonra istifa etmişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Alice Huang ile yasak aşk yaşadığı ortaya çıkınca",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken bir başlık ilişkiyi 'ortaya çıktıktan sonra' diyerek kesinleşmiş gibi sunuyor; ancak 'Çin casusu' ifadesi tırnak içinde verildiği için bir atıf işareti sayılabilir.",
+   "alternative_explanation": "Tırnak işareti iddianın kuruma ait olmadığını belirtiyor olabilir; ilişkinin varlığı tartışmasız kabul edilmiş olabilir.",
+   "missing_context": [
+    "Soruşturmanın konusu ve durumu",
+    "Başlıktaki tırnağın kime atıf yaptığı"
+   ]
+  }
+ ]
+}

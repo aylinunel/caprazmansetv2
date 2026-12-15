@@ -1,0 +1,257 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlk toplantı tarihi belli oldu: Terörsüz Türkiye'de yeni safha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "‘Süreç’ kapsamında TBMM’de kurulması beklenen İzleme Komisyonu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı siyasi süreç bir kurumda 'Terörsüz Türkiye', diğerinde tırnak içinde 'Süreç' olarak adlandırılıyor; ancak bunlar bir aktöre değil sürece verilen adlar.",
+   "alternative_explanation": "Adlandırma farkı kurumların sürecin resmi adını benimseyip benimsememesinden kaynaklanabilir.",
+   "missing_context": [
+    "Sürecin resmi adı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde yeni gelişme!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "‘Süreç’ kapsamında TBMM’de kurulması beklenen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret pazarlığı başlıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret maratonu başlıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç kurumların kendi sesinde 'Terörsüz Türkiye süreci' ve tırnaklı 'Süreç' olarak anılıyor; biri hükümetin olumlu adlandırmasını benimsiyor, diğeri mesafe koyuyor. Asgari ücret görüşmeleri de 'pazarlık' ve 'maraton' gibi farklı sözcüklerle veriliyor.",
+   "alternative_explanation": "Farklar kurumların yerleşik yazım tercihlerini yansıtabilir.",
+   "missing_context": [
+    "Kurumların bu süreci diğer haberlerde nasıl adlandırdığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:50] 28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 10:23] Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 10:35] SON DAKİKA: Milyonlarca kişi merakla bekliyordu: Asgari ücrette ilk toplantı tarihi belli oldu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı toplantı tarihini veren kurumlar başlıkta farklı boyutları öne çıkarıyor: mevcut ücret ve zam, işçi-işveren pazarlığı, kamuoyu beklentisi.",
+   "alternative_explanation": "Kurumlar okur kitlelerinin ilgisine göre farklı yönleri seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret maratonu başlıyor: İlk toplantı 9 Aralık'ta",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılı asgari ücret maratonunda beklenen ilk adım resmen atıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Asgari ücret görüşmeleri 'maraton' metaforuyla anlatılıyor; metafor uzun ve yıpratıcı bir yarış çağrışımı taşıyor.",
+   "alternative_explanation": "'Asgari ücret maratonu' Türk basınında kalıplaşmış bir deyim olabilir ve belirli roller atamayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlk toplantı tarihi belli oldu: Terörsüz Türkiye'de yeni safha",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Dayanışma ve Toplumsal Bütünleşmenin Güçlendirilmesine Dair Kanun kapsamında kurulan İzleme Komisyonu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar toplantı tarihini daha geniş bir siyasi sürecin ('Terörsüz Türkiye') ya da bir yasal düzenlemenin aşaması olarak konumlandırıyor.",
+   "alternative_explanation": "Bağlam, komisyonun neden kurulduğunu açıklamak için zorunlu olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı tarihi belli oldu! İşte milyonların beklediği haber",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 10:23] Asgari ücrette ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumun kendi sesindeki 'milyonların beklediği haber' ifadesi bir takvim duyurusunu olgunun ötesinde müjde havasıyla sunuyor; başka kurum aynı olguyu bu ifade olmadan veriyor.",
+   "alternative_explanation": "Asgari ücretin geniş bir kesimi ilgilendirmesi bu vurguyu olgusal olarak gerekçelendirebilir.",
+   "missing_context": []
+  }
+ ]
+}
