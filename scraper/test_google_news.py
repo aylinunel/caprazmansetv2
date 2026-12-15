@@ -76,6 +76,25 @@ class GoogleNewsTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn(PAGE, hits)
         self.assertEqual(status['skipped_robots'], 1)
 
+    async def test_cards_without_article_tags_are_read_from_their_time(self):
+        global LISTING
+        listing, LISTING = LISTING, '''<html><body><main><c-wiz>
+<div><a href="./read/AAA"><img></a><div><a href="./read/AAA">Birinci haber</a></div>
+  <div><time datetime="2026-09-02T08:00:00Z">dün</time></div></div>
+<div><a href="./read/BBB">İkinci haber</a><span><time datetime="2026-09-03T08:00:00Z">bugün</time></span></div>
+<div><a href="./read/CCC"><img></a><time datetime="2026-09-04T08:00:00Z">bugün</time></div>
+</c-wiz></main></body></html>'''.encode()
+        try:
+            rows, status, _ = await self.run_source(FORBIDDEN)
+        finally:
+            LISTING = listing
+        # The third card's link has no title: the nearest titled links around its time belong to two
+        # other stories, so it is skipped rather than given one of their headlines.
+        self.assertEqual(sorted((r['url'], r['title'], r['published_at']) for r in rows),
+                         [(f'{GOOGLE}/read/AAA', 'Birinci haber', '2026-09-02T08:00:00+00:00'),
+                          (f'{GOOGLE}/read/BBB', 'İkinci haber', '2026-09-03T08:00:00+00:00')])
+        self.assertEqual(status['google_news_candidates'], 2)
+
     async def test_empty_publication_page_reports_its_shape(self):
         global LISTING
         listing, LISTING = LISTING, b'<html><script>AF_initDataCallback({})</script></html>'
