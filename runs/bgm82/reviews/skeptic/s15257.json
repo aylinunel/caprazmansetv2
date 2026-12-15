@@ -1,0 +1,220 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la bir araya geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la İstanbul’da görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi \"Başkan Erdoğan\", \"Cumhurbaşkanı Erdoğan\" ve yalnızca \"Erdoğan\" olarak anılıyor; ancak bu sıfatlar resmi unvan ya da adın varyantları ve tanımlamanın ötesinde açık bir değerlendirme taşıdığı gösterilemiyor.",
+   "alternative_explanation": "\"Başkan\" kısaltması bazı kurumların sabit üslubu; unvansız kullanım da yaygın gazetecilik pratiği. Bunlar eşit derecede nötr tanımlayıcılar sayılabilir.",
+   "missing_context": [
+    "\"Başkan\" unvanının bu kurumların üslup kılavuzundaki yeri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görüşmede Sabah Erdoğan'ın Ege mesajını, Habertürk görüşmenin bitişini başlığa taşıyor.",
+   "alternative_explanation": "Fark, görüşme sonrası açıklamanın ne zaman bilindiğine ve haberin gelişen anlarına bağlı olabilir; Habertürk girişinde aynı mesajı veriyor, yani aynı olgunun farklı boyutu değil, farklı aşaması öne çıkıyor olabilir.",
+   "missing_context": [
+    "Başlıkların yayımlandığı anda Ege mesajının kamuoyuna açıklanıp açıklanmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanını İstanbul'da ağırlayacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, yarın Yunanistan Cumhurbaşkanı Tasulas ile görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı buluşma için Mynet \"ağırlayacak\", diğerleri \"görüşecek\" sözcüğünü kullanıyor.",
+   "alternative_explanation": "\"Ağırlamak\" ev sahipliği olgusunu betimliyor; fark çağrışımdan çok üslup düzeyinde kalabilir.",
+   "missing_context": [
+    "\"Ağırlamak\" ile \"görüşmek\" arasındaki çağrışım farkının okurca algılanıp algılanmadığı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "en son Türkiye-Libya'nın Akdeniz için vardığı mutabakatın da ele alınacağı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "TGRT görüşmeyi Türkiye-Libya Akdeniz mutabakatı gibi daha geniş bir politika süreci bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bu bilgi bir beklenti olarak sunuluyor ve kaynağı belirtilmiyor; tematik bağlamdan çok gündem tahmini olabilir.",
+   "missing_context": [
+    "Mutabakatın görüşmede gerçekten ele alınıp alınmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ege ve Doğu Akdeniz mesajı: İstikrar ve refah havzası olmalı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesinde yalnızca iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir diplomatik görüşmeyi aktarıyor; ikilik kurulmuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'a gelen Yunanistan Cumhurbaşkanı soluğu orada aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumun kendi sesiyle kurduğu açık bir nedensel ifade (\"yüzünden\", \"sonucunda\" vb.) bulunmuyor.",
+   "alternative_explanation": "Haberler zaman sırasıyla olayları aktarıyor; nedensellik iddiası yok.",
+   "missing_context": []
+  }
+ ]
+}

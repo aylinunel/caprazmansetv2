@@ -1,0 +1,201 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 11:40] Pakistan Suudi Arabistan'a asker konuşlandırdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı gelişmeyi Türkiye sorusuyla ya da yalın biçimde veriyor; metin bu sunum farkına bağlı bir tercih veya yargı göstermiyor.",
+   "alternative_explanation": "Türkiye'nin anlaşmanın tarafı olması, Türk okuru için haber değerini artıran meşru bir bağlamdır.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisi yok.",
+    "Eşdeğer seçeneklerin karşılaştırıldığı bir durum yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Türkiye'nin olası katılımı başlıkta öne çıkarılıyor; ancak bu belirgin unsurun bir yargıyı haksız etkilediği metinde gösterilmiyor.",
+   "alternative_explanation": "Türkiye anlaşmanın tarafı olduğu için soru, okura yakınlık açısından meşru bir haber açısıdır.",
+   "missing_context": [
+    "Türkiye'nin asker gönderme planı olup olmadığına dair bilgi yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin de taraf olduğu ittifakın askeri yükümlülükleri ve bölgedeki rolü yeniden gündemde.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin Türkiye'nin ittifakın tarafı olduğunu belirtiyor; ancak grup üyeliğine bağlı farklı güvenilirlik, suçlama ya da yarar atfı gösterilmiyor.",
+   "alternative_explanation": "Türkiye'ye vurgu, okur kitlesine yakınlık ilkesiyle açıklanabilir; bir taraf kayırması belgelenmiyor.",
+   "missing_context": [
+    "Farklı grupların kıyaslandığı bir yargı yok."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan, Husilerin saldırılarının ardından Suudi Arabistan’ın savunmasını güçlendirmek amacıyla ülkeye asker konuşlandırdı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Husi saldırıları gerekçe olarak aktarılıyor; ancak bu, hatırlanabilirlik ya da canlılık temelli bir tahmin gerekçesi olarak kullanılmıyor.",
+   "alternative_explanation": "Saldırılar, açıklanan resmi gerekçe ya da ajans aktarımıdır; bir sıklık veya risk tahmini yapılmıyor.",
+   "missing_context": [
+    "Saldırıların kapsamı ve sıklığı belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşması toplantısının ardından: Pakistan, Suudi Arabistan'a asker gönderdiğini duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir toplantıyı ve ardından gelen sevkiyatı sırasıyla veriyor; ancak bu bir maruziyet-yanıt (priming) ilişkisi değil, kurumsal karar süreci.",
+   "alternative_explanation": "Toplantı ile sevkiyat arasındaki ilişki bilinçli bir anlaşma uygulamasıdır.",
+   "missing_context": [
+    "Karşılaştırmalı ya da tekrarlanan gözlem yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan, Husilerin saldırılarının ardından Suudi Arabistan’ın savunmasını güçlendirmek amacıyla ülkeye asker konuşlandırdı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Savaş ve saldırı bağlamı var, ancak olumsuz kanıta orantısız ağırlık verildiğini belgeleyen bir ifade yok.",
+   "alternative_explanation": "Askeri sevkiyat haberinde güvenlik tehditlerinin anılması olayla orantılıdır.",
+   "missing_context": []
+  }
+ ]
+}

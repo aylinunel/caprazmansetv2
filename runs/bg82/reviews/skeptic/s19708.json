@@ -1,0 +1,128 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı açıkladı: Kırmızı bültenle aranan suç örgütü üyesi Özdemir Davran Türkiye'ye iade edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar Bakanlık açıklamasını kaynak gösteriyor; ancak resmi açıklamanın aktarılması, statüye haksız belirleyici ağırlık verildiğini veya karşıt kanıtın göz ardı edildiğini göstermiyor.",
+   "alternative_explanation": "İade işlemleri hakkında birincil kaynak Bakanlıktır; ona dayanmak uygun bir kaynak kullanımıdır.",
+   "missing_context": [
+    "Bakanlık açıklamasıyla çelişen bir kaynak",
+    "Davran'ın avukatı veya Sırp makamlarının açıklaması"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı iadeyi farklı ifadelerle veriyor; ancak bir karar vericinin tercihinin bu farka bağlandığı metinde yok.",
+   "alternative_explanation": "Ifade farkları editoryal üsluptan kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "17 yakalama emri, bir kırmızı bülten!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yakalama emri sayısı öne çıkarılıyor; ancak bunun bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Yakalama emri sayısı resmi açıklamadaki olgusal bir bilgidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıtın olumluya göre orantısız ağırlıklandırıldığı bir değerlendirme belgelenmiyor.",
+   "alternative_explanation": "Suç kaydının aktarılması olayın olgusal içeriğidir.",
+   "missing_context": []
+  }
+ ]
+}

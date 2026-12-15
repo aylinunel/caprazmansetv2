@@ -1,0 +1,198 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özcan Deniz ve Deniz Çakır da listede! 35 ünlü isim hakkında gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ünlü isimler başlıklarda öne çıkarılıyor; ancak bu belirginliğin bir yargıyı ya da sıklık tahminini haksız biçimde belirlediğine dair açık bir ifade yok.",
+   "alternative_explanation": "Kamuoyunca tanınan kişilerin adını başlığa taşımak haber değeri açısından olağan bir seçimdir.",
+   "missing_context": [
+    "Ünlü olmayan şüphelilerin haberde nasıl yer aldığına dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik zehir operasyonu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Zehir\" gibi duygu yüklü sözcük var; fakat belirtilmiş bir duygunun bir risk/fayda tahminine ya da karara bağlandığı görülmüyor.",
+   "alternative_explanation": "Duygusal sözcük kurumun üslubunu yansıtıyor; bir karar vericinin yargısını değil.",
+   "missing_context": [
+    "Duygunun kanıtın yerine geçtiğini gösteren açıklama"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik zehir operasyonu: Özcan Deniz dahil 35 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Özcan Deniz ve Deniz Çakır'ın da bulunduğu 19 kişi gözaltında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı operasyonu farklı sözcük ve sayılarla sunuyor; ancak sunumların eşdeğer olduğu ve bir tercihin bu farka bağlandığı metinde kurulmuyor.",
+   "alternative_explanation": "Sayı farkları (35 karar / 19-20 gözaltı) haberin farklı anlarındaki bilgiyi yansıtıyor olabilir.",
+   "missing_context": [
+    "Okur yargılarının farklı çerçevelere göre değiştiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "aralarında sanatçı Özcan Deniz, yönetmen Cem Karcı, organizatör Erdal Bozkuş, oyuncu Deniz Çakır",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişilerin meslekleri anılıyor; bir alandaki olumlu izlenimin başka bir alandaki olumlu yargıya bağlandığı görülmüyor.",
+   "alternative_explanation": "Meslek bilgisi kimlik tanımlamasıdır.",
+   "missing_context": [
+    "Ünlülük nedeniyle şüphelilere farklı yargı uygulandığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Üç isim de ifadelerinde uyuşturucu madde kullanmadıklarını söyleyerek suçlamaları reddetti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Suçlamalar ve inkârlar farklı haberlerde yer alıyor; ancak olumsuz kanıta orantısız ağırlık verildiğini belgeleyen bir karşılaştırma yok.",
+   "alternative_explanation": "Gözaltı haberlerinde inkârın bulunmaması, ifadelerin o anda henüz açıklanmamış olmasından kaynaklanabilir.",
+   "missing_context": [
+    "Aynı kurumların inkârları sonradan haberleştirip haberleştirmediği"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yeni operasyon dalgası!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki operasyonlara gönderme var; ancak kolay hatırlanan örneklerin bir tahmin ya da genelleme gerekçesi olarak kullanıldığı açık değil.",
+   "alternative_explanation": "\"Yeni dalga\" ifadesi soruşturmanın süregelen bir dosya olduğunu bildiriyor olabilir.",
+   "missing_context": [
+    "Önceki operasyon dalgalarının sayısı ve sonuçları"
+   ]
+  }
+ ]
+}

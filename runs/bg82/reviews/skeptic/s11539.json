@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşulan Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu farklı vurgu ve sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma bağlı bir tercih ya da yargı kaydetmiyor. Bir kurum istifa gerekçesini, diğeri olası parti geçişini öne alıyor; bu farka bağlı bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Başlık farkları yayın saati, sonradan güncellenen bilgi, alan kısıtı ve kurumun yazım üslubuyla açıklanabilir; bir karar vericinin çerçeveye göre yargı değiştirdiği gözlenmiyor.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını değiştirdiğini gösteren karşılaştırmalı veri",
+    "Kurumların başlık seçimine ilişkin editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Üç gündür ulaşılamıyordu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor. Sözcü'nün 'Üç gündür ulaşılamıyordu' ayrıntısı öne çıkıyor; bunun bir yargıya gerekçe yapıldığı görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaahmetoğlu'nun AKP'ye geçeceği iddia edildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki belirli bir uyarıcıya maruz kalma ile sonraki belirli bir tepki arasında sıralı ve gözlenmiş bir bağ kurulmuyor.",
+   "alternative_explanation": "Başlıklardaki ifadeler olayın kendisini aktarıyor; okur tepkisine ilişkin bir gözlem içermiyor.",
+   "missing_context": [
+    "Okurların önceki maruziyete bağlı tepkisini gösteren karşılaştırmalı ya da tekrarlı gözlem"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Parti içi tartışmaların bedelini Beyoğlulu komşularımızın ödemesine asla razı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, grup üyeliğine bağlı farklı bir güvenilirlik, suçlama ya da fayda kararı kurmuyor; ortak sözcük kullanımı tek başına yeterli değil. Alıntılanan söz Karaahmetoğlu'na ait; kurumların kendi sesinde grup üyeliğine dayalı bir yargı yok.",
+   "alternative_explanation": "Grup adları olayın taraflarını tanımlamak için kullanılıyor; karşılaştırılabilir vakalara farklı standart uygulandığı gösterilmiyor.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda farklı grupların nasıl aktarıldığını gösteren veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iç kavgalara tükettiren bu bölünmüşlüğün",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ayrıntılar başlıklarda yer alıyor; ancak karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi etkilediğini gösteren bir kayıt yok. Olumsuz ifade istifa edenin açıklamasından alıntı.",
+   "alternative_explanation": "Olumsuz içerik olayın doğasından (kaza, ceza istemi, yangın vb.) kaynaklanıyor; orantılı bir haber aktarımı olabilir.",
+   "missing_context": [
+    "Aynı kurumların karşılaştırılabilir olumlu gelişmeleri nasıl verdiğine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşuluyordu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir inanç ya da tercihin, yaygınlığı ya da başkalarınca benimsenmesi gerekçesiyle savunulduğu bir ifade bulunmuyor. 'Konuşuluyordu' ifadesi bir söylentiyi aktarıyor, bir tercihin gerekçesi olarak popülerliği kullanmıyor.",
+   "alternative_explanation": "Kalabalıklara yapılan göndermeler konunun kaç kişiyi ilgilendirdiğini aktarıyor; bir tercihin gerekçesi olarak sunulmuyor.",
+   "missing_context": [
+    "Popülerliğin bir kararın belirleyici gerekçesi olarak kullanıldığını gösteren ifade ya da davranış"
+   ]
+  }
+ ]
+}

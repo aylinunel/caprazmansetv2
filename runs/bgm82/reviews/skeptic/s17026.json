@@ -1,0 +1,256 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Düzenlenen yeni operasyonda 9 şüpheli yakalanırken 2 şüphelinin yurt dışında olduğu tespit edildi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete yurt dışındaki iki kişiyi kendi sesiyle 'firari' olarak anarken Türkiye Gazetesi aynı olguyu 'yurt dışında olduğu tespit edildi' diye veriyor; 'firari' kaçma yan anlamı taşıyor.",
+   "alternative_explanation": "Hakkında gözaltı kararı olup yakalanamayan kişiler için 'firari' hukuki dilde de kullanılabilir; fark sınırlı olabilir.",
+   "missing_context": [
+    "İki kişinin yurt dışına ne zaman çıktığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 13 gözaltı daha",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı operasyonu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: yakalanan sayısı ve aranan kişiler, gözaltı kararı sayısı, toplam gözaltı.",
+   "alternative_explanation": "Farklar aynı açıklamadaki farklı rakamların seçilmesinden kaynaklanıyor; değerlendirici yük düşük.",
+   "missing_context": [
+    "13 rakamının kaynağı netleşmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında sıcak gelişme: Çok sayıda kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 08:47] Sarıgül soruşturmasında 9 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit 'sıcak gelişme' diyor; Karar aynı olguyu nötr veriyor. Ancak 'sıcak gelişme' olayı olumlu ya da olumsuz göstermekten çok aciliyet kalıbıdır.",
+   "alternative_explanation": "İfade, son dakika haberlerinde yaygın bir kalıptır; değerlendirme yükü sınırlı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni dalga operasyon! 9 şüpheli yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "'Dalga' bir metafor; ancak Türk asayiş haberciliğinde kalıplaşmış bir deyimdir ve düşman ya da savunma gibi roller atamıyor.",
+   "alternative_explanation": "'Yeni dalga operasyon' soruşturmanın aşamalarını anlatan yerleşik bir ifadedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Düzenlenen yeni operasyonda 9 şüpheli yakalanırken 2 şüphelinin yurt dışında olduğu tespit edildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Yurt dışındaki iki kişi 'firari', 'şüpheli' ve 'aranan kişi' olarak farklı biçimlerde anılıyor; 'firari' bir yargı taşıyor olabilir ama hukuki bir statü de olabilir.",
+   "alternative_explanation": "'Firari' gözaltı kararı bulunan ve yakalanamayan kişi için teknik olarak doğru bir tanım olabilir.",
+   "missing_context": [
+    "Kişilerin hukuki statüsü (yakalama kararı vb.) belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaynağı belirsiz para aklandığı iddialarına ilişkin soruşturma kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni dalga operasyon! 9 şüpheli yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor, sorumluluk belirlenmemiş; ancak başlıklar suçu adlandırılmış bir aktöre etken yapıyla yüklemiyor, soruşturmanın adını ve gözaltıları aktarıyor.",
+   "alternative_explanation": "'Sarıgül soruşturması' kamuoyunda yerleşik bir addır; bazı kurumlar 'iddia' ifadesi de kullanıyor.",
+   "missing_context": []
+  }
+ ]
+}

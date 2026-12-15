@@ -1,0 +1,177 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı operasyonu gözaltı sayısı ya da gözaltı kararı sayısı üzerinden veriyor; ancak metin bu sunum farkına bağlı bir tercih veya yargı göstermiyor.",
+   "alternative_explanation": "Sayı farkları kurumların aynı açıklamanın farklı rakamlarını (karar verilen ve yakalanan) seçmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Başsavcılığın resmi açıklaması metinde tam yer almıyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Milli Gazete 'firari' ifadesini öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız etkilediği metinde gösterilmiyor.",
+   "alternative_explanation": "Yurt dışındaki şüpheliler, operasyonun sonucu açısından haber değeri taşıyan bir bilgidir.",
+   "missing_context": [
+    "Okur ya da kurum yargısına dair gözlem yok."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 13 gözaltı daha",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Farklı kurumlar 9, 11 ve 13 gibi farklı rakamlar veriyor; ancak sonraki bir yargının önceki bir değere bağlandığı ya da revizyona direnildiği açıkça görülmüyor.",
+   "alternative_explanation": "Rakam farkları gözaltı kararı, yakalanan ve toplam kişi sayılarının farklı tanımlarından ya da farklı kaynaklardan kaynaklanabilir.",
+   "missing_context": [
+    "13 rakamının kaynağı belirtilmiyor.",
+    "Haberlerin güncellenip güncellenmediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında sıcak gelişme: Çok sayıda kişi gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gözaltı haberi olumsuz içeriklidir; ancak olumlu ve karşılaştırılabilir kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Bir ceza soruşturması haberinde olumsuz içerik olayın doğasıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaynağı belirsiz para aklandığı iddialarına ilişkin soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir önceki kanı ve kanıtın buna göre asimetrik işlendiği bir akıl yürütme yok; bazı kurumlar 'iddia' ifadesiyle temkinli dil kullanıyor.",
+   "alternative_explanation": "Haberler savcılık işlemini aktarıyor; bir sonuç ya da hüküm kurulmuyor.",
+   "missing_context": [
+    "Şüphelilerin savunmaları metinde yok."
+   ]
+  }
+ ]
+}

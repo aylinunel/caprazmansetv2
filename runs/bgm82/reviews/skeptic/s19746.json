@@ -1,0 +1,223 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hikayesiyle yürek burkmuştu…",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 01:51] Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'milyonları ağlatan', 'yürek burkmuştu' gibi duygusal ve değerlendirici ifadeler kullanırken başka bir kurum aynı ölümü bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Hikâyenin kamuoyundaki duygusal karşılığı gerçek olabilir; magazin/yaşam haberlerinde bu dil türün yerleşik bir özelliğidir.",
+   "missing_context": [
+    "Görüntülerin gerçek erişim ve tepki verileri"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumların haberleri bu ölümün tekrarlayan veya yapısal bir sorunun parçası olduğunu göstermiyor.",
+   "alternative_explanation": "Tek bir hayvanın ölümü yapısal bir meseleye bağlanmadan haberleştirilebilir.",
+   "missing_context": [
+    "Hayvanat bahçesindeki benzer ölümlere dair veri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Annesi yapayalnız bırakmış",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Annesinin doğumunun ardından bakımını üstlenmediği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Annesinin reddettiği",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Annenin davranışı bir kurumda 'yapayalnız bırakmış', bir diğerinde 'bakımını üstlenmediği' diye anlatılıyor; ilki suçlayıcı ve duygusal, ikincisi betimleyici bir çağrışım taşıyor.",
+   "alternative_explanation": "Hayvan davranışı için 'terk' ve 'red' ifadeleri ajans metinlerindeki kalıplardan gelebilir; fark bilinçli bir tercih olmayabilir.",
+   "missing_context": [
+    "Ajans kaynak metinlerinin özgün ifadesi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sosyal medya fenomeni maymun Punch öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm bir başlıkta ölüm nedeni, bir başkasında kamuoyunun duygusal tepkisi, bir diğerinde sosyal medya ünü üzerinden öne çıkarılıyor.",
+   "alternative_explanation": "Başlık farkları arama motoru trafiği hedefleme ve yayın saatine göre değişen bilgi düzeyiyle açıklanabilir.",
+   "missing_context": [
+    "Ölüm nedenine dair resmi açıklamanın zamanı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay belirgin; ancak hiçbir kurum ölümü daha geniş bir eğilim, seri veya kurumsal bağlama yerleştirmiyor.",
+   "alternative_explanation": "Konu tekil bir yaşam haberi olduğundan geniş bağlam gerekmeyebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek gibi sunan ifade yok.",
+   "alternative_explanation": "Haberler olay aktarımı.",
+   "missing_context": []
+  }
+ ]
+}

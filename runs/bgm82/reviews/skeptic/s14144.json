@@ -1,0 +1,245 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında Bulls Yatırım Yönetim Kurulu Başkanı yeniden gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı karar'ın başlığında 'fon vurgunu', dha'da 'sermaye piyasası soruşturması', sözcü'de 'fon soruşturması' olarak adlandırılıyor; 'vurgun' bir suçun gerçekleştiğini ima eden olumsuz çağrışım taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' ifadesi davanın medyada yerleşmiş adı olarak farklı yerleşimlerdeki kurumlarca (karar, evrensel, ensonhaber) kullanılıyor; bu, kurum tutumundan çok yaygın adlandırma alışkanlığını yansıtıyor olabilir.",
+   "missing_context": [
+    "Savcılığın resmi açıklamasında kullanılan adlandırma.",
+    "'Fon vurgunu' ifadesinin önceki haberlerde ne kadar yerleşik olduğu."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel ve karar kendi seslerinde 'vurgun' sözcüğünü kullanıyor; aynı gözaltı başka kurumlarca bu değerlendirici sözcük olmadan, aynı olgularla veriliyor.",
+   "alternative_explanation": "Soruşturma henüz sürerken 'vurgun' kesinleşmiş bir suç ima ediyor; ancak sözcük davanın yaygın adı olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Soruşturmada bir zararın veya dolandırıcılığın tespit edilip edilmediği."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 tutuklama daha: Bulls Yatırım Başkanı da yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 3 gözaltı! Bulls Yatırım Başkanı yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gelişmeyi sol tutuklama sayısıyla, türkiyegz gözaltı sayısıyla, memurlar ise yalnızca kişinin adıyla öne çıkarıyor; sayı ile kişi boyutları farklı biçimde ön plana alınıyor.",
+   "alternative_explanation": "Başlık farkları haberin farklı saatlerde ve farklı ajans metinlerinden alınmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların kullandığı ajans metinleri ve yayın saatlerindeki bilgi farkı."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; ancak başlıklar edilgen 'gözaltına alındı' yapısını kullanıyor ve Akkaya'yı fail ya da sorumlu olarak özne yapmıyor.",
+   "alternative_explanation": "Gözaltı haberi olgusal bir işlemi aktarıyor; sorumluluk dil bilgisi yoluyla atanmıyor.",
+   "missing_context": [
+    "Akkaya'ya yöneltilen somut suçlamanın içeriği."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daha önce iki kez gözaltına alınan Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya, soruşturma kapsamında üçüncü kez",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet ve diğer bazı kurumlar gözaltıyı önceki iki gözaltı ve adli kontrol sürecinden oluşan bir dizinin parçası olarak sunuyor.",
+   "alternative_explanation": "Önceki gözaltılara atıf olayın anlaşılması için gerekli olgusal arka plan; bağlam seçimi kendi başına bir kusur değil.",
+   "missing_context": [
+    "Önceki serbest bırakılma kararlarının gerekçeleri."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: Kemal Akkaya dahil 3 kişi gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçenekli bir 'ya … ya …' yapısına indirgemiyor; haberler olgusal gözaltı bildirimleri.",
+   "alternative_explanation": "Gözaltı haberi bir seçenek sunumu içermiyor.",
+   "missing_context": []
+  }
+ ]
+}

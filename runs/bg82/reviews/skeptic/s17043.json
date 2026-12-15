@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cafer Mahiroğlu soruşturması: Halk TV spikeri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar soruşturmayı farklı adlarla (Cafer Mahiroğlu soruşturması / Halk TV soruşturması) sunuyor; ancak metin bu sunum farkına bağlanmış bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Farklı adlandırma, kurumların soruşturmanın hangi yönünü haber değeri yüksek bulduğuna dair olağan editoryal seçim olabilir; okurda bir yargı değişimi gözlenmiyor.",
+   "missing_context": [
+    "Aynı bilgiyi farklı çerçevelerle alan okurların değerlendirmelerine dair karşılaştırma verisi",
+    "Çerçevelerin karar açısından denk olduğunu belirten bir açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2 ünlü spiker Ebru Baki ve Gözde Şeker ifadeye çağrıldı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ünlü spikerlerin adı öne çıkarılıyor; fakat bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık bir bağ yok.",
+   "alternative_explanation": "Tanınmış kişilerin adını başlığa taşımak okurun ilgisini çeken olağan haber pratiğidir; bir yargı hatası anlamına gelmez.",
+   "missing_context": [
+    "Ünlü isimlerin başka bilgilerin önüne geçtiği bir değerlendirme ya da karar",
+    "Ifadeye çağrılan diğer kişilerin (ör. Seda Selek) neden başlıklarda yer almadığına dair bilgi"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında flaş gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Heyecan uyandıran ifadeler var, ama belirtilmiş bir duyguyu bir risk/fayda tahminine ya da karara bağlayan bir cümle yok.",
+   "alternative_explanation": "Ünlem ve \"flaş\" gibi sözcükler son dakika haberlerinin standart üslubu olabilir; duygu bir kararın yerine geçmiyor.",
+   "missing_context": [
+    "Duygusal tepkinin bir yargıyı değiştirdiğini gösteren açıklama ya da karşılaştırmalı davranış"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından Cafer Mahiroğlu hakkında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Savcılık yetkili kaynak olarak geçiyor; ancak metin bu statüye belirleyici ağırlık verip karşı kanıtı göz ardı eden bir akıl yürütme içermiyor.",
+   "alternative_explanation": "Soruşturmayı yürüten makamı kaynak göstermek olağan ve gerekli bir atıftır; haber savcılık işleminin kendisini aktarıyor.",
+   "missing_context": [
+    "Savcılık iddialarına karşı savunmanın ya da kanalın yanıtının ele alınıp alınmadığı",
+    "Yetkiye dayanarak bir iddianın doğru kabul edildiğini gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin kişileri bir kanala bağlıyor, ancak grup üyeliğine dayanan bir güvenilirlik ya da suçlama farkı açıkça kurulmuyor.",
+   "alternative_explanation": "Kişilerin kurumsal bağını belirtmek kimlik tanımlamasıdır; grup kayırmacılığı değildir. Kurumların siyasal yerleşimi tek başına bir yargı farkı göstermez.",
+   "missing_context": [
+    "Benzer durumdaki başka bir grubun farklı standartla değerlendirildiğini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "spikerler Ebru Baki, Gözde Şeker ve Seda Selek 'bilgi sahibi' sıfatıyla savcılığa ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Belirli bir iddia ve onun kaynağa göre kabul ya da reddi metinde yer almıyor; yalnızca usul işlemi aktarılıyor.",
+   "alternative_explanation": "Haber kimin ne söylediğini değerlendirmiyor; ifadeye çağrılma bir usul işlemidir.",
+   "missing_context": [
+    "Aynı iddianın farklı kaynaklardan geldiğinde farklı karşılandığını gösteren veri"
+   ]
+  }
+ ]
+}

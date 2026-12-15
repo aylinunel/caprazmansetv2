@@ -1,0 +1,157 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı Fed kararı bir kurumda Trump'ın kaybı, diğerinde beklentiye uygunluk çerçevesinde sunuluyor; ancak bu farka bağlı bir yargı ya da tercih metinde yok.",
+   "alternative_explanation": "Trump'ın faiz indirimi çağrısı haberin olgusal bir bağlamı; bunu öne çıkarmak çerçeve etkisi değil haber seçimi olabilir.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısına etkisine dair veri"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "beklenti anketine katılan ekonomistler, aralık ayında TCMB'nin politika faizini yüzde 36 seviyesinde sabit tutmasını bekliyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "beklentilere paralel bir şekilde politika faizini yüzde 36'da sabit bıraktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ekonomist beklentisi bir referans noktası olarak geçiyor; ancak sonraki kararın bu çapaya bağlandığı ya da gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Kararın beklentiyle örtüşmesi, beklentilerin kurulun açıklanan politikasına dayanmasından kaynaklanabilir; çapalama hatası değildir.",
+   "missing_context": [
+    "Para Politikası Kurulu'nun karar gerekçesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merakla bekleniyordu! Fed yılın son faiz kararını açıkladı: 25 baz puanlık artış",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar heyecanlı bir dille öne çıkarılıyor; fakat bu belirginliğin bir yargıyı haksız biçimde belirlediğine dair açık bir bağ yok.",
+   "alternative_explanation": "Faiz kararları piyasalar için önemli olaylar; vurgu haber değerini yansıtıyor olabilir.",
+   "missing_context": [
+    "Vurgulanan bilginin başka ilgili verilerin önüne geçtiğini gösteren açıklama"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fed Başkanı Warsh, faiz artırımı sonrası yaptığı açıklamada enflasyonun hala yüksek seviye olduğunu vurguladı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daha önce ABD Başkanı Donald Trump ülkede enflasyon olmadığını, aksine deflasyon yaşandığını savunarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Fed Başkanı ve ABD Başkanı yetkili kişiler olarak anılıyor; ancak metin birinin görüşünü yalnızca statüsü nedeniyle belirleyici sayan bir akıl yürütme içermiyor.",
+   "alternative_explanation": "İki yetkilinin görüşlerini aktarmak haberciliktir; değerlendirme yapılmıyor.",
+   "missing_context": [
+    "Kurumların bu görüşleri nasıl tarttığına dair açık ifade"
+   ]
+  }
+ ]
+}

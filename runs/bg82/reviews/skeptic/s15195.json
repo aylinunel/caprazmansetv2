@@ -1,0 +1,217 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da iki bozayının vurulması infial uyandırmıştı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli parklarda avlanmanın ve alana silahla girmenin de yasak olmasına rağmen yaşanan katliam tepki çekmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olayın tepki ve infial uyandırdığını aktarıyor; ancak bu duygunun görevden alma kararını belirlediği ya da kanıtın yerine geçtiği açıkça kurulmuyor.",
+   "alternative_explanation": "Bakanlık kararını 'ön inceleme neticesinde' aldığını belirtiyor; karar bir inceleme sürecine dayanıyor olabilir.",
+   "missing_context": [
+    "Ön incelemenin bulguları açıklanmıyor.",
+    "Kamuoyu tepkisinin karara etkisine dair bir beyan yok."
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakanlık, yavru ayıların güvenliğini sağlamak için 25 kişilik uzman ekip",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakanlığın yavru ayılar için ekip görevlendirmesi bir kaynak tahsisi olabilir; ancak tanımlanabilir bir bireye karşı daha az tanımlanabilir bir grup karşılaştırması yok.",
+   "alternative_explanation": "Kaynak tahsisi, kayıp yavruların hayatta kalması gibi somut bir ihtiyaca yönelik olağan bir koruma tedbiri olabilir.",
+   "missing_context": [
+    "Diğer yaban hayatı koruma vakalarına ayrılan kaynaklarla karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu 'katledildi' ya da 'vuruldu' gibi farklı sözcüklerle veriyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Sözcük farkları kurumların üslubundan kaynaklanıyor; bir karar değişimi belgelenmiyor.",
+   "missing_context": [
+    "Okur tepkisine dair karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli parklarda avlanmanın ve alana silahla girmenin de yasak olmasına rağmen yaşanan katliam tepki çekmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz olay ve tepki aktarılıyor; ancak olumlu ve karşılaştırılabilir kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Korunan alanda hayvanların öldürülmesi ciddi bir olaydır; olumsuz dil orantılı olabilir. Bazı kurumlar yavruların iyi durumda olduğunu da veriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "fundamental-attribution-error",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ön inceleme neticesinde Soğuksu Milli Park Müdürünün görevden alındığını bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde müdürün davranışını kalıcı bir kişilik özelliğine bağlayan bir değerlendirme yok; görevden alma bir inceleme sonucu olarak sunuluyor.",
+   "alternative_explanation": "Görevden alma idari sorumluluk ya da soruşturmanın selameti gereği olağan bir tedbir olabilir.",
+   "missing_context": [
+    "Müdürün olaydaki rolü ve inceleme bulguları açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "outcome-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ön inceleme neticesinde Soğuksu Milli Park Müdürünün görevden alındığını bildirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "soruşturma süreci tüm yönleriyle devam etmektedir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görevden alma, olayın sonucundan sonra geliyor; ancak metin kararın ön incelemeye dayandığını söylüyor, müdürün önceki kararlarının kalitesinin yalnızca sonuca göre yargılandığını göstermiyor.",
+   "alternative_explanation": "Ön inceleme süreçteki kusurları tespit etmiş olabilir; ayrıca görevden alma soruşturma süresince alınan bir tedbir olabilir.",
+   "missing_context": [
+    "Müdürün hangi kararlarının değerlendirildiği bilinmiyor.",
+    "Ön incelemenin içeriği açıklanmıyor."
+   ]
+  }
+ ]
+}

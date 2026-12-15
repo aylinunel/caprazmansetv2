@@ -1,0 +1,279 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "şüpheli iş insanı Murat Gülibrahimoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasının firarisi Yunanistan'da!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi anka'da 'şüpheli iş insanı', takvim'de 'SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası', star'da 'firari' olarak anılıyor; takvim'in etiketi kimlik bildiriminin ötesinde suç örgütü içinde rol atfediyor.",
+   "alternative_explanation": "'Firari' hukuki duruma dayanan bir tanım olabilir; takvim'in nitelemeleri kendi dosya haberine dayanıyor olabilir.",
+   "missing_context": [
+    "Takvim'in nitelemelerinin savcılık belgelerinde geçip geçmediği."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim kendi sesiyle 'narko-fuhuş', 'SİSTEM'in iki numarası', 'Londra kasası' gibi değerlendirici ifadeler kullanıyor; birçok kurum aynı talebi bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Bu ifadeler takvim'in önceki haberlerinde yer alan iddiaların özetlenmesi olabilir.",
+   "missing_context": [
+    "Bu nitelemelerin dayandığı belgeler."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken takvim başlığı iyelik yapısıyla ('İmamoğlu'nun Londra kasası') adı geçen kişilere rol ve sorumluluk atıyor; başlıkta 'iddia' ya da 'savcılığa göre' gibi bir atıf işareti yok.",
+   "alternative_explanation": "Başlıktaki nitelemeler savcılık iddialarının kısaltılmış hali olabilir; özün devamında bir atıf yer alıyor olabilir (öz kesik).",
+   "missing_context": [
+    "Takvim haberinin tam metninde atıf işareti bulunup bulunmadığı."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İBB davasında kırmızı bülten talebi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu odaklı 'kara para' soruşturması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı süreç mynet'te 'İBB davası', diken'de 'İmamoğlu odaklı soruşturma', çoğu kurumda 'İBB soruşturması' olarak adlandırılıyor.",
+   "alternative_explanation": "'Dava' ile 'soruşturma' farkı hukuki aşama doğruluğuna ilişkin olabilir; 'kara para' tırnak içinde aktarıldığı için kurumun kendi tekniği sayılmaz. Çağrışım farkı kayıt düzeyini aşıp aşmadığı belirsiz.",
+   "missing_context": [
+    "Sürecin hukuken dava aşamasına geçip geçmediği."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim aynı başlıkta değerlendirici etiketleri ('SİSTEM'in iki numarası', 'Londra kasası') ve yüklü sözcüğü ('narko-fuhuş') birleştiriyor; hepsi suçlayıcı yöne işaret ediyor. Diğer kurumlar aynı talebi bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Bu bir bağlam etkisidir; takvim'in kendi araştırmasına dayanan ek bilgi sunuyor olması mümkün.",
+   "missing_context": [
+    "Takvim'in iddialarının dayanağı."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu davası: Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı talepte akit şüphelinin yerinin tespitini, t24 kripto para iddiasını, 10haber İmamoğlu bağlantısını başlığa taşıyor; farklı boyutlar öne çıkarılıyor.",
+   "alternative_explanation": "Farklı vurgu, kurumların dosyanın farklı yönlerini önceden izlemesinden kaynaklanabilir.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı kararı ceza, tahliye ya da paylaşılan fotoğraf üzerinden veriyor; ancak metin bu sunum farkına bağlı bir tercih veya yargı göstermiyor.",
+   "alternative_explanation": "Kararın birden çok unsuru (beraat, ceza, tahliye) var; her kurum farklı unsuru haber değeri yüksek bulmuş olabilir.",
+   "missing_context": [
+    "Okur yargısına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bianet tutuklamaya yol açan fotoğrafı öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız etkilediği metinde gösterilmiyor.",
+   "alternative_explanation": "Fotoğraf, tutuklamanın gerekçesini somutlaştıran haber değeri taşıyan bir bilgidir.",
+   "missing_context": [
+    "Fotoğrafın içeriği ve iddianamedeki rolü ayrıntılı verilmiyor."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim istenen azami cezayı (18 yıl) bir referans noktası olarak veriyor; ancak metin sonraki bir yargıyı bu değere açıkça bağlamıyor.",
+   "alternative_explanation": "İstenen ceza ile verilen ceza arasındaki farkı göstermek, kararın kapsamını anlatmanın olağan bir yoludur.",
+   "missing_context": [
+    "Mahkemenin cezayı belirlerken hangi ölçütleri kullandığı açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve paylaşımları gerekçe gösterilerek tutuklanan gazeteciler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin kişileri gazeteci olarak tanımlıyor; ancak bir grup üyeliğine bağlı farklı güvenilirlik ya da muamele farkını açıkça kurmuyor.",
+   "alternative_explanation": "Mesleğin belirtilmesi, davanın basın özgürlüğü boyutunu anlatan olağan bir bilgidir.",
+   "missing_context": [
+    "Benzer paylaşımlar yapan gazeteci olmayanlara nasıl davranıldığına dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika... Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir önceki kanı ve buna göre kanıtın asimetrik işlendiği bir akıl yürütme yok.",
+   "alternative_explanation": "Kurumların tutuklamanın gerekçesini vurgulaması, haberin bağlamını vermek içindir.",
+   "missing_context": [
+    "Kurumların davaya dair önceki haberleri bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, beklenen ödül ve ödül sonrası katılım düşüşüne dair hiçbir veri yok.",
+   "alternative_explanation": "Kart bu olayla ilgisiz görünüyor.",
+   "missing_context": []
+  }
+ ]
+}

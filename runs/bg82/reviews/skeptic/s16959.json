@@ -1,0 +1,172 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kaza haberi doğası gereği olumsuz; olumlu kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Yaralanmalı kazayı aktarmak riske orantılı bir haber tepkisidir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilerin ağırlıklandırılması"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Otomobilin kapısı bariyerlere savrulurken otobüs viyadük altındaki kolona çarparak durabildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı kaza ayrıntıları aktarılıyor; ancak bunların bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Ayrıntılar kazanın nasıl gerçekleştiğini anlatan olgusal bilgiler olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde akılda kalan örneklerin bir tahmin veya genelleme için gerekçe olarak kullanıldığı yok.",
+   "alternative_explanation": "Haberler tekil kazaları aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin iki farklı kazaya (Mecidiyeköy ve Gaziosmanpaşa) ait haberleri bir arada içeriyor; ancak bu bir kişinin hatırladığı bilginin kaynağını karıştırması değil, haberlerin aynı olay altında gruplanmasından kaynaklanıyor.",
+   "alternative_explanation": "Kümeleme farklı olayları birleştirmiş olabilir; bu bir bellek kaynağı hatası değildir.",
+   "missing_context": [
+    "Haberlerin olaylara doğru eşlenip eşlenmediği"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir kişinin iç durumunun başkalarınca anlaşılabileceğine inandığı bir ifade yok.",
+   "alternative_explanation": "Kart bu habere uygulanabilir görünmüyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir eyleme bağlı ödül veya ceza tanımlanmıyor.",
+   "alternative_explanation": "Kart bu habere uygulanabilir görünmüyor.",
+   "missing_context": []
+  }
+ ]
+}

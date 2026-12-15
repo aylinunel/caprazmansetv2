@@ -1,0 +1,184 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi soruşturmasında 21 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı tutuklamaları farklı vurgularla veriyor; ancak bir karar vericinin yargısının bu sunum farkına bağlandığı metinde yok.",
+   "alternative_explanation": "Vurgu farkları editoryal üslup ve bilgi düzeyi farklarından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesine yönelik rüşvet ve ihaleye fesat karıştırma iddiaları kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar belediyenin partisini belirtiyor; ancak grup üyeliğine bağlı farklı bir değerlendirme veya karar metinde gösterilmiyor.",
+   "alternative_explanation": "Parti bilgisi siyasi bağlam için olgusal bir tanımlama olabilir.",
+   "missing_context": [
+    "Farklı partilerden belediyelere ilişkin benzer haberlerin karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aralarında eski başkanın da bulunduğu 24 şüpheli adliyeye sevk edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Eski başkanın varlığı öne çıkarılıyor; ancak bunun bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Eski başkanın tutuklanması haber değeri yüksek, olgusal bir ayrıntıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir otoritenin statüsüne dayanarak bir iddianın kabul edildiği gösterilmiyor.",
+   "alternative_explanation": "Haberler adli süreci aktarıyor.",
+   "missing_context": [
+    "Yetkili açıklamalarının içeriği"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alana aktarıldığı bir yargı yok.",
+   "alternative_explanation": "Kart bu habere uygulanabilir görünmüyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ödül öncesi içsel motivasyon ve ödül sonrası davranış değişimi yok.",
+   "alternative_explanation": "Kart bu habere uygulanabilir görünmüyor.",
+   "missing_context": []
+  }
+ ]
+}

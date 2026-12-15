@@ -1,0 +1,250 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: tutuklama gerekçesi olan fotoğraf, istenen ceza miktarı, yalnızca tahliye.",
+   "alternative_explanation": "Kararın birden çok unsuru olduğu için kurumların farklı unsurları seçmesi doğal olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika... Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasına ilişkin haber ve paylaşımları gerekçe gösterilerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet ve Sol kararı gazetecilerin fon soruşturmasını haberleştirmesi bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bu bir kusur değil; davanın gerekçesi olan bağlamı veriyor. Hangi bağlamın seçildiği okumayı şekillendiriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve paylaşımları gerekçe gösterilerek tutuklanan gazeteciler",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında kamuoyunu yanıltıcı paylaşımlar yaptıkları iddiasıyla tutuklanan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasına ilişkin paylaşımı nedeniyle tutuklanan gazetecilerden",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma Cumhuriyet'te 'fon vurgunu', Diken'de 'fon soruşturması', Türkiye Gazetesi'nde 'sermaye piyasası soruşturması' olarak anılıyor; 'vurgun' bir yağma yan anlamı taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda davanın yerleşik adı olabilir; kurumun kendi değerlendirmesi olmayabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı ve 'vurgun' ifadesinin kaynağı netleşmiyor."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika... Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve paylaşımları gerekçe gösterilerek tutuklanan gazeteciler",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet'te 'haberleştirmişlerdi' bağlamı ve 'fon vurgunu' sözcüğü aynı satırda yer alıyor; Sabah aynı kararı bu kombinasyon olmadan veriyor. Ancak iki seçimin aynı değerlendirici yönü gösterdiği tartışmalı.",
+   "alternative_explanation": "'Fon vurgunu' davanın yaygın adı, 'haberleştirmişlerdi' ise tutuklama gerekçesinin özeti olabilir; birlikte bir yönlendirme oluşturmayabilir.",
+   "missing_context": [
+    "Cumhuriyet'in tam metni ve diğer seçimleri bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki dışlayıcı seçeneğe indirgemiyor.",
+   "alternative_explanation": "Haber bir mahkeme kararını aktarıyor; ikili seçenek kurgusu yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasına ilişkin paylaşımı nedeniyle tutuklanan gazetecilerden",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasına ilişkin haber ve paylaşımları gerekçe gösterilerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Diken tutuklamanın paylaşım 'nedeniyle' olduğunu yazıyor; bu bağ birlikte görülmeye değil, tutuklama gerekçesinde gösterilen paylaşımlara dayanıyor.",
+   "alternative_explanation": "Neden iddiası resmi gerekçeye ('gerekçe gösterilerek') dayanıyor; zaman sırasından çıkarılmamış.",
+   "missing_context": []
+  }
+ ]
+}

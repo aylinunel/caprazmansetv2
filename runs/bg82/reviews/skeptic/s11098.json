@@ -1,0 +1,203 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson yeni James Bond oldu: Alacakaranlık'ın vampiri smokini giydi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oyuncunun en tanınmış rolü öne çıkarılıyor; ancak bunun bir karar ya da yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Tanınmış rol okura oyuncuyu tanıtmanın olağan bir yoludur.",
+   "missing_context": []
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni James Bond’un Robert Pattinson olması büyük yankı uyandırdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kamuoyu tepkisi aktarılıyor; ancak bir tercih ya da inancın popülerliğe dayandırıldığı gösterilmiyor.",
+   "alternative_explanation": "Tepkinin aktarılması haber bağlamıdır, seçimin gerekçesi değildir.",
+   "missing_context": [
+    "Seçim sürecinde kamuoyu tercihinin rolü"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Twilight serisi ile adını duyuran ve son dönemde rol aldığı yapımlarla adından sıkça söz ettiren",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oyuncunun önceki başarıları anılıyor; ancak bu izlenimin başka bir alandaki yargıya haksız biçimde aktarıldığı gösterilmiyor. Oyunculuk geçmişi bir oyuncu seçimi için ilgili bir ölçüttür.",
+   "alternative_explanation": "Önceki rol performansı oyuncu seçiminde meşru bir ölçüttür.",
+   "missing_context": [
+    "Yapımcıların seçim gerekçesi"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Puck'a göre Robert Pattinson'a rakiplerinden yüksek ücret ve 3 filmlik anlaşma teklif edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bilgi açıkça bir kaynağa atfediliyor; hatırlanan bir bilginin kaynağının karıştırıldığına dair bir uyumsuzluk yok.",
+   "alternative_explanation": "Kaynak atfı doğru bir gazetecilik pratiğidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki aday arasında gerçek bir seçim yapıldığı görülüyor; ancak seçimin tek bir ipucuyla belirlendiğine dair bir ifade yok.",
+   "alternative_explanation": "Seçim çok sayıda ölçüte (ücret, yönetmen tercihi, oyunculuk) dayanmış olabilir.",
+   "missing_context": [
+    "Yapımcıların seçim ölçütleri"
+   ]
+  },
+  {
+   "card_id": "bounded-rationality",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bezos says he was ‘heavily involved’ in choosing Robert Pattinson as James Bond",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir seçim süreci ve katılımcısı anılıyor, ancak sürecin ölçütü ile bir bilgi/zaman sınırına bağlı tatmin edici eşikte durma ilişkisi metinde yok.",
+   "alternative_explanation": "Seçim uzun süreli bir değerlendirmenin sonucu olabilir.",
+   "missing_context": [
+    "Seçim sürecinin süresi ve değerlendirilen adaylar"
+   ]
+  }
+ ]
+}

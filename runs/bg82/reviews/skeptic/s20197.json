@@ -1,0 +1,140 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İletişim Başkanı Burhanettin Duran, sosyal medya hesabından yaptığı açıklamada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar resmi bir yetkilinin açıklamasını kaynak gösteriyor; bir ziyaret programı için resmi kaynak ilgili ve uygun bir kaynaktır, statüye haksız ağırlık verildiği gösterilmiyor.",
+   "alternative_explanation": "Resmi program bilgisini İletişim Başkanlığı'ndan aktarmak olağan ve gerekçeli bir kaynak kullanımıdır.",
+   "missing_context": [
+    "Duran'ın açıklamasıyla çelişen bir kanıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan G20 Liderler Zirvesi için ABD'ye gidiyor!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP’li Cumhurbaşkanı Erdoğan, 14-15 Aralık’ta Miami’de",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı ziyareti farklı unvanlarla aktarıyor; ancak bir karar vericinin tercihinin bu sunum farkına bağlandığı metinde yok.",
+   "alternative_explanation": "Unvan farkları kurumların yerleşik üslup kuralları olabilir.",
+   "missing_context": [
+    "Sunum farkının bir yargıyı değiştirdiğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum zirvenin F-35 sorununu çözeceğini kesin bir beklenti olarak sunuyor; ancak metin bu beklentiye karşı bir taban oran veya karşıt kanıt vermiyor, dolayısıyla iyimserliğin hatalı olduğu gösterilemiyor.",
+   "alternative_explanation": "Beklenti, kurumun kaynaklarından aldığı diplomatik bilgilere dayanıyor olabilir; metin bu kaynağı vermese de beklenti gerekçesiz olmayabilir.",
+   "missing_context": [
+    "Beklentinin kaynağı",
+    "F-35 müzakerelerinin önceki sonuçları",
+    "Zirve sonrası gerçekleşen sonuç"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde çarpıcı bir ayrıntının bir yargıyı belirlediği gösterilmiyor.",
+   "alternative_explanation": "Haberler program duyurusu niteliğinde.",
+   "missing_context": []
+  }
+ ]
+}

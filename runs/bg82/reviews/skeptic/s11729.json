@@ -1,0 +1,212 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rus basınında yer alan haberlere göre, uçakta bulunan 17 kişinin tamamı hayatını kaybetti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya Savunma Bakanlığından yapılan açıklamada, kazada 19 kişinin hayatını kaybettiğini açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk aktarılan 17 rakamı sonraki haberlere referans noktası olabilir; ancak metin sonraki yargıların bu rakama bağlandığını ya da revizyona direnç gösterildiğini açıkça göstermiyor.",
+   "alternative_explanation": "Kurumlar haberi yazdıkları anda elde olan kaynağı (Rus basını ya da Savunma Bakanlığı) kullanmış olabilir; rakam farkı bilgi akışının zamanlamasından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Hangi kurumun ne zaman hangi kaynağa eriştiği bilinmiyor.",
+    "Haberlerin sonradan güncellenip güncellenmediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dönemde peş peşe yaşanan havacılık kazalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Milli Gazete kazayı son dönemdeki kazalar dizisine yerleştiriyor; ancak bu hatırlanabilirliği bir sıklık tahmini veya risk yargısının gerekçesi olarak açıkça kullanmıyor.",
+   "alternative_explanation": "Cümle bağlam vermeye yönelik bir giriş olabilir; bir genelleme ya da olasılık çıkarımı yapılmıyor.",
+   "missing_context": [
+    "Gönderme yapılan önceki kazaların neler olduğu belirtilmiyor.",
+    "Havacılık kazası sıklığına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dönemde peş peşe yaşanan havacılık kazalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Peş peşe' ifadesi kazalar arasında zamansal bir dizi kuruyor, fakat değişkenler arasında açık bir ilişki iddiası ya da seçilmiş tesadüflerden çıkarım yapılmıyor.",
+   "alternative_explanation": "Ardışıklık vurgusu bir nedensellik ya da korelasyon iddiası değil, haber girişi olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Önceki kazalarla ortak bir neden önerilip önerilmediği bilinmiyor.",
+    "Karşılaştırmalı kaza istatistiği yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya'da korkunç kaza: Askeri nakliye uçağı düştü, kurtulan olmadı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz sözcükler var, fakat olumsuz kanıta olumlu ve karşılaştırılabilir kanıta göre orantısız ağırlık verildiğini belgeleyen bir ifade yok.",
+   "alternative_explanation": "Ölümlü bir kaza haberinde olumsuz dil olayın doğasıyla orantılı olabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgi olayda yok; koşul gözlemlenemez."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "A Haber düşme görüntüsünü öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıya haksız etkide bulunduğu metinde gösterilmiyor.",
+   "alternative_explanation": "Görüntünün varlığı haber değeri taşıyan bir ek bilgi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Görüntünün içeriği ve kaynağı bilinmiyor.",
+    "Okur yargısına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rus basınında yer alan haberlere göre, uçakta bulunan 17 kişinin tamamı hayatını kaybetti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya Savunma Bakanlığından yapılan açıklamada, kazada 19 kişinin hayatını kaybettiğini açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler rakamları farklı kaynaklara (Rus basını, Savunma Bakanlığı) atfediyor; bu bir bellek kaynak karışıklığı değil, açık kaynak gösterimidir.",
+   "alternative_explanation": "Rakam farkı farklı resmi ve basın kaynaklarının farklı zamanlarda farklı sayılar vermesinden kaynaklanıyor; kaynak yanlış atfedilmiyor.",
+   "missing_context": [
+    "Hangi rakamın kesin olduğuna dair resmi düzeltme kaydı yok."
+   ]
+  }
+ ]
+}

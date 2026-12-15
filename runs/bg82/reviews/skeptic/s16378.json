@@ -1,0 +1,200 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı seçimi kullanım artışı ya da 'karanlık yüz' vurgusuyla veriyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Vurgu farkları kurumların haber açısı seçiminden kaynaklanıyor; bir karar değişimi belgelenmiyor.",
+   "missing_context": [
+    "Okur yargısına dair veri yok."
+   ]
+  },
+  {
+   "card_id": "base-rate-fallacy",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kelimenin kullanımı, Oxford'a göre geçen yıla kıyasla yüzde 1.300 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüzde 1.300 artış veriliyor, ancak taban kullanım sıklığı ve bir olasılık yargısı metinde yok; taban oranın göz ardı edildiği bir akıl yürütme gösterilmiyor.",
+   "alternative_explanation": "Artış oranı Oxford'un kendi açıklamasından aktarılıyor; bir olasılık çıkarımı yapılmıyor.",
+   "missing_context": [
+    "Kelimenin mutlak kullanım sayısı verilmiyor.",
+    "Diğer yeni kelimelerin artış oranlarıyla karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı artış oranını öne çıkarıyor; ancak bu belirgin rakamın bir yargıyı haksız etkilediği metinde açıkça görülmüyor.",
+   "alternative_explanation": "Artış oranı Oxford'un seçim gerekçesinin bir parçasıdır; öne çıkarılması haber değeri tercihidir.",
+   "missing_context": [
+    "Okur ya da kurum yargısına dair gözlem yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Karanlık yüz' gibi olumsuz ifadeler var; ancak olumlu ve karşılaştırılabilir kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Seçilen kelime zaten olumsuz bir olguyu (düşük kaliteli propaganda) tanımlıyor; olumsuz dil konuyla orantılı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "declinism",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sosyal medyada gerçeği sahtesinden ayırmanın giderek zorlaştığı bir dönemde ortaya çıkan kavram",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim 'giderek zorlaştığı' diyerek örtük bir zamansal kötüleşme ima ediyor; ancak geçmişle açık bir karşılaştırma yapıp geçmişi üstün tutan bir ifade yok.",
+   "alternative_explanation": "Yapay zeka üretimi içeriğin artması belgelenmiş bir eğilim olabilir; kötüleşme vurgusu olgusal bir gözleme dayanabilir.",
+   "missing_context": [
+    "Gerçeği sahteden ayırmanın geçmişte ne kadar kolay olduğuna dair veri yok."
+   ]
+  },
+  {
+   "card_id": "ai-literacy-gap",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyasi görüşünüz veya düşünceleriniz hiç yapay zekanın ürettiği medya işleri nedeniyle etkilendi mi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yapay zeka propagandasından söz ediyor; ancak belirli bir yapay zeka destekli görev, ona güvenme kararı ve güven-değerlendirme uyumsuzluğu gösterilmiyor.",
+   "alternative_explanation": "Haber bir sözlük seçimini aktarıyor; kimsenin yapay zeka okuryazarlığı değerlendirilmiyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iş insanı Cafer Mahiroğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gazeteciler Ebru Baki ile Gözde Şeker",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2 ünlü spiker Ebru Baki ve Gözde Şeker",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı kişileri farklı sıfatlarla anıyor: Mahiroğlu için \"iş insanı\" ile \"Kayyum atanan Halk TV'nin sahibi\", Baki ve Şeker için \"gazeteciler\", \"spikerler\", \"ünlü spiker\".",
+   "alternative_explanation": "Bu sıfatların çoğu kimlik ve görev bildiren nötr tanımlayıcılar; \"kayyum atanan\" olgusal bir durumu bildiriyor. Tanımlamanın ötesinde bir değerlendirme taşıdıkları açık değil.",
+   "missing_context": [
+    "\"Gazeteci\" ile \"spiker\" sıfatlarının okurda farklı çağrışım yarattığına dair veri",
+    "Kayyum atamasının kesinleşmiş bir olgu olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 08:30] Cafer Mahiroğlu soruşturması: Halk TV spikeri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 08:10] Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu (spikerlerin ifadeye çağrılması) bir grupta iş insanının adıyla \"Cafer Mahiroğlu soruşturması\", başka grupta \"Halk TV soruşturması\", bir başkasında \"Halk TV’yi Fonlama Operasyonu\" olarak öne çıkarılıyor; başlık soruşturmanın odağını farklı aktörlere yerleştiriyor.",
+   "alternative_explanation": "Adlandırma farkı, soruşturmanın resmi dosya adına ya da kurumun önceki haberlerinde kullandığı başlık serisine bağlı olabilir; \"Fonlama Operasyonu\" tırnak içinde olduğundan muhtemelen başka bir kaynağın ifadesidir.",
+   "missing_context": [
+    "Soruşturmanın savcılık kayıtlarındaki resmi adı",
+    "Kurumların bu soruşturmayı önceki haberlerde nasıl adlandırdığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturması derinleşiyor! 2 spiker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturması genişliyor!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında yeni gelişme: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gelişme için bazı kurumlar \"derinleşiyor\"/\"genişliyor\", diğerleri \"yeni gelişme\" sözcüklerini kendi sesleriyle kullanıyor.",
+   "alternative_explanation": "\"Genişliyor\" yeni kişilerin dahil olmasını olgusal olarak anlatıyor olabilir; fark çağrışımdan çok üslup ve vurgu düzeyinde kalabilir.",
+   "missing_context": [
+    "\"Derinleşiyor\" ifadesinin okur algısında ek bir çağrışım taşıyıp taşımadığına dair ölçüt"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında flaş gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "soruşturmada dikkat çeken bir gelişme yaşandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akit kendi sesiyle \"flaş gelişme!\" ve \"dikkat çeken\" ifadelerini kullanıyor; Karar aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "\"Flaş\" ve \"dikkat çeken\" son dakika vurgusudur; \"skandal\", \"rezalet\" gibi açıkça değerlendirici sözcükler değil, bu yüzden yüklü dil sayılmayabilir.",
+   "missing_context": [
+    "\"Flaş gelişme\" kalıbının kurumun tüm son dakika haberlerinde kullanılan standart bir etiket olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında flaş gelişme! Ekran yüzleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek bir kurumda aynı değerlendirici yönü gösteren iki ayrı sunum tercihi (ör. değerlendirici etiket ve seçilmiş bir sayı) açıkça ayırt edilemiyor; vurgular tek bir aciliyet tonunun parçası.",
+   "alternative_explanation": "Başlık ve girişteki vurgu tek bir son dakika üslubu; iki bağımsız sunum tercihinin aynı yönde birleştiği söylenemez.",
+   "missing_context": [
+    "Kurumun haber gövdesinde başka seçici tercihler bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cafer Mahiroğlu soruşturması sürüyor...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kürşad Oğuz havalimanında gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor, ancak başlıklar edilgen yapıda (\"gözaltına alındı\", \"ifadeye çağrıldı\"); adı geçen bir aktöre fail ya da suçlu olarak eylem yüklenmiyor.",
+   "alternative_explanation": "Başlıklar usul işlemlerini aktarıyor; spikerlerin \"bilgi sahibi\" sıfatıyla çağrıldığı da belirtiliyor.",
+   "missing_context": [
+    "Haber gövdesinde suç isnadının nasıl aktarıldığı"
+   ]
+  }
+ ]
+}
