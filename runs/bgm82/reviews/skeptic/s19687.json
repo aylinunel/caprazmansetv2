@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıl önce katledilen 14 yaşındaki Çağla Tuğaltay",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "20 yıllık sır perdesinde yeni gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Yeni Yaşam \"katledilen\", A Haber \"sır perdesi\" ifadelerini kendi seslerinde kullanıyor; T24 aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "\"Katledilmek\" bir çocuğun öldürülmesi için yaygın bir eşanlamlı; \"sır perdesi\" faili meçhul dosyalar için kalıplaşmış bir deyim. Bunlar \"skandal\", \"rezalet\" düzeyinde değerlendirici sayılmayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "7 şüpheliden 2'si tutuklandı, 5'i ise adli kontrol tedbiriyle serbest bırakıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün tutuklananlarla birlikte serbest bırakılanları, Takvim dosyanın 26 yıldır çözülemediğini öne çıkarıyor.",
+   "alternative_explanation": "Farklar büyük ölçüde başlık uzunluğu ve haberin farklı aşamalarından kaynaklanıyor; aynı olgunun karşıt boyutlarının seçildiği açık değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul’da 26 yıl önce katledilen 14 yaşındaki Çağla Tuğaltay",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şişli'deki evinde 26 yıl önce öldürülen lise öğrencisi Çağla Tuğaltay",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm Yeni Yaşam'da \"katledilen\", TGRT'de \"öldürülen\" fiiliyle anlatılıyor; \"katledilmek\" vahşet çağrışımı taşırken \"öldürülmek\" nötr.",
+   "alternative_explanation": "Boğazı kesilerek öldürüldüğü bilgisi göz önüne alındığında \"katledilmek\" olgusal ağırlığı yansıtan bir eşanlamlı sayılabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek bir dava hakkında; ancak bağlam ya da diğer kurumlar bunun yinelenen ya da yapısal bir sorunun parçası olduğunu göstermiyor, bu yüzden epizodik çerçeve için ilk koşul kurulmuyor.",
+   "alternative_explanation": "Tek bir cinayet soruşturmasındaki gelişmeyi aktarmak doğası gereği tekil bir haberdir.",
+   "missing_context": [
+    "Benzer faili meçhul dosyaların sayısına dair veri"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da 2000 yılında henüz 15 yaşındayken öldürülen Çağla Tuğaltay'ın cinayetine ilişkin yeniden açılan soruşturmada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yeni Şafak soruşturmanın yeniden açıldığını belirtiyor; ancak bu aynı davanın zaman çizelgesi, geniş bir eğilim ya da seri bağlamı değil.",
+   "alternative_explanation": "Yeniden açılma tek bir dosyaya ait usul bilgisi; tematik çerçeve sayılmayabilir.",
+   "missing_context": [
+    "Dosyanın hangi kurumsal süreçle yeniden açıldığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde son durum ne? Kaç kişi gözaltında, DNA eşleşti mi, katil bulundu mu?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorular bilgi arayışı; kurumun kendi sesinde yalnızca iki seçeneği tek seçenek gibi sunan bir ifade yok.",
+   "alternative_explanation": "Okur sorularına yanıt veren açıklayıcı başlık kalıbı.",
+   "missing_context": []
+  }
+ ]
+}
