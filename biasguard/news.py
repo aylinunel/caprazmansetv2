@@ -473,6 +473,8 @@ def main() -> None:
         print(core_path)
     else:
         res = apply(a.run, a.card_status, a.pack, catalog=a.catalog)
+        if explain_dir(a.run).is_dir():  # texts from python -m biasguard.explain_rules (run it after a first apply)
+            print(json.dumps(merge_explain(res, a.run)))
         write_results(a.out or a.run / "biasguard.json", res)
         print(json.dumps({k: v for k, v in res["summary"].items() if k not in ("cards", "outlets")}))
 

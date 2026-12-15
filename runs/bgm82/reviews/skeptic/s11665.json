@@ -1,0 +1,230 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Fon\" soruşturmasında dev operasyon: 21 şirkete TMSF kayyım atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete TMSF kayyumu atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milligazete kendi sesiyle 'dev operasyon' diyor; sondakika aynı kararı bu değerlendirici sözcükler olmadan, aynı olgularla veriyor.",
+   "alternative_explanation": "'Dev' büyüklük bildiren bir yoğunlaştırıcı; 21 şirket sayısı kararın ölçeğini yansıtıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete TMSF kayyumu atandı, Ballı çiftinin malına el konuldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 9 şirkete kayyum: Adil Katılım Bankası ve Altınbaş Holding de listede",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kayyum kararlarında aksam yalnızca şirket sayısını, sondakika kişilere el konulmasını, takvim adı geçen şirketleri başlığa taşıyor; sayı ile kişi ve kurum boyutları farklı öne çıkarılıyor.",
+   "alternative_explanation": "Farklı vurgular haberlerin farklı aşamalarda (ilk karar, sonraki kararlar) yayımlanmasından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizinin patlamasından sonra 6 Ekim'de Çekmeköy'de aracının içinde ölü bulunan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Anka iki olayı 'sonra' ile zaman sırasına koyuyor ama açık bir nedensel ifade kullanmıyor.",
+   "alternative_explanation": "Zaman sırası bir arka plan bilgisidir; nedensellik iddiası yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Fon\" soruşturmasında dev operasyon",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TMSF yönetime geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar milligazete'de 'operasyon', star'da 'yeni gelişme', türkiyegz'de 'TMSF yönetime geçti' olarak adlandırılıyor.",
+   "alternative_explanation": "'Operasyon' Türk medyasında adli işlemler için genel olarak kullanılıyor; çağrışım farkının üslubu aşıp aşmadığı belirsiz.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon krizinin patlamasından sonra 6 Ekim'de Çekmeköy'de aracının içinde ölü bulunan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında dört şirkete daha kayyım atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Anka kararı fon krizinin gelişimi ve Ballı'nın ölümü bağlamına, sol 'dört şirkete daha' ifadesiyle süren bir kayyum dizisine yerleştiriyor.",
+   "alternative_explanation": "Önceki gelişmelere atıf olayı anlamak için gerekli bağlam; seçilen bağlam okumayı etkileyebilir ama kusur değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçenekli bir yapıya indirgemiyor.",
+   "alternative_explanation": "Kayyum haberi seçenek ikilemi kurmuyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Fon\" soruşturmasında dev operasyon",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar milligazete'de 'dev operasyon', diğerlerinde yalın biçimde veriliyor; ancak bu farka bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Farklı ifadeler kurum üslubunu yansıtıyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 9 şirkete kayyum! 'Ali Emre Ballı' detayı...",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kişi adı öne çıkarılıyor; ancak bunun bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Kişinin adı kararın gerekçesinde geçiyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında 4 şirkete daha kayyum atandı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk bildirilen 21 şirket rakamı ve sonraki rakamlar ayrı olarak geçiyor; ancak sonraki bir tahminin bu ilk rakama bağlandığı bir akıl yürütme yok.",
+   "alternative_explanation": "Farklı rakamlar farklı tarihlerdeki ayrı kararları bildiriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizinin patlamasından sonra 6 Ekim'de Çekmeköy'de aracının içinde ölü bulunan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Fon krizi ile Ballı'nın ölümü zaman sırasıyla yan yana anılıyor; ancak iki olay arasında açık bir ilişki iddiası yok, yakınlık yeterli değil.",
+   "alternative_explanation": "Zaman bilgisi okura arka plan sunuyor; nedensel bir bağ kurulmuyor.",
+   "missing_context": [
+    "Ölümün koşullarına ilişkin resmi bulgular."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir işlem haberleştiriliyor; ancak olumsuz kanıta orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "El koyma ve kayyum kararı doğası gereği olumsuz haber.",
+   "missing_context": []
+  }
+ ]
+}

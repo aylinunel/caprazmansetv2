@@ -1,0 +1,255 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlim adamı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyat akademisyeni ve yazar Prof. Dr. Yusuf Ziya Kavakçı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi yenişafak'ta 'ilim adamı', sözcü'de 'ilahiyat akademisyeni ve yazar', milligazete'de 'Merve Kavakçı'nın babası' olarak anılıyor.",
+   "alternative_explanation": "Etiketler meslek ve aile bilgisini tanımlıyor; meşruiyet yargısı taşıyıp taşımadıkları açık değil. 'İlim adamı' olumlu bir ton taşısa da yaygın bir unvan.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim kendi sesiyle 'Ömrünü ilme adayan' övgüsünü kullanıyor; aksam aynı olguyu bu değerlendirme olmadan veriyor.",
+   "alternative_explanation": "Vefat haberlerinde merhumu övmek türün olağan bir özelliği; olumlu nitelemenin olgularla çeliştiğine dair bir işaret yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı vefatta star merhumun kendisini, aa Cumhurbaşkanının katılımını, milligazete aile bağını başlığa taşıyor.",
+   "alternative_explanation": "Haberler farklı aşamalarda (vefat, taziye, cenaze) yayımlandı; vurgu farkı kısmen zamanlamadan kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı Hakk'a yürüdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ölüm akit'te 'Hakk'a yürüdü', türkiyegz'de 'hayatını kaybetti' diye anlatılıyor; fark dini ve gündelik kayıt arasında, olguya dair farklı çağrışım taşımıyor.",
+   "alternative_explanation": "'Hakk'a yürüdü', 'vefat etti', 'hayatını kaybetti' aynı olgunun farklı üsluplarıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti! Başkan Erdoğan'dan taziye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan'dan Yusuf Ziya Kavakçı için taziye mesajı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim aynı başlıkta övgü ('Ömrünü ilme adayan') ve 'Başkan Erdoğan' hitabını birleştiriyor; tgrt aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "'Başkan' hitabı kurum üslubu olabilir; iki tercihin aynı değerlendirici yöne işaret edip etmediği açık değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fıkıh alanındaki çalışmalarıyla tanınan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haberler kişinin kariyerini ve ailesini anıyor; ancak olayı bir eğilim, dizi ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Biyografik bilgi vefat haberinin olağan parçasıdır, tematik bağlam değildir.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde şiddetli deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem — Peru'nun Junin bölgesinde 6,7 büyüklüğünde deprem meydana geldi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi 'Lima'da panik', Haber7 'şiddetli' sözcüklerini kendi sesinde kullanıyor; TRT Haber aynı depremi bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Şiddetli' 6,7 büyüklüğündeki bir deprem için betimleyici bir sıfat, 'panik' ise değerlendirme değil olgusal bir iddia olabilir; kartın örneklediği türden açık değerlendirici sözcükler değil.",
+   "missing_context": [
+    "Lima'daki halk tepkisine ilişkin kaynak"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı depremi veren kurumlardan Türkiye Gazetesi paniği, Yeni Şafak kayıp bildirilmediğini, Cumhuriyet yaralı sayısını öne çıkarıyor.",
+   "alternative_explanation": "Yaralı bilgisi sonradan geldi; erken ve geç başlıklar arasındaki fark bilgi düzeyinden kaynaklanabilir.",
+   "missing_context": [
+    "Yaralı ve hasar bilgisinin açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kümede başka depremler (Antalya, ABD, İzmir) yer alıyor ancak bunlar Peru depremiyle ilgili bir yapısal desen göstermiyor; bir doğal afetin tekil verilmesi olağan.",
+   "alternative_explanation": "Kümedeki ilgisiz deprem haberleri kümeleme kaynaklı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yerin 108 km derinliğindeki sarsıntı başkent Lima'da da hissedildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'nun Junin bölgesinde 6,7 büyüklüğünde deprem meydana geldi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "'Deprem' ve 'sarsıntı' aynı olay için kullanılıyor; fark çağrışım değil üslup düzeyinde.",
+   "alternative_explanation": "İki sözcük Türkçede eş anlamlı olarak kullanılır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Başkentten de hissedildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum depremi bölgenin deprem geçmişi ya da bir eğilim içinde vermiyor.",
+   "alternative_explanation": "Haberler ajans bilgisini aktarmakla sınırlı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem meydana geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde yalnızca iki seçenek sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir doğal afeti aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

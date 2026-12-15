@@ -1,0 +1,205 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de yüksek gerilim! Petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran Devrim Muhafızları: Hürmüz Boğazı’nda 1 petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay star'da 'yüksek gerilim' vurgusuyla, aa'da kaynak atfıyla veriliyor; ancak bu farka bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Başlık farkı kurum üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda peş peşe patlamalar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ayrıntı öne çıkarılıyor; ancak bunun bir yargıyı ya da sıklık tahminini haksız biçimde yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Birden çok tankerin mayına çarpması bildirildiği için 'peş peşe' ifadesi olgularla uyumlu olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz olay olumsuz dille veriliyor; ancak karşılaştırılabilir olumlu kanıtın orantısız biçimde göz ardı edildiği belgelenmiyor.",
+   "alternative_explanation": "Tanker patlaması doğası gereği olumsuz bir haber.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran Devrim Muhafızları Ordusu, Hürmüz Boğazının doğusunda bir petrol tankerinin deniz mayınına çarparak patladığını duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İran Devrim Muhafızları kaynak olarak anılıyor; ancak kurumlar iddiayı kaynağa atfediyor ('duyurdu'), statüye belirleyici ağırlık verip karşı kanıtı reddetmiyor.",
+   "alternative_explanation": "Kaynağa açık atıf, doğrulanmamış bir iddiayı aktarmanın olağan yolu.",
+   "missing_context": [
+    "Bağımsız kaynaklardan (tanker sahipleri, denizcilik kuruluşları) doğrulama."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki olaylara atıf var ('bir … daha'); ancak bunların bir tahmin ya da genellemeye gerekçe yapıldığı metinde yok.",
+   "alternative_explanation": "'Bir … daha' ifadesi olgusal bir sıralamayı bildiriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "hot-hand-fallacy",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda peş peşe patlamalar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde tekrarlanan girişimlerdeki bir başarı serisi ve bundan daha yüksek başarı olasılığı çıkarımı yok; anılan seri olumsuz olaylardan oluşuyor.",
+   "alternative_explanation": "Ardışık olayların bildirilmesi bir tahmin içermiyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi — İstanbul Cumhuriyet Başsavcılığı tarafından",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı iddianameyi veren kurumlardan Sondakika başlığında gizli tanığın 'para karşılığı yayın' iddiasını, Hürriyet istenen ceza süresini, T24 suçlamanın değiştiğini öne çıkarıyor.",
+   "alternative_explanation": "Farklı vurgular iddianamenin farklı bölümlerine erişimden ya da haberin farklı saatlerde güncellenmesinden kaynaklanabilir; tümü aynı belgenin içeriğini aktarıyor.",
+   "missing_context": [
+    "İddianamenin tam metni",
+    "Kurumların haberi hangi saatte ve hangi kaynaktan aldığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "5 yıl 3 aya kadar hapis talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar 'hapis istemi', 'hapis talebi' ve 'hapsi istendi' biçimlerini kullanıyor; bu sözcükler arasında çağrışım farkı değil yalnızca üslup farkı var.",
+   "alternative_explanation": "'İstem' ve 'talep' hukuk dilinde eş anlamlı kullanılan terimlerdir.",
+   "missing_context": [
+    "Başka bir eylem ya da nesne için çağrışımı farklı sözcük kullanılıp kullanılmadığı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tutuklu gazeteciler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DikenYorumcu Cem Küçük ve Beyaz TV sunucusu Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "gazeteci Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ANKA iki ismi 'tutuklu gazeteciler', Diken Küçük'ü 'yorumcu' ve Sarıkaya'yı 'Beyaz TV sunucusu', Takvim 'gazeteci' olarak niteliyor.",
+   "alternative_explanation": "'Yorumcu', 'sunucu', 'gazeteci' ve 'tutuklu' görev ve hukuki durum tanımları olabilir; bu etiketlerin tanımlamanın ötesinde bir değerlendirme taşıdığı metinden açıkça çıkmıyor.",
+   "missing_context": [
+    "İki ismin mesleki unvanlarına ilişkin yerleşik kullanım",
+    "Kurumların aynı kişiler için önceki haberlerde kullandığı nitelemeler"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya'ya 5 yıl 3 aya kadar hapis istemi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında istenen ceza belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ünlem işaretleri var; ancak 'skandal', 'rezalet', 'şok' türünden değerlendirici sözcükler kurumların kendi sesinde yer almıyor.",
+   "alternative_explanation": "Ünlem kullanımı haber sitelerinin genel başlık üslubu olabilir; içerik nötr kalıyor.",
+   "missing_context": [
+    "Kurumların genel başlık üslubu ile karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya'ya 5 yıl 3 aya kadar hapis talebi! 28 milyonluk transfer: Gizli tanık ne dedi?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi — İstanbul Cumhuriyet Başsavcılığı tarafından",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim başlığında ceza istemine '28 milyonluk transfer' rakamını ve gizli tanık sorusunu ekliyor; Hürriyet aynı iddianameyi bu ekler olmadan veriyor.",
+   "alternative_explanation": "Rakam ve gizli tanık iddianamenin içeriğidir; soru biçimi bir değerlendirme yönü belirtmiyor, bu nedenle iki seçimin aynı değerlendirici yöne işaret ettiği açık değil.",
+   "missing_context": [
+    "'28 milyonluk transfer' ifadesinin iddianamedeki bağlamı",
+    "Takvim haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun kendi sesinde yalnızca iki seçenek sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir iddianamenin hazırlandığını aktarıyor; seçenek sunan bir anlatım bulunmuyor.",
+   "missing_context": []
+  }
+ ]
+}

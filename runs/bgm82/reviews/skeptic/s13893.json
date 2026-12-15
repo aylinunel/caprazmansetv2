@@ -1,0 +1,238 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasında yeni gelişme: 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "BirGün soruşturmayı kendi sesinde 'fon vurgunu soruşturması', diğer kurumlar 'fon soruşturması' diye adlandırıyor; 'vurgun' yasa dışı kazanç çağrışımı taşırken 'fon' nötr.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda yaygınlaşmış bir ad olabilir; yine de tırnak ya da atıf olmadan kullanılıyor.",
+   "missing_context": [
+    "Soruşturmanın resmi adı ve savcılık açıklaması"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 kişi adliyeye sevk edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında gözaltına alınan 6 şüpheli adliyede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar gözaltındakileri 'şüpheli' ya da 'kişi' diye anıyor; her ikisi de tanımlama düzeyinde ve değerlendirici bir etiket değil.",
+   "alternative_explanation": "'Şüpheli' hukuki statüyü belirten nötr bir terimdir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasında yeni gelişme",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 şüpheli adliyede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "BirGün 'vurgun' sözcüğünü kendi sesinde kullanıyor; TRT Haber aynı soruşturmayı bu sözcük olmadan veriyor.",
+   "alternative_explanation": "Sözcük kamuoyunda yerleşmiş bir adlandırma olabilir.",
+   "missing_context": [
+    "Sözcüğün savcılık belgelerinde geçip geçmediği"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni dalga: 4 şüpheliye tutuklama kararı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete 'yeni dalga' ifadesini kullanıyor; bu soruşturma haberlerinde kalıplaşmış bir ifade ve bir rol ya da eylem yolu atamıyor.",
+   "alternative_explanation": "'Dalga' operasyonların aşamalarını anlatmak için yerleşik bir kalıptır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar adli sürecin farklı aşamalarını (sevk, tutuklama talebi, tutuklama) veriyor; aynı olgunun farklı boyutlarını değil, zaman içindeki ilerlemeyi yansıtıyor.",
+   "alternative_explanation": "Farklar yayın saatindeki bilgi düzeyinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin gündeminden düşmeyen fon soruşturmasında adliyeye sevk edilen 6 kişiden 4'ü tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme! 4 şüpheli daha tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Mynet tutuklamaları 'gündemden düşmeyen' bir soruşturmanın parçası olarak, Türkiye Gazetesi 'daha' ifadesiyle önceki tutuklamalar serisine yerleştiriyor.",
+   "alternative_explanation": "Soruşturmanın süreklilik içinde verilmesi okura sürecin aşamasını göstermek için standart bir bağlam.",
+   "missing_context": [
+    "Soruşturmanın önceki aşamalarındaki gözaltı ve tutuklama sayıları"
+   ]
+  }
+ ]
+}
