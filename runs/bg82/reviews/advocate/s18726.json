@@ -1,0 +1,149 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 08:22] AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin önemli isimlerinden",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kişiyi belirli bir siyasi anla ve \"önemli isimlerinden\" nitelemesiyle tanıtıyor; ancak bir alandaki olumlu izlenimin ayrı bir alandaki yargıya bağlandığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Ölüm haberlerinde kişinin bilinen anlarının anılması olağan bir biyografik pratiktir.",
+   "missing_context": [
+    "İki ayrı alandaki yargıyı birbirine bağlayan açık ifade"
+   ]
+  },
+  {
+   "card_id": "rosy-retrospection",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde geçmişin bugünden daha iyi olduğunu ileri süren karşılaştırmalı bir geriye dönük iddia yok.",
+   "alternative_explanation": "Haberler bir ölümü ve kişinin geçmiş görevlerini olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Karşılaştırmalı geriye dönük bir iddia"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 08:25] Eski Adalet Bakanı AK Partili Bekir Bozdağ hayatını kaybetti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişinin parti üyeliği belirtiliyor; ancak grup üyeliğine bağlı bir karar ya da farklı bir değerlendirme metinde yer almıyor.",
+   "alternative_explanation": "Parti üyeliği kişinin kimliğini tanımlamak için verilmiş olgusal bilgidir.",
+   "missing_context": [
+    "Gruba göre farklılaşan bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 08:18] SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 08:18] Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar sağlık sorununu ya da son sosyal medya paylaşımını başlıkta öne çıkarıyor; bu ayrıntıların bir yargıya bağlandığı metinde görülmüyor.",
+   "alternative_explanation": "Bu ayrıntılar okur ilgisini çeken olağan haber unsurları olabilir.",
+   "missing_context": [
+    "Belirgin ayrıntıya dayanan bir yargı"
+   ]
+  }
+ ]
+}

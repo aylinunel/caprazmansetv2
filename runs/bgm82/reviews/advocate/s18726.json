@@ -1,0 +1,221 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 08:22] AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 08:18] Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 08:18] SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberini bir başlık kişinin 15 Temmuz'daki rolü, biri son sosyal medya paylaşımı, biri sağlık sorunları üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar kişinin hayatının farklı gerçek yönlerini seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 08:20] Eski Adalet Bakanı ve AKP Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:29] Eski Bakan ve AK Parti Şanlıurfa Milletvekili Bekir Bozdağ vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı parti bir kurumun kendi sesinde \"AKP\", diğerinde \"AK Parti\" diye anılıyor; ölüm de \"hayatını kaybetti\" ve \"vefat etti\" diye veriliyor. Parti adının kısaltma biçimi Türk medyasında farklı çağrışımlar taşıyabiliyor.",
+   "alternative_explanation": "Kısaltma farkı kurumların yazım kurallarından kaynaklanan bir üslup farkı da olabilir.",
+   "missing_context": [
+    "Kurumların yazım kılavuzları"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[anka · 08:42] Eski TBMM Başkanvekili Bekir Bozdağ vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 08:17] Eski Adalet Bakanı Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi kurumlarda farklı unvanlarla (\"Eski TBMM Başkanvekili\", \"Eski Adalet Bakanı\") anılıyor; ancak bu unvanlar olgusal ve tanımlamanın ötesinde bir değerlendirme taşımıyor.",
+   "alternative_explanation": "Farklı unvanlar kişinin farklı gerçek görevlerine işaret ediyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "FETÖ'nün hain darbe girişimi sırasında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 10:14] Eski Adalet Bakanı Bekir Bozdağ hayatını kaybetti — AK Parti Şanlıurfa Milletvekili ve eski Adalet Bakanı Bekir Bozdağ 61 yaşında hayatını kaybetti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun girişinde kendi sesiyle \"hain\" nitelemesi kullanılıyor; başka bir kurum aynı ölüm haberini bu değerlendirme olmadan veriyor.",
+   "alternative_explanation": "\"Hain darbe girişimi\" ifadesi resmi söylemde yerleşik bir kalıp olarak kullanılıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 08:18] Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber bir ölüm olayıdır; başlık ve girişler onu daha geniş bir eğilim ya da kurumsal süreç içinde konumlandırmıyor.",
+   "alternative_explanation": "Biyografik bilgiler eğilim değil kişisel geçmiştir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir ölüm haberidir.",
+   "missing_context": []
+  }
+ ]
+}

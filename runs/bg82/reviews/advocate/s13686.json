@@ -1,0 +1,98 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanabilirlik ya da yakın zamanlı örneklerin bir tahmin veya risk yargısına gerekçe yapıldığı bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verilerini aktarıyor.",
+   "missing_context": [
+    "Bir risk tahmini ve ona gerekçe yapılan örnekler"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cnnturk · 21:27] SON DAKİKA HABERİ: Erzurum'da korkutan deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar küçük ölçekli bir depremi \"korkutan\" nitelemesiyle öne çıkarıyor; bunun bir yargıyı haksız biçimde etkilediği metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Nitelemenin halkın hissettiği sarsıntıyı aktarmak için kullanılmış olabileceği düşünülebilir.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 20:35] AFAD duyurdu: Erzurum'da korkutan deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Depremde herhangi bir olumsuzluk yaşanmadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum olumsuz bir nitelemeyle başlık atarken başka girişlerde olumsuzluk yaşanmadığı bilgisi yer alıyor; ancak bu farklı depremlere ilişkin ve olumsuz kanıta orantısız ağırlık verildiği açıkça belgelenmiyor.",
+   "alternative_explanation": "Olumsuz sözcük kullanımı tek başına yeterli değildir; nitelemenin okurun deneyimini yansıttığı düşünülebilir.",
+   "missing_context": [
+    "Erzurum depreminde hasar olup olmadığı"
+   ]
+  }
+ ]
+}

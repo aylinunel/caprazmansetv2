@@ -1,0 +1,214 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 20:35] AFAD duyurdu: Erzurum'da korkutan deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erzurum'un Çat ilçesi merkezli 3.9 büyüklüğünde bir deprem meydana geldi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında \"korkutan\" nitelemesini kullanıyor; girişte verilen ölçek 3.9 büyüklüğünde bir deprem ve hasar ya da kayıp bilgisi yok.",
+   "alternative_explanation": "\"Korkutan\" sarsıntının halk tarafından hissedilmesini anlatan yerleşik bir haber kalıbı olabilir.",
+   "missing_context": [
+    "Depremin hissedilme düzeyi ve hasar bilgisi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 02:57] Bodrum'da 4.2 büyüklüğünde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 03:04] Ege Denizi'nde 4,2 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Muğla’nın Bodrum ilçesine 66 km mesafede",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı depremin yeri bir kurumda \"Bodrum'da\", diğerinde \"Ege Denizi'nde\" diye veriliyor; merkez üssü kıyıdan 66 km uzakta iken \"Bodrum'da\" ifadesi yerleşim yerine yakınlık çağrışımı taşıyor.",
+   "alternative_explanation": "Okurların tanıdığı bir yer adını kullanmak bir okunabilirlik tercihi olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 03:10] Bodrum açıklarında 4.2 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 03:04] AFAD büyüklüğünü açıkladı! Muğla'da deprem meydana geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 03:09] Ege Denizi'nde 4,2 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı depremi bir başlık yakın turistik ilçe, biri resmi kurumun açıklaması, biri denizdeki merkez üssü üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Başlık farkları yerel okur ilgisi ya da kaynak gösterme tercihleriyle açıklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 18:48] Muğla'da 4,6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber bir deprem olayıdır; başlık ve girişler onu bir eğilim ya da önceki depremler dizisi içinde konumlandırmıyor.",
+   "alternative_explanation": "Tek bir deprem verisinin aktarılması olağan bir pratiktir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi seslerinde açık bir nedensellik iddiası yok.",
+   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}
