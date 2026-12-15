@@ -1,0 +1,265 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 09:42] Sanat dünyası abisini kaybetti...",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 12:00] Sanat dünyası Necati Akpınar’ın ardından ağlıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sanat camiası yasta: Sensiz çok eksik olacak bu dünya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'sanat dünyası abisini kaybetti', 'ardından ağlıyor', 'sanat camiası yasta' gibi değerlendirici ifadeler kullanıyor; aynı ölüm başka bir kurumda bu ifadeler olmadan, aynı olgularla veriliyor.",
+   "alternative_explanation": "Ölüm haberlerinde taziye dili yerleşik bir habercilik geleneğidir.",
+   "missing_context": [
+    "Sanat camiasından gelen tepkilerin ayrıntısı metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Güldür Güldür ve Aile Arasında'nın Yapımcısıydı: BKM'nin Kurucularından Necati Akpınar Hayatını Kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 07:03] Artıları eksileriyle Necati Akpınar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Necati Akpınar Metin Akpınar'ın oğlu mu, kardeşi mi?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 15:50] Necati Akpınar evli miydi, eşi kim?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kurucu ortaklık, yapımcılığını yaptığı yapımlar, artıları ve eksileri, akrabalık ilişkileri ya da evlilik hayatı.",
+   "alternative_explanation": "Kurumların farklı okur ilgilerine yönelik farklı haber türleri üretmesi olağandır.",
+   "missing_context": [
+    "Kurumların haber türü (portre, köşe yazısı, arama odaklı içerik) metinde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Necati Akpınar, 64 yaşında kansere yenik düştü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Akpınar, uzun süredir mücadele ettiği hastalık nedeniyle 8 Aralık Salı günü saat 02.00'de yaşamını yitirdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Necati Akpınar, 64 yaşında hayata veda etti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm bir kurumda 'kansere yenik düştü', bir diğerinde 'mücadele ettiği hastalık nedeniyle yaşamını yitirdi', bir başkasında 'hayata veda etti' sözcükleriyle anlatılıyor; 'yenik düşmek' bir yenilgi çağrışımı taşıyor.",
+   "alternative_explanation": "Bu ifadeler Türkçe ölüm haberlerinde yaygın ve birbirinin yerine kullanılan kalıplardır.",
+   "missing_context": [
+    "Kurumların üslup kılavuzları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "ad-hominem",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "64 yaşında kansere yenik düştü. Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kişinin bir alışkanlığını niteliyor; ancak metinde bu nitelemenin yerine geçtiği bir iddia, karar ya da eylem yok ve metin bir değerlendirme yazısı olabilir.",
+   "alternative_explanation": "Sağlık ayrıntısı ölüm nedeniyle ilgili bir bilgi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Metnin türü (köşe yazısı mı haber mi) belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1994 yılında Yılmaz Erdoğan ile birlikte Beşiktaş Kültür Merkezi'ni (BKM) kuran ünlü yapımcı Necati Akpınar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar kişinin kariyer geçmişini veriyor; ancak olayı bir eğilim, dizi ya da kurumsal süreç içine yerleştiren bir ifade yok.",
+   "alternative_explanation": "Biyografik bilgi ölüm haberlerinin olağan parçasıdır.",
+   "missing_context": [
+    "Daha geniş bir bağlam metinde yok."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Necati Akpınar Metin Akpınar'ın oğlu mu, kardeşi mi?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurumun kendi başlığı iki kişi arasındaki ilişkiyi 'oğlu mu, kardeşi mi' biçiminde iki seçeneğe indiriyor; ancak metinde başka bir seçeneğin (örneğin akraba olmamaları) belgelendiği görülmüyor.",
+   "alternative_explanation": "Başlık arama motorlarında sorulan soruları yansıtan bir soru kalıbıdır ve haberin devamında yanıt verilmiş olabilir.",
+   "missing_context": [
+    "İki kişi arasındaki gerçek ilişki metinde belirtilmiyor."
+   ]
+  }
+ ]
+}

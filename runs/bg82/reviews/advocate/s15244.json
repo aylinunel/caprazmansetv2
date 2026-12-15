@@ -1,0 +1,191 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz'de yüksek gerilim! Petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda petrol tankeri deniz mayınına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay bir kurumda tankerin kurala uymamasıyla, bir başkasında bölgesel gerilimle, bir diğerinde yalnızca olgu olarak sunuluyor; olgu aynı, çerçeve farklı. Bu farka bağlı bir yargı metinde yer almıyor.",
+   "alternative_explanation": "Kurumlar İran açıklamasının farklı cümlelerini başlığa taşımış olabilir.",
+   "missing_context": [
+    "Okurların sorumluluğu farklı başlıklara göre nasıl değerlendirdiği",
+    "Olayın bağımsız doğrulaması"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda peş peşe patlamalar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık art arda patlamaları çarpıcı biçimde öne çıkarıyor; ancak bunun bir sıklık tahmini ya da karar için gerekçe yapıldığı metinde görülmüyor.",
+   "alternative_explanation": "Birden çok tankerin aynı gün mayına çarpması olgusal olarak haber değeri taşır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini belgelemiyor.",
+   "alternative_explanation": "Patlama ve yangın haberleri doğası gereği olumsuzdur.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran ordusu, navigasyon sistemlerini kapatarak Hürmüz Boğazı’nın doğusundaki yasaklı bölgede seyreden bir petrol tankerinin deniz mayınına çarparak alev aldığını duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İran ordusu olayın tek resmi kaynağı olarak anılıyor; ancak kaynağın statüsünün bir yargıya belirleyici ağırlık olarak verildiği ve karşıt bir iddianın küçümsendiği metinde görülmüyor.",
+   "alternative_explanation": "Kurumlar tek erişilebilir resmi açıklamayı kaynağıyla birlikte aktarıyor.",
+   "missing_context": [
+    "Bağımsız kaynaklardan doğrulama",
+    "Tanker sahiplerinin ya da bayrak devletinin açıklaması"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kolay hatırlanan örneklerin bir tahmin ya da genellemenin gerekçesi olarak kullanıldığı görülmüyor.",
+   "alternative_explanation": "Önceki tanker olaylarının anılması dizinin olgusal bağlamıdır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "hot-hand-fallacy",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir başarı serisinin gelecekteki başarı olasılığına bağlandığı bir çıkarım yok.",
+   "alternative_explanation": "Haberler art arda olayları aktarıyor; bir başarı serisi değerlendirilmiyor.",
+   "missing_context": []
+  }
+ ]
+}

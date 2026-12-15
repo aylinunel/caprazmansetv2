@@ -1,0 +1,291 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'nin kurultay davasında karar: Ekrem İmamoğlu dahil 9 kişiye 2 yıl 1'er ay hapis cezası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı mahkeme kararını kurumlar farklı boyutlarla başlığa taşıyor: kimi beraat edeni, kimi siyasi yasağı, kimi hapis cezasını ve sanık sayısını öne çıkarıyor.",
+   "alternative_explanation": "Kararın birden çok haber değeri taşıyan unsuru olduğundan farklı seçimler olağan editoryal tercih olabilir.",
+   "missing_context": [
+    "Kararın gerekçesi ve tam metni metinde yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "aralarında tutuklu İBB Başkanı Ekrem İmamoğlu’nun da bulunduğu 12 sanığın",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Belediye Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu dahil 12 sanığın",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "görevden uzaklaştırılarak tutuklanan eski başkanı Ekrem İmamoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumların kendi sesinde 'tutuklu İBB Başkanı', 'görevinden uzaklaştırılan' ve 'eski başkanı' olarak anılıyor; bu unvanlar kişinin görevinin sürüp sürmediğine dair farklı konumlar belirtiyor.",
+   "alternative_explanation": "Unvan farkları kurumların görevden uzaklaştırmanın hukuki niteliğini farklı yorumlamasından doğabilir.",
+   "missing_context": [
+    "Kişinin resmi görev durumunu belirleyen kaynak metinde yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davasında karar günü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'ye çökme davasında İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar bekleniyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar davayı kendi seslerinde 'şaibeli' ya da 'CHP'ye çökme davası' olarak niteliyor; başka kurumlar aynı davayı yalın 'kurultay davası' olarak veriyor.",
+   "alternative_explanation": "Bu adlandırmalar kurumların davaya ilişkin önceki haber dilini sürdürmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Davanın iddianamesindeki adlandırma metinde yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şaibeli kurultay davasında karar çıktı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'ye çökme davasında İmamoğlu'na siyasi yasak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP 38. Kurultay Davası: İmamoğlu dahil 9 kişiye hapis ve siyaset yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı dava 'şaibeli kurultay davası', 'CHP'ye çökme davası' ve '38. Kurultay Davası' gibi farklı yan anlamlı adlarla anılıyor.",
+   "alternative_explanation": "Kurumlar davayı kamuoyunda bilinen farklı adlarla anıyor olabilir.",
+   "missing_context": [
+    "Davanın resmi adı metinde yok."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davasında karar günü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "usulsüzlük yapıldığı iddiasıyla",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum, karar açıklanmadan önce davayı 'şaibeli' sıfatıyla niteliyor; diğer kurumlar 'iddiasıyla' gibi atıf işareti kullanıyor.",
+   "alternative_explanation": "'Şaibeli' bir sıfattır, belirli bir aktöre fail olarak sorumluluk yükleyen bir cümle yapısı değildir; ayrıca ilk derece kararı açıklandıktan sonra sorumluluk kısmen mahkemece belirlenmiştir.",
+   "missing_context": [
+    "Kararın kesinleşip kesinleşmediği metinde yok.",
+    "Başlıkta adı geçen bir aktöre etken çatıyla suç yüklenip yüklenmediği belirsiz."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika! CHP'nin şaibeli kurultay davasında karar çıktı: İmamoğlu'na siyasi yasak getirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'nin kurultay davasında karar: Ekrem İmamoğlu dahil 9 kişiye 2 yıl 1'er ay hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı başlıkta 'şaibeli' sözcüğü ile kararın yalnızca İmamoğlu'na yönelik siyasi yasak boyutunun seçilmesi bir arada; ikisi de davayı ve kararı tek bir yönde sunuyor. Başka bir kurum aynı kararı bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Siyasi yasak, kararın en çok konuşulan sonucu olduğu için seçilmiş olabilir; 'şaibeli' ise davanın yerleşik adı olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Kurumun haber gövdesindeki diğer sunum tercihleri bilinmiyor."
+   ]
+  }
+ ]
+}

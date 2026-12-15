@@ -1,0 +1,272 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Başsavcılık, istifa eden BDDK Başkanı Şahap Kavcıoğlu dahil 5 isim hakkında soruşturma izni istedi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Şahap Kavcıoğlu hakkında soruşturma izni istendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "geçen hafta görevinden affını isteyen eski BDDK Başkanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı dosya bazı kurumlarda 'fon vurgunu', diğerlerinde 'fon soruşturması' olarak; aynı ayrılış bir kurumda 'istifa', başka birinde 'affını isteyen' olarak adlandırılıyor.",
+   "alternative_explanation": "'Fon vurgunu' bazı kurumların dosya için kullandığı yerleşik ad olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı ve kapsamına dair savcılık açıklaması metinde yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon soruşturmasında eski BDDK Başkanı Şahap Kavcıoğlu hakkında kritik bir gelişme yaşandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Şahap Kavcıoğlu hakkında soruşturma izni istendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eski BDDK Başkanı Şahap Kavcıoğlu için soruşturma izni talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'Türkiye'yi sarsan' ve 'vurgun' gibi değerlendirici sözcükler kullanıyor; başka kurumlar aynı olguyu bu sözcükler olmadan aktarıyor.",
+   "alternative_explanation": "Soruşturmanın ölçeği bu sözcüklerin seçilmesini açıklayabilir.",
+   "missing_context": [
+    "Soruşturmanın ölçeğine dair resmi veri metinde yok."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başsavcılık Şahap Kavcıoğlu için soruşturma izni istedi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Başsavcılık, istifa eden BDDK Başkanı Şahap Kavcıoğlu dahil 5 isim hakkında soruşturma izni istedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma henüz izin aşamasında; bir başlık 'fon vurgunu' ifadesini atıf işareti olmadan kullanıyor, ancak vurgunu belirli bir kişiye etken çatıyla yüklemiyor.",
+   "alternative_explanation": "'Fon vurgunu' bir dosya adı gibi kullanılıyor; adı geçen kişiye doğrudan fail rolü verilmiyor.",
+   "missing_context": [
+    "Başlığın kişiyi vurgunun faili olarak sunup sunmadığı belirsiz."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "istifa eden BDDK Başkanı Şahap Kavcıoğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eski BDDK Başkanı Şahap Kavcıoğlu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "görevinden affını isteyen eski BDDK Başkanı Şahap Kavcıoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumlarda 'eski BDDK Başkanı', 'istifa eden BDDK Başkanı' ve 'görevinden affını isteyen' biçimlerinde anılıyor.",
+   "alternative_explanation": "Bu adlandırmalar büyük ölçüde görev durumunu belirten tanıtıcı ifadelerdir; meşruiyet yargısı taşıdıkları açık değildir.",
+   "missing_context": [
+    "Etiketlerin değerlendirici bir yan anlam taşıdığını gösteren açık işaret yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sermaye piyasalarında gerçekleştirilen işlemlere ilişkin yürütülen \"fon soruşturması\" kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "geçtiğimiz hafta Bankacılık Düzenleme ve Denetleme Kurumu (BDDK) Başkanlığı görevinden istifa eden",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar soruşturma izni talebini süren 'fon soruşturması' ve kişinin bir hafta önceki istifası gibi bir süreç içine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam ajans metninden gelen ortak bir arka plan olabilir; bağlamın seçimi okumayı etkiler ama kendi başına kusur değildir.",
+   "missing_context": [
+    "Bağlam cümlelerinin ortak bir ajans metninden alınıp alınmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık bir ifade ile savcılığın adımını 'ardından' sözcüğüyle art arda bağlıyor; metinde bu bağ için yalnızca zaman sırası var.",
+   "alternative_explanation": "'Ardından' açık bir nedensellik bağlacı değildir; yalnızca kronolojiyi aktarıyor olabilir.",
+   "missing_context": [
+    "Savcılığın talebinin gerekçesi metinde yok."
+   ]
+  }
+ ]
+}

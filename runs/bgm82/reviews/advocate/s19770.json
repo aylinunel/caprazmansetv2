@@ -1,0 +1,285 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in sağ kolu Deniz Yavuzyılmaz, Yeni Parti'den istifa etti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti Genel Başkan Yardımcısı Deniz Yavuzyılmaz istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel'e en yakın isimlerdendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda resmi unvanıyla, başka kurumlarda 'Özgür Özel'in sağ kolu' ve 'en yakın isimlerdendi' biçiminde bir liderle ilişkisi üzerinden adlandırılıyor.",
+   "alternative_explanation": "'Sağ kolu' nitelemesi kişinin parti içindeki konumunu kısaca tarif eden tanıtıcı bir ifade olarak da okunabilir.",
+   "missing_context": [
+    "Kişinin parti içindeki rolünü tarif eden resmi bir kaynak metinde yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de gece yarısı depremi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 05:45] Deniz Yavuzyılmaz, Yeni Partiden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar istifayı kendi seslerinde 'şok' ve 'deprem' sözcükleriyle veriyor; başka bir kurum aynı olguyu bu sözcükler olmadan aktarıyor.",
+   "alternative_explanation": "Bu sözcükler parti açısından istifanın önemini vurgulayan yaygın haber başlığı kalıpları olabilir.",
+   "missing_context": [
+    "Partinin istifaya tepkisi ve etkisine dair bilgi metinde sınırlı."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ailesine yönelik saldırıları gerekçe gösterdi: Deniz Yavuzyılmaz, YENİ Parti'den istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yavuzyılmaz’ın istifası eşi Serpil Yavuzyılmaz hakkında başlatılan soruşturmanın ardından geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifayı bir kurum kişinin gerekçesi üzerinden, bir başkası partiye etkisi ve liderle yakınlığı üzerinden, bir diğeri eşi hakkındaki soruşturma üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Farklı boyutların öne çıkması, istifa metninin ve arka planın birden fazla haber değeri taşımasından kaynaklanabilir.",
+   "missing_context": [
+    "İstifa metninin tamamı metinde yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz istifaya böyle sürüklendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Genel Başkan Yardımcısı Yavuzyılmaz ayrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz, YENİ Parti'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ayrılık bir kurumda 'istifa etti', başka birinde 'ayrıldı', bir diğerinde 'istifaya sürüklendi' olarak veriliyor; sonuncusu kişiyi edilgen, sürüklenen bir konuma yerleştiriyor.",
+   "alternative_explanation": "'Sürüklendi' fiili istifanın arka planını anlatan bir habere giriş olarak seçilmiş olabilir.",
+   "missing_context": [
+    "Haberin devamında istifa sürecinin nasıl anlatıldığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi: Deniz Yavuzyılmaz partiden ayrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 05:45] Deniz Yavuzyılmaz, Yeni Partiden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı başlıkta 'istifa şoku' sözcüğü ile kişiyi liderle yakınlığı üzerinden tanıtan etiket birlikte kullanılıyor; ikisi de istifayı parti ve lider için bir sarsıntı olarak sunuyor. Başka bir kurum aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Liderle yakınlık bilgisi istifanın haber değerini açıklayan bir bilgi olarak da seçilmiş olabilir.",
+   "missing_context": [
+    "Haberin spot ve gövdesinde başka sunum tercihleri olup olmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamu ihaleleri, bürokratların birden fazla maaş alması ve fon kriziyle ilgili açıklamalarıyla tanınan Deniz Yavuzyılmaz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bir süreden beri eşi ve danışmanlarıyla ilgili çeşitli iddialar ortaya atılan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar istifayı kişinin önceki kamu harcaması açıklamaları ya da bir süredir süren iddialar dizisi içine yerleştiriyor.",
+   "alternative_explanation": "Arka plan bilgisi okuru bilgilendirmek için eklenmiş olabilir; bağlamın seçimi okumayı etkiler ama tek başına kusur değildir.",
+   "missing_context": [
+    "Önceki iddiaların içeriği metinde ayrıntılı yer almıyor."
+   ]
+  }
+ ]
+}

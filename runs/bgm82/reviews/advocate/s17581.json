@@ -1,0 +1,172 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "A Milli Takım ikinci torbada! EURO 2028 Elemeleri'nde Türkiye'nin muhtemel rakipleri",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu — A Milli Futbol Takımı, 2028 Avrupa Şampiyonası (EURO 2028) elemeleri I Grubu'nda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar torba konumunu ya da olası rakipleri, bazıları kesinleşen grubu öne çıkarıyor.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde haberlerin kura öncesi ve sonrası farklı anlarda yazılmasından kaynaklanıyor.",
+   "missing_context": [
+    "Aynı anda yayımlanan başlıkların karşılaştırılabileceği yeterli örnek yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "EURO 2028 Elemeleri'nde kura heyecanı başlıyor!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı'nın 2028 Avrupa Şampiyonası eleme rakipleri yarın belirlenecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar kura çekimini kendi seslerinde 'heyecan' sözcüğü ve ünlemle veriyor; başka kurumlar aynı olguyu yalın aktarıyor.",
+   "alternative_explanation": "'Kura heyecanı' spor haberciliğinde yerleşik bir kalıptır ve olayı olgulardan öteye anlamlı ölçüde olumlu ya da olumsuz göstermeyebilir.",
+   "missing_context": [
+    "Sözcüğün olayı olgulardan öte bir yönde sunup sunmadığı belirsiz."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Elemelerdeki 12 grup birincisi ve en iyi 8 grup ikincisi, doğrudan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerde iki seçeneği tek seçenekmiş gibi sunan bir kurgu yok.",
+   "alternative_explanation": "Haberler kura ve eleme formatını olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Kurumun kendi sesiyle iki seçenekli bir kurgu kurduğu bir başlık ya da spot yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye, kura çekimine ikinci torbadan katılacak.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerde iki olayı nedensellik bağıyla birleştiren bir ifade yok.",
+   "alternative_explanation": "Haberler kura bilgisini olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Nedensellik iddiası içeren bir başlık ya da spot yok."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "A Milli Takım'ın EURO 2028 Elemeleri'ndeki rakipleri belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber yapısal ya da tekrar eden bir sorunu değil, planlı bir spor etkinliğini aktarıyor.",
+   "alternative_explanation": "Kura çekimi tek seferlik bir olaydır; olay odaklı anlatım doğaldır.",
+   "missing_context": [
+    "Haberin bir yapısal soruna ait olduğunu gösteren bağlam yok."
+   ]
+  }
+ ]
+}
