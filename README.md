@@ -504,6 +504,14 @@ Run the advocate and skeptic agents, then:
 python -m biasguard.news apply --run runs/bg82 --pack 2026-11-14 --card-status validation/reference/card_status.json --out dist/capraz-8/build/biasguard.json
 ```
 
+To review newer events in the same runs (catch-up, Dec 2026: the 100 most-covered events of 14 Nov–14 Dec),
+add them with `inputs --top 100 --since 2026-11-14` (it keeps the events already held), write tasks with
+`--tasks-dir <scratch>` and run the agents on the new batches only. Then `apply`, then
+`python -m biasguard.explain_rules --run runs/bg82 --core <core.bin>`, then `apply` again (it attaches the texts), and
+copy the two `biasguard.json` files to `data/reference/biasguard.json` and `biasguard-media.json`: the daily run puts
+those in place of the carried-forward copies. Recompute the AI-signed findings with
+`python -m capraz_pipeline.aix --data <build dir after pack>`.
+
 The media-technique pass is the same with `--catalog media` and its own run folder (`runs/bgm82`, output
 `biasguard-media.json`). To put both into an existing `core.bin` without rerunning the pipeline:
 
