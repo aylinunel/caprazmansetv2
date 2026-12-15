@@ -1,0 +1,199 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "PKK'lı teröristlerin silahlı saldırısında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar başlığı 'şehidimiz' iyeliğiyle bir 'biz' grubu kuruyor, AA ise failleri 'PKK'lı teröristler' olarak tanımlıyor; gruplar metinde açıkça ayrılıyor.",
+   "alternative_explanation": "Şehit edilen bir kamu görevlisi için 'şehidimiz' ifadesi Türk basınında yerleşik bir dildir; bir yargı ya da değerlendirmeyi grup üyeliğine göre çarpıttığını göstermez.",
+   "missing_context": [
+    "Grup üyeliğine bağlı farklı bir değerlendirme ya da muamele örneği",
+    "Karşılaştırılabilir vakalarda farklı standart uygulandığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2015'teki hain saldırıda gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ahaber başlığı duygusal yüklü 'hain saldırı' ifadesini kullanıyor, ancak metin bu duyguyu bir risk/fayda tahmini veya karara bağlamıyor.",
+   "alternative_explanation": "Duygusal sözcükler terör saldırısı haberlerinde olağan bir anlatım biçimidir; karar ya da tahmin içermeyen bir haberde duygu kanıtın yerine geçmiş sayılamaz.",
+   "missing_context": [
+    "Duyguya bağlı bir karar veya risk tahmini",
+    "Olgular sabitken duyguyla değişen bir yargıyı gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 18:53] Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı yakalama olgusu BirGün'de 'öldürülen'/'firari şüpheli', Karar'da 'şehidimizin kanı yerde kalmadı'/'faili' sözcükleriyle sunuluyor; olgu aynı, sunum farklı.",
+   "alternative_explanation": "Kurumlar farklı yerleşik üslup ve sözcük tercihlerine sahip olabilir; metin bu sunum farkının bir yargı ya da tercihe yol açtığını göstermiyor.",
+   "missing_context": [
+    "Sunum farkının okur ya da karar verici üzerindeki etkisine dair kanıt",
+    "Çerçeveye dayanan açık bir tercih veya öneri"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı! Bakan Çiftçi: Devlet unutmaz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı, Jandarma Binbaşı Arslan Kulaksız'ı 2015 yılında ailesinin yanında şehit eden terörist ve ona yardım eden 2 şahsın yakalandığını duyurdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerin büyük kısmı yakalamayı İçişleri Bakanlığı ve Bakan Çiftçi'nin açıklamasına dayandırıyor; bakanın sözü başlığa taşınıyor.",
+   "alternative_explanation": "Resmî bir güvenlik operasyonunun duyurusunda yetkili kurumu kaynak göstermek olağan ve gerekçeli bir habercilik pratiğidir.",
+   "missing_context": [
+    "Bakanlık açıklamasının çelişen bir kanıta rağmen tek dayanak yapıldığına dair bilgi",
+    "Bağımsız doğrulama veya yargı aşamasına ilişkin bilgi"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ailesinin yanında şehit edilen Jandarma Binbaşı Arslan Kulaksız'ın",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler adı verilen tek bir şehit üzerine kurulu, ancak metinde bir yardım ya da kaynak tahsisi kararı ve grup karşılaştırması yok.",
+   "alternative_explanation": "Belirli bir faile yönelik yakalama haberinde mağdurun adının öne çıkması haberin konusundan kaynaklanır.",
+   "missing_context": [
+    "Bir tahsis veya yardım kararı ve karar verici",
+    "Benzer durumdaki isimsiz grupla karşılaştırma"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Şamil Tayyar, fon vurgununa karışan isimler nedeniyle kararnamenin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Fon vurgunu ile kararname arasındaki ilişki bir siyasetçiye atfedilerek aktarılıyor ve cümle kesik; metin bu ilişkinin seçilmiş rastlantılardan çıkarıldığını göstermiyor.",
+   "alternative_explanation": "Bağlantı bir kaynağın beyanı olarak aktarılmış olabilir; kurum ilişkiyi kendi sesiyle savunmuyor.",
+   "missing_context": [
+    "Şamil Tayyar beyanının tamamı",
+    "Kararnamenin gerekçesine dair resmi açıklama"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Valiler kararnamesi Resmi Gazete'de yayımlandı! 19 ilin valisi değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı kararnameyi farklı rakam ve vurgu ile veriyor, ancak metin eşdeğer seçeneklerin farklı sunulup buna bağlı bir tercih yapıldığını göstermiyor.",
+   "alternative_explanation": "19 il gibi farklı rakamlar erken/eksik bilgi veya farklı sayım yönteminden kaynaklanabilir.",
+   "missing_context": [
+    "Kararnamenin resmi metni ve kesin rakamlar",
+    "Okur ya da karar verici tepkisine dair veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar Muğla Valisini öne çıkarıyor; metin bu çarpıcı ayrıntının bir yargıya haksız biçimde ağırlık verdiğini açıkça göstermiyor.",
+   "alternative_explanation": "Fon vurgunu iddiası güncel bir kamusal tartışma olduğundan Muğla Valisinin öne çıkarılması haber değeriyle açıklanabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  }
+ ]
+}

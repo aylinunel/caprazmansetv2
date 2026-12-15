@@ -1,0 +1,238 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Şamil Tayyar, fon vurgununa karışan isimler nedeniyle kararnamenin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metindeki tek açık nedensellik ifadesi (\"nedeniyle\") bir siyasetçiye atfediliyor ve kesik; kurumun kendi sesiyle kurduğu bir nedensellik iddiası yok.",
+   "alternative_explanation": "Kurum, bir siyasetçinin iddiasını aktarıyor; aktarılan söz kurumun tekniği sayılmaz.",
+   "missing_context": [
+    "Şamil Tayyar beyanının tam metni",
+    "Kararnamenin gerekçesi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "41 ilin valisi değişti: Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Valiler Kararnamesi Resmi Gazete'de! 41 ilin valisi değişti | AFAD Başkanlığı'na Önder Bozkurt",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 ilin valisi merkeze çekildi: Aralarında, fon vurgununda adı geçen Muğla valisi de var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararnameyi sol ve birgun fon vurgunu iddiasında adı geçen valinin görevden alınması üzerinden, ahaber ise AFAD Başkanlığına yapılan atama üzerinden başlığa taşıyor; çoğu kurum yalnızca sayıyı veriyor.",
+   "alternative_explanation": "Hangi atamanın öne çıkacağı kurumların okur kitlesinin ilgisine ve haber değeri değerlendirmesine göre değişebilir.",
+   "missing_context": [
+    "Kararnamedeki tüm atamaların tam listesi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda adı geçen Muğla Valisi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Merkeze alınlar arasında, fon vurgununa adı karışan Muğla Valisi İdris Akbıyık da yer aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 vali merkeze çekildi, 27 valinin görev yeri değişti, 15 yeni vali atandı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "\"Vurgun\" değerlendirme içeren bir kelime ve aynı olgu başka kurumlarca bu kelime olmadan verilebiliyor; ancak kelime olayın yaygın adı olarak farklı yönelimli kurumlarca (karar dahil) kullanılıyor.",
+   "alternative_explanation": "\"Fon vurgunu\" kamuoyunda yerleşmiş bir dosya adı olabilir; bu durumda değerlendirme değil tanımlama işlevi görür.",
+   "missing_context": [
+    "\"Fon vurgunu\" teriminin soruşturma belgelerinde ya da resmi açıklamalarda nasıl geçtiği"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 vali merkeze çekildi, 41 ilin valisi değişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde oran veya pay yok; yalnızca mutlak sayılar (41 il, 14 vali) veriliyor.",
+   "alternative_explanation": "Atama haberleri doğası gereği mutlak sayılarla aktarılır.",
+   "missing_context": [
+    "Önceki kararnamelerle karşılaştırmalı sayılar"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Valiler Kararnamesi Resmi Gazete'de yayımlandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Merkeze çekilen valiler arasında fon vurgununda adı geçen Muğla Valisi, AKP'li vekilin tehdit iddiasıyla gündeme gelen Burdur Valisi, Kartalkaya faciası esnasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Birgun girişi kararnameyi, görevden alınan valilerin daha önce gündeme gelen olaylarıyla (fon vurgunu, tehdit iddiası, Kartalkaya) ilişkilendirerek daha geniş bir bağlama yerleştiriyor.",
+   "alternative_explanation": "Önceki olaylara değinmek okura arka plan bilgisi sağlamaya yönelik olağan bir habercilik pratiği olabilir.",
+   "missing_context": [
+    "Bu valilerle ilgili önceki olayların resmi sonuçları"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 vali İçişleri Bakanlığı emrine alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 vali merkeze çekildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Merkeze çekildi\", \"merkeze alındı\" ve \"Bakanlık emrine alındı\" aynı idari işlemi anlatıyor; farklar çağrışımdan çok üslup ve uzunluk farkı.",
+   "alternative_explanation": "Bunlar idari dilde eşanlamlı kalıplardır.",
+   "missing_context": [
+    "Kurumların bu ifadeleri başka haberlerde nasıl kullandığı"
+   ]
+  }
+ ]
+}
