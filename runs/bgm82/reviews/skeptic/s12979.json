@@ -1,0 +1,251 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlığının kaldırılması için fezleke hazırlandı: Örgüt kurma, haksız mal varlığı, çocuk istismarı iddiası dahil 5 ayrı suçlama!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı fezleke haberinin başlıkları farklı boyutları öne çıkarıyor: biri suçlamaların içeriğini, diğeri usul sürecini.",
+   "alternative_explanation": "Kurumlar savcılık açıklamasının farklı kısımlarını seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke: Ağır suçlamalar yer aldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde suçlamaları 'ağır' olarak niteliyor; diğerleri aynı olguyu bu niteleme olmadan veriyor.",
+   "alternative_explanation": "'Ağır' suç türlerinin hukuki ağırlığını betimleyen bir sözcük olabilir; cue listesindeki sözcükler kadar değerlendirici değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül için fezleke: Ankara Başsavcılığından dokunulmazlık hamlesi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında dokunulmazlığının kaldırılması talebiyle fezleke düzenlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı usul işlemi bir kurumda 'hamle', diğerinde 'fezleke düzenlendi' olarak adlandırılıyor.",
+   "alternative_explanation": "'Hamle' gazetecilikte 'adım' anlamında nötr kullanılabilir; yan anlam farkı belirsiz.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "çocuk istismarı iddiası dahil 5 ayrı suçlama!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar suçu Sarıgül'e doğrudan yüklemiyor, 'iddia' ve 'suçlama' gibi atıf işaretleri kullanıyor.",
+   "alternative_explanation": "Fezleke usul işlemidir ve kurumlar bunu böyle aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bağımsız Erzincan Milletvekili Mustafa Sarıgül",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "28. Dönem Erzincan Milletvekili Mustafa Sarıgül",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sarıgül farklı unvanlarla anılıyor ('bağımsız milletvekili', '28. dönem milletvekili'); bunlar tanımlayıcıdır, değerlendirme taşımıyor.",
+   "alternative_explanation": "Unvan farkları bilgi düzeyindedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun başlığında ünlem ve suçlamaların sıralanması birlikte yer alıyor; başka kurum aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Suçlamaların sıralanması olgusal içeriktir; iki tercihin aynı değerlendirici yönde olduğu açık değil.",
+   "missing_context": []
+  }
+ ]
+}

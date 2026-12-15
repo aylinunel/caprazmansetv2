@@ -1,0 +1,234 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray-Aston Villa maçına Alman hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray - Aston Villa maçına Alman hakem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hakem haberini veren kurumlar aynı boyutu (hakemin kimliği) neredeyse aynı sözcüklerle başlığa taşıyor; aynı olgunun farklı boyutları öne çıkarılmıyor.",
+   "alternative_explanation": "Diğer başlıklar (yayın kanalı, muhtemel 11, sonuç) aynı olgunun farklı boyutları değil, farklı alt haberlerdir.",
+   "missing_context": [
+    "Aynı olgunun farklı boyutlarını öne çıkaran başlık çifti"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sonuç 'mağlup etti', 'yendi', 'tek golle geçti' sözcükleriyle veriliyor; farklar yan anlamda değil üslup ve uzunlukta.",
+   "alternative_explanation": "Spor dilindeki eş anlamlı fiiller yerleşik kalıplardır ve aynı olguyu nötr biçimde aktarır.",
+   "missing_context": [
+    "Sözcüklerin okurda farklı değerlendirme uyandırdığına dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şampiyonlar Ligi'nde kritik maç",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray-Aston Villa Şampiyonlar Ligi maçı ne zaman, saat kaçta, hangi kanalda?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum maçı kendi sesiyle 'kritik maç' olarak niteliyor; başka bir kurum aynı yayın bilgisini bu niteleme olmadan veriyor.",
+   "alternative_explanation": "'Kritik' spor haberciliğinde puan durumuna bağlı yaygın ve hafif bir betimleyicidir; değerlendirme yükü düşük olabilir.",
+   "missing_context": [
+    "Maçın puan durumu açısından önemine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray-Aston Villa maçı ne zaman, saat kaçta ve hangi kanalda?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir kurum ifadesi yok.",
+   "alternative_explanation": "Başlıklar bilgi ve sonuç aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay bir futbol maçı; sorumluluğun belirlenmediği bir soruşturma veya yargı süreci yok.",
+   "alternative_explanation": "Maç sonucu kuralları belli bir spor olayıdır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son 7 resmi maçını kazanan sarı-kırmızılılar, Avrupa'da da Lille ve Stuttgart galibiyetleriyle çıkışa geçti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "üst üste üçüncü galibiyetini alarak Şampiyonlar Ligi tarihindeki en uzun",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumların ledeleri maçı bir galibiyet serisi ve puan gelişimi içine yerleştiriyor.",
+   "alternative_explanation": "Seri bilgisi spor haberlerinde rutin bağlam bilgisidir; bu bir teknik tespitidir, yanlılık iddiası değildir.",
+   "missing_context": [
+    "Seri bilgisinin doğruluğu (bir kurumun ledesi önceki haftanın sonucunu aktarıyor)"
+   ]
+  }
+ ]
+}

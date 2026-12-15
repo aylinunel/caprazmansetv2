@@ -1,0 +1,214 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş - Hapoel Beer-Sheva maçında tribünler karıştı! Bir taraftar yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tribün olayları öne çıkarılıyor; bunun bir yargıyı haksız biçimde etkilediği gösterilmiyor.",
+   "alternative_explanation": "Maçın durmasına yol açan olaylar haber değeri taşır.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş Hapoel Beer-Sheva’yı ağırlayacak, ama Batum’da",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar farklı vurgular taşıyor; ancak eşdeğer tanımlar arasında sunuma bağlı bir tercih kaydedilmiyor.",
+   "alternative_explanation": "\"Ama Batum'da\" vurgusu olağandışı stat bilgisini aktarıyor.",
+   "missing_context": [
+    "Sunuma bağlanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "UEFA Avrupa Ligi'ndeki temsilcimiz Beşiktaş",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Temsilcimiz\" ve övgü dili bir aidiyet ifade ediyor; ancak kart bu tür ortak sözcüklerin yetersiz olduğunu belirtiyor ve farklı standart uygulandığı gösterilmiyor.",
+   "alternative_explanation": "Türk takımını \"temsilcimiz\" diye anmak spor basınında yerleşik bir kalıptır.",
+   "missing_context": [
+    "Karşılaştırılabilir davranışa farklı standart uygulandığını gösteren örnek"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki olumlu nitelik yan yana anılıyor; ancak birinin ilgisiz bir yargıya taşındığı açıkça bağlanmıyor.",
+   "alternative_explanation": "Kurum iki ayrı olguyu (destek, galibiyet) birlikte aktarıyor olabilir.",
+   "missing_context": [
+    "İki nitelik arasında kurulan açık bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş, Hapoel Beer-Sheva maçına hazır",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, beklenen ödül ya da ödül sonrası düşüş yok.",
+   "alternative_explanation": "Konu bir maç haberidir.",
+   "missing_context": [
+    "Ödül öncesi/sonrası davranış verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş ilk 11'leri belli oldu mu?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıralı bir listede konuma bağlı hatırlama ya da seçim bildirilmiyor.",
+   "alternative_explanation": "Kadro sorusu bellek etkisi içermez.",
+   "missing_context": [
+    "Konuma bağlı hatırlama verisi"
+   ]
+  }
+ ]
+}

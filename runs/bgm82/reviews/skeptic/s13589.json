@@ -1,0 +1,215 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı olguyu değil farklı olguları (hakem, kadro, stat, yayın saati) ve farklı anları veriyor.",
+   "alternative_explanation": "Maç öncesi farklı gelişmelerin ayrı haberleri; vurgu farkı değil konu farkı.",
+   "missing_context": [
+    "Aynı olgu için farklı boyutların öne çıktığı başlıklar"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Shakhtar Donetsk ile kozlarını paylaşacak Fenerbahçe'de kamp kadrosu netleşti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Shakhtar Donetsk ile İngiltere'de karşılaşacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Kozlarını paylaşacak\" ile \"karşılaşacak\" aynı eylem için kullanılıyor; fark çağrışım değil üslup farkı.",
+   "alternative_explanation": "Spor haberciliğinde yerleşik deyimler tarafsızdır.",
+   "missing_context": [
+    "Çağrışımı farklı bir sözcük çifti"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Shakhtar Donetsk Fenerbahçe Şampiyonlar Ligi maçı bugün mü yarın mı?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Bugün mü yarın mı?\" bir tarih sorusu; bir sorunu iki seçeneğe indiren bir ikilem değil.",
+   "alternative_explanation": "Arama motoru odaklı soru başlığı, okurun sorusunu yansıtır.",
+   "missing_context": [
+    "Gerçek bir seçenek daraltması"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ukrayna'daki savaş nedeniyle iç saha maçlarını ülkesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Açık bir nedensellik ifadesi var; ancak savaş nedeniyle iç saha maçlarının yurt dışında oynanması belgelenmiş bir düzenlemedir, birlikte görülme çıkarımı değildir.",
+   "alternative_explanation": "UEFA'nın bilinen güvenlik kararı arka plan bilgisidir.",
+   "missing_context": [
+    "İlgili UEFA kararının metinde kaynak olarak anılması"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "UEFA Şampiyonlar Ligi'nde iki Türk teknik direktörün düellosu bu akşam Londra'da yaşanacak.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Düello\" mecazı spor haberciliğinde yerleşik bir kalıp; bir düşman ya da eylem yolu atamıyor.",
+   "alternative_explanation": "Spor yazımında rekabet mecazları ölü mecazlardır.",
+   "missing_context": [
+    "Rol atayan bir mecaz kullanımı"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Shakhtar Donetsk maçının hazırlıkları başladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Konu yapısal ya da tekrarlayan bir sorun değil, bir maç önizlemesi.",
+   "alternative_explanation": "Spor önizlemesi için yapısal bağlam gerekmez.",
+   "missing_context": [
+    "Yapısal bir sorunun varlığı"
+   ]
+  }
+ ]
+}

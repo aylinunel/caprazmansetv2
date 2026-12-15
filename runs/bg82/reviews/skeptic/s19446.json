@@ -1,0 +1,140 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu'nun akrabasına gözaltı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı gözaltıyı farklı unsurlarla veriyor; ancak metinde eşdeğer sunumlara dayalı bir tercih veya yargı kurulmuyor.",
+   "alternative_explanation": "Başlık farkları editoryal öncelik ve üslupla açıklanabilir.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar gözaltına alınan kişinin bir siyasetçiyle akrabalığını belirtiyor; ancak iki değişken arasında açık bir ilişki iddiası ileri sürülmüyor.",
+   "alternative_explanation": "Akrabalık bilgisi okurun kişiyi tanıması için verilen olgusal bir tanımlama olabilir.",
+   "missing_context": [
+    "Akrabalık ile soruşturma arasında bir ilişki iddiası metinde yok."
+   ]
+  },
+  {
+   "card_id": "representativeness-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tutuklu İBB Başkanı Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir prototipe benzerliğin bir olasılık veya kategori yargısına kanıt olarak kullanıldığı bir ifade yok.",
+   "alternative_explanation": "Kişinin tanımlanması bir benzerlik çıkarımı değil, kimlik bilgisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık çarpıcı bir ayrıntıyı öne çıkarıyor; ancak bu çarpıcılığın bir yargıya gerekçe yapıldığı görünmüyor.",
+   "alternative_explanation": "Soruşturmada etkin pişmanlık beyanı haber değeri taşıyan bir ayrıntı olabilir.",
+   "missing_context": [
+    "İtirafçının kim olduğu ve beyanın içeriği metinde yok."
+   ]
+  }
+ ]
+}

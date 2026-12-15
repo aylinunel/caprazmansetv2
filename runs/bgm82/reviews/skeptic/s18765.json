@@ -1,0 +1,211 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sonuç 'mağlup oldu' ve 'yenildi' gibi eş anlamlı sözcüklerle veriliyor; fark üslup düzeyinde.",
+   "alternative_explanation": "Spor dilinin yerleşik eş anlamlıları.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş, Bayer Leverkusen maçına hazır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş, Bayer Leverkusen deplasmanına üç eksikle çıkacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Maç öncesi haberlerde biri hazırlığın tamamlanmasını, diğeri eksik oyuncuları öne çıkarıyor.",
+   "alternative_explanation": "Bunlar aynı olgunun boyutları değil, farklı olgular (antrenman ve sakatlık) olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bayer Leverkusen'de Beşiktaş alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "taraftarlarımızın bilet talebinde yaşanan yoğunluğun ardından Leverkusen yönetimi harekete geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum bilet talebi yoğunluğunu kendi sesinde 'alarm' sözcüğüyle başlığa taşıyor; aynı olgu ledede bu sözcük olmadan anlatılabiliyor.",
+   "alternative_explanation": "'Alarm' spor basınında abartılı ama yerleşik bir başlık kalıbı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş ilk 8 için sahada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan kurum ifadesi yok.",
+   "alternative_explanation": "Başlıklar bilgi aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "polisin yanlış yönlendirmesi dolayısıyla stattaki yerini planlanandan 25 dakika geç aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun ledesinde gecikme açıkça polisin yönlendirmesine bağlanıyor; bu bağın dayanağı metinde belirtilmiyor.",
+   "alternative_explanation": "Bilgi kulüp veya UEFA açıklamasına dayanıyor olabilir; kaynak metinde görünmüyor.",
+   "missing_context": [
+    "Gecikme nedenine ilişkin resmî açıklama"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş, UEFA Avrupa Ligi'nin 6. haftasında deplasmanda karşılaştığı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Konu tekil bir maç; bağlamda yinelenen ya da yapısal bir sorun gösterilmiyor.",
+   "alternative_explanation": "Maç haberleri doğası gereği tekil olaylardır.",
+   "missing_context": []
+  }
+ ]
+}

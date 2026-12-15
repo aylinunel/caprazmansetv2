@@ -1,0 +1,259 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davası! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay'dan 'mutlak butlan' kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde kurultayı 'şaibeli' olarak niteliyor; başka kurum aynı kararı bu sözcük olmadan veriyor.",
+   "alternative_explanation": "Sözcük dava konusu iddiaları özetlemek için kullanılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay \"mutlak butlan\"a karşı yapılan başvuruyu görüşmeden reddetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay, CHP'nin temyiz başvurusunu usulden reddetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı karar bir kurumda 'görüşmeden reddetti', diğerinde 'usulden reddetti' olarak veriliyor; ilki esas incelemesi yapılmamasını öne çıkaran bir yan anlam taşıyor.",
+   "alternative_explanation": "'Görüşmeden' usulden reddin gündelik dile aktarımı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay’dan ‘mutlak butlan’ kararı: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı karar başlıklarda farklı boyutlarla öne çıkıyor: kimin görevde kaldığı, Lütfü Savaş yönündeki bozma, CHP'nin kaybı.",
+   "alternative_explanation": "Kararın birden fazla hukuki sonucu var; kurumlar farklı sonuçları seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karara tepki gösteren Yeni Parti Genel Başkanı Özgür Özel",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in CHP Genel Başkanı olduğu dönemde yapılmıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Özel farklı unvanlarla anılıyor; bu fark zaman ve parti değişikliğine bağlı tanımlamadır, değerlendirme taşımıyor.",
+   "alternative_explanation": "Unvan farkı olgusal değişikliği yansıtıyor olabilir.",
+   "missing_context": [
+    "Özel'in güncel parti ve unvanı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay'dan 'mutlak butlan' kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun başlığında ünlem ile CHP'nin kaybını öne çıkaran seçim birlikte var; ancak ledesi olmadığından iki tercihin aynı yönde birleştiği sınırlı biçimde gözlenebiliyor.",
+   "alternative_explanation": "Kısa başlık formatı ünlemi rutin olarak kullanıyor olabilir.",
+   "missing_context": [
+    "İlgili haberin ledesi"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurultayın önü açıldı! Yargıtay’dan ‘mutlak butlan’ itirazına ret",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay’dan ‘mutlak butlan’ kararı: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonuç ifadeleri ('önü açıldı', 'devam edecek') başlıkta kararın kendisiyle birlikte yer alıyor; olay yalnızca ledede kalmıyor.",
+   "alternative_explanation": "Sonuç bilgisi kararın doğrudan hukuki etkisini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

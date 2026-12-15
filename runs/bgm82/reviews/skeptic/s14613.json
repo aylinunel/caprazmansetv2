@@ -1,0 +1,254 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti, Adalet Bakanı Sayın Akın Gürlek ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Akın Gürlek’le görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum bakanı kendi sesinde 'Sayın' hitabıyla, diğerleri unvanla veya yalnızca adıyla anıyor.",
+   "alternative_explanation": "'Sayın' resmî nezaket hitabıdır; tanımlamanın ötesinde belirgin bir değerlendirme yükü taşımayabilir.",
+   "missing_context": [
+    "Kurumun bu hitabı diğer siyasetçiler için de kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "iktidarın \"Terörsüz Türkiye\" şeklinde nitelendirdiği son çözüm süreci",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ile Meclis'te bir araya gelerek \"çözüm\" sürecindeki son durumu görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç bir kurumun kendi sesinde 'Terörsüz Türkiye süreci', başkalarında 'çözüm süreci' olarak adlandırılıyor; bir kurum ilk adı açıkça iktidarın nitelemesi olarak işaretliyor. Adlar farklı yan anlam taşıyor.",
+   "alternative_explanation": "'Terörsüz Türkiye' sürecin resmî adı olarak benimsenmiş olabilir.",
+   "missing_context": [
+    "Sürecin resmî belgelerdeki adı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı görüşmenin başlıkları farklı gündem boyutlarını öne çıkarıyor: biri süreci, diğeri cezaevi sorunlarını.",
+   "alternative_explanation": "Görüşmenin gündemi birden fazla konu içeriyordu; kurumlar açıklamadaki farklı maddeleri seçmiş olabilir.",
+   "missing_context": [
+    "Görüşmeye ilişkin resmî açıklamanın tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da siyasi temaslar hız kazandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ve ledelerde 'skandal', 'tarihi' gibi açıkça değerlendirici sözcükler bulunmuyor; 'hız kazandı' betimleyici bir ifade.",
+   "alternative_explanation": "Görüşme haberleri büyük ölçüde nötr dille veriliyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde İzleme Komisyonu için siyasi partilerin grup başkanlıklarına yazı gönderilirken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "9 Ekim'deki ziyaretin ardından bugün TBMM'de MHP Genel Başkanı Devlet Bahçeli ile yeniden bir araya geliyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı ledeler görüşmeyi bir politika sürecine (İzleme Komisyonu) ve önceki görüşmelere bağlıyor.",
+   "alternative_explanation": "Bu bağlam bilgisi olağan habercilik pratiğidir; teknik yalnızca tespit edilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Terörsüz Türkiye\" süreci kapsamında Ankara'da siyasi temaslar hız kazandı. Dün Adalet Bakanı Sayın Akın Gürlek ile görüşen",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bahçeli, DEM Parti İmralı heyetiyle görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun ledesinde süreç adı ve 'Sayın' hitabı birlikte yer alıyor; ancak bunların aynı değerlendirici yönü gösterdiği ve diğer kurumların aynı olguları bu bileşim olmadan verdiği açık değil.",
+   "alternative_explanation": "Bu tercihler resmî adlandırma ve nezaket kalıbı olabilir.",
+   "missing_context": [
+    "Kurumun başlık ve ledesindeki tercihlerin değerlendirici yönüne dair daha açık işaret"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu operasyonu: 3 isim tutuklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu soruşturmasında 3 tutuklama! Burak Yeter ve 9 kişi serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı karar bir başlıkta tutuklananlar, diğerinde serbest bırakılanlar öne çıkarılarak veriliyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı isimleri öne almış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu operasyonu: 1 kişi tutuklandı, 9 kişi serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ceylan Kaya tutuklandı! 9 isme yurt dışı yasağı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 9 kişi için bir kurum 'serbest', diğeri 'yurt dışı yasağı' sözcüğünü kullanıyor; biri özgürlüğü, diğeri kısıtlamayı çağrıştırıyor.",
+   "alternative_explanation": "Adli kontrolle serbest bırakma her iki yönü de içerir; kurumlar farklı yönü seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik soruşturmada yeni gelişme: Ceylan Kaya tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'flaş karar' ifadesini kullanıyor; başka kurum aynı gelişmeyi bu ifade olmadan veriyor.",
+   "alternative_explanation": "'Flaş' haber aciliyeti bildiren yaygın bir kalıp olabilir; değerlendirme yükü sınırlı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "35 şüpheliden 19'u gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "35 şüpheliden 19'u gibi pay verisi var; farklı bir karşılaştırma nüfusu belgelenmiyor.",
+   "alternative_explanation": "Sayılar soruşturmanın kendi verisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu ve fuhuş operasyonu! Özcan Deniz dahil birçok ünlü isme gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar adı geçen kişileri gözaltı kararının nesnesi olarak anıyor, suç faili olarak kurmuyor.",
+   "alternative_explanation": "Gözaltı kararı usul bilgisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "şarkıcı Ceylan Kaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sanatçı Özcan Deniz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişiler meslekleriyle ('şarkıcı', 'oyuncu', 'sanatçı') anılıyor; tanımlama ötesinde değerlendirme taşıyan bir etiket görünmüyor.",
+   "alternative_explanation": "Meslek bilgisi tanımlayıcıdır.",
+   "missing_context": []
+  }
+ ]
+}

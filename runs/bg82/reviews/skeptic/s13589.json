@@ -1,0 +1,209 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'nin Shakhtar kadrosunda 2 eksik!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar eksik oyuncuları öne çıkarıyor; bunun bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Maç öncesi eksik oyuncu bilgisi standart spor haberciliğidir.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Shakhtar Donetsk ile Londra’da karşılaşacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler maçın farklı yönlerini (hakem, stat, kadro, saat) veriyor; eşdeğer tanımlar arasında bir tercih kaydedilmiyor.",
+   "alternative_explanation": "Farklı başlıklar farklı olgulara aittir.",
+   "missing_context": [
+    "Sunuma bağlanan bir tercih"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Şampiyonlar Ligi'ndeki dördüncü maçında İngiliz temsilcisi Liverpool'u Kadıköy'de 3-2 yendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki galibiyet olumlu bir bilgi; ancak bunun ilgisiz başka bir alana dair bir yargıya bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Önceki sonuç takım formunu anlatan ilgili bir arka plandır.",
+   "missing_context": [
+    "Olumlu izlenime bağlanan ilgisiz bir yargı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Shakhtar Donetsk hazırlıklarını sürdürdü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, beklenen ödül ya da ödül sonrası düşüş yok.",
+   "alternative_explanation": "Konu maç hazırlığıdır; motivasyon etkisiyle ilgisi yoktur.",
+   "missing_context": [
+    "Ödül öncesi/sonrası davranış verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Muhtemel 11'ler ve Eksikler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kadro listeleri anılıyor; ancak sıralı bir listede konuma bağlı hatırlama ya da seçim bildirilmiyor.",
+   "alternative_explanation": "Kadro bilgisi konuma bağlı bir bellek etkisi içermez.",
+   "missing_context": [
+    "Konuma bağlı hatırlama verisi"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'nin kamp kadrosu açıklandı: 2 futbolcu götürülmüyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kadro kararı bildiriliyor; ancak alternatifler arasında tek bir ipucuyla seçim yapıldığı metinde açıkça belirtilmiyor.",
+   "alternative_explanation": "Sakat oyuncuların kadroya alınmaması birden çok kritere dayanan olağan bir teknik karardır.",
+   "missing_context": [
+    "Seçimin hangi ölçüte dayandığına dair açıklama"
+   ]
+  }
+ ]
+}

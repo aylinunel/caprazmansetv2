@@ -1,0 +1,186 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Vergi, harç ve cezalara yapılacak artış oranını belirleyen yeniden değerleme oranı yüzde 27,83 olarak belirlendi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar oranı 'zam', bazıları 'artış', bazıları yalnızca 'oran' olarak sunuyor; ancak hiçbir metin bu sunum farkına dayalı bir tercih ya da yargı belirtmiyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "loss-aversion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar vergi ve harçlara gelecek 'zam'ı soruyor; ancak metinde eşdeğer bir kazançla karşılaştırma ya da kaybın orantısız ağırlıkla bir kararı yönlendirdiği yok.",
+   "alternative_explanation": "Vergi ve harç artışlarını okura bildirmek olası maliyete dair olgusal bir bilgilendirme.",
+   "missing_context": [
+    "Karşılaştırılabilir kazanç ve kayıp büyüklükleri sağlanmamış."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 00:12] Vergi, harç ve cezalarda zam miktarı şekilleniyor: 2027 yeniden değerleme oranı belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar olumsuz sözcükler kullanıyor; ancak olumsuz bilgiye karşılaştırılabilir olumlu bilgiden orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi haksız biçimde etkilediğini gösteren kanıt yok.",
+   "alternative_explanation": "Olayın kendisi olumsuz nitelikte olabilir; olumsuz sözcük seçimi olayın içeriğini yansıtıyor olabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MTV, pasaport, ehliyet, trafik cezaları gibi çok sayıda kalemi etkileyecek artışın ardından gözler Cumhurbaşkanı Recep …",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yeni yılda vergi ve harçlara yapılacak zamlarda baz alınacak yeniden değerleme oranını yüzde 27,83 olarak belirledi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oran sonraki vergi ve harç artışları için yasal bir baz olarak anılıyor ve TGRT gözlerin Cumhurbaşkanı'na çevrildiğini yazıyor; ancak sonraki bir kararın bu değere haksız biçimde bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Yeniden değerleme oranının artışlara esas alınması bir yasal düzenleme gereği; bu bilişsel bir çapa değil, kuralın kendisi.",
+   "missing_context": [
+    "Cumhurbaşkanı'nın oranı değiştirme yetkisini nasıl kullanacağı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca vatandaşı ilgilendiren yeniden değerleme oranı belli oldu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntıyı bir yargıya ya da sıklık tahminine açıkça bağlamıyor ve karşı kanıtın göz ardı edildiğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  }
+ ]
+}

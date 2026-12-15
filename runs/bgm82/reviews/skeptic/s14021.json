@@ -1,0 +1,228 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 00:12] Vergi, harç ve cezalarda zam miktarı şekilleniyor: 2027 yeniden değerleme oranı belli oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 00:42] Vergi, harç ve cezaları etkileyecek: 2026 yılı yeniden değerleme oranı yüzde 27,83 oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "TGRT ve Karar başlığa 'zam miktarı şekilleniyor' ve 'Vergi, harç ve cezaları etkileyecek' gibi beklenen etkilerle başlıyor; ancak olayın kendisi (oranın belli olması) aynı başlıkta yer alıyor, yalnızca lede'e bırakılmıyor.",
+   "alternative_explanation": "Okur için oranın pratik anlamını başta vermek hizmet haberciliğinin olağan bir tercihidir.",
+   "missing_context": [
+    "Başlık yapısının okur algısına etkisine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vergi, harç ve cezalara yapılacak artış oranını belirleyen yeniden değerleme oranı yüzde 27,83 olarak belirlendi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı düzenleme için t24 kendi sesiyle 'zam', Türkiye Gazetesi 'artış' diyor; 'zam' yük ve maliyet çağrıştıran olumsuz bir yan anlam taşırken 'artış' daha nötr.",
+   "alternative_explanation": "'Zam' gündelik Türkçede vergi ve harç artışları için en yaygın sözcük; okurun anlayacağı dili seçmek olabilir.",
+   "missing_context": [
+    "Kurumların aynı tür düzenlemeleri önceki yıllarda nasıl adlandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 00:12] Vergi, harç ve cezalarda zam miktarı şekilleniyor: 2027 yeniden değerleme oranı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı oran için TGRT vatandaşın ödeyeceği zammı, Bloomberg HT yalnızca oranın sayısal değerini başlığa taşıyor.",
+   "alternative_explanation": "Ekonomi odaklı bir kurumun teknik oranı, genel haber kurumunun okura etkisini öne çıkarması kitle farkıyla açıklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca vatandaşı ilgilendiren yeniden değerleme oranı belli oldu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim 'Milyonlarca vatandaşı ilgilendiren' diyor; bu kapsamı belirten bir ifade, olayı olumlu ya da olumsuz değerlendiren bir sözcük değil. 'Zam' ise değerlendirici değil, gündelik bir terim.",
+   "alternative_explanation": "İfade hizmet haberciliğinde ilgi çekmek için kullanılan nötr bir kalıp.",
+   "missing_context": [
+    "Değerlendirici sözcük bulunmadığından karşılaştırma uygulanamıyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tebliğde, Vergi Usul Kanunu uyarınca yeniden değerleme oranının, yeniden değerleme yapılacak yılın ekim ayında (ekim dahil) bir önceki yılın",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "TÜİK verileri doğrultusunda hesaplanan bu oran, 2026'ya ait son geçici vergi döneminde de geçerli olacak.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Posta oranı Vergi Usul Kanunu'ndaki hesaplama kuralı içine, TRT Haber TÜİK verilerine dayalı hesaplama ve geçici vergi dönemi bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bu kurumsal bağlam bilgisi oranın nasıl belirlendiğini açıklıyor; kusur değil.",
+   "missing_context": [
+    "Önceki yılların oranlarıyla karşılaştırma verilmemiş."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçeneğe indiren bir ifade kullanmıyor.",
+   "alternative_explanation": "Haber bir oran duyurusunu aktarıyor.",
+   "missing_context": [
+    "Uygulanamaz."
+   ]
+  }
+ ]
+}

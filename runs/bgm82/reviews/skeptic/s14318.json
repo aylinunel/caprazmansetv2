@@ -1,0 +1,250 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "UEFA Avrupa Ligi'nde olaylı geçen maçta Beşiktaş, İsrail temsilcisi Hapoel Beer-Sheva'yı 2-1 yendi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 2-1 galibiyeti veren başlıklar farklı boyutları öne çıkarıyor: Filistin'e destek, olaylı geçen maç ve salt skor.",
+   "alternative_explanation": "Kurumlar maç sonrası farklı saatlerde farklı gelişmelere (tribün olayları, taraftar tavrı) odaklanmış olabilir.",
+   "missing_context": [
+    "\"Filistin'e destek\" ifadesinin hangi olaya dayandığı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gürcistan'da İsrail ekibi Hapoel Beer Sheva'yı konuk edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail temsilcisi Hapoel BeerSheva'yı Gürcistan'da konuk edecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Rakip takım \"İsrail ekibi\" ya da \"İsrail temsilcisi\" olarak anılıyor; bunlar eşit ölçüde tarafsız tanımlayıcılar.",
+   "alternative_explanation": "Takımın ülkesini belirtmek spor haberciliğinde standart bir tanımlamadır.",
+   "missing_context": [
+    "Yargı taşıyan bir sıfat"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Mağlup etmek\" ile \"yenmek\" eş anlamlı; çağrışım farkı yok.",
+   "alternative_explanation": "Fark yalnızca üslup farkı.",
+   "missing_context": [
+    "Çağrışımı farklı bir sözcük çifti"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Olimpik Marsilya-Levski Sofya karşılaşmalarında yaşanan şiddet olaylarına ilişkin soruşturma başlattı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gürcistan'ın Ankara Büyükelçisi Dışişlerine çağrıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar maçtaki olayları UEFA'nın birden çok maçı kapsayan disiplin sürecine ve diplomatik bir gelişmeye yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam UEFA açıklamasından ve resmi gelişmelerden aktarılmış olabilir.",
+   "missing_context": [
+    "UEFA açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş Hapoel Beer Sheva maçı iptal mi, ertelendi mi?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş, UEFA Avrupa Ligi'nde Hapoel Beer-Sheva'yı yarın Gürcistan'da ağırlayacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlık iki seçenek sunuyor ve metin üçüncü bir durumu (maçın Gürcistan'da oynanması) gösteriyor; ancak soru biçimindeki başlık bu iki seçeneği tek seçenek olarak öne sürmüyor olabilir.",
+   "alternative_explanation": "Arama motoru odaklı soru başlığı okurun merakını yansıtıyor; aynı başlık maçın neden Türkiye'de oynanmadığını da soruyor.",
+   "missing_context": [
+    "Haberin gövdesinde verilen yanıt"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tribündeki olaylar nedeniyle durduktan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Nedensellik ifadesi doğrudan gözlenen bir olguya (olaylar yüzünden maçın durması) dayanıyor; birlikte görülme çıkarımı değil.",
+   "alternative_explanation": "Hakemin maçı olaylar nedeniyle durdurması doğrudan gözlenebilir bir olgudur.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}
