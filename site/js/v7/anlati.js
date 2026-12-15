@@ -5,7 +5,13 @@ var AN_HEAD = {
   sezon: ["Anlatı haritası · sezon", "Sezon haritası: kim hangi hikâyeyi tekrarlıyor?"],
   olay: ["Anlatı haritası · olay", "Olay haritası: bir olay, kurum kurum"]
 };
-function v7Head(page) { var h = AN_HEAD[page]; return '<div class="phead"><div class="eyebrow">' + h[0] + "</div><h1>" + h[1] + "</h1></div>"; }
+function v7Head(page) { var h = AN_HEAD[page]; return '<div class="phead"><div class="eyebrow">' + h[0] + "</div><h1>" + h[1] + "</h1>" + v7CodedNote() + "</div>"; }
+// The coded weeks lag the headline data: say which period the narratives cover.
+function v7CodedNote() {
+  var w = NW.filter(function (x) { return x.k !== "v1"; });
+  return w.length ? '<p class="v7-note v7-period">Kodlanmış haftalar: ' + esc(w[0].l) + " – " + esc(w[w.length - 1].l) +
+    ". Başlık verisi: " + WIN.range + ". Yeni haftalar her cumartesi kodlanır.</p>" : "";
+}
 
 function v7Weeks() {
   return NW.filter(function (w) { return w.k !== "v1"; }).map(function (w) {

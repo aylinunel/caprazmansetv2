@@ -16,6 +16,7 @@ import gzip
 import json
 import math
 import re
+from datetime import date, timedelta
 from itertools import combinations
 from pathlib import Path
 
@@ -24,6 +25,17 @@ from .config import REPO
 WEEKS = [("w7", "11–17 Ekim", "2026-10-11", "2026-10-17"), ("w8", "18–24 Ekim", "2026-10-18", "2026-10-24"),
          ("w9", "25–31 Ekim", "2026-10-25", "2026-10-31"), ("w10", "1–7 Kasım", "2026-11-01", "2026-11-07"),
          ("w11", "8–13 Kasım", "2026-11-08", "2026-11-13")]
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+
+def weeks(last_day: str) -> list[tuple[str, str, str, str]]:
+    """WEEKS, then Saturday–Friday weeks from 14 Nov (the day after w11) that end on or before last_day."""
+    out, n, d0 = list(WEEKS), 12, date(2026, 11, 14)
+    while (d1 := d0 + timedelta(days=6)).isoformat() <= last_day:
+        start = f"{d0.day}" if d0.month == d1.month else f"{d0.day} {AYLAR[d0.month - 1]}"
+        out.append((f"w{n}", f"{start}–{d1.day} {AYLAR[d1.month - 1]}", d0.isoformat(), d1.isoformat()))
+        n, d0 = n + 1, d1 + timedelta(days=1)
+    return out
 KEEP = 20  # most differentiated events shown per agent-coded week (S, § 6.3)
 DIM_LABELS = {"frame": "Çerçeve", "hero": "Merkezdeki aktör", "blame": "Sorumlu tutulan", "cause": "Sunulan neden",
               "cons": "Öne çıkan sonuç", "aff": "Etkilenen kesim", "sol": "Meşrulaştırılan çözüm", "moral": "Ahlaki çerçeve",
@@ -44,6 +56,8 @@ def _words(t: str) -> set[str]:
 
 
 def candidates(build: Path, out: Path) -> int:
+    """Adds to out/candidates.json the weeks it does not hold yet: a week's pool is drawn once, so its event ids
+    stay those its coded files were written for."""
     core = _load(build / "core.bin")
     packs = core["meta"]["packs"]
     arts = {}
@@ -52,8 +66,11 @@ def candidates(build: Path, out: Path) -> int:
         for k, i in enumerate(a["i"]):
             arts[i] = {"s": packs["sources"][a["s"][k]], "t": a["t"][k], "d": a["d"][k]}
     out.mkdir(parents=True, exist_ok=True)
-    rows = []
-    for wk, label, d0, d1 in WEEKS:
+    rows = json.loads((out / "candidates.json").read_text()) if (out / "candidates.json").exists() else []
+    held = {r["week"] for r in rows}
+    for wk, label, d0, d1 in weeks(max(core["meta"]["perDay"])):
+        if wk in held:
+            continue
         evs = [e for e in core["E"] if d0 <= e["f"][:10] <= d1]
         evs.sort(key=lambda e: (-len(e["s"]), -e["n"], e["i"]))
 
@@ -77,7 +94,7 @@ def candidates(build: Path, out: Path) -> int:
             rows.append({"event": e["i"], "week": wk, "title": e["t"],
                          "headlines": [{"s": s, "hl": a["t"]} for s, a in sorted(f.items(), key=lambda x: x[1]["d"])]})
     (out / "candidates.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1))
-    return len(rows)
+    return len(rows) - sum(1 for r in rows if r["week"] in held)
 
 
 def tasks(items: list[dict], examples: list[dict], out: Path, batch: int = 12, n_examples: int = 2) -> list[Path]:
@@ -118,10 +135,14 @@ def _focus(rows: list[dict]) -> tuple[list[str], float]:
     return top, round(sum(scores[d] for d in top[:3]), 4)
 
 
-def finalize(out: Path) -> dict:
+def finalize(out: Path, only: set[str] | None = None) -> dict:
+    """Writes the agent-coded weeks in only (default: every week of candidates.json that OUT does not hold yet)
+    into OUT; OUT's other weeks are kept as they are."""
     cands = json.loads((out / "candidates.json").read_text())
+    old = json.loads(OUT.read_text()) if OUT.exists() else {"N": {}, "NW": []}
+    only = only or {c["week"] for c in cands} - {w["k"] for w in old["NW"]}
     N, NW = {}, []
-    for wk, label, *_ in WEEKS:
+    for wk, label, *_ in (w for w in weeks("9999") if w[0] in only):
         coded, kept = 0, []
         for c in (x for x in cands if x["week"] == wk):
             p = out / "coded" / f"{c['event']}.json"
@@ -143,8 +164,11 @@ def finalize(out: Path) -> dict:
         for k in kept[KEEP:]:
             del N[k]
         NW.append({"k": wk, "l": label, "keys": kept[:KEEP], "pool": coded, "coded": "agent"})
+    N = {**{k: v for k, v in old["N"].items() if v.get("w") not in only}, **N}
+    NW = [w for w in old["NW"] if w["k"] not in only] + NW
+    NW.sort(key=lambda w: int(w["k"][1:]))
     OUT.write_text(json.dumps({"N": N, "NW": NW}, ensure_ascii=False, indent=1))
-    return {w["k"]: (w["pool"], len(w["keys"])) for w in NW}
+    return {w["k"]: (w["pool"], len(w["keys"])) for w in NW if w["k"] in only}
 
 
 def _card_conditions(core: dict) -> dict:
@@ -208,6 +232,7 @@ if __name__ == "__main__":
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--source", choices=["gold", "candidates"], default="candidates")
     p.add_argument("--core", type=Path, default=REPO / "public" / "data" / "core.bin")
+    p.add_argument("--tasks-dir", type=Path, help="where tasks/ goes (default --out); candidates already coded are skipped")
     a = p.parse_args()
     if a.cmd == "tasks":
         gold = _gold(_load(a.core))
@@ -216,8 +241,9 @@ if __name__ == "__main__":
                       "headlines": [{"s": r["s"], "hl": r["hl"]} for r in g["rows"]]}
                      for g in gold if all(r.get("hl") for r in g["rows"])]  # hand_coded events carry no headline text
         else:
-            items = json.loads((a.out / "candidates.json").read_text())
-        files = tasks(items, gold, a.out)
+            items = [c for c in json.loads((a.out / "candidates.json").read_text())
+                     if not (a.out / "coded" / f"{c['event']}.json").exists()]
+        files = tasks(items, gold, a.tasks_dir or a.out)
         print(f"{len(files)} batch files, {len(items)} events")
     else:
         print(candidates(a.build, a.out) if a.cmd == "candidates" else finalize(a.out))
