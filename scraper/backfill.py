@@ -262,10 +262,16 @@ class Backfill(news.Collector):
             return {}
         result = await get(page, required=False, archive=True)  # off-site like the archive; robots checked above
         candidates = {}
-        for card in news.document(result[0]).iter("article") if result else ():
-            link = next((a for a in card.iter("a") if "/read/" in (a.get("href") or "")
-                         and news.clean(a.text_content())), None)
-            stamp = next(iter(card.xpath(".//time/@datetime")), "")
+        # A story is the nearest element around a <time> that holds one titled /read/ link (the page has no
+        # <article> cards); an element holding two different stories is ambiguous and skipped.
+        for time_tag in news.document(result[0]).iter("time") if result else ():
+            stamp, link = time_tag.get("datetime", ""), None
+            for card in time_tag.iterancestors():
+                links = {a.get("href"): a for a in card.iter("a")
+                         if "/read/" in (a.get("href") or "") and news.clean(a.text_content())}
+                if links:
+                    link = next(iter(links.values())) if len(links) == 1 else None
+                    break
             if link is None or not self.in_window(parse_day(stamp)):
                 continue
             # The /read/ link is the story's id only: robots.txt forbids following it, and nothing does.
