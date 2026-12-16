@@ -1,0 +1,223 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı otopsi raporunu Karar ölüm nedeniyle, Takvim kanser bulgusu ve beyin bulgusuyla, Evrensel tiroid kanseri ayrıntısıyla başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar rapordaki farklı bulguları haber değeri açısından farklı tartmış olabilir.",
+   "missing_context": [
+    "Otopsi raporunun tam içeriği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MasterChef şampiyonu Eren Kaşıkçı'nın otopsi raporunda çarpıcı detay",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sözcü 'çarpıcı detay', Takvim 'Beyninde erime görüldü' gibi kendi seslerinde değerlendirici ve dramatize edici ifadeler kullanıyor; Karar aynı raporu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Bu ifadeler okuyucu ilgisini çekmeye yönelik yaygın başlık kalıpları olabilir.",
+   "missing_context": [
+    "Takvim'in 'erime' ifadesini rapordan alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "daha önce beyin damar hastalığı geçirdiğine",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Rapordaki beyin bulgusu Evrensel'de 'beyin damar hastalığı geçirdiği' diye aktarılırken Takvim 'Beyninde erime görüldü' diyor; ifadeler aynı bulgu için farklı çağrışım taşıyor.",
+   "alternative_explanation": "Takvim raporda geçen bir tıbbi terimi halk diline çevirmiş olabilir.",
+   "missing_context": [
+    "Otopsi raporunda kullanılan tıbbi ifade"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Diken başlığı açık bir nedensellik kuruyor, ancak dayanağı otopsi raporu; kanıt yalnızca eşzamanlılık ya da sıralama değil.",
+   "alternative_explanation": "Nedensellik Adli Tıp raporunun bulgusudur ve 'Otopsi:' ibaresiyle atfedilmiş.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ölümüne ilişkin yürütülen incelemede yeni bir gelişme yaşandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Vatan haberi süren bir adli inceleme sürecindeki yeni gelişme olarak sunuyor; ancak bu tek vakanın kendi süreci olup daha geniş bir eğilim ya da dizi değil.",
+   "alternative_explanation": "İnceleme sürecine atıf, olayın arka planını hatırlatan bilgi olabilir.",
+   "missing_context": [
+    "İnceleme sürecinin kurumsal ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek gibi sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir rapor sonucunu aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

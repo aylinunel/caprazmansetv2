@@ -1,0 +1,253 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 11:34] DEM Parti İmralı heyeti, Adalet Bakanı Sayın Akın Gürlek ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 11:36] DEM Parti İmralı heyeti Akın Gürlek’le görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı bakanı tgrt kendi sesiyle \"Sayın\" hitabıyla, evrensel yalnızca adıyla anıyor; \"Sayın\" tanımlamanın ötesinde bir saygı değerlendirmesi ekliyor.",
+   "alternative_explanation": "Hitap kurumun kurumsal yazım kılavuzunun parçası olabilir.",
+   "missing_context": [
+    "Kurumun diğer siyasetçiler için hitap kullanımı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:51] DEM Parti heyeti, Devlet Bahçeli ile görüştü — Pervin Buldan, Mithat Sancar ve Faik Özgür Erol'dan oluşan heyetin, Bahçeli ile Meclis'te bir araya gelerek \"çözüm\" sürecindeki",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cnnturk · 10:24] MHP lideri Bahçeli, DEM Parti İmralı heyetini kabul edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 10:28] MHP lideri Bahçeli, DEM Parti heyeti ile görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı görüşmeyi cnnturk \"kabul edecek\", trthaber \"görüşecek\" fiiliyle veriyor; \"kabul etmek\" taraflar arasında hiyerarşi çağrışımı taşıyor. Süreç de bir kurumda \"çözüm\" diye anılıyor.",
+   "alternative_explanation": "\"Kabul etmek\" parti liderlerinin heyetleri ağırlamasında kalıplaşmış bir ifade olabilir.",
+   "missing_context": [
+    "Görüşmenin protokol düzeni"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 11:55] DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 11:58] DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı görüşmenin gündemini yenisafak siyasi süreç, haberler cezaevi sorunları boyutuyla başlığa taşıyor.",
+   "alternative_explanation": "Görüşmede birden fazla başlık ele alındığından her kurum farklı birini seçmiş olabilir.",
+   "missing_context": [
+    "DEM Parti açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Sayın Akın Gürlek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ve ledelerde skandal, müjde gibi açık değerlendirme sözcükleri bulunmuyor; yalnızca bir hitap kullanımı var.",
+   "alternative_explanation": "Hitap yükü olan bir değerlendirme sözcüğü sayılmayabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde İzleme Komisyonu için siyasi partilerin grup başkanlıklarına yazı gönderilirken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Heyet, Bahçeli ile son olarak 9 Ekim’de görüşmüştü.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim görüşmeyi İzleme Komisyonu süreciyle, agos önceki görüşmeyle ilişkilendirerek daha geniş bir süreç içinde veriyor.",
+   "alternative_explanation": "Bağlam bilgisi okurun süreci izleyebilmesi için verilen standart arka plan olabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da siyasi temaslar hız kazandı. Dün Adalet Bakanı Sayın Akın Gürlek ile görüşen",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı heyeti Akın Gürlek’le görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Turkiyegz aynı ledede hem süreci \"hız kazandı\" diye niteliyor hem bakan için hitap kullanıyor; evrensel aynı görüşmeyi bu unsurlar olmadan veriyor. İki tercihin aynı değerlendirme yönünü gösterip göstermediği açık değil.",
+   "alternative_explanation": "\"Hız kazandı\" art arda görüşmeleri betimleyen olgusal bir ifade olabilir.",
+   "missing_context": [
+    "Kurumun süreçle ilgili diğer haberleri"
+   ]
+  }
+ ]
+}

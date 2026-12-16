@@ -1,0 +1,298 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:10] Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı — Halk TV'ye kayyım atanmasıyla sonuçlanan soruşturmada gazeteciler Ebru Baki ve Gözde Şeker de ifadeye çağrıldı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 10:06] Halk TV soruşturmasında flaş gelişme! Ekran yüzleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 09:55] 2 ünlü spiker Ebru Baki ve Gözde Şeker ifadeye çağrıldı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı iki kişi sol'da kendi sesiyle 'gazeteciler', akit'te 'Ekran yüzleri', haber7'de 'ünlü spiker' olarak adlandırılıyor. 'Gazeteci' mesleki habercilik konumunu öne çıkarırken 'ekran yüzü' kişileri ekrandaki görünürlükleriyle tanımlıyor; etiketler kişilerin habercilik meşruiyetine ilişkin farklı bir değerlendirme taşıyor.",
+   "alternative_explanation": "Etiketler yalnızca kurumların alışkanlık hâline gelmiş üslup farkı olabilir; 'ekran yüzü' de 'spiker' de tanımlayıcı mesleki tarifler olarak okunabilir ve belirgin bir meşruiyet yargısı içermeyebilir.",
+   "missing_context": [
+    "Kurumların bu kişileri önceki haberlerde nasıl adlandırdığı",
+    "Kişilerin kanaldaki fiilî görev tanımı (haber spikeri, program sunucusu vb.)"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 02:55] Cafer Mahiroğlu soruşturması sürüyor... Kürşad Oğuz havalimanında gözaltına alındı, Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 08:10] Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı — Halk TV'ye kayyım atanmasıyla sonuçlanan soruşturmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 09:44] 'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ifadeye çağırma olgusunda haberturk başlığı iş insanı Cafer Mahiroğlu soruşturmasını ve bir gözaltıyı, sol kanala kayyım atanması sonucunu, sabah ise soruşturmanın 'Halk TV’yi Fonlama' adını öne çıkarıyor. Başlıklar olgunun farklı boyutlarını (kişi, kanal üzerindeki sonuç, iddia edilen finansman) ön plana alıyor.",
+   "alternative_explanation": "Farklılık, kurumların haberi ilk duydukları kaynağa ya da önceki haber zincirlerinde kullandıkları başlık kalıbına göre de oluşmuş olabilir.",
+   "missing_context": [
+    "Başlıkların haber ajansı metninden ne kadar sapma gösterdiği",
+    "'Fonlama Operasyonu' adının resmî belgelerdeki karşılığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 09:46] Halk TV'ye yönelik soruşturma: Halk TV spikerleri",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 02:55] Cafer Mahiroğlu soruşturması sürüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 09:59] Halk TV soruşturması derinleşiyor! 2 spiker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 08:54] Halk TV soruşturmasında yeni gelişme: Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma t24'te 'Halk TV'ye yönelik soruşturma', haberturk'te 'Cafer Mahiroğlu soruşturması' diye adlandırılıyor; aynı gelişme cumhuriyet'te 'yeni gelişme', aksam'da 'derinleşiyor' fiiliyle veriliyor. 'Kanala yönelik' ile 'iş insanı hakkında' farklı hedef çağrışımı, 'derinleşiyor' ile 'yeni gelişme' farklı ağırlık çağrışımı taşıyor.",
+   "alternative_explanation": "Sözcük farkları kısmen başlık uzunluğu ve SEO kalıplarından doğmuş olabilir; 'derinleşmek' de rutin bir haber fiili sayılabilir.",
+   "missing_context": [
+    "Soruşturmanın resmî adı ve kapsamı",
+    "Kurumların aynı kalıpları başka soruşturmalarda kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 09:59] Halk TV soruşturması derinleşiyor! 2 spiker ifadeye çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 10:06] Halk TV soruşturmasında flaş gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 09:51] Halk TV soruşturmasında Ebru Baki ve Gözde Şeker ifadeye çağrıldı — Halk TV'ye yönelik yürütülen soruşturmada spikerler Ebru Baki ve Gözde Şeker, bilgi sahibi sıfatıyla ifadeye çağrıldı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "aksam kendi başlığında soruşturmanın 'derinleşiyor!' olduğunu, akit 'flaş gelişme!' yaşandığını söylüyor. karar aynı olguyu, iki kişinin 'bilgi sahibi sıfatıyla' çağrıldığını belirterek bu değerlendirici sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Flaş' ve 'derinleşiyor' son dakika başlıklarında sık kullanılan, tıklanma odaklı kalıplar olabilir; olaya yönelik olumlu ya da olumsuz bir değerlendirme taşımayabilir.",
+   "missing_context": [
+    "aksam ve akit haberlerinin gövdesinde 'bilgi sahibi' sıfatının yer alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 10:06] Halk TV soruşturmasında flaş gelişme! Ekran yüzleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı — Halk TV'ye yönelik soruşturmada dikkat çeken bir gelişme yaşandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 09:51] Halk TV soruşturmasında Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "akit'in başlık ve girişinde birden çok sunum tercihi var: 'flaş gelişme!', 'Ekran yüzleri' etiketi ve 'dikkat çeken bir gelişme'. karar aynı olguyu bu bileşim olmadan veriyor. Ancak tercihlerin hepsi olgunun önemini büyütmeye yönelik; ortak bir olumlu/olumsuz değerlendirme yönü açıkça kurulmuyor.",
+   "alternative_explanation": "Bu tercihler bir yön vermekten çok son dakika haberinin dikkat çekme kalıplarını yansıtıyor olabilir.",
+   "missing_context": [
+    "akit haberinin devamında soruşturmanın nasıl nitelendiği"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bilgi sahibi sıfatıyla ifadeye çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 08:54] Halk TV soruşturmasında yeni gelişme: Kürşad Oğuz gözaltına alındı, Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor ve sorumluluk belirlenmemiş. Ancak başlıklar edilgen yapıyla ('gözaltına alındı', 'ifadeye çağrıldı') kuruluyor; adı geçen bir aktörü fail ya da kusurlu olarak özne yapan bir başlık dilbilgisi görünmüyor.",
+   "alternative_explanation": "Edilgen başlık kalıbı Türkçe adli haberlerde standarttır ve sorumluluğu belirsiz bırakır.",
+   "missing_context": [
+    "sabah'ın 'Halk TV’yi Fonlama Operasyonu' adını tırnak içinde kime atfettiği"
+   ]
+  }
+ ]
+}

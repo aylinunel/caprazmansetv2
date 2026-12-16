@@ -1,0 +1,223 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tramvay ile otobüs çarpıştı: 14 yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yaralı sayısı veriyor, bir oran ya da pay sunmuyor; dolayısıyla payda karşılaştırması yapılamıyor.",
+   "alternative_explanation": "Sayı farkları bilgi akışının farklı anlarını yansıtıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fatih'te yürekler ağza geldi: İETT otobüsü ile tramvay çarpıştı! 11 yaralı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 15:25] Fatih'te tramvay ile İETT otobüsü çarpıştı: 11 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumun kendi sesindeki 'yürekler ağza geldi' ifadesi kazayı olgunun ötesinde dramatik bir değerlendirmeyle sunuyor; başka bir kurum aynı olguyu bu ifade olmadan veriyor.",
+   "alternative_explanation": "İfade kazanın görgü tanıkları üzerindeki etkisini anlatmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Görgü tanığı anlatımları"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile otobüs çarpıştı: Çok sayıda yaralı var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da tramvay ile özel halk otobüsü çarpıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olayı 'çok sayıda yaralı' / 'yaralılar var' ve 'İETT otobüsü' / 'özel halk otobüsü' gibi farklı sözcüklerle veriyor.",
+   "alternative_explanation": "Farklar çağrışım değil olgu ve ayrıntı düzeyi farkı olabilir; araç türü farkı bilgi hatası olabilir.",
+   "missing_context": [
+    "Otobüsün işletmecisine dair resmi bilgi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 20:23] Tramvay ile İETT otobüsünün çarpıştığı kaza anı kamerada: 14 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 15:50] Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var, ulaşım durdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 16:46] Fatih'te tramvay, otobüsle çarpıştı: 15 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kazayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kaza görüntüsü, ulaşımın durması, yaralı sayısı.",
+   "alternative_explanation": "Farklı yayın saatleri farklı bilgilerin erişilebilir olmasına yol açmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumlar, tramvay-otobüs kazalarının tekrarlayan ya da yapısal bir sorun olduğunu gösteren bilgi içermiyor.",
+   "alternative_explanation": "Haber tek bir kazanın aktarımı.",
+   "missing_context": [
+    "Hattaki önceki kazalara dair veri"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tramvay ile İETT otobüsünün çarpıştığı kazada 15 kişi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tanımlanabilir; ancak hiçbir kurum onu daha geniş bir eğilim ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Son dakika kaza haberleri genellikle bağlam içermez.",
+   "missing_context": []
+  }
+ ]
+}

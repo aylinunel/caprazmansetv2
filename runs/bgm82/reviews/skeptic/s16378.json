@@ -1,0 +1,235 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 09:45] Oxford yılın kelimesini duyurdu: Slopaganda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi kendi sesiyle seçimi 'yapay zekâ çağının karanlık yüzü' olarak niteliyor; Diken aynı olguyu değerlendirici ifade olmadan veriyor.",
+   "alternative_explanation": "Kelime düşük kaliteli propagandayı tanımladığı için olumsuz nitelik olgunun özüyle uyumlu olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini seçti! 'Yapay zeka çağında yeni manipülasyon silahının adı'",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Milliyet 'manipülasyon silahı' metaforunu kullanıyor; ancak ifade tırnak içinde verildiği için kurumun kendi sesi mi alıntı mı olduğu belirsiz. 'Karanlık yüz' ise kalıplaşmış bir deyim.",
+   "alternative_explanation": "Tırnak içindeki ifade bir kaynaktan aktarılmış olabilir; alıntılanan ifade kurumun tekniği sayılmaz.",
+   "missing_context": [
+    "Tırnak içindeki ifadenin kime ait olduğu belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 09:45] Oxford yılın kelimesini duyurdu: Slopaganda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kullanım artışı, yapay zekanın olumsuz yönü, yalnızca kelime.",
+   "alternative_explanation": "Farklar haber açısı seçiminden ve tıklama kalıplarından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kelimenin kullanımı, Oxford'a göre geçen yıla kıyasla yüzde 1.300 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüzde 1.300 artış veriliyor; ancak pay ve paydası metinde tanımlanamıyor ve bağlam farklı bir karşılaştırma nüfusu belgelemiyor.",
+   "alternative_explanation": "Oran Oxford'un kendi derlem verisinden aktarılıyor; dar bir paydanın seçildiğine dair kanıt yok.",
+   "missing_context": [
+    "Artışın hangi derlem ve dönemde ölçüldüğü ayrıntılı verilmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2026 yılının en popüler kelimesinin ‘slopaganda’ olduğunu duyurdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 09:45] Oxford yılın kelimesini duyurdu: Slopaganda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar 'seçti', 'duyurdu', 'en popüler kelime' gibi farklı ifadeler kullanıyor; bunlar belirgin yan anlam farkı taşımıyor.",
+   "alternative_explanation": "Sözcük farkları üslup ve register tercihidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2026 yılının kelimesi \"Slopaganda\" oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kavram, ABD ara seçimleri öncesinde yaygınlaşan içeriklerle gündeme",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "A Haber seçimi ABD ara seçimleri öncesindeki içerik yaygınlaşmasına bağlayarak daha geniş bir sürece yerleştiriyor.",
+   "alternative_explanation": "Bu bir kusur değil; kavramın gündeme geliş bağlamını veriyor.",
+   "missing_context": []
+  }
+ ]
+}

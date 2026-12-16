@@ -1,0 +1,211 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Onlar TV'nin sosyal medya hesaplarına erişim engeli getirildi! Başsavcılıktan açıklama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı kararı \"sansür\" ya da \"erişim engeli\" çerçevesiyle sunuyor; fakat metinde bu sunum farkına bağlı bir tercih ya da yargı değişimi gösterilmiyor.",
+   "alternative_explanation": "Farklı sunum, kurumların karar hakkındaki açık editoryal tutumunu yansıtıyor olabilir; çerçeve etkisi okurun ya da karar vericinin bir yargısında gözlenmiyor.",
+   "missing_context": [
+    "İki çerçeveyle karşılaşan okurların yargılarını karşılaştıran veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Güçlü duygusal ton var ama belirtilmiş bir duyguyu belirli bir risk/fayda tahminine bağlayan açık bir ifade yok.",
+   "alternative_explanation": "Sert ifade, kurumun basın özgürlüğüne ilişkin açık tutumunun dile getirilişi olabilir; duygunun kanıtın yerine geçtiğine dair gösterge yok.",
+   "missing_context": [
+    "Duygunun ilgili olguları bastırdığını gösteren açıklama ya da karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara Cumhuriyet Başsavcılığı, YouTube ve X üzerinden yayın yapan Onlar TV hakkında resen soruşturma başlattı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hesaplarda haber olarak yayımlanan içeriklerin incelendiği ve kamu düzenini bozmaya elverişli, gerçeğe aykırı bilgiler içerdiğinin tespit edildiği belirtildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık yetkili kaynak olarak geçiyor ve gerekçesi aktarılıyor; ancak bu statüye karşı kanıtı göz ardı ederek belirleyici ağırlık verildiği açıkça gösterilmiyor.",
+   "alternative_explanation": "Gerekçe \"belirtildi\" diye atıfla aktarılıyor; resmi açıklamayı aktarmak onaylamak anlamına gelmez.",
+   "missing_context": [
+    "Kanalın gerekçeye yanıtının haberde yer alıp almadığı",
+    "Hangi içeriğin \"gerçeğe aykırı\" sayıldığı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "muhalefetin sözcülüğünü yapan Onlar TV'nin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kanal bir siyasal kampa bağlanıyor; ancak metin, grup üyeliğine göre farklı standart uygulandığını gösteren bir karşılaştırma içermiyor.",
+   "alternative_explanation": "Bu ifade kurumun kanalı tanımlama biçimi olabilir; bir kararın grup kimliğine göre verildiğini kanıtlamaz.",
+   "missing_context": [
+    "Benzer içerik yayımlayan başka kanallara nasıl işlem yapıldığı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına dönük sansür uygulamalarına bir yenisi daha eklendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir değerlendirme var; ancak olumsuz kanıta karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini gösteren bir veri yok.",
+   "alternative_explanation": "Erişim engeli olumsuz bir olgudur; olumsuz ton orantılı bir tepki olabilir.",
+   "missing_context": [
+    "Aynı kurumun benzer olumlu/olumsuz gelişmeleri nasıl ağırlıklandırdığına dair tekrarlı davranış"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika! Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kanalın fon vurgunu haberleri öne çıkarılıyor; fakat bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık bağ yok.",
+   "alternative_explanation": "Kanalın bilinen yayınlarını hatırlatmak bağlam sağlama amaçlı olağan bir tercih olabilir.",
+   "missing_context": [
+    "Erişim engeli gerekçesinin hangi yayınlarla ilgili olduğu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı farklı ayrıntılarla veriyor; ancak bir tercihin sunum farkına bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Ek ayrıntılar okura bilgi vermek için eklenmiş olabilir.",
+   "missing_context": [
+    "Sunuma bağlanan açık bir yargı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 00:00] Karakeçili Belediye Başkanı görevden uzaklaştırıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "context",
+     "quote": "ahaber: sağ (85)",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar parti etiketini kullanıyor, bazıları kullanmıyor; ancak metin içinde karşılaştırılabilir bir vakada tutarsız standart uygulandığı gösterilmiyor.",
+   "alternative_explanation": "Parti bilgisini vermek ya da vermemek kısalık veya kurum üslubu tercihi olabilir; yenisafak gibi bazı sağ kurumlar da partiyi belirtiyor.",
+   "missing_context": [
+    "Aynı kurumların diğer partilerden belediye başkanları için parti etiketi kullanımı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sağlıkçılara darp sonrası Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Darp olayı öne çıkarılıyor; ancak bunun bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Darp olayı görevden uzaklaştırmanın arka planıdır ve haber değeri taşır.",
+   "missing_context": [
+    "Öne çıkan ayrıntıya dayanan bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kasten yaralama suçundan tutuklanan Kırıkkale Karakeçili Belediye Başkanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir olay aktarılıyor; karşılaştırılabilir olumlu bilgiye göre orantısız ağırlık gösterilmiyor.",
+   "alternative_explanation": "Tutuklama ve görevden uzaklaştırma olumsuz olaylardır; bunların aktarımı orantılıdır.",
+   "missing_context": [
+    "Karşılaştırmalı ağırlıklandırma kanıtı"
+   ]
+  }
+ ]
+}

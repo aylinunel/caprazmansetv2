@@ -1,0 +1,235 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol ve BirGün kendi sesiyle 'katledildi' derken DHA ve diğerleri aynı olguyu 'vuruldu/öldürüldü' ile veriyor; 'katletmek' daha güçlü bir ahlaki yan anlam taşıyor.",
+   "alternative_explanation": "'Katletmek' Türkçede hayvan öldürmeleri için de kullanılabilen bir sözcük; kurumların koruma hassasiyetini yansıtıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli parklarda avlanmanın ve alana silahla girmenin de yasak olmasına rağmen yaşanan katliam tepki çekmişti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol lede'de kendi sesiyle olayı 'katliam' olarak niteliyor; DHA aynı olguyu değerlendirici sözcük kullanmadan veriyor.",
+   "alternative_explanation": "Yasak bölgede silahla hayvan öldürülmesi için güçlü sözcük kullanımı, olayın yasa dışılığıyla tutarlı görülebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Park Müdürü görevden alındı, yavruların sağlık durumu açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gelişmeyi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: anne-yavru ayının öldürülmesi, yavruların sağlık durumu, bakanlığın açıklaması.",
+   "alternative_explanation": "Farklar haberin farklı bilgi parçalarını içeren bakanlık açıklamasından kaynaklanıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "soruşturma süreci tüm yönleriyle devam etmektedir",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma devam ediyor; ancak başlıklar öldürme fiilini adlandırılmış bir aktöre yüklemiyor. Haberler'in etken yapısı yalnızca bakanlığın görevden alma kararını, yani belgelenmiş bir eylemi anlatıyor.",
+   "alternative_explanation": "Görevden almanın faili bakanlık olarak doğru biçimde verilmiş; öldürmenin sorumluluğu edilgen yapıyla açık bırakılmış.",
+   "missing_context": [
+    "Ayıları kimin vurduğu metinde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da öldürülen iki bozayıyla ilgili soruşturma sürüyor: Soğuksu Milli Park müdürü görevden alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli parklarda avlanmanın ve alana silahla girmenin de yasak olmasına rağmen yaşanan katliam tepki çekmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel olayı süren soruşturma sürecine, Sol ise milli parklardaki avlanma yasağı bağlamına yerleştiriyor.",
+   "alternative_explanation": "Bu bir kusur değil; okura kurumsal ve hukuki bağlam sunuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki dışlayıcı seçeneğe indirgemiyor.",
+   "alternative_explanation": "Haber idari bir kararı aktarıyor; ikili seçenek kurgusu yok.",
+   "missing_context": []
+  }
+ ]
+}

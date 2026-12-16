@@ -1,0 +1,225 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 08:27] Cambridge Sözlüğü 2026 yılının kelimesini duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: yapay zeka bağlamı, Bill Gates yorumu, yalnızca açıklama.",
+   "alternative_explanation": "Farklar haber kısalığı ve tıklanma odaklı başlık geleneğinden kaynaklanabilir; değerlendirme yükü düşük.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü, yapay zeka teknolojilerinin hızla yaygınlaşmasıyla birlikte insan olma kavramına yönelik artan toplumsal ilgiyi gerekçe göstererek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar lede'de seçimi yapay zekanın yaygınlaşması sürecine yerleştiriyor.",
+   "alternative_explanation": "Bağlam sözlüğün kendi gerekçesinden aktarılıyor; bu bir kusur değil, yorum çerçevesidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 08:27] Cambridge Sözlüğü 2026 yılının kelimesini duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Mynet 'şaşırtan seçim' diyor; Yeni Şafak aynı olguyu bu sözcük olmadan veriyor. Ancak 'şaşırtan' olumlu ya da olumsuz bir değerlendirmeden çok merak uyandırma kalıbı olabilir.",
+   "alternative_explanation": "İfade, tıklama odaklı başlık kalıbıdır; olayı olgularının ötesinde olumlu ya da olumsuz göstermeyebilir.",
+   "missing_context": [
+    "Seçimin neden şaşırtıcı bulunduğu metinde açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini seçti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 08:27] Cambridge Sözlüğü 2026 yılının kelimesini duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "'Seçti', 'açıkladı', 'duyurdu', 'belirledi' gibi fiiller farklı, ancak bunlar register farkıdır, yan anlam farkı taşımıyor.",
+   "alternative_explanation": "Sözcük farkı üslup tercihinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki dışlayıcı seçeneğe indirgemiyor.",
+   "alternative_explanation": "Haber bir sözlük seçimini aktarıyor; ikili bir seçenek kurgusu yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tekil bir duyurudur; yapısal ya da tekrar eden bir sorunun tek bir vaka üzerinden sunulduğu gösterilmiyor.",
+   "alternative_explanation": "Yıllık seçim zaten tek olaydır; birçok kurum yapay zeka bağlamını da veriyor.",
+   "missing_context": []
+  }
+ ]
+}

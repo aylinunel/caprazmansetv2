@@ -1,0 +1,190 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye, olayın soruşturulmasını ve sorumlular hakkında hukuki işlem yapılmasını istedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin grupları (Türk taraftarlar, Gürcistan polisi) ve bir yargıyı (saldırı) açıkça belirtiyor; ancak suçlamanın grup üyeliğine dayandığı ya da karşılaştırılabilir vakalarda farklı standart uygulandığı gösterilmiyor.",
+   "alternative_explanation": "Kurumların bir partiye ya da gruba odaklanması haber akışı ve kaynak erişimiyle açıklanabilir; metin grup üyeliğine dayalı tutarsız bir standart göstermiyor.",
+   "missing_context": [
+    "Grup üyeliğine göre farklı standart uygulandığını gösteren karşılaştırmalı vaka",
+    "Kararın grup kimliğine dayandığına dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk taraftarlara yönelik polis müdahalesinin ardından",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beşiktaş taraftarına saldırı sonrası Gürcistan Büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı polis eylemi kurumlarca 'müdahale', 'şiddet' ve 'saldırı' diye farklı çerçevelerle sunuluyor; ancak metin bu farka bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beşiktaş'ın Batum'da oynadığı UEFA Avrupa Ligi maçında yaşanan vahim olaylar nedeniyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olaylar olumsuz nitelemeyle aktarılıyor; olumsuz kanıta olumlu kanıta göre orantısız ağırlık verildiğini gösteren bir karşılaştırma yok.",
+   "alternative_explanation": "Olumsuz ayrıntılara yer vermek olayın niteliğiyle orantılı olabilir; metin olumlu kanıtla karşılaştırmalı bir ağırlıklandırma hatası göstermiyor.",
+   "missing_context": [
+    "Olumsuz ve olumlu kanıtın karşılaştırmalı ağırlıklandırıldığını gösteren veri",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi haksız biçimde etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı ve pankartı açtıkları için Gürcistan polisinin saldırısına uğrayan Beşiktaş taraftarları",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Filistin bayrağı ayrıntısını öne çıkarıyor; bu ayrıntının bir yargıyı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir ödül, önceki içsel ilgi ya da ödül sonrası davranış değişimi yer almıyor.",
+   "alternative_explanation": "Metinde bir ödül, önceki içsel ilgi ya da ödül sonrası davranış düşüşü yer almıyor; bu kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyi",
+    "Ödülün kaldırılması sonrası davranışa ilişkin karşılaştırmalı veri"
+   ]
+  }
+ ]
+}

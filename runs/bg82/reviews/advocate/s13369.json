@@ -1,0 +1,183 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 12:43] Şırnak'ta silah kazası sonucu bir asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 11:15] MSB duyurdu: Şırnak'ta silah kazası sonucu yaralanan asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm bir kurumda 'şehit oldu', diğerinde 'hayatını kaybetti' diye sunuluyor; ancak bu sunum farkına bağlı bir okur tercihi ya da yargısı metinde yok.",
+   "alternative_explanation": "Sözcük farkı kurumların yerleşik dil tercihlerini yansıtabilir.",
+   "missing_context": [
+    "Farklı sunumların okur yargısını değiştirdiğine dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Silah kazasında yaralanan bir askerimiz şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Askerimiz' ifadesi bir aidiyet çerçevesi kuruyor; ancak gruba bağlı bir yargı ya da tutarsız standart gösterilmiyor.",
+   "alternative_explanation": "Ulusal kamu yayıncısının askerlere 'askerimiz' demesi yerleşik bir dil alışkanlığı olabilir.",
+   "missing_context": [
+    "Grup üyeliğine bağlı farklı bir değerlendirme örneği"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şırnak'tan acı haber!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Acı haber' duygusal bir ifade; ancak bu duygunun bir risk ya da fayda tahminine veya karara bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Bir askerin ölümü haberinde duygusal dil olağan bir başsağlığı üslubudur.",
+   "missing_context": [
+    "Duygunun bir karara bağlandığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "22 yaşındaki Astsubay Çavuş Yalın Gergün'ün naaşı, memleketi Samsun'a getirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kimliği belli bir kişi öne çıkıyor; ancak metinde bir yardım ya da kaynak tahsisi kararı ve karar verici yok.",
+   "alternative_explanation": "Kişinin adının verilmesi resmi açıklamanın aktarılmasıdır.",
+   "missing_context": [
+    "Bir tahsis kararı ve bunun karşılaştırılabilir bir grupla kıyası"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstihkam Astsubay Çavuş Yalın Gergün",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstihbarat Astsubay Çavuş Yalın Gergün",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar askerin sınıfını farklı veriyor ('İstihkam' / 'İstihbarat'); ancak bu, hatırlanan bir öğenin kaynağının karıştırılması değil, aktarım farkıdır ve bunun bir iddiayı yönlendirdiği gösterilmiyor.",
+   "alternative_explanation": "Fark yazım ya da kopyalama hatasından kaynaklanabilir.",
+   "missing_context": [
+    "MSB açıklamasının özgün metni"
+   ]
+  }
+ ]
+}

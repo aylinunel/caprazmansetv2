@@ -1,0 +1,293 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 09:09] Fon vurgunu soruşturması:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 15:28] Fon soruşturması: Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında \"vurgun\" sözcüğünü kullanıyor; başka bir kurum aynı olguyu \"fon soruşturması\" diye, bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Fon vurgunu\" ifadesi kamuoyunda yerleşmiş bir dosya adı olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "\"Fon vurgunu\" teriminin resmi belgelerde ya da yaygın kullanımda dosya adı olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 09:02] Şahap Kavcıoğlu hakkında soruşturma izni verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "rüşvet aldığı belirtilen eski BDDK Başkanı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Adı fon soruşturmasına karışan eski BDDK Başkanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma yeni izin aşamasında; bir kurumun girişinde suçlamalar \"belirtilen\" ibaresiyle aktarılıyor, başka bir girişte \"adı karışan\" ifadesi kullanılıyor ama başlıklar suçu doğrudan bir aktöre yüklemiyor.",
+   "alternative_explanation": "Suçlamalar atıf işaretiyle verildiği için sorumluluk atanmış sayılmayabilir.",
+   "missing_context": [
+    "Suçlamaların kaynağı (iddianame, savcılık talebi) hakkında bilgi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 09:05]",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DikenFon vurgunu soruşturmasında eski BDDK başkanı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 09:03] Fon krizinin ardından istifa etmişti:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 15:28] Fon soruşturması:",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı dosya kurumların kendi seslerinde \"fon vurgunu\", \"fon krizi\" ve \"fon soruşturması\" diye adlandırılıyor; \"vurgun\" yağma çağrışımı taşırken \"kriz\" ve \"soruşturma\" daha nötr.",
+   "alternative_explanation": "Farklı adlandırmalar dosyanın farklı aşamalarına (kriz, soruşturma) gönderme yapıyor olabilir.",
+   "missing_context": [
+    "Dosyanın resmi adı",
+    "Terimlerin önceki haberlerde nasıl kullanıldığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 09:05] Fon soruşturması bürokrasinin tepesine uzandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 09:06] Ön inceleme tamamlandı: Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 06:22] Mehmet Şimşek onayladı:",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı izin kararını bir başlık soruşturmanın üst bürokrasiye ulaşması, biri usul aşamasının tamamlanması, biri bakanın onayı üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Farklı vurgular kurumların farklı okur ilgilerine göre seçilmiş olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 09:00] Fon soruşturmasında yeni gelişme:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 09:03] Fon krizinin ardından istifa etmişti:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kavcıoğlu'na daha önce fon soruşturması kapsamında yurt dışına çıkış yasağı getirilmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Haber soruşturma izni olayıdır; kurumlar bunu süregelen fon soruşturması dizisi ve önceki istifa ve yurt dışı yasağı içinde konumlandırıyor.",
+   "alternative_explanation": "Bağlam vermek, okurun gelişmeyi anlaması için gerekli olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 09:06] Bakan Şimşek, eski BDDK Başkanı Şahap Kavcıoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adı fon soruşturmasına karışan eski BDDK Başkanı Şahap Kavcıoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK Başkanlığından istifa eden Şahap Kavcıoğlu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda yalnızca \"eski BDDK Başkanı\", başka bir kurumda \"adı fon soruşturmasına karışan\" ya da \"istifa eden\" nitelemeleriyle anılıyor; \"adı karışan\" tanımlamanın ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "\"Adı karışan\" ifadesi soruşturmayla bağlantıyı aktaran olgusal bir tanım olarak da okunabilir.",
+   "missing_context": [
+    "Kavcıoğlu'nun soruşturmadaki resmi statüsü (şüpheli olup olmadığı)"
+   ]
+  }
+ ]
+}

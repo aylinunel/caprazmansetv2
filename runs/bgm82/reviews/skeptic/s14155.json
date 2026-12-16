@@ -1,0 +1,237 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı ölümler için kendi seslerinde 'şehit oldu' ve 'hayatını kaybetti' ifadelerini kullanıyor; ilki dini ve ulusal bir onur çağrışımı taşırken ikincisi nötrdür.",
+   "alternative_explanation": "'Şehit' Türkiye'de görev sırasında ölen askerler için resmi açıklamada da kullanılan yerleşik bir terimdir; tercih kurumların üslup politikasından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 eve ateş düştü!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "5 kahraman şehit oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü, 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'eve ateş düştü' ve 'kahraman' gibi duygusal ve değerlendirici ifadeler kullanıyor; diğerleri aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Bu ifadeler resmi açıklamadaki dili ve yerleşik yas geleneklerini yansıtıyor olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni metinde yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 kahraman askerimizin şehit düştüğü öğrenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "5 askerin hayatını kaybettiğini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı askerleri kendi seslerinde 'kahraman askerimiz' ve 'asker' olarak anıyor; ilki tanımlamanın ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "'Kahraman' nitelemesi resmi açıklamadaki ifadeyi tekrarlıyor olabilir ve meşruiyetten çok saygı bildiriyor; kartın meşruiyet yargısı koşulunu tam karşılamayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'den havalanan askeri helikopter kaza kırıma uğradı: Enkazına ulaşıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kazayı bir kurum enkaza ulaşılmasıyla, çoğu kurum ölümlerle, bir başkası ailelerin yası ve askerlerin görüntüleriyle başlığa taşıyor.",
+   "alternative_explanation": "Farklar büyük ölçüde yayın saatine ve o anda bilinen bilgilere bağlı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde konuyu iki seçeneğe indiren bir ifade yok.",
+   "alternative_explanation": "Haberler bir kazayı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kazanın sebebi henüz açıklanmadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay bir kazadır; hiçbir kurum başlık veya ledesinde olayı önceki kazalar veya bir eğilim içine yerleştirmiyor.",
+   "alternative_explanation": "Haberler ilk saatlerde olayın kendisine odaklanıyor; bağlam bilgisi henüz mevcut olmayabilir.",
+   "missing_context": [
+    "Önceki askeri helikopter kazalarına dair bilgi metinde yok."
+   ]
+  }
+ ]
+}

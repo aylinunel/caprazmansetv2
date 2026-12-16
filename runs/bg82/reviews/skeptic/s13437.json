@@ -1,0 +1,225 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da Kepez Belediyesi'ne operasyon: 10 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar sayı (10/20) ve parti etiketi bakımından farklı; ancak metin bu tanımların karar açısından eşdeğer olduğunu kurmuyor ve bir tercihi sunuma bağlamıyor.",
+   "alternative_explanation": "Farklılıklar ilk bilgilerin (10 gözaltı) sonradan güncellenmesinden (20 gözaltı) ve kurumların farklı kaynaklara erişiminden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Gözaltı sayısının saat saat nasıl güncellendiği",
+    "Okurun bir karar ya da değerlendirme yaptığına dair herhangi bir ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emekli emniyet mensupları dahil 20 gözaltı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar emekli emniyet mensuplarını öne çıkarıyor; fakat bu öne çıkarmanın bir yargıya ya da yanlış bir çıkarıma yol açtığı metinde görünmüyor.",
+   "alternative_explanation": "Gözaltı listesindeki emniyet mensupları haber değeri taşıyan, olgusal bir ayrıntıdır.",
+   "missing_context": [
+    "Bu ayrıntının bir sonuca dayanak yapıldığını gösteren ifade",
+    "Karşılaştırmalı değerlendirme verisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesi’ne yönelik",
+     "kind": "statement"
+    },
+    {
+     "source": "context",
+     "quote": "takvim: sağ (84)",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar belediyenin partisini belirtiyor; ancak grup üyeliğine göre farklı bir standart uygulandığını gösteren karşılaştırılabilir bir vaka metinde yok.",
+   "alternative_explanation": "Parti bilgisi belediyeyi tanımlayan olgusal bir bilgidir ve siyasi haberlerde rutin olarak verilir.",
+   "missing_context": [
+    "Aynı kurumların başka partili belediyelere yönelik benzer operasyonları nasıl verdiği",
+    "Açık bir değerlendirme ya da karar ifadesi"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ilk bilgilere göre 10 belediye çalışanı gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 24 kişiden 21'i tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk rakam (10) bir referans noktası olabilir; ancak sonraki rakamların ona bağlandığı ya da onun yanında tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Rakam farkları sürecin ilerlemesini (gözaltı, ardından tutuklama) yansıtıyor; sonraki haberler yeni bilgilerle güncellenmiş.",
+   "missing_context": [
+    "Rakamların hangi kaynağa dayandığı",
+    "Bir tahminin ilk rakama göre ayarlandığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi’ne rüşvet ve irtikap operasyonu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber olumsuz bir olayı (rüşvet soruşturması) aktarıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlıklandırıldığı gösterilmiyor.",
+   "alternative_explanation": "Bir yolsuzluk operasyonunun haberleştirilmesi olayın kendisinden kaynaklanır; olumsuz konu tek başına yanlılık değildir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin ne olduğu",
+    "Bir değerlendirme veya kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alana taşındığını gösteren hiçbir olumlu değerlendirme yok.",
+   "alternative_explanation": "Haberler olgusal bir soruşturma bilgisini aktarıyor; olumlu bir ipucu bulunmuyor.",
+   "missing_context": [
+    "Herhangi bir olumlu izlenim ve buna bağlanan ikinci bir yargı"
+   ]
+  }
+ ]
+}

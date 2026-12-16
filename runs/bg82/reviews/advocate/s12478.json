@@ -1,0 +1,241 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 06:12] Türkiye’nin ilk insansız savaş uçağı KIZILELMA envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı teslimat olgusu bir kurumda yalın, bir kurumda 'Türkiye tarihe geçti' coşkusuyla, bir başkasında 'Damat Bayraktar'ın' ifadesiyle sunuluyor; sunuş farkı gözlenebilir, ancak bir değerlendirmenin bu sunuşa dayandırıldığı ve olguların eşdeğerliğinin metinde açıkça kurulduğu gösterilmiyor.",
+   "alternative_explanation": "Farklı sunuşlar kurumların hedef okur kitlesine ve editoryal üsluplarına göre olağan çeşitlilik olabilir.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair bir veri yok.",
+    "Kurumların editoryal gerekçeleri metinde yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın sağlam iradesiyle Türkiye, savunma sanayiinde eşsiz başarılara imza atıyor.\"",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti Genel Başkan Yardımcısı ve Parti Sözcüsü Ömer Çelik, milli insansız savaş uçağı KIZILELMA’nın 3 adetinin güvenlik güçlerinin envanterine girdiğini açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar 'dünyada ilk' iddiasını bakan ve parti sözcüsü gibi yetkili kişilere dayandırarak veriyor; ancak bu statünün iddianın değerlendirilmesinde belirleyici kılındığı ve haksız olduğu açıkça gösterilmiyor.",
+   "alternative_explanation": "Resmi bir teslimatın yetkililerin açıklamalarıyla haberleştirilmesi olağan ve ilgili bir kaynak kullanımıdır.",
+   "missing_context": [
+    "'Dünyada ilk' iddiasının bağımsız bir kaynakla doğrulanıp doğrulanmadığı metinde yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"3 adet KIZILELMA’mızı güvenlik güçlerimize teslim etmenin gururunu yaşıyoruz\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde 'milli' ve 'bizim' vurgusu var, ancak bir grup üyeliğinin bir değerlendirmeyi haksız biçimde değiştirdiğini gösteren karşılaştırmalı bir ifade yok.",
+   "alternative_explanation": "Ulusal bir savunma projesinin sahiplenici dille anılması bir değerlendirme hatası göstermez.",
+   "missing_context": [
+    "Başka ülkelerin benzer projelerinin nasıl değerlendirildiğine dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Cumhurbaşkanımız Sayın Recep Tayyip Erdoğan'ın sağlam iradesiyle Türkiye, savunma sanayiinde eşsiz başarılara imza atıyor.\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aktarılan bir açıklamada savunma sanayii başarıları Cumhurbaşkanının 'sağlam iradesine' bağlanıyor; bir alandaki olumlu izlenimin başka bir alana taşındığı biçiminde okunabilir, ancak alanların ilgisiz olduğu ya da ilgili ölçütlerin dışlandığı gösterilmiyor ve ifade bir konuşmacıya ait.",
+   "alternative_explanation": "Siyasi liderliğin savunma politikalarındaki rolü bu başarıyla doğrudan ilgili görülebilir.",
+   "missing_context": [
+    "Projenin karar ve finansman süreçlerine ilişkin bilgi yok."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[10haber · 08:07] Türkiye’nin gurur günü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde gurur gibi duygular dile getiriliyor ancak bir duygunun risk ya da fayda tahminine açıkça bağlandığı bir ifade yok.",
+   "alternative_explanation": "Duygusal dil, başarı olarak görülen bir olayın haberleştirilmesinde olağandır.",
+   "missing_context": [
+    "Bir risk/fayda değerlendirmesi metinde yok."
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Baykar Yönetim Kurulu Başkanı Selçuk Bayraktar, insansız savaş uçağı KIZILELMA'nın envantere girdiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklama bir kurumda kişinin akrabalık bağıyla ('Damat Bayraktar'), diğerinde kurumsal unvanıyla aktarılıyor; kaynağa dair izlenim öne çıkarılıyor, ancak iddianın değerlendirmesinin buna göre değiştiği açıkça gösterilmiyor.",
+   "alternative_explanation": "Akrabalık bilgisi kamu yararı açısından ilgili bir bağlam bilgisi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Kurumun teslimat iddiasını kabul ya da reddetme biçimine dair açık ifade yok."
+   ]
+  }
+ ]
+}

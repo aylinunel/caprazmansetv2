@@ -1,0 +1,252 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rus basınında yer alan haberlere göre, uçakta bulunan 17 kişinin tamamı hayatını kaybetti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya Savunma Bakanlığından yapılan açıklamada, kazada 19 kişinin hayatını kaybettiğini açıkladı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Uçakta 17 kişinin bulunduğu öne sürüldü.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Rus basınına dayanan erken 17 ölü rakamı ile Savunma Bakanlığı'nın 19 rakamı metinde birlikte bulunuyor ve bazı kurumlar 19 rakamı yayımlandıktan sonra da 17'yi kullanıyor; ancak sonraki haberin ilk rakama dayanarak verildiği açıkça bağlanmıyor.",
+   "alternative_explanation": "Kurumlar farklı kaynaklara (bölge valisi, Rus basını, bakanlık) erişmiş ya da haberlerini güncellememiş olabilir.",
+   "missing_context": [
+    "Kurumların rakamı hangi kaynaktan ve ne zaman aldığı",
+    "Haberlerin sonradan güncellenip güncellenmediği"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dönemde peş peşe yaşanan havacılık kazalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Milli Gazete kazayı 'son dönemde peş peşe yaşanan' kazalar dizisine ekliyor; bu yakınlık temelli bir genelleme izlenimi veriyor, ancak bir tahmin ya da risk yargısının yakın örneklere dayandırıldığı ve daha güçlü sıklık kanıtının yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "İfade, gerçekten yakın tarihte yaşanmış kazalara dair olgusal bir bağlam bilgisi olabilir.",
+   "missing_context": [
+    "Son dönemdeki kaza sayılarına ilişkin veriler",
+    "Milli Gazete haberinin gövdesindeki çıkarım"
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dönemde peş peşe yaşanan havacılık kazalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Milli Gazete kazaları bir dizi olarak sunuyor, ancak tanımlanabilir değişkenler arasında açık bir ilişki ileri sürmüyor; ilişkinin yanıltıcı olduğunu gösteren karşılaştırmalı kanıt da yok.",
+   "alternative_explanation": "Dizi vurgusu yalnızca bir bağlam cümlesi olabilir.",
+   "missing_context": [
+    "Kazalar arasında ileri sürülen bir neden-sonuç ya da ilişki",
+    "Karşılaştırmalı kaza verileri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya'da korkunç kaza: Askeri nakliye uçağı düştü, kurtulan olmadı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar olumsuz bir olayı aktarıyor; olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız tartıldığını gösteren belge yok.",
+   "alternative_explanation": "Ölümlü bir kaza haberinde olumsuz ton olayın kendisinden kaynaklanıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu kanıt ve tartılma biçimi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya'da korkunç kaza: Askeri nakliye uçağı düştü, kurtulan olmadı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:34] Rusya'nın Kemerovo bölgesinde düşen askeri nakliye uçağında 19 kişi öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber 'Düşme anı kamerada' ile görüntüyü, Milli Gazete 'korkunç kaza' ile çarpıcılığı öne çıkarıyor; AA ise yalın bilgi veriyor. Çarpıcı ayrıntının bir yargıya bağlandığı ise metinde açıkça yok.",
+   "alternative_explanation": "Görüntü varlığı ve kazanın ağırlığı haber değeri taşıyan bilgiler olarak öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da tahmine etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rus basınında yer alan haberlere göre, uçakta bulunan 17 kişinin tamamı hayatını kaybetti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya Savunma Bakanlığından yapılan açıklamada, kazada 19 kişinin hayatını kaybettiğini açıkladı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Uçakta 17 kişinin bulunduğu öne sürüldü.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ölü sayısı farklı kurumlarda farklı kaynaklara (Rus basını, Savunma Bakanlığı, bölge valisi) dayandırılıyor ve 17 ile 19 arasında uyuşmazlık var; ancak hangi atfın yanlış olduğunu gösteren açık bir düzeltme ya da kayıt metinde yok.",
+   "alternative_explanation": "Farklı rakamlar olayın erken saatlerinde değişen resmi bilgilerden kaynaklanabilir; bu bir bellek kaynağı hatası değil, gelişen haber akışı olabilir.",
+   "missing_context": [
+    "Resmi makamların rakamları ne zaman açıkladığı",
+    "Kurumların sonradan yaptığı düzeltmeler"
+   ]
+  }
+ ]
+}

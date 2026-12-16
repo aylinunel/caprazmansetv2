@@ -1,0 +1,226 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 08:22] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı seçim haberi bazı kurumlarda yapay zekâ çağı, A Haber'de Bill Gates yorumu, DHA'da ise yalın duyuru üzerinden sunuluyor; ancak metin bu sunum farkını bir tercihe veya yargıya açıkça bağlamıyor.",
+   "alternative_explanation": "Farklı açılar, kurumların haberi farklı kaynak metinlerden derlemesinden kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini seçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cambridge Sözlüğü ve A Haber başlığında Bill Gates, yorum ve seçim için otorite olarak öne çıkarılıyor; ancak bu statünün bir iddiaya belirleyici ağırlık verdiği ya da karşıt bir görüşü bastırdığı metinde görülmüyor.",
+   "alternative_explanation": "Yılın kelimesi haberinde sözlüğün kendisi doğal kaynaktır; ünlü birinin yorumuna yer vermek haber değeri tercihidir.",
+   "missing_context": [
+    "Bill Gates yorumunun içeriği ve haberde nasıl kullanıldığı",
+    "Karşıt görüşlere yer verilip verilmediği"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 08:22] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Mynet seçimi 'şaşırtan' olarak öne çıkarırken DHA yalın duyuru yapıyor; çarpıcılığın bir yargıya bağlandığı metinde açıkça yok.",
+   "alternative_explanation": "İfade okuyucu ilgisini çekmeye yönelik yaygın bir başlık kalıbı olabilir.",
+   "missing_context": [
+    "Çarpıcı sunumun bir yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir uyaranın sonraki belirli bir yanıtı etkilediğine dair sıralı ve somut bir anlatım yok.",
+   "alternative_explanation": "Başlıklar tek bir duyuruyu aktarıyor.",
+   "missing_context": [
+    "Önceki maruziyet ve sonraki yanıtı gösteren karşılaştırmalı kanıt"
+   ]
+  },
+  {
+   "card_id": "delegation-creep",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yapay zekâ haberin bağlamı olarak geçiyor; ancak aynı iş akışında yapay zekânın rolünün genişlediğini gösteren bir kayıt yok.",
+   "alternative_explanation": "Yapay zekâ yalnızca sözlüğün seçim gerekçesindeki toplumsal tartışma olarak anılıyor.",
+   "missing_context": [
+    "Yapay zekâ kullanımının iş akışında nasıl genişlediğine dair kayıt"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki yargıya açıkça bağlandığı bir ifade yok; Bill Gates yorumunun içeriği verilmiyor.",
+   "alternative_explanation": "Ünlü bir kişinin yorumunun aktarılması tek başına hale etkisi göstermez.",
+   "missing_context": [
+    "Bill Gates yorumunun haberde nasıl değerlendirildiği"
+   ]
+  }
+ ]
+}

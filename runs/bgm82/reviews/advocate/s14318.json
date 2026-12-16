@@ -1,0 +1,273 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:13] Arda Güler gündem oldu: Beşiktaş-Hapoel Beer-Sheva maçı sonrası olay hareket!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı maç sonucunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: takımın Filistin'e desteği, yalın skor ya da maç sonrası bir futbolcunun hareketi.",
+   "alternative_explanation": "Kurumlar maçın farklı yönlerini farklı saatlerde haberleştirmiş olabilir.",
+   "missing_context": [
+    "Filistin'e destek ifadesinin hangi olaya dayandığı metinde açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "UEFA Avrupa Ligi'ndeki temsilcimiz Beşiktaş, 5. hafta mücadelesinde yarın (perşembe) Gürcistan'da İsrail ekibi Hapoel Beer Sheva'yı konuk edecek.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı takım bir kurumda kendi sesiyle 'Filistin'e destek veren ... Beşiktaş', bir diğerinde 'temsilcimiz Beşiktaş', başka birinde yalnızca 'Beşiktaş' olarak anılıyor; ilk iki niteleme kimlik tespitinin ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "Niteleme, maç sırasında taraftarların gösterdiği bir tutuma dair olgusal bir aktarım olabilir.",
+   "missing_context": [
+    "Filistin'e destek ifadesinin dayandığı olay metinde yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 21:21] Beşiktaş - Hapoel Beer-Sheva maçında tribünler karıştı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "karşılaşmalarında yaşanan şiddet olaylarına ilişkin soruşturma başlattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "stadyum içinde çıkan olaylar için disiplin soruşturması başlatıldığını açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tribündeki aynı olaylar bir kurumda 'karıştı', birinde 'şiddet olayları', bir diğerinde yalnızca 'olaylar' sözcükleriyle anlatılıyor; bu sözcükler olayın ağırlığına dair farklı çağrışımlar taşıyor.",
+   "alternative_explanation": "'Şiddet olayları' UEFA açıklamasındaki ifadeyi yansıtıyor olabilir.",
+   "missing_context": [
+    "UEFA açıklamasının özgün metni haberde yer almıyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "UEFA, Avrupa Ligi'nin beşinci haftasında oynanan Beşiktaş-Hapoel Beer-Sheva ve Olimpik Marsilya-Levski Sofya karşılaşmalarında yaşanan şiddet olaylarına ilişkin soruşturma başlattı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Lig aşamasında 7 puanla haftaya 8. sırada giren Beşiktaş",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum olayları UEFA'nın birden çok maça ilişkin soruşturma süreci içine, bir diğeri maçı lig sıralamasının seyri içine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam bilgileri okurun olayı anlaması için olağan eklemelerdir.",
+   "missing_context": [
+    "Seçilen bağlamın neden tercih edildiği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milligazete · 18:31] Beşiktaş Hapoel Beer Sheva maçı iptal mi, ertelendi mi?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 09:58] Beşiktaş, UEFA Avrupa Ligi'nde Hapoel Beer-Sheva'yı yarın Gürcistan'da ağırlayacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun kendi başlığı maçın durumunu 'iptal mi, ertelendi mi' biçiminde iki seçeneğe indiriyor; metindeki diğer haberler maçın üçüncü bir seçenekle, Gürcistan'da oynanacağını gösteriyor.",
+   "alternative_explanation": "Başlık, arama motorlarında okurların sorduğu soruları yansıtan bir soru kalıbı olabilir ve haberin devamında doğru bilgi verilmiş olabilir.",
+   "missing_context": [
+    "Bu kurumun haber gövdesinde verdiği yanıt metinde yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyah-beyazlıların ev sahibi olduğu karşılaşma, güvenlik gerekçesiyle İstanbul",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum maçın İstanbul dışında oynanmasını 'güvenlik gerekçesine' bağlıyor; metin bu bağ için bir kaynak göstermiyor, ancak bağın yalnızca birlikteliğe dayandığı da gösterilmiyor.",
+   "alternative_explanation": "Gerekçe UEFA ya da kulüp açıklamasından alınmış olabilir.",
+   "missing_context": [
+    "Maç yerinin değiştirilme kararının resmi gerekçesi metinde yok."
+   ]
+  }
+ ]
+}

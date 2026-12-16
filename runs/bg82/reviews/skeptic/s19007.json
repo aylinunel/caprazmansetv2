@@ -1,0 +1,236 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay’dan CHP’nin mutlak butlan davasında karar: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kurultayın önü açıldı! Yargıtay’dan ‘mutlak butlan’ itirazına ret",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar 'yönetim devam edecek' ve 'kurultayın önü açıldı' gibi farklı sonuçlarla çerçeveleniyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karara tepki gösteren Yeni Parti Genel Başkanı Özgür Özel",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kemal Kılıçdaroğlu yönetiminin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti içi gruplar anılıyor; bir güvenilirlik farkı grup üyeliğine bağlanmıyor. Metin grupları (takımlar, partiler, kurumlar) anıyor; ancak bir güvenilirlik, suç ya da fayda farkının grup üyeliğine bağlandığı ve bunun haksız olduğu açıkça gösterilmiyor.",
+   "alternative_explanation": "Grup adları olayın doğal tarafları olduğu için anılıyor olabilir; 'temsilcimiz' gibi ifadeler de yerleşik spor dili kalıbı olabilir.",
+   "missing_context": [
+    "Benzer durumların grup kimliğine göre farklı ölçütlerle değerlendirildiğini gösteren karşılaştırma",
+    "Grup üyeliğiyle bir yargı farkı arasında açık bağ"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay 3. Hukuk Dairesi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "4’e karşı 5 oyla reddetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yargıtay kararı aktarılıyor; mahkemenin yetkisi olayın kendisidir, bir iddiaya kanıt yerine konmuyor. Oy dağılımı da aktarılıyor. Metinde yetkili bir kişi veya kurum (bakan, mahkeme, hakem, savcılık) anılıyor; ancak bu statünün bir iddiaya kanıt yerine belirleyici ağırlık olarak verildiği ve karşı kanıtın görmezden gelindiği açıkça görülmüyor.",
+   "alternative_explanation": "Resmî kaynakların aktarılması olayın bilgisini veren yetkili kaynağa atıf yapmaktır; bu tek başına otorite yanlılığı değildir.",
+   "missing_context": [
+    "Otoritenin yalnızca statüsü nedeniyle izlendiğini gösteren ifade",
+    "Karşı kanıtın ele alınmadan geçersiz sayıldığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davası!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kurultayı 'şaibeli' olarak niteliyor; ancak bir ön inanç ve buna göre seçici kanıt kullanımı açıkça kurulmuyor. Metinde açıkça ifade edilmiş bir ön inanç ve buna göre seçici kanıt kullanımı bulunmuyor; başlıklar olguları aktarıyor.",
+   "alternative_explanation": "Farklı ayrıntıların seçilmesi editoryal yer kısıtı veya farklı kaynak kullanımıyla açıklanabilir.",
+   "missing_context": [
+    "Açıkça ifade edilmiş bir ön inanç veya hipotez",
+    "Kanıtın bu inanç lehine asimetrik ele alındığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Darbeyi yedik ama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Özel'in tepkisi aktarılıyor; bu bir kaynağın beyanıdır ve bir tahmine bağlanmıyor. Metinde duygusal ifadeler var; ancak bir duygunun belirli bir risk/fayda tahminine veya karara açıkça bağlandığı ve kanıtın yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Duygusal sözcükler haber türünün (taziye, spor, siyaset) yerleşik dilinden kaynaklanabilir; duygu tek başına hata kanıtı değildir.",
+   "missing_context": [
+    "Duygunun bir tahmini ya da kararı belirlediğini gösteren açık bağ",
+    "Olgular sabitken tahminin duyguyla değiştiğini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Lütfü Savaş yönündeki bozma başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  }
+ ]
+}

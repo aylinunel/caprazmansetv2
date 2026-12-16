@@ -1,0 +1,227 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaklaşık 60 yılda bir tekstil şirketini trilyon dolarlık yatırım devine dönüştüren Buffett, milyarlarca dolarlık servetine rağmen mütevazı yaşam tarzı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 06:49] Yatırım dünyasının efsane ismi Warren Buffett hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler yatırım başarısını vurgularken kişiye 'efsane', 'mütevazı' gibi farklı alanlara ait olumlu nitelikler de yüklüyor; ancak yatırım başarısının bu kişisel yargılara gerekçe yapıldığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Ölüm haberlerinde kişinin bilinen niteliklerini olumlu aktarmak yaygın bir gelenek; nitelikler bağımsız kaynaklara dayanıyor olabilir.",
+   "missing_context": [
+    "Mütevazı yaşam tarzı iddiasının kaynağı"
+   ]
+  },
+  {
+   "card_id": "survivorship-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[10haber · 06:31] Warren Buffet’ı Warren Buffet yapan beş yatırım",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "belirli bir beceri gerektiriyordu: anlaşma yapma sanatı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "10haber başarılı tek bir yatırımcının seçilmiş başarılı yatırımlarını öne çıkarıp başarıyı bir beceriye bağlıyor; ancak bu seçilmiş kümeden daha geniş bir nüfus ya da olasılık için çıkarım yapıldığı görülmüyor.",
+   "alternative_explanation": "Haber yalnızca Buffett'ın kariyerini anlatıyor; genel bir başarı reçetesi iddiası taşımıyor.",
+   "missing_context": [
+    "Haberin tam metni",
+    "Buffett'ın başarısız yatırımlarına yer verilip verilmediği"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin insanlarından, \"Omaha kahini\" lakaplı ABD'li kapitalist Warren Buffett, 96 yaşında öldü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABD'li milyarder iş insanı ve hayırsever Warren Buffett, 96 yaşında hayatını kaybetti.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 06:33] Milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm Evrensel'de 'kapitalist' ve sınıf savaşı alıntısıyla, BBC Türkçe'de 'hayırsever' nitelemesiyle, TRT Haber'de yalın biçimde sunuluyor; olgu aynı, sunum farklı. Bu farka bağlı açık bir yargı metinde yok.",
+   "alternative_explanation": "Kurumlar Buffett'ın farklı gerçek yönlerini seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir duygunun bir risk/fayda tahminine ya da karara bağlandığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir ölümü ve kişinin kariyerini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kola satarak Wall Street'e! Onunla bir yemek için milyonlar ödediler",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 06:33] Milyarder yatırımcı Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim çarpıcı ayrıntıları (kola satışı, milyonluk yemek) başlığa taşırken diğer kurumlar yalın veriyor; karşılaştırma vurgu farkı gösteriyor, ancak bu ayrıntıların bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Ölüm haberinde kişinin bilinen anekdotlarını öne çıkarmak okur ilgisine yönelik meşru bir seçim.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe içsel motivasyonla katılım, bu etkinliğe bağlanmış beklenen bir dış ödül ya da ödül kaldırıldıktan sonra katılımda düşüş gösteren hiçbir ifade yok; haber satırları yalnızca olayı aktarıyor.",
+   "alternative_explanation": "Haberler bir olayı bildiriyor; motivasyon ve ödül ilişkisi bu haber metinlerinin konusu değil.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyine dair kayıt",
+    "Beklenen dış ödülün tanımı",
+    "Ödül kaldırıldıktan sonraki katılım ölçümü"
+   ]
+  }
+ ]
+}

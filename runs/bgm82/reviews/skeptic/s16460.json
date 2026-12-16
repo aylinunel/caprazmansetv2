@@ -1,0 +1,270 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu'nun ilk toplantı tarihi belli oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari Ücret Tespit Komisyonu'nun ilk toplantı tarihi belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kümede iki ayrı komisyon (İzleme Komisyonu ve Asgari Ücret Tespit Komisyonu) var; aynı aktör için farklı değerlendirici etiketler kullanıldığı görülmüyor.",
+   "alternative_explanation": "Kurumlar komisyonları resmi adlarıyla anıyor.",
+   "missing_context": [
+    "Kümenin tek bir olayı mı yoksa iki ayrı olayı mı kapsadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret pazarlığı başlıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret maratonu başlıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlk toplantı tarihi belli oldu: Terörsüz Türkiye'de yeni safha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "‘Süreç’ kapsamında TBMM’de kurulması beklenen İzleme Komisyonu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "BirGün asgari ücret sürecini 'pazarlık', Memurlar 'maraton' diye; Akşam İzleme Komisyonu sürecini 'Terörsüz Türkiye', Evrensel tırnak içinde 'Süreç' diye adlandırıyor.",
+   "alternative_explanation": "'Terörsüz Türkiye' sürecin resmi adı olarak, 'Süreç' ise yaygın kısa ad olarak kullanılıyor olabilir; 'pazarlık' ile 'maraton' arasındaki fark üslup farkı da olabilir. Ayrıca küme iki ayrı haberi birleştiriyor.",
+   "missing_context": [
+    "Sürecin resmi adlandırması",
+    "Kümenin tek bir olaydan oluşup oluşmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Doğrudan 8 milyona yakın çalışanı, dolaylı olarak ise toplumun genelini ilgilendiren",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı toplantı tarihini veren kurumlardan TGRT mevcut ücret tutarını ve zammı, Ensonhaber yalnızca tarihi, TRT Haber etkilenen çalışan sayısını öne çıkarıyor.",
+   "alternative_explanation": "Ek bilgiler okura bağlam sağlayan standart arka plan olabilir; olgunun kendisi değişmiyor.",
+   "missing_context": [
+    "Komisyonun gündemine ilişkin resmi açıklama"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret maratonu başlıyor: İlk toplantı 9 Aralık'ta",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılı asgari ücret maratonunda beklenen ilk adım resmen atıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Memurlar ve Onedio 'maraton' mecazını kullanıyor; bu, asgari ücret görüşmeleri için kalıplaşmış bir ifade ve taraflara rol ya da eylem yolu atamıyor.",
+   "alternative_explanation": "'Asgari ücret maratonu' Türk basınında her yıl tekrarlanan yerleşik bir kalıptır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Terörsüz Türkiye sürecinde yeni gelişme! İzleme Komisyonu için ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Dayanışma ve Toplumsal Bütünleşmenin Güçlendirilmesine Dair Kanun kapsamında kurulan İzleme Komisyonu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Posta toplantı tarihini 'Terörsüz Türkiye süreci' içine, Cumhuriyet ilgili kanun kapsamına yerleştiriyor.",
+   "alternative_explanation": "Kurumsal çerçeve komisyonun yasal dayanağını açıklayan temel bir bilgi.",
+   "missing_context": [
+    "Kümenin asgari ücret ve İzleme Komisyonu haberlerini ayrı ele alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonların Beklediği Haber Geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı tarihi belli oldu! İşte milyonların beklediği haber",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı tarihi belli oldu — Asgari ücrette ilk toplantı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Onedio ve A Haber toplantı tarihini 'milyonların beklediği haber' olarak sunuyor; Habertürk aynı olguyu bu ifade olmadan veriyor.",
+   "alternative_explanation": "İfade konunun etkilediği kitleyi belirtiyor olabilir; 'müjde', 'skandal' gibi açık değerlendirici sözcük değil.",
+   "missing_context": []
+  }
+ ]
+}

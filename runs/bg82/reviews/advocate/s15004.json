@@ -1,0 +1,218 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim kanser bulgusu ve 'beyninde erime' gibi çarpıcı ayrıntıları başlığa taşırken Karar ölüm nedenini veriyor; ancak çarpıcı ayrıntının bir yargıya bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "Rapordaki ek bulgular okuyucu için haber değeri taşıyan bilgiler olarak öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı rapor için bazı kurumlar ölüm nedenine, bazıları kanser ve beyin bulgularına odaklanıyor; bu, mevcut bilgiye eşit olmayan dikkat gösteriyor. Ancak bu farkın belirli bir yanlış sonuca yol açtığı metinde yok.",
+   "alternative_explanation": "Kurumlar rapordaki farklı bulguları kendi okur kitlelerine göre öne çıkarmış olabilir.",
+   "missing_context": [
+    "Eşit olmayan dikkatin belirli bir sonuca etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bulguların öne çıkarılması olumsuz bir olayın doğasından kaynaklanıyor; karşılaştırılabilir olumlu kanıtın göz ardı edildiğine dair belge yok.",
+   "alternative_explanation": "Bir ölüm haberinde olumsuz ayrıntılar olayın kendisidir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu kanıt"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir yardım ya da kaynak tahsisi kararı ve karar verici yok.",
+   "alternative_explanation": "Haber bir otopsi raporunu aktarıyor.",
+   "missing_context": [
+    "Bir tahsis kararı ve karşılaştırma grubu"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı rapor farklı vurgularla sunuluyor; ancak sunum farkının bir yargıya ya da tercihe bağlandığı metinde yok.",
+   "alternative_explanation": "Farklı vurgular rapordaki farklı bulguların seçilmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde ödül, gönüllü etkinlik ya da ödül sonrası değişime dair bir bilgi yok.",
+   "alternative_explanation": "Haber bir otopsi raporunu aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

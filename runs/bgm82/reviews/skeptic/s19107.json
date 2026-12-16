@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde oran ya da pay yok; kurumlar 5,8 milyon (çekiç fiyatı) ya da 7,1-7,2 milyon dolar (komisyon dahil) gibi mutlak tutarlar veriyor.",
+   "alternative_explanation": "Tutar farkı komisyonun dahil edilip edilmemesinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın \"intikam elbisesi\" için dudak uçuklatan ücret!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ödenen rakam rekorları altüst etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akşam 'dudak uçuklatan', Akit 'rekorları altüst etti' ifadelerini kendi sesinde kullanıyor; AA aynı satışı bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Fiyatın tahminin yaklaşık yirmi katı olması olağanüstülüğü ifade eden sözcükleri olgusal olarak destekleyebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın \"İntikam Elbisesi\" New York'ta 5,8 Milyon Dolara Satıldı: Tahmin 300 Bin Dolardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın intikam elbisesi 7 milyon 196 bin dolara satıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın \"intikam elbisesi\" rekor fiyata satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı satışı veren kurumlardan Onedio tahminle farkı, Türkiye Gazetesi komisyon dahil tutarı, NTV rekoru öne çıkarıyor.",
+   "alternative_explanation": "Farklar aynı müzayede sonucunun farklı resmi rakamlarından (çekiç fiyatı ve toplam bedel) kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın unutulmaz siyah elbisesi New York'ta rekor fiyata satıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Diana'nın ikonik 'intikam elbisesi' 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Habertürk başlıkta elbiseyi 'unutulmaz siyah elbise', diğerleri tırnak içinde 'intikam elbisesi' diye anıyor.",
+   "alternative_explanation": "'İntikam elbisesi' tırnakla verilen yerleşik bir lakap; tırnak içindeki ifade kurumun kendi sözcük seçimi sayılmaz, bu nedenle karşılaştırma kurumların kendi sesleri arasında değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tekil bir müzayede satışı; metin ya da bağlam tekrarlayan ya da yapısal bir sorun göstermiyor.",
+   "alternative_explanation": "Bir satış haberinin tekil verilmesi olağan.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın intikam elbisesi servet değerine ulaştı! 300 bin dolar bekleniyordu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "TGRT başlığında 'servet değerine ulaştı' nitelemesini ve '300 bin dolar bekleniyordu' rakamını birlikte kullanıyor; ikisi de fiyatın büyüklüğünü vurgulama yönünde. AA aynı satışı bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Tahmin rakamı müzayede haberlerinde standart bir bilgi; vurgunun yönü olgunun kendisiyle uyumlu.",
+   "missing_context": []
+  }
+ ]
+}

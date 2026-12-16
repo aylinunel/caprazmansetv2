@@ -1,0 +1,111 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan yarın Yunanistan Cumhurbaşkanı Tasulas ile görüşecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ziyaret bazı kurumlarda \"kritik\" diye, bazılarında nötr biçimde sunuluyor; fakat metin bu sunum farkına bağlanmış bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "\"Kritik\" nitelemesi diplomatik ziyaretlerde kalıplaşmış bir vurgu; çerçeve etkisinin gerektirdiği eşdeğerlik ve yargı değişimi yok.",
+   "missing_context": [
+    "Farklı çerçevelerin okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı İletişim Başkanı Burhanettin Duran, Cumhurbaşkanı Recep Tayyip Erdoğan'ın İstanbul'da Yunanistan Cumhurbaşkanı Konstantinos Tasulas ile görüşeceğini bildirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İletişim Başkanı resmi kaynak olarak geçiyor; ancak bu statüye belirleyici ağırlık verilip karşıt bir iddianın göz ardı edildiği görülmüyor.",
+   "alternative_explanation": "Bir görüşme programını resmi sözcüye dayandırmak olağan ve yerinde bir atıftır; tartışmalı bir iddia yok.",
+   "missing_context": [
+    "Resmi açıklamaya karşı bir görüşün bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki ülkenin liderleri anılıyor; ancak metin grup üyeliğine bağlı bir güvenilirlik, suçlama ya da yarar farkı kurmuyor.",
+   "alternative_explanation": "Ulusal kimliklerin anılması bir diplomatik haberin zorunlu öğesidir; kayırmacılık göstermez.",
+   "missing_context": [
+    "Taraflardan birinin açıklamalarının uyruğuna göre farklı değerlendirildiğini gösteren karşılaştırma"
+   ]
+  }
+ ]
+}

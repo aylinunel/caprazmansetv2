@@ -1,0 +1,265 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "ad-hominem",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce, bir dönem Süleyman Soylu'ya yakın isimlerdendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, kişinin seçilmesini aktarırken kendi sesiyle onun eğitimini, okul geçmişini ve siyasi yakınlığını öne çıkarıyor; bu niteleme başlık ve girişte seçimin kendisinin yerini alıyor gibi görünüyor.",
+   "alternative_explanation": "Hukuk eğitimi ve kariyer yolu, anayasa mahkemesi başkanlığı için doğrudan ilgili olgular olarak verilmiş olabilir; bu durumda kişiye saldırı sayılmaz.",
+   "missing_context": [
+    "Haberin tam metninde seçime ilişkin değerlendirme olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[anka · 10:29] Anayasa Mahkemesi Başkanlığı'na Muhterem İnce seçildi — Anayasa Mahkemesi (AYM) Başkanlığı için yapılan seçimde, üye Muhterem İnce",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda \"üye\", diğerinde \"hukuk eğitimi almamış olan imam hatipli\" nitelemesiyle anılıyor; ikincisi tanımlamanın ötesinde değerlendirme taşıyor.",
+   "alternative_explanation": "Eğitim bilgisi olgusal biyografik bilgi olarak da okunabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "atanması \"hülle\" olarak nitelenen Muhterem İnce",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 10:24] Muhterem İnce AYM Başkanı seçildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun girişinde adı verilmemiş bir kaynağa dayanarak \"hülle\" nitelemesi yer alıyor; başka bir kurum aynı seçimi bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Olarak nitelenen\" ifadesi sözcüğü başkalarına atfediyor olabilir; ancak nitelemeyi yapan adı verilmiş bir konuşmacı yok.",
+   "missing_context": [
+    "\"Hülle\" nitelemesini kimin yaptığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:23] Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 10:57] AYM Başkanı seçilen Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi bir başlık kişinin mahkemeye giriş yolu, diğeri seçimin ilk turda bitmesi ve yeni dönem üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar olayın farklı ama gerçek boyutlarını seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "atanması \"hülle\" olarak nitelenen Muhterem İnce, AYM Başkanlığı'na seçildi. Hukuk eğitimi almamış olan imam hatipli İnce",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:53] Anayasa Mahkemesi'nin yeni başkanı Muhterem İnce oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurumun başlığı mahkemeye giriş yolunu, girişi \"hülle\" nitelemesi ve eğitim eksikliğini öne çıkarıyor; iki seçim de aynı değerlendirme yönüne işaret ediyor. Başka bir kurum aynı seçimi bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Bu ayrıntılar profil (\"kimdir?\") haberinin olağan unsurları olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:21] Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olay bir kurumda \"başına geçti\", diğerinde \"seçildi\" fiiliyle veriliyor; \"başına geçti\" seçim sürecini öne çıkarmayan, ele geçirme çağrışımı taşıyabilen bir ifade.",
+   "alternative_explanation": "\"Başına geçmek\" Türkçede bir kurumun yönetimine gelmek için yaygın ve nötr bir deyim olarak da kullanılır.",
+   "missing_context": []
+  }
+ ]
+}

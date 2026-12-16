@@ -1,0 +1,250 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: 7 kişi için tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında 7 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma bazı kurumlarca kendi seslerinde 'fon vurgunu', diğerlerince 'sermaye piyasası soruşturması' ya da 'fon soruşturması' olarak adlandırılıyor; 'vurgun' bir suçun gerçekleştiğini ima eden yan anlam taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda yerleşmiş bir dosya adı olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Savcılığın dosyaya verdiği resmi ad",
+    "'Fon vurgunu' adının kaynağı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: 7 kişi için tutuklama talebi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 7 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurumun başlığında değerlendirici 'vurgun' sözcüğü var; diğer kurumlar aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "Sözcük dosyanın gayriresmi adı olarak benimsenmiş olabilir.",
+   "missing_context": [
+    "Soruşturmanın konusu olan işlemlerin hukuki niteliği"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme! Tutuklu sayısı yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme! 7 şüpheli tutuklandı, 19 kişiye adli kontrol",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu bir başlıkta tutuklu sayısının artışı, diğerinde tutuklama ile adli kontrol birlikte veriliyor.",
+   "alternative_explanation": "Farklar ayrıntı düzeyindedir; kazanan–kaybeden ya da maliyet–fayda gibi açık bir boyut farkı oluşmuyor olabilir.",
+   "missing_context": [
+    "Başlıkların hangi boyutu öne çıkardığına dair daha açık bir karşıtlık"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 26 şüpheliden 7'si tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde 26 şüpheliden 7'si gibi pay verileri var; ancak farklı bir karşılaştırma nüfusu belgelenmiyor ve iddia bu nüfusun ötesine taşmıyor.",
+   "alternative_explanation": "Sayılar mahkeme kararını doğrudan aktarıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir başka bir nüfusa ait veri"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fon soruşturması devam ediyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni gelişme: 9 kişi tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar 'Sarıgül soruşturması' gibi dosya adları kullanıyor ama adı geçen bir aktöre başlık dilbilgisiyle fail ya da suç yüklemiyor.",
+   "alternative_explanation": "Dosyanın kamuoyunda bilinen adıyla anılması tanımlamadır.",
+   "missing_context": [
+    "Başlığın adlandırdığı kişinin dosyadaki konumu"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 7 kişi daha tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 7 şüpheli daha tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler 'kişi' ve 'şüpheli' olarak anılıyor; 'şüpheli' hukuki statüyü tanımlıyor, tanımlamanın ötesinde bir değerlendirme taşımıyor.",
+   "alternative_explanation": "Fark hukuki terim ile genel sözcük arasındadır.",
+   "missing_context": []
+  }
+ ]
+}

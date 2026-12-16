@@ -1,0 +1,271 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ’ın vefatı sonrası çirkin saldırı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi başlıklarında paylaşımları 'çirkin saldırı' diye niteliyor; başka kurumlar aynı olguyu değerlendirme sözcüğü olmadan 'paylaşım' olarak veriyor.",
+   "alternative_explanation": "Kurumlar savcılığın 'hakaret' nitelemesini özetlemek için daha sert bir dil seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatı sonrası çirkin saldırı: 69 hesaba erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ı hedef alan paylaşımlara soruşturma!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı sosyal medya içerikleri kurumların kendi seslerinde 'çirkin saldırı', 'eleştiren paylaşımlar' ve 'hedef alan paylaşımlar' olarak adlandırılıyor; 'saldırı' saldırganlık, 'eleştiren' meşru ifade yan anlamı taşıyor.",
+   "alternative_explanation": "Kurumlar farklı paylaşım örneklerinden yola çıkmış olabilir; adlandırma farkı içerik farkından doğabilir.",
+   "missing_context": [
+    "Erişim engeli getirilen paylaşımların içeriği"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları hakkında soruşturma başlatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturmayı bir başlık ölen kişinin hatırasına yönelik zararla, bir başkası erişim engeli sayısıyla, bir diğeri paylaşımların eleştiri niteliğiyle öne çıkarıyor.",
+   "alternative_explanation": "Vurgu farkı kurumların farklı kaynak metinlerini kullanmasından doğabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sosyal medyada hakaret ve iftira içerikli paylaşımlar yapan şahıslar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Paylaşımı yapanlar bir kurumda kendi sesinde 'hakaret ve iftira içerikli paylaşımlar yapan şahıslar', başka kurumlarda 'paylaşım yapan hesaplar' ya da eleştiri yapanlar olarak anılıyor; ilk etiket kimliklemenin ötesinde suç değerlendirmesi taşıyor.",
+   "alternative_explanation": "'Hakaret ve iftira' nitelemesi savcılığın soruşturma konusunu aktarıyor olabilir.",
+   "missing_context": [
+    "Paylaşımların savcılıkça nasıl nitelendiğinin tam metni"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "provokatif ve hakaret içerikli paylaşımlara karşı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum başlıkta 'çirkin saldırı', girişte 'provokatif ve hakaret içerikli' nitelemelerini birleştiriyor; ikisi de paylaşımları olumsuz yönde değerlendiriyor. Başka bir kurum aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Girişteki 'hakaret içerikli' ifadesi savcılık açıklamasından aktarılmış olabilir.",
+   "missing_context": [
+    "Savcılık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sosyal medyada yapılan paylaşımlar nedeniyle soruşturma başlatıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Nedensel bağ (paylaşımlar nedeniyle soruşturma) savcılık açıklamasına dayanıyor; yalnızca eşzamanlılık ya da zaman sırasına dayanmıyor.",
+   "alternative_explanation": "Soruşturmanın gerekçesi resmi açıklamada belirtilmiş.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:03] Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit kendi sesiyle 'Ahlaksızlıkları, rezillikleri' gibi değerlendirici sözcükler kullanıyor; Habertürk aynı olayı bu sözcükler olmadan, aynı olguyla veriyor.",
+   "alternative_explanation": "Kurum, daha önce kamuoyuna yansıyan iddialara atıf yaptığını düşünebilir; sözcükler bir kaynağın ifadesinden alınmış olabilir, ancak metinde tırnak yok.",
+   "missing_context": [
+    "Sözcüklerin bir kaynağa ait olup olmadığı",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "ad-hominem",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit, Sarıgül'ü kendi sesiyle kişiliğine yönelik sözcüklerle niteliyor; ancak metinde Sarıgül'ün yanıt verilen bir iddiası ya da eylemi yer almıyor, dolayısıyla nitelemenin bir iddianın yerine geçtiği belirlenemiyor.",
+   "alternative_explanation": "Nitelendirme, fezlekedeki suçlamaların özetlenmesi olarak kurulmuş olabilir.",
+   "missing_context": [
+    "Sarıgül'ün haberde yanıtlanan bir açıklaması veya savunması olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası TBMM'de Karma Komisyona iletildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Meclis'te dokunulmazlık tartışması! Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı fezlekenin Meclis'e ulaşmasını Sabah suçlama sayısıyla, Sondakika komisyona sevk adımıyla, A Haber ise 'yeni bir dönem' sorusuyla başlığa taşıyor; başlıklar aynı olgunun farklı boyutlarını öne çıkarıyor.",
+   "alternative_explanation": "Farklı boyutlar, haberin farklı saatlerde ve farklı ajans metinlerine dayanarak yazılmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların kullandığı ajans metinleri",
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Meclis'te dokunulmazlık tartışması! Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "A Haber başlığı olayın kendisinden çok 'yeni bir dönemin başlangıcı mı olacak?' sorusuyla olası bir sonucu öne çıkarıyor; ancak fezleke de başlıkta geçtiğinden olayın yalnızca spotta yer aldığı koşulu tam karşılanmıyor.",
+   "alternative_explanation": "Soru biçimi, olayın siyasi önemine dikkat çekmek için kullanılmış olabilir; spot verilmediği için olayın nasıl anlatıldığı görülemiyor.",
+   "missing_context": [
+    "A Haber haberinin spotu ve gövdesi"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:03] Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akit başlığında değerlendirici adlar ve suçlamaları kanıtlanmış ve bilinen olgular gibi sunan 'ayyuka çıkmıştı' önermesi birlikte yer alıyor; ikisi de aynı olumsuz yönü gösteriyor. Habertürk aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Giriş cümlesi kurumun önceki haberlerine gönderme olarak yazılmış olabilir; yalnızca başlık mevcut, spot yok.",
+   "missing_context": [
+    "Akit haberinin spotu ve gövdesi",
+    "Suçlamaların yargısal durumu"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Fezlekedeki isnatlar Sabah'ta 'suçlama' olarak anılırken Akit kendi sesiyle 'ahlaksızlık' ve 'rezillik' diyor; sözcükler yalnızca üslupta değil çağrışımda da ayrışıyor.",
+   "alternative_explanation": "Akit sözcükleri suçlamaların içeriğini özetlemek için seçmiş olabilir.",
+   "missing_context": [
+    "Akit haberinin gövdesinde kullanılan ifade ve atıflar"
+   ]
+  }
+ ]
+}

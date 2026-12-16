@@ -1,0 +1,260 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:17] Gazeteciler Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı Sondakika hapis cezası, Evrensel tahliye, Bianet paylaşılan fotoğraf, Takvim ise istenen 18 yıllık ceza boyutuyla başlığa taşıyor.",
+   "alternative_explanation": "Karar birden çok unsur içerdiğinden kurumlar farklı unsurları seçmiş olabilir.",
+   "missing_context": [
+    "Gerekçeli karar metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazeteci Murat Ağırel ve İsmail Saymaz için düzenlenen iddianamede",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "48 gündür tutuklu olan gazeteciler Şaban Sevinç ve Mustafa Balcı'ya tahliye",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "BBC Türkçe spotunda olayı başka gazetecilere (Ağırel ve Saymaz) yönelik iddianame ile yan yana koyarak gazetecilere açılan davalar dizisine, Sol ise tutukluluk süresine yerleştiriyor.",
+   "alternative_explanation": "Diğer davalara atıf, okuyucuya benzer süreçleri hatırlatan olgusal bağlam olabilir; spot metni eksik görünüyor.",
+   "missing_context": [
+    "BBC Türkçe haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasına ilişkin haber ve paylaşımları gerekçe gösterilerek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında kamuoyunu yanıltıcı paylaşımlar yaptıkları iddiasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma Sol'da 'Fon vurgunu', Türkiye Gazetesi'nde 'Sermaye piyasası soruşturması', Cumhuriyet'te 'Fon krizi' diye anılıyor; 'vurgun' sözcüğü diğerlerine göre belirgin bir olumsuz çağrışım taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda yerleşmiş bir adlandırma olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve paylaşımları gerekçe gösterilerek tutuklanan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:34] Gazeteciler Mustafa Balcı ve Şaban Sevinç tahliye edildi — Gazeteciler Mustafa Balcı ve Şaban Sevinç’in yargılandığı davanın duruşması görüldü.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet başlıkta gazetecilerin 'Fon krizini haberleştirmiş' olmasını seçerek öne koyuyor, spotta ise 'Fon vurgunu' nitelemesini kullanıyor; ikisi de tutuklamayı gazetecilik faaliyetine bağlayan aynı yönü gösteriyor. Habertürk aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Tutuklamanın resmi gerekçesi haber ve paylaşımlar olduğundan bu seçim olgusal bir arka plan bilgisi olabilir.",
+   "missing_context": [
+    "İddianamede yer alan suçlamaların içeriği"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek gibi sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir mahkeme kararını aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasına ilişkin paylaşımı nedeniyle tutuklanan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasına ilişkin haber ve paylaşımları gerekçe gösterilerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Diken tutuklamayı açıkça 'paylaşımı nedeniyle' gerçekleşmiş olarak sunuyor; ancak diğer kurumlar bunun resmi gerekçe olduğunu belirttiğinden kanıtın yalnızca eşzamanlılık olduğu söylenemiyor.",
+   "alternative_explanation": "Nedensellik, tutuklama kararındaki resmi gerekçenin aktarımı olabilir.",
+   "missing_context": [
+    "Tutuklama kararının gerekçesi"
+   ]
+  }
+ ]
+}

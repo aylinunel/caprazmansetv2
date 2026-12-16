@@ -1,0 +1,218 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya sineması yasta, Michael Caine hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2 Oscar ödüllü efsane oyuncu Michael Caine hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'efsane', 'yasta' gibi değerlendirici sözcükler kullanıyor; başka bir kurum aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Ölüm haberlerinde övgü ve yas dili yerleşik bir türsel kalıptır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kore Savaşı'ndan Hollywood'a uzanan bir hayat! Michael Caine'e 93 yaşında veda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberinde başlıklar farklı yönleri öne çıkarıyor (Batman rolü, yaşam öyküsü, Oscar).",
+   "alternative_explanation": "Bunlar olgunun karşıt boyutları değil, aynı kişinin tanıtıcı özellikleridir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Batman’ın uşağıydı! Michael Caine 93 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İki Oscar ödüllü Michael Caine 93 yaşında vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu 'öldü', 'vefat etti', 'hayatını kaybetti' sözcükleriyle veriliyor.",
+   "alternative_explanation": "Fark büyük ölçüde üslup ve resmiyet düzeyinde olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Usta oyuncu, 2023 yılında sinemaya veda etmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ledeler kariyer bilgisi veriyor; olayı bir eğilim veya kurumsal sürece yerleştirmiyor.",
+   "alternative_explanation": "Biyografik bilgi tematik çerçeve değildir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ölüm nedeni açıklanmadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açık bir nedensellik iddiası yok; ölüm nedeninin açıklanmadığı belirtiliyor.",
+   "alternative_explanation": "Kurumlar nedeni bilinmeyen bir ölümü aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya sineması yasta",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hafızalara kazınan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "'Dünya sineması yasta' ve 'hafızalara kazınan' kalıplaşmış deyimlerdir; rol atayan ya da bir eylem yolu ima eden metafor değildir.",
+   "alternative_explanation": "Taziye dilinde yaygın deyimler.",
+   "missing_context": []
+  }
+ ]
+}

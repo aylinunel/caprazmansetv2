@@ -1,0 +1,243 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında kişiyi 'suç makinesi' diye niteliyor; başka kurumlar aynı olguyu bu değer yüklü ifade olmadan veriyor.",
+   "alternative_explanation": "Hakkındaki 17 yakalama emri bu nitelemeye olgusal bir dayanak gibi sunulmuş olabilir.",
+   "missing_context": [
+    "Kişi hakkındaki yargı kararlarının durumu"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Organize suç örgütü üyesi Özdemir Davran yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumların kendi başlığında 'suç makinesi', 'organize suç örgütü üyesi' ve yalnızca adıyla anılıyor; 'suç makinesi' tanımlamanın ötesinde güçlü bir değerlendirme taşıyor.",
+   "alternative_explanation": "'Suç örgütü üyesi' nitelemesi Bakanlık açıklamasından alınmış olabilir.",
+   "missing_context": [
+    "Kişinin hukuki statüsü",
+    "Nitelemelerin resmi açıklamadaki karşılığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç örgütü üyesi Samsun'a getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi ve aynı nakil olgusu bir kurumda 'suç makinesi', diğerinde 'suç örgütü üyesi' diye anılıyor; ilki mahkûmiyet ima eden abartılı bir yan anlam taşıyor.",
+   "alternative_explanation": "Fark başlık üslubundan kaynaklanabilir; 'suç örgütü üyesi' de resmi açıklamadan alınmıştır.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özdemir Davran Türkiye'ye iade edildi! İçişleri Bakanlığı duyurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sırbistan, kırmızı bültenle aranan Özdemir Davran'ı Türkiye'ye iade ediyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı iade olgusunu bir başlık yakalama emirleri sayısı, biri açıklamayı yapan Bakanlık, biri iadeyi gerçekleştiren Sırbistan üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Başlık farkları aynı resmi açıklamanın farklı unsurlarının seçilmesinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Sayın Mustafa Çiftçi de \"Bir organize suç örgütü üyesini daha saklandığı ininden çıkarıp Türkiye’ye getirdik",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "İade olayı haber; olayı bir dizinin parçası olarak gösteren 'bir ... daha' ifadesi Bakan'a ait bir alıntıdır, kurumların kendi başlık ya da spotunda geniş bir eğilim kurulmuyor.",
+   "alternative_explanation": "Alıntılanan ifade kurumun değil konuşmacının çerçevesidir.",
+   "missing_context": [
+    "Benzer iadelere ilişkin kurumun kendi verdiği bilgi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir kurum ifadesi yok.",
+   "alternative_explanation": "Haberler bir iadeyi aktarıyor.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  }
+ ]
+}

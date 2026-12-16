@@ -1,0 +1,267 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Danıştay son noktayı koydu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı veren başlıklar farklı boyutları öne çıkarıyor: kesinlik ve son nokta, oy birliği, kararın sisteme yüklenmesi ve AYM'ye başvuru yolu.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı ek bilgilere (avukat açıklaması, UYAP) ulaşmış olabilir.",
+   "missing_context": [
+    "Avukatların AYM başvurusunu ne zaman duyurduğu"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bu karar İmamoğlu için cumhurbaşkanlığı adaylığı yolunun kapanması anlamına geliyor.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Danıştay onadı: Ekrem İmamoğlu'nun diplomasının iptali kesinleşti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Beklenen sonuç (adaylık yolunun kapanması) yalnızca girişte yer alıyor; başlık olayın kendisini veriyor.",
+   "alternative_explanation": "Girişteki sonuç cümlesi bağlam bilgisidir; başlık kuralı karşılanmıyor.",
+   "missing_context": [
+    "Adaylık şartlarının hukuki dayanağı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Danıştay, İBB Başkanı Ekrem İmamoğlu’nun lisans diplomasının",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Görevinden uzaklaştırılan İstanbul Büyükşehir Belediye Başkanı Ekrem İmamoğlu'nun",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "tutuklu Ekrem İmamoğlu’nun lisans diplomasının iptaline ilişkin",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi \"İBB Başkanı\", \"görevinden uzaklaştırılan\" ve \"tutuklu\" olarak anılıyor; ancak bunların hepsi olgusal statülerdir.",
+   "alternative_explanation": "Farklı unvanlar aynı anda doğru olan olgusal durumları yansıtıyor; meşruiyet yargısı taşıyıp taşımadıkları belirsiz.",
+   "missing_context": [
+    "Kurumların bu kişiyi diğer haberlerde nasıl andığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun diploması iptal edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kullanılan ifadeler (\"iptal edildi\", \"kesinleşti\", \"onadı\") hukuki süreç terimleri; çağrışım farkından çok kesinlik derecesi farkı var.",
+   "alternative_explanation": "Farklar teknik doğruluk ve kısalık tercihleridir.",
+   "missing_context": [
+    "Çağrışımı farklı bir sözcük çifti"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Böylece diploma iptaline ilişkin idari yargı süreci tamamlandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "tutuklanmasının ardından İstanbul Büyükşehir Belediye (İBB) Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu'nun",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kararı idari yargı sürecine, bazıları tutuklama ve görevden uzaklaştırma sürecine yerleştiriyor.",
+   "alternative_explanation": "Arka plan bilgisi okur için gereklidir; seçilen bağlam okumayı etkilese de kusur değildir.",
+   "missing_context": [
+    "Tutuklama ile diploma davası arasındaki ilişki"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bu karar İmamoğlu için cumhurbaşkanlığı adaylığı yolunun kapanması anlamına geliyor.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Anlamına geliyor\" bir hukuki sonuç çıkarımıdır; birlikte görülme ya da zaman sırasına dayanan bir nedensellik iddiası değildir.",
+   "alternative_explanation": "Diploma şartı anayasal bir adaylık koşuluysa bu bir hukuki çıkarımdır, kanıtsız nedensellik değildir.",
+   "missing_context": [
+    "Adaylık koşulunun dayandığı hukuk metni"
+   ]
+  }
+ ]
+}

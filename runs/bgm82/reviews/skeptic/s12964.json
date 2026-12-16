@@ -1,0 +1,263 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartı asgari ödeme oranları güncellendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranlarında değişiklik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar bir kurumda 'düşürüldü', diğerlerinde 'güncellendi' ya da 'değişiklik' sözcükleriyle anlatılıyor.",
+   "alternative_explanation": "'Düşürüldü' yalnızca 100-200 bin lira dilimi için olgusal olarak doğru ve daha özgül bir anlatım; fark çağrışımdan çok kapsam ve kesinlik farkı olabilir.",
+   "missing_context": [
+    "Önceki ve yeni oranların tüm dilimler için resmi tablosu",
+    "Kurumların tam haber metinleri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Konut kredilerinde de düzenleme yapıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum etkilenen kişi sayısını, bir başkası oran düşüşünü, bir diğeri konut kredisi düzenlemesini başlığa taşıyor.",
+   "alternative_explanation": "Bunlar aynı kararın farklı boyutlarından çok, aynı düzenleme paketinin farklı maddeleri ve haber değeri unsurları olabilir; maliyet-fayda ya da kazanan-kaybeden karşıtlığı yok.",
+   "missing_context": [
+    "Kararın kimleri olumsuz etkilediğine dair bilgi",
+    "Başlıkların seçim gerekçesi"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kredi kartı asgari ödeme oranları güncellendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranlarında değişiklik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar sonucu değil, kararın kendisini (oranların değiştiğini) ana cümlede veriyor.",
+   "alternative_explanation": "Haber zaten bir düzenleme kararı olduğundan başlıklar olayı doğrudan aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kritik bir karara imza attı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranlarında değişiklik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesiyle kararı 'kritik' ve 'milyonlarca' kişiyi ilgilendiren bir karar diye nitelerken diğer kurumlar aynı olguyu bu değerlendirici sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Kritik' görece hafif bir yoğunlaştırıcıdır ve kararın gerçekten geniş bir kitleyi etkilemesi bu nitelemeyi kısmen olgusal kılabilir.",
+   "missing_context": [
+    "Etkilenen kart sahibi sayısı",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "200 bin lira limitte yüzde 30",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Verilen yüzdeler bir istatistik değil, düzenleyici oranlardır; pay ve payda tanımlanmıyor ve başka bir karşılaştırma nüfusu belgelenmiyor.",
+   "alternative_explanation": "Oranlar kararın içeriğini aktarıyor; seçici bir istatistik kullanımı görülmüyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Daha önce uygulanan yüzde 20 ve yüzde 40 oranlarına ek olarak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Konut kredilerinde de düzenleme yapıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kararı önceki oranlarla ve eşzamanlı konut kredisi düzenlemesiyle birlikte veriyor.",
+   "alternative_explanation": "Önceki oranı anmak ve aynı karardaki başka bir maddeyi eklemek, geniş bir eğilim ya da politika süreci kurmaktan çok kararın içeriğini aktarmaktır.",
+   "missing_context": [
+    "Kredi düzenlemelerinin zaman içindeki seyri",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

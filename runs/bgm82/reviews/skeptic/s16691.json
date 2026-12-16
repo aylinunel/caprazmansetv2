@@ -1,0 +1,267 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin insanlarından, \"Omaha kahini\" lakaplı ABD'li kapitalist Warren Buffett, 96 yaşında öldü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:44] Milyarder yatırımcı Warren Buffett 96 yaşında yaşamını yitirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 05:28] 160 milyar dolar serveti vardı: Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABD'li milyarder iş insanı ve hayırsever Warren Buffett, 96 yaşında hayatını kaybetti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi Evrensel'de 'ABD'li kapitalist', AA'da 'Milyarder yatırımcı', Akit'te 'Borsanın babası', BBC Türkçe'de 'iş insanı ve hayırsever' olarak anılıyor; 'kapitalist' eleştirel, 'Borsanın babası' övgü yüklü bir değerlendirme taşıyor.",
+   "alternative_explanation": "'Kapitalist' sermaye sahibi anlamında betimleyici olarak kullanılmış olabilir; 'Borsanın babası' yaygın bir lakabın serbest çevirisi olabilir.",
+   "missing_context": [
+    "Kurumların aynı kişiyi önceki haberlerinde nasıl andığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin insanlarından, \"Omaha kahini\" lakaplı ABD'li kapitalist Warren Buffett, 96 yaşında öldü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:44] Milyarder yatırımcı Warren Buffett 96 yaşında yaşamını yitirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel kendi sesiyle 'kapitalist', AA 'yatırımcı' diyor; 'kapitalist' sınıfsal ve eleştirel bir yan anlam taşırken 'yatırımcı' mesleki ve nötr.",
+   "alternative_explanation": "'Öldü' ile 'hayatını kaybetti' arasındaki fark ise yalnızca üslup farkı; 'kapitalist' de tanımlayıcı amaçla seçilmiş olabilir.",
+   "missing_context": [
+    "Evrensel'in yazım kılavuzu bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 06:49] Yatırım dünyasının efsane ismi Warren Buffett hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 05:28] 160 milyar dolar serveti vardı: Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:44] Milyarder yatırımcı Warren Buffett 96 yaşında yaşamını yitirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi 'efsane ismi', Akit 'Borsanın babası' gibi övgü yüklü ifadeler kullanıyor; AA aynı ölümü bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Ölüm haberlerinde tanınmış kişiler için övgü dolu sıfatlar yaygın bir gelenektir ve kişinin kamuoyundaki ününü yansıtıyor olabilir.",
+   "missing_context": [
+    "Okur algısına etkisine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Buffett, “Evet, bir sınıf savaşı var; ama savaşı yürüten benim sınıfım, zenginler sınıfı… ve biz kazanıyoruz\" itirafını miras bıraktı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 07:05] ABD'li Milyarder Yatırımcı Warren Buffett 96 Yaşında Öldü: 158 Milyar Dolarlık Serveti Ne Olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 03:34] Warren Buffett 96 yaşında yaşamını yitirdi. Dünyanın en zengin 10 insanından biriydi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberinde Evrensel Buffett'ın 'sınıf savaşı' sözünü, onedio servetinin akıbetini, NTV dünyanın en zengin 10 kişisinden biri olmasını öne çıkarıyor.",
+   "alternative_explanation": "Her kurum okur kitlesinin ilgisine göre farklı biyografik ayrıntı seçmiş olabilir; tümü olgusal bilgiler.",
+   "missing_context": [
+    "Haberlerin tam metinleri yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaklaşık 60 yıl boyunca Berkshire Hathaway'i yöneten Buffett, şirketi 1 trilyon dolarlık değerlemeye taşımıştı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Karar Buffett'ın 60 yıllık kariyerini anlatıyor; bu kişisel bir biyografik bağlam, ölümü bir eğilim, dizi ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Ölüm haberlerinde kariyer özeti standart bir bilgidir.",
+   "missing_context": [
+    "Uygulanabilir bir eğilim ya da süreç bağlamı yok."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 08:44] Milyarder yatırımcı Warren Buffett 96 yaşında yaşamını yitirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kişinin ölümü yapısal ya da tekrarlayan bir sorun değil; tek kişiye odaklanmak haberin doğası gereği.",
+   "alternative_explanation": "Olay doğası gereği bireysel.",
+   "missing_context": [
+    "Uygulanamaz: yapısal bir sorun bağlamı yok."
+   ]
+  }
+ ]
+}

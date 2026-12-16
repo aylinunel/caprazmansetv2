@@ -1,0 +1,252 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 14:54] Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 18:47] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı iddianameyi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri gizli tanık beyanını, biri ceza istemini, biri suçlamanın değişmesini.",
+   "alternative_explanation": "Farklı vurgular kurumların farklı saatlerde ve farklı bilgi parçalarına erişmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların erişebildiği iddianame metninin kapsamı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "hakkında iddianame: Para karşılığı yayın ve dezenformasyon suçlaması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "'Halkı yanıltıcı bilgiyi alenen yayma' suçundan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı suçlama bir kurumda 'dezenformasyon', diğerlerinde yasal adıyla 'halkı yanıltıcı bilgiyi alenen yayma' olarak geçiyor.",
+   "alternative_explanation": "'Dezenformasyon' bu suç tipi için yaygın kullanılan kısaltma olabilir; çağrışım farkı yerine yalnızca üslup farkı olabilir.",
+   "missing_context": [
+    "Kurumların bu suç tipini diğer haberlerde nasıl adlandırdığı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tutuklu gazeteciler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DikenYorumcu Cem Küçük ve Beyaz TV sunucusu Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "gazeteci Cem Küçük ve Tahir Sarıkaya hakkında hazırlanan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler kurumların kendi sesiyle bir yerde 'gazeteci', başka yerde 'yorumcu' ve 'sunucu' olarak anılıyor; 'gazeteci' unvanı mesleki meşruiyet yüklüyor.",
+   "alternative_explanation": "Unvan farkı kişilerin fiilen yaptığı işin farklı tanımlarından kaynaklanabilir; 'yorumcu' tanımlayıcı bir sıfat olarak seçilmiş olabilir.",
+   "missing_context": [
+    "Kişilerin resmi görev unvanları",
+    "Kurumların bu kişileri önceki haberlerde nasıl andığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya için iddianame hazır! 5 yıl 3 ay hapis istendi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklarda ünlem işaretiyle vurgu var, ancak 'skandal', 'şok' gibi kurumun kendi değerlendirme sözcüğü bulunmuyor.",
+   "alternative_explanation": "Ünlem işareti haber sitelerinde yaygın bir dikkat çekme biçimidir, değerlendirme içermeyebilir.",
+   "missing_context": [
+    "Kurumun kendi sesinde değerlendirici bir sözcük"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 18:18] Cem Küçük ve Tahir Sarıkaya'ya 5 yıl 3 aya kadar hapis talebi! 28 milyonluk transfer: Gizli tanık ne dedi?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı başlıkta seçilmiş bir tutar ('28 milyonluk transfer') ve gizli tanık vurgusu birlikte yer alıyor ve ikisi de iddiaları ağırlaştıran yöne işaret ediyor; başka kurum aynı olguyu bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Tutar ve gizli tanık iddianamenin en somut unsurları olduğu için haber değeri nedeniyle seçilmiş olabilir.",
+   "missing_context": [
+    "Tutarın iddianamedeki bağlamı",
+    "İddianamede lehe unsurların bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun kendi ifadesinde yalnızca iki seçenek sunan bir 'ya… ya…' kurgusu yok.",
+   "alternative_explanation": "Haberler bir iddianameyi aktarıyor, seçenek sunmuyor.",
+   "missing_context": []
+  }
+ ]
+}

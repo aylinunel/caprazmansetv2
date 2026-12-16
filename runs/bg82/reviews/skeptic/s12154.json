@@ -1,0 +1,132 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu için soruşturma izni istendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Şahap Kavcıoğlu hakkında soruşturma izni istendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı soruşturma izni talebini farklı adlandırmalarla veriyor; ancak metinde eşdeğer sunumlara dayalı bir tercih veya yargı kurulmuyor.",
+   "alternative_explanation": "Adlandırma farkları kurumların yayın üslubundan kaynaklanabilir; bir karar vericinin çerçeveye dayalı akıl yürütmesi değildir.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir alıntı bir başlıkta öne çıkarılıyor; ancak bu çarpıcılığın bir yargıya gerekçe yapıldığı ya da karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "alternative_explanation": "Alıntı kamuoyunda tartışılan gerçek bir ifade olabilir; haber değeri nedeniyle seçilmiş olabilir.",
+   "missing_context": [
+    "İfadenin kime ait olduğu ve bağlamı metinde yok."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanabilirlik veya yakın tarihli örneklerin bir olasılık tahminine gerekçe yapıldığı bir ifade yok.",
+   "alternative_explanation": "Soruşturmanın kapsamına ilişkin nitelemeler haber dili olabilir; bir sıklık tahmini değildir.",
+   "missing_context": [
+    "Bir olasılık veya sıklık tahmini metinde yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında kritik gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlıklandırıldığı belgelenmiyor.",
+   "alternative_explanation": "Bir soruşturma izni talebi doğası gereği olumsuz bir haberdir; aktarılması orantılıdır.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgi ve onun ele alınışı metinde yok."
+   ]
+  }
+ ]
+}

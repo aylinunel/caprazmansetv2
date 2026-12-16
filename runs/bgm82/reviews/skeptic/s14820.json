@@ -1,0 +1,240 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 12:01] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit kendi sesiyle 'Ahlaksızlıkları, rezillikleri' gibi değerlendirici sözcükler kullanıyor; BirGün ve diğerleri aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Sözcükler fezlekedeki suçlamaların ağırlığını özetleme girişimi olarak da okunabilir; yine de olgular bu sözcükler olmadan aktarılabiliyor.",
+   "missing_context": [
+    "Akit'in lede metni yok; sözcüklerin bir alıntıya dayanıp dayanmadığı görülmüyor."
+   ]
+  },
+  {
+   "card_id": "ad-hominem",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Akit, Sarıgül'ün karakterini nitelendiriyor; ancak Sarıgül'ün yanıtlanan bir iddiası ya da kararı yok ve başlık olayın kendisini (fezlekenin Meclis'te olması) da veriyor.",
+   "alternative_explanation": "Nitelendirme bir iddiaya yanıt değil, fezlekenin konusu olan kişiye yönelik bir değerlendirme; ad hominem yapısının 'iddia yerine kişi' koşulu oluşmuyor.",
+   "missing_context": [
+    "Sarıgül'ün kamuoyuna açıkladığı bir savunma ya da iddia metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası TBMM'de Karma Komisyona iletildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olguyu (fezlekenin Meclis'e ulaşması) veren kurumlar başlıkta farklı boyutları öne çıkarıyor: suçlama sayısı, siyasi dönem sorusu, komisyon süreci.",
+   "alternative_explanation": "Farklılıklar kısmen yayın saatine ve elde olan bilgiye bağlı olabilir; boyut seçimi kasıt ya da yanlılık göstermez.",
+   "missing_context": [
+    "Başlıkların yayın sonrası güncellenip güncellenmediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "A Haber başlığı olası bir sonucu (yeni bir dönem) soru biçiminde öne çıkarıyor; ancak olayın kendisi (fezleke, tartışma) da başlıkta yer alıyor.",
+   "alternative_explanation": "Soru kalıbı bir projeksiyondan çok merak uyandırma tekniği olabilir; olay başlıkta adlandırıldığı için koşul 1 tam karşılanmıyor.",
+   "missing_context": [
+    "A Haber'in lede metni yok.",
+    "'Yeni dönem' ifadesinin neyi kastettiği açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit başlığında değerlendirici sözcükler ve 'ayyuka çıkmıştı' önvarsayımı aynı yönü gösteriyor; ancak bunlar tek bir ifade içinde ve lede yok, iki ayrı sunum seçimi net ayrışmıyor.",
+   "alternative_explanation": "Tek bir sert başlık, çoklu sunum seçimlerinin birleştiği bir yönlendirme yerine tek bir üslup tercihi olabilir.",
+   "missing_context": [
+    "Akit'in gövde metni ve seçtiği ayrıntılar bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül'ün fezlekesi Meclis'te",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 12:01] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar 'fezleke', 'dosya', 'tezkere' gibi farklı sözcükler kullanıyor; bunlar teknik/usul farkı taşıyor, belirgin bir yan anlam farkı göstermiyor.",
+   "alternative_explanation": "Sözcük farkı register ve hukuki terim tercihinden kaynaklanıyor; değerlendirici yük taşımıyor.",
+   "missing_context": [
+    "Fezleke ile tezkerenin usuldeki ayrı belgeler olup olmadığı metinde netleşmiyor."
+   ]
+  }
+ ]
+}

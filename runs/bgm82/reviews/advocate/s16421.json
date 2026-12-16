@@ -1,0 +1,238 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Washington'dan savunma gündemine damga vuran F-35 açıklaması! Trump son noktayı koydu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "uzun süredir beklenen F-35 savaş uçakları meselesine ilişkin tarihi bir çıkış yaptı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 19:28] Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum açıklamayı kendi sesinde 'damga vuran', 'son noktayı koydu' ve 'tarihi bir çıkış' sözcükleriyle veriyor; başka kurumlar aynı açıklamayı bu sözcükler olmadan aktarıyor.",
+   "alternative_explanation": "Kurum açıklamanın Türkiye açısından önemini vurgulamak için yaygın başlık kalıpları kullanmış olabilir.",
+   "missing_context": [
+    "Açıklamanın resmi bir anlaşmaya dönüşüp dönüşmediği metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye’ye F-35’leri vereceğiz! Hegseth, S-400’lerin naklini işaret etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 19:26] Trump: Türkiye'ye F-35 vereceğiz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı açıklamada bazı kurumlar Türkiye'nin S-400'den vazgeçtiği iddiasını ya da Savunma Bakanı'nın S-400 nakline ilişkin sözünü başlığa taşıyor; diğerleri yalnızca F-35 teslimatını öne çıkarıyor.",
+   "alternative_explanation": "Başlık uzunluğu ve haberin yayın saati gibi pratik etkenler hangi boyutun öne çıktığını belirlemiş olabilir.",
+   "missing_context": [
+    "Açıklamanın tam metni metinde yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in Pentagon'da gerçekleştirdiği kritik temasların hemen ardından",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in ABD temaslarının ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar açıklamayı Savunma Bakanı'nın ABD temasları ve uzun süredir süren F-35 meselesi süreci içine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam okuru bilgilendirmek için eklenmiş olabilir; bağlamın seçimi okumayı etkiler ama kendi başına kusur değildir.",
+   "missing_context": [
+    "F-35 programına ilişkin önceki gelişmelerin ayrıntısı metinde yok."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Washington'dan savunma gündemine damga vuran F-35 açıklaması! Trump son noktayı koydu, Türkiye'ye F-35'leri vereceğiz! — Milli Savunma Bakanı Yaşar Güler'in Pentagon'da gerçekleştirdiği kritik temasların hemen ardından",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'nin Rusya'dan aldığı hava savunma sistemlerinden vazgeçmeyi kabul ettiğini öne sürerek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurumun başlık ve spotunda yüklü sözcükler ('damga vuran', 'son noktayı koydu') ile açıklamayı bakanın temaslarının hemen ardından gelen bir sonuç olarak sıralayan seçim bir arada; hepsi açıklamayı kesin ve olumlu bir gelişme olarak sunuyor. Başka bir kurum aynı açıklamayı 'öne sürerek' diye temkinli aktarıyor.",
+   "alternative_explanation": "Kurum, sıralamayı yalnızca kronolojiyi vermek için yapmış olabilir.",
+   "missing_context": [
+    "Kurumun haber gövdesindeki diğer sunum tercihleri bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye’nin S-400 hava savunma sistemlerini elden çıkarmayı kabul ettiğini ileri sürdü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerde sorumluluğu belirsiz bir olay ya da bir aktöre suç yükleyen başlık yapısı yok; açıklamalar konuşmacıya atfediliyor.",
+   "alternative_explanation": "Olay bir diplomatik açıklamadır; sorumluluk atfı gerektiren bir olay değildir.",
+   "missing_context": [
+    "Sorumluluğu soruşturulan bir olay metinde yok."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'ü ellerinde tutarlarsa bunu gerçekleştiremeyiz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki seçenekli bir koşul yalnızca konuşmacıya ait alıntıda geçiyor; kurumların kendi sesinde bir ikilem kurgusu yok.",
+   "alternative_explanation": "Alıntılanan sözler konuşmacıya aittir, kurumun tekniği sayılmaz.",
+   "missing_context": [
+    "Kurumun kendi sesiyle iki seçenekli bir kurgu kurduğu bir başlık ya da spot yok."
+   ]
+  }
+ ]
+}

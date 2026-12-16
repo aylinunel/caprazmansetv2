@@ -1,0 +1,255 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yaralılar var! Fabrikanın çevresi böyle görüntülendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olayda 7 kişi yaralanırken fabrika ve çevredeki araçlarda hasar oluştu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı patlamayı veren kurumların çoğu başlıkta yaralı işçileri öne çıkarırken bir kurum fabrikanın çevresinin görüntülerini, bazıları ledede maddi hasarı vurguluyor; fark başlıklarda sınırlı kalıyor.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde haberin farklı anlarında (ilk duyuru ve güncellemeler) erişilen bilgi düzeyinden kaynaklanıyor.",
+   "missing_context": [
+    "Başlıkların güncellenme geçmişi bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olayda 7 kişi yaralanırken fabrika ve çevredeki araçlarda hasar oluştu.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 10:34] Kırklareli’nde mama fabrikasında patlama: 7 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı yaralılar bir kurumda 'işçi', bir diğerinde 'kişi', bir başkasında yalnızca 'yaralı' olarak anılıyor; 'işçi' sözcüğü olayı bir çalışma ortamı ve iş güvenliği olayı olarak çağrıştırıyor.",
+   "alternative_explanation": "'Kişi' ve 'yaralı' sözcükleri kısalık ya da ilk bilgilerin belirsizliği nedeniyle seçilmiş olabilir.",
+   "missing_context": [
+    "Yaralıların tamamının fabrika çalışanı olup olmadığı her kurumda belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:20] Kırklareli'nde fabrikada korkutan patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 10:09] Kırklareli'nde mama fabrikasında şiddetli patlama! 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'korkutan' ve 'şiddetli' gibi değerlendirici sözcükler kullanıyor; aynı patlama başka bir kurumda bu sözcükler olmadan, aynı olgularla veriliyor.",
+   "alternative_explanation": "'Şiddetli' patlamanın fiziksel boyutunu (savrulan parmaklıklar, hasar) betimleyen olgusal bir sıfat olabilir.",
+   "missing_context": [
+    "Patlamanın fiziksel büyüklüğüne ilişkin resmi bilgi yok."
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 09:39] Kırklareli OSB'de korkutan patlama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:20] Kırklareli'nde fabrikada korkutan patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi başlıklarında 'korkutan patlama' ifadesini kullanıyor ve aynı başlıkta 7 işçinin yaralandığı ölçeği veriyor; ancak bu sözcüğün bildirilen ölçekle orantısız olup olmadığı açık değil.",
+   "alternative_explanation": "Yedi kişinin yaralandığı bir patlama için 'korkutan' nitelemesi orantılı bir betimleme sayılabilir.",
+   "missing_context": [
+    "Yaralanmaların ağırlığına ilişkin bilgi yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 09:38] Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler patlamayı tek bir olay olarak aktarıyor; kurumların başlık ya da ledelerinde olayı bir eğilim, dizi ya da kurumsal süreç içine yerleştiren bir ifade yok.",
+   "alternative_explanation": "İlk raporlarda bağlam bilgisinin yer almaması olağandır.",
+   "missing_context": [
+    "Benzer iş kazalarına ilişkin veri metinde yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Patlama nedeniyle mama fabrikasının yanı sıra",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Metindeki nedensellik ifadesi patlamanın doğrudan fiziksel hasarına ilişkin; bu bağ yalnızca birliktelik ya da sıraya dayanan bir çıkarım değil, gözlenebilir bir sonuç. Patlamanın nedeni ise kurumlarca 'henüz belirlenemeyen' olarak veriliyor.",
+   "alternative_explanation": "Patlamanın çevrede hasara yol açması doğrudan gözlenen bir olgudur.",
+   "missing_context": [
+    "Patlamanın nedeni metinde belirlenmemiş."
+   ]
+  }
+ ]
+}

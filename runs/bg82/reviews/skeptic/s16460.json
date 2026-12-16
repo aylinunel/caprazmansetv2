@@ -1,0 +1,196 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu farklı vurgu ve sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma bağlı bir tercih ya da yargı kaydetmiyor. TGRT mevcut ücreti ve 'zam' beklentisini öne alıyor, Ensonhaber yalnızca tarihi veriyor; eşdeğerlik ve buna bağlı yargı metinde kurulmuyor.",
+   "alternative_explanation": "Başlık farkları yayın saati, sonradan güncellenen bilgi, alan kısıtı ve kurumun yazım üslubuyla açıklanabilir; bir karar vericinin çerçeveye göre yargı değiştirdiği gözlenmiyor.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını değiştirdiğini gösteren karşılaştırmalı veri",
+    "Kurumların başlık seçimine ilişkin editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonların Beklediği Haber Geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzleme Komisyonu'nun ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ilk toplantısını 3 Aralık’ta yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ilk toplantısını 4 Aralık Cuma günü yapacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok. Kümede asgari ücret ile İzleme Komisyonu haberleri bir arada; İzleme Komisyonu tarihi 3 ve 4 Aralık olarak farklı veriliyor. Bu tutarsızlık bir kaynak karışıklığı iddiasını desteklemek için yeterli değil; kümeleme kaynaklı olabilir.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücrette kritik süreç başlıyor.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki belirli bir uyarıcıya maruz kalma ile sonraki belirli bir tepki arasında sıralı ve gözlenmiş bir bağ kurulmuyor.",
+   "alternative_explanation": "Başlıklardaki ifadeler olayın kendisini aktarıyor; okur tepkisine ilişkin bir gözlem içermiyor.",
+   "missing_context": [
+    "Okurların önceki maruziyete bağlı tepkisini gösteren karşılaştırmalı ya da tekrarlı gözlem"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kişi merakla bekliyordu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir inanç ya da tercihin, yaygınlığı ya da başkalarınca benimsenmesi gerekçesiyle savunulduğu bir ifade bulunmuyor. 'Milyonlarca kişi bekliyordu' konunun ilgilendirdiği kitleyi belirtiyor; bir inancı popülerlikle gerekçelendirmiyor.",
+   "alternative_explanation": "Kalabalıklara yapılan göndermeler konunun kaç kişiyi ilgilendirdiğini aktarıyor; bir tercihin gerekçesi olarak sunulmuyor.",
+   "missing_context": [
+    "Popülerliğin bir kararın belirleyici gerekçesi olarak kullanıldığını gösteren ifade ya da davranış"
+   ]
+  }
+ ]
+}

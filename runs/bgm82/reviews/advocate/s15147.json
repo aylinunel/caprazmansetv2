@@ -1,0 +1,269 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 01:48] BDDK'nın zirvesinde görev değişimi! Yeni başkan Yusuf Kenan Bağır oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 09:36] Yusuf Kenan Bağır kimdir? BDDK Başkanı Yusuf Kenan Bağır kaç yaşında, nereli?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı atamayı T24 selefin soruşturma izniyle, Takvim kurumdaki görev değişimiyle, Cumhuriyet atanan kişinin biyografisiyle başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Recep Tayyip Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Recep Tayyip Erdoğan’ın imzasıyla",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi sol.org.tr'de 'AKP'li Cumhurbaşkanı', Takvim'de 'Başkan', Habertürk'te 'Cumhurbaşkanı' olarak anılıyor; 'AKP'li' nitelemesi makamı parti kimliğiyle, 'Başkan' ise makamı farklı bir hitapla tanımlıyor.",
+   "alternative_explanation": "Her üç nitelendirme de olgusal olarak doğru; fark kurumların yerleşik yazım kuralından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması kapsamında eski BDDK Başkanı Şahap Kavcıoğlu hakkında soruşturma izni verilmesinin ardından kurumda günlerdir süren yönetim belirsizliği sona erdi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 02:10] Fon vurgununun ardından BDDK’da yeni dönem: Şahap Kavcıoğlu’nun yerine Yusuf Kenan Bağır atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar atamayı fon soruşturması ve kurumdaki yönetim belirsizliği sürecinin içine yerleştiriyor.",
+   "alternative_explanation": "Selefin ayrılış süreci atamanın doğrudan bağlamı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu istifa etmişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon krizi üzerine istifa etmek zorunda kalan Şahap Kavcıoğlu'nun yerine BDDK Başkanı olarak Yusuf Kenan Bağır atandı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması kapsamında hakkında soruşturma izni verilen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasına yönelik iddialarda adı geçen",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Kavcıoğlu'nun ayrılışı sol.org.tr'de 'istifa etmişti', DW Türkçe'de 'istifa etmek zorunda kalan'; soruşturma Evrensel'de 'fon vurgunu', sol.org.tr'de 'fon soruşturması' olarak adlandırılıyor. 'Zorunda kalan' ve 'vurgun' zorlama ve yağma çağrışımı taşıyor.",
+   "alternative_explanation": "'Fon vurgunu' kamuoyunda soruşturmanın yaygın adı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizi üzerine istifa etmek zorunda kalan Şahap Kavcıoğlu'nun yerine BDDK Başkanı olarak Yusuf Kenan Bağır atandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu hakkında soruşturma izni verilmişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "DW Türkçe ledinde 'Fon krizi üzerine istifa etmek zorunda kalan' diyerek istifayı krize nedensel olarak bağlıyor; metindeki diğer bilgiler yalnızca soruşturma izninin istifadan önce geldiğini (zaman sırası) gösteriyor.",
+   "alternative_explanation": "İstifanın krizle bağlantısı kamuoyunca bilinen ve başka kaynaklarca doğrulanmış olabilir.",
+   "missing_context": [
+    "Kavcıoğlu'nun istifa açıklamasının içeriği"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu hakkında soruşturma izni verilmişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma süreci devam ediyor; ancak başlıklarda bir aktöre sorumluluk atayan dilbilgisi yapısı yok, başlıklar atamayı aktarıyor.",
+   "alternative_explanation": "Başlıklar bir atama işlemini bildiriyor.",
+   "missing_context": []
+  }
+ ]
+}

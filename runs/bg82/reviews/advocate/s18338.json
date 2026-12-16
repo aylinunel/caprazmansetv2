@@ -1,0 +1,213 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay kurtarılanlar ve kayıplar üzerinden iki farklı çerçeveyle veriliyor; ancak metin iki betimlemenin eşdeğer olduğunu ve bir tercihin bu farka bağlandığını açıkça göstermiyor.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgilere sahip olmuş olabilir; bilgi farkı çerçeve farkından ayırt edilemiyor.",
+   "missing_context": [
+    "Ölüm haberinin doğrulanma saati",
+    "Kurumların başlık güncelleme kayıtları"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtulan işçi yaşadıklarını anlattı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Patlama ve kurtarma ayrıntıları başlıklarda öne çıkıyor; bunların bir yargıya gerekçe yapıldığı yazılmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bilgilerin olumlu bilgilere göre orantısız ağırlık aldığını gösteren açık bir karşılaştırma yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Çiftçi açıkladı: 46 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bağımsız Maden İş: 13 işçi yaralandı, 1 madenciye ulaşılmaya çalışılıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar bakan açıklamasını, bazıları sendika açıklamasını kaynak alıyor; bir kaynağın statüsü nedeniyle diğerinin iddiasının göz ardı edildiği açıkça yazılmıyor.",
+   "alternative_explanation": "Resmi açıklama ilk ve en kapsamlı bilgi kaynağı olduğu için tercih edilmiş olabilir.",
+   "missing_context": [
+    "Kaynak seçimine ilişkin editoryal gerekçe",
+    "Açıklamaların zaman sırası"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 işçi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yaralı ve tahliye sayıları farklı kurumlarda farklı; bir ilk değerin sonraki bir yargıyı bağladığı gösterilmiyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtulan işçi yaşadıklarını anlattı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir işçinin anlatımı yer alıyor; ancak bir kaynak tahsisi veya yardım kararı ve karar verici tanımlanmıyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  }
+ ]
+}

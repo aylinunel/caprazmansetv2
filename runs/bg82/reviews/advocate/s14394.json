@@ -1,0 +1,181 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Şamil Tayyar, fon vurgununa karışan isimler nedeniyle kararnamenin",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 00:07] 14 ilin valisi merkeze çekildi: Aralarında, fon vurgununda adı geçen Muğla valisi de var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir girişte kararname ile fon vurgununa karışan isimler arasında bir ilişki, bir siyasetçiye atfen kuruluyor; başka bir başlık merkeze çekilme ile fon vurgunu adını yan yana koyuyor. İlişkinin yanıltıcı olduğunu gösteren karşılaştırmalı kanıt yok.",
+   "alternative_explanation": "Muğla Valisi'nin merkeze alınması gerçekten soruşturmayla ilgili olabilir; ilişki bir kaynağa atfedilmiş ve haber değeri taşıyan bir bilgi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Merkeze alınma gerekçesine ilişkin resmi açıklama",
+    "Diğer 13 valinin merkeze alınma nedenleri"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 22:13] 41 ilin valisi değişti: Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 00:03] 41 ilin valisi değişti, 14 vali merkeze çekildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kararname bir başlıkta tek bir valinin fon vurgunuyla bağlantısı üzerinden, diğerinde sayısal özetle sunuluyor; bu sunum farkının bir yargıya bağlandığı metinde görülmüyor.",
+   "alternative_explanation": "Farklı başlıklar kurumların hangi ayrıntıyı haber değeri yüksek bulduğuna dair olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Okur ya da karar verici tercihine ilişkin kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkeze çekilen valiler arasında fon vurgununda adı geçen Muğla Valisi, AKP'li vekilin tehdit iddiasıyla gündeme gelen Burdur Valisi, Kartalkaya faciası esnasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar 14 vali arasından tartışmalı olaylarla anılan valileri öne çıkarıyor; bunun bir yargıyı haksız biçimde etkilediği açıkça gösterilmiyor.",
+   "alternative_explanation": "Kamuoyunda gündeme gelmiş valilerin öne çıkarılması haber değeriyle açıklanabilir.",
+   "missing_context": [
+    "Öne çıkan ayrıntının bir sonuç ya da yargıya bağlandığı açık ifade"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön kanaat ve buna göre kanıtın seçici ele alınması gözlenmiyor.",
+   "alternative_explanation": "Haberler bir kararnamenin yayımlanmasını aktarıyor.",
+   "missing_context": [
+    "Açık bir ön inanç ve buna göre seçilmiş kanıt"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fon vurgununda adı geçen Muğla Valisi, AKP'li vekilin tehdit iddiasıyla gündeme gelen Burdur Valisi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum merkeze çekilen valileri olumsuz olaylarla ilişkilendirerek sıralıyor; olumlu kanıta göre orantısız ağırlıklandırma ve bir karara etkisi belgelenmiyor.",
+   "alternative_explanation": "Olumsuz bağlamın aktarılması kamu yararı taşıyan bir bilgi olabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin nasıl ele alındığı"
+   ]
+  }
+ ]
+}

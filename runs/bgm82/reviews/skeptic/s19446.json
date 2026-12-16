@@ -1,0 +1,256 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'ın dört projesinde ruhsata aykırılık tespiti: Mevlüt İmamoğlu hakkında gözaltı kararı verildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'ın Beylikdüzü'nde ruhsata aykırı dört inşaat projesi gerçekleştirdiği tespit edildi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ruhsata aykırılıklar bulunduğu iddiasıyla yürütülen soruşturma kapsamında gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma gözaltı aşamasındayken bir kurumun başlığı ve ledesi aykırılığı 'tespit' olarak ve şirketi eylemin öznesi olarak veriyor; başlıkta 'iddia' gibi bir atıf işareti yok. Diğer kurumlar aynı olguyu 'iddiasıyla' kaydıyla veriyor.",
+   "alternative_explanation": "'Tespit' ifadesi savcılığın açıklamasındaki ifadeyi aktarıyor olabilir; ancak başlıkta savcılığa atıf yapılmıyor.",
+   "missing_context": [
+    "Savcılık açıklamasının tam metni metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu'nun akrabasına gözaltı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltıyı bir kurum itirafçı beyanıyla, bir başkası siyasetçiyle akrabalıkla, bir diğeri soruşturma konusu projelerle başlığa taşıyor.",
+   "alternative_explanation": "Tüm unsurlar haberin gerçek parçaları olabilir; seçim okur ilgisine göre yapılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun kuzeni Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı kişiyi 'kuzeni' ve 'akrabası' gibi farklı ifadelerle anıyor.",
+   "alternative_explanation": "Bu ifadeler akrabalık ilişkisini tanımlayan olgusal bilgilerdir; meşruiyete dair bir yargı taşımıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mevlüt İmamoğlu hakkında gözaltı kararı verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mevlüt İmamoğlu gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar 'gözaltına alındı', 'gözaltı kararı' ve 'gözaltında' gibi ifadeler kullanıyor; bunlar aynı işlemin farklı aşama ve kayıt düzeylerini anlatıyor.",
+   "alternative_explanation": "Farklar yalnızca üslup ve işlem aşamasıyla ilgilidir; çağrışım farkı taşımıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Beylikdüzü'ndeki 4 proje mercek altında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklarda 'itirafçı olup tek tek anlattı' ve 'mercek altında' gibi dramatize eden ifadeler var; diğer kurumlar aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "'İtirafçı' hukuki bir süreci (etkin pişmanlık) anlatan bir terim olabilir; 'mercek altında' yaygın bir gazetecilik kalıbıdır. Bu ifadelerin olayı olgulardan öte değerlendirdiği açık değil.",
+   "missing_context": [
+    "İtirafçı beyanının varlığını doğrulayan bilgi metinde sınırlı."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde konuyu iki seçeneğe indiren bir ifade yok.",
+   "alternative_explanation": "Haberler bir gözaltı işlemini aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Küçükçekmece'de 5 katlı binada yangın çıktı, ölü ve yaralı iddiası var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ayrıntılar başlıklarda yer alıyor; ancak karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi etkilediğini gösteren bir kayıt yok.",
+   "alternative_explanation": "Olumsuz içerik olayın doğasından (kaza, ceza istemi, yangın vb.) kaynaklanıyor; orantılı bir haber aktarımı olabilir.",
+   "missing_context": [
+    "Aynı kurumların karşılaştırılabilir olumlu gelişmeleri nasıl verdiğine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Küçükçekmece'de korkutan yangın!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, hatırlama kolaylığını, canlılığı ya da yakınlığı bir tahmin veya genelleme gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "Başlıklar tekil bir olayı aktarıyor; olay sıklığına ilişkin bir tahmin yapılmıyor.",
+   "missing_context": [
+    "Sıklık ya da risk tahminine ilişkin açık bir ifade",
+    "İlgili temel oran verileri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Küçükçekmece'de 5 katlı binada yangın paniği!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "hastaneye kaldırılan 8 kişiden 1'i hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir değer yer alıyor; ancak sonraki bir tahminin bu değere açıkça bağlanıp gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Farklı sayılar bilginin zaman içinde güncellenmesinden ya da farklı kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Sonraki tahminin önceki değere dayandırıldığını gösteren açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yangında ölü ve yaralıların olduğu söyleniyor.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "saat 04.30 sıralarında yangın çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yangın, saat 04.45 sıralarında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok. Saat 04.30 ve 04.45 farklı veriliyor ve bir kurum 'söyleniyor' diyor; bu kaynak belirsizliği bağlam olarak kalıyor.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dükkanda yangın var diye geldik.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, bir kişinin içsel durumunun başkalarınca anlaşılabileceğine inandığını belirten bir ifade içermiyor.",
+   "alternative_explanation": "Başlıklar olayın fiziksel sonuçlarını aktarıyor; kişilerin iç durumlarına ilişkin bir inanç kaydı yok.",
+   "missing_context": [
+    "Kişinin iç durumuna ve bunun başkalarınca algılanmasına ilişkin açık ifade"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,244 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 18:23] Tunç Soyer hakkında 17 ay sonra tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:47] Tunç Soyer'e 17 ay sonra tahliye! Gaziemir Kooperatifi davasında tüm tutuklu sanıklar serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı sol.org.tr tutukluluk süresiyle, Sabah suçlamanın türüyle ('zimmet davası'), Haberler tüm sanıkların serbest kalmasıyla başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri öne almış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 21:44] Kooperatif davası. Tunç Soyer dahil 14 sanığa tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 20:57] Gaziemir Kooperatifi davasında Tunç Soyer dahil tüm tutuklu sanıklara tahliye kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu Bianet'te 'özgür', NTV'de 'tahliye'; dava Sabah'ta 'zimmet davası', Evrensel'de 'kooperatif davası' olarak adlandırılıyor. 'Özgür' kurtuluş, 'zimmet' suç çağrışımı taşırken diğerleri nötr.",
+   "alternative_explanation": "'Zimmet davası' davanın suçlama türüne göre olgusal adı olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 21:44] Kooperatif davası. Tunç Soyer dahil 14 sanığa tahliye kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bianet tahliyeyi 'özgür' sözcüğüyle veriyor; yargılama tutuksuz sürecekken bu sözcük olaya hukuki tahliyenin ötesinde olumlu bir değerlendirme yüklüyor. NTV aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "'Özgür' cezaevinden çıkış için gündelik dilde kullanılan bir sözcük olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tutuklu yargılandığı dava kalmayan Tunç Soyer 1 yıl 5 ay sonra serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İzmir Büyükşehir Belediyesinin iştiraki İZBETON AŞ üzerinden yürütülen kentsel dönüşüm projelerine ilişkin davada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "T24 kararı Soyer'in diğer davalarıyla, Takvim ise İZBETON kentsel dönüşüm projeleri bağlamıyla ilişkilendiriyor.",
+   "alternative_explanation": "Davanın arka planı ve sanığın diğer dosyaları okur için olgusal bağlam.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tahliye kararı verilenler arasında olan eski CHP İl Başkanı Şenol Aslanoğlu'nun",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şenol Aslanoğlu ise başka bir dosyadan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi TGRT'de 'eski CHP İl Başkanı' unvanıyla, Cumhuriyet'te yalnızca adıyla anılıyor; ancak parti unvanı olgusal bir tanım ve meşruiyet yargısı taşıdığı açık değil.",
+   "alternative_explanation": "Unvan okurun kişiyi tanımasını sağlayan olgusal bir bilgi.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözcükleriyle iki seçenekli bir kurgu sunmuyor; sanığın 'Hukuksuzluğa son verin' talebi ona atfedilen bir söz.",
+   "alternative_explanation": "Haberler bir mahkeme kararını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

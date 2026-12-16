@@ -1,0 +1,161 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İletişim Başkanı Burhanettin Duran, sosyal medya hesabından yaptığı açıklamada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ziyaret bilgisi İletişim Başkanı'nın açıklamasına dayandırılıyor; bu, konuya ilişkin yetkili kaynağın olağan kullanımı ve statünün haksız bir belirleyiciliği gösterilmiyor.",
+   "alternative_explanation": "Yetkili kişinin açıklamasına yer vermek olağan kaynak kullanımıdır; metin bu statünün bir karara haksız biçimde belirleyici ağırlık verdiğini göstermiyor.",
+   "missing_context": [
+    "Karar gerekçesinin yalnızca statüye dayandığını gösteren ifade",
+    "Karşıt kanıtın ya da kaygının ele alınmadan geçildiğine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan, G20 Liderler Zirvesi için ABD'ye gidecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP’li Cumhurbaşkanı Erdoğan, 14-15 Aralık’ta Miami’de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, G20 Liderler Zirvesi için ABD'ye gidecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ziyaret olgusu 'Başkan Erdoğan', 'AKP’li Cumhurbaşkanı' ve 'Cumhurbaşkanı' gibi farklı çerçevelerle sunuluyor; ancak bu farka bağlı bir tercih ya da yargı metinde gösterilmiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık zirvenin F-35 sorununu 'çözecek' olduğunu kesin bir beklenti olarak sunuyor; ancak metin bu beklentiyle çelişen bir kanıt ya da taban oran sağlamıyor, bu yüzden hata kurulamıyor.",
+   "alternative_explanation": "Beklenti ifadeleri resmi programlara ya da açıklamalara dayanabilir; metin karşıt kanıtın göz ardı edildiğini göstermiyor.",
+   "missing_context": [
+    "Belirli bir olasılık beklentisi ve onunla çelişen taban oran",
+    "Karşıt kanıtın göz ardı edildiğine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA: Cumhurbaşkanı Erdoğan kritik zirve için ABD'ye gidiyor!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık zirveyi 'kritik' diye öne çıkarıyor; çarpıcı bir ayrıntının bir yargıyı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  }
+ ]
+}

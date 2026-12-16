@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Jensen Huang yeniden Nvidia CEO'su oldu — Nvidia, Jensen Huang'ın derhal geçerli olmak üzere",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı atama kararını farklı vurgularla veriyor; ancak metin, bir karar vericinin tercihinin bu sunum farkına bağlandığını göstermiyor.",
+   "alternative_explanation": "Başlık farkları editoryal seçim ve okuyucu ilgisi tahminiyle açıklanabilir; bu bir karar vericinin çerçeve etkisine maruz kaldığını kanıtlamaz.",
+   "missing_context": [
+    "Eşdeğer seçeneklerin açıkça karşılaştırıldığı bir karar",
+    "Çerçevenin bir yargıyı değiştirdiğine dair karşılaştırmalı kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hisselerde sert yükseliş",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hisse yükselişi bazı başlıklarda öne çıkarılıyor; ancak çarpıcı bir ayrıntının bir yargıyı haksız biçimde belirlediği metinde yok.",
+   "alternative_explanation": "Hisse hareketi haber değeri taşıyan ölçülebilir bir sonuçtur; öne çıkarılması yanlılık değil, gündemin doğal bir parçası olabilir.",
+   "missing_context": [
+    "Belirgin ayrıntının bir karara bağlandığı açık ifade",
+    "Daha az belirgin bilgilerle karşılaştırmalı ağırlık kanıtı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Nvidia'nın kurucu ortağı Jensen Huang, 12 Kasım'daki istifasından 11 gün sonra şirkete geri döndü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Huang'ın kurucu kimliği anılıyor, fakat bu olumlu izlenimin başka bir alandaki yargıya bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Yönetim kurulu kararı şirket performansı, piyasa tepkisi veya soruşturma bulguları gibi ilgili ölçütlere dayanmış olabilir.",
+   "missing_context": [
+    "Yönetim kurulunun karar gerekçesi",
+    "Kurucu kimliğinin kararı belirlediğine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD Başkanı Donald Trump'ın Jensen Huang'ın yeniden göreve getirilmesi yönündeki çağrısının ardından Nvidia Yönetim Kurulu kararını verdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Trump çağrı yapmıştı: Nvidia, Jensen Huang’ı yeniden CEO olarak atadı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin Trump'ı statü sahibi bir figür olarak tanıtıyor ve çağrısını kararın öncesine yerleştiriyor; ancak yalnızca zaman sırası veriliyor, çağrının belirleyici ağırlık taşıdığı gösterilmiyor.",
+   "alternative_explanation": "Kurul, hisse değeri, soruşturmanın seyri veya yönetim sürekliliği gibi kendi ölçütleriyle karar vermiş olabilir; 'ardından' ifadesi nedensellik kurmaz.",
+   "missing_context": [
+    "Yönetim kurulunun gerekçeli karar metni",
+    "Trump çağrısının karar sürecindeki rolüne dair doğrudan kanıt",
+    "Soruşturma bulgularının durumu"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz kanıtın olumluya göre orantısız ağırlıklandırıldığı bir değerlendirme belgelenmiyor.",
+   "alternative_explanation": "Casusluk iddialarına yapılan atıflar olayın arka planını aktarıyor olabilir; bu orantısız ağırlık değildir.",
+   "missing_context": [
+    "Olumlu ve olumsuz kanıtın karşılaştırmalı ağırlığına dair kayıt"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Elon Musk'ın da desteklediği ve 200 binin üzerinde imza toplanan dilekçeyle gündeme gelen süreç",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, sürecin geniş imza desteğiyle gündeme geldiğini aktarıyor; ancak bu desteğin kurul kararında belirleyici olduğu ya da doğruluk kanıtı sayıldığı gösterilmiyor.",
+   "alternative_explanation": "Dilekçe bağlam bilgisi olarak verilmiş olabilir; kurul kararını hissedar çıkarı veya yönetim ihtiyacı gibi ilgili gerekçelere dayandırmış olabilir.",
+   "missing_context": [
+    "Kurulun dilekçeye verdiği ağırlık",
+    "Kararın gerekçesi"
+   ]
+  }
+ ]
+}

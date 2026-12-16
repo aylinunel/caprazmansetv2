@@ -1,0 +1,178 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaralı sayısı 15'e yükseldi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kaza anı kamerada: 14 yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yaralı sayısı farklı kurumlarda farklı veriliyor ve bir kurum sayının yükseldiğini yazıyor; ancak sonraki bir tahminin önceki değere bağlandığı ya da ona takılı kaldığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Sayı farkları olayın gelişen bilgi akışını ve farklı saatlerde alınan resmi açıklamaları yansıtabilir.",
+   "missing_context": [
+    "Resmi yaralı sayısının zaman içindeki açıklamaları"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yaralı sayısı 15'e yükseldi kaza kamerada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kaza görüntüsü öne çıkarılıyor; ancak bu canlı ayrıntının bir yargıya haksız biçimde bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Kamera görüntüsü haber değeri taşıyan somut bir malzemedir.",
+   "missing_context": [
+    "Görüntünün bir değerlendirmeyi etkilediğine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin akılda kalıcılığı ya da yakın tarihli örnekleri bir tahmin veya genelleme gerekçesi olarak kullanmıyor.",
+   "alternative_explanation": "Haber tek bir kazayı aktarıyor.",
+   "missing_context": [
+    "Tramvay kazalarının sıklığına dair veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıta orantısız ağırlık verildiğini gösteren bir karşılaştırma yok.",
+   "alternative_explanation": "Kaza haberi doğası gereği olumsuzdur.",
+   "missing_context": []
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 20:23] Tramvay ile İETT otobüsünün çarpıştığı kaza anı kamerada: 14 yaralı — Fatih'te, tramvay ile İETT otobüsünün çarpışması sonucu 15 kişinin yaralandığı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kurumun başlığı ile girişi farklı yaralı sayısı veriyor; ancak bu, hatırlanan bir öğenin kaynağının karıştırılması olarak tanımlanmıyor ve bir kaynak uyuşmazlığı belgelenmiyor.",
+   "alternative_explanation": "Başlık önceki bir sürümden kalmış ve giriş güncellenmiş olabilir.",
+   "missing_context": [
+    "Yaralı sayısının resmi kaynağı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haber bir kazayı aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

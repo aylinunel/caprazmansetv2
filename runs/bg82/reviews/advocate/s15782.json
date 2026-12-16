@@ -1,0 +1,207 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke ittifakının ilk askeri sınavı: Pakistan Suudi Arabistan'a asker gönderiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sevkiyat başladı! Pakistan, Suudi Arabistan'a asker gönderdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı asker sevkiyatı Karar'da Türkiye'nin olası katılımı sorusuyla, Sözcü'de ittifakın 'ilk sınavı' olarak, Star'da 'Sevkiyat başladı!' biçiminde sunuluyor; ancak sunum farkının bir yargıya bağlandığı metinde yok.",
+   "alternative_explanation": "Farklı açılar, kurumların farklı kaynaklara (AP, ISPR açıklaması) dayanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının bir yargı veya tercihe etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 11:19] Pakistan, Suudi Arabistan'a asker gönderdi — Pakistan, Suudi Arabistan'ın güvenliğini korumaya yönelik taahhütleri kapsamında ülkeye asker gönderdiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete Türkiye'nin olası rolünü soru biçiminde öne çıkarıyor; Bloomberg HT ise yalın bilgi veriyor. Öne çıkan ayrıntının bir yargıya bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "Türkiye'nin anlaşmanın tarafı olması, okuyucu için doğal bir ilgi noktasıdır.",
+   "missing_context": [
+    "Vurgunun bir yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Türkiye'nin anlaşmanın tarafı olduğu belirtiliyor; ancak grup üyeliğine bağlı bir güvenilirlik, suçlama ya da yarar farkı metinde kurulmuyor.",
+   "alternative_explanation": "Türkiye'nin rolüne dair soru, ülke okurları için ilgili bir haber sorusudur.",
+   "missing_context": [
+    "Grup üyeliğinin bir yargıya bağlandığı açık ifade"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir tahmin ya da risk yargısının akla kolay gelen örneklere dayandırıldığına dair ifade yok.",
+   "alternative_explanation": "Haberler bir askeri sevkiyatı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "priming",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşması toplantısının ardından: Pakistan, Suudi Arabistan'a asker gönderdiğini duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün başlığı önce bir toplantıyı, ardından asker sevkiyatını sıralı biçimde veriyor; ancak bu kurumsal bir karar sırası olup, önceki maruziyetin sonraki yanıtı bilişsel olarak etkilediğini gösteren kanıt yok.",
+   "alternative_explanation": "Sevkiyat anlaşma kapsamındaki önceden planlanmış bir yükümlülüğün yerine getirilmesi olabilir.",
+   "missing_context": [
+    "Toplantı ile sevkiyat kararı arasındaki ilişkiye dair resmi bilgi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz kanıtın orantısız tartıldığını gösteren bir belge ya da karar yok.",
+   "alternative_explanation": "Haberler ağırlıkla olgusal aktarım içeriyor.",
+   "missing_context": []
+  }
+ ]
+}

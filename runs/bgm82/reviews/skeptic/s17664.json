@@ -1,0 +1,218 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AKOM'un sarı kodlu uyarısının ardından",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kentte yarın hayatı olumsuz etkileyecek bir kar yağışı beklenmediğini",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "CNN Türk kendi sesiyle \"kar alarmı!\" diyor; metinde riskin ölçeği sarı kodlu uyarı olarak veriliyor ve valinin açıklamasına göre hayatı olumsuz etkileyecek kar beklenmiyor; \"alarm\" sözcüğü bu ölçeğe göre büyük kalıyor.",
+   "alternative_explanation": "\"Kar alarmı\" Türkçe hava durumu haberlerinde kalıplaşmış bir ifade olabilir ve resmi uyarıların varlığına dayanıyor; CNN Türk haberi valinin son açıklamasından önce yayımlamış olabilir.",
+   "missing_context": [
+    "Sarı kod uyarısının resmi tanımı ve şiddet düzeyi",
+    "Haber yayımlandığında valinin kararının bilinip bilinmediği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sibirya soğuklarının etkisi altına giren İstanbul'da milyonlarca öğrenci ve veli",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ve girişlerde \"skandal\", \"rezalet\", \"müjde\" türünden bir aktörü ya da olayı değerlendiren sözcük bulunmuyor; vurgu ifadeleri hava durumunu betimliyor.",
+   "alternative_explanation": "\"Sibirya soğukları\", \"son dakika\" gibi ifadeler betimleyici ya da aciliyet etiketi; değerlendirici yük taşımıyor.",
+   "missing_context": [
+    "Haber gövdesinde değerlendirici ifadeler olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da kar alarmı: Okullar tatil edilecek mi?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı konuyu işliyor ama vurgu farkları, gelişen bir haberin farklı anlarını (karar öncesi bekleyiş, karar sonrası) yansıtıyor; aynı olgunun farklı boyutlarının öne çıkarıldığı açık değil.",
+   "alternative_explanation": "Farklı vurgu, kurumların farklı saatlerde farklı bilgiye sahip olmasından kaynaklanıyor.",
+   "missing_context": [
+    "Her başlığın yayımlandığı anda mevcut bilgiler"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "7 Aralık 2026 Pazartesi günü İstanbul'da okul var mı, yok mu?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yarın kentteki 39 ilçede okulların açık olacağını duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Okul var mı, yok mu?\" bir soru; kurum yalnızca iki seçenek olduğunu iddia etmiyor, okul tatili kararı da büyük ölçüde evet/hayır niteliğinde bir konu.",
+   "alternative_explanation": "Okul tatili kararı gerçekten ikili bir idari karar; soru kalıbı arama sorgularını karşılamaya yönelik.",
+   "missing_context": [
+    "İlçe bazlı kısmi tatil seçeneğinin haber anında gündemde olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Meteoroloji Genel Müdürlüğü, bugün beklenen kuvvetli yağış nedeniyle 6 il için turuncu, İstanbul dahil 43 il için sarı kodlu uyarıda bulundu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Hürriyet, İstanbul'daki okul tatili sorusunu Meteoroloji'nin 43 ili kapsayan uyarısı ve diğer illerdeki tatil kararlarıyla ulusal bir bağlama yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam bir ajans ya da resmi açıklamadan aktarılmış olabilir; tematik bir tercih değil, standart arka plan bilgisi olabilir.",
+   "missing_context": [
+    "Bu arka plan bilgisinin diğer kurumlarda da aynı sözcüklerle yer alıp almadığı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metindeki nedensel bağlar (\"beklenmediğinden\", \"nedeniyle\") adı geçen resmi kişilere ve kurumlara atfedilmiş açıklamalar; kurumun kendi sesiyle yalnızca zaman sırasına dayanan bir nedensellik kurduğu görülmüyor.",
+   "alternative_explanation": "Valinin kendi gerekçesini aktarmak kurumun nedensellik iddiası değildir.",
+   "missing_context": [
+    "Valilik açıklamasının tam metni"
+   ]
+  }
+ ]
+}

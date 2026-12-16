@@ -1,0 +1,266 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete ve Karar başlıkları Türkiye'nin de asker gönderip göndermeyeceğine dair öngörüyü soru olarak öne çıkarıyor; ancak sevkiyat olayı da aynı başlıklarda yer aldığından olayın yalnızca spotta geçtiği koşulu karşılanmıyor.",
+   "alternative_explanation": "Soru, Türkiye'nin anlaşmanın tarafı olmasından doğan meşru bir haber sorusu olabilir.",
+   "missing_context": [
+    "Haberlerin gövdesinde Türkiye'ye ilişkin bilgi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pakistan'ın Mekke İttifakı kapsamında Suudi Arabistan'a asker göndermesi, üç ülke arasındaki askeri işbirliğinde yeni bir aşamaya işaret ediyor.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Paktı'nda sahada ilk somut adım",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol spotunda sevkiyatı üç ülke arasındaki askeri işbirliğinin 'yeni bir aşaması', Takvim ise Mekke Paktı'nın 'ilk somut adımı' olarak bir süreç içine yerleştiriyor.",
+   "alternative_explanation": "Anlaşma bağlamı sevkiyatın resmi gerekçesidir; bu bağlamın verilmesi kendi başına kusur değildir.",
+   "missing_context": [
+    "Anlaşmanın hükümleri ve takvimi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke ittifakının ilk askeri sınavı: Pakistan Suudi Arabistan'a asker gönderiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sevkiyat başladı! Pakistan, Suudi Arabistan'a asker gönderdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı sevkiyatı Karar Türkiye'nin olası payı, Sözcü ittifakın sınanması, Star ise sevkiyatın başlaması boyutuyla öne çıkarıyor.",
+   "alternative_explanation": "Farklı boyutlar, kurumların farklı kaynaklara dayanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların kullandığı kaynak metinler"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye ile birlikte İslam NATO’sunun temeli olan Mekke Ortak Savunma Anlaşmasına",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Paktı'nda sahada ilk somut adım",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşması: Pakistan ordusu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı ittifakı Akit kendi sesiyle 'İslam NATO’sunun temeli', Takvim 'Mekke Paktı', DW Türkçe 'Mekke Anlaşması' diye anıyor; Akit'in nitelemesi tanımlamanın ötesinde bir statü ve meşruiyet değerlendirmesi taşıyor.",
+   "alternative_explanation": "'İslam NATO'su' ifadesi bazı yorumcuların kullandığı yerleşik bir benzetme olabilir.",
+   "missing_context": [
+    "İfadenin bir kaynağa ait olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tarihi \"Mekke Ortak Savunma Anlaşması\"",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşmasında kritik adım!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 11:19] Pakistan, Suudi Arabistan'a asker gönderdi — Pakistan, Suudi Arabistan'ın güvenliğini korumaya yönelik taahhütleri kapsamında ülkeye asker gönderdiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber anlaşmayı kendi sesiyle 'tarihi', Akit adımı 'kritik' diye niteliyor; Bloomberg HT aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Tarihi' ve 'kritik' sıfatları anlaşmanın yeniliğini vurgulamak için kullanılmış olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mekke ittifakının ilk askeri sınavı: Pakistan Suudi Arabistan'a asker gönderiyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke İttifakı sahaya iniyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sözcü sevkiyatı ittifakın 'ilk askeri sınavı', Sol ise ittifakın 'sahaya inmesi' olarak anlatıyor; ancak bu ifadeler yerleşik deyimlere yakın olup açık bir rol ya da eylem yolu atadıkları belirsiz.",
+   "alternative_explanation": "'Sahaya inmek' ve 'sınav' Türkçede yaygın kalıp ifadelerdir.",
+   "missing_context": [
+    "Haberlerin gövdesinde metaforun nasıl sürdürüldüğü"
+   ]
+  }
+ ]
+}

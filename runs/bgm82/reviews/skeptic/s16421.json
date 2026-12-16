@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump son noktayı koydu, Türkiye'ye F-35'leri vereceğiz!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "uzun süredir beklenen F-35 savaş uçakları meselesine ilişkin tarihi bir çıkış yaptı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz — ABD Başkanı Donald Trump, Türkiye'ye F-35 savaş uçaklarının verileceğini açıkladı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesiyle 'son noktayı koydu' ve 'tarihi bir çıkış' gibi değerlendirici ifadeler kullanıyor; diğer kurumlar aynı açıklamayı bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "Konunun yıllardır süren bir anlaşmazlık olması güçlü ifadelerin haber değerini vurgulamak için seçilmesini açıklayabilir; ancak açıklama henüz bir anlaşma veya teslimat değil.",
+   "missing_context": [
+    "Teslimatın resmi bir anlaşmaya bağlanıp bağlanmadığı metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump duyurdu! Türkiye'ye F-35'leri vereceğiz...Pentagon S-400'leri işaret etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABD Başkanı Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumların çoğu yalnızca F-35 teslimatını başlığa taşırken bazıları S-400'lerin elden çıkarılması koşulunu da başlığa ekliyor.",
+   "alternative_explanation": "S-400 koşulu açıklamanın kendi parçasıdır; başlık uzunluğu sınırı hangi parçanın alındığını açıklayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in Pentagon'da gerçekleştirdiği kritik temasların hemen ardından",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in ABD temaslarının ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar açıklamayı Savunma Bakanı'nın ABD temasları ve uzun süreli F-35 meselesi süreci içine yerleştiriyor.",
+   "alternative_explanation": "Bakan temasları ile açıklama arasındaki zaman yakınlığı olgusal bir arka plan bilgisidir; bir kusur değildir.",
+   "missing_context": [
+    "Temaslarla açıklama arasında doğrudan bağ olup olmadığı metinde yok."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Washington'dan savunma gündemine damga vuran F-35 açıklaması! Trump son noktayı koydu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli Savunma Bakanı Yaşar Güler'in Pentagon'da gerçekleştirdiği kritik temasların hemen ardından ABD Başkanı Donald Trump, uzun süredir beklenen F-35 savaş uçakları meselesine ilişkin tarihi bir çıkış yaptı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye’nin S-400 hava savunma sistemlerini elden çıkarmayı kabul ettiğini ileri sürdü.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum yüklü ifadeleri, sonuca ulaşıldığı izlenimini ve açıklamayı Türk bakanın temaslarına bağlayan bir bağlamı bir arada kullanıyor; hepsi olumlu bir yöne işaret ediyor. Başka bir kurum aynı açıklamayı mesafeli bir fiille veriyor.",
+   "alternative_explanation": "Kurumun vurgusu gerçek bir diplomatik gelişmeyi aktarıyor olabilir; olumlu yön yalnızca açıklamanın içeriğini yansıtıyor da olabilir.",
+   "missing_context": [
+    "Açıklamanın ardından resmi bir anlaşma yapılıp yapılmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay sorumluluğu belirlenmemiş bir soruşturma veya yargı süreci içermiyor; başlıklar bir açıklamayı konuşmacıya atfederek veriyor.",
+   "alternative_explanation": "Başlıklar açıklamayı konuşmacının adıyla ve iki nokta ile atfediyor; bir suç veya ihmal ataması yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'ü ellerinde tutarlarsa bunu gerçekleştiremeyiz.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metindeki tek koşullu ifade konuşmacının tırnak içindeki sözüdür; kurumun kendi sesinde iki seçeneğe indirgeme yok.",
+   "alternative_explanation": "Alıntılanan söz konuşmacıya aittir ve kurumun tekniği sayılmaz.",
+   "missing_context": []
+  }
+ ]
+}

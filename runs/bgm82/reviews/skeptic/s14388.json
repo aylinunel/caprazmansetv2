@@ -1,0 +1,271 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik zehir operasyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere dev uyuşturucu operasyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu operasyonu: Özcan Deniz ve Deniz Çakır dahil 20 isim gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akşam \"zehir operasyonu\", Sabah \"dev uyuşturucu operasyonu\" diyor; Yeni Şafak aynı olguyu \"uyuşturucu operasyonu\" diye değerlendirici sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Zehir\" Türkçede uyuşturucu için yaygın bir argo/eşanlamlı olarak kullanılabilir; \"dev\" operasyonun büyüklüğünü (35 kişi) betimliyor olabilir.",
+   "missing_context": [
+    "Kurumun uyuşturucu haberlerinde \"zehir\" sözcüğünü standart olarak kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 23:27] Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TÜSİAD yöneticisi İzzet Özilhan dahil 35 kişiye gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yeni operasyon dalgası! Gözaltına alınanlar arasında Özcan Deniz ve Deniz Çakır da var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu operasyonunda gizli tanık detayı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı olgusunda T24 ve Sol iş dünyasından İzzet Özilhan'ı ön plana alırken çoğu kurum yalnızca sanatçıları, Takvim ise gizli tanık ayrıntısını öne çıkarıyor.",
+   "alternative_explanation": "Özilhan bilgisinin bazı kurumlara daha geç ulaşmış olması ya da kurumların okur ilgisine göre isim seçmesi vurgu farkını açıklayabilir.",
+   "missing_context": [
+    "Özilhan'ın gözaltı listesinde yer aldığının ne zaman doğrulandığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "zehir operasyonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu operasyonu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı madde Akşam'da \"zehir\", diğer kurumlarda \"uyuşturucu\" olarak adlandırılıyor; \"zehir\" ahlaki ve tehlike çağrışımı taşıyor.",
+   "alternative_explanation": "\"Zehir\" bazı kurumların bu konuda kullandığı kalıplaşmış bir eşanlamlı olabilir; fark üslup düzeyinde kalabilir.",
+   "missing_context": [
+    "Kurumun konuya ilişkin önceki haberlerinde kullandığı terimler"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik zehir operasyonu: Özcan Deniz dahil 35 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "35 şüpheli hakkında verilen gözaltı kararı kapsamında 19 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akşam başlığında değerlendirici etiket (\"zehir\") ile gözaltı kararı sayısının gözaltına alınan sayısı gibi verilmesi (35) birlikte bulunuyor; Karar aynı olguyu 19 gözaltı olarak, etiketsiz veriyor.",
+   "alternative_explanation": "35 sayısı kasıtlı bir seçim değil, gözaltı kararı ile gözaltının karıştırılmasından doğan bir hata olabilir; bu durumda iki tercih aynı yönü bilinçli olarak kurmuyor.",
+   "missing_context": [
+    "Akşam'ın haber gövdesinde 35 rakamının nasıl açıklandığı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "35 şüpheli hakkında gözaltı kararı verildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu soruşturması! Özcan Deniz ve Deniz Çakır dahil 35 kişi hakkında gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor ve sorumluluk belirlenmemiş; ancak başlıklar edilgen yapıda ve kişileri \"şüpheli\" ya da gözaltı kararı verilen kişiler olarak anıyor, suç eylemini doğrudan onlara yüklemiyor.",
+   "alternative_explanation": "Gözaltı haberi olgusal bir usul işlemini aktarıyor.",
+   "missing_context": [
+    "Haber gövdesinde suç isnadının atıf ifadeleriyle verilip verilmediği"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu soruşturmasında yeni dalga!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlü isimlere yönelik yürütülen uyuşturucu soruşturmasında yeni bir operasyon başlatıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "CNN Türk ve A Haber operasyonu süregelen bir soruşturmanın yeni dalgası olarak, bir dizi içinde konumluyor.",
+   "alternative_explanation": "\"Yeni dalga\" ifadesi çok sayıda kurumda ortak; ajans kaynaklı standart bir arka plan bilgisi olabilir.",
+   "missing_context": [
+    "Önceki dalgaların ne zaman ve kimleri kapsadığı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesine yönelik rüşvet ve ihaleye fesat karıştırma iddiaları kapsamında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Antalya'da Kepez Belediyesi’ne yönelik 'rüşvet' operasyonunda gözaltına alınan 24 kişi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "24 şüpheli Kepez Belediyesi rüşvet operasyonunda adliyeye sevk edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı belediye kimi kurumda 'CHP'li Kepez Belediyesi', kimisinde yalnızca 'Kepez Belediyesi' diye; aynı gözaltındakiler kimi kurumda 'şüpheli', kimisinde 'kişi' diye anılıyor. Parti etiketi ve 'şüpheli' nitelemesi tanımlamanın ötesinde değerlendirme taşıyor.",
+   "alternative_explanation": "Parti bilgisi okura bağlam sağlamak için verilmiş olabilir; 'şüpheli' hukuki statünün teknik adıdır.",
+   "missing_context": [
+    "Kurumların benzer olaylarda parti etiketini tutarlı kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi operasyonu: 21 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutuklama olgusunu bir başlık eski belediye başkanının dahil olmasıyla kişiye, diğeri yalnızca sayıya odaklanarak veriyor.",
+   "alternative_explanation": "Eski başkanın kimliği haber değeri yüksek bir bilgi olarak öne alınmış olabilir.",
+   "missing_context": [
+    "Tutuklananların kimlik ve görev bilgileri"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine yönelik \"rüşvet\" soruşturmasında 21 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "21 şüpheli tutuklandı, 3 şüpheli adli kontrol şartıyla serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma tutuklama aşamasında ve sorumluluk belirlenmiş değil; bir başlık 'rüşvet'i tırnak ya da 'iddia' işareti olmadan belediyeyle birlikte veriyor, başka bir başlık aynı sözcüğü tırnak içine alıyor. Ancak başlık dilbilgisi belirli bir aktörü özne yaparak suç atfetmiyor.",
+   "alternative_explanation": "'Rüşvet operasyonu' soruşturmanın resmi suç adını taşıyan yerleşik bir kalıptır.",
+   "missing_context": [
+    "Savcılık açıklamasındaki suç tanımları",
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi'ne yolsuzluk operasyonunda 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine rüşvet soruşturması: 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç kurumların kendi sesinde 'yolsuzluk operasyonu', 'rüşvet soruşturması' ve 'rüşvet operasyonu' diye anılıyor; 'operasyon' sözcüğü 'soruşturma'ya göre daha sert ve sonuç bildiren bir yan anlam taşıyor.",
+   "alternative_explanation": "Emniyet aşaması için 'operasyon', yargı aşaması için 'soruşturma' teknik olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Emniyet ve savcılık açıklamalarındaki terimler"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi operasyonu: 21 kişi tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek bir operasyonu aktarıyor; ancak bağlam ya da diğer kurumlar konunun yinelenen ya da yapısal bir süreç olduğunu göstermiyor.",
+   "alternative_explanation": "Belirli bir soruşturmanın tutuklama aşaması tekil bir gelişmedir.",
+   "missing_context": [
+    "Belediyelere yönelik benzer soruşturmalara dair bilgi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler bir tutuklama kararını aktarıyor.",
+   "missing_context": [
+    "İkili seçim içeren bir ifade"
+   ]
+  }
+ ]
+}

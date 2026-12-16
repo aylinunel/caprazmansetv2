@@ -1,0 +1,250 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İran Devrim Muhafızları Ordusu, Hürmüz Boğazı'nda iki petrol tankerinin mayına çarptığını açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar kendi seslerinde 'gerilim tırmanıyor' gibi tehdit içeren bir dil kullanıyor; metin olayın ölçeğini (iki tanker) ve kaynağını (İran Devrim Muhafızları) veriyor. Dilin bu ölçeğe göre orantısız olup olmadığı metinden kesin olarak çıkmıyor.",
+   "alternative_explanation": "Stratejik bir boğazda art arda tanker patlamaları gerçek bir tırmanma işareti olabilir; dil orantılı sayılabilir.",
+   "missing_context": [
+    "Can kaybı ve hasarın boyutu",
+    "Bölgedeki askeri gerginliğin genel durumu"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz'de yüksek gerilim! Petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran ordusu duyurdu: Hürmüz Boğazı'nda bir petrol tankeri mayına çarparak alev aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olayı bir başlık tankerin yasaklı bölgeye girmesiyle (tankerin payı), bir başkası bölgesel gerilimle, bir diğeri İran'ın duyurusuyla öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar İran açıklamasının farklı bölümlerini öne almış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de yüksek gerilim!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda petrol tankeri deniz mayınına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında olayı 'yüksek gerilim' diye niteliyor ve ünlem kullanıyor; başka bir kurum aynı olguyu bu değerlendirme olmadan veriyor.",
+   "alternative_explanation": "'Gerilim' sözcüğü bölgedeki askeri durumu betimleyen yerleşik bir haber terimi olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Körfez'de gerilim tırmanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurum gerilimi 'tırmanan' bir şey olarak sunuyor; bu bir yükselme metaforu, ancak rol atayıp atamadığı ya da yerleşik bir deyim olup olmadığı belirsiz.",
+   "alternative_explanation": "'Gerilim tırmanıyor' Türkçe haber dilinde kalıplaşmış bir ifadedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "\"izinsiz güzergah\" kullandığını öne sürdüğü iki petrol tankerinin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda petrol tankeri deniz mayınına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında tankeri 'yasaklı bölgeye giren' diye nitelerken başka bir kurum aynı bilgiyi 'öne sürdüğü' ve tırnakla İran'a atfediyor; ilki ihlali olgu gibi, ikincisi iddia olarak sunuyor.",
+   "alternative_explanation": "'Yasaklı bölge' İran'ın ilan ettiği bölgeyi kısaca adlandırmak için kullanılmış olabilir; girişte kaynak İran ordusu olarak belirtiliyor.",
+   "missing_context": [
+    "Bölgenin uluslararası hukuktaki statüsü"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran duyurdu: Hürmüz Boğazı’nda bir petrol tankeri daha patladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şubat ayından bu yana ABD",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya petrol ticaretinin kritik geçiş noktalarından Hürmüz Boğazı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar olayı 'bir tanker daha' diyerek bir dizi içine, Şubat'tan bu yana süren bir sürece ve küresel petrol ticareti bağlamına yerleştiriyor.",
+   "alternative_explanation": "Önceki tanker olaylarına değinmek olayın kendisini doğru aktarmak için gereklidir.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 22:49] Uluslararası seviyede aranıyordu! Fon firarisi Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Altınbaş Holding patronu Serdar Altınbaş",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 23:29] Altınbaş Holding Yönetim Kurulu Üyesi Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi Akit'te 'fon vurguncusu', Akşam'da 'fon firarisi', Sözcü'de 'holding patronu', ANKA'da 'Yönetim Kurulu Üyesi' olarak anılıyor; ilk ikisi suçluluk ve kaçaklık yargısı taşırken sonuncusu yalnızca kimlik bildiriyor.",
+   "alternative_explanation": "'Firari' hakkında yakalama kararı bulunan ve yurt dışında olan biri için hukuki bir tanım olarak da kullanılabilir.",
+   "missing_context": [
+    "Altınbaş'ın yurt dışına çıkış tarihi ve yakalama kararının zamanı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kaçtığı yurt dışında Türk yargısının pençesinden kurtulamadı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 22:19] Nokta operasyon!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:46] Uluslararası seviyede aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Akit 'kıskıvrak', 'enselendi', 'pençesinden kurtulamadı'; Takvim 'Nokta operasyon!' gibi değerlendirici sözcükler kullanıyor. TRT Haber aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Bu sözcükler bazı kurumların genel haber üslubunun parçası olabilir; olgular değişmiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "suçlarından difüzyonla, uluslararası seviyede aranan Serdar Altınbaş'ın Çekya'da yakaladığını bildirdi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kişi hâlâ 'aranan' konumda ve yargılama başlamamışken Akit başlığı, 'iddia' gibi bir atıf işareti olmadan onu 'fon vurguncusu' olarak niteliyor.",
+   "alternative_explanation": "Kurum suçlamanın içeriğini kısaltarak aktarmış olabilir; ledde 'hakkında yakalama kararı bulunan' ifadesi süreci belirtiyor.",
+   "missing_context": [
+    "Soruşturmanın aşaması, iddianame olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:46] Uluslararası seviyede aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 08:25] Fon soygunundan aranan Serdar Altınbaş",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 22:34] Fon soruşturmasında aranan Serdar Altınbaş yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı eylem Akit'te 'enselendi', TRT Haber'de 'yakalandı'; aynı süreç 10haber'de 'fon soygunu', Memurlar'da 'fon soruşturması' olarak adlandırılıyor. 'Enselemek' ve 'soygun' argo/suçlayıcı çağrışım taşırken diğerleri nötr.",
+   "alternative_explanation": "Farklılık kısmen kurumların genel dil düzeyinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kaçtığı yurt dışında Türk yargısının pençesinden kurtulamadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Akit yargıyı 'pençe'si olan bir yırtıcı, şüpheliyi kurtulamayan bir av olarak betimliyor; benzetme taraflara av/avcı rolleri atıyor.",
+   "alternative_explanation": "'Pençesinden kurtulamamak' gündelik dilde yaygın bir deyim olarak da okunabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurguncusuna yurt dışında kıskıvrak yakalama!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kaçtığı yurt dışında Türk yargısının pençesinden kurtulamadı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:46] Uluslararası seviyede aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Akit'te suçlayıcı etiket ('fon vurguncusu'), yüklü sözcükler ('kıskıvrak', 'enselendi') ve benzetme ('pençe') aynı yönü gösteriyor; TRT Haber aynı olguları bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Kurumun genel üslubu bu tür bir dili içeriyor olabilir; olgusal içerik diğer kurumlarla aynı.",
+   "missing_context": []
+  }
+ ]
+}

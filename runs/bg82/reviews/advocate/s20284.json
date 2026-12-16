@@ -1,0 +1,178 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "belediyelere atanan kayyumların geri çekilmesini \"sürecin ilerlemesine\" bağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Belediyelerde yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklama bir kurumda 'kayyumların geri çekilmesi', başka kurumlarda 'belediye başkanlarının göreve iadesi' çerçevesiyle veriliyor; olgu aynı, odak farklı. Bu çerçeve farkına bağlı bir yargı ya da tercih metinde yer almıyor.",
+   "alternative_explanation": "İki ifade aynı işlemin iki tarafını betimliyor; bu bir çerçeve hatası değil, betimleme tercihi olabilir.",
+   "missing_context": [
+    "Okurların farklı ifadelere göre açıklamayı nasıl değerlendirdiği"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Muhtemel ki önümüzdeki günlerde sürecin ilerlemesine bağlı olarak yeni iadeler olabilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan olumlu bir sonuç beklentisi dile getiriyor; ancak metin karşıt kanıt ya da temel oran sunup bu beklentinin bunu göz ardı ettiğini göstermiyor.",
+   "alternative_explanation": "Beklenti 'muhtemel' ve 'sürece bağlı' diye koşullandırılmış; ihtiyatlı bir öngörüdür.",
+   "missing_context": [
+    "Önceki kayyum iadelerinin sıklığı ve süreç takvimi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde çarpıcı bir ayrıntının bir yargıyı haksız biçimde yönlendirdiği görülmüyor.",
+   "alternative_explanation": "Haberler bakanın açıklamasını aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı duyurdu: Kayyum atanan belediyelerde yeni iadeler olabilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İçişleri Bakanı yetkili kaynak olarak öne çıkarılıyor; ancak statüsünün bir yargıya belirleyici ağırlık olarak verildiği ya da karşıt bir görüşün statü nedeniyle küçümsendiği metinde görülmüyor.",
+   "alternative_explanation": "Kayyum atamaları bakanlığın yetki alanındadır; bakanın açıklamasını haber yapmak olağan kaynak kullanımıdır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "status-quo-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halen sekizi DEM Partili, üçü CHP'li olmak üzere 11 belediyede kayyum yönetiminin sürdüğünü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mevcut durum (11 belediyede kayyum) ve alternatif (göreve iade) metinde var; ancak bir tercihin varsayılan duruma bağlı çerçeveyle açıklandığı gösterilmiyor.",
+   "alternative_explanation": "İadelerin 'sürece bağlı' olması gerekçeli bir koşul olabilir.",
+   "missing_context": [
+    "Sürecin hangi ölçütlere bağlı olduğu"
+   ]
+  }
+ ]
+}

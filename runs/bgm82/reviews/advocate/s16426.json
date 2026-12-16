@@ -1,0 +1,247 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[10haber · 07:46] Dünya sineması yasta, Michael Caine hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 21:58] Ünlü aktör hayranlarını yasa boğdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 20:12] Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "10haber ve aksam başlıklarında kendi seslerinde \"yasta\", \"yasa boğdu\" gibi değerlendirme içeren ifadeler var; diken aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Ölüm haberlerinde duygusal ifadeler anma geleneğinin parçası olabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 20:50] Batman’ın uşağıydı! Michael Caine 93 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 21:14] Kore Savaşı'ndan Hollywood'a uzanan bir hayat!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Efsane Oyuncunun Ölüm Nedeni Açıklanmadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberini akit tek bir rol, takvim yaşam öyküsü, onedio ölüm nedeninin açıklanmaması üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı ayrıntıları öne çıkarmış olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Batman’ın uşağıydı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Batman'in yıldızına veda!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı rolü akit kendi sesiyle \"uşak\", ahaber \"yıldız\", ntv karakter adıyla anıyor; \"uşak\" ve \"yıldız\" farklı çağrışımlar taşıyor.",
+   "alternative_explanation": "\"Uşak\" karakterin film içindeki işlevini betimleyen olgusal bir sözcük olabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yetmiş yılı aşkın kariyerinde 160 filmde rol alan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Usta oyuncu, 2023 yılında sinemaya veda etmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Evrensel ölümü kariyer süresi ve emeklilik bilgisiyle veriyor; bunun bir eğilim veya kurumsal süreç bağlamı sayılıp sayılmadığı belirsiz.",
+   "alternative_explanation": "Biyografik bilgi ölüm haberlerinin standart unsuru.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ölüm nedeni açıklanmadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açık bir nedensellik iddiası yok; onedio ölüm nedeninin açıklanmadığını belirtiyor.",
+   "alternative_explanation": "Haberler nedensellik kurmadan ölümü aktarıyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya sineması yasta",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hafızalara kazınan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesinde \"yasta\" ve \"hafızalara kazınan\" gibi mecazlar var; bunların rol atayan mı yoksa kalıplaşmış deyim mi olduğu belirsiz.",
+   "alternative_explanation": "Bu ifadeler Türkçede kalıplaşmış anma deyimleri.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

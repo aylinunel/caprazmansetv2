@@ -1,0 +1,240 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi — İçişleri Bakanlığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'suç makinesi' nitelemesini kullanıyor; aynı olgu başka kurumlarda bu değerlendirme olmadan veriliyor.",
+   "alternative_explanation": "Niteleme 17 yakalama emri gibi olgulara dayandırılabilir; ancak yargılama sonuçlanmadan kullanılan değerlendirici bir ifadedir.",
+   "missing_context": [
+    "Davran hakkındaki mahkûmiyet kararları"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan Özdemir Davran Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç örgütü üyesi Türkiye'ye iade ediliyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda kendi sesinde 'suç makinesi', bir başkasında adıyla, bir diğerinde 'suç örgütü üyesi' olarak anılıyor; 'suç makinesi' tanımlamanın ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "'Suç örgütü üyesi' Bakanlık açıklamasındaki tanımdan alınmış olabilir; yalnızca 'suç makinesi' kurumun kendi değerlendirmesidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özdemir Davran Türkiye'ye iade edildi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Eylem için 'iade edildi', 'iade ediliyor', 'getirildi', 'gönderildi' gibi farklı ifadeler kullanılıyor; ancak farklar çoğunlukla zaman kipi ve bilgi güncelliğiyle ilgili, çağrışım farkı belirgin değil.",
+   "alternative_explanation": "Farklar, iadenin gece başlayıp sabah tamamlanmasıyla haberlerin farklı aşamalarda yazılmasından kaynaklanıyor.",
+   "missing_context": [
+    "İadenin gerçekleştiği kesin saat"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "17 yakalama emri, bir kırmızı bülten!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı açıkladı: Kırmızı bültenle aranan suç örgütü üyesi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç örgütü üyesi Samsun'a getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı iade bir başlıkta suç kaydı, bir başkasında açıklayan kurum, bir diğerinde varış yeri üzerinden veriliyor; ancak bunlar kartın kastettiği karşıt boyutlar (maliyet/fayda, kazanan/kaybeden) değil, aynı olgunun ayrıntıları.",
+   "alternative_explanation": "Başlık farkları yayın saati ve bilgi akışıyla açıklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Uluslararası operasyonel işbirliğimizle, kırmızı bültenle aradığımız …",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Daha geniş bağlam (uluslararası işbirliği, 'bir organize suç örgütü üyesini daha') yalnızca Bakanlık'tan alıntılanan ifadelerde yer alıyor; kurumların kendi seslerinde olayı bir eğilime yerleştirmesi görülmüyor.",
+   "alternative_explanation": "Kurumlar resmi açıklamayı aktarmakla yetiniyor; alıntı kurumun kendi tekniği sayılmaz.",
+   "missing_context": [
+    "Önceki iadelere dair kurumların kendi verdiği bilgi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde ikili seçenek sunan ifade yok.",
+   "alternative_explanation": "Haberler bir iadeyi aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

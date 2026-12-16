@@ -1,0 +1,221 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim olayı sert nitelemelerle, diğer kurumlar yalın biçimde veriyor; ancak metin bu sunum farkına bağlanan bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Takvim'in ek bilgileri kendi dosya haberine dayanıyor olabilir; bu durumda sunulan içerik eşdeğer değildir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor.",
+    "Okurların bu iki sunuma farklı tepki verdiğini gösteren veri."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen İBB soruşturması dosyası kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Savcılık kaynak olarak anılıyor; ancak bu statüye belirleyici ağırlık verilip karşı bir iddianın statü nedeniyle reddedildiği metinde yok.",
+   "alternative_explanation": "Kırmızı bülten talebi savcılık işlemidir; kaynağın savcılık olması olağan habercilik.",
+   "missing_context": [
+    "Şüpheli tarafının veya savunmanın açıklaması."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"İmamoğlu suç örgütü\"ne yönelik soruşturmada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön inanç ve kanıtın asimetrik değerlendirildiği bir akıl yürütme yok; ifade tırnak içinde aktarılıyor.",
+   "alternative_explanation": "Tırnak işareti, ifadenin savcılık iddianamesindeki terimin aktarımı olduğunu gösteriyor olabilir.",
+   "missing_context": [
+    "Açıkça dile getirilmiş bir ön kabul ve buna karşı göz ardı edilen kanıt."
+   ]
+  },
+  {
+   "card_id": "illusory-truth-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "41,6 milyar liralık kripto para iddiasının",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kripto para iddiası 'iddia' olarak sunuluyor; yanlışlığı bağımsız olarak saptanmış değil ve tekrarın kabulü artırdığı gösterilmiyor.",
+   "alternative_explanation": "Aynı rakamın birden çok kurumda geçmesi ortak savcılık açıklamasından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "İddianın doğruluğuna ilişkin bağımsız bir tespit.",
+    "Okurun maruz kalma geçmişine dair veri."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "hakkında gözaltı kararı bulunan iş insanı Murat Gülibrahimoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki olumlu yargıya bağlandığı bir ifade metinde yok.",
+   "alternative_explanation": "'İş insanı' tanımlayıcı bir meslek bilgisidir, olumlu bir genelleme kurmaz.",
+   "missing_context": []
+  },
+  {
+   "card_id": "fundamental-attribution-error",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Firari' nitelemesi yurt dışında olma durumunu anlatıyor; davranışın kalıcı bir karakter özelliğine bağlandığı ve durumsal etkenlerin göz ardı edildiği bir akıl yürütme yok.",
+   "alternative_explanation": "'Firari' hukuki statüye (hakkında gözaltı kararı bulunup yurt dışında olma) dayanan bir tanım olabilir.",
+   "missing_context": [
+    "Şüphelinin yurt dışında bulunma nedenine ilişkin bilgi."
+   ]
+  }
+ ]
+}

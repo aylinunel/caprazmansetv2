@@ -1,0 +1,264 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 14:12] CHP'nin şaibeli kurultay davası!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 12:01] Yargıtay CHP'nin mutlak butlan davasında kararını verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star kurultayı kendi sesiyle \"şaibeli\" diye niteliyor; ntv aynı kararı bu sözcük olmadan veriyor.",
+   "alternative_explanation": "\"Şaibeli\" ifadesi davadaki iddiaları özetlemek için kullanılmış olabilir.",
+   "missing_context": [
+    "Star haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay \"mutlak butlan\"a karşı yapılan başvuruyu görüşmeden reddetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Temyiz başvurusu usulden reddedildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay, CHP'nin mutlak butlan itirazını reddetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı evrensel \"görüşmeden reddetti\", t24 \"usulden reddedildi\" diye veriyor; \"görüşmeden\" incelemenin yapılmadığını vurgulayan bir çağrışım taşıyor.",
+   "alternative_explanation": "Usulden ret, esasın incelenmemesi anlamına geldiği için iki ifade teknik olarak örtüşüyor.",
+   "missing_context": [
+    "Karar metni"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 11:13] Yargıtay’dan CHP’nin mutlak butlan davasında karar: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 14:06] CHP'ye ret!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 11:12] Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararı karar kazanan yönetim, aksam başvurusu reddedilen parti, mynet Lütfü Savaş ayrıntısı boyutuyla başlığa taşıyor.",
+   "alternative_explanation": "Kararın birden çok sonucu olduğu için kurumlar farklı birini seçmiş olabilir.",
+   "missing_context": [
+    "Karar metni"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davası!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP 38’inci Olağan Kurultayı’nın",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurultay bir kurumda \"şaibeli\", diğerinde resmi adıyla anılıyor; ancak bu nitelemenin bir aktöre mi yoksa bir olaya mı yöneldiği belirsiz.",
+   "alternative_explanation": "Etiketleme aktöre değil davaya ilişkin olabilir; bu durumda yüklü dil kartı daha uygun.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'nin şaibeli kurultay davası! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yargıtay CHP'nin mutlak butlan davasında kararını verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star başlığında değerlendirici bir sıfat ve ünlemli vurgu birlikte yer alıyor; ikinci bir sunum tercihinin (ör. seçilmiş bir rakam) bulunup bulunmadığı açık değil.",
+   "alternative_explanation": "Ünlem tek başına ayrı bir sunum tercihi sayılmayabilir.",
+   "missing_context": [
+    "Star haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yargıtay’dan CHP’nin mutlak butlan davasında karar: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar beklenen sonucu (yönetimin devamı) öne alıyor, ancak olayın kendisi (Yargıtay kararı) da başlıkta yer alıyor.",
+   "alternative_explanation": "Sonuç bilgisi kararın doğrudan hukuki etkisi.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

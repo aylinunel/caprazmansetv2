@@ -1,0 +1,217 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesine yönelik rüşvet ve ihaleye fesat karıştırma iddiaları kapsamında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesi'ne yolsuzluk operasyonunda 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kepez Belediyesine yönelik \"rüşvet\" soruşturmasında 21 şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tutuklama olgusu kimi kurumda belediyenin partisiyle, kimi kurumda 'yolsuzluk operasyonu', kimi kurumda tırnak içinde 'rüşvet' soruşturması olarak sunuluyor; ancak bu farka bağlı bir tercih ya da yargı metinde gösterilmiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da CHP'li Kepez Belediyesine yönelik düzenlenen rüşvet soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar belediyenin parti bağlantısını belirtiyor; ancak metin grup üyeliğine göre farklı bir güvenilirlik, suçlama ya da standart uygulandığını göstermiyor.",
+   "alternative_explanation": "Kurumların bir partiye ya da gruba odaklanması haber akışı ve kaynak erişimiyle açıklanabilir; metin grup üyeliğine dayalı tutarsız bir standart göstermiyor.",
+   "missing_context": [
+    "Grup üyeliğine göre farklı standart uygulandığını gösteren karşılaştırmalı vaka",
+    "Kararın grup kimliğine dayandığına dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski belediye başkanı da aralarında! Kepez Belediyesine rüşvet operasyonunda 21 tutuklama!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık eski belediye başkanının tutuklanmasını öne çıkarıyor; bu ayrıntının bir yargıyı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya Emniyet Müdürlüğü Kaçakçılık ve Organize Suçlarla Mücadele (KOM) ve İstihbarat şube müdürlüklerince yapılan çalışmada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Operasyonun yetkili kurumlarca yürütüldüğü aktarılıyor; bu statünün bir karara haksız biçimde belirleyici ağırlık verdiği gösterilmiyor.",
+   "alternative_explanation": "Yetkili kişinin açıklamasına yer vermek olağan kaynak kullanımıdır; metin bu statünün bir karara haksız biçimde belirleyici ağırlık verdiğini göstermiyor.",
+   "missing_context": [
+    "Karar gerekçesinin yalnızca statüye dayandığını gösteren ifade",
+    "Karşıt kanıtın ya da kaygının ele alınmadan geçildiğine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Olumlu nitelemeler tanıtıcı bilgi olarak verilmiş olabilir; ikinci bir alandaki yargının bu izlenime dayandığı metinde kurulmuyor.",
+   "missing_context": [
+    "Bir alandaki olumlu izlenimin başka bir alandaki yargıyı belirlediğine dair açık bağlantı",
+    "Alanların karar için ilgisiz olduğunu gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel ilgiyle yapılan bir etkinliğe bağlanan ödül ve sonrasında davranış değişimi yok.",
+   "alternative_explanation": "Metinde bir ödül, önceki içsel ilgi ya da ödül sonrası davranış düşüşü yer almıyor; bu kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi gönüllü katılım düzeyi",
+    "Ödülün kaldırılması sonrası davranışa ilişkin karşılaştırmalı veri"
+   ]
+  }
+ ]
+}

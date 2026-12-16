@@ -1,0 +1,180 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu nitelemeler var; ancak bir alandaki olumlu izlenimin başka bir alandaki ayrı bir yargıya bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Vefat haberlerinde merhumun akademik kariyerini övmek olağan bir türsel özellik.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhurbaşkanının katılımı haberleştiriliyor; ancak onun statüsünün belirli bir iddia ya da karara gerekçe yapıldığı bir akıl yürütme yok.",
+   "alternative_explanation": "Üst düzey bir yetkilinin cenazeye katılması başlı başına haber değeri taşıyan bir olgu.",
+   "missing_context": []
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kavakçı kimi kurumlarda meslek kimliğiyle, kimilerinde kızının adıyla tanıtılıyor; bu farka bağlanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Farklı tanıtımlar okurun kişiyi tanıması için farklı referanslar seçilmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kavakçı’nın vefatından derin üzüntü duyduğunu belirten Başkan Erdoğan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir duygu (üzüntü) ifade ediliyor; ancak bir risk ya da fayda tahminine veya karara bağlanmıyor.",
+   "alternative_explanation": "Taziye mesajında üzüntü ifadesi beklenen bir içerik.",
+   "missing_context": []
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti Sözcüsü Çelik'ten Prof. Dr. Yusuf Ziya Kavakçı için taziye mesajı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Taziye verenlerin siyasi kimliği belirtiliyor; ancak grup üyeliğine bağlanan farklı bir güvenilirlik, fayda ya da muamele metinde yok.",
+   "alternative_explanation": "Taziye mesajları kişisel ve kurumsal tanışıklıkla açıklanabilir.",
+   "missing_context": [
+    "Kurumların benzer kişilerin vefatını nasıl haberleştirdiğine dair karşılaştırma."
+   ]
+  }
+ ]
+}

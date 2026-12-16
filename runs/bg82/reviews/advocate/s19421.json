@@ -1,0 +1,209 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 04:46] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 07:50] Ahmet Türk nihayet görevine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı iade kararı bir kurumda yalın, birinde 'kayyım yönetimleri bitiyor' çerçevesiyle, birinde 'nihayet' sözcüğüyle veriliyor; sunuş farkı var ama bir değerlendirmenin sunuşa dayandırıldığı metinde açık değil.",
+   "alternative_explanation": "Farklı sunuşlar kurumların okur kitlesi ve editoryal üslubuna bağlı olağan çeşitlilik olabilir.",
+   "missing_context": [
+    "Okur tepkisi ya da bir karar sürecine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! Türk'ten Devlet Bahçeli'ye teşekkür",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Ahmet Türk'ün teşekkürünü başlığa taşıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğini gösteren bir ifade yok.",
+   "alternative_explanation": "Teşekkür açıklaması haber değeri taşıyan gerçek bir gelişmedir.",
+   "missing_context": [
+    "Kurumun başlık seçimine dair gerekçe yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mardin Büyükşehir Belediye Başkanı Ahmet Türk ile Siirt Belediye Başkanı Sofya Alağaş'ın görevlerine iade edildiğini bildirdi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum başkanları parti kimliğiyle ('DEM'li iki başkan') öne çıkarırken diğerleri görev unvanıyla anıyor; grup kimliği vurgulanıyor ancak bir değerlendirmenin bu kimliğe göre haksız biçimde değiştiği metinde açık değil.",
+   "alternative_explanation": "Parti bilgisi kayyım uygulamasının siyasi bağlamı açısından ilgili bir olgu olabilir.",
+   "missing_context": [
+    "Kurumun diğer partilerden başkanlar için de parti etiketi kullanıp kullanmadığına dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir iddianın kaynağına göre kabul ya da reddedildiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler Bakanlık açıklamasını olgusal olarak aktarıyor.",
+   "missing_context": [
+    "Bir iddianın değerlendirilmesine ilişkin açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler olgusal bir idari kararı aktarıyor.",
+   "missing_context": [
+    "İlgili bir olumlu değerlendirme ve ikinci yargı metinde yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe bağlı ödül ve sonrasında gönüllü katılımın azaldığına dair bilgi yok.",
+   "alternative_explanation": "Olay bir idari görevden alma ve iade kararıdır.",
+   "missing_context": [
+    "Ödül, önceki gönüllü katılım ya da sonraki davranış verisi yok."
+   ]
+  }
+ ]
+}

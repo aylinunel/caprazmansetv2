@@ -1,0 +1,222 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 11:39] Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cnnturk · 12:02] Fenerbahçe'nin Shakhtar Donetsk maçı kamp kadrosu açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 11:35] Fenerbahçe'nin kamp kadrosu açıklandı: 2 futbolcu götürülmüyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kadro duyurusunu veren kurumlar başlıkta ya eksik oyuncuları ya da duyurunun kendisini öne çıkarıyor; ancak bu fark değerlendirici bir boyut farkından çok ayrıntı düzeyi farkı olabilir.",
+   "alternative_explanation": "Farklı başlıklar aynı bilginin farklı uzunluktaki özetleridir; diğer başlıklar ise farklı olgu ve anlara (hakem, mekân, ilk 11'ler) ilişkin.",
+   "missing_context": [
+    "Kurumların başlık uzunluğu kuralları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şampiyonlar Ligi'ndeki temsilcimiz Fenerbahçe",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'nin UEFA Şampiyonlar Ligi'nin 5'inci haftasında yarın TSİ 23.00'te Ukrayna ekibi Shakhtar Donetsk ile",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum Fenerbahçe'yi 'temsilcimiz' diye anarken diğerleri kulüp adını kullanıyor; sahiplenici dil farklı bir çağrışım taşıyabilir, ancak aynı eylem ya da nesne için farklı sözcük kullanımı açık değil.",
+   "alternative_explanation": "'Temsilcimiz' Türk spor basınında yaygın ve yerleşik bir ifadedir.",
+   "missing_context": [
+    "Kurumun bu ifadeyi tüm Türk takımları için kullanıp kullanmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Shakhtar Donetsk Fenerbahçe Şampiyonlar Ligi maçı bugün mü yarın mı?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık 'bugün mü yarın mı' sorusunu soruyor; bu bir bilgi sorusu olup bir konuyu karşılıklı dışlayan iki seçeneğe indirgemiyor.",
+   "alternative_explanation": "Soru kalıbı arama motoru odaklı bir başlık biçimidir.",
+   "missing_context": [
+    "Başka bir seçeneğin önerildiğine dair bilgi yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ukrayna'daki savaş nedeniyle iç saha maçlarını ülkesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesiyle Shakhtar'ın iç saha maçlarını ülkesi dışında oynamasını savaşa bağlıyor; metin bu bağ için bir kaynak vermiyor, ancak bağın yalnızca birlikteliğe dayandığı da gösterilmiyor.",
+   "alternative_explanation": "Savaş nedeniyle Ukrayna kulüplerinin maçlarını yurt dışında oynaması UEFA kararlarıyla bilinen bir olgu olabilir.",
+   "missing_context": [
+    "UEFA'nın ilgili kararına metinde atıf yok."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "UEFA Şampiyonlar Ligi'nde iki Türk teknik direktörün düellosu bu akşam Londra'da yaşanacak.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Shakhtar Donetsk ile kozlarını paylaşacak Fenerbahçe'de",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum maçı 'iki Türk teknik direktörün düellosu' olarak sunuyor; bu benzetme maçı iki kişi arasındaki bir karşılaşmaya indirgeyen roller atıyor, ancak sporda yerleşik bir kalıp olarak da okunabilir.",
+   "alternative_explanation": "'Düello' ve 'kozlarını paylaşmak' spor haberciliğinde yerleşik deyimlerdir.",
+   "missing_context": [
+    "Diğer kurumların benzer deyimleri kullanıp kullanmadığı tam olarak görülmüyor."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam bir sorunun tekrarlayan ya da yapısal olduğunu göstermiyor; haberler bir maç öncesi bilgileri aktarıyor.",
+   "alternative_explanation": "Maç haberleri doğası gereği tek bir olaya odaklanır.",
+   "missing_context": [
+    "Yapısal bir soruna ilişkin bilgi metinde yok."
+   ]
+  }
+ ]
+}

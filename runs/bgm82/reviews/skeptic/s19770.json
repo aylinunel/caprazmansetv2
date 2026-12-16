@@ -1,0 +1,275 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in sağ kolu Deniz Yavuzyılmaz, Yeni Parti'den istifa etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti Genel Başkan Yardımcısı Deniz Yavuzyılmaz istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum aynı kişiyi kendi sesiyle 'Özgür Özel'in sağ kolu' diye anarken diğerleri resmi unvanını kullanıyor.",
+   "alternative_explanation": "'Sağ kolu' ifadesi kişinin parti liderine yakınlığını tanımlayan gündelik bir ifade olabilir; meşruiyete dair bir yargı taşıdığı açık değil.",
+   "missing_context": [
+    "Sağ kolu ifadesinin bu kurumda olumsuz ya da olumlu bir yargı olarak kullanılıp kullanılmadığına dair başka örnek yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de gece yarısı depremi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz, Yeni Partiden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi başlıklarında 'şok' ve 'deprem' gibi değerlendirici sözcükler kullanıyor; diğer kurumlar aynı istifayı bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "'Şok' ve 'deprem' ifadeleri beklenmedik bir gelişmeyi anlatan yaygın haber kalıpları olabilir; istifanın gece duyurulması beklenmedikliği kısmen karşılıyor.",
+   "missing_context": [
+    "İstifanın parti içinde gerçekten beklenmedik olup olmadığına dair bilgi yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ailesine yönelik saldırıları gerekçe gösterdi: Deniz Yavuzyılmaz, YENİ Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi: Deniz Yavuzyılmaz partiden ayrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz istifasını duyurdu! Deniz Yavuzyılmaz kimdir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifayı bir kurum gerekçesiyle, bir başkası parti liderine yakınlığıyla, bir diğeri kişinin kimliğiyle başlığa taşıyor.",
+   "alternative_explanation": "Farklı boyutlar kurumların okur kitlesinin ilgisine veya haberin ilk anda bilinen ayrıntılarına göre seçilmiş olabilir; tüm boyutlar gerçek bilgilere dayanıyor.",
+   "missing_context": [
+    "Başlıkların güncellenip güncellenmediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Genel Başkan Yardımcısı Yavuzyılmaz ayrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz Yeni Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz istifaya böyle sürüklendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı eylem için 'istifa etti', 'ayrıldı' ve 'istifaya sürüklendi' gibi farklı ifadeler kullanıyor.",
+   "alternative_explanation": "'İstifa etti' ile 'ayrıldı' arasındaki fark büyük ölçüde üslup farkıdır; 'sürüklendi' ise kişinin kendi açıklamasındaki baskı vurgusunu yansıtıyor olabilir.",
+   "missing_context": [
+    "'Sürüklendi' ifadesinin haberin gövdesinde nasıl desteklendiği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz Yeni Parti'den istifa etti — Yeni Parti Genel Başkan Yardımcısı ve Zonguldak Milletvekili Deniz Yavuzyılmaz partisinden istifa ettiğini açıkladı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık 'şok' sözcüğü ile kişinin parti liderine yakınlığını bir arada sunuyor; başka bir kurum aynı istifayı bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Liderle yakınlık olgusal bir bilgi olabilir ve 'şok' ile aynı değerlendirici yönü göstermesi kesin değil; iki seçim aynı yöne işaret etmeyebilir.",
+   "missing_context": [
+    "Haberin gövdesinin aynı yönde devam edip etmediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yavuzyılmaz’ın istifası eşi Serpil Yavuzyılmaz hakkında başlatılan soruşturmanın ardından geldi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bir süreden beri eşi ve danışmanlarıyla ilgili çeşitli iddialar ortaya atılan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar istifayı tek başına değil, eş hakkındaki soruşturma ve önceki iddialar sürecinin içine yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam istifa açıklamasının kendisinin işaret ettiği aile üzerindeki baskıyla ilgili olgusal bir arka plandır; bir kusur değildir.",
+   "missing_context": [
+    "Soruşturmanın içeriği ve aşaması metinde yer almıyor."
+   ]
+  }
+ ]
+}

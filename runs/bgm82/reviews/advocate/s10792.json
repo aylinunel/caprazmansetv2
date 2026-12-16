@@ -1,0 +1,277 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2015'teki hain saldırıda gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 18:36] 2015 yılında Binbaşı Kulaksız'ı şehit eden firari şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber 'hain saldırı', Karar 'Şehidimizin kanı yerde kalmadı' ifadelerini kendi sesiyle başlığa koyuyor; DHA aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Terör saldırısıyla ilgili haberlerde bu tür ifadeler yaygın kullanımdır ve okurun beklediği dil olabilir.",
+   "missing_context": [
+    "Kurumların yayın ilkelerinde bu tür ifadelere ilişkin kural",
+    "Karar başlığının haber mi yorum mu olduğu"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 18:31] Binbaşı Arslan Kulaksız'ı 2015 yılında ailesinin yanında şehit eden terörist yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 18:41] Binbaşı Arslan Kulaksız'ı şehit eden zanlı yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Yakalanan aynı kişi TGRT başlığında 'terörist', NTV'de 'zanlı', BirGün'de 'firari şüpheli' olarak adlandırılıyor; 'terörist' etiketi suçluluğu kesinleşmiş gibi sunuyor.",
+   "alternative_explanation": "TGRT, İçişleri Bakanlığı açıklamasındaki nitelendirmeyi izliyor olabilir; resmî açıklamanın dili başlığa taşınmış olabilir.",
+   "missing_context": [
+    "Kişi hakkında verilmiş bir yargı kararı olup olmadığı",
+    "Bakanlık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Muş'ta 27 Temmuz 2015'te ailesinin yanında şehit edilen Jandarma Binbaşı Arslan Kulaksız'ın",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm olayı BirGün'de 'öldürülen', Habertürk ve diğerlerinde 'şehit edilen' sözcüğüyle anlatılıyor; 'şehit' dinî-ulusal bir saygınlık yükü taşıyor, 'öldürülen' nötr.",
+   "alternative_explanation": "'Öldürülen' daha teknik bir tercih olabilir; 'şehit' ise resmî dilde de kullanılan yerleşik bir terimdir.",
+   "missing_context": [
+    "Kurumların bu iki sözcüğe ilişkin yayın ilkeleri"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 18:53] Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "saldırının faillerinden olduğu belirtilen firari şüphelinin",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karar başlığı yüklü bir ifadeyi ('Şehidimizin kanı yerde kalmadı') ve kişiyi kesin 'fail' olarak adlandırmayı birleştiriyor; lede ise 'faillerinden olduğu belirtilen firari şüpheli' diyor. İkisi de adaletin sağlandığı yönünde. BirGün aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Başlık kısalığı nedeniyle 'fail' sözcüğü tercih edilmiş olabilir; ifade, yaygın bir taziye ve kararlılık kalıbıdır.",
+   "missing_context": [
+    "Başlığın editoryal yorum mu haber mi olduğu",
+    "Kurumun benzer haberlerdeki başlık üslubu"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[anka · 20:42] Binbaşı Arslan Kulaksız’ın şehit edilmesine ilişkin yürütülen çalışmada 3 kişi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 18:42] Ailesinin yanında şehit etmişlerdi: Binbaşı Arslan Kulaksız'ın faili yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ANKA aynı yakalama olgusunda sayıyı ('3 kişi') öne çıkarırken Haber7 saldırının aile önünde gerçekleşmesini başlığa taşıyor.",
+   "alternative_explanation": "Başlıklar farklı ayrıntıları öne çıkarabilir; bu, haber değerine ilişkin olağan editoryal tercihlerden kaynaklanabilir.",
+   "missing_context": [
+    "Başlıkların hangi bilgiyle güncellendiği ve haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "11 yıl geçse de hesap sorulacak: Şehit Binbaşı Arslan Kulaksız’ın faillerinden biri yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Muş'un Malazgirt ilçesinde 11 yıl önce PKK'lı teröristlerin silahlı saldırısında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber tek bir yakalama olayı; Yeni Şafak başlığı bunu '11 yıl geçse de hesap sorulacak' diyerek süreğen bir hesap sorma sürecine bağlıyor, ancak bu daha geniş bir eğilim ya da kurumsal süreç olarak açık değil.",
+   "alternative_explanation": "Verilen arka plan aynı olayın geçmişidir; daha geniş bir dizi veya politika sürecine yerleştirme sayılmayabilir.",
+   "missing_context": [
+    "Benzer firari faillerin yakalanmasına ilişkin bir seri ya da veri",
+    "Kurumsal süreç bağlamına açık atıf"
+   ]
+  }
+ ]
+}

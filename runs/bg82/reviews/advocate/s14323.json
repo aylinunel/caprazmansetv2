@@ -1,0 +1,269 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 20:09] Son Dakika... AKP'de ikinci 'fon skandalı' depremi: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 20:17] Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti: \"Alnım ak başım dik\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:09] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı partideki görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa bir kurumda 'fon skandalı depremi', diğerinde Yazıcı'nın 'Alnım ak başım dik' sözüyle, bir başkasında yalın biçimde sunuluyor; olgu aynı, sunum farklı. Ancak metinde bu sunuma bağlanmış bir tercih ya da yargı yok.",
+   "alternative_explanation": "Kurumlar istifanın farklı yönlerini (soruşturma bağlamı, istifa edenin savunması) haberleştiriyor; bu editoryal seçimdir.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 16:02] Oğlunun adı fon vurgununa karışmıştı: Hayati Yazıcı AKP'deki görevlerinden istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fonlara girmediklerini savunan Yazıcı, masum olduklarını iddia etti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar soruşturmayı öne alıp Yazıcı'nın savunmasını ledin sonuna bırakıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlık aldığını ve bunun bir yargıyı haksız biçimde etkilediğini gösteren açık bir ifade yok.",
+   "alternative_explanation": "İstifanın haber değeri soruşturmayla bağlantısından geliyor; soruşturmayı öne almak olayın kendisini aktarmaktır.",
+   "missing_context": [
+    "Soruşturmanın durumu ve somut bulgular",
+    "Savunmanın yer aldığı haber metinlerinin tamamı"
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 20:16] Fon vurgununda AK Parti'den ikinci istifa: Hayati Yazıcı da görevini bıraktı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yazıcı, kararının gerekçesini partiye zarar verilmesini önlemek olarak açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar istifayı fon soruşturmasıyla ilişkilendiriyor; ancak Yazıcı'nın kendi açıklaması da kararını bu iddialara bağlıyor, dolayısıyla ilişkinin yanılsama olduğu metinden çıkmıyor.",
+   "alternative_explanation": "İstifanın soruşturmayla ilişkisi istifa edenin kendi açıklamasıyla destekleniyor; bağlantı gerçek olabilir.",
+   "missing_context": [
+    "Yazıcı'nın açıklamasının tam metni",
+    "Önceki istifanın gerekçesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon vurgunu soruşturması AK Parti yönetiminde ikinci istifayı getirdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP'de ikinci 'fon skandalı' depremi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 20:51] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar 'sarsan', 'deprem' gibi canlı ifadelerle olayı öne çıkarırken diğerleri yalın aktarıyor; karşılaştırma bir vurgu farkı gösteriyor, ancak bu canlılığın bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Bir genel başkan yardımcısının istifası gerçekten önemli bir siyasi gelişmedir; canlı dil olayın ağırlığını yansıtıyor olabilir.",
+   "missing_context": [
+    "Canlı sunumun okur yargısına etkisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "birgun: sol (16)",
+     "kind": "statement"
+    },
+    {
+     "source": "context",
+     "quote": "takvim: sağ (84)",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 20:17] Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti: \"Alnım ak başım dik\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam kurumların yerleşimini veriyor; sol yerleşimli BirGün olayı 'fon vurgunu krizi' olarak, sağ yerleşimli Takvim istifa edenin savunmasıyla başlığa taşıyor. Ancak bu farkın grup üyeliğine bağlandığı ve haksız olduğu metinde açık değil.",
+   "alternative_explanation": "Farklı başlıklar kurumların farklı haber önceliklerinden ya da kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların benzer olaylarda karşı taraf için kullandığı başlıklar",
+    "Yerleşim puanlarının yöntemi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AK Parti'nin kurucu isimlerinden, Siyasi ve Hukuki İşlerden Sorumlu Genel Başkan Yardımcısı Hayati Yazıcı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti: \"Alnım ak başım dik\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Yazıcı'yı 'kurucu isimlerinden' diye tanıtıyor, başka bir kurum başlığa onun aklanma iddiasını taşıyor; ancak siyasi kıdemin dürüstlük yargısına taşındığını gösteren açık bir bağ yok.",
+   "alternative_explanation": "'Kurucu isim' kişinin siyasi konumunu tanımlayan olgusal bir bilgi; alıntı ise istifa edenin kendi sözü.",
+   "missing_context": [
+    "Kurumun kıdem bilgisini bir yargı için gerekçe yaptığına dair ifade"
+   ]
+  }
+ ]
+}

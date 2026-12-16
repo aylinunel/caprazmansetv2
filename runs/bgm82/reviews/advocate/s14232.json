@@ -1,0 +1,268 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 10:53] Fonda 'hesap sorma' masalı tümden bitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 13:28] Fatma Betül Sayan Kaya “ev hapsi” şartıyla tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında \"masal\" sözcüğünü kullanıyor; başka bir kurum aynı tahliyeyi bu değerlendirme olmadan veriyor.",
+   "alternative_explanation": "Haber-yorum karışımı bir tür kullanılmış olabilir.",
+   "missing_context": [
+    "Haberin bir yorum yazısı olarak işaretlenip işaretlenmediği"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski AKP Genel Başkan Yardımcısı Fatma Betül Sayan Kaya'nın",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "eski Aile ve Sosyal Politikalar Bakanı Fatma Betül Sayan Kaya",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda parti görevi, diğerinde bakanlık görevi üzerinden tanımlanıyor; ancak iki unvan da olgusal ve tanımlamanın ötesinde açık bir değerlendirme taşımıyor.",
+   "alternative_explanation": "Her iki unvan da kişinin gerçek geçmiş görevleridir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 13:21] Fatma Betül Sayan Kaya hakkında tahliye kararı — Fon vurgunu kapsamında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 13:27] Fatma Betül Sayan Kaya, sermaye piyasası soruşturmasında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 13:28] Fatma Betül Sayan Kaya “ev hapsi” şartıyla tahliye edildi — Fon soruşturması kapsamında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı dosya kurumların kendi seslerinde \"fon vurgunu\", \"sermaye piyasası soruşturması\" ve \"fon soruşturması\" diye adlandırılıyor; \"vurgun\" yağma çağrışımı taşırken diğerleri teknik ve nötr.",
+   "alternative_explanation": "\"Fon vurgunu\" kamuoyunda yerleşik bir dosya adı olabilir.",
+   "missing_context": [
+    "Dosyanın resmi adı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 13:18] Son dakika... Fatma Betül Sayan Kaya 'ev hapsi' şartıyla tahliye edildi: Sadece 19 gün tutuklu kaldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 13:20] Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi: Yurt dışına çıkışı yasak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 13:21] Cezaevinde bayılmıştı! Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı tahliye kararını bir başlık tutukluluğun kısalığı, biri getirilen yurt dışı yasağı, biri cezaevindeki sağlık olayı üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar kararın farklı gerçek ayrıntılarını seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 10:53] Fonda 'hesap sorma' masalı tümden bitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AKP'nin \"fon soygununun üzerine gidiyoruz\" adlı sahte masalı da tümden sona",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 13:28] Fatma Betül Sayan Kaya “ev hapsi” şartıyla tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurumun başlığında \"masal\" nitelemesi, girişinde \"sahte masal\" ve \"tümden sona\" ifadeleri yer alıyor; iki seçim aynı değerlendirme yönüne işaret ediyor. Başka bir kurum aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Kurum haber-yorum karışımı bir tür kullanıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 13:18] Fon vurgununda yeni karar:",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon vurgunu soruşturması kapsamında tutuklanarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber tahliye kararıdır; bir kurum bunu süregelen geniş bir soruşturma dizisinin yeni bir adımı olarak konumlandırıyor.",
+   "alternative_explanation": "Soruşturma bağlamı okura arka plan vermek için zorunlu olabilir.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde sıcak gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "20 yıllık sır perdesinde yeni gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 20:32] Çağla Tuğaltay cinayetinde 2 tutuklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "CNN Türk 'sıcak gelişme', A Haber 'sır perdesi' gibi heyecan yüklü ifadeleri kendi sesiyle kullanıyor; TRT Haber aynı gelişmeyi yalın biçimde veriyor.",
+   "alternative_explanation": "Bu ifadeler yaygın haber başlığı kalıplarıdır ve olayı olumlu ya da olumsuz değerlendirmekten çok ilgi çekmeyi amaçlıyor olabilir.",
+   "missing_context": [
+    "Kurumların başlık üslubu üzerine yayın ilkeleri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 19:35] 26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 18:30] Çağla Tuğaltay cinayetinde son durum ne? Kaç kişi gözaltında, DNA eşleşti mi, katil bulundu mu?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:18] Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutuklama gelişmesinde Takvim dosyanın 26 yıldır çözülememesini, Milli Gazete DNA ve katil sorusunu, T24 ise yalnızca tutuklama sayısını öne çıkarıyor.",
+   "alternative_explanation": "Farklı vurgular, kurumların farklı okur ilgilerine yanıt vermesinden ya da habere farklı zamanlarda ulaşmasından kaynaklanabilir.",
+   "missing_context": [
+    "Milli Gazete haberinin hangi aşamada yazıldığı",
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul’da 26 yıl önce katledilen 14 yaşındaki Çağla Tuğaltay’a",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şişli'deki evinde 26 yıl önce öldürülen lise öğrencisi Çağla Tuğaltay'la",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı cinayet Yeni Yaşam'da 'katledilen', AA'da 'öldürülen' sözcüğüyle anlatılıyor; 'katletmek' vahşet ve ahlaki öfke çağrışımı taşıyor.",
+   "alternative_explanation": "'Katledilmek' bir çocuğun cinayeti için yaygın kullanılan bir sözcük olabilir ve olgudan sapmayı göstermeyebilir.",
+   "missing_context": [
+    "Yeni Yaşam'ın genel sözcük tercihleri"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek bir cinayet dosyasını konu ediyor; bağlam bu konunun yinelenen ya da yapısal bir sorun olduğunu göstermiyor.",
+   "alternative_explanation": "Belirli bir soruşturmadaki gelişme, doğası gereği tek vaka üzerinden anlatılır.",
+   "missing_context": [
+    "Benzer faili meçhul dosyalara ilişkin veri",
+    "Yeniden açılan dosyalara dair kurumsal süreç bilgisi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da 2000 yılında henüz 15 yaşındayken öldürülen Çağla Tuğaltay'ın cinayetine ilişkin yeniden açılan soruşturmada",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber iki tutuklamadır; Yeni Şafak ve Takvim bunu yeniden açılan soruşturma ve 26 yıllık faili meçhul dosya bağlamına yerleştiriyor, ancak bu aynı dosyanın geçmişi olup daha geniş bir eğilim ya da politika sürecine açık atıf değil.",
+   "alternative_explanation": "Dosyanın geçmişini vermek olağan arka plan bilgisidir; tematik çerçeveleme sayılmayabilir.",
+   "missing_context": [
+    "Eski dosyaların yeniden açılmasına ilişkin kurumsal bir sürece atıf",
+    "Benzer vakalara dair veri"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaç kişi gözaltında, DNA eşleşti mi, katil bulundu mu?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumların kendi sesiyle iki seçeneği tek seçenek gibi sunan bir ifade yok; Milli Gazete başlığı birden çok açık soru soruyor.",
+   "alternative_explanation": "Haberler bir soruşturma gelişmesini aktarıyor; ikili bir seçim çerçevesi kurulmuyor.",
+   "missing_context": [
+    "İki seçeneğe indirgenmiş bir tartışma veya öneri"
+   ]
+  }
+ ]
+}

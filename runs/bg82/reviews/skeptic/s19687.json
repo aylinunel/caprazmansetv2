@@ -1,0 +1,169 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıl önce 14 yaşında öldürülen Çağla Tuğaltay soruşturmasında yeni bir gelişme yaşandı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Adı verilen bir mağdur var; ancak bir yardım/kaynak kararı veren kişi ve isimsiz bir grupla karşılaştırma metinde yok.",
+   "alternative_explanation": "Mağdurun adıyla anılması haberin konusu gereğidir.",
+   "missing_context": [
+    "Dosyanın yeniden açılma gerekçesi ve benzer faili meçhul dosyalarla karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 yaşındaki Çağla Tuğaltay'ın evinde boğazı kesilerek öldürülmesine",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ayrıntı veriliyor; ancak bunun bir yargıyı haksız biçimde belirlediğini gösteren açık bir bağ yok.",
+   "alternative_explanation": "Cinayetin nasıl işlendiği olgusal bir bilgidir; bir çıkarıma dayanak yapılmıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde sıcak gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Heyecan uyandıran ifade var; ancak belirtilmiş bir duygunun bir karar ya da risk tahminine bağlandığı görülmüyor.",
+   "alternative_explanation": "Son dakika üslubu; duygunun kanıtın yerine geçtiğine dair gösterge yok.",
+   "missing_context": []
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti soruşturması: 26 yıl sonra 7 şüpheliden 2'si tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde 2 tutuklama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar bazı kurumlarda serbest bırakılanlarla birlikte, bazılarında yalnızca tutuklamalarla veriliyor; ancak eşdeğerlik ve buna bağlı bir yargı metinde kurulmuyor.",
+   "alternative_explanation": "Başlık uzunluğu sınırları ayrıntı seçimini belirliyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başsavcılık, soruşturmanın çok yönlü sürdürüldüğünü açıkladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık yetkili kaynak olarak geçiyor; ancak bu statüye karşı kanıtı göz ardı ederek belirleyici ağırlık verildiği gösterilmiyor.",
+   "alternative_explanation": "Resmi açıklamayı aktarmak olağan bir atıftır.",
+   "missing_context": []
+  }
+ ]
+}

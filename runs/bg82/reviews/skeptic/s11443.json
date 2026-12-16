@@ -1,0 +1,231 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: 7 kişi için tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında 7 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı soruşturma 'fon vurgunu' ve 'sermaye piyasası soruşturması' olarak adlandırılıyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme! Tutuklu sayısı yükseldi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "toplam tutuklu sayısı 130'a çıktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutuklu sayısındaki artış başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 26 şüpheliden 7'si tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 17 şüpheliden 7'si tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gözaltı sayısı (26 veya 17) önceki değer olarak var; tutuklama sayısı mahkeme kararını aktarıyor, bir tahmin değil. Metinde önceki bir sayı ya da değer var; ancak sonraki bir tahminin bu değere açıkça bağlandığı ve gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Önceki değerler güncellenen olgusal bilgi veya bağlam olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Sonraki yargının önceki değere açıkça dayandığını gösteren ifade",
+    "Çapanın gerekçesiz etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Soruşturmada tutuklu bulunan Mustafa Sarıgül'ün oğlu Ömer Sarıgül ise ek ifade verdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki tutuklamalar bağlam olarak anılıyor. Metinde akılda kalıcı veya yakın tarihli örnekler anılıyor; ancak hatırlanabilirliğin bir tahmin ya da genellemeye gerekçe yapıldığı açıkça görülmüyor.",
+   "alternative_explanation": "Önceki gelişmeler bağlam bilgisi olarak aktarılıyor olabilir.",
+   "missing_context": [
+    "Kolay hatırlanan örneğin sıklık veya risk tahminine dayanak yapıldığını gösteren ifade",
+    "Daha güçlü sıklık kanıtıyla çelişen bir çıkarım"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "19’u ise adli kontrol şartıyla serbest bırakıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 7 tutuklama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar yalnızca tutuklamayı, bazıları adli kontrolü de veriyor. Metinde olumsuz olgular öne çıkıyor; fakat olumsuz kanıta karşılaştırılabilir olumlu kanıttan orantısız ağırlık verildiği ve bunun bir değerlendirmeyi haksız biçimde etkilediği açıkça belgelenmiyor.",
+   "alternative_explanation": "Olumsuz ayrıntılar (yaralı sayısı, suçlama, yenilgi) olayın asıl haber değeri olabilir; buna orantılı ilgi hata değildir.",
+   "missing_context": [
+    "Olumlu ve olumsuz kanıtın nasıl ağırlıklandırıldığını gösteren karşılaştırma",
+    "Orantısız ağırlığın bir kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaynağı belirsiz para aklandığı iddialarına ilişkin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Suçlamalar 'iddia' olarak aktarılıyor; kurumun bir ön inancı açıkça ifade edilmiyor. Metinde açıkça ifade edilmiş bir ön inanç ve buna göre seçici kanıt kullanımı bulunmuyor; başlıklar olguları aktarıyor.",
+   "alternative_explanation": "Farklı ayrıntıların seçilmesi editoryal yer kısıtı veya farklı kaynak kullanımıyla açıklanabilir.",
+   "missing_context": [
+    "Açıkça ifade edilmiş bir ön inanç veya hipotez",
+    "Kanıtın bu inanç lehine asimetrik ele alındığını gösteren karşılaştırma"
+   ]
+  }
+ ]
+}

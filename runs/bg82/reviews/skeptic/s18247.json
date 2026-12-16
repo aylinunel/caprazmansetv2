@@ -1,0 +1,232 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 23:28] İsrail'de Gadi Eisenkot hükümeti kurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "TRT Haber 'Soykırımcı' ve 'katil' gibi yoğun olumsuz duygu taşıyan sözcükler kullanıyor; ancak metin bu duyguyu bir risk ya da fayda tahminine açıkça bağlamıyor.",
+   "alternative_explanation": "Sözcükler kurumun yerleşik tutumunu yansıtıyor olabilir; bir tahmin ya da karar içermiyor.",
+   "missing_context": [
+    "Duyguya göre değişen bir tahmin ya da karar gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyonist Binyamin Netanyahu'nun başbakanlık koltuğunu kaybetmesinin önü açıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların siyasi yerleşimleri bağlamda veriliyor; ancak hiçbir metin bir yargıyı açıkça grup üyeliğine bağlayıp tutarsız ölçüt uyguladığını göstermiyor.",
+   "alternative_explanation": "Kurumlar arasındaki ton farkı yayın çizgisi, kaynak seçimi ya da ajans metni kullanımıyla açıklanabilir; grup kayırmacılığı başlıktan çıkarılamaz.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda aynı kurumların nasıl haber yaptığına dair veri yok.",
+    "Bağlamdaki yerleşim puanları tek başına bir kayırmacılık kanıtı değil."
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 22:35] Netanyahu devri sona erdi! Eisenkot açıkladı: Hükümeti kurduk",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gelecek günlerde İsrail parlamentosundan güvenoyu isteyeceğini açıkladı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni hükümet, parlamentodan güvenoyu aldıktan sonra resmiyet kazanacak.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Binyamin Netanyahu dönemi resmen sona erdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Posta başlığı 'Netanyahu devri sona erdi!' derken kendi lede'i hükümetin henüz güvenoyu isteyeceğini aktarıyor; TGRT de hükümetin ancak güvenoyuyla resmiyet kazanacağını yazıyor. Olumlu görülebilecek bir sonuç kesinleşmiş gibi sunuluyor, ancak bunun bir olasılık tahmini mi yoksa başlık kısaltması mı olduğu belirlenemiyor.",
+   "alternative_explanation": "'Sona erdi' ifadesi koalisyonun kurulmasının siyasi sonucunu özetleyen bir başlık kısaltması olabilir; kurum güvenoyu belirsizliğini lede'de açıkça verdiği için bilgiyi göz ardı etmiyor.",
+   "missing_context": [
+    "Koalisyonun meclisteki sandalye sayısı ve güvenoyu olasılığı verilmemiş.",
+    "Kurumun 'sona erdi' ifadesini bir tahmin olarak mı kullandığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "naive-realism",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eisenkot'u terörü destekleyen siyasi ortaklarla azınlık hükümeti kurmayı tercih etmekle suçlayan Likud Partisi'nin açıklamasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet Likud'un Eisenkot'u suçlayan açıklamasını aktarıyor; bu bir alıntı ve kurumun kendi yorumunu tek nesnel gerçek olarak sunduğunu göstermiyor.",
+   "alternative_explanation": "Kesin bir dil kullanmak tek başına naif gerçekçilik değildir; bir açıklamayı aktarmak olabilir.",
+   "missing_context": [
+    "Alternatif yorumların nasıl ele alındığına dair metin yok."
+   ]
+  },
+  {
+   "card_id": "benjamin-franklin-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eisenkot'a başarılar dileyen Herzog, yeni hükümetin mümkün olduğunca geniş tabanlı olması gerektiğini vurguladı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Herzog'un Eisenkot'a başarı dilemesi aktarılıyor; ancak isteğe bağlı bir iyilik ve ardından değerlendirmede olumlu yönde değişim gösteren bir veri yok.",
+   "alternative_explanation": "Haber bir siyasi ya da kurumsal olayı aktarıyor; iyilik sonrası tutum değişimine dair bir veri yok.",
+   "missing_context": [
+    "İyilik öncesi ve sonrası değerlendirme karşılaştırması yok."
+   ]
+  }
+ ]
+}

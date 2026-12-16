@@ -1,0 +1,149 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 05:45] Deniz Yavuzyılmaz, Yeni Partiden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa olgusu bir kurumda 'istifa şoku' çerçevesiyle, başka bir kurumda yalın biçimde veriliyor; olgu eşdeğer, sunum farklı.",
+   "alternative_explanation": "Başlık farkları yalnızca üslup ve tıklanma kaygısından doğabilir; bir yargı ya da tercihin bu sunuma dayandığı metinde yok.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de gece yarısı depremi! Deniz Yavuzyılmaz istifaya böyle sürüklendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İşte Deniz Yavuzyılmaz istifasının perde arkası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar istifanın saatini ve dramatik yönünü ('gece yarısı depremi') öne çıkarıyor; çarpıcı ayrıntı belirgin kılınıyor.",
+   "alternative_explanation": "Dikkat çekici başlık biçimi haber sunumunun olağan bir parçasıdır; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in sağ kolu Deniz Yavuzyılmaz, Yeni Parti'den istifa etti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum istifa eden kişiyi Özgür Özel'e yakınlığıyla tanıtıyor; ancak bir iddianın kaynağına göre kabul ya da reddedildiği görülmüyor.",
+   "alternative_explanation": "Kişinin parti içindeki konumunu belirtmek haber değerini açıklayan bir tanıtım olabilir.",
+   "missing_context": [
+    "Belirli bir iddianın kaynağı nedeniyle farklı değerlendirildiğini gösteren karşılaştırma yok.",
+    "İstifa gerekçesine ilişkin içeriğin değerlendirilmesi metinde yer almıyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ailesine yönelik saldırıları gerekçe gösterdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerde olumsuz gelişmeler (saldırılar, soruşturma) öne çıkıyor; ancak olumsuz bilginin olumlu bilgiye göre orantısız ağırlık aldığına dair karşılaştırma yok.",
+   "alternative_explanation": "İstifa ve gerekçesi doğası gereği olumsuz bir olaydır; olumsuz içeriği aktarmak orantılı bir haberciliktir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin varlığı ve nasıl tartıldığı bilinmiyor.",
+    "Olumsuz bilginin bir karar ya da değerlendirmeyi etkilediğine dair kanıt yok."
+   ]
+  }
+ ]
+}

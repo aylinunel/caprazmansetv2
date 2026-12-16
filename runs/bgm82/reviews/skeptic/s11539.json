@@ -1,0 +1,244 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "zehir zemberek sözlerle CHP'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'de istifa depremi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediye Başkan Vekili Sefer Karaahmetoğlu, CHP'den istifa ettiğini açıkladı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Takvim istifayı kendi sesinde 'zehir zemberek sözlerle' diye niteliyor, Star 'istifa depremi' diyor; Karar aynı istifayı bu nitelemeler olmadan veriyor.",
+   "alternative_explanation": "'Zehir zemberek' istifa metnindeki sert ifadelerin özetlenmesi olabilir; ancak bu niteleme alıntı değil, kurumun kendi anlatımı.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'de istifa depremi Sefer Karaahmetoğlu partiden ayrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Star 'istifa depremi' mecazını kullanıyor; bu, siyasi haberlerde kalıplaşmış bir ifade ve bir düşman, tedavi ya da savunma rolü atamıyor.",
+   "alternative_explanation": "'Deprem' mecazı Türkçe siyasi haber dilinde ani ve dikkat çekici ayrılıklar için yerleşik bir kalıptır.",
+   "missing_context": [
+    "Kurumun aynı mecazı başka olaylarda kullanma sıklığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediye Başkanvekili Sefer Karaahmetoğlu CHP'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifayı veren kurumlardan Sondakika başlığında gerekçeyi (iç kavgalar), Sözcü ulaşılamama ve olası AKP'ye geçişi öne çıkarıyor; BirGün yalnızca istifayı veriyor.",
+   "alternative_explanation": "Farklı vurgular kurumların farklı bilgi kaynaklarına (açıklama metni, gazeteci kulisleri) erişiminden kaynaklanabilir.",
+   "missing_context": [
+    "Olası parti geçişine ilişkin doğrulanmış bilgi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'den istifa etti, AKP'ye geçebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşuluyordu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sözcü partiyi kendi sesinde 'AKP', Akit 'AK Parti' olarak adlandırıyor.",
+   "alternative_explanation": "İki kısaltma arasındaki fark bir kullanım ve uzunluk farkı olarak da okunabilir; çağrışım farkı metinden açıkça kurulmuyor.",
+   "missing_context": [
+    "Kurumların parti adını kullanma konusundaki yerleşik yazım kuralları"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay bir istifa; sürmekte olan bir soruşturma ya da sorumluluğu belirsiz bir olay söz konusu değil. 'Gerekçe iç kavgalar' istifa edenin kendi açıklamasını özetliyor.",
+   "alternative_explanation": "Gerekçe istifa edenin yazılı açıklamasına dayanıyor; kurum bir sorumluluk ataması yapmıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediye Başkanı İnan Güney'in tutuklanarak görevden uzaklaştırılması sonrasında başkanvekilliği görevini yürüten Sefer Karaahmetoğlu CHP'den istifa ettiğini duyurdu.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediyesi'ndeki siyasi dengelerin nasıl şekilleneceği tartışılmaya başlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "BBC Türkçe istifayı belediye başkanının tutuklanıp görevden uzaklaştırılması sürecine, Akit ise belediyedeki siyasi denge tartışmasına yerleştiriyor.",
+   "alternative_explanation": "Bu bağlam okura başkanvekilliğinin nasıl oluştuğunu açıklayan temel bir bilgi; tematik yerleştirme hata değil, bir sunum biçimi.",
+   "missing_context": [
+    "Belediye meclisindeki parti dağılımı"
+   ]
+  }
+ ]
+}

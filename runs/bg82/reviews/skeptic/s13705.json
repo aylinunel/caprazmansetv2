@@ -1,0 +1,212 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsünün çarpıştığı kazada 15 kişi yaralandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: 11 kişi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir değer yer alıyor; ancak sonraki bir tahminin bu değere açıkça bağlanıp gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor. İlk başlıktaki 15 yaralı sonraki haberler için referans olabilir; ancak sonraki kurumlar 11 ve 14 de veriyor, değerin bu ilk sayıya bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Farklı sayılar bilginin zaman içinde güncellenmesinden ya da farklı kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Sonraki tahminin önceki değere dayandırıldığını gösteren açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fatih'te yürekler ağza geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaza anı güvenlik kamerası tarafından kaydedildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, hatırlama kolaylığını, canlılığı ya da yakınlığı bir tahmin veya genelleme gerekçesi olarak kullanmıyor. Kamera görüntüsünün vurgulanması bir sıklık tahminine dönüşmüyor.",
+   "alternative_explanation": "Başlıklar tekil bir olayı aktarıyor; olay sıklığına ilişkin bir tahmin yapılmıyor.",
+   "missing_context": [
+    "Sıklık ya da risk tahminine ilişkin açık bir ifade",
+    "İlgili temel oran verileri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çok sayıda yaralı var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ayrıntılar başlıklarda yer alıyor; ancak karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi etkilediğini gösteren bir kayıt yok.",
+   "alternative_explanation": "Olumsuz içerik olayın doğasından (kaza, ceza istemi, yangın vb.) kaynaklanıyor; orantılı bir haber aktarımı olabilir.",
+   "missing_context": [
+    "Aynı kurumların karşılaştırılabilir olumlu gelişmeleri nasıl verdiğine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tramvay ile İETT otobüsünün çarpıştığı kaza anı kamerada: 14 yaralı — Fatih'te, tramvay ile İETT otobüsünün çarpışması sonucu 15 kişinin yaralandığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da tramvay ile özel halk otobüsü çarpıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok. Haber7 başlıkta 14, girişte 15 yaralı veriyor; NTV 'özel halk otobüsü' diyor. Bunlar tutarsızlık; bir kişinin hatırladığı öğeyi yanlış kaynağa atfettiğini gösteren bir kayıt değil.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'un göbeğinde tramvay ile İETT otobüsü çarpıştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki ayrı bir olumlu yargıya açıkça bağlandığı gösterilmiyor. Metinde olumlu bir izlenim ve ayrı bir olumlu yargı bulunmuyor.",
+   "alternative_explanation": "Olumlu nitelemeler olayın öznesini tanıtmak için kullanılıyor; ayrı bir alana aktarılan bir yargı bulunmuyor.",
+   "missing_context": [
+    "İki alan arasındaki bağı kuran açık bir gerekçe ya da karşılaştırmalı davranış"
+   ]
+  }
+ ]
+}

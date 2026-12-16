@@ -1,0 +1,217 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 08:27] Cambridge Sözlüğü 2026 yılının kelimesini duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı seçimi yapay zeka bağlamıyla ya da yalın biçimde veriyor; metin bu sunum farkına bağlı bir tercih veya yargı göstermiyor.",
+   "alternative_explanation": "Yapay zeka bağlamı sözlüğün kendi gerekçesinden geliyor; farklı başlıklar haber uzunluğu ve vurgu tercihidir.",
+   "missing_context": [
+    "Okur yargısına dair veri yok.",
+    "Eşdeğer seçeneklerin karşılaştırıldığı bir karar durumu yok."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü sözlük bilimcisi Colin McIntosh, yapay zekanın insan olmaya dair konuşma biçimini değiştirdiğini vurgulayarak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sözlük bilimcisi ve Bill Gates gibi otorite figürlerine atıf var; ancak bir iddianın yalnızca statü nedeniyle belirleyici kabul edildiği ya da karşıt kanıtın göz ardı edildiği gösterilmiyor.",
+   "alternative_explanation": "Seçimi yapan kurumun uzmanının gerekçesini aktarmak, haberin kaynağını vermenin olağan yoludur.",
+   "missing_context": [
+    "Bill Gates'in yorumunun içeriği metinde yok.",
+    "Karşıt görüş ya da itiraz aktarılmıyor; çelişen bir kanıt da yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Human' kelimesi 2026'ya damga vurdu: Cambridge Sözlüğü yapay zekayı işaret etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar yapay zeka bağlantısını öne çıkarıyor; bu belirgin ayrıntının bir yargıyı haksız etkilediği metinde açıkça görülmüyor.",
+   "alternative_explanation": "Yapay zeka vurgusu sözlüğün kendi gerekçesine dayanıyor; öne çıkarma haber değeri tercihidir.",
+   "missing_context": [
+    "Okur ya da kurum yargısına dair gözlem yok."
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yapay zekanın gelişmesiyle insan ve makine arasındaki sınırların daha fazla tartışılması ve teknoloji bağımlılığına ilişkin endişelerin artması nedeniyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir uyarıcının sonraki bir yanıtı etkilediğine dair sıralı bir maruziyet-yanıt ilişkisi açıkça kurulmuyor; sözlüğün gerekçesi bir neden beyanıdır.",
+   "alternative_explanation": "Yapay zeka tartışmalarının seçimde rol oynadığı, sözlüğün kendi açıklaması olarak aktarılıyor; bu priming etkisi değil, bilinçli bir gerekçedir.",
+   "missing_context": [
+    "Karşılaştırmalı ya da tekrar eden davranış verisi yok."
+   ]
+  },
+  {
+   "card_id": "delegation-creep",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü sözlük bilimcisi Colin McIntosh, yapay zekanın insan olmaya dair konuşma biçimini değiştirdiğini vurgulayarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yapay zekadan söz ediyor ama aynı iş akışında yapay zekanın rolünün dar bir kullanımdan daha etkili bir role genişlediğini gösteren bir kayıt yok.",
+   "alternative_explanation": "Yapay zeka burada seçimin konusudur, bir karar sürecindeki araç değil.",
+   "missing_context": [
+    "Herhangi bir kurumsal yapay zeka kullanım kaydı yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "en önemlilerden biri olan Cambridge sözlüğü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "10Haber Cambridge sözlüğünü 'en önemlilerden biri' olarak niteliyor; ancak bu olumlu izlenimi ayrı bir alandaki olumlu yargıya bağlayan bir ifade yok.",
+   "alternative_explanation": "Niteleme sözlüğün tanınırlığını belirten bir bağlam bilgisi olabilir; seçimin isabetine dair bir yargı türetilmiyor.",
+   "missing_context": [
+    "Seçimin kalitesine dair bir değerlendirme metinde yok."
+   ]
+  }
+ ]
+}

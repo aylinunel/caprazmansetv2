@@ -1,0 +1,132 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı Heyeti, Kürt Halk Önderi Abdullah Öcalan ile görüştükten sonra",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin grupları ve aktörleri anıyor; ancak grup üyeliğine bağlı farklı bir değerlendirme veya karar ile bunun haksızlığı gösterilmiyor.",
+   "alternative_explanation": "Etiket farkları kurumların yerleşik yayın çizgilerini yansıtıyor olabilir; bu bir karar vericinin grup içi kayırmacılığı değildir.",
+   "missing_context": [
+    "Karşılaştırılabilir durumlarda farklı standart uygulandığına dair kanıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "terörist başı Abdullah Öcalan ile görüşmek üzere",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "terör örgütü PKK lideri Abdullah Öcalan ile görüşmek üzere",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı ziyareti farklı etiketlerle aktarıyor; ancak bir karar vericinin tercihinin eşdeğer sunumlar arasındaki farka bağlandığı metinde yok.",
+   "alternative_explanation": "Etiket farkı kurumların yayın politikası olabilir; bir karar sonucu gözlenmiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde çarpıcı bir ayrıntının bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Haberler bir ziyareti aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TBMM Başkanvekili Pervin Buldan, Şanlıurfa Milletvekili Mithat Sancar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Heyet üyelerinin unvanları veriliyor; ancak bu statüye bir iddiayı değerlendirmede belirleyici ağırlık verildiği gösterilmiyor.",
+   "alternative_explanation": "Unvanlar kimlik bilgisi olarak verilmiştir.",
+   "missing_context": []
+  }
+ ]
+}

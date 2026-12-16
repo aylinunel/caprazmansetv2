@@ -1,0 +1,224 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şırnak'ta silah kazası sonucu bir asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şırnak'ta silah kazası sonucu yaralanan asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstihbarat Astsubay Çavuş Yalın Gergün, tedavi gördüğü hastanede yaşamını yitirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm kurumların kendi sesinde 'şehit oldu' ile 'hayatını kaybetti' / 'yaşamını yitirdi' arasında değişen sözcüklerle veriliyor; 'şehit' dini ve ulusal bir anlam yüklüyor, diğerleri nötr.",
+   "alternative_explanation": "'Şehit' sözcüğü MSB açıklamasında da geçiyor; farklı kurumlar resmi dil ile kendi yazım kuralları arasında seçim yapmış olabilir.",
+   "missing_context": [
+    "Kurumların benzer kaza ölümlerinde kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 12:43] Şırnak'ta silah kazası sonucu bir asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:38] Şırnak'tan acı haber: Astsubay Yalın Gergün şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 00:36] MSB: Şırnak'ta silah kazasında yaralanan Astsubay Yalın Gergün şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kimliksiz 'bir asker', adı verilen kişi, ya da resmi kaynak (MSB).",
+   "alternative_explanation": "Kimliğin açıklanma zamanı ve kurumların başlık uzunluğu kuralları farkı açıklayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumlar, silah kazalarının tekrarlayan ya da yapısal bir sorun olduğunu gösteren bir bilgi vermiyor.",
+   "alternative_explanation": "Haber tek bir olayın duyurusu.",
+   "missing_context": [
+    "Benzer silah kazalarına dair veri"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 21:29] Şırnak'tan acı haber!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 00:36] MSB: Şırnak'ta silah kazasında yaralanan Astsubay Yalın Gergün şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumun kendi sesindeki 'acı haber!' ifadesi olayı duygusal bir değerlendirmeyle sunuyor; başka bir kurum aynı olguyu bu ifade olmadan veriyor.",
+   "alternative_explanation": "'Acı haber' asker ölümlerinde yerleşik bir başsağlığı kalıbı olabilir ve olguyu çarpıtmayabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MSB: Şırnak'ta silah kazasında yaralanan Astsubay şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tanımlanabilir; ancak hiçbir kurum onu daha geniş bir eğilim ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Haber bir resmi duyurunun aktarımı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "silah kazası sonucu şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Silah kazası sonucu' nedensel bir ifade; ancak dayanağı yalnızca zaman sırası değil, MSB'nin resmi açıklaması.",
+   "alternative_explanation": "Ölüm nedeni resmi kurumun açıkladığı bilgidir.",
+   "missing_context": [
+    "Kazanın nasıl gerçekleştiğine dair ayrıntı"
+   ]
+  }
+ ]
+}

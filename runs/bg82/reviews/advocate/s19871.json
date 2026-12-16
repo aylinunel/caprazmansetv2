@@ -1,0 +1,213 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 11:16] ABD'nin Milwaukee kentinde camiye düzenlenen silahlı saldırıda 1 kişi öldü, 1 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Saldırganı durduran müdahale kamerada | Üzerinden Nazi sembolü çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı saldırı bir kurumda yalın can kaybı bilgisiyle, diğerlerinde saldırganın hedefi ya da üzerindeki sembolle sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa dayandırıldığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Farklı sunuşlar, haberin gelişen aşamalarında ortaya çıkan farklı bilgilerden kaynaklanabilir.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:12] ABD'de camiye silahlı saldırı! Çok sayıda kişi vuruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ilk belirlemelere göre 1 kişinin hayatını kaybettiği, 1 kişinin yaralandığı bildirildi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum başlıkta 'Çok sayıda kişi vuruldu' ifadesini öne çıkarırken aynı haberin ledesinde 1 ölü ve 1 yaralı bildiriliyor; çarpıcı ifade başlıkta sayısal bilginin önüne geçiyor, ancak bunun bir yargıyı haksız biçimde belirlediği açıkça kurulmuyor.",
+   "alternative_explanation": "Başlıktaki ifade ilk anda yetkililerden gelen açıklamayı yansıtıyor olabilir.",
+   "missing_context": [
+    "İfadenin hangi saatte ve kimden alındığı bu kurumun metninde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz bir olay haberleştiriliyor; olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız tartıldığını gösteren bir ifade yok.",
+   "alternative_explanation": "Ölümlü bir saldırının haberleştirilmesi olayın doğasından kaynaklanır.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilere dair veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar saldırının Müslümanları hedef aldığını vurguluyor; ancak grup üyeliğinin bir değerlendirmeyi haksız biçimde değiştirdiğini gösteren karşılaştırmalı bir ifade yok.",
+   "alternative_explanation": "Hedef alınan topluluğun belirtilmesi olayın niteliğine ilişkin olgusal bir bilgidir; polis şefi de benzer bir değerlendirme yapmış.",
+   "missing_context": [
+    "Benzer saldırıların farklı hedef gruplar için nasıl haberleştirildiğine dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Belediye Başkanı, \"Çok sayıda kişi vuruldu.\" açıklaması yaparken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İlk açıklamadaki 'çok sayıda kişi vuruldu' ifadesi bir referans noktası olabilir; ancak sonraki bir tahminin bu ifadeye açıkça bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Kurumlar ilk resmi açıklamayı aktarıp sonra güncellenmiş sayıları vermiş olabilir.",
+   "missing_context": [
+    "Haberlerin güncellenme sırası ve kaynakları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe bağlı ödül ve sonrasında gönüllü katılımın azaldığına dair bilgi yok.",
+   "alternative_explanation": "Olay bir silahlı saldırı haberidir.",
+   "missing_context": [
+    "Ödül ve davranış verisi yok."
+   ]
+  }
+ ]
+}

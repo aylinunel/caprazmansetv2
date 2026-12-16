@@ -1,0 +1,191 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vergi, harç ve cezalara yapılacak artış oranını belirleyen yeniden değerleme oranı yüzde 27,83 olarak belirlendi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı oran T24'te 'zam' sorusuyla, Bloomberg HT'de teknik bir oran olarak, Türkiye Gazetesi'nde 'artış oranı' olarak sunuluyor; olgu aynı, sunum farklı. Buna bağlanmış bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Oranın vergi ve harçlara etkisini açıklamak okura yönelik bilgilendirme; sunum farkı okur yargısını değiştirdiği gösterilmeden etki sayılamaz.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "loss-aversion",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde eşdeğer bir kayıp ile kazancın karşılaştırıldığı ya da kaybın orantısız ağırlık aldığı bir akıl yürütme yok.",
+   "alternative_explanation": "Haberler bir oranın ilanını aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar oranın 'zam' sonucunu öne alıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlık aldığını belgeleyen bir ifade yok.",
+   "alternative_explanation": "Vergi ve harç artışı okurları doğrudan etkileyen bir bilgi; bunu öne almak orantılı bir haber seçimi.",
+   "missing_context": []
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1 Ocak 2027'den itibaren vergi, harç ve cezalara uygulanacak zamların ölçütü olan yeniden değerleme oranı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılında vergi, harç ve bazı maktu tutarlara yapılacak artışlarda da esas alınacak oran",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tebliğde, Vergi Usul Kanunu uyarınca yeniden değerleme oranının, yeniden değerleme yapılacak yılın ekim ayında (ekim dahil) bir önceki yılın",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Oran sonraki yılın vergi ve harç artışları için referans değer olarak açıkça bağlanıyor; ancak bu bağ kanuni bir kural (Vergi Usul Kanunu) ve haberler bunu belirtiyor, haksız bir çapa etkisi gösterilmiyor.",
+   "alternative_explanation": "Referans değerin kullanılması yasal düzenlemenin gereği; akıl yürütme hatası değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MTV, pasaport, ehliyet, trafik cezaları gibi çok sayıda kalemi etkileyecek artışın",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "TGRT oranın etkileyeceği somut kalemleri (MTV, pasaport, ehliyet) öne çıkarıyor, Bloomberg HT yalnızca oranı veriyor; karşılaştırma vurgu farkı gösteriyor, ancak bunun bir yargıya bağlandığı açık değil.",
+   "alternative_explanation": "Somut kalemleri sıralamak okurun etkiyi anlamasına yardımcı bir bilgilendirme.",
+   "missing_context": []
+  }
+ ]
+}

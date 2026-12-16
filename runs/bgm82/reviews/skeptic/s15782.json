@@ -1,0 +1,249 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar ve Milli Gazete başlıkları olası bir sonucu (Türkiye'nin de asker göndermesi) soru olarak öne çıkarıyor; ancak olayın kendisi de aynı başlıkta veriliyor.",
+   "alternative_explanation": "Soru, okura yakın bir olası gelişmeyi tartışmaya açıyor; olay başlıktan düşürülmediği için kalıp tam oluşmuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşması: Pakistan ordusu Suudi Arabistan'a asker gönderiyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye, Pakistan ve Suudi Arabistan liderlerinin 7 Ağustos'ta imzaladığı 'Ortak Savunma için Mekke Anlaşması' çerçevesinde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Birçok kurum sevkiyatı Mekke anlaşması süreci içine yerleştiriyor.",
+   "alternative_explanation": "Bu bir kusur değil; sevkiyatın resmi gerekçesi de anlaşmadır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Paktı'nda sahada ilk somut adım: Pakistan Suudi Arabistan’a asker konuşlandırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 11:40] Pakistan Suudi Arabistan'a asker konuşlandırdı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı sevkiyatı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: Türkiye'nin olası katılımı, ittifakın ilk somut adımı, yalın konuşlandırma.",
+   "alternative_explanation": "Farklar kurumların okur kitlesine göre ilgi açısı seçmesinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye ile birlikte İslam NATO’sunun temeli olan Mekke Ortak Savunma Anlaşmasına",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Paktı'nda sahada ilk somut adım: Pakistan Suudi Arabistan’a asker konuşlandırdı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mekke Anlaşması: Pakistan ordusu Suudi Arabistan'a asker gönderiyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı anlaşma 'Mekke Anlaşması', 'Mekke Paktı', 'İslam NATO’su' gibi farklı adlarla anılıyor; 'İslam NATO’su' kurumsal bir benzetme taşıyor, ancak bunun meşruiyet yargısı içerdiği belirsiz.",
+   "alternative_explanation": "Farklı adlar resmi adın kısaltma ya da çeviri varyantları olabilir; 'İslam NATO’su' basında yaygınlaşmış betimleyici bir ifade olabilir.",
+   "missing_context": [
+    "Anlaşmanın resmi adı ve kullanılan ifadelerin kaynağı netleşmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye, Pakistan ve Suudi Arabistan arasında imzalanan tarihi \"Mekke Ortak Savunma Anlaşması\" kapsamında ilk somut askeri adım atıldı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 11:40] Pakistan Suudi Arabistan'a asker konuşlandırdı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "A Haber kendi sesiyle anlaşmayı 'tarihi' diye niteliyor; Hürriyet ve diğerleri aynı olguyu bu değerlendirme olmadan veriyor.",
+   "alternative_explanation": "'Tarihi' sıfatı resmi açıklamalarda geçen bir ifadeyi yansıtıyor olabilir; lede kesik olduğu için kaynağı görülmüyor.",
+   "missing_context": [
+    "İfadenin bir alıntı olup olmadığı belirsiz."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mekke ittifakının ilk askeri sınavı: Pakistan Suudi Arabistan'a asker gönderiyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "'İlk askeri sınavı' bir metafor, ancak yaygın bir deyimdir ve bir düşman, tedavi ya da savunma rolü atamıyor.",
+   "alternative_explanation": "'Sınav' kalıplaşmış bir gazete deyimidir; olayın anlaşılmasını belirgin bir mantıkla şekillendirmiyor.",
+   "missing_context": []
+  }
+ ]
+}

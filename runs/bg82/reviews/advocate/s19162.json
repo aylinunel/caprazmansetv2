@@ -1,0 +1,197 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar tehdidi büyüten olumsuz bir dil kullanıyor; ancak olumsuz kanıta karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiği ve bunun bir değerlendirmeyi etkilediği metinde belgelenmiyor.",
+   "alternative_explanation": "Kritik bir güvenlik açığı gerçek bir risktir; uyarı dili orantılı bir tepki olabilir.",
+   "missing_context": [
+    "Açığın gerçek istismar düzeyi ve etkilenen sistem sayısı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık çarpıcı bir saldırı senaryosunu öne çıkarıyor; ancak bu çarpıcılığın bir sıklık tahminine ya da karara haksız biçimde bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Açığın teknik etkisini sade dille anlatmak okura bilgi verme amacı taşıyabilir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı alarma geçti! Microsoft sistemlerinde tehlikeli açık",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından Microsoft yazılımındaki kritik güvenlik açığına ilişkin uyarı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı resmi uyarı bir kurumda 'alarma geçti' ve 'tehlikeli açık', bir başkasında 'güvenlik açığına ilişkin uyarı' diye sunuluyor; olgu aynı, çerçeve farklı. Bu farka bağlı bir yargı metinde yer almıyor.",
+   "alternative_explanation": "'Kritik' derecelendirme resmi kaynaktan geliyor; 'alarm' bunun gündelik dile aktarımı olabilir.",
+   "missing_context": [
+    "Okurların farklı başlıklara göre riski farklı değerlendirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanabilirlik ya da yakın örnekler bir risk tahmininin gerekçesi olarak kullanılmıyor.",
+   "alternative_explanation": "Haberler resmi bir uyarıyı aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı, \"Microsoft .NET Framework\" üzerinde çalışan \"ASP.NET\" uygulamalarını etkileyen kritik güvenlik açığına karşı ulusal ölçekte güvenlik taramalarının başlatıldığını bildirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Siber Güvenlik Başkanlığı uzman ve yetkili kaynak olarak anılıyor; ancak statüsünün ilgili kanıtın yerine geçtiği ya da karşıt bir görüşü bastırdığı metinde görülmüyor.",
+   "alternative_explanation": "Teknik bir güvenlik uyarısında yetkili kurumun açıklamasını aktarmak olağan ve gerekçelidir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "zero-risk-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kuruluşlara sistemlerini güncellemeleri yönünde acil uyarı gönderildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlara güncelleme uyarısı yapılıyor; ancak bir riskin sıfırlanmasının, toplam riski daha çok azaltan bir alternatife tercih edildiği metinde gösterilmiyor.",
+   "alternative_explanation": "Güvenlik yaması uygulamak standart ve orantılı bir önlemdir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

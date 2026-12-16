@@ -1,0 +1,243 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağında patlama! Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı patlamanın başlıkları farklı boyutları öne çıkarıyor: biri kurtarmayı, diğeri ölü ve yaralıları.",
+   "alternative_explanation": "Haberler farklı saatlerde ve farklı kaynaklara (bakan, sendika) dayanarak yazılmış olabilir.",
+   "missing_context": [
+    "Kesinleşmiş ölü ve yaralı sayısı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağına patlama: 46 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağında patlama. Güvenli bölgedeki 46 işçi tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Güvenli bölgedeki 46 işçi bir kurumun kendi başlığında 'kurtarıldı', bir başkasında 'tahliye edildi' olarak anlatılıyor; 'kurtarıldı' tehlikeden kurtarmayı çağrıştırıyor.",
+   "alternative_explanation": "Kurum bakanın açıklamasındaki ifadeyi özetlemiş olabilir.",
+   "missing_context": [
+    "46 işçinin patlama sırasında doğrudan tehlikede olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maden ve Petrol İşleri Genel Müdürlüğünce oluşturulan bir heyet görevlendirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın’da HEMA maden ocağında patlama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İnceleme sürüyor; başlıklar şirketi yalnızca yer belirteci olarak anıyor, dilbilgisel olarak fail ya da ihmal yüklemiyor.",
+   "alternative_explanation": "Şirket adının anılması tanımlayıcı bilgidir.",
+   "missing_context": [
+    "İncelemenin bulguları"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "madende bulunan 60 işçiden 14'ü yaralı olarak kurtarılırken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "60 işçiden 14'ü gibi bir pay var; ancak farklı bir karşılaştırma nüfusu belgelenmiyor.",
+   "alternative_explanation": "Pay olayın kendi verisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "cherry-picking",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "en az 1 madenciye ise ulaşılmaya çalışıldığını aktardı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum işçilerin 'tamamı kurtarıldı' sonucunu başlığa taşırken, diğer kurumlar aynı dönemde bir işçinin öldüğünü ve birine ulaşılmaya çalışıldığını aktarıyor.",
+   "alternative_explanation": "'Mahsur kalan' ifadesi yalnızca güvenli bölgedeki 46 işçiyi kapsıyor olabilir; ölüm bilgisi diğer kurumlarca doğrulanmamış.",
+   "missing_context": [
+    "İlgili kurumun ledesi",
+    "Ölüm bilgisinin resmî teyidi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yer altında mahsur kalan 46 madencimize çok şükür ulaşılmış",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygu yüklü ifade bakanın alıntılanan sözünde; kurumların kendi sesinde değerlendirici sözcük belirgin değil.",
+   "alternative_explanation": "Alıntılanan söz kaynağa aittir, kurumun tekniği sayılmaz.",
+   "missing_context": []
+  }
+ ]
+}

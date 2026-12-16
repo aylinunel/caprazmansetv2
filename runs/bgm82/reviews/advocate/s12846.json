@@ -1,0 +1,212 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde şiddetli deprem! Yaralılar var",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 03:57] Peru'da 6,7 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumun kendi sesindeki 'şiddetli' sıfatı depremi büyüklük verisinin ötesinde bir değerlendirmeyle sunuyor; başka kurum aynı olguyu bu sözcük olmadan veriyor.",
+   "alternative_explanation": "6,7 büyüklüğündeki bir deprem için 'şiddetli' nitelemesi olgusal olarak savunulabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 07:16] Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 08:13] Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 21:47] Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı depremi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kayıp olmaması, başkentteki panik, yaralı sayısı.",
+   "alternative_explanation": "Yaralı bilgisi sonradan açıklandığı için akşam haberleri farklı bir bilgiyle başlık atmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer kurumlar, konunun tekrarlayan ya da yapısal bir sorun olarak ele alındığını gösteren bir bilgi vermiyor.",
+   "alternative_explanation": "Haber tek bir depremi aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkent Lima'da panik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'nun Junin bölgesinde 6,7 büyüklüğündeki deprem Lima'da da hissedildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkentten de hissedildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Depremin başkentteki etkisi bir kurumun kendi sesinde 'panik', diğerlerinde 'hissedildi' olarak veriliyor; 'panik' korku ve kargaşa çağrışımı taşıyor, 'hissedildi' nötr.",
+   "alternative_explanation": "'Panik' sözcüğü kurumun eriştiği görgü tanığı ya da görüntü bilgisine dayanıyor olabilir.",
+   "missing_context": [
+    "Lima'daki tepkilere dair kaynak"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'nun Junin bölgesinde 6,7 büyüklüğünde deprem meydana geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay tanımlanabilir; ancak hiçbir kurum onu daha geniş bir eğilim ya da süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Son dakika deprem haberleri genellikle bağlam içermez.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun kendi ifadesinde iki seçenekli bir kurgu yok.",
+   "alternative_explanation": "Haberler bir depremi aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

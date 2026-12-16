@@ -1,0 +1,227 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "A Haber ve TGRT serbest bırakılmayı Cumhurbaşkanı'nın talimatına ve Dışişleri Bakanı'nın girişimine bağlıyor; ancak bu statünün bir iddianın değerlendirilmesinde belirleyici ağırlık aldığı ya da karşıt bir kanıtın göz ardı edildiği metinde gösterilmiyor.",
+   "alternative_explanation": "Resmi makamların diplomatik girişimleri gerçekten sonuç vermiş olabilir; aktarım resmi açıklamalara dayanıyor olabilir.",
+   "missing_context": [
+    "Serbest bırakılma kararının Gürcistan tarafındaki gerekçesi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "polisin tribünlerdeki saldırısının ardından",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaşanan tribün olaylarının ardından",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "TGRT taraftarları 'vatandaşlarımız' diyerek grup üyeliğini açıkça kuruyor; Sol olayı polisin saldırısı, Yeni Şafak tribün olayları olarak veriyor. Ancak suçlamanın grup üyeliğine göre farklılaştığını gösteren açık bir standart farkı metinde yok.",
+   "alternative_explanation": "'Vatandaşlarımız' ifadesi Türk basınında yurt dışındaki Türkler için kullanılan yerleşik bir kalıp olabilir.",
+   "missing_context": [
+    "Olayların bağımsız anlatımı",
+    "Gürcistan makamlarının açıklaması"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı serbest bırakılma A Haber'de Erdoğan'ın talimatı, Sol'da taraftarların maruz kaldığı saldırı, NTV'de yalın olgu üzerinden sunuluyor; ancak sunum farkının bir yargıya bağlandığı metinde yok.",
+   "alternative_explanation": "Farklı açılar, kurumların farklı kaynaklara dayanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol başlığında Filistin bayrağı ve saldırıyı öne çıkarıyor, NTV yalnızca serbest bırakılmayı veriyor; çarpıcı ayrıntının bir yargıya bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "Bayrak ve saldırı, olayın arka planındaki olgusal bilgiler olabilir.",
+   "missing_context": [
+    "Vurgunun bir yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "self-serving-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "polisin tribünlerdeki saldırısının ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar olumlu sonucu (serbest bırakılma) Türk yetkililerine, olumsuz olayı (gözaltı) Gürcistan polisine bağlıyor; ancak bu atıflar farklı kurumlardan geliyor ve aktörün kendi sonuçlarını eşleştirilmiş biçimde yorumladığı bir ifade metinde yok.",
+   "alternative_explanation": "Atıflar resmi açıklamaların aktarımı olabilir; olumsuz olayın dış etkenlerden kaynaklanması olgusal olarak doğru olabilir.",
+   "missing_context": [
+    "Türk yetkililerinin kendi açıklamaları",
+    "Gözaltıların gerekçesi"
+   ]
+  }
+ ]
+}

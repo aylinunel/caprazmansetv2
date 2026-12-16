@@ -1,0 +1,190 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 01:48] BDDK'nın zirvesinde görev değişimi! Yeni başkan Yusuf Kenan Bağır oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizi üzerine istifa etmek zorunda kalan Şahap Kavcıoğlu'nun yerine BDDK Başkanı olarak Yusuf Kenan Bağır atandı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 08:39] BDDK'nın yeni başkanı Yusuf Kenan Bağır oldu! Şimşek'in açıklamasından sonra atama kararı geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "DW Türkçe Kavcıoğlu'nun fon krizi üzerine istifa etmek zorunda kaldığını, Milli Gazete atamanın Şimşek'in açıklamasından sonra geldiğini yazıyor; bir ilişki ileri sürülüyor ama bu ilişkinin yanıltıcı olduğunu gösteren karşılaştırmalı kanıt yok.",
+   "alternative_explanation": "Soruşturma izni, istifa ve yeni atama arasında gerçek ve belgelenmiş bir süreç bağı bulunması olası.",
+   "missing_context": [
+    "Kavcıoğlu'nun istifa gerekçesine dair kendi açıklaması yok.",
+    "Şimşek'in açıklamasının içeriği verilmemiş."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Recep Tayyip Erdoğan’ın imzasıyla yayımlanan atama kararlarına göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar resmi kurumlara atıf yapıyor; ancak bir iddianın yalnızca otoritenin statüsü nedeniyle kabul edildiğini ve karşı kanıtın göz ardı edildiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Resmi bir açıklamayı kaynağıyla aktarmak olağan ve uygun bir habercilik pratiğidir; ilgili yetkili kurumun açıklaması doğal birincil kaynaktır.",
+   "missing_context": [
+    "Resmi açıklamaya karşı çıkan bir kanıtın varlığı ve nasıl ele alındığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan'la da yakın olduğu iddia edildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün Bağır'ın Bilal Erdoğan'la yakın olduğu iddiasını aktarıyor; çarpıcı bir ayrıntı, ancak 'iddia edildi' kaydıyla veriliyor ve bir yargıya dayanak yapılmıyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan'ın imzasıyla Resmi Gazete'de yayımlanan atama kararıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Recep Tayyip Erdoğan'ın imzasıyla Resmi Gazete'de yayımlanan karara göre",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların siyasi yerleşimleri bağlamda veriliyor; ancak hiçbir metin bir yargıyı açıkça grup üyeliğine bağlayıp tutarsız ölçüt uyguladığını göstermiyor.",
+   "alternative_explanation": "Kurumlar arasındaki ton farkı yayın çizgisi, kaynak seçimi ya da ajans metni kullanımıyla açıklanabilir; grup kayırmacılığı başlıktan çıkarılamaz.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda aynı kurumların nasıl haber yaptığına dair veri yok.",
+    "Bağlamdaki yerleşim puanları tek başına bir kayırmacılık kanıtı değil."
+   ]
+  }
+ ]
+}

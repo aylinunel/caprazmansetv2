@@ -1,0 +1,234 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 09:44] 'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 02:55] Cafer Mahiroğlu soruşturması sürüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 09:46] Halk TV'ye yönelik soruşturma: Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ifadeye çağırma olgusu kurumlarca farklı adlarla sunuluyor: kimi soruşturmayı iş insanının adıyla, kimi Halk TV'nin adıyla, biri 'Halk TV’yi Fonlama Operasyonu' adıyla veriyor. Olgu eşdeğer, sunum farklı; ancak metin bu farkın bir yargıya ya da tercihe yol açtığını göstermiyor.",
+   "alternative_explanation": "Başlık farkları kurumların kendi haber akışına, ajans metnine ya da okurun tanıdığı ada göre kısaltma tercihinden kaynaklanabilir; bu bir okur yargısının çerçeveye bağlı değiştiğini göstermez.",
+   "missing_context": [
+    "Farklı başlıkları okuyanların soruşturmayı farklı değerlendirdiğini gösteren okur verisi",
+    "'Fonlama Operasyonu' adının savcılık belgelerinde geçip geçmediği"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 09:55] 2 ünlü spiker Ebru Baki ve Gözde Şeker ifadeye çağrıldı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 09:59] Halk TV soruşturması derinleşiyor! 2 spiker ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar spikerlerin ünlülüğünü ve sayısını öne çıkarıyor; ancak metin bu çarpıcı ayrıntının bir sıklık ya da risk yargısına dönüştüğünü açıkça göstermiyor.",
+   "alternative_explanation": "Tanınmış kişilerin adını başlığa taşımak, haber değeri yüksek ayrıntıyı öne çıkaran olağan bir editoryal pratik olabilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir sonuca ya da karara bağlandığını gösteren ifade",
+    "Az çarpıcı bilgilerin (ör. 'bilgi sahibi' sıfatı) nasıl tartıldığına dair karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturmasında flaş gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Flaş gelişme' gibi duygu yüklü ifade bulunuyor; fakat metinde bir duygunun belirli bir risk ya da fayda tahminine bağlandığı yok.",
+   "alternative_explanation": "Ünlem ve 'flaş' sözcüğü son dakika haberciliğinin kalıplaşmış dilidir; bir değerlendirme hatası göstermez.",
+   "missing_context": [
+    "Duygu ile risk/fayda yargısı arasında açık bağ kuran bir ifade",
+    "Duygunun ilgili kanıtın yerini aldığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından Cafer Mahiroğlu hakkında “rüşvet”, “ihaleye fesat karıştırma”",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "'bilgi sahibi' sıfatıyla savcılığa ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin savcılığı soruşturmayı yürüten yetkili kaynak olarak tanımlıyor ve suçlamaları onun adıyla aktarıyor; ancak bu statünün bir iddiayı değerlendirmede belirleyici ağırlık aldığı ya da karşı kanıtın görmezden gelindiği gösterilmiyor.",
+   "alternative_explanation": "Soruşturma haberlerinde suçlama başlıklarını savcılığa atfetmek kaynak gösterme gereğidir; yetkiye körü körüne uyma anlamına gelmez.",
+   "missing_context": [
+    "Savcılık açıklamasına karşı bir savunma ya da itirazın aktarılıp aktarılmadığı",
+    "Statünün liyakatin yerine geçtiğini gösteren açık bir gerekçe"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "Olayı vermeyen etkin kurumlar: ahaber, cnnturk, trthaber, yenisafak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam kurumların yerleşimlerini ve olayı vermeyenleri listeliyor; ancak metin, grup üyeliğine bağlı farklı bir güvenilirlik, suçlama ya da seçim yargısını açıkça kurmuyor.",
+   "alternative_explanation": "Haberi vermeme kararı gündem yoğunluğu, yayın saati ya da editoryal öncelikle açıklanabilir.",
+   "missing_context": [
+    "Kurumun haber seçimini grup aidiyetine bağlayan açık bir ifade",
+    "Benzer olaylarda aynı kurumların tutarsız standart uyguladığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'bilgi sahibi' sıfatıyla savcılığa ifadeye çağrıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir iddianın kabulü ya da reddi, iletenin kimliğine bağlanmıyor; spikerlerin tanıklık sıfatı aktarılıyor ama bu bir değerlendirmeyi değiştirmiyor.",
+   "alternative_explanation": "Haberler savcılık işlemini aktarıyor; kaynak kimliğine göre bir iddiaya farklı muamele görünmüyor.",
+   "missing_context": [
+    "Aynı iddianın farklı bir kaynaktan geldiğinde farklı karşılandığını gösteren karşılaştırma"
+   ]
+  }
+ ]
+}

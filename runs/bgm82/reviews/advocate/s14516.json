@@ -1,0 +1,290 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 11:00] Danıştay, İmamoğlu’nun diplomasının iptali kararını onadı! İşte gerekçesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı onama kararını veren kurumlar başlıkta farklı boyutları öne çıkarıyor: dosyanın Anayasa Mahkemesine taşınacağı, kararın UYAP'a yüklendiği, sürecin bittiği ya da kararın gerekçesi.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı tamamlayıcı bilgilere ulaşmış olabilir.",
+   "missing_context": [
+    "Kurumların habere eriştiği bilgi kaynakları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bu karar İmamoğlu için cumhurbaşkanlığı adaylığı yolunun kapanması anlamına geliyor.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 08:53] Danıştay temyiz başvurusunu reddetti: Ekrem İmamoğlu'nun diplomasının iptali kesinleşti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum ledede kararın adaylık yolunu kapatacağı yönünde bir sonuç öngörüsü veriyor; ancak başlıkların ana cümlesi olayın kendisini (kararın kesinleşmesini) bildiriyor.",
+   "alternative_explanation": "Sonuç değerlendirmesi ledede bağlam olarak yer alıyor ve başlığın yerini almıyor.",
+   "missing_context": [
+    "Adaylık koşullarına ilişkin hukuki değerlendirme metinde yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Danıştay, tutuklu İstanbul Büyükşehir Belediye Başkanı Ekrem İmamoğlu'nun lisans diplomasının iptaline ilişkin mahkeme kararını oy birliği ile onadı.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Büyükşehir Belediye (İBB) Başkanlığı görevinden uzaklaştırılan tutuklu Ekrem İmamoğlu’nun",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Danıştay, İBB Başkanı Ekrem İmamoğlu’nun lisans diplomasının",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi bir kurumda 'tutuklu İstanbul Büyükşehir Belediye Başkanı', başka bir kurumda 'görevinden uzaklaştırılan tutuklu', bir diğerinde 'İBB Başkanı' olarak anılıyor; unvanın verilip verilmemesi kişinin görev meşruiyetine dair bir değerlendirme taşıyor.",
+   "alternative_explanation": "Farklı unvanlar, görevden uzaklaştırma ile seçilmiş unvan arasındaki hukuki durumun farklı yönlerini olgusal olarak yansıtıyor olabilir.",
+   "missing_context": [
+    "Kurumların unvan kullanım politikaları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 10:36] İmamoğlu'nun diplomasının iptali kesinleşti! Danıştay son sözü söyledi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 11:18] Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun diplomasıyla ilgili yargı süreci netleşti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı onama kararı bir kurumda 'son noktayı koydu', birinde 'son sözü söyledi', birinde 'netleşti', diğerinde 'onadı' sözcükleriyle anlatılıyor; ilk ikisi kesin bitiş çağrışımı taşırken metinde dosyanın Anayasa Mahkemesine taşınacağı da bildiriliyor.",
+   "alternative_explanation": "'Son söz' ifadesi idari yargı içindeki kesinleşmeyi anlatan yaygın bir deyim olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Anayasa Mahkemesi başvurusunun kararın kesinliğine etkisi metinde açıklanmıyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Danıştay 8. Dairesi, tutuklanmasının ardından İstanbul Büyükşehir Belediye (İBB) Başkanlığı görevinden uzaklaştırılan Ekrem İmamoğlu'nun",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Böylece diploma iptaline ilişkin idari yargı süreci tamamlandı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kararı İmamoğlu'nun tutuklanması ve görevden uzaklaştırılması dizisine, bazıları idari yargı sürecinin tamamlanmasına yerleştiriyor.",
+   "alternative_explanation": "Arka plan bilgisi okurun kararı anlaması için olağan bir eklemedir.",
+   "missing_context": [
+    "Seçilen bağlamın neden tercih edildiği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "temyiz başvurusunu reddetmesiyle karar kesinleşmiş oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Metindeki nedensellik ifadesi temyizin reddiyle kararın kesinleşmesi arasındaki hukuki sonucu anlatıyor; bu bağ yalnızca birliktelik ya da sıraya dayanmıyor, bir mahkeme kararına dayanıyor.",
+   "alternative_explanation": "Temyizin reddi hukuken kararı kesinleştirir.",
+   "missing_context": [
+    "Kurumun kendi sesiyle kurduğu başka bir nedensellik iddiası metinde yok."
+   ]
+  }
+ ]
+}

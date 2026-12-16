@@ -1,0 +1,258 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ulusal çapta alarm verildi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kritik güvenlik açığına karşı ulusal ölçekte güvenlik taramalarının başlatıldığını bildirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "\"NemesIIS\" adı verilen ve CVE-2026-142748 koduyla tanımlanan zafiyetin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar kendi seslerinde 'dev tehlike alarmı' ve 'ulusal çapta alarm verildi' ifadelerini kullanıyor; metindeki kaynak ise bir güvenlik açığı uyarısı ve tarama başlatıldığını bildiriyor. Başlıktaki tehdit dili kaynağın bildirdiği ölçeğin ötesine geçiyor ve bazı başlıklar hiçbir ölçek vermiyor.",
+   "alternative_explanation": "Kaynak açığı 'kritik' olarak derecelendirmiş; 'alarm' bu derecenin gündelik karşılığı olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Açığın istismar edildiğine dair kanıt ve etkilenen sistem sayısı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı! Siber Güvenlik Başkanlığı'ndan bakın ne uyarı geldi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından Microsoft yazılımındaki kritik güvenlik açığına ilişkin uyarı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum 'dev tehlike alarmı' ve 'bakın ne uyarı geldi' gibi değerlendirici ve heyecan yaratan sözcükler kullanıyor; başka bir kurum aynı olguyu bunlar olmadan veriyor.",
+   "alternative_explanation": "Tıklama odaklı başlık dili kurumun genel üslubu olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı alarma geçti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı, Microsoft yazılımındaki güvenlik açığına karşı uyardı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft sistemlerinde tehlikeli açık",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı resmi işlem bir kurumun kendi sesinde 'alarma geçti', bir başkasında 'uyardı' olarak; açık ise 'tehlikeli açık' ya da 'güvenlik açığı' olarak adlandırılıyor. 'Alarm' ve 'tehlikeli' acil tehdit yan anlamı taşıyor.",
+   "alternative_explanation": "'Kritik' resmi derecelendirmesi 'tehlikeli' sözcüğüyle karşılanmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı uyarıyı bir başlık saldırganın ne yapabileceğiyle (zarar), bir başkası devletin başlattığı taramayla (önlem), bir diğeri açığın kendisiyle öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar okurlarının teknik düzeyine göre farklı açıklama düzeyleri seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansürcü Siber Güvenlik Başkanlığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanlığı Siber Güvenlik Başkanlığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum bir yayında kendi sesinde 'Sansürcü' sıfatıyla, diğerlerinde resmi adıyla anılıyor; 'Sansürcü' kimliklemenin ötesinde olumsuz bir değerlendirme taşıyor.",
+   "alternative_explanation": "Sıfat, kurumun önceki erişim engeli kararlarına yönelik bir göndermedir; bu haberde yine de değerlendirici bir etikettir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sesinde yalnızca iki seçenek sunan bir ifade kullanmıyor.",
+   "alternative_explanation": "Haberler bir güvenlik uyarısını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

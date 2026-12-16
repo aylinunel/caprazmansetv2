@@ -1,0 +1,213 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 21:21] Beşiktaş - Hapoel Beer-Sheva maçında tribünler karıştı! Bir taraftar yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar tribün olaylarını öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık ifade yok.",
+   "alternative_explanation": "Maçın durmasına yol açan olaylar haber değeri taşıyan gerçek gelişmelerdir.",
+   "missing_context": [
+    "Bir değerlendirme ya da karar metinde yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı maç sonucu bir kurumda takımın Filistin'e desteğiyle birlikte, diğerinde yalnızca skorla sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa dayandırıldığı açıkça kurulmuyor.",
+   "alternative_explanation": "Farklı sunuş, maç sırasında yaşanan gelişmelerin habere eklenmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Okur tepkisi ya da bir karar sürecine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "UEFA Avrupa Ligi'ndeki temsilcimiz Beşiktaş, 5. hafta mücadelesinde yarın (perşembe) Gürcistan'da İsrail ekibi Hapoel Beer Sheva'yı konuk edecek.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Beşiktaş'ı 'temsilcimiz', rakibi 'İsrail ekibi' olarak anıyor; bir diğeri Beşiktaş'ı siyasi bir tutumla olumlu niteliyor. Grup ayrımı görünür, ancak bir değerlendirmenin grup üyeliği nedeniyle haksız biçimde değiştiği açıkça gösterilmiyor.",
+   "alternative_explanation": "'Temsilcimiz' Türk spor basınında yerleşik bir ifadedir; rakibin ülkesinin belirtilmesi olgusal bir bilgidir.",
+   "missing_context": [
+    "Aynı kurumların benzer olayları farklı takımlar için nasıl verdiğine dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlıkta takımın siyasi bir tutumu ile sportif galibiyeti yan yana olumlu nitelemeler olarak veriliyor; ancak birinin diğerine dair bir yargıyı açıkça etkilediği kurulmuyor.",
+   "alternative_explanation": "Başlık maç günü yaşanan iki ayrı gelişmeyi birlikte özetliyor olabilir.",
+   "missing_context": [
+    "Başlıktaki iki niteleme arasında bir çıkarım bağı metinde yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe bağlı ödül ve sonrasında gönüllü katılımın azaldığına dair bilgi yok.",
+   "alternative_explanation": "Haberler bir futbol maçını aktarıyor.",
+   "missing_context": [
+    "Ödül ve davranış verisi yok."
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde sıralı bir dizinin hatırlanması ya da seçilmesine ilişkin bir ifade yok.",
+   "alternative_explanation": "Haberler maç öncesi ve sonrası bilgileri veriyor.",
+   "missing_context": [
+    "Sıralı bir liste ve hatırlama verisi yok."
+   ]
+  }
+ ]
+}

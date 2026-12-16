@@ -1,0 +1,216 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit başlığı olumsuz duygu yüklü sözcükler kullanıyor, ancak metin bu duyguyu belirli bir risk/yarar tahminine veya karara açıkça bağlamıyor.",
+   "alternative_explanation": "Sert dil, yayın organının üslup tercihi ya da fezlekedeki ağır suçlamaların (çocuğun cinsel istismarı gibi) aktarımı olabilir; duygunun kanıtın yerine geçtiğini gösteren bir ifade yok.",
+   "missing_context": [
+    "Haberleri yazan editörlerin karar gerekçelerine dair hiçbir beyan yok.",
+    "Fezlekenin tam içeriği ve suçlamaların dayanağı metinde yer almıyor.",
+    "Aynı olgular sabitken duygu değiştiğinde yargının değiştiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olayı farklı vurgularla (suçlama sayısı, siyasi dönem sorusu) veriyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargıyı açıkça göstermiyor.",
+   "alternative_explanation": "Farklı başlıklar haber değeri seçimi ve karakter sınırı gibi editoryal nedenlerden kaynaklanabilir; çerçeveye bağlı bir karar değişimi belgelenmiyor.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisine dair veri yok.",
+    "Seçeneklerin karar açısından eşdeğer olduğunu belirten bir ifade yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz nitelendirme var; fakat olumlu ve karşılaştırılabilir kanıta kıyasla olumsuz kanıta orantısız ağırlık verildiğini belgeleyen bir ifade yok.",
+   "alternative_explanation": "Haberin konusu doğası gereği suçlamalardır; olumsuz içerik olayın kendisini yansıtır, orantısız ağırlıklandırma göstermez.",
+   "missing_context": [
+    "Sarıgül lehine karşılaştırılabilir bilgilerin olup olmadığı bilinmiyor.",
+    "Akit'in yalnızca başlığı var, gövde metni yok."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Bir bir ayyuka çıkmıştı' ifadesi önceden var olan bir kanıya işaret edebilir, ancak açıkça belirtilmiş bir hipotez ve buna göre asimetrik kanıt işlemi metinde yok.",
+   "alternative_explanation": "İfade daha önce kamuoyuna yansımış iddiaların özeti olabilir; karşıt kanıtın reddedildiğine dair bir işaret yok.",
+   "missing_context": [
+    "Kurumun önceki haberleri ve iddialara yaklaşımı bilinmiyor.",
+    "Savunma tarafının açıklamaları metinde yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bağımsız Erzincan Milletvekili Mustafa Sarıgül",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin Sarıgül'ün bağımsız milletvekili olduğunu belirtiyor, ama bir grup üyeliğine bağlı farklı güvenilirlik ya da suçlama atfını açıkça kurmuyor.",
+   "alternative_explanation": "Kurumların siyasi yerleşimleri bağlamda var; ancak başlık farklılıkları grup kimliğinden değil editoryal tercihten kaynaklanabilir.",
+   "missing_context": [
+    "Benzer fezlekelerin farklı siyasi kimlikteki vekiller için nasıl verildiğine dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar suçlama sayısını veya ağır nitelendirmeleri öne çıkarıyor; ancak bu çarpıcı ayrıntının bir yargıya haksız biçimde etki ettiği metinde açıkça görülmüyor.",
+   "alternative_explanation": "Suçlama sayısı ve türü haberin özsel unsurudur; öne çıkarılması haber değeri kararı olabilir.",
+   "missing_context": [
+    "Okurun ya da kurumun yargısını gösteren bir ifade yok.",
+    "Karşılaştırmalı ağırlıklandırma verisi yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Kavakçı'yı ilmi yönüyle olumlu niteliyor; ancak bu olumlu izlenimin ayrı bir alandaki olumlu yargıya bağlandığı metinde görülmüyor.",
+   "alternative_explanation": "Ölüm haberlerinde kişinin mesleki emeğini anmak olağan bir anma dilidir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhurbaşkanı yüksek statülü bir kişi olarak öne çıkarılıyor; ancak statüsünün bir iddia ya da karara belirleyici ağırlık olarak verildiği metinde görülmüyor.",
+   "alternative_explanation": "Cumhurbaşkanının cenazeye katılması olgusal olarak haber değeri taşır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı Hakk'a yürüdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm haberi farklı kurumlarda dini bir deyimle, nötr bir fiille ya da Cumhurbaşkanının katılımı öne alınarak sunuluyor; olgu aynı, çerçeve farklı. Bu farka bağlı bir yargı metinde yer almıyor.",
+   "alternative_explanation": "Sözcük seçimleri kurumların okur kitlesine uygun yerleşik üslup farkları olabilir.",
+   "missing_context": [
+    "Okurların farklı sunumlara göre olayı nasıl değerlendirdiği"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Üzüntü dili var; ancak belirtilen bir duygunun bir risk ya da fayda tahminine bağlandığı metinde yok.",
+   "alternative_explanation": "Taziye haberlerinde duygusal dil olağandır.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin grup üyeliğini açıkça kurup bir yargı farkını bu üyeliğe bağlamıyor.",
+   "alternative_explanation": "Haberler bir ölüm ve cenaze törenini aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

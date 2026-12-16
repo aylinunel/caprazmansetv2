@@ -1,0 +1,230 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fonda 'hesap sorma' masalı tümden bitti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kaya'nın tahliyesiyle birlikte AKP'nin \"fon soygununun üzerine gidiyoruz\" adlı sahte masalı da tümden sona",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kaya'nın avukatı, sağlık gerekçesiyle müvekkilinin tahliyesine ilişkin itirazda bulunmuştu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum önceden var olan bir kanaati (\"sahte masal\") açıkça belirtip tek bir tahliye kararından kapsamlı bir sonuç çıkarıyor; başka bir kurumun aktardığı sağlık gerekçesi bu girişte görünmüyor, ancak karşıt kanıtın kasıtlı biçimde dışlandığı metinde açıkça gösterilmiyor.",
+   "alternative_explanation": "Görüş içeren bir haber-yorum dili kullanılmış olabilir; kesik giriş metninin devamında karşıt bilgiler ele alınıyor olabilir.",
+   "missing_context": [
+    "Haberin tam metni",
+    "Tahliye kararının gerekçesi"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 13:18] Son dakika... Fatma Betül Sayan Kaya 'ev hapsi' şartıyla tahliye edildi: Sadece 19 gün tutuklu kaldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 13:20] Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi: Yurt dışına çıkışı yasak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tahliye kararı bir başlıkta kısa tutukluluk süresiyle, diğerinde getirilen kısıtlamayla çerçeveleniyor; bu farkın bir yargıya bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Kurumlar kararın farklı ama gerçek yönlerini seçmiş olabilir.",
+   "missing_context": [
+    "Çerçeve farkına dayanan bir yargı ya da tercih"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski AKP Genel Başkan Yardımcısı Fatma Betül Sayan Kaya'nın, 'ev hapsi' şeklinde adli kontrol tedbirleri uygulanarak tahliye edilmesine karar verildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 13:28] 19 gün yeterli görüldü: Fatma Betül Sayan Kaya serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir tahliye kararını ve kişinin parti üyeliğini açıkça belirtiyor; bazı başlıklar sürenin kısalığını vurguluyor, ancak kararın grup üyeliğine bağlandığı ya da benzer davalara farklı davranıldığı açıkça gösterilmiyor.",
+   "alternative_explanation": "Tahliye kararı sağlık gerekçesi ya da hukuki ölçütlere dayanıyor olabilir.",
+   "missing_context": [
+    "Benzer konumdaki diğer şüphelilere uygulanan tedbirler",
+    "Tahliye kararının gerekçesi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 10:53] Fonda 'hesap sorma' masalı tümden bitti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum tek bir tahliyeden soruşturmanın bütünü hakkında olumsuz bir sonuç çıkarıyor; olumlu ve olumsuz kanıtın karşılaştırmalı ağırlığı metinde belgelenmiyor.",
+   "alternative_explanation": "Eleştirel değerlendirme bir yorum tercihi olabilir; olumsuz dil tek başına yeterli değil.",
+   "missing_context": [
+    "Soruşturmanın diğer gelişmelerinin nasıl ele alındığı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 13:21] Cezaevinde bayılmıştı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum cezaevinde bayılma ayrıntısını başlığın başına taşıyor; bu ayrıntının tahliye kararına ya da bir yargıya açıkça bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Sağlık durumu tahliye itirazının gerekçesiyle ilgili gerçek bir bilgi olabilir.",
+   "missing_context": [
+    "Bayılma olayının tahliye kararıyla ilişkisi"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyon, ödül ve ödül sonrası davranış değişikliğine ilişkin bilgi yok.",
+   "alternative_explanation": "Haberler bir tahliye kararını aktarıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

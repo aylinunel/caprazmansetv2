@@ -1,0 +1,141 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz, Yeni Partiden istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı istifayı farklı sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da yargı içermiyor.",
+   "alternative_explanation": "Başlık farkları yayın üslubu, tıklama hedefi veya editoryal yaklaşımdan kaynaklanabilir; bu bir okurun ya da karar vericinin çerçeveye dayalı akıl yürütmesi değildir.",
+   "missing_context": [
+    "Eşdeğer sunumlar karşısında bir tercih değişikliğini gösteren karşılaştırmalı veri yok.",
+    "Okur tepkisine ilişkin bilgi yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de gece yarısı depremi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı ifade bir başlıkta yer alıyor; ancak bu çarpıcılığın bir yargıya veya seçime gerekçe yapıldığı metinde görünmüyor.",
+   "alternative_explanation": "Gece saatinde yapılan istifa duyurusu haber değeri taşıyan gerçek bir ayrıntıdır; vurgulanması orantısız ağırlık verildiğini kanıtlamaz.",
+   "missing_context": [
+    "Belirgin ve belirgin olmayan bilgiler arasında ağırlıklandırmayı karşılaştıran bir anlatım yok."
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Deniz Yavuzyılmaz’ın istifa metni neden berbat",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir köşe yazısı istifa metnini olumsuz değerlendiriyor; ancak değerlendirmenin mesajı verenin kimliğine dayandırıldığı açıkça görünmüyor.",
+   "alternative_explanation": "Yazar metni içeriği, dili veya siyasi zamanlaması üzerinden eleştiriyor olabilir; bu, kaynağa göre değil içeriğe göre bir değerlendirme olabilir.",
+   "missing_context": [
+    "Köşe yazısının gerekçeleri metinde yok.",
+    "Aynı iddianın farklı bir kişiden geldiğinde nasıl değerlendirildiğine dair karşılaştırma yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar istifayı olumsuz ve dramatik bir dille veriyor; ancak olumsuz bilginin eşdeğer olumlu bilgiye göre orantısız ağırlıklandırıldığı belgelenmiyor.",
+   "alternative_explanation": "Bir genel başkan yardımcısının istifası, parti için doğası gereği olumsuz bir gelişme olarak haber değeri taşır; bu orantılı bir haberciliktir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgi ve onun ele alınışı metinde yok."
+   ]
+  }
+ ]
+}

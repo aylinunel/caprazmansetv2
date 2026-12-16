@@ -1,0 +1,265 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 07:58] Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti: Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm haberinde kurumlar farklı boyutları öne çıkarıyor: kimi TBMM Başkanlığını, kimi CHP Genel Başkanlığını, kimi bir partiden gelen taziyeyi, kimi kişinin yaşam öyküsünü başlığa taşıyor.",
+   "alternative_explanation": "Kişinin birden çok önemli görevi olduğundan unvan seçimi haber pratiğine göre değişebilir.",
+   "missing_context": [
+    "Kurumların unvan seçimindeki yerleşik kuralları bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hikmet Çetin vefat etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hikmet Çetin hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hikmet Çetin yaşamını yitirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm 'vefat etti', 'hayatını kaybetti' ve 'yaşamını yitirdi' sözcükleriyle veriliyor.",
+   "alternative_explanation": "Bu ifadeler büyük ölçüde eş anlamlıdır ve daha çok üslup farkı taşır; yan anlam farkı belirgin değildir.",
+   "missing_context": [
+    "Sözcüklerin bu bağlamda farklı bir yan anlam taşıdığını gösteren bir işaret yok."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin duayen isimlerinden",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'nin 5'inci genel başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi kurumlarda farklı unvanlarla anılıyor; bir kurum kendi sesiyle 'Türk siyasetinin duayen isimlerinden' nitelemesini kullanıyor.",
+   "alternative_explanation": "Ölüm haberlerinde merhumu onurlandıran sıfatlar yaygın bir anma kalıbıdır ve meşruiyet yargısı taşımayabilir.",
+   "missing_context": [
+    "Bu nitelemenin kurumun kendi sesi mi yoksa bir açıklamadan mı alındığı tam belli değil."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin acı günü: Hikmet Çetin hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türk siyasetinin acı kaybı: Eski TBMM Başkanı Hikmet Çetin vefat etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 17:30] Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar ölümü kendi seslerinde 'acı gün' ve 'acı kayıp' sözcükleriyle veriyor; başka kurumlar aynı olguyu bu sözcükler olmadan aktarıyor.",
+   "alternative_explanation": "Ölüm haberlerinde taziye dili yerleşik bir gelenektir; bir ölümü aktarmak kendi başına yüklü dil değildir.",
+   "missing_context": [
+    "Kurumların benzer ölüm haberlerinde aynı dili kullanıp kullanmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "NATO'nun Afganistan'daki ilk kıdemli sivil temsilcisi olarak görev yapmıştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar ölüm haberini kişinin siyasi kariyeri içine yerleştiriyor.",
+   "alternative_explanation": "Bu bir biyografik arka plandır; bir eğilim, dizi ya da kurumsal süreç bağlamı sayılıp sayılmayacağı belirsizdir.",
+   "missing_context": [
+    "Haberi daha geniş bir eğilim ya da süreçle ilişkilendiren bir ifade yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "tedavi gördüğü hastanede 89 yaşında yaşamını yitirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler ölümü aktarıyor; bir olayı başka bir olaya bağlayan açık bir nedensellik ifadesi yok.",
+   "alternative_explanation": "Haberler olguyu yalın biçimde aktarıyor.",
+   "missing_context": [
+    "Ölüm nedenine ilişkin bilgi metinde yok."
+   ]
+  }
+ ]
+}

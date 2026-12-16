@@ -71,6 +71,10 @@ jobs:
           PY
           fi
           cp -r state/. prev/
+          # AI reviews are run offline (runs/bg82, runs/bgm82) and committed here; a committed copy replaces the carried-forward one.
+          for f in biasguard.json biasguard-media.json; do
+            if [ -f "data/reference/$f" ]; then cp "data/reference/$f" state/; fi
+          done
           ls -la state
       - name: Restore the day store
         uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0

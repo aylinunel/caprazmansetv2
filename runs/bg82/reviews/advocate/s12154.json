@@ -1,0 +1,145 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Başsavcılık, istifa eden BDDK Başkanı Şahap Kavcıoğlu dahil 5 isim hakkında soruşturma izni istedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu için soruşturma izni istendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı soruşturma izni talebi bir kurumda 'fon vurgunu' çerçevesiyle, başka bir kurumda yalın biçimde veriliyor.",
+   "alternative_explanation": "'Fon vurgunu' kurumun daha önce kullandığı dosya adı olabilir; bir yargının bu sunuma dayandığı gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum çarpıcı bir alıntıyı ve 'Türkiye'yi sarsan' nitelemesini öne çıkarıyor.",
+   "alternative_explanation": "Alıntının haberde yer alması olayın bir parçası olabilir; bir yargıyı haksız biçimde yönlendirdiği gösterilmiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargıya ya da seçime gerekçe yapıldığını gösteren açık ifade yok.",
+    "Öne çıkan ve çıkmayan bilgilerin nasıl tartıldığını karşılaştıran bir kayıt yok."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum, akılda kalıcı bir ifadeyi savcılığın adımıyla zaman sırası içinde ilişkilendiriyor; bunun bir çıkarıma dayanak yapılıp yapılmadığı belirsiz.",
+   "alternative_explanation": "'Ardından' ifadesi yalnızca kronolojiyi aktarıyor olabilir; akılda kalıcılığın olasılık tahminine dönüştüğü gösterilmiyor.",
+   "missing_context": [
+    "Savcılığın talebinin gerekçesi metinde yok.",
+    "Kurumun bu ilişkilendirmeyi neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında kritik gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler olumsuz bir hukuki gelişmeyi aktarıyor; olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız tartıldığı gösterilmiyor.",
+   "alternative_explanation": "Soruşturma izni talebi olumsuz bir olgudur; aktarılması orantılıdır.",
+   "missing_context": [
+    "Olumsuz ve olumlu bilginin tartılışını karşılaştıran bir kayıt yok."
+   ]
+  }
+ ]
+}

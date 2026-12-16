@@ -1,0 +1,229 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:17] Gazeteciler Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı mahkeme kararı Sondakika'da hapis cezası, Evrensel'de tahliye, Bianet'te paylaşılan fotoğraf üzerinden sunuluyor; ancak bu sunum farkının bir yargıya bağlandığı metinde yok.",
+   "alternative_explanation": "Karar birden çok unsur (tahliye, beraat, ceza) içerdiğinden kurumlar farklı unsurları seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:17] Gazeteciler Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim 18 yıla kadar istenen cezayı başlığın başına koyarak çarpıcı bir rakamı öne çıkarıyor; Evrensel yalnızca tahliyeyi veriyor. Bu rakamın bir yargıya bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "İstenen ceza davanın ciddiyetini gösteren olgusal bir arka plan bilgisidir.",
+   "missing_context": [
+    "Rakamın bir yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mahkeme, Şaban Sevinç'e 1 yıl 3 ay hapis cezası vererek tahliyesine hükmederken",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Savcı Balcı’ya beraat, Sevinç’e ceza istedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde istenen 18 yıla kadar hapis ve savcının mütalaası gibi önceki değerler ile mahkemenin sonraki kararı birlikte yer alıyor; ancak kararın bu değerlere dayandırıldığı açıkça kurulmuyor.",
+   "alternative_explanation": "Mahkeme kararı, delillere ve savunmalara dayanıyor olabilir; önceki değerler yalnızca arka plan bilgisidir.",
+   "missing_context": [
+    "Gerekçeli karar",
+    "Mütalaa ile karar arasındaki ilişkiye dair bilgi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında adı geçen Osman Arıkan Nacar ile AKP sözcüsü Ömer Çelik'in aynı etkinlikte çekilmiş fotoğrafını paylaşan gazeteciler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gazetecilerin ve bir AKP sözcüsünün adı geçiyor; ancak grup üyeliğine bağlı bir güvenilirlik ya da muamele farkı metinde açıkça kurulmuyor.",
+   "alternative_explanation": "İsimler olayın olgusal arka planını aktarmak için anılıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalara uygulanan standartlar"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açıkça belirtilmiş bir ön inanç ve buna göre kanıtların asimetrik ele alınması yok.",
+   "alternative_explanation": "Haberler bir mahkeme kararını aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde ödül, gönüllü etkinlik ya da ödül sonrası değişime dair bilgi yok.",
+   "alternative_explanation": "Haber bir mahkeme kararını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

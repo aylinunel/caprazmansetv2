@@ -1,0 +1,271 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 14:26] \"Onlar TV\"ye erişim engeli getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Diken ve Sol kendi seslerinde \"sansür\", \"tam gaz\", \"yeni halka\" gibi değerlendirici sözcükler kullanıyor; Habertürk aynı olguyu bu sözcükler olmadan \"erişim engeli getirildi\" diye veriyor.",
+   "alternative_explanation": "Diken ve Sol'un satırları köşe yazısı ya da yorum niteliğinde olabilir; \"sansür\" bazı okurlarca erişim engelinin olgusal tanımı sayılabilir.",
+   "missing_context": [
+    "Haberlerin haber mi yorum mu olarak yayımlandığı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "muhalefetin sözcülüğünü yapan Onlar TV'nin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununu haberleştiren Onlar TV’ye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "YouTube ve X üzerinden yayın yapan Onlar TV",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kanal Takvim'de \"muhalefetin sözcülüğünü yapan\", Karar'da \"Fon vurgununu haberleştiren\", Habertürk'te \"YouTube ve X üzerinden yayın yapan\" diye anılıyor; ilk iki etiket tanımlamanın ötesinde ters yönlü değerlendirme taşıyor.",
+   "alternative_explanation": "\"Fon vurgununu haberleştiren\" ifadesi kanalın bilinen yayınını olgusal olarak anıyor olabilir; etiketler kurumun okur kitlesine kanalı tanıtma biçimi de olabilir.",
+   "missing_context": [
+    "Kanalın kendini nasıl tanımladığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Onlar TV hesaplarına erişim engeli — Onlar TV'nin Youtube ve X hesapları",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı mahkeme kararı Diken'de \"sansür\", NTV'de \"erişim engeli\" sözcüğüyle anlatılıyor; \"sansür\" olumsuz değerlendirme çağrışımı taşırken \"erişim engeli\" teknik-hukuki bir terim.",
+   "alternative_explanation": "Diken başlıkta \"erişim engeli kararı\" terimini de kullanıyor; \"sansür\" ek bir yorum katmanı olarak okunabilir ve haber yerine yorum çerçevesine ait olabilir.",
+   "missing_context": [
+    "Kararın hukuki gerekçesinin ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olguda Sol basın özgürlüğü kaybını, Sabah savcılığın yasal işlemini, Karar kanalın haberciliğini öne çıkarıyor; başlıklar kaybedeni ya da işlemi yapanı farklı biçimde ön plana alıyor.",
+   "alternative_explanation": "Farklı vurgu, kurumların haber anındaki farklı bilgilere (savcılık açıklaması ya da kanalın açıklaması) erişmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların hangi açıklamaya dayanarak yazdığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı — Basına dönük sansür uygulamalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Onlar TV hakkında “halkı yanıltıcı bilgiyi alenen yayma” iddiasıyla soruşturma açıldı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sol'un başlık ve girişinde değerlendirici etiket (\"sansür\") ile seriye yerleştirme (\"yeni halka\", \"bir yenisi daha\") birlikte aynı eleştirel yönü kuruyor; Evrensel aynı olguyu bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Seriye yerleştirme ile etiket tek bir editoryal tutumun iki yüzü sayılabilir; iki bağımsız tercih olduğu tartışmalı.",
+   "missing_context": [
+    "Sol'un önceki \"sansür\" haberlerinin serisi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına dönük sansür uygulamalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Sol, tekil erişim engeli olayını basına yönelik uygulamalar dizisinin bir halkası olarak konumluyor.",
+   "alternative_explanation": "Önceki örnekler adlandırılmadığından seri iddiası somut değil; tematik çerçeve yerine yorum olabilir.",
+   "missing_context": [
+    "Serinin önceki örneklerinin hangileri olduğu"
+   ]
+  }
+ ]
+}

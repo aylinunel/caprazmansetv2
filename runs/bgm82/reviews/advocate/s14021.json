@@ -1,0 +1,230 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 21:16] Hazine ve Maliye Bakanlığı 2026 yeniden değerleme oranını yüzde 27,83 olarak açıkladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 00:12] Vergi, harç ve cezalarda zam miktarı şekilleniyor: 2027 yeniden değerleme oranı belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "T24 ve TGRT başlıklarında oranın ilanının yanında vergi, harç ve cezalara gelecek 'zam' öne çıkıyor; ancak olayın kendisi (oranın belli olması) da başlıkta yer aldığından ana cümlenin yalnızca sonucu verdiği koşulu tam karşılanmıyor.",
+   "alternative_explanation": "Oranın pratik anlamı zaten vergi ve harç artışı; sonucu başlığa almak okura yönelik açıklama.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vergi, harç ve cezalara yapılacak artış oranını belirleyen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olgu T24'te 'zam', Türkiye Gazetesi'nde 'artış', Bloomberg HT'de 'yeniden değerleme' sözcüğüyle veriliyor; 'zam' yük ve olumsuzluk çağrışımı taşırken 'yeniden değerleme' teknik ve nötr.",
+   "alternative_explanation": "'Zam' halk dilinde artışın yaygın karşılığı; okura anlaşılır olma kaygısıyla seçilmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milyonlarca vatandaşı ilgilendiren yeniden değerleme oranı belli oldu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı oranı T24 vatandaşa gelecek zamla, Bloomberg HT sayısal oranla, Takvim etkilenen kişi sayısıyla öne çıkarıyor.",
+   "alternative_explanation": "Farklı okur kitlelerine yönelik farklı hizmet vurguları.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 00:27] Resmi Gazete'de yayımlandı! 2026 yılı yeniden değerleme oranı yüzde 27,83 oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklarda 'skandal', 'müjde', 'şok' gibi değerlendirici sözcükler yok; ünlemler yayın duyurusunu vurguluyor.",
+   "alternative_explanation": "Haberler bir idari kararı aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TÜİK verileri doğrultusunda hesaplanan bu oran, 2026'ya ait son geçici vergi döneminde de geçerli olacak.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tebliğde, Vergi Usul Kanunu uyarınca yeniden değerleme oranının",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber ve Posta oranı TÜİK verisine dayalı hesaplama ve Vergi Usul Kanunu sürecinin içine yerleştiriyor.",
+   "alternative_explanation": "Hesaplama yöntemi okurun oranı anlaması için gerekli kurumsal bağlam.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum iki seçenekli bir 'ya … ya …' kurgusu sunmuyor.",
+   "alternative_explanation": "Haberler bir oranın ilanını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

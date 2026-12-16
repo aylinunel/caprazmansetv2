@@ -1,0 +1,267 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter kazası: 5 asker hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölümler bazı kurumlarda 'şehit oldu', bazılarında 'hayatını kaybetti' sözcükleriyle veriliyor; ilki dini ve ulusal bir onur yan anlamı taşıyor, ikincisi yansız bir ölüm ifadesi.",
+   "alternative_explanation": "Kurumlar yerleşik üslup kılavuzlarını izliyor olabilir; 'şehit' Türkçe resmi dilde görev sırasında ölen askerler için yaygın terimdir.",
+   "missing_context": [
+    "Kurumların üslup kılavuzları metinde yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de helikopter kazası: 5 eve ateş düştü!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Düşen helikopterde 5 kahraman asker şehit oldu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 07:31] Eskişehir'de askeri helikopter düştü, 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'kahraman' ve '5 eve ateş düştü' gibi değerlendirici ve duygusal ifadeler kullanıyor; başka kurumlar aynı olguyu bunlar olmadan aktarıyor.",
+   "alternative_explanation": "Askeri kayıplarda anma dili yerleşik bir habercilik geleneğidir; bir ölümü aktarmak kendi başına yüklü dil değildir.",
+   "missing_context": [
+    "Kurumların benzer haberlerde aynı dili kullanıp kullanmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son dakika! Acı haberi MSB duyurdu: Askeri helikopter düştü! 5 kahraman şehit oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü, beş asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir’de helikopter düştü, 5 şehit",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler bir kurumun kendi başlığında 'kahraman', diğerlerinde 'asker' ya da 'şehit' olarak anılıyor; 'kahraman' tanımlamanın ötesinde bir değerlendirme taşıyor.",
+   "alternative_explanation": "'Kahraman' nitelemesi MSB'nin açıklamasındaki dilden alınmış olabilir.",
+   "missing_context": [
+    "MSB açıklamasının tam metni metinde yok."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de helikopterin düştüğü yer havadan görüntülendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kazanın sebebi henüz açıklanmadı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü! MSB'den açıklama geldi: 5 askerimiz şehit olmuştur",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kazada kurumlar farklı boyutları öne çıkarıyor: kimi kayıpların kişisel görüntülerini, kimi kaza yerini, kimi kazanın nedeninin bilinmediğini, kimi resmi açıklamayı.",
+   "alternative_explanation": "Farklı vurgular haberlerin olayın farklı anlarında yazılmasından kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin yayın saatleri arasındaki gelişmeler tam bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberlerde iki seçeneği tek seçenekmiş gibi sunan bir kurgu yok.",
+   "alternative_explanation": "Haberler bir kazayı aktarıyor.",
+   "missing_context": [
+    "Kurumun kendi sesiyle iki seçenekli bir kurgu kurduğu bir başlık ya da spot yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kazanın sebebi henüz açıklanmadı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar kazayı önceki kazalar, eğilimler ya da kurumsal bir süreç içine yerleştirmiyor; haberler tekil olayı aktarıyor.",
+   "alternative_explanation": "Kazanın ilk saatlerinde geniş bağlam henüz bilinmeyebilir.",
+   "missing_context": [
+    "Önceki askeri helikopter kazalarına dair bilgi metinde yok."
+   ]
+  }
+ ]
+}

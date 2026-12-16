@@ -1,0 +1,252 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 19:50] Bartın'da maden ocağında patlama! Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 19:59] Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 19:53] Bartın'da maden ocağında patlama: 14 işçi yaralandı, bazılarının durumu ağır",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı patlamayı sabah kurtarılanlar, evrensel ölen ve yaralanan işçiler, birgun ağır yaralılar üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Başlıklar farklı saatlerde eldeki farklı bilgileri yansıtıyor olabilir.",
+   "missing_context": [
+    "Ölüm bilgisinin resmi doğrulanma zamanı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 19:53] Bartın'da maden ocağına patlama: 46 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 21:45] Bartın'da maden ocağında patlama. Güvenli bölgedeki 46 işçi tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:20] Bartın'da özel maden ocağında parlama sonucu göçük meydana geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Güvenli bölgedeki 46 işçi için haber7 kendi başlığında \"kurtarıldı\", ntv \"tahliye edildi\" diyor; \"kurtarma\" tehlikeden çekip alma, \"tahliye\" düzenli boşaltma çağrışımı taşıyor. Olay aa'da \"parlama\", diğerlerinde \"patlama\" olarak adlandırılıyor.",
+   "alternative_explanation": "Kurumlar resmi açıklamadaki ifadeyi farklı aktarıyor olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kazanın araştırılması için Maden ve Petrol İşleri Genel Müdürlüğünce oluşturulan bir heyet görevlendirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bartın’da HEMA maden ocağında patlama",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İnceleme başlatılmış; başlıklar şirketin adını ansa da patlamayı öznesiz \"patlama meydana geldi\" yapısıyla veriyor, adı geçen bir aktöre fail rolü yüklemiyor.",
+   "alternative_explanation": "Şirket adı olayın yerini tanımlamak için kullanılıyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Patlama sırasında madende bulunan 60 işçiden 14'ü yaralı olarak kurtarılırken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Pay ve payda belirtiliyor; bağlamda karşılaştırılabilir farklı bir nüfus belgelenmiyor.",
+   "alternative_explanation": "Oran olayın büyüklüğünü anlatmak için verilen basit bir bilgi.",
+   "missing_context": [
+    "Vardiyadaki toplam işçi sayısının resmi kaydı"
+   ]
+  },
+  {
+   "card_id": "cherry-picking",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "1 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sabah başlığı \"tamamı kurtarıldı\" genellemesi yapıyor; metinde başka bir kurum ölüm bildiriyor, ancak bu sınırlayıcı bilgi kart koşulunun istediği bağlam alanında değil, metinde yer alıyor.",
+   "alternative_explanation": "Sabah başlığı ölüm bilgisi henüz doğrulanmadan yayımlanmış olabilir.",
+   "missing_context": [
+    "Başlıkların yayın saatindeki doğrulanmış bilgi",
+    "Bağlamda resmi kayıp sayısı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bartın'da maden ocağında patlama! Yaralılar var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklarda ünlem kullanılıyor ancak skandal, felaket gibi açık değerlendirme sözcükleri kurumların kendi sesinde yer almıyor.",
+   "alternative_explanation": "Ünlem son dakika haberlerinde yaygın bir biçim.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CANLI Soykırımcı Netanyahu dönemi resmen sona erdi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklarda güçlü olumsuz duygu yüklü nitelemeler var; ancak bir duygunun risk ya da fayda tahminine gerekçe yapıldığı görülmüyor.",
+   "alternative_explanation": "Duygu yüklü dil bir yayın çizgisini yansıtabilir; bir risk/fayda yargısına dönüştüğü gösterilmiyor.",
+   "missing_context": [
+    "Duygunun belirli bir karar ya da tahminle ilişkilendirildiği açık ifade yok."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazze'de Filistinlilere yönelik soykırımın baş sorumlularından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar bir grubu mağdur, bir aktörü sorumlu olarak niteliyor; ancak grup üyeliğine göre farklı standart uygulandığını gösteren bir karşılaştırma yok.",
+   "alternative_explanation": "Nitelemeler kurumların dış politika konusundaki yayın çizgisini yansıtabilir.",
+   "missing_context": [
+    "Karşılaştırılabilir durumlarda farklı standart uygulandığını gösteren veri yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de katil Netanyahu dönemi sona erdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi sona erdi — İsrail'de Yashar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı hükümet değişikliği bir kurumda 'katil Netanyahu' nitelemesiyle, başka bir kurumda yalın biçimde veriliyor; olgu aynı, sunum farklı.",
+   "alternative_explanation": "Kurumlar farklı yayın çizgilerini sürdürüyor olabilir; bir yargının bu sunuma göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Sunum farkının bir tercih ya da yargıyı değiştirdiğine dair açık ifade yok.",
+    "Kurumların başlık seçimlerini neye dayandırdığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar görevden ayrılan liderle ilgili olumsuz yönleri öne çıkarıyor; ancak bunun karşılaştırmalı bir ağırlıklandırma olduğu gösterilmiyor.",
+   "alternative_explanation": "Bir iktidarın sona ermesini anlatmak doğası gereği o iktidarın kaybını anlatmaktır.",
+   "missing_context": [
+    "Olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre ağır bastığını gösteren kayıt yok."
+   ]
+  },
+  {
+   "card_id": "benjamin-franklin-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Birleşik Arap Listesi'nin de destek verdiği",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir partinin hükümete destek verdiği aktarılıyor; ancak destek sonrası tutum değişikliğini gösteren bir önce/sonra verisi yok.",
+   "alternative_explanation": "Destek oyu siyasi pazarlığın sonucu olabilir; iyilik sonrası beğeni artışıyla ilgisi gösterilmiyor.",
+   "missing_context": [
+    "Destek verenin desteklenene ilişkin önceki ve sonraki değerlendirmesi bilinmiyor."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,236 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 10:04] 2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm Sol'da kendi sesiyle 'katledildi', DHA'da 'vurulduğu' diye veriliyor; sözcükler çağrışımda belirgin biçimde ayrışıyor.",
+   "alternative_explanation": "Sol, milli parkta avlanma yasağı nedeniyle olayı ağır bir ifadeyle nitelemeyi uygun görmüş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaşanan katliam tepki çekmişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 10:04] 2 bozayının vurulduğu Soğuksu Milli Parkı'nın müdürü, görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sol başlığında 'katledildi', spotunda 'katliam' gibi değerlendirici sözcükler kullanıyor; DHA aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Bu sözcükler kamuoyundaki tepkiyi yansıtmak için seçilmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli Park Müdürü görevden alındı, yavruların sağlık durumu açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı görevden almayı Mynet yavruların sağlık durumu, Haberler Bakanlığın işlemi, Sol ise öldürülen anne ve yavru boyutuyla öne çıkarıyor.",
+   "alternative_explanation": "Bakanlık açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "soruşturma süreci tüm yönleriyle devam etmektedir",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıkların çoğu ölümle görevden almayı yan yana koyarak müdürü olayla ilişkilendiriyor, ancak hiçbir başlık müdüre açıkça kusur ya da ihmal yüklemiyor.",
+   "alternative_explanation": "Yan yana koyma, Bakanlık açıklamasının sırasını izliyor olabilir.",
+   "missing_context": [
+    "Müdürün olaydaki sorumluluğuna dair resmi bulgular"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da öldürülen iki bozayıyla ilgili soruşturma sürüyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Milli parklarda avlanmanın ve alana silahla girmenin de yasak olmasına rağmen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel görevden almayı süren soruşturma sürecine, Sol ise milli parklardaki avlanma ve silah yasağı çerçevesine yerleştiriyor.",
+   "alternative_explanation": "Soruşturma ve yasal çerçeve, olayın olgusal bağlamıdır; bu kendi başına kusur değildir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek gibi sunan bir ifade yok.",
+   "alternative_explanation": "Haber bir idari kararı aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

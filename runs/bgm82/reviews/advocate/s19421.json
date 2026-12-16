@@ -1,0 +1,284 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mêrdîn Büyükşehir Belediyesi Eşbaşkanı Ahmet Türk ve Sêrt Belediye Eşbaşkanı Sofya Alağaş görevine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mardin Büyükşehir Belediye Başkanı Ahmet Türk ile Siirt Belediye Başkanı Sofya Alağaş'ın görevlerine iade edildiğini bildirdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yerlerine kayyum atanan seçilmiş Mardin Büyükşehir Belediye Başkanı Ahmet Türk",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler bir kurumda 'Eşbaşkan', diğerlerinde 'Belediye Başkanı', bir başkasında 'DEM'li iki başkan', bir diğerinde 'seçilmiş' başkan olarak anılıyor; 'Eşbaşkan' ve 'seçilmiş' nitelemeleri meşruiyet vurgusu, 'DEM'li' parti kimliği vurgusu taşıyor.",
+   "alternative_explanation": "'Eşbaşkan' partinin kendi yönetim modelindeki unvandır; 'seçilmiş' olgusal bir bilgidir.",
+   "missing_context": [
+    "Kurumların bu unvanları tüm haberlerinde tutarlı kullanıp kullanmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mêrdîn Büyükşehir Belediyesi Eşbaşkanı Ahmet Türk ve Sêrt Belediye Eşbaşkanı Sofya Alağaş görevine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mardin Büyükşehir Belediye Başkanı Ahmet Türk ile Siirt Belediye Başkanı Sofya Alağaş'ın görevlerine iade edildiğini bildirdi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı yerler bir kurumda 'Mêrdîn' ve 'Sêrt', diğerlerinde 'Mardin' ve 'Siirt' olarak yazılıyor; aynı olay bir kurumda 'belediyeye döndü', diğerlerinde 'görevlerine iade edildi' olarak anlatılıyor. Yer adlarındaki fark kimliksel çağrışım taşıyor.",
+   "alternative_explanation": "Kürtçe yer adları kurumun yayın dili ve okur kitlesine yönelik olağan bir yazım tercihi olabilir.",
+   "missing_context": [
+    "Kurumun genel yazım politikası bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! Türk'ten Devlet Bahçeli'ye teşekkür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 04:46] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı iade olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kayyım yönetiminin sona ermesi, Türk'ün Bahçeli'ye teşekkürü, başkanların parti kimliği ya da yalın iade.",
+   "alternative_explanation": "Kurumlar farklı saatlerde farklı tamamlayıcı bilgilere ulaşmış olabilir.",
+   "missing_context": [
+    "Teşekkür açıklamasının yayımlanma saati bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[10haber · 07:50] Ahmet Türk nihayet görevine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 04:46] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi başlığında 'nihayet' sözcüğüyle iadeyi uzun süredir beklenen olumlu bir gelişme olarak sunuyor; aynı olay başka bir kurumda bu sözcük olmadan, aynı olgularla veriliyor.",
+   "alternative_explanation": "'Nihayet' sürecin uzunluğuna dair olgusal bir gözlemi de ifade edebilir.",
+   "missing_context": [
+    "Görevden uzaklaştırma süresine dair bilgi başlıkta yok."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2024 yılında Mardin Büyükşehir Belediye Başkanlığı görevinden alınan Ahmet Türk ile 2025 yılında Siirt Bel",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mardin ve Siirt'te kayyum dönemi sona eriyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakanlık, kararın 5393 sayılı Belediye Kanunu'nun 47'nci maddesi kapsamında yapılan inceleme sonucunda alındığını duyurdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar iadeyi 2024 ve 2025'teki görevden almalarla ve kayyım döneminin sona ermesi sürecine yerleştiriyor.",
+   "alternative_explanation": "Önceki görevden almaların hatırlatılması okurun olayı anlaması için gerekli arka plan bilgisidir.",
+   "missing_context": [
+    "Diğer kayyım atanan belediyelerin durumuna dair bilgi yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakanlık, kararın 5393 sayılı Belediye Kanunu'nun 47'nci maddesi kapsamında yapılan inceleme sonucunda alındığını duyurdu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metindeki tek nedensellik ifadesi Bakanlığa atfediliyor; kurumun kendi sesiyle yalnızca birliktelik ya da sıraya dayanan bir nedensellik iddiası yok.",
+   "alternative_explanation": "Kararın gerekçesi resmi açıklamadan aktarılıyor.",
+   "missing_context": [
+    "Teşekkür ile karar arasında kurumun kurduğu bir neden-sonuç bağı metinde yok."
+   ]
+  }
+ ]
+}

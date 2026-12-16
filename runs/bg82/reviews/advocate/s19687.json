@@ -1,0 +1,199 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıl önce 14 yaşında öldürülen Çağla Tuğaltay soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler adı verilen tek bir mağdurun dosyasına odaklanıyor, ancak metinde bir kaynak tahsisi kararı veya grup karşılaştırması yer almıyor.",
+   "alternative_explanation": "Belirli bir cinayet soruşturmasının haberinde mağdurun adı haberin doğal öznesidir.",
+   "missing_context": [
+    "Soruşturma kaynaklarının başka faili meçhul dosyalarla karşılaştırmalı tahsisi",
+    "Karar vericinin önceliklendirme gerekçesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 yaşındaki Çağla Tuğaltay'ın evinde boğazı kesilerek öldürülmesine",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:18] Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim aynı tutuklama haberinde cinayetin çarpıcı ayrıntısını ('boğazı kesilerek') öne çıkarıyor; T24 gibi kurumlar yalnızca tutuklama sayısını veriyor.",
+   "alternative_explanation": "Ayrıntı, olayın bilinen arka planını aktarmak için verilmiş olabilir; metin bunun bir yargıyı veya sıklık tahminini etkilediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntıya dayanan bir çıkarım veya yargı",
+    "Okur ya da editör tercihlerinin bu ayrıntıyla değiştiğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin konuştuğu Çağla Tuğaltay cinayetinde son dakika tutuklama kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar ilgi ve duygu uyandıran ifadeler kullanıyor, ancak metin bir duyguyu belirli bir karar veya risk tahminine bağlamıyor.",
+   "alternative_explanation": "Kamuoyunun ilgisini çeken bir dosyada duygusal ilgiye atıf olağan bir başlık tercihi olabilir.",
+   "missing_context": [
+    "Duygunun bir karar veya tahmine etkisini gösteren ifade",
+    "Olgular sabitken değişen yargıyı gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 19:55] 20 yıllık sır perdesinde yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 20:32] Çağla Tuğaltay cinayetinde 2 tutuklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı iki tutuklama olgusu A Haber'de 'sır perdesi' çerçevesiyle, TRT Haber'de yalın biçimde sunuluyor.",
+   "alternative_explanation": "Kurumların başlık üslubu farklı olabilir; metin sunum farkının bir yargı veya tercihi belirlediğini göstermiyor.",
+   "missing_context": [
+    "Sunum farkına dayanan açık bir tercih ya da öneri",
+    "Okur tepkisine dair karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı, Çağla Tuğaltay cinayetine ilişkin yürütülen soruşturma kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Akın Gürlek sanal medya hesabından paylaşmıştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler gelişmeleri Başsavcılık ve Adalet Bakanı gibi resmî makamlara dayandırıyor.",
+   "alternative_explanation": "Soruşturma bilgisinin yetkili makamdan aktarılması olağan ve gerekçeli bir kaynak tercihidir.",
+   "missing_context": [
+    "Resmî açıklamanın çelişen kanıta rağmen belirleyici kabul edildiğine dair bilgi",
+    "Bağımsız kaynaklardan doğrulama"
+   ]
+  }
+ ]
+}

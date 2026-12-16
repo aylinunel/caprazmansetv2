@@ -1,0 +1,188 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kararlar \"serbest\" veya \"adli kontrol\" gibi farklı sözcüklerle veriliyor; metin bu sunum farkına bağlanan bir tercih içermiyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik uyuşturucu operasyonunda 1 tutuklama: Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik soruşturmada Ceylan Kaya tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum tutuklanmayan tanınmış isimleri başlığa taşırken diğeri tutuklanan kişiyi öne çıkarıyor; bunun bir yargıya gerekçe yapıldığı açıkça yazılmıyor.",
+   "alternative_explanation": "Tanınmış isimler okur ilgisi nedeniyle başlığa alınmış olabilir.",
+   "missing_context": [
+    "Editoryal gerekçe"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutuklama ve gözaltılar aktarılıyor; orantısız olumsuz ağırlık gösterilmiyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sanatçı Özcan Deniz",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişilerin meslekleri anılıyor; olumlu bir izlenimin başka bir yargıya taşındığı yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "35 şüpheli hakkında gözaltı kararı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gözaltı kararı sayısı (35) ilk değer olarak geçiyor; sonraki bir yargının bu değere bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanma kolaylığına dayanan bir tahmin veya genelleme yok.",
+   "alternative_explanation": "Haber başlıkları olayı aktarıyor; metinde bir karar gerekçesi ya da akıl yürütme yer almıyor.",
+   "missing_context": [
+    "Yayın kararlarının gerekçesini gösteren yazışma veya editoryal kayıt",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı tutumu"
+   ]
+  }
+ ]
+}

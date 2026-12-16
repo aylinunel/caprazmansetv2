@@ -1,0 +1,224 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 15:04] Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 16:12] Çorum'da 5,5 büyüklüğünde deprem: Prof. Dr. Okan Tüysüz'den ilk yorum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 15:05] Çorum'da peş peşe depremler",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı depremi ahaber etkilenen alan ve eğitime ara, ntv uzman yorumu, t24 art arda depremler üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar ellerindeki farklı ek bilgileri başlığa taşımış olabilir.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çorum’da 5.5 büyüklüğünde deprem! Ankara dahil çok sayıda il sallandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ankara ve çevre illerden hissedildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olguyu haberler \"sallandı\", cumhuriyet \"hissedildi\" diye veriyor; \"sallandı\" daha şiddetli bir etki çağrıştırıyor.",
+   "alternative_explanation": "\"Sallandı\" deprem haberlerinde gündelik bir ifade olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Hissedilme şiddetine ilişkin AFAD verisi"
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesinde felaket, kâbus gibi tehdit sözcükleri bulunmuyor.",
+   "alternative_explanation": "Haberler büyüklük ve hissedilen illeri olgusal biçimde aktarıyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Başlıkta bir sonuç (eğitime ara) yer alıyor; ancak olay da başlıkta ve sonuç gerçekleşmiş bir karar olarak veriliyor, öngörü değil.",
+   "alternative_explanation": "Eğitime ara somut bir resmi karar.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarsıntı Ankara ve birçok ilde hissedilirken 6 dakika sonra aynı yerde 3.9'luk bir deprem daha oldu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Çorum'da peş peşe depremler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Turkiyegz ve t24 depremi tek bir sarsıntı olarak değil, art arda gelen depremler dizisi içinde veriyor.",
+   "alternative_explanation": "Artçı deprem bilgisi standart deprem haberi ayrıntısı.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki seçeneği tek seçenek olarak sunan bir ifade yok.",
+   "alternative_explanation": "Haberler olgusal deprem bilgisi.",
+   "missing_context": [
+    "Yok"
+   ]
+  }
+ ]
+}

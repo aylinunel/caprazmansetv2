@@ -1,0 +1,210 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği! 957 hakim ve savcı atandı, 9 ilin başsavcısı değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 20:45] Hakim Savcı Atamaları Son Dakika! HSK Görev Yeri Değişen Hakim ve Savcıların İsim Listesi ve Yeni Görev Yerleri",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararnameyi T24 başlığında Yenidoğan Çetesi savcısının yer değişikliğiyle, Takvim kapsam ve başsavcı değişimiyle, Yeni Şafak isim listesiyle öne çıkarıyor; başlıklar aynı olgunun farklı boyutlarını öne alıyor.",
+   "alternative_explanation": "Kurumlar farklı okur ilgilerine göre farklı ayrıntıyı başlığa taşımış olabilir; tümü olgusal olarak doğru ayrıntılar.",
+   "missing_context": [
+    "Kararnamenin tam listesi",
+    "Kurumların haber metinlerinin tamamı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yenidoğan çetesi soruşturmasının savcısı Van’a gönderildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı savcının yer değişikliği sol.org.tr'de 'Van'a gönderildi', T24'te 'görev yeri değişti' sözcükleriyle veriliyor; 'gönderildi' edilgen ve yönlendirilmiş bir taşınma çağrışımı taşırken 'görev yeri değişti' nötr bir idari ifade.",
+   "alternative_explanation": "'Gönderildi' gündelik dilde yer değiştirmeyi anlatan sıradan bir fiil olarak da kullanılabilir; fark üslup farkı olabilir.",
+   "missing_context": [
+    "Atamanın talep üzerine mi re'sen mi yapıldığı",
+    "Kurumların haber metinlerinin tamamı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 19:16] Adli ve idari yargıda 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim başlığında 'kapsamlı' ve ünlem kullanıyor; aynı olgu Memurlar'da bu sözcükler olmadan veriliyor. Ancak 'kapsamlı' 957 atama için betimleyici sayılabilir, değerlendirici yükü sınırlı.",
+   "alternative_explanation": "957 kişilik bir kararname nesnel olarak geniş kapsamlıdır; sözcük olguyu aşmıyor olabilir.",
+   "missing_context": [
+    "Önceki kararnamelerin büyüklüğüyle karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözcükleriyle iki seçenekli bir 'ya … ya …' kurgusu sunmuyor; haberler atama bilgisini aktarıyor.",
+   "alternative_explanation": "Haber bir kararnamenin duyurusu; seçenek tartışması içermiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 19:16] HSK'nin mazeret kararnamesi 957 hakim ve savcının görev yerini değiştirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıkta nedensel bir ifade var (kararname görev yerini değiştirdi), ancak bu bağ yalnızca birliktelik değil, kararnamenin doğrudan hukuki sonucu; diğer tüm kurumlar aynı ilişkiyi aktarıyor.",
+   "alternative_explanation": "Atamaların kararnameyle yapılması tanım gereği nedensel bir ilişkidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek bir vakayı bütün hikâye olarak sunmuyor; konu toplu bir kararname ve başlıklar toplam sayıyı veriyor.",
+   "alternative_explanation": "Kararname haberinin kendisi yapısal bir süreci anlatıyor.",
+   "missing_context": []
+  }
+ ]
+}

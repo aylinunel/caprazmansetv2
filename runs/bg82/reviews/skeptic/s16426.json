@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2 Oscar ödüllü efsane oyuncu Michael Caine hayatını kaybetti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "emekçi sınıflardan yetişen usta oyuncularından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oscar ve 'efsane/usta' nitelemeleri aynı alanda (oyunculuk) kalıyor. Metinde bir alanda olumlu izlenim (başarı, ödül, ün) var; ancak bunun ilgisiz başka bir alandaki olumlu yargıya açıkça taşındığı gösterilmiyor.",
+   "alternative_explanation": "Olumlu nitelemeler aynı alandaki (ör. oyunculuk, spor) olgusal başarıları özetliyor olabilir.",
+   "missing_context": [
+    "Bir alandaki izlenimin ilgisiz başka bir yargıyı belirlediğini gösteren açık bağ",
+    "Alanların karar için ilgisiz olduğuna dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Batman’ın uşağıydı! Michael Caine 93 yaşında öldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Batman'deki Alfred rolü başlıkta öne çıkarılıyor. Metinde dikkat çekici ayrıntılar (ünlem, sayı, çarpıcı ifade) var; fakat bu ayrıntıların bir yargıya ya da seçime gerekçe yapıldığı veya ilgili karşı kanıtın göz ardı edildiği açıkça görülmüyor.",
+   "alternative_explanation": "Çarpıcı ayrıntılar haber değeri taşıyan olgular olarak veya okur ilgisi için başlığa alınmış olabilir; bu tek başına akıl yürütme hatası değildir.",
+   "missing_context": [
+    "Belirgin ve daha az belirgin bilgilerin nasıl ağırlıklandırıldığını karşılaştıran doğrudan bir anlatım",
+    "Vurgulanan ayrıntının bir yargıyı haksız biçimde etkilediğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlü aktör hayranlarını yasa boğdu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya sineması yasta",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yas ifadeleri kullanılıyor; bunlar bir risk/fayda tahminine bağlanmıyor. Metinde duygusal ifadeler var; ancak bir duygunun belirli bir risk/fayda tahminine veya karara açıkça bağlandığı ve kanıtın yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Duygusal sözcükler haber türünün (taziye, spor, siyaset) yerleşik dilinden kaynaklanabilir; duygu tek başına hata kanıtı değildir.",
+   "missing_context": [
+    "Duygunun bir tahmini ya da kararı belirlediğini gösteren açık bağ",
+    "Olgular sabitken tahminin duyguyla değiştiğini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "rosy-retrospection",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sinema tarihine damga vuran yapımlarla hafızalara",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Geçmiş filmler olumlu anılıyor; bugünle karşılaştırma yapılmıyor. Metin oyuncunun geçmiş kariyerini anıyor; ancak geçmişin şimdiden daha iyi olduğuna dair karşılaştırmalı bir iddia ve bunu sınayan çağdaş kayıt bulunmuyor.",
+   "alternative_explanation": "Kariyer özeti ölüm haberinin olağan bileşenidir; olumlu anma tek başına hata değildir.",
+   "missing_context": [
+    "Geçmişin şimdiden daha iyi olduğuna dair açık karşılaştırma",
+    "O döneme ait çağdaş değerlendirmeler"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Michael Caine öldü mü? Oscarlı oyuncu 93 yaşında vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sir Michael Caine'den acı haber",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ölüm 'öldü', 'vefat etti', 'acı haber' gibi farklı ifadelerle veriliyor. Başlıklar aynı olayı farklı vurgu ve sözcüklerle veriyor; ancak metin bu sunumların karar açısından eşdeğer olduğunu açıkça kurmuyor ve hiçbir yargı ya da tercih bu sunum farkına bağlanmıyor.",
+   "alternative_explanation": "Vurgu farkları haberin farklı saatlerde güncellenmesinden, farklı alt gelişmelerin öne çıkarılmasından veya kurumların başlık formatından kaynaklanabilir.",
+   "missing_context": [
+    "Sunumların karar açısından eşdeğer olduğunu açıkça belirten bilgi",
+    "Bir yargının ya da tercihin sunum farkıyla değiştiğini gösteren veri"
+   ]
+  },
+  {
+   "card_id": "nostalgia-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bir Michael Caine filmi açın",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık okuru eski filmleri izlemeye çağırıyor; ancak ücretli bir seçim veya bütçeyle çelişki söz konusu değil. Metinde geçmişi çağrıştıran ögeler (eski filmler, 'Bir Michael Caine filmi açın') var; ancak para ile ilgili bir seçim (harcama, ödeme isteği) tanımlanmıyor.",
+   "alternative_explanation": "Geçmişe gönderme anma yazısının doğal içeriğidir.",
+   "missing_context": [
+    "Para ile ilgili somut bir seçim",
+    "Nostaljinin bu seçimi bütçe veya hedefle çelişecek biçimde etkilediğine dair bağ"
+   ]
+  }
+ ]
+}

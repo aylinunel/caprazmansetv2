@@ -1,0 +1,150 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | İçişleri Bakanlığı duyurdu: Sırbistan'da yakalanan suç örgütü üyesi Özdemir Davran Türkiye'ye iade edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler bilgiyi İçişleri Bakanlığı'na dayandırıyor; bu, iade konusunda yetkili kaynağın olağan kullanımıdır ve statünün karşıt kanıtı bastırdığı gösterilmiyor.",
+   "alternative_explanation": "Yetkili kişinin açıklamasına yer vermek olağan kaynak kullanımıdır; metin bu statünün bir karara haksız biçimde belirleyici ağırlık verdiğini göstermiyor.",
+   "missing_context": [
+    "Karar gerekçesinin yalnızca statüye dayandığını gösteren ifade",
+    "Karşıt kanıtın ya da kaygının ele alınmadan geçildiğine dair bilgi"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan Özdemir Davran Türkiye'ye getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişinin Türkiye'ye getirilmesi bir başlıkta 'suç makinesi', diğerinde adıyla sunuluyor; ancak metin bu farka bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumların farklı başlıkları farklı kaynaklara, yayın saatine ve editoryal önceliğe dayanabilir; metin, eşdeğer seçenekler arasında sunuma dayalı bir tercih ya da karar göstermiyor.",
+   "missing_context": [
+    "Aynı olgunun farklı sunumlarına okurların ya da karar vericilerin farklı tepki verdiğini gösteren karşılaştırmalı veri",
+    "Sunumların karar açısından eşdeğer olduğunu açıkça kuran bilgi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık yakalama emri sayısını öne çıkarıyor; bu ayrıntının bir yargıyı haksız biçimde belirlediğine dair ifade yok.",
+   "alternative_explanation": "Çarpıcı ayrıntının öne çıkarılması haber değeri ve okur ilgisiyle açıklanabilir; metin bu ayrıntının bir yargıyı haksız biçimde belirlediğini göstermiyor.",
+   "missing_context": [
+    "Çarpıcı ayrıntının bir yargı ya da kararı belirlediğine dair açık ifade",
+    "Daha az çarpıcı ama ilgili bilgiyle karşılaştırmalı davranış verisi"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kasten öldürme, yağma, silahla tehdit ve suç örgütü üyeliği gibi çeşitli suçlardan hakkında 17 yakalama emri bulunan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Suçlamalar sıralanıyor; olumlu ve olumsuz kanıtın karşılaştırmalı ağırlıklandırıldığı bir değerlendirme yok.",
+   "alternative_explanation": "Olumsuz ayrıntılara yer vermek olayın niteliğiyle orantılı olabilir; metin olumlu kanıtla karşılaştırmalı bir ağırlıklandırma hatası göstermiyor.",
+   "missing_context": [
+    "Olumsuz ve olumlu kanıtın karşılaştırmalı ağırlıklandırıldığını gösteren veri",
+    "Bu ağırlıklandırmanın bir değerlendirmeyi haksız biçimde etkilediğine dair kanıt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siyonist Binyamin Netanyahu'nun",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "mevcut Başbakan Binyamin Netanyahu dönemini",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'in geçici Başbakanı Binyamin Netanyahu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi TRT Haber'de 'katil', Akit'te 'Siyonist', Mynet'te 'mevcut Başbakan', Cumhuriyet'te 'geçici Başbakan' olarak anılıyor; ilk ikisi kişiye ahlaki ve ideolojik bir yargı yüklerken diğerleri yalnızca makamını tanımlıyor.",
+   "alternative_explanation": "Etiketler kurumların Gazze'deki olaylara ilişkin değerlendirmelerini yansıtıyor; kimlik tanımı olarak değil yorum olarak kullanılıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 23:22] Katil Netanyahu devri sona erdi..",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 23:28] İsrail'de Gadi Eisenkot hükümeti kurdu — İsrail'de muhalefet lideri Gadi Eisenkot, Netanyahu yönetimini sonlandıracak koalisyon hükümetini kurduğunu duyurdu.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber 'Soykırımcı' ve 'katil', Star 'Katil' gibi değerlendirici sözcükler kullanıyor; NTV aynı olguyu bu sözcükler olmadan, aynı ledle veriyor.",
+   "alternative_explanation": "Bu sözcükler kurumların Gazze'deki olaylara ilişkin genel çizgisini yansıtıyor olabilir; hükümet kurulma olgusunu değiştirmiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de muhalefet lideri Gadi Eisenkot, Netanyahu yönetimini sonlandıracak koalisyon hükümetini kurduğunu duyurdu.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni hükümet, parlamentodan güvenoyu aldıktan sonra resmiyet kazanacak.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Olay Eisenkot'un hükümeti kurduğunu duyurması; TRT Haber başlığının ana cümlesi bunun beklenen sonucunu ('Netanyahu dönemi sona eriyor') veriyor, olayın kendisi yalnızca ledde geçiyor. Güvenoyu henüz alınmadığı için sonuç bir öngörü.",
+   "alternative_explanation": "Netanyahu döneminin sonu kamuoyu için olayın en önemli anlamı; okura doğrudan bunu vermek bir bilgilendirme seçimi olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 22:37] Netanyahu dönemi resmen bitti: İsrail'de Eisenkot hükümeti kurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 22:42] İsrail’de Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 12:53] İsrail'de Netanyahu dönemi sona mı eriyor?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gelişme Yeni Şafak'ta 'resmen bitti', Evrensel'de 'sona eriyor', A Haber'de 'sona mı eriyor?' sözcükleriyle veriliyor; ifadeler kesinlik, süreç ve kuşku çağrışımları bakımından ayrışıyor.",
+   "alternative_explanation": "Fark başlıkların yazıldığı saatlerdeki bilgi düzeyinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Soykırımcı İsrail'de",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "katil Netanyahu dönemi sona eriyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 23:28] İsrail'de Gadi Eisenkot hükümeti kurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber başlığında ülkeye yönelik bir etiket ('Soykırımcı'), kişiye yönelik bir etiket ('katil') ve olay yerine sonucu öne alan bir yapı aynı olumsuz yönü gösteriyor; NTV aynı olguları bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Kurumun genel yayın çizgisi bu dili içeriyor olabilir; olgusal içerik diğer kurumlarla aynı.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 22:23] İsrail'de Eisenkot hükümeti kurdu! Sıra şimdi Meclis'te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 00:39] İsrail'de Eisenkot hükümeti kurduğunu açıkladı: Netanyahu'dan ilk yanıt",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 11:17] İsrail'de Netanyahu dönemi sona eriyor: Olası Eisenkot iktidarı bölge için ne anlama geliyor?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gelişmeyi Sondakika meclis sürecine, Cumhuriyet Netanyahu'nun yanıtına, BirGün bölgesel sonuçlara odaklanarak başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar farklı saatlerde gelişmenin farklı aşamalarını haberleştirmiş olabilir.",
+   "missing_context": []
+  }
+ ]
+}

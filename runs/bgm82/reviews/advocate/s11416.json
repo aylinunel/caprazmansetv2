@@ -1,0 +1,208 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 05:56] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olgu 'erişime açıldı' ve 'açıklandı' sözcükleriyle veriliyor; ancak fark yalnızca anlatım düzeyinde, çağrışım farkı yok.",
+   "alternative_explanation": "İki ifade de idari bir işlemi nötr biçimde anlatıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yaklaşık 3 milyon lise mezunu adayın sonuç heyecanı dorukta.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 05:54] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar 'sonuç heyecanı dorukta' gibi duygusal bir ifade kullanıyor; TRT Haber aynı olguyu bu sözcükler olmadan veriyor. Ancak ifade olayı olumlu ya da olumsuz yönde değerlendirmiyor, yalnızca adayların durumunu betimliyor.",
+   "alternative_explanation": "Sınav sonuçlarını bekleyen adayların heyecanı yaygın bir durum betimlemesi; olayı değerlendirme amacı taşımıyor olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 21:57] 2026 KPSS ortaöğretim sonuçları açıklandı mı? KPSS lise puanı kaç yıl geçerli olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 06:49] KPSS Ortaöğretim sonuçları açıklandı! Tıkla, öğren... — İki milyondan fazla aday için sonuç heyecanı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı sonuç duyurusunu Sondakika sorgulama yöntemiyle, Milli Gazete puanın geçerlilik süresiyle, Mynet aday sayısıyla öne çıkarıyor; başlıklar olgunun farklı boyutlarını öne alıyor.",
+   "alternative_explanation": "Kurumlar okurların farklı bilgi ihtiyaçlarına yanıt veriyor; tümü hizmet bilgisi.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ÖSYM'nin sınav takvimine göre lise ve dengi okul mezunlarının katıldığı KPSS ortaöğretim sınavının sonuçları 19 Kasım 2026 Perşembe günü açıklanacak.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Lise mezunu adayların kamuda görev alabilmesi için düzenlenen KPSS ortaöğretim sınavı sonrasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim duyuruyu ÖSYM'nin sınav takvimi içine, NTV ise sınavı kamuya personel alım süreci içine yerleştiriyor; olay kurumsal bir sürecin parçası olarak sunuluyor.",
+   "alternative_explanation": "Bu bağlam okurun sonucu anlaması için gerekli temel bilgi; kurumsal bağlam vermek kusur değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar olayın kendisini (sonuçların açıklanması ya da beklenmesi) veriyor; ana cümlede beklenen bir sonuç öne çıkarılmıyor.",
+   "alternative_explanation": "Hizmet haberi olayın kendisini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde birliktelik ya da sıralamaya dayanan bir nedensellik iddiası yok.",
+   "alternative_explanation": "Haberler bir duyuruyu aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı otopsi raporunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: ölüm nedeni, tiroid kanseri, beyin bulgusu.",
+   "alternative_explanation": "Rapor birden çok bulgu içeriyor; kurumlar farklı bulguları haber değeri yüksek gördükleri için seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MasterChef şampiyonu Eren Kaşıkçı'nın otopsi raporunda çarpıcı detay",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 13:46] Eren Kaşıkçı'nın otopsi raporu ortaya çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sözcü 'çarpıcı detay' diyor, Ensonhaber aynı olguyu nötr veriyor; ancak 'çarpıcı' olayı olumlu ya da olumsuz göstermekten çok merak uyandırma kalıbıdır.",
+   "alternative_explanation": "'Çarpıcı/dikkat çeken' ifadeleri yaygın tıklama kalıplarıdır; değerlendirme yükü sınırlı.",
+   "missing_context": [
+    "Hangi detayın kastedildiği başlıkta belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyninde erime görüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Raporda ayrıca tiroid kanseri ve geçirilmiş beyin damar hastalığına ilişkin bulgular kaydedildi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim beyin bulgusunu kendi sesiyle 'beyninde erime' olarak verirken Karar aynı bulguyu 'geçirilmiş beyin damar hastalığı' olarak aktarıyor; ilki daha ürkütücü bir yan anlam taşıyor.",
+   "alternative_explanation": "Takvim'in ifadesi raporda geçen bir tıbbi terimin halk diline çevirisi olabilir; iki ifadenin tam olarak aynı bulguyu kastedip kastetmediği metinden kesin değil.",
+   "missing_context": [
+    "Raporun özgün tıbbi ifadesi metinde yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaşıkçı’nın ölümünün kalp damar hastalığı sonucu meydana geldiği belirtildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Haberler ölümün kalp damar hastalığı sonucu olduğunu yazıyor; bu bağ birlikte görülmeye değil, Adli Tıp otopsi raporuna dayanıyor.",
+   "alternative_explanation": "Neden iddiası resmi bir otopsi raporuna atfediliyor; eşzamanlılıktan çıkarılmamış.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay (otopsi raporu) belirli; ancak hiçbir kurum onu daha geniş bir eğilim ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Tekil bir kişisel olay olduğu için bağlamsal çerçeve gerekmeyebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki dışlayıcı seçeneğe indirgemiyor.",
+   "alternative_explanation": "Haber bir rapor sonucunu aktarıyor; ikili seçenek kurgusu yok.",
+   "missing_context": []
+  }
+ ]
+}

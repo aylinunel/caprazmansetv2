@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "milyarlarca dolarlık servetine rağmen mütevazı yaşam tarzı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 05:28] 160 milyar dolar serveti vardı: Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar Buffett'ın yatırım başarısını ve servetini öne çıkarıyor; ANKA ayrıca mütevazı yaşam tarzından söz ediyor. Ancak metin yatırım başarısından başka bir alandaki olumlu yargıya açıkça geçiş yapmıyor.",
+   "alternative_explanation": "Ölüm haberlerinde kişinin bilinen özelliklerini sıralamak olağan bir biyografik pratiktir; ayrı alanlardaki bilgiler birbirinden türetilmiyor.",
+   "missing_context": [
+    "İki ayrı alandaki değerlendirmeyi ilişkilendiren bir ifade ya da karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "survivorship-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[10haber · 06:31] Warren Buffet’ı Warren Buffet yapan beş yatırım",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "10haber Buffett'ı başarılı kılan beş yatırımı sıralıyor; bu başarıya göre seçilmiş bir küme. Ancak başlık bunu yalnızca Buffett'ın kariyerini anlatmak için kullanıyor, daha geniş bir yatırımcı kitlesi için olasılık ya da reçete çıkarmıyor.",
+   "alternative_explanation": "Bir kişinin en bilinen yatırımlarını anlatmak biyografik bir seçimdir; genelleme yapılmadıkça hayatta kalan yanlılığı oluşmaz.",
+   "missing_context": [
+    "10haber metninin tam içeriği ve okura genel bir yatırım tavsiyesi verip vermediği bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin insanlarından, \"Omaha kahini\" lakaplı ABD'li kapitalist Warren Buffett, 96 yaşında öldü.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:44] Milyarder yatırımcı Warren Buffett 96 yaşında yaşamını yitirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 06:49] Yatırım dünyasının efsane ismi Warren Buffett hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar duygu yüklü ifadeler içeriyor; ancak metin bir duyguyu belirli bir risk ya da fayda tahminine açıkça bağlamıyor.",
+   "alternative_explanation": "Duygusal ton olayın niteliğinden ya da alıntılanan konuşmacıdan kaynaklanıyor olabilir; duygu tek başına hata kanıtı değildir.",
+   "missing_context": [
+    "Duyguya göre değişen bir tahmin ya da karar gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 10:31] Finans kahini Warren Buffett 96 yaşında öldü: Kola satarak Wall Street'e! Onunla bir yemek için milyonlar ödediler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim 'Onunla bir yemek için milyonlar ödediler' gibi çarpıcı bir ayrıntıyı başlığa taşıyor; ancak bu bir yargıya ya da sıklık tahminine bağlanmıyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir etkinliğe iç motivasyonla katılım, beklenen bir dış ödül ve ödül sonrası katılım düşüşü hakkında hiçbir bilgi içermiyor.",
+   "alternative_explanation": "Haber bir motivasyon süreci değil, bir olayı aktarıyor; kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası katılım ya da istek ölçümü yok."
+   ]
+  }
+ ]
+}

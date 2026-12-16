@@ -1,0 +1,182 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "çirkin saldırı! Başsavcılık harekete geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı paylaşımlar sabah'ta 'çirkin saldırı', karar'da 'faaliyetlerini eleştiren paylaşımlar' olarak sunuluyor; ancak metin bu farka bağlanan bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Kurumlar paylaşımların farklı alt kümelerine ya da savcılık açıklamasının farklı bölümlerine atıf yapıyor olabilir; içerikler metinde gösterilmediği için eşdeğerlik saptanamıyor.",
+   "missing_context": [
+    "Erişim engellenen paylaşımların içeriği.",
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski Adalet Bakanı ve AK Parti Şanlıurfa Milletvekili Bekir Bozdağ'ın",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bozdağ'ın parti üyeliği belirtiliyor; ancak paylaşım yapanların grup üyeliği ve bu üyeliğe bağlanan farklı bir muamele metinde yer almıyor.",
+   "alternative_explanation": "Soruşturma, paylaşımların içeriğine dayalı hukuki suç tanımlarına ('kişinin hatırasına hakaret') dayanıyor olabilir.",
+   "missing_context": [
+    "Paylaşım yapanların kimliği ve benzer durumlarda başka kişiler için yapılan işlemlerle karşılaştırma."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal ifade ('çirkin saldırı') var; ancak bir duygunun belirli bir risk ya da fayda tahminine veya karara bağlandığı metinde gösterilmiyor.",
+   "alternative_explanation": "Duygusal dil bir değerlendirme tonudur; duygunun ilgili kanıtın yerine geçtiğini göstermez.",
+   "missing_context": [
+    "Duygunun bir karar ya da tahmini nasıl etkilediğini gösteren açık ifade veya karşılaştırma."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakırköy Cumhuriyet Başsavcılığı, eski Adalet Bakanı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler savcılık açıklamasını kaynak alıyor; ancak bu statüye belirleyici ağırlık verilip başka bir iddianın değerinin göz ardı edildiği metinde yok.",
+   "alternative_explanation": "Resmi bir işlemin haberinde savcılığı kaynak göstermek olağan ve uygun bir habercilik pratiğidir.",
+   "missing_context": [
+    "Karşı bir görüşün (ör. paylaşım yapanlar ya da hukukçular) dile getirilip getirilmediği."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatı sonrası çirkin saldırı: 69 hesaba erişim engeli",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir olay olumsuz sözcüklerle veriliyor; ancak olumsuz kanıta olumlu kanıta göre orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Olumsuz ifade, karşılaştırılabilir olumlu kanıtın göz ardı edildiğini kanıtlamaz.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin nasıl ağırlıklandırıldığını gösteren veri."
+   ]
+  }
+ ]
+}

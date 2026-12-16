@@ -1,0 +1,149 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıl önce evinde öldürülen 14 yaşındaki Çağla Tuğaltay cinayetine ilişkin soruşturmada 5 kişi gözaltına alındı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin adı belli bir maktul üzerinden bir soruşturma gelişmesini aktarıyor; bir kaynak tahsisi kararı, karar verici ya da daha az tanımlanabilir bir grupla karşılaştırma yok.",
+   "alternative_explanation": "Faili meçhul bir cinayette gözaltı yapılması kendi başına haber değeri taşır; maktulün adının verilmesi olağan haber dilidir.",
+   "missing_context": [
+    "Soruşturmanın yeniden açılma gerekçesi",
+    "Benzer faili meçhul dosyalara ayrılan kaynaklarla karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Sayın Akın Gürlek",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek duyurdu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar gelişmeyi Adalet Bakanının açıklamasına dayandırıyor ve bazıları bakanı başlığa taşıyor; ancak metin bakan statüsünün ilgili gerekçeler yerine geçtiğini ya da karşı kanıtın göz ardı edildiğini göstermiyor.",
+   "alternative_explanation": "Soruşturmaya ilişkin bilginin ilk kaynağı bakanın açıklaması olduğundan ona atıf yapmak olağan kaynak gösterme pratiğidir.",
+   "missing_context": [
+    "Bakan açıklaması dışında savcılık veya bağımsız kaynaklardan doğrulama",
+    "Gözaltı gerekçelerine dair ayrıntı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde gözaltı sayısı 7'ye yükseldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı kurumlar çarpıcı adli sayıları ve maktulün yaşını öne çıkarıyor; metin bu ayrıntıların bir yargıyı haksız biçimde yönlendirdiğini göstermiyor.",
+   "alternative_explanation": "Adli inceleme sayıları soruşturmanın kapsamını anlatan somut bilgi olarak öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde 26 yıl sonra kritik gelişme!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı gelişmeyi farklı vurgularla veriyor; ancak metin eşdeğer seçeneklerin açıkça tanımlanıp sunuma bağlı bir tercih yapıldığını göstermiyor.",
+   "alternative_explanation": "Başlık farklılıkları üslup ve tıklanma kaygısından kaynaklanabilir; bir karar ya da tercih söz konusu değil.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  }
+ ]
+}

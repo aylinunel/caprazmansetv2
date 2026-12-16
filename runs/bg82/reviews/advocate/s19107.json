@@ -1,0 +1,212 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tahmin 300 Bin Dolardı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Müzayede evinin elbise için beklediği fiyat 150 bin ile 300 bin dolar arasındaydı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Metin müzayede öncesi tahmini bir referans değer olarak veriyor ve satış fiyatıyla karşılaştırıyor; ancak satış fiyatı tahminin çok üzerinde, yani yargının bu değere takılı kaldığı yönünde değil, ondan uzaklaştığı yönünde kanıt var.",
+   "alternative_explanation": "Tahmin ile satış fiyatının yan yana verilmesi rekorun büyüklüğünü göstermek için yapılmış bir karşılaştırma.",
+   "missing_context": []
+  },
+  {
+   "card_id": "nostalgia-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'intikam elbisesi' diye hafızalara kazınan siyah elbise, 9 Aralık'ta Sotheby's New York'taki açık artırmada 5,8 milyon dolara alıcı buldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bir televizyon itirafı, sarsılan bir evlilik ve dünya basınının manşetlerine taşınan unutulmaz bir gece",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin geçmişi çağrıştıran bir hatırayı ('hafızalara kazınan', 'unutulmaz bir gece') ve belirli bir parasal tercihi (5,8 milyon dolarlık alım) aynı bağlamda veriyor; ancak alıcının kararını nostaljiye bağlayan ya da bir bütçeyle çelişki gösteren bir ifade yok.",
+   "alternative_explanation": "Yüksek fiyat koleksiyon değeri, tarihsel önem ve rekabetçi müzayede dinamikleriyle açıklanabilir.",
+   "missing_context": [
+    "Alıcının kimliği ve gerekçesi",
+    "Benzer tarihi eşyaların satış fiyatları"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İhanet itirafının simgesiydi! Prenses Diana'nın 'intikam elbisesi' açık artırmada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Elbisenin çarpıcı hikâyesi başlığa taşınıyor; ancak bu çarpıcılığın bir yargıyı haksız biçimde etkilediği metinde açıkça gösterilmiyor.",
+   "alternative_explanation": "Elbisenin hikâyesi onu haber konusu yapan asıl unsurdur.",
+   "missing_context": [
+    "Fiyatın hikâyeyle ilişkisine dair açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde belirli bir duygunun bir risk ya da fayda tahminine bağlandığı bir ifade yok.",
+   "alternative_explanation": "Haberler bir satışı aktarıyor.",
+   "missing_context": [
+    "Alıcının karar gerekçesi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tüm dünyada ikon haline gelen ve talihsiz bir trafik kazası sonucu hayatını kaybeden Prenses Diana'nın \"intikam elbisesi\" 7 milyon 196 bin dolara alıcı buldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Diana'nın 'ikon' statüsü ile elbisenin yüksek fiyatı aynı cümlede veriliyor; ancak ilk izlenimin fiyat yargısına açıkça bağlandığı ya da alanların karar için ilgisiz olduğu gösterilmiyor.",
+   "alternative_explanation": "Sahibinin şöhreti, koleksiyon eşyalarının piyasa değerinde meşru bir etkendir.",
+   "missing_context": [
+    "Benzer tasarımcı elbiselerinin piyasa değeri"
+   ]
+  },
+  {
+   "card_id": "rosy-retrospection",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin geçmiş bir dönemin bugünden daha iyi olduğunu öne süren karşılaştırmalı bir geriye dönük iddia içermiyor.",
+   "alternative_explanation": "Geçmişe yapılan atıflar elbisenin hikâyesini anlatıyor.",
+   "missing_context": []
+  }
+ ]
+}

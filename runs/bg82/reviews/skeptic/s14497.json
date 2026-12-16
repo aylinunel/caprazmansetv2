@@ -1,0 +1,221 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları yayın çizgisi, alan sınırı, haber ajansı metninin yeniden kullanımı ya da farklı ayrıntıların seçilmesiyle açıklanabilir; bir okurun ya da karar vericinin çerçeveden etkilendiği gösterilmiyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yenidoğan çetesi soruşturmasının savcısı Van’a gönderildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol ve t24, Yenidoğan çetesi soruşturmasının savcısının görev yerinin değişmesini öne çıkarıyor; ancak bu ayrıntı bir yargıya ya da sıklık tahminine bağlanmıyor ve karşı kanıt göz ardı edilmiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar arasında dikkat farkı gözleniyor: t24 başsavcılara ve Yenidoğan savcısına yer verirken aa yalnızca toplam sayıyı veriyor. Ancak bu farkın bir sonuca bağlandığı ya da haksız olduğu gösterilmiyor.",
+   "alternative_explanation": "Başlık ve özet uzunluğu, ajans metni kullanımı ve kurumların okur kitlesi farklı ayrıntıların seçilmesini açıklayabilir.",
+   "missing_context": [
+    "Editoryal karar kayıtları ya da tam haber metinleri yok.",
+    "Dikkat farkının bir sonuca bağlandığını gösteren yazışma yok."
+   ]
+  },
+  {
+   "card_id": "leveling-and-sharpening",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 19:29] HSK Güz Kararnamesi açıklandı: 915 Hakim ve savcının görev yerleri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "toplam 957 hâkim ve Cumhuriyet savcısının görev yeri değiştirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akşam başlığı 915 rakamını verirken diğer kurumlar adli yargıda 915 ve idari yargıda 42 olmak üzere toplam 957 diyor; bu bir özetleme farkı. Farkın bir sonucu etkilediği gösterilmiyor ve bir hatırlama süreci söz konusu değil.",
+   "alternative_explanation": "915 rakamı yalnızca adli yargıdaki değişiklikleri karşılıyor; başlık bir alt kümeyi veriyor olabilir ya da bir yazım hatası olabilir.",
+   "missing_context": [
+    "Akşam haberinin tam metni yok.",
+    "915 rakamının bilinçli bir seçim mi yoksa hata mı olduğu bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HSK'den yargıda kapsamlı görev değişikliği!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki olumlu yargıya taşındığını açıkça kuran bir ifade bulunmuyor.",
+   "alternative_explanation": "Kişi ya da kurumların unvan ve görevleriyle anılması tanımlayıcı habercilik pratiğidir; olumlu bir yargının yayıldığını göstermez.",
+   "missing_context": [
+    "İki ayrı alandaki değerlendirmeyi ilişkilendiren bir ifade ya da karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir etkinliğe iç motivasyonla katılım, beklenen bir dış ödül ve ödül sonrası katılım düşüşü hakkında hiçbir bilgi içermiyor.",
+   "alternative_explanation": "Haber bir motivasyon süreci değil, bir olayı aktarıyor; kart bu olaya uygulanamıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası katılım ya da istek ölçümü yok."
+   ]
+  }
+ ]
+}

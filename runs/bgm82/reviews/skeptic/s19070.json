@@ -1,0 +1,213 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Fed kararını Akşam Trump'ın kaybı üzerinden, Habertürk beklentiyle uyum ve artış miktarı üzerinden başlığa taşıyor; başlık kaybedeni öne çıkarıyor.",
+   "alternative_explanation": "Trump'ın açık indirim çağrısı kararın haber değerli bir boyutu; vurgu farkı olgusal bağlamı yansıtıyor olabilir.",
+   "missing_context": [
+    "Akşam'ın haber gövdesinde artış miktarına yer verip vermediği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yılın son ayında sürpriz...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı eylem için farklı sözcükler değil, kararın beklentiye uygunluğu hakkında farklı nitelemeler kullanıyor; bu bir sözcük seçimi farkından çok olgusal değerlendirme farkı.",
+   "alternative_explanation": "\"Artırdı/yükseltti/artırıma gitti\" gibi sözcükler aynı eylemin çağrışım farkı taşımayan eşanlamlıları.",
+   "missing_context": [
+    "\"Sürpriz\" nitelemesinin neye dayandığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD Merkez Bankası Fed, faiz kararını açıkladı! Yılın son ayında sürpriz...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "FED kritik faiz kararını açıkladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ABD Merkez Bankası (Fed) politika faizini 25 baz puan artırarak yüzde 4-4,25 aralığına çıkardı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Haber7 \"sürpriz\", Star \"kritik\" sözcüklerini kendi sesleriyle kullanıyor; TGRT aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "\"Kritik\" ve \"sürpriz\" ekonomi haberlerinde yaygın vurgu kalıpları; \"skandal\", \"rezalet\" düzeyinde değerlendirici yük taşımayabilir.",
+   "missing_context": [
+    "\"Sürpriz\" ifadesinin hangi beklentiye göre kullanıldığı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Böylece Fed, 2026 yılında ikinci kez faiz artırımına gitmiş oldu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Habertürk kararı yıl içindeki artışlar dizisine ve sonraki yıl beklentilerine yerleştiriyor.",
+   "alternative_explanation": "Bu tür arka plan ajans metinlerinde standarttır; TGRT de benzer bilgiyi veriyor, kuruma özgü bir tercih olmayabilir.",
+   "missing_context": [
+    "Arka plan bilgisinin ajans kaynaklı olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesinde yalnızca iki seçeneği tek yol gibi sunan bir ifade bulunmuyor.",
+   "alternative_explanation": "Haberler bir karar beklentisini ve sonucunu aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "enflasyonist baskılar ve ekonomik toparlanma nedeniyle politika faizini 25 baz puan artırarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yeni Şafak \"nedeniyle\" diyerek açık bir nedensel bağ kuruyor; ancak bu gerekçenin kaynağı belirtilmediğinden kanıtın yalnızca zaman sırası mı olduğu yoksa bankanın açıklamasına mı dayandığı belli değil.",
+   "alternative_explanation": "Gerekçe büyük olasılıkla Kanada Merkez Bankası'nın kendi açıklamasından aktarılıyor; bu durumda kurumun kendi nedensellik iddiası değildir.",
+   "missing_context": [
+    "Kanada Merkez Bankası karar metninin gerekçesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de yüksek gerilim! Petrol tankeri mayına çarptı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İran Devrim Muhafızları Ordusu, Hürmüz Boğazının doğusunda bir petrol tankerinin deniz mayınına çarparak patladığını duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "'Yüksek gerilim' gibi ifadeler felaket ya da alarm sözcüğü düzeyinde değil; kaynak ve olay (tankerlerin patlaması) bildiriliyor ve dil olayın ciddiyetiyle orantılı görünüyor.",
+   "alternative_explanation": "Gerçek patlamalar ve yangınlar bildirildiği için gerilim vurgusu olgularla uyumlu.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran Devrim Muhafızları: Hürmüz Boğazı’nda 1 petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı olayda aa İran kaynağını, sol tankerin yasaklı bölgeye girmesini, haberturk yangını başlığa taşıyor; sorumluluk ve sonuç boyutları farklı öne çıkarılıyor.",
+   "alternative_explanation": "Vurgu farkları farklı ajans metinlerinden ve olayın farklı aşamalarından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda iki tanker mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aksam 'gerilim tırmanıyor' diyor; hürriyet aynı olguyu bu ifade olmadan veriyor. Ancak ifadenin değerlendirici mi yoksa betimleyici mi olduğu belirsiz.",
+   "alternative_explanation": "'Gerilim tırmanıyor' uluslararası haberlerde yaygın, büyük ölçüde betimleyici bir kalıp.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Körfez'de gerilim tırmanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "'Gerilim tırmanıyor' bir mecaz; ancak yerleşik bir kalıp ve olaya rol ya da eylem yolu atamıyor.",
+   "alternative_explanation": "Kalıplaşmış ifade yalnızca durumun kötüleştiğini anlatıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yasaklı bölgeye giren bir petrol tankeri daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "izin verilmeyen bölgede ilerleyen bir petrol tankerinin",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sol başlığında kendi sesiyle 'yasaklı bölgeye giren', cnnturk özde 'izin verilmeyen bölgede ilerleyen' diyor.",
+   "alternative_explanation": "İki ifade de İran açıklamasının aktarımı olabilir ve çağrışım farkı küçük; fark üslup düzeyinde kalabilir.",
+   "missing_context": [
+    "İran'ın ilan ettiği yasak bölgenin uluslararası hukuktaki statüsü."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "context",
+     "quote": "İran: Hürmüz Boğazı'nda petrol tankeri mayına çarparak alev aldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya petrol ticaretinin kritik geçiş noktalarından Hürmüz Boğazı çevresinde",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akit olayı dünya petrol ticareti bağlamına, takvim Körfez'deki tırmanan gerilim sürecine yerleştiriyor.",
+   "alternative_explanation": "Bağlam, olayın önemini açıklamak için gerekli; seçilen bağlam okumayı etkileyebilir ama kusur değil.",
+   "missing_context": []
+  }
+ ]
+}

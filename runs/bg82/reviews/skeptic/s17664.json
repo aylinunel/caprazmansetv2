@@ -1,0 +1,137 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İSTANBUL'A KAR GELİYOR!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kar yağışı büyük harf ve ünlemle öne çıkarılıyor; ancak bu çarpıcılığın bir yargıyı haksız biçimde belirlediğini gösteren açık bir bağ yok.",
+   "alternative_explanation": "Okul tatili sorusu okurların yoğun aradığı bir bilgi; dikkat çekici başlık arama trafiğine yönelik olağan bir pratik olabilir.",
+   "missing_context": [
+    "Vurgulanan kar riskinin bir karar ya da tahmini çarpıttığına dair açıklama"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da kar alarmı! Okullar tatil olacak mı?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz hava ihtimali öne çıkarılıyor; ancak olumsuz kanıta olumlu kanıta göre orantısız ağırlık verildiğini belgeleyen bir karşılaştırma yok.",
+   "alternative_explanation": "Resmi uyarılar mevcut olduğundan riskin öne çıkarılması orantılı bir tepki olabilir.",
+   "missing_context": [
+    "Kurumun benzer hava olaylarında tekrarlı bir orantısızlık gösterip göstermediği"
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kentte yarın hayatı olumsuz etkileyecek bir kar yağışı beklenmediğini belirterek okulların tatil edilmeyeceğini",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Valinin \"hayatı olumsuz etkileyecek kar beklenmiyor\" açıklaması bazı haberlerde yer alıyor; ancak bir haberde eksik olması, mevcut bilginin eşitsiz dikkat gördüğünü tek başına kanıtlamaz.",
+   "alternative_explanation": "Haberler farklı saatlerde, kararın açıklanmasından önce ve sonra yayımlanmış; bilgi farkı zamanlamadan kaynaklanabilir.",
+   "missing_context": [
+    "Her haberin yayımlandığı anda valinin kararının açıklanmış olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da kar alarmı! Yarın okullar tatil olacak mı?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı konu \"kar alarmı\" ve nötr soru biçimlerinde sunuluyor; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor ve sunulan bilgiler eşdeğer değil (biri karar öncesi, biri karar sonrası).",
+   "alternative_explanation": "Farklı başlıklar haberin farklı aşamalarını yansıtıyor; çerçeve etkisi için gereken eşdeğerlik kurulmamış.",
+   "missing_context": [
+    "Eşdeğer bilgiyi farklı çerçevelerle alan okurların tepkilerine dair veri"
+   ]
+  }
+ ]
+}

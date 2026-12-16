@@ -1,0 +1,223 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 00:09] Galatasaray-Aston Villa maçı sonrası Emery'den itiraf! 'Durduramadık'",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 22:59] Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 1-0 sonucunu anka kazanan tarafın serisi üzerinden, hurriyet kaybeden teknik direktörün sözleri üzerinden, bbcturkce yalnızca skorla başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar maçtan sonra farklı saatlerde ve farklı ek bilgilerle yayın yapmış olabilir; farklı boyutlar haber değeri farklılığından kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri",
+    "Başlıkların yayın saatine göre güncellenip güncellenmediği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Mağlup etti\", \"geçti\" ve \"yendi\" aynı sonucu anlatıyor; sözcükler çağrışım değil yalnızca üslup bakımından ayrışıyor.",
+   "alternative_explanation": "Spor haberciliğinde bu fiiller eş anlamlı ve yerleşik kullanımlardır.",
+   "missing_context": [
+    "Okur algısına ilişkin karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emery'den itiraf! 'Durduramadık'",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Aston Villa'da tenik direktör Unai Emery konuştu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hurriyet başlığı, teknik direktörün maç sonrası sözünü kendi sesiyle \"itiraf\" olarak niteliyor; lede aynı olguyu \"konuştu\" fiiliyle değerlendirme sözcüğü olmadan veriyor.",
+   "alternative_explanation": "\"İtiraf\" spor basınında maç sonrası açıklamalar için kalıplaşmış bir ifade olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "Emery açıklamasının tam metni",
+    "Başka kurumların aynı açıklamayı nasıl verdiği"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık ve ledelerde iki seçeneği tek seçenek olarak sunan bir ifade bulunmuyor.",
+   "alternative_explanation": "Haberler bilgilendirici maç önü ve maç sonu metinleri.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumluluğu belirsiz bir soruşturma veya kaza söz konusu değil; haberler maç bilgisi ve sonucu.",
+   "alternative_explanation": "Olay bir spor karşılaşması olduğu için sorumluluk ataması gerekmiyor.",
+   "missing_context": [
+    "Yok"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Puanını 9'a yükselten sarı-kırmızılılar, üst üste üçüncü galibiyetini alarak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Anka maçı tek başına değil, puan durumu ve üst üste galibiyet serisi bağlamında veriyor.",
+   "alternative_explanation": "Seri bilgisi standart maç raporu ayrıntısı olabilir.",
+   "missing_context": [
+    "Haberin devamındaki tarihsel karşılaştırma"
+   ]
+  }
+ ]
+}

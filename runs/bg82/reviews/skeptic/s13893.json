@@ -1,0 +1,184 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturmasında yeni gelişme: 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu farklı vurgu ve sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma bağlı bir tercih ya da yargı kaydetmiyor. BirGün 'fon vurgunu' diyor, diğerleri 'fon soruşturması'; buna bağlı bir okur yargısı ya da tercih metinde yok.",
+   "alternative_explanation": "Başlık farkları yayın saati, sonradan güncellenen bilgi, alan kısıtı ve kurumun yazım üslubuyla açıklanabilir; bir karar vericinin çerçeveye göre yargı değiştirdiği gözlenmiyor.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını değiştirdiğini gösteren karşılaştırmalı veri",
+    "Kurumların başlık seçimine ilişkin editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni dalga",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "priming",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin gündeminden düşmeyen fon soruşturmasında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki belirli bir uyarıcıya maruz kalma ile sonraki belirli bir tepki arasında sıralı ve gözlenmiş bir bağ kurulmuyor. Önceki gündeme gönderme var; ancak sonraki belirli bir tepkiye bağlanmıyor.",
+   "alternative_explanation": "Başlıklardaki ifadeler olayın kendisini aktarıyor; okur tepkisine ilişkin bir gözlem içermiyor.",
+   "missing_context": [
+    "Okurların önceki maruziyete bağlı tepkisini gösteren karşılaştırmalı ya da tekrarlı gözlem"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "gözaltına alınan 7 şüpheliden 4'ü tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "adliyeye sevk edilen 6 kişiden 4'ü tutuklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir değer yer alıyor; ancak sonraki bir tahminin bu değere açıkça bağlanıp gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor. Kurumlar 6 ve 7 şüpheli gibi farklı paydalar veriyor; bu, gözaltı ve sevk aşamalarındaki farklı sayılardan kaynaklanıyor, bir çapa yargısı değil.",
+   "alternative_explanation": "Farklı sayılar bilginin zaman içinde güncellenmesinden ya da farklı kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Sonraki tahminin önceki değere dayandırıldığını gösteren açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "4 yeni tutuklama kararı!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ayrıntılar başlıklarda yer alıyor; ancak karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi etkilediğini gösteren bir kayıt yok.",
+   "alternative_explanation": "Olumsuz içerik olayın doğasından (kaza, ceza istemi, yangın vb.) kaynaklanıyor; orantılı bir haber aktarımı olabilir.",
+   "missing_context": [
+    "Aynı kurumların karşılaştırılabilir olumlu gelişmeleri nasıl verdiğine ilişkin veri"
+   ]
+  }
+ ]
+}

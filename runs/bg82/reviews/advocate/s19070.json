@@ -1,0 +1,163 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 00:34] ABD Merkez Bankası Fed, faiz kararını açıkladı! Yılın son ayında sürpriz...",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı Fed kararı haber7'de 'sürpriz' olarak, haberturk'te 'beklentilere paralel' olarak sunuluyor; olgu (25 baz puan artırım) aynı, çerçeve farklı. Ancak metin bu farkın bir yatırım ya da değerlendirme tercihini değiştirdiğini göstermiyor.",
+   "alternative_explanation": "'Sürpriz' ifadesi farklı bir beklenti kümesine (ör. Trump'ın indirim çağrısı) göre yazılmış olabilir.",
+   "missing_context": [
+    "haber7'nin 'sürpriz' derken hangi beklentiyi esas aldığı"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "beklenti anketine katılan ekonomistler, aralık ayında TCMB'nin politika faizini yüzde 36 seviyesinde sabit tutmasını bekliyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "beklentilere paralel bir şekilde politika faizini yüzde 36'da sabit bıraktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin önceden açıklanmış bir referans değeri (ekonomistlerin yüzde 36 beklentisi) veriyor ve tele1 sonucu bu beklentiyle 'paralel' olarak eşleştiriyor. Ancak kurulun kararının bu beklentiye dayandığını ya da gerekçesiz biçimde ona yakın tutulduğunu gösteren bir ifade yok.",
+   "alternative_explanation": "Ekonomistlerin beklentisi ile kararın örtüşmesi, ikisinin de aynı verilerden hareket etmesiyle açıklanabilir.",
+   "missing_context": [
+    "Para Politikası Kurulu'nun karar gerekçesi",
+    "Beklenti anketinin kurulun kararına girdi olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 22:54] FED kritik faiz kararını açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Kritik' gibi vurgular var; ancak metin çarpıcı bir ayrıntının bir yargıya dayanak yapıldığını göstermiyor.",
+   "alternative_explanation": "Faiz kararlarının piyasalar için önemli olması 'kritik' nitelemesini olağan kılar.",
+   "missing_context": [
+    "Çarpıcı ayrıntıyı bir sonuca bağlayan ifade"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Daha önce ABD Başkanı Donald Trump ülkede enflasyon olmadığını, aksine deflasyon yaşandığını savunarak, büyük bir faiz indirimine ihtiyaç olduğunu söylemişti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 23:07] Trump'ın istediği olmadı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin ABD Başkanı'nı faiz konusunda görüş bildiren yüksek statülü bir aktör olarak tanımlıyor; ancak aktarılan karar onun talebinin tersi yönde ve aksam bunu açıkça 'Trump'ın istediği olmadı' diye veriyor. Statüye belirleyici ağırlık verildiği değil, verilmediği görülüyor.",
+   "alternative_explanation": "Fed'in bağımsız kurum olarak kendi verilerine göre karar vermesi otoriteye uyma ile ilgili bir hata göstermez.",
+   "missing_context": []
+  }
+ ]
+}

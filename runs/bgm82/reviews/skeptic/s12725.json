@@ -1,0 +1,220 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Sakarya kazası Akşam'da \"can pazarı\", ANKA'da \"zincirleme kaza\" olarak adlandırılıyor; \"can pazarı\" dehşet ve kaos çağrışımı taşıyor.",
+   "alternative_explanation": "\"Can pazarı\" Türkçede ağır kazalar için sık kullanılan bir deyim; araçlarda sıkışan yaralılar olduğu bilgisi bu betimlemeyi kısmen karşılıyor olabilir.",
+   "missing_context": [
+    "Kaza yerindeki durumun ayrıntıları (sıkışan yaralı sayısı, ağır yaralı olup olmadığı)"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: Yaralılar var",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı olguyu aktarıyor; farklar (yaralı sayısının verilip verilmemesi, araç sayısı) farklı boyutların öne çıkarılmasından çok bilginin hangi anda mevcut olduğundan kaynaklanıyor.",
+   "alternative_explanation": "Gelişen bir kaza haberinde ilk başlıklar sayıyı bilmeden \"yaralılar var\" der; bu vurgu tercihi değildir.",
+   "missing_context": [
+    "Başlıkların yayımlandığı anda yaralı sayısının açıklanıp açıklanmadığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Otoyolda can pazarı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "TEM Otoyolu'nda feci kaza...",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Akşam \"can pazarı\", Cumhuriyet \"feci kaza\" ifadelerini kendi seslerinde kullanıyor; Kısa Dalga aynı Sakarya kazasını bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Kaza haberlerinde \"feci\" ve \"can pazarı\" kalıplaşmış betimlemelerdir; olumsuz bir olayı vermek tek başına yüklü dil sayılmayabilir.",
+   "missing_context": [
+    "Yaralanmaların ağırlık derecesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bağcılar TEM Otoyolu'nda kaza: 18 kişi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar kazaları tekil olaylar olarak veriyor; kendi başlık ya da girişlerinde zaman içindeki sayılara, önceki kazalara ya da bir politika sürecine yer vermiyor.",
+   "alternative_explanation": "Kaza haberlerinin ilk saatlerinde geniş bağlam beklenmez.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TEM Otoyolu'nda zincirleme kaza! Çok sayıda yaralı var, işte ilk görüntüler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesinde yalnızca iki seçeneği tek seçenek gibi sunan bir ifade yok.",
+   "alternative_explanation": "Haberler olgusal kaza bilgisi veriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sağanak nedeniyle kayganlaşan yolda 14 aracın karıştığı zincirleme kazada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tekil kazaları aktarıyor; ancak bağlam ya da diğer kurumlar sorunun yinelenen ya da yapısal olduğunu göstermiyor. Kümede birden fazla kazanın yer alması haber gruplamasından kaynaklanıyor.",
+   "alternative_explanation": "Son dakika kaza haberleri, geniş örüntünün henüz bilinmediği ilk raporlardır.",
+   "missing_context": [
+    "Bu otoyol kesimlerinde kaza sıklığına dair veri"
+   ]
+  }
+ ]
+}

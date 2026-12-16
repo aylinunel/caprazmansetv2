@@ -1,0 +1,230 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde gözaltı sayısı 7'ye yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıl sonra Çağla Tuğaltay cinayetinde operasyon: 5 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı gelişmesini ahaber adli inceleme sayıları, mynet açıklamayı yapan bakan, sol ise operasyon ve gözaltı sayısı üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Kurumlar ellerindeki bilginin farklı yönlerini haber değeri yüksek buldukları için öne çıkarmış olabilir.",
+   "missing_context": [
+    "Bakan açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıllık sır cinayette şok gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "o karanlık cinayette yeni bir perde açılıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti soruşturması kapsamında 5 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Posta \"şok gelişme\", cnnturk \"karanlık cinayet\" ve \"yeni bir perde\" gibi değerlendirme içeren ifadeler kullanıyor; aa aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Bu ifadeler magazin/son dakika üslubunun kalıplaşmış parçaları olabilir ve olgu bilgisini değiştirmiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "26 yıl önce katledilen 14 yaşındaki Çağla Tuğaltay katliamına ilişkin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıl önce evinde öldürülen 14 yaşındaki Çağla Tuğaltay cinayetine ilişkin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Henüz 14 yaşındayken kendi evinde hayattan koparılan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm için yeniyasam kendi sesiyle \"katledilen/katliam\", sol \"öldürülen\", cnnturk \"hayattan koparılan\" diyor; \"katliam\" ve \"hayattan koparılan\" daha yoğun duygusal çağrışım taşıyor.",
+   "alternative_explanation": "Tek kişinin öldürülmesi için \"katliam\" kullanımı yerel üslup tercihi olabilir; olgu aynı kalıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurumun kendi ifadesinde iki seçeneği tek seçenek olarak sunan bir yapı yok.",
+   "alternative_explanation": "Haber bir soruşturma gelişmesini aktarıyor; seçenek sunumu içermiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti dosyası 26 yıl sonra yeniden açıldı: Beş gözaltı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye’nin yıllardır aydınlatılmasını beklediği faili meçhul dosyalardan biri olan Çağla Tuğaltay cinayetiyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "10haber girişi olayı \"faili meçhul dosyalardan biri\" diyerek daha geniş bir dizi içine yerleştiriyor.",
+   "alternative_explanation": "Bu ifade arka plan bilgisi vermek için kısa bir bağlam cümlesi olabilir; ayrıntılı bir eğilim analizi sunulmuyor.",
+   "missing_context": [
+    "Diğer faili meçhul dosyalara dair rakam veya örnek"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dosyadaki delillerin yeniden değerlendirilmesi, kapsamlı kriminal",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi yok; delillerin yeniden değerlendirilmesine dair anlatım bakan açıklamasına dayanıyor ve kesik.",
+   "alternative_explanation": "Soruşturma adımlarının sıralanması nedensellik iddiası değil, süreç anlatımıdır.",
+   "missing_context": [
+    "Bakan açıklamasının devamı"
+   ]
+  }
+ ]
+}

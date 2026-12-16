@@ -1,0 +1,175 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Fon\" soruşturmasında dev operasyon: 21 şirkete TMSF kayyım atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete TMSF kayyumu atandı, Ballı çiftinin malına el konuldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kayyum kararı bir kurumda 'dev operasyon', bir başkasında yalnızca 'kayyum atandı', bir diğerinde kişilerin mallarına el konulmasıyla birlikte sunuluyor; olgu aynı, çerçeve farklı. Bu farka bağlı bir yargı metinde yer almıyor.",
+   "alternative_explanation": "Kurumlar kararın kapsamını kısa başlıkta farklı biçimlerde özetlemiş olabilir.",
+   "missing_context": [
+    "Okurların farklı sunumlara göre soruşturmayı nasıl değerlendirdiği"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında ismi geçen Ali Emre Ballı, ekim ayına aracında başından vurulmuş halde bulunmuştu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Ballı'nın çarpıcı ölüm ayrıntısını kayyum haberine ekliyor; ancak bu ayrıntının bir yargıya ya da karara gerekçe yapıldığı metinde görülmüyor.",
+   "alternative_explanation": "Ayrıntı, kişinin kim olduğunu okura hatırlatmak için verilmiş olabilir.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında dört şirkete daha kayyım atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki 21 şirket sayısı sonraki haberler için bir referans noktası oluşturuyor; ancak sonraki bir tahminin bu değere haksız biçimde bağlandığı görülmüyor.",
+   "alternative_explanation": "'Daha' ifadesi olayların sırasını olgusal olarak bildiriyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon krizinin patlamasından sonra 6 Ekim'de Çekmeköy'de aracının içinde ölü bulunan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum Ballı'nın ölümünü fon kriziyle aynı cümlede zaman sırasıyla veriyor; ancak iki olay arasında açık bir ilişki ileri sürülmüyor, yalnızca yan yana getirme var.",
+   "alternative_explanation": "Zaman bilgisi kişinin kim olduğunu tanıtmak için verilmiş olabilir.",
+   "missing_context": [
+    "Ballı'nın ölümüne ilişkin soruşturmanın sonucu"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini belgelemiyor.",
+   "alternative_explanation": "Haberler adli bir kararı aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

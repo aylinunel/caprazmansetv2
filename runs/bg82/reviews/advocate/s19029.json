@@ -1,0 +1,176 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ’ın vefatı sonrası çirkin saldırı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları hakkında soruşturma başlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı paylaşımlar bir kurumda 'çirkin saldırı', bir başkasında 'faaliyetlerini eleştiren paylaşımlar', bir diğerinde yalnızca 'paylaşım' diye sunuluyor; olgu aynı, çerçeve farklı. Bu çerçeveye bağlı bir yargı ya da tercih metinde açıkça yer almıyor.",
+   "alternative_explanation": "Kurumlar paylaşımların farklı alt kümelerine (hakaret içerenler ya da eleştiri içerenler) atıf yapıyor olabilir; içerik bilinmeden eşdeğerlik kesin değildir.",
+   "missing_context": [
+    "Erişim engeli getirilen paylaşımların içeriği",
+    "Okurların farklı başlıklara göre olayı nasıl değerlendirdiği"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin grup üyeliğini açıkça kurup bir yargı farkını bu üyeliğe bağlamıyor.",
+   "alternative_explanation": "Haberler savcılık işlemini aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık duygusal bir dil kullanıyor; ancak belirtilmiş bir duygunun belirli bir risk ya da karar tahminine bağlandığı metinde yok.",
+   "alternative_explanation": "Bir ölümün ardından gelen paylaşımlara tepki dili, yas bağlamında olağan bir üsluptur.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"kişinin hatırasına hakaret\" ve \"halkı yanıltıcı bilgiyi alenen yayma\" suçları kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "sosyal medyada hakaret ve iftira içerikli paylaşımlar yapan şahıslar hakkında harekete geçildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık yetkili kaynak olarak paylaşımları suç kapsamında niteliyor ve bazı kurumlar bu nitelemeyi kendi seslerinde ('hakaret ve iftira içerikli') benimsiyor. Ancak bu benimsemenin yalnızca makam statüsüne dayandığı ve içeriğin değerlendirilmediği metinde açıkça görülmüyor.",
+   "alternative_explanation": "Kurumlar savcılık açıklamasını haber kaynağı olarak özetliyor olabilir; bu, otoriteye haksız ağırlık verme değil olağan kaynak kullanımıdır.",
+   "missing_context": [
+    "Paylaşımların içeriği",
+    "Kurumların savcılık nitelemesini bağımsız olarak doğrulayıp doğrulamadığı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin olumsuz kanıta, karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini belgelemiyor.",
+   "alternative_explanation": "Haberler bir soruşturmayı aktarıyor.",
+   "missing_context": [
+    "Metin bir okurun ya da karar vericinin bu sunuma dayanarak yaptığı bir yargıyı aktarmıyor; yalnızca kurumların haber başlıkları var."
+   ]
+  }
+ ]
+}

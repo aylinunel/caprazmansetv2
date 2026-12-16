@@ -1,0 +1,299 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 23:38] Ünlülere yönelik zehir operasyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 13:24] SON DAKİKA! Ünlülere dev uyuşturucu operasyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 23:20] Ünlülere yönelik uyuşturucu operasyonu: Özcan Deniz ve Deniz Çakır'ın da bulunduğu 19 kişi gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "aksam kendi başlığında operasyonu 'zehir operasyonu', sabah 'dev uyuşturucu operasyonu' olarak niteliyor. karar aynı operasyonu 'zehir' ve 'dev' nitelemeleri olmadan, gözaltı sayısıyla veriyor.",
+   "alternative_explanation": "'Zehir' uyuşturucu haberlerinde yerleşik bir eşanlamlı, 'dev' ise operasyonun ölçeğine ilişkin bir betimleme olarak kullanılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 21:47] Ünlülere uyuşturucu operasyonu: Özcan Deniz, Deniz Çakır ve TÜSİAD yöneticisi İzzet Özilhan dahil 35 kişiye gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 23:27] Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz, Deniz Çakır ve Burcu Özberk gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 23:20] Ünlülere uyuşturucu operasyonunda gizli tanık detayı: 35 kişiye gözaltı kararı! Özcan Deniz de var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 23:18] Ünlülere uyuşturucu soruşturmasında yeni operasyon! Özcan Deniz ve Deniz Çakır dahil 35 gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı gözaltı kararında sol ve t24 iş dünyasından İzzet Özilhan'ı (TÜSİAD/Anadolu Grubu) başlığın önüne alırken ahaber ve diğerlerinin çoğu yalnızca sanatçıları, takvim ise 'gizli tanık detayı'nı öne çıkarıyor. Başlıklar kimin gözaltına alındığı ve soruşturmanın dayanağı gibi farklı boyutları ön plana koyuyor.",
+   "alternative_explanation": "Kurumlar bilgiye farklı saatlerde ve farklı kaynaklardan ulaşmış olabilir; Özilhan'ın adı her kurumun elindeki listede bulunmamış olabilir.",
+   "missing_context": [
+    "Kurumların yayın saatinde erişebildiği isim listesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 23:38] Ünlülere yönelik zehir operasyonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 23:20] Ünlülere yönelik uyuşturucu operasyonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Soruşturma kapsamında 35 ünlü isim hakkında gözaltı kararı verildi.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "35 şüpheli hakkında gözaltı kararı verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yönelik soruşturmada 35 zanlı için gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Aynı operasyon aksam'da 'zehir operasyonu', karar'da 'uyuşturucu operasyonu'; aynı 35 kişi ahaber'de '35 ünlü isim', diğerlerinde '35 şüpheli', hurriyet'te '35 zanlı' olarak adlandırılıyor. 'Ünlü isim' kişileri şöhretleriyle, 'şüpheli'/'zanlı' hukuki konumlarıyla tanımlıyor; 'zehir' ise maddeyi olumsuz bir imgeyle karşılıyor.",
+   "alternative_explanation": "Sözcük farkları kurumların üslup kılavuzlarından ya da başlık uzunluğu kaygısından doğmuş olabilir.",
+   "missing_context": [
+    "35 kişinin tümünün kamuoyunca tanınan kişiler olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 23:38] Ünlülere yönelik zehir operasyonu: Özcan Deniz dahil 35 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından 35 şüpheli hakkında verilen gözaltı kararı kapsamında 19 kişi gözaltına alındı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam başlığında iki tercih aynı yöne işliyor: operasyonu 'zehir operasyonu' diye nitelemek ve gözaltı kararı verilen 35 kişinin tümünü 'gözaltına alındı' diye vermek; ikisi de olayın ağırlığını büyütüyor. karar aynı olguyu 35 gözaltı kararı ve 19 gözaltı ayrımıyla, bu nitelemeler olmadan veriyor.",
+   "alternative_explanation": "aksam'ın rakamı ilk ajans bilgisine dayanan bir kısaltma hatası olabilir; 'zehir' de alışılmış bir başlık argosudur.",
+   "missing_context": [
+    "aksam haberinin gövdesindeki rakamlar"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Üç isim de ifadelerinde uyuşturucu madde kullanmadıklarını söyleyerek suçlamaları reddetti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Özcan Deniz, Burcu Özberk ve Deniz Çakır gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor ve gözaltındakiler suçlamaları reddediyor, yani sorumluluk belirlenmemiş. Ancak başlıklar edilgen gözaltı kalıbıyla kuruluyor; adı geçen bir kişiyi suçun faili olarak özne yapan bir başlık dilbilgisi görünmüyor.",
+   "alternative_explanation": "Edilgen gözaltı başlıkları Türkçe adli haberlerde standarttır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 23:19] Ünlülere yeni operasyon dalgası!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Aralarında Özcan Deniz ve Deniz Çakır da var! Ünlülere yönelik yeni dalga operasyon",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "fuhuş ve uyuşturucu suçlarına yönelik yürüttüğü soruşturma sanat ve iş dünyasına uzandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Haber, belirli bir gözaltı operasyonu. sondakika ve star kendi başlıklarında bunu 'yeni operasyon dalgası' diyerek süregelen bir dizinin parçası olarak, tgrt ise soruşturmanın 'sanat ve iş dünyasına uzandığı' bir süreç olarak konumlandırıyor.",
+   "alternative_explanation": "Soruşturmanın daha önce de operasyonlar içerdiği bilgisi okura olgusal bağlam sağlar.",
+   "missing_context": [
+    "Önceki operasyon dalgalarına ilişkin somut bilgi"
+   ]
+  }
+ ]
+}

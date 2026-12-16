@@ -1,0 +1,116 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:27] Saatler kaldı! KPSS 2026 ortaöğretim sonuçları ne zaman açıklanacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar 'Saatler kaldı!' gibi aciliyet vurgusu yapıyor; ancak bu bir yargıya ya da sıklık tahminine bağlanmıyor. Haber bir sınav sonucu duyurusu.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisine dönük olağan editoryal seçim olabilir; tek tek başlıklar ağırlıklandırma hatası göstermez.",
+   "missing_context": [
+    "Okurların ya da editörlerin bu ayrıntıya ne kadar ağırlık verdiğini gösteren karşılaştırmalı veri yok."
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sondakika sorgulama yöntemini, AA yalnızca açıklandığını veriyor; bu hizmet bilgisi farkı bir sonuca ya da eyleme bağlanmıyor.",
+   "alternative_explanation": "Başlık ve özet uzunluğu, ajans metni kullanımı ve kurumların okur kitlesi farklı ayrıntıların seçilmesini açıklayabilir.",
+   "missing_context": [
+    "Editoryal karar kayıtları ya da tam haber metinleri yok.",
+    "Dikkat farkının bir sonuca bağlandığını gösteren yazışma yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kurumlar aynı olguyu farklı sözcük ve vurguyla sunuyor; ancak hiçbir metin eşdeğerliği açıkça kurup bir tercihi ya da yargıyı bu sunum farkına bağlamıyor.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde haberin yayımlandığı zamandan (sonuç açıklanmadan önce ve sonra) ve arama motoru odaklı soru başlıklarından kaynaklanıyor.",
+   "missing_context": [
+    "Başlığa göre değişen bir okur ya da karar verici yargısını gösteren veri yok.",
+    "Kurumların aynı bilgiye eşit erişimi olup olmadığı belirtilmemiş."
+   ]
+  }
+ ]
+}

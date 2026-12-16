@@ -1,0 +1,179 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı gözaltıyı 'fon vurgunu' ya da 'sermaye piyasası soruşturması' gibi farklı ifadelerle veriyor; ancak metin, bu sunum farkına bağlanan bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Farklı ifadeler kurumların yazım alışkanlıklarını ya da davanın kamuoyunda yerleşmiş adını yansıtıyor olabilir; çerçeveye dayalı bir karar hatası görünmüyor.",
+   "missing_context": [
+    "Okurların veya bir karar vericinin bu başlıklara göre farklı yargıya vardığını gösteren karşılaştırmalı veri.",
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya 3. kez gözaltında!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık gözaltının üçüncü kez yaşandığını öne çıkarıyor; bu dikkat çekici ayrıntının bir yargıyı haksız biçimde yönlendirdiği metinde gösterilmiyor.",
+   "alternative_explanation": "'Üçüncü kez' bilgisi olayın haber değerini oluşturan doğru bir ayrıntı; öne çıkarılması olağan editoryal seçim olabilir.",
+   "missing_context": [
+    "Bu ayrıntının bir değerlendirmeyi nasıl etkilediğine dair açık bir anlatım.",
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir olay (gözaltı) haberleştiriliyor; karşılaştırılabilir olumlu kanıtın göz ardı edildiğine dair metinde bir belge yok.",
+   "alternative_explanation": "Gözaltı haberi doğası gereği olumsuzdur; olumsuz konu, olumsuz kanıta orantısız ağırlık verildiği anlamına gelmez.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilgilerin (ör. serbest bırakılma, adli kontrol) nasıl ağırlıklandırıldığını gösteren karşılaştırma."
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Akkaya, böylece aynı soruşturma kapsamında üçüncü kez gözaltına alınmış oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki gözaltılar hatırlatılıyor; ancak akılda kalıcılığın bir tahmin ya da genellemeye gerekçe yapıldığı metinde yok.",
+   "alternative_explanation": "Önceki gözaltılara atıf, okura arka plan sağlayan olgusal bilgidir.",
+   "missing_context": [
+    "Hatırlanabilirliğe dayalı bir tahmin veya genelleme içeren açık bir ifade."
+   ]
+  },
+  {
+   "card_id": "illusory-truth-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Akkaya daha önce de 23 Eylül ve 7 Kasım'da iki kez gözaltına alınmış",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde yanlışlığı ya da desteksizliği bağımsız olarak saptanmış bir önerme yok; tekrarın kabulü artırdığı da gösterilmiyor.",
+   "alternative_explanation": "Aynı olgunun birçok kurumda yinelenmesi ortak ajans kaynağından ve olayın gerçekten yaşanmasından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Yanlış olduğu bağımsız olarak saptanmış bir iddia.",
+    "Okurun maruz kalma geçmişi ve kabul düzeyine dair veri."
+   ]
+  }
+ ]
+}

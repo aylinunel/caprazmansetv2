@@ -1,0 +1,265 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2015'teki hain saldırıda gelişme!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2015 yılında Binbaşı Kulaksız'ı şehit eden firari şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber \"hain saldırı\", Karar \"Şehidimizin kanı yerde kalmadı\" ifadelerini kendi seslerinde kullanıyor; DHA aynı olguyu bu değerlendirici ifadeler olmadan veriyor.",
+   "alternative_explanation": "\"Hain saldırı\" terör saldırıları için resmi söylemde yerleşik bir kalıp; kurumlar bunu standart terminoloji olarak kullanıyor olabilir.",
+   "missing_context": [
+    "Kurumların terör saldırılarına ilişkin üslup kılavuzları"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "şehit eden terörist yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "şehit eden zanlı yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Yakalanan aynı kişi TGRT'de \"terörist\", NTV'de \"zanlı\", BirGün'de \"firari şüpheli\" olarak anılıyor; \"terörist\" etiketi henüz yargılanmamış bir kişi için tanımlamanın ötesinde bir hüküm taşıyor.",
+   "alternative_explanation": "Saldırının PKK tarafından gerçekleştirildiği resmi açıklamalarda belirtiliyor; \"terörist\" kurumlarca örgüt üyeliğine dair yerleşik bir tanım olarak kullanılabilir.",
+   "missing_context": [
+    "Yakalanan kişinin örgüt üyeliğinin yargı kararıyla sabit olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 18:36] 2015 yılında Binbaşı Kulaksız'ı şehit eden firari şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm BirGün'de \"öldürülen\", DHA ve çoğu kurumda \"şehit eden\" fiiliyle anlatılıyor; \"şehit\" dini-ulusal bir onur çağrışımı taşırken \"öldürülen\" nötr.",
+   "alternative_explanation": "\"Şehit\" görevi başında ölen askerler için Türkiye'de resmi ve yaygın bir terim; fark bir kurumun bilinçli nötr üslubundan kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Devletimiz unutmaz! Şehit Binbaşı Arslan Kulaksız’ın firari faili ile 2 şüpheli 11 yıl sonra Tatvan’da yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "11 yıl sonra 3 terörist yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Binbaşı Arslan Kulaksız’ın şehit edilmesine ilişkin yürütülen çalışmada 3 kişi yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Takvim başlıkta atıfsız \"Devletimiz unutmaz!\" sloganını, girişte yardım-yataklıkla suçlananlar dahil üç kişiyi \"terörist\" etiketiyle veriyor; iki tercih aynı yönde. ANKA aynı olguyu \"3 kişi yakalandı\" diye bu birleşim olmadan veriyor.",
+   "alternative_explanation": "\"Devletimiz unutmaz\" Bakan Çiftçi'nin sözü; başka kurumlarda atıfla geçiyor. Takvim bunu alıntı olarak kullanıyor olabilir, bu durumda kurumun kendi tekniği sayılmaz.",
+   "missing_context": [
+    "Takvim haber gövdesinde sloganın Bakana atfedilip atfedilmediği"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Devlet unutmadı! Şehit Binbaşı Arslan Kulaksız'ın firari faillerinden biri yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Binbaşı Arslan Kulaksız’ın şehit edilmesine ilişkin yürütülen çalışmada 3 kişi yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı yakalama olgusunda Türkiye Gazetesi devletin kararlılığını, ANKA yakalanan kişi sayısını başlığa taşıyor.",
+   "alternative_explanation": "Vurgu farkı Bakan açıklamasının bir kuruma ulaşıp diğerine ulaşmamasından kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "11 yıl geçse de hesap sorulacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar olayı aynı davanın zaman çizelgesi (\"11 yıl sonra\") içinde veriyor; geniş bir eğilim, seri ya da kurumsal süreç bağlamı kurulmuyor.",
+   "alternative_explanation": "\"11 yıl sonra\" aynı vakaya ait olgusal bir tarih bilgisi; tematik çerçeve sayılmaz.",
+   "missing_context": [
+    "Benzer faili firari dosyalara dair veri"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 07:03] Artıları eksileriyle Necati Akpınar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm haberi çoğu kurumda yalın, bir kurumda 'artıları eksileriyle' bir değerlendirme çerçevesinde sunuluyor; sunuş farkı var ancak bir yargının bu sunuşa dayandırıldığı açıkça kurulmuyor.",
+   "alternative_explanation": "Farklı sunuş, bir köşe yazısı ya da portre türünün doğal biçimi olabilir.",
+   "missing_context": [
+    "Sabah metninin bir köşe yazısı olup olmadığı metinde belirtilmiyor."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "64 yaşında kansere yenik düştü. Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum kişinin sigara alışkanlığını öne çıkarıyor; ancak bu ayrıntının bir yargıyı haksız biçimde belirlediğine dair açık ifade yok.",
+   "alternative_explanation": "Sağlıkla ilgili ayrıntı ölüm nedeniyle ilgili bir bilgi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Ayrıntının kaynağı metinde yok."
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sanat camiası yasta: Sensiz çok eksik olacak bu dünya",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde yas ve üzüntü duyguları dile getiriliyor; ancak bir duygunun bir risk ya da fayda tahminine bağlandığı bir ifade yok.",
+   "alternative_explanation": "Bir ölüm haberinde duygusal dil olağandır.",
+   "missing_context": [
+    "Bir risk/fayda değerlendirmesi metinde yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 07:03] Artıları eksileriyle Necati Akpınar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "64 yaşında kansere yenik düştü. Tedavi sürecinde bile sigarayı bir türlü bırakamamıştı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum ölüm haberinde kişinin olumsuz bir alışkanlığını öne çıkarıyor; ancak olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız tartıldığı ve bunun bir değerlendirmeyi haksız biçimde etkilediği açıkça gösterilmiyor; başlık 'artıları' da vaat ediyor.",
+   "alternative_explanation": "Metin artıları ve eksileri birlikte ele alan dengeli bir portre olabilir; görülen kısım yalnızca girişi.",
+   "missing_context": [
+    "Sabah metninin devamı ve olumlu değerlendirmeleri metinde yok."
+   ]
+  }
+ ]
+}

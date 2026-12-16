@@ -1,0 +1,184 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karadeniz'de film gibi kurtarma operasyonu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurtarmanın görsel ve dramatik yönü öne çıkarılıyor; ancak bunun bir yargı ya da tercihle bağlantılı olduğu metinde gösterilmiyor.",
+   "alternative_explanation": "Görüntülü haber formatı dramatik ifadeyi olağan kılıyor; bir karar hatası göstermiyor.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaya oturan gemide zamanla yarış!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Durum aksam'da 'zamanla yarış', memurlar'da 'hayati tehlikesi yok' olarak sunuluyor; ancak metin bu farka bağlanan bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "İki başlık farklı zamanlarda yayımlanmış ve farklı bilgi durumlarını yansıtıyor olabilir.",
+   "missing_context": [
+    "Metinde başlık ve özler dışında bir karar verenin gerekçesi, tercihi ya da değerlendirmesi yer almıyor."
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Vali Gül: Sarıyer'de karaya oturan gemide arama çalışmalarına ara verildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hava şartları kurtarmaya elverişli değil",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurtarma çalışmalarına ara verme kararı ve karar verici (Vali) belirli; ancak tanımlanabilir kişilerle daha az tanımlanabilir bir grup arasında kaynak karşılaştırması yok ve karar hava koşullarıyla gerekçelendiriliyor.",
+   "alternative_explanation": "Kurtarma kararları hava ve deniz koşulları gibi operasyonel kriterlere dayanıyor.",
+   "missing_context": [
+    "Benzer durumdaki başka kurtarma operasyonlarıyla kaynak karşılaştırması."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz durum ('mahsur kaldı') vurgulanıyor; ancak olumlu bilgilerin (sağlık durumu iyi) orantısız biçimde göz ardı edildiği belgelenmiyor.",
+   "alternative_explanation": "Mahsur kalma olgusal bir durumdur; aynı haberde Vali'nin açıklamasına da yer veriliyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "10 mürettebat için zamana karşı mücadele!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal dil var; ancak bir duygunun bir risk tahminine ya da karara bağlandığı metinde yok.",
+   "alternative_explanation": "Duygusal üslup bir değerlendirme hatası göstermez.",
+   "missing_context": []
+  }
+ ]
+}

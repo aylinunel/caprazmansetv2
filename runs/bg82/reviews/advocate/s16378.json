@@ -1,0 +1,227 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yılın Oxford kelimesi belli oldu. Slopaganda nedir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı seçim Haberler'de kullanım artışı, Türkiye Gazetesi'nde 'karanlık yüz', NTV'de tanım sorusu üzerinden sunuluyor; ancak sunum farkının bir yargıya bağlandığı metinde yok.",
+   "alternative_explanation": "Farklı açılar, Oxford açıklamasının farklı bölümlerinin seçilmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Sunum farkının okuyucu yargısına etkisine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "base-rate-fallacy",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kelimenin kullanımı, Oxford'a göre geçen yıla kıyasla yüzde 1.300 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kullanımın yüzde 1.300 arttığı bilgisi mutlak kullanım sıklığı verilmeden aktarılıyor; ancak metinde uygulanabilir bir taban oran sunulmuyor ve bir olasılık yargısı kurulmuyor.",
+   "alternative_explanation": "Yüzde artış Oxford'un kendi açıklamasından aktarılmış olabilir ve olasılık iddiası taşımıyor.",
+   "missing_context": [
+    "Kelimenin mutlak kullanım sıklığı",
+    "Oxford'un veri metodolojisi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:49] Oxford, 2026 yılının kelimesi olarak \"slopaganda\"yı seçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi seçimi 'karanlık yüz' imgesiyle öne çıkarıyor, AA ise yalın veriyor; çarpıcı sunumun bir yargıya bağlandığı açıkça görülmüyor.",
+   "alternative_explanation": "İfade kelimenin anlamını özetleyen bir başlık tercihi olabilir.",
+   "missing_context": [
+    "Çarpıcı sunumun yargıya etkisine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz kanıtın karşılaştırılabilir olumlu kanıta göre orantısız tartıldığını gösteren bir belge yok.",
+   "alternative_explanation": "Kelimenin anlamı olumsuz bir olguyu tanımladığından ton içerikten kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "declinism",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sosyal medyada gerçeği sahtesinden ayırmanın giderek zorlaştığı bir dönemde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim içinde bulunulan dönemi gerçeği sahtesinden ayırmanın 'giderek zorlaştığı' bir dönem olarak tanımlıyor; bu, geçmişi örtük olarak daha iyi gösteren bir zamansal karşılaştırma. Ancak karşılaştırmanın desteksiz ya da çarpık olduğunu gösteren kanıt yok.",
+   "alternative_explanation": "İfade üretken yapay zekânın yaygınlaşmasına dair olgusal bir gözlem olabilir.",
+   "missing_context": [
+    "Sahte içeriklerin yaygınlığına dair zamansal veriler"
+   ]
+  },
+  {
+   "card_id": "ai-literacy-gap",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyasi görüşünüz veya düşünceleriniz hiç yapay zekanın ürettiği medya işleri nedeniyle etkilendi mi?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "10haber okura yapay zekâ içeriklerinden etkilenip etkilenmediğini soruyor; ancak belirli bir yapay zekâ destekli görev ve buna ilişkin güvenme/kontrol kararı metinde yok.",
+   "alternative_explanation": "Soru, kelimenin anlamını tanıtmak için kullanılan bir giriş cümlesi.",
+   "missing_context": [
+    "Belirli bir görev ve çıktı değerlendirmesine dair kayıt"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 10:31] Kara para aklama suçundan aranan Serdar Altınbaş Çekya’da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:46] Uluslararası seviyede aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı yakalama Akit'te 'fon vurguncusu' ve 'enselendi', Bianet'te suç adıyla, TRT Haber'de yalın biçimde sunuluyor; olgular eşdeğer, sunum farklı. Ancak bu sunuma bağlanmış bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Kurumların üslup ve okur kitlesi farklı; farklı sunum, okur yargısını değiştirdiği gösterilmeden çerçeveleme etkisi sayılamaz.",
+   "missing_context": [
+    "Sunum farkının okur değerlendirmesini değiştirdiğine dair veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit başlığında duygu yüklü bir dil var; ancak bir duygunun belirli bir risk/fayda tahminine ya da karara bağlandığını gösteren ifade yok.",
+   "alternative_explanation": "Duygusal dil kurumun üslubu olabilir; risk ya da fayda değerlendirmesi yapılmıyor.",
+   "missing_context": [
+    "Duygunun bir karar ölçütünün yerine geçtiğini gösteren metin"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[dha · 22:21] İçişleri Bakanlığı: Uluslararası seviyede aranan Serdar Altınbaş Çekya’da yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 22:27] Bakanlık duyurdu! Fon soruşturmasında önemli gelişme",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler İçişleri Bakanlığı'nı kaynak olarak öne çıkarıyor; ancak bakanlık açıklamasına statüsü nedeniyle haksız belirleyici ağırlık verildiğini ya da karşıt kanıtın göz ardı edildiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Bir yakalama haberinde resmi makamın açıklamasına dayanmak olağan ve ilgili bir kaynak kullanımıdır.",
+   "missing_context": [
+    "Bağımsız doğrulama kaynakları",
+    "Açıklamaya karşıt bir iddia olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde olumsuz bilginin karşılaştırılabilir olumlu bilgiye göre orantısız ağırlık aldığını belgeleyen bir ifade ya da davranış yok; haberler bir yakalamayı aktarıyor.",
+   "alternative_explanation": "Yakalama haberi doğası gereği bir suçlamayı içerir; bu bir ağırlıklandırma hatası değildir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit başlığı şüpheliyi 'fon vurguncusu' olarak niteliyor; ancak metin açık bir önceki inancı ve kanıtların bu inanç lehine asimetrik değerlendirildiğini göstermiyor.",
+   "alternative_explanation": "Nitelendirme kurumun üslubu olabilir; kanıt değerlendirmesi yapılmıyor.",
+   "missing_context": [
+    "Kurumun önceki haberlerindeki tutumu",
+    "Soruşturma bulguları"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığını gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir yakalama olayını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

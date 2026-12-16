@@ -1,0 +1,259 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "terörist başı Abdullah Öcalan ile görüşmek üzere",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kürt Halk Önderi Abdullah Öcalan ile görüştükten sonra",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "PKK lideri Abdullah Öcalan ile görüşmek üzere",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Abdullah Öcalan ile görüşmek üzere İmralı Adasına gitti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı aktör kurumların kendi seslerinde 'terörist başı', 'Kürt Halk Önderi', 'PKK lideri' ya da yalnızca adıyla anılıyor; ilk ikisi tanımlamanın ötesinde karşıt yönde açık değerlendirme taşıyor.",
+   "alternative_explanation": "Bazı etiketler kurumların yerleşik yayın kılavuzlarından veya resmi söylemden gelebilir; ancak yine de kurumların kendi sesinde kullanılıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "elebaşı Abdullah Öcalan ile gerçekleştirdikleri",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "terör örgütü PKK lideri Abdullah Öcalan ile görüşmek üzere",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kürt Halk Önderi Abdullah Öcalan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Öcalan'ın örgütteki konumu için 'elebaşı', 'lider' ve 'önder' sözcükleri kullanılıyor; bunlar suç, nötr ve övgü çağrışımları bakımından açıkça ayrışıyor.",
+   "alternative_explanation": "Sözcük farkları kurumların kurumsal kılavuzlarından kaynaklanabilir; yine de çağrışım farkı gerçektir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmralı Adası'na giderek terörist başı Abdullah Öcalan ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti İmralı Heyeti Üyeleri Pervin Buldan, Mithat Sancar ve Özgür Faik Erol; Abdullah Öcalan ile görüşmek üzere İmralı Adasına gitti.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'terörist başı' gibi değerlendirici bir ifade kullanırken başka bir kurum aynı olguyu bu ifade olmadan veriyor.",
+   "alternative_explanation": "İfade bazı kurumların uzun süredir kullandığı yerleşik bir adlandırma olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti heyeti 18.kez İmralı'ya gitti: Gündem İzleme Komisyonu — DEM Parti İmralı Heyeti, PKK/KCK'nın silah bırakma ve mağaraları boşaltma sürecini takip edecek İzleme Komisyonu gündemiyle İmralı Adası'na gitti.",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "elebaşı Abdullah Öcalan ile gerçekleştirdikleri",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti heyeti İmralı Adası'na gitti — DEM Parti İmralı Heyeti Üyeleri",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kurum başlıkta ziyaret sayısı ve gündem seçimi, spotta 'elebaşı' etiketi kullanıyor; ancak gündem ve sayı seçimlerinin değerlendirici yönü belirsiz, yalnızca etiket açıkça olumsuz.",
+   "alternative_explanation": "Ziyaret sayısı ve gündem bilgisi olgusal bağlam olabilir; tek değerlendirici öğe etiket olduğundan iki tercihin aynı yöne işaret ettiği kesin değil.",
+   "missing_context": [
+    "Gündem bilgisinin kaynağı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Heyet son olarak 13 Eylül'de adaya gitmişti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti heyeti 18.kez İmralı'ya gitti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar ziyareti önceki ziyaretler dizisi ve süren süreç içinde konumluyor.",
+   "alternative_explanation": "Önceki ziyaret tarihi olgusal bir arka plan bilgisidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açık bir nedensellik iddiası yok.",
+   "alternative_explanation": "Haberler bir ziyareti aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

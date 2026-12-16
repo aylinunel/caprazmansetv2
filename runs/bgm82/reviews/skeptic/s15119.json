@@ -1,0 +1,253 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı serbest bırakmayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: Erdoğan'ın talimatı, Filistin bayrağı ve saldırı, yalın serbest bırakma.",
+   "alternative_explanation": "Farklar kurumların farklı kaynak ve bilgi parçalarına erişmesinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dışişleri Bakanı Hakan Fidan'ın girişimleri sonucu serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek, Gürcistan'da gözaltına alınan Beşiktaş taraftarlarının serbest bırakılmasını istedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "TGRT serbest bırakmanın Fidan'ın girişimleri 'sonucu' olduğunu, A Haber ise Erdoğan'ın talimatıyla 'sonuç verdiğini' yazıyor; metinde bu bağ için yalnızca girişim ile serbest bırakmanın zaman sırası var ve farklı kurumlar krediyi farklı kişilere veriyor.",
+   "alternative_explanation": "Nedensel bağ resmi bir açıklamaya dayanıyor olabilir; ancak böyle bir açıklama metinde aktarılmıyor.",
+   "missing_context": [
+    "Gürcistan makamlarının serbest bırakma gerekçesi yok.",
+    "Kredinin dayandığı resmi açıklama metinde yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "polisin tribünlerdeki saldırısının ardından gözaltına alınan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yaşanan tribün olaylarının ardından gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olay Sol ve BirGün'de kendi sesleriyle 'polisin tribünlerdeki saldırısı', Yeni Şafak ve Cumhuriyet'te 'tribün olayları' olarak anılıyor; ilki faili ve saldırıyı vurguluyor, ikincisi nötr.",
+   "alternative_explanation": "Farklı sözcükler kurumların farklı görgü/ajans kaynaklarına dayanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Olayların bağımsız bir anlatımı yok."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gürcistan'a diplomasi freni! Beşiktaş taraftarları serbest bırakıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Akşam 'diplomasi freni' metaforunu kullanıyor; Gürcistan'ı durdurulan bir taraf olarak konumlandırıyor olabilir, ancak 'fren' yaygın bir deyim olarak da okunabilir.",
+   "alternative_explanation": "'Fren' haber başlıklarında kalıplaşmış biçimde 'engel' anlamında kullanılıyor; belirgin bir rol mantığı kurmayabilir.",
+   "missing_context": [
+    "Akşam'ın lede metni yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gürcistan'a diplomasi freni! Beşiktaş taraftarları serbest bırakıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda 'skandal, rezalet, müjde' türü açık değerlendirici sözcükler bulunmuyor; olay diğer kurumlarda da benzer olgularla veriliyor.",
+   "alternative_explanation": "Başlıklardaki vurgu değerlendirici sözcükten çok kredinin kime verildiğinde yoğunlaşıyor; bu başka kartların konusu.",
+   "missing_context": []
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "A Haber aynı başlıkta kredinin Erdoğan'a verilmesi ve 'diplomatik girişimler sonuç verdi' nedensel çerçevesini birleştiriyor; ikisi de aynı yönü gösteriyor. NTV aynı olguyu bu kombinasyon olmadan veriyor.",
+   "alternative_explanation": "A Haber resmi açıklamayı aktarıyor olabilir; yine de seçimlerin birleşimi habere belirgin bir yön veriyor.",
+   "missing_context": [
+    "Erdoğan'ın talimatına dair resmi açıklama metinde yok."
+   ]
+  }
+ ]
+}

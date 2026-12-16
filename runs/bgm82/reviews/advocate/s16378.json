@@ -1,0 +1,260 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yapay zeka endişesi Oxford sözlüğüne girdi! İşte o kelimenin çarpıcı anlamı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:49] Oxford, 2026 yılının kelimesi olarak \"slopaganda\"yı seçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi 'karanlık yüzü', A Haber 'çarpıcı anlamı' gibi kendi seslerinde değerlendirici ifadeler kullanıyor; AA aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "İfadeler kelimenin olumsuz anlamını özetlemek için seçilmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Yapay zeka çağında yeni manipülasyon silahının adı'",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Milliyet başlığı slopaganda'yı 'manipülasyon silahı' olarak anlatıyor; silah metaforu bir saldırgan ve hedef rolü kuruyor. Ancak ifade tırnak içinde olduğundan kurumun kendi sesi olup olmadığı belirsiz; 'karanlık yüz' ise yerleşik bir deyim.",
+   "alternative_explanation": "Tırnak içindeki ifade bir kaynaktan aktarılmış olabilir.",
+   "missing_context": [
+    "Milliyet başlığındaki tırnaklı ifadenin kaynağı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yılın Oxford kelimesi belli oldu. Slopaganda nedir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçimi Haberler kullanım artışı rakamıyla, Türkiye Gazetesi yapay zekânın 'karanlık yüzü' değerlendirmesiyle, NTV kelimenin tanımı sorusuyla öne çıkarıyor.",
+   "alternative_explanation": "Oxford açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kelimenin kullanımı, Oxford'a göre geçen yıla kıyasla yüzde 1.300 arttı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüzde 1.300 artış bir oran olarak veriliyor; ancak pay ve paydası metinden belirlenemiyor ve bağlam farklı bir karşılaştırma nüfusu sunmuyor.",
+   "alternative_explanation": "Rakam Oxford'a atfedilerek aktarılıyor.",
+   "missing_context": [
+    "Kullanım artışının hesaplandığı mutlak değerler"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford yılın kelimesini seçti: Yapay zeka propagandasına yeni ad",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yapay zeka endişesi Oxford sözlüğüne girdi! İşte o kelimenin çarpıcı anlamı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kelime Sözcü'de 'yapay zeka propagandasına yeni ad', Türkiye Gazetesi'nde 'yapay zekâ çağının karanlık yüzü', A Haber'de 'yapay zeka endişesi' olarak anılıyor; ifadeler tanımlayıcı ile duygusal arasında çağrışımda ayrışıyor.",
+   "alternative_explanation": "Farklı ifadeler başlık kısalığı ve okur ilgisi gibi biçimsel tercihlerden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünyanın dört bir yanından prestijli akademilerden sözlükler yılın kelimesini seçiyor.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kavram, ABD ara seçimleri öncesinde yaygınlaşan içeriklerle",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sosyal medyada gerçeği sahtesinden ayırmanın giderek zorlaştığı bir dönemde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "NTV seçimi sözlüklerin yıllık seçimleri dizisine, A Haber ABD ara seçimleri öncesindeki içerik yaygınlaşmasına, Takvim ise gerçeği sahtesinden ayırmanın zorlaştığı bir döneme yerleştiriyor.",
+   "alternative_explanation": "Bu bağlamlar kelimenin seçim gerekçesini açıklayan olgusal bilgi olabilir; kendi başına kusur değildir.",
+   "missing_context": []
+  }
+ ]
+}

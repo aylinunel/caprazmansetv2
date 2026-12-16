@@ -1,0 +1,190 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Silah kazasında yaralanan bir askerimiz şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MSB duyurdu: Şırnak'ta silah kazası sonucu yaralanan asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu farklı vurgu ve sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma bağlı bir tercih ya da yargı kaydetmiyor. 'Şehit oldu' ile 'hayatını kaybetti' aynı olguyu farklı sözcükle veriyor; buna bağlı bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Başlık farkları yayın saati, sonradan güncellenen bilgi, alan kısıtı ve kurumun yazım üslubuyla açıklanabilir; bir karar vericinin çerçeveye göre yargı değiştirdiği gözlenmiyor.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını değiştirdiğini gösteren karşılaştırmalı veri",
+    "Kurumların başlık seçimine ilişkin editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bir askerimiz şehit oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, grup üyeliğine bağlı farklı bir güvenilirlik, suçlama ya da fayda kararı kurmuyor; ortak sözcük kullanımı tek başına yeterli değil. 'Askerimiz' ortak aidiyet dili; kart koşuluna göre ortak sözcük tek başına yeterli değil.",
+   "alternative_explanation": "Grup adları olayın taraflarını tanımlamak için kullanılıyor; karşılaştırılabilir vakalara farklı standart uygulandığı gösterilmiyor.",
+   "missing_context": [
+    "Karşılaştırılabilir vakalarda farklı grupların nasıl aktarıldığını gösteren veri"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şırnak'tan acı haber!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde duygusal ifadeler var; ancak bir duygunun belirli bir risk/fayda tahminini ya da kararı belirlediği açıkça bağlanmıyor. 'Acı haber' duygusal bir kalıp; bir risk ya da fayda tahminine bağlanmıyor.",
+   "alternative_explanation": "Duygusal sözcükler olayın niteliğini aktaran yerleşik haber kalıpları olabilir; bir tahminin duyguya göre değiştiği gösterilmiyor.",
+   "missing_context": [
+    "Aynı olgular sabitken duyguya bağlı olarak değişen bir yargıyı gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstihbarat Astsubay Çavuş Yalın Gergün",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir kaynak tahsisi ya da yardım kararı ve bu kararı veren bir aktör tanımlanmıyor; adı verilen bir kişinin varlığı tek başına yeterli değil.",
+   "alternative_explanation": "Kişinin adının verilmesi resmi açıklamanın içeriğini aktarmaktan kaynaklanıyor.",
+   "missing_context": [
+    "Tanımlanabilir kişi ile karşılaştırılabilir bir grup arasında kaynak ya da öncelik kararını gösteren veri"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstihkam Astsubay Çavuş Yalın Gergün'ün",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstihbarat Astsubay Çavuş Yalın Gergün'ün",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok. Kurumlar rütbe sınıfını 'İstihkam' ve 'İstihbarat' olarak farklı yazıyor; bu bir yazım/aktarım farkı, hatırlanan bir öğenin kaynağına ilişkin karışıklık kaydı değil.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  }
+ ]
+}

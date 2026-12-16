@@ -1,0 +1,193 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "fear-appeal",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Endonezya şiddetli bir depremle sarsıldı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "6,8 büyüklüğündeki depremin ardından tsunami tehlikesinin bulunmadığı açıklandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Şiddetli\" ve \"tehlike\" kelimeleri geçse de \"tehlike\" olumsuzlanarak kullanılıyor ve büyüklük ile kaynak veriliyor; söz dağarcığı verilen ölçekle orantılı.",
+   "alternative_explanation": "Büyüklüğü 6,8 olan bir deprem için \"şiddetli\" nitelemesi olgusal bir betimlemedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Endonezya'da 6,6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Endonezya şiddetli bir depremle sarsıldı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar \"deprem\" ve \"sarsıntı\" gibi eşanlamlı kelimeler kullanıyor; farklar çağrışımdan çok üslup düzeyinde. Ayrıca kümede farklı ülkelerdeki ayrı depremler bir arada yer alıyor.",
+   "alternative_explanation": "Deprem/sarsıntı ayrımı haber dilinde tekrar kaçınma amaçlı yaygın bir eşanlam kullanımıdır.",
+   "missing_context": [
+    "Kümenin tek bir olaya mı yoksa ayrı depremlere mi ait olduğu"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir başlık ya da girişte iki seçeneği tek seçenek olarak sunan bir yapı yok.",
+   "alternative_explanation": "Haberler olay bildirimi niteliğinde.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van Gölü'nde 4,3 büyüklüğünde deprem!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "AFAD duyurdu: Gevaş açıklarında peş peşe sarsıntılar",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Saat 18.57'de kaydedilen sarsıntının ardından bölgede yaşanan diğer depremler de dikkat çekti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Takvim, Van depremini bölgede art arda yaşanan sarsıntılar dizisi içinde veriyor.",
+   "alternative_explanation": "Peş peşe sarsıntılardan söz etmek deprem haberlerinde olağan artçı/öncü bilgisi olabilir; derinlikli bir eğilim analizi değildir.",
+   "missing_context": [
+    "Bölgedeki önceki sarsıntıların sayı ve büyüklükleri"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi yok.",
+   "alternative_explanation": "Haberler yalnızca ölçüm verilerini aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Endonezya şiddetli bir depremle sarsıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Sarsıldı\" deprem için düz anlamlı ya da kalıplaşmış bir ifade; rol atayan ya da eylem öneren bir metafor yok.",
+   "alternative_explanation": "Kalıplaşmış deprem dili metafor çerçevesi sayılmaz.",
+   "missing_context": []
+  }
+ ]
+}

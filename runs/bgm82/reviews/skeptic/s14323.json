@@ -1,0 +1,257 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 20:28] Fon soruşturması: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma için BirGün kendi sesiyle 'fon vurgunu krizi', bianet 'fon soruşturması' diyor; 'vurgun' yağma ve haksız kazanç yan anlamı taşırken 'soruşturma' yalnızca hukuki süreci belirtiyor.",
+   "alternative_explanation": "'Fon vurgunu soruşturması' kamuoyunda yerleşmiş bir dosya adı olabilir; kurum bu yerleşik adı kullanmış olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adının ne olduğu bağlamda belirtilmemiş."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 20:09] Son Dakika... AKP'de ikinci 'fon skandalı' depremi: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon skandalı kapsamında oğlu Mustafa Yazıcı'nın iki kez ifadesi alınan AK Parti Genel Başkan Yardımcısı Hayati Yazıcı görevinden istifa etti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:09] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı partideki görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet 'depremi' ve 'fon skandalı', onedio kendi sesiyle 'Fon skandalı' diyor; haberler aynı istifayı bu değerlendirici sözcükler olmadan veriyor.",
+   "alternative_explanation": "Cumhuriyet'te 'fon skandalı' tırnak içinde; kamuoyunda kullanılan bir adlandırmayı aktarıyor olabilir. 'Skandal' sözcüğü soruşturmanın boyutunu betimlemek için de kullanılıyor olabilir.",
+   "missing_context": [
+    "Tırnak işaretinin bir alıntıyı mı yoksa mesafe koymayı mı gösterdiği belirsiz."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 20:09] Son Dakika... AKP'de ikinci 'fon skandalı' depremi: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye'yi sarsan fon vurgunu soruşturması AK Parti yönetiminde ikinci istifayı getirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet 'deprem', Karar 'sarsan' metaforunu kullanıyor; ancak bunlar Türkçe siyasi haberde yerleşik deyimler ve bir düşman, çare ya da eylem yolu atamıyor.",
+   "alternative_explanation": "'Deprem' ve 'sarsmak' siyasi çalkantı için kalıplaşmış ifadelerdir.",
+   "missing_context": [
+    "Metaforun okur yorumunu etkilediğine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oğlu fon soruşturmasında iki defa sorgulanan ve şirketlerine tedbir konulan AKP Genel Başkan Yardımcısı Hayati Yazıcı, partideki görevlerinden istifa etti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Oğlunun adı fon vurgununa karışmıştı: Hayati Yazıcı AKP'deki görevlerinden istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; sol başlığı 'Oğlunun adı fon vurgununa karışmıştı' diyerek bir iddia işareti kullanmadan oğulla vurgun arasında bağ kuruyor. Ancak dil bir faillik değil, adın geçtiğini bildiriyor ve oğul başlıkta adıyla anılmıyor.",
+   "alternative_explanation": "'Adı karışmak' soruşturmada adın geçtiğini belirten yaygın bir ifade olup suç isnadı anlamına gelmeyebilir; lede'de sorgulama ve tedbir kararı gibi belgelenmiş olgular veriliyor.",
+   "missing_context": [
+    "Oğul hakkında bir suçlama ya da iddianame olup olmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 20:16] Fon vurgununda AK Parti'den ikinci istifa: Hayati Yazıcı da görevini bıraktı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 20:09] AKP yönetiminde ikinci fon krizi istifası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar ve t24 istifayı fon soruşturmasının AK Parti yönetiminde yol açtığı 'ikinci istifa' olarak bir dizi içine yerleştiriyor.",
+   "alternative_explanation": "Daha önce bir istifa yaşanmışsa bunu belirtmek olgusal bir bağlam bilgisidir; bu bir kusur değil.",
+   "missing_context": [
+    "İlk istifanın kim olduğu ve bağlantısı bu metinde açıklanmamış."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 20:28] Fon soruşturması: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 20:09] AK Parti Genel Başkan Yardımcısı Hayati Yazıcı partideki görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı partiyi kendi seslerinde 'AKP' ve 'AK Parti' olarak anıyor; ancak bu iki adın kendi başına bir meşruiyet değerlendirmesi taşıyıp taşımadığı metinden belirlenemiyor.",
+   "alternative_explanation": "'AKP' yaygın bir kısaltmadır ve birçok kurum tarafından kurumsal yazım kuralı olarak kullanılır; nitelendirme değil, kimlik belirtme işlevi görebilir.",
+   "missing_context": [
+    "Kurumların yazım kılavuzları bilinmiyor.",
+    "Adlandırma farkının okur algısına etkisine dair veri yok."
+   ]
+  }
+ ]
+}

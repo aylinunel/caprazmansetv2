@@ -1,0 +1,206 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde belirli bir iddianın, onu dile getirenin kimliğine göre kabul ya da reddedildiğini gösteren bir ifade yok.",
+   "alternative_explanation": "Haberler bir seçim sonucunu ve seçilen kişinin geçmişini aktarıyor.",
+   "missing_context": [
+    "Bir iddianın kaynağına göre farklı değerlendirildiğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir alandaki olumlu izlenimin başka bir alandaki yargıya açıkça bağlandığı bir ifade yok.",
+   "alternative_explanation": "Kariyer bilgileri biyografik bilgi olarak verilmiş olabilir.",
+   "missing_context": [
+    "Bir alandaki izlenimi başka bir yargıya bağlayan açık ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bir dönem Süleyman Soylu'ya yakın isimlerdendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum seçilen kişiyi bir siyasetçiye yakınlığıyla tanımlıyor; ancak seçimdeki oyların bu grup bağına dayandığı metinde açıkça kurulmuyor.",
+   "alternative_explanation": "Yakınlık bilgisi kariyer geçmişini açıklamak için verilmiş olabilir.",
+   "missing_context": [
+    "Oy verenlerin gerekçeleri",
+    "Grup üyeliğinin seçimi etkilediğine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yeniasya · 10:34] AYM’nin yeni başkanı Muhterem İnce — Anayasa Mahkemesi (AYM) Genel Kurulu'nda yapılan seçimde 9 oy alarak salt çoğunluğu sağlayan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı seçim bir kurumda kişinin mahkemeye giriş yolu üzerinden, diğerinde salt çoğunlukla seçilme üzerinden sunuluyor; bu farkın bir yargıya bağlandığı görülmüyor.",
+   "alternative_explanation": "Kurumlar farklı ama gerçek ayrıntıları seçmiş olabilir.",
+   "missing_context": [
+    "Çerçeve farkına bağlı bir tercih ya da yargı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 üyeden 8'inin oyunu alan Muhterem İnce 4 yıl için yeni AYM Başkanı seçildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Hukuk eğitimi almamış olan imam hatipli İnce",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Metin bir kişinin yüksek bir yargı makamına seçildiğini ve bir kurumda hukuk eğitimi almadığını belirtiyor; ancak bir iddia ya da kararın bu statüye dayandırıldığı gösterilmiyor.",
+   "alternative_explanation": "Seçim, yasal usule göre üyelerin oylamasıyla yapılmıştır; statünün gerekçe yerine geçtiğine dair metin yok.",
+   "missing_context": [
+    "Seçimde oy verenlerin gerekçeleri",
+    "Statünün bir kararı belirlediğine dair açık ifade"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde içsel motivasyonla yapılan bir etkinlik, ödül ve ödülden sonra katılımda düşüş bilgisi yok.",
+   "alternative_explanation": "Haberler bir seçim sonucunu aktarıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

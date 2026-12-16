@@ -1,0 +1,227 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza! İETT otobüsü ile otomobil çarpıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: Yaralılar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kurum kendi sesinde 'korkutan kaza' nitelemesini kullanıyor; aynı kaza başka kurumlarda bu değerlendirme olmadan aynı olgularla veriliyor.",
+   "alternative_explanation": "'Korkutan' nitelemesi kaza haberlerinde kalıplaşmış bir ifadedir ve otobüsün kolona çarpması gibi ayrıntılara dayanabilir.",
+   "missing_context": [
+    "Kaza anına ait görüntüler"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İETT otobüsü ile servis aracı çarpıştı: Çok sayıda yaralı var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kazayı veriyor ve farklar yaralı sayısının kesinliğinde; farklı bir boyut (maliyet/fayda, kazanan/kaybeden, sayı/kişi) öne çıkarılmıyor.",
+   "alternative_explanation": "Farklar ilk saatlerde bilginin eksik olmasından ve hız önceliğinden kaynaklanıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da İETT otobüsü ile servis aracı çarpıştı! Çok sayıda yaralı var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa'da İETT ile servis çarpıştı! 7 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa'da özel halk otobüsü ile servis minibüsünün karıştığı kazada 5 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı yaralı sayısı bir kurumda 'çok sayıda yaralı', başkasında '7 yaralı' olarak veriliyor; araç türü de 'İETT otobüsü' ve 'özel halk otobüsü' olarak farklılaşıyor. Ancak araç türü farkı olgusal bir tutarsızlık, 'çok sayıda' ise 7 kişi için savunulabilir bir niceleme.",
+   "alternative_explanation": "Farklar ilk bilgilerin belirsizliğinden ve ajans metinlerindeki ifade farklarından kaynaklanabilir; çağrışım farkı belirgin değil.",
+   "missing_context": [
+    "Otobüsün gerçekte İETT'ye mi özel halk otobüsüne mi ait olduğu"
+   ]
+  },
+  {
+   "card_id": "fear-appeal",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da korkutan kaza!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yaralıların hayati tehlikesinin bulunmadığı öğrenilirken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık 'korkutan kaza' diyor, başka bir kurum ise yaralıların hayati tehlikesi olmadığını aktarıyor; ancak 'korkutan' kartın örneklediği felaket/kâbus düzeyinde bir tehdit sözcüğü sayılmayabilir.",
+   "alternative_explanation": "Kazanın görüntüsü gerçekten ürkütücü olabilir; niteleme sonuç değil olay anı için kullanılmış olabilir.",
+   "missing_context": [
+    "Aynı kurumun habere eklediği ölçek bilgisi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay belirgin; ancak hiçbir kurum kazayı daha geniş bir eğilim veya kurumsal bağlama yerleştirmiyor.",
+   "alternative_explanation": "Tekil trafik kazası haberleri genellikle bağlam vermeden aktarılır.",
+   "missing_context": [
+    "İETT kazalarına dair dönemsel veriler"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde ikili seçenek sunan ifade yok.",
+   "alternative_explanation": "Haberler olay aktarımı.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararname haberinde aa başlığı yalnızca toplam sayıyı öne çıkarırken t24 başlığı başsavcı atamalarını ve Yenidoğan Çetesi savcısının görev yerinin değişmesini öne çıkarıyor; başlıklar olgunun farklı boyutlarını ön plana alıyor.",
+   "alternative_explanation": "t24 başlığının daha uzun olması ve kurumun yargı haberlerinde ayrıntı verme alışkanlığı farkı açıklayabilir; farklı vurgu tek başına yönlendirme anlamına gelmez.",
+   "missing_context": [
+    "Kurumların tam haber metinleri yok.",
+    "Yenidoğan savcısının görev değişikliğinin kararnamedeki diğer değişikliklerden farklı bir önemi olup olmadığı bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 19:12] HSK, mazeret kararnamesiyle 957 hakim ve Cumhuriyet savcısını yeni görevlerine atadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar 'görev yeri değişti' ile 'yeni görevlerine atadı' gibi farklı ifadeler kullanıyor; ancak bu farklar yan anlam değil anlatım biçimi ve uzunluk farkı.",
+   "alternative_explanation": "Her iki ifade de kararnamenin teknik içeriğini nötr biçimde aktarıyor; ajans metninin yeniden yazımından kaynaklanıyor olabilir.",
+   "missing_context": [
+    "'Mazeret' ve 'güz' kararnamesi adlandırmalarının aynı belgeyi mi gösterdiği tam olarak bilinmiyor."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HSK'den yargıda kapsamlı görev değişikliği!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 19:21] Kararname çıktı: 957 hakim ve savcının yeri değişti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim 'kapsamlı', haber7 ünlem işareti kullanıyor; ancak 'kapsamlı' 957 kişilik değişiklik için betimleyici bir sözcük ve olayı olumlu ya da olumsuz değerlendirmiyor.",
+   "alternative_explanation": "Ünlem ve 'kapsamlı' gibi sözcükler son dakika üslubunun ve sayının büyüklüğünün yansıması olabilir.",
+   "missing_context": [
+    "Sözcüklerin okur algısını nasıl etkilediğine dair veri yok."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçeneğe indiren bir ifade kullanmıyor.",
+   "alternative_explanation": "Haber bir atama kararnamesini aktarıyor; seçenek sunan bir tartışma yok.",
+   "missing_context": [
+    "Uygulanamaz: metinde ikili seçenek yok."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 19:16] HSK'nin mazeret kararnamesi 957 hakim ve savcının görev yerini değiştirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sondakika başlığı kararnamenin görev yerini değiştirdiğini söylüyor; bu nedensellik kararnamenin hukuki işlevinden kaynaklanıyor, salt birliktelik ya da zaman sırasına dayanmıyor.",
+   "alternative_explanation": "Atama kararnamesi görev yeri değişikliğinin doğrudan hukuki aracıdır; nedensellik iddiası belgelenmiş bir ilişkiyi aktarıyor.",
+   "missing_context": [
+    "Kararname metninin kendisi sağlanmamış."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "toplam 957 hâkim ve Cumhuriyet savcısının görev yeri değiştirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kararname yüzlerce kişiyi kapsayan kurumsal bir süreç ve kurumlar bunu toplam sayıyla veriyor; tek bir vaka bütün hikaye olarak sunulmuyor.",
+   "alternative_explanation": "Yenidoğan savcısının anılması tek bir vakaya indirgeme değil, toplam sayının yanında verilen ek ayrıntı.",
+   "missing_context": [
+    "Önceki kararnamelerle karşılaştırma verisi yok."
+   ]
+  }
+ ]
+}

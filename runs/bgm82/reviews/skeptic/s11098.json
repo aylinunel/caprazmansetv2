@@ -1,0 +1,221 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Denis Villeneuve imzalı \"Bond 26\"nın başrolü Robert Pattinson'un oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı oyuncu seçimi bir başlıkta rakip adayın ünlü eşi, bir başkasında yönetmen, bir diğerinde izleyici tepkisi üzerinden öne çıkarılıyor.",
+   "alternative_explanation": "Farklı vurgular kurumların okur kitlesine ve haberin yazıldığı zamandaki bilgi düzeyine göre değişebilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Alacakaranlık'ın vampiri smokini giydi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İngiliz oyuncu Robert Pattinson, Amazon MGM Studios'un yeni James Bond filminde",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Oyuncu bir başlıkta 'Alacakaranlık'ın vampiri', diğerlerinde 'İngiliz oyuncu' olarak anılıyor; ancak ilk ifade küçümseyici mi yoksa esprili bir tanıtım mı olduğu belirsiz.",
+   "alternative_explanation": "İfade, oyuncuyu en bilinen rolüyle tanıtan bir başlık oyunu olabilir; çağrışım farkı açık değil.",
+   "missing_context": []
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlü oyuncu Robert Pattinson, dev rakiplerini geride bırakarak sinema tarihinin en prestijli rollerinden birini resmen devraldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "efsanevi 007 karakterine İngiliz aktör Robert Pattinson'ın hayat vereceğini",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İngiliz oyuncu Robert Pattinson, Amazon MGM Studios'un yeni James Bond filminde \"007\" karakterini canlandıracak.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı kurumlar kendi seslerinde 'dev rakipler', 'en prestijli', 'efsanevi' gibi değerlendirici sözcükler kullanıyor; başka kurumlar aynı olguyu bunlar olmadan veriyor.",
+   "alternative_explanation": "Eğlence haberlerinde abartılı dil türün yerleşik bir özelliğidir; rolün prestiji yaygın kabul gören bir değerlendirmedir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pattinson bu rolü oynayan yedinci oyuncu olacak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Daniel Craig'in yerine '007' rolünü kimin devralacağına dair yıllardır süren spekülasyon son buldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar seçimi uzun süreli bir seri ve önceki oyuncular dizisi içinde konumluyor.",
+   "alternative_explanation": "Seri bağlamı rolün doğası gereği olgusal bir arka plandır.",
+   "missing_context": []
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde iki seçeneği tek seçenek olarak sunan ifade yok.",
+   "alternative_explanation": "Haberler bir duyuruyu aktarıyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık kararın izleyicileri böldüğünü söylüyor; ancak açık bir nedensellik bağlacı yok ve iddia yalnızca bir tepki aktarımı olarak okunabilir.",
+   "alternative_explanation": "İfade kamuoyu tepkisini betimleyen bir kalıp olabilir; kanıt türü metinde verilmiyor.",
+   "missing_context": [
+    "Bölünmüş tepkiye dair veri (anket, sosyal medya analizi)"
+   ]
+  }
+ ]
+}

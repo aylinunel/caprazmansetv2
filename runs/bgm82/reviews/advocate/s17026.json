@@ -1,0 +1,282 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2 şüphelinin yurt dışında olduğu tespit edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Yurt dışındaki iki kişi Milli Gazete'de 'firari', Haberler'de 'aranıyor', Türkiye Gazetesi'nde 'yurt dışında olduğu tespit edildi' diye anılıyor; 'firari' kaçma çağrışımı taşıyarak diğerlerinden ayrışıyor.",
+   "alternative_explanation": "'Firari' hakkında yakalama kararı bulunan ve bulunamayan kişiler için kullanılan hukuki bir terim de olabilir.",
+   "missing_context": [
+    "İki kişinin yurt dışına ne zaman ve nasıl çıktığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 08:20] Sarıgül soruşturmasında yeni operasyon: 9 kişi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında sıcak gelişme: Çok sayıda kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı operasyonu Sol gözaltı kararı sayısı, Evrensel gözaltına alınanlar, Milli Gazete firari kişiler, Akit ise 'çok sayıda' gözaltı boyutuyla başlığa taşıyor.",
+   "alternative_explanation": "Rakam ve vurgu farkları ilk saatlerde değişen bilgilerden kaynaklanabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında sıcak gelişme: Çok sayıda kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 08:20] Sarıgül soruşturmasında yeni operasyon: 9 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete 'firari!', Akit 'sıcak gelişme' gibi kendi seslerinde değerlendirici ifadeler kullanıyor; Evrensel aynı olguyu bu ifadeler olmadan veriyor.",
+   "alternative_explanation": "İfadeler son dakika haberciliğinin kalıp dilinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni dalga operasyon: 9 şüpheli gözaltında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni dalga! Çok sayıda gözaltı var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar operasyonu 'yeni dalga' olarak anlatıyor; ancak 'dalga operasyon' Türkçe asayiş haberciliğinde yerleşik bir kalıp olduğundan açık bir rol ya da eylem yolu atadığı belirsiz.",
+   "alternative_explanation": "İfade ardışık operasyonları anlatan standart bir terim olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2 şüphelinin yurt dışında olduğu tespit edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı iki kişi Milli Gazete'de 'isim firari', Haberler'de 'kişi', Türkiye Gazetesi'nde 'şüpheli' diye anılıyor; 'firari' etiketi tanımlamanın ötesinde adaletten kaçma değerlendirmesi taşıyor.",
+   "alternative_explanation": "Etiket, gözaltı kararına rağmen bulunamayan kişiler için hukuki dilde kullanılabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül ailesine yönelik yürütülen kara para aklama soruşturmasında 11 şüpheli daha gözaltına alındı.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kaynağı belirsiz para aklandığı iddialarına ilişkin soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; Yeni Şafak spotta 'Sarıgül ailesine yönelik yürütülen kara para aklama soruşturması' diyerek iddia işareti kullanmazken Haber7 'iddialarına ilişkin' diyor. Ancak hiçbir başlık bir aktörü özne yaparak açıkça suç yüklemiyor.",
+   "alternative_explanation": "Soruşturmanın adı başsavcılık açıklamasındaki suç tanımından alınmış olabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının ifadeleri"
+   ]
+  }
+ ]
+}

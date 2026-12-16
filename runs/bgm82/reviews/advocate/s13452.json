@@ -1,0 +1,221 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı’ndan dev personel alımı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kamuda 1170 kişilik istihdam fırsatı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 08:04] İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurumların kendi sesindeki 'dev' ve 'fırsat' sözcükleri ilanı olgunun ötesinde olumlu bir değerlendirmeyle sunuyor; başka kurum aynı olguyu bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Kariyer haberlerinde 'fırsat' okur ilgisini çekmeye yönelik yerleşik bir kalıp olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı yüzlerce personel alacak!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı’ndan dev personel alımı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı alım kurumların kendi sesinde 'yüzlerce', 'dev' ve sayıyla '1170 sözleşmeli' olarak veriliyor; sözcükler alımın büyüklüğüne dair farklı çağrışım taşıyor.",
+   "alternative_explanation": "Farklar başlık uzunluğu ve üslup tercihlerinden kaynaklanabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 10:12] 60 KPSS puanıyla kamuya girme fırsatı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 04:56] 1170 sözleşmeli personel için İçişleri Bakanlığı sözlü sınav düzenleyecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 07:50] İçişleri Bakanlığı 1170 personel alacak: KPSS puan şartı en az 60 ve üzeri",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ilanı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: fırsat, sözlü sınav yöntemi, KPSS şartı.",
+   "alternative_explanation": "Kurumlar okur kitlelerinin en çok sorduğu soruya göre vurgu seçmiş olabilir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "60 KPSS puanıyla kamuya girme fırsatı: İçişleri Bakanlığı 1170 personel alacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olay (ilan) tanımlanabilir; ancak başlıkların ana cümlesi ilanın kendisini veriyor, ondan doğacak bir sonucu değil.",
+   "alternative_explanation": "'Fırsat' ifadesi bir öngörü değil ilanın nitelendirilmesidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir oran ya da pay sunmuyor; yalnızca kadro sayısı ve puan şartı veriliyor.",
+   "alternative_explanation": "Sayılar ilanın olgusal içeriği.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde açık bir nedensellik ifadesi yok.",
+   "alternative_explanation": "Haberler bir ilanı aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

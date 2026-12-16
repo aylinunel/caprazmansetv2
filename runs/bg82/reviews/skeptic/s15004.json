@@ -1,0 +1,217 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim başlığında kanser ve 'beyinde erime' gibi çarpıcı ayrıntılar öne çıkıyor; ancak bu ayrıntının bir yargıyı haksız biçimde etkilediği metinde açıkça görülmüyor.",
+   "alternative_explanation": "Raporun ek bulguları haber değeri taşıyor; başlıkta ölüm nedeni de veriliyor, yani asıl bulgu göz ardı edilmiyor.",
+   "missing_context": [
+    "Okurun yargısına dair veri yok.",
+    "Ek bulguların ölümle ilişkisini raporun nasıl değerlendirdiği aktarılmıyor."
+   ]
+  },
+  {
+   "card_id": "attentional-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar arasında karşılaştırma, bazılarının ek bulgulara (tiroid kanseri), bazılarının ölüm nedenine dikkat verdiğini gösteriyor; ancak bu dikkat farkı belirli bir hatalı sonuca bağlanmıyor.",
+   "alternative_explanation": "Ek bulgular okur ilgisi açısından yeni bilgi olduğu için öne çıkarılmış olabilir; çoğu kurum ölüm nedenini de veriyor.",
+   "missing_context": [
+    "Dikkat farkının herhangi bir sonuca yol açtığına dair kanıt yok."
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hastalık bulguları olumsuz içeriklidir, ama olumlu ve karşılaştırılabilir kanıta kıyasla orantısız ağırlık verildiği belgelenmiyor.",
+   "alternative_explanation": "Otopsi raporu doğası gereği hastalık bulguları içerir; olumsuz içerik olayın kendisidir.",
+   "missing_context": [
+    "Takvim lede'i alkol/uyuşturucu bulunmadığını da veriyor; olumlu bilgi göz ardı edilmemiş olabilir."
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ölümüyle sevenlerini ve MasterChef izleyicilerini yasa boğan Kaşıkçı'nın otopsi raporu tamamlandı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin tanınan bir kişinin ölümünü konu alıyor; ancak bir yardım/kaynak tahsisi kararı ya da karar verici yok.",
+   "alternative_explanation": "Ünlü birinin ölümünün geniş haberleşmesi haber değeri kriterleriyle açıklanabilir; tahsis kararı söz konusu değil.",
+   "missing_context": [
+    "Tahsis ya da yardım kararı içeren hiçbir bilgi yok."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı raporu farklı vurgularla veren başlıklar var; ancak metin bu sunum farkına bağlı bir tercih ya da yargı göstermiyor.",
+   "alternative_explanation": "Vurgu farkı editoryal haber değeri seçiminden kaynaklanabilir.",
+   "missing_context": [
+    "Okur tepkisi ya da karar verisi yok."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu! Raporda dikkat çeken ayrıntı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir etkinliğe içsel motivasyon, ödül ve ödül sonrası katılım düşüşüne dair hiçbir veri yok.",
+   "alternative_explanation": "Kart bu olayla ilgisiz görünüyor.",
+   "missing_context": [
+    "Herhangi bir ödül/teşvik bilgisi yok."
+   ]
+  }
+ ]
+}

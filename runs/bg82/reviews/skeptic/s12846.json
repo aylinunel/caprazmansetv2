@@ -1,0 +1,207 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya açıklarında 3.6 büyüklüğünde deprem",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin, hatırlama kolaylığını, canlılığı ya da yakınlığı bir tahmin veya genelleme gerekçesi olarak kullanmıyor. Kümede ilgisiz depremler (Antalya, ABD, İzmir) de var; bunlar bir sıklık tahmininde kullanılmıyor.",
+   "alternative_explanation": "Başlıklar tekil bir olayı aktarıyor; olay sıklığına ilişkin bir tahmin yapılmıyor.",
+   "missing_context": [
+    "Sıklık ya da risk tahminine ilişkin açık bir ifade",
+    "İlgili temel oran verileri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde şiddetli deprem! Yaralılar var",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "şu ana kadar can veya mal kaybı bildirilmedi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ayrıntılar başlıklarda yer alıyor; ancak karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini ve bunun bir değerlendirmeyi etkilediğini gösteren bir kayıt yok. Yaralı haberi sonradan gelen bilgiye dayanıyor; erken haberlerde kayıp bildirilmediği de yer alıyor.",
+   "alternative_explanation": "Olumsuz içerik olayın doğasından (kaza, ceza istemi, yangın vb.) kaynaklanıyor; orantılı bir haber aktarımı olabilir.",
+   "missing_context": [
+    "Aynı kurumların karşılaştırılabilir olumlu gelişmeleri nasıl verdiğine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD Jeolojik Araştırmalar Merkezi'nin (USGS) verilerine göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir değer yer alıyor; ancak sonraki bir tahminin bu değere açıkça bağlanıp gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Farklı sayılar bilginin zaman içinde güncellenmesinden ya da farklı kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Sonraki tahminin önceki değere dayandırıldığını gösteren açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "parasocial-trust-in-ai",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'nun Junin bölgesinde 6,7 büyüklüğünde deprem meydana geldi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde konuşma yapan bir yapay zekâ ya da ona yönelik algılanan bir ilişki hiç yer almıyor.",
+   "alternative_explanation": "Haber bir doğal afeti aktarıyor; yapay zekâyla etkileşime dair bir unsur bulunmuyor.",
+   "missing_context": [
+    "Yapay zekâyla etkileşime ve bu etkileşime dayalı bir karara ilişkin herhangi bir veri"
+   ]
+  }
+ ]
+}

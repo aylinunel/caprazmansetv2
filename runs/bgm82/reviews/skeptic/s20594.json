@@ -1,0 +1,192 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İş insanı Abdullah Kiğılı hayatını kaybetti! Cenaze programı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABDULLAH KİĞILI ÖLÜM NEDENİ NE, HASTALIĞI NEYDİ?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı vefatı takvim siyasi bir alıntı, sozcu girişimcilik öyküsü, ahaber cenaze programı, cnnturk ise ölüm nedeni üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Vefat haberlerinde kurumlar okurun en çok merak edeceğini düşündükleri ayrıntıyı ve arama motoru sorgularını öne çıkarabilir.",
+   "missing_context": [
+    "Alıntının hangi bağlamda söylendiği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tekstil patronu Abdullah Kiğılı öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kiğılı Yönetim Kurulu Başkanı Abdullah Kiğılı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İş insanı Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm için evrensel \"öldü\" ve \"patron\", aa \"vefat etti\", diğerleri \"iş insanı ... hayatını kaybetti\" diyor; \"patron\" sınıfsal, \"vefat\" saygı çağrışımı taşıyor.",
+   "alternative_explanation": "\"Öldü\" yalın haber dili tercihi, \"vefat\" ise geleneksel saygı kalıbı olabilir; fark kısmen üslup düzeyindedir.",
+   "missing_context": [
+    "Evrensel'in diğer vefat haberlerinde kullandığı ifadeler"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Vefat haberi bir olay olarak veriliyor; başlık ve girişler biyografi sunuyor ama olayı bir eğilim, dizi ya da kurumsal süreç içine yerleştirmiyor.",
+   "alternative_explanation": "Biyografik bilgi arka plan olarak verilmiş; tematik bir çerçeve kurulmuyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iş insanı Abdullah Kiğılı (83), kaldırıldığı hastanede hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi yok; ölüm nedeni bazı başlıklarda yalnızca soru olarak geçiyor.",
+   "alternative_explanation": "Soru biçimli başlıklar arama sorgularına yanıt verme amacı taşıyor, bir nedensellik iddiası içermiyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bağlam ya da diğer haberler konunun yinelenen veya yapısal bir sorun olduğunu göstermiyor; tek bir kişinin vefatı doğası gereği tekil bir olaydır.",
+   "alternative_explanation": "Vefat haberi yapısal bir sorunun habere dönüşmesi değil, tekil bir olaydır.",
+   "missing_context": []
+  }
+ ]
+}

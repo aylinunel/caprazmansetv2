@@ -1,0 +1,293 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 14:26] \"Onlar TV\"ye erişim engeli getirildi — Ankara Cumhuriyet Başsavcılığı, YouTube ve X üzerinden yayın yapan Onlar TV hakkında resen soruşturma başlattı.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "sol kendi başlığında kararı 'Basına sansürde yeni halka', diken 'Sansür tam gaz' olarak niteliyor. haberturk aynı kararı 'sansür' ve 'tam gaz' değerlendirmeleri olmadan, savcılık soruşturması ve erişim engeli olgularıyla veriyor.",
+   "alternative_explanation": "'Sansür' nitelemesi basın özgürlüğü örgütlerinin erişim engellerine ilişkin yerleşik terimi olarak kullanılmış olabilir; olgunun yorumudur, olgu dışı bir iddia olmayabilir.",
+   "missing_context": [
+    "Kararın gerekçesinin tam metni",
+    "Kararın itiraz sonrası durumu"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "muhalefetin sözcülüğünü yapan Onlar TV'nin",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve yayınlarıyla bilinen Onlar TV",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "YouTube ve X üzerinden yayın yapan Onlar TV",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kanal takvim'in kendi anlatımında 'muhalefetin sözcülüğünü yapan', karar'da 'Fon vurgununa ilişkin haber ve yayınlarıyla bilinen', haberturk'te 'YouTube ve X üzerinden yayın yapan' olarak tanımlanıyor. İlk iki etiket yalın tanımlamanın ötesine geçiyor: biri kanalı bağımsız habercilik yerine siyasi sözcülükle, diğeri haberciliğiyle tanımlıyor.",
+   "alternative_explanation": "Tanımlar okura kanalın kimliği ve yayın içeriği hakkında bağlam verme amacı taşıyabilir.",
+   "missing_context": [
+    "Kurumların Onlar TV'yi önceki haberlerde nasıl tanımladığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 14:26] \"Onlar TV\"ye erişim engeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 15:37] Onlar TV kapandı mı?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 15:03] Başsavcılık harekete geçti!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı karar sol'da 'sansür', haberturk'te 'erişim engeli', haberler'de 'kapandı mı?' sorusuyla, star'da 'Başsavcılık harekete geçti!' kalıbıyla veriliyor. 'Sansür' kısıtlamayı haksız bir müdahale olarak, 'harekete geçti' ise kurumun etkin eylemi olarak çağrıştırıyor.",
+   "alternative_explanation": "'Erişim engeli' teknik terim, 'sansür' ise yaygın eleştirel karşılığı; fark kısmen üslup farkı olabilir.",
+   "missing_context": [
+    "Kurumların benzer kararlarda aynı sözcükleri kullanıp kullanmadığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 14:27] Son dakika! Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:33] Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı erişim engeli olgusunda sol basın özgürlüğü boyutunu, karar kanalın engellenmeden önce yaptığı haberi (fon vurgunu), sabah ise başsavcılığın başlattığı soruşturmayı öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar okurlarının en çok ilgileneceği boyutu öne çıkarmış olabilir; bu, olgunun çarpıtılması anlamına gelmez.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı — Basına dönük sansür uygulamalarına bir yenisi daha eklendi. Ankara Cumhuriyet Başsavcılığı'nın \"halkı yanıltıcı bilgiyi alenen yayma\" iddiasıyla",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 14:35] Onlar TV'ye soruşturma: YouTube ve X hesaplarına erişim engeli — Onlar TV hakkında “halkı yanıltıcı bilgiyi alenen yayma” iddiasıyla soruşturma açıldı. Kanalın YouTube ve X hesapları engellendi.",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol'un başlık ve girişinde birden çok tercih var: 'sansür' nitelemesi, kararı bir dizinin 'yeni halka'sı ve 'bir yenisi daha' olarak sunma ve suçlamayı 'iddiasıyla' ifadesiyle verme. Üçü de kararı eleştirel yönde konumlandırıyor. evrensel aynı olguları bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Bu tercihler kurumun basın özgürlüğü konusundaki açık editoryal duruşunu yansıtır; olgu aktarımı doğru kalmaktadır.",
+   "missing_context": [
+    "Önceki 'halka'ların hangi kararlar olduğu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı — Basına dönük sansür uygulamalarına bir yenisi daha eklendi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununa ilişkin haber ve yayınlarıyla bilinen Onlar TV",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haber, Onlar TV'nin hesaplarına getirilen erişim engeli olayı. sol bunu kendi başlık ve girişinde 'Basına dönük sansür uygulamalarına bir yenisi daha' diyerek bir dizinin parçası olarak, karar ise kanalın önceki fon vurgunu haberleri bağlamında konumlandırıyor.",
+   "alternative_explanation": "Bağlam vermek okurun olayı anlamasına yardımcı olur; hangi bağlamın seçildiği okumayı şekillendirse de tek başına kusur değildir.",
+   "missing_context": [
+    "Dizinin önceki örneklerine ilişkin somut bilgi"
+   ]
+  }
+ ]
+}

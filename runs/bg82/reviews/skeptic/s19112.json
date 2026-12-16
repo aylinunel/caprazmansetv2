@@ -1,0 +1,205 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "atanması \"hülle\" olarak nitelenen Muhterem İnce",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir seçim sonucunu ve seçilen kişinin geçmişini aktarıyor; bir iddianın kaynağı nedeniyle farklı değerlendirildiğine dair açık ya da karşılaştırmalı bir kanıt yok.",
+   "alternative_explanation": "Seçilen kişinin kariyerine yer vermek, yeni bir kurum başkanını tanıtan haberlerde olağan bir pratiktir.",
+   "missing_context": [
+    "\"Hülle\" nitelemesini kimin yaptığı",
+    "Aynı kurumların önceki AYM başkanlarını nasıl tanıttığı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kariyerinin büyük bölümünü İçişleri Bakanlığı'nda geçiren İnce, kaymakamlık, valilik ve bakan yardımcılığının ardından 2022'de AYM üyeliğine seçilmişti.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin kariyer bilgisini aktarıyor ancak bir alandaki olumlu izlenimin başka bir alandaki yargıya açıkça bağlandığını göstermiyor.",
+   "alternative_explanation": "Kariyer özeti yalnızca biyografik bilgi işlevi görüyor olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bir dönem Süleyman Soylu'ya yakın isimlerdendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kurum seçilen kişiyi bir siyasetçiye yakınlığıyla tanımlıyor; ancak metin grup üyeliğine bağlı tutarsız bir standart ya da gerekçesiz bir avantaj açıkça göstermiyor.",
+   "alternative_explanation": "Siyasi yakınlık bilgisi, yüksek yargı başkanının bağımsızlığına ilişkin kamusal tartışmayla ilgili bir arka plan olarak verilmiş olabilir.",
+   "missing_context": [
+    "Seçimde oy veren üyelerin gerekçeleri",
+    "Yakınlık iddiasının kaynağı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı seçimi farklı vurgularla veriyor; metin eşdeğer seçeneklerin açıkça tanımlanıp sunuma bağlı bir tercih yapıldığını göstermiyor.",
+   "alternative_explanation": "Başlık farklılıkları kurumların okur kitlesine yönelik editoryal tercihlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anayasa Mahkemesi (AYM) Genel Kurulunda yapılan seçimde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin bir yüksek yargı organının seçim kararını aktarıyor; ancak bu statünün bir iddiayı değerlendirmenin yerine geçtiğine dair bir akıl yürütme yok.",
+   "alternative_explanation": "Resmi bir kurul kararının haberleştirilmesi otoriteye bağlı bir yanlılık değil, olgunun aktarımıdır.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca haber başlıkları ve girişlerinden oluşuyor; kartın gerektirdiği açık bir akıl yürütme, karar ya da gerekçe metinde yer almıyor.",
+   "alternative_explanation": "Farklılıklar haber değeri, yer darlığı, ajans metninin kullanılması veya yayın saatinden kaynaklanan olağan editoryal seçimler olabilir.",
+   "missing_context": [
+    "Editoryal karar sürecine ya da gerekçesine dair doğrudan bir anlatım",
+    "Aynı kurumun benzer olaylardaki karşılaştırmalı yayın davranışı"
+   ]
+  }
+ ]
+}

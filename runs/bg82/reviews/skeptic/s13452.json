@@ -1,0 +1,205 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamuda 1170 kişilik istihdam fırsatı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "1170 sözleşmeli personel için İçişleri Bakanlığı sözlü sınav düzenleyecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı olguyu farklı vurgu ve sözcüklerle veriyor; ancak metin, eşdeğer seçenekler arasında sunuma bağlı bir tercih ya da yargı kaydetmiyor. Akşam alımı 'fırsat' olarak, Sondakika sınav koşulu üzerinden veriyor; buna bağlı bir yargı metinde yok.",
+   "alternative_explanation": "Başlık farkları yayın saati, sonradan güncellenen bilgi, alan kısıtı ve kurumun yazım üslubuyla açıklanabilir; bir karar vericinin çerçeveye göre yargı değiştirdiği gözlenmiyor.",
+   "missing_context": [
+    "Farklı çerçevelerin okur yargısını değiştirdiğini gösteren karşılaştırmalı veri",
+    "Kurumların başlık seçimine ilişkin editoryal açıklama"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı’ndan dev personel alımı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar çarpıcı bir ayrıntıyı öne çıkarıyor; ancak metin bu ayrıntının bir yargı ya da kararı gerekçesiz biçimde belirlediğini göstermiyor.",
+   "alternative_explanation": "Çarpıcı ayrıntının başlığa taşınması haber değeri ve okur ilgisi açısından olağan bir seçim olabilir; karşı kanıtın göz ardı edildiği gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da bir karar vericinin çarpıcı ayrıntıya orantısız ağırlık verdiğini gösteren karşılaştırmalı veri"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "60 KPSS puanıyla kamuya girme fırsatı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar olumlu bir beklentiyi ('fırsat') dile getiriyor; ancak metin karşı kanıt ya da temel oran sunup bunun göz ardı edildiğini göstermiyor. 'Kamuya girme fırsatı' olumlu bir beklenti; ancak başvuru/kadro oranı gibi karşı kanıt metinde yok.",
+   "alternative_explanation": "İstihdam ilanının olumlu sunulması ilanın içeriğini aktarıyor; olasılık tahmini yapılmıyor.",
+   "missing_context": [
+    "Başvuru sayısı ve kadro başına aday oranı",
+    "Önceki benzer alımlarda yerleştirme oranları"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı yüzlerce personel alacak!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı ve Jandarma binlerce personel alımı yapacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde önceki bir değer yer alıyor; ancak sonraki bir tahminin bu değere açıkça bağlanıp gerekçesiz biçimde ona yakın tutulduğu gösterilmiyor.",
+   "alternative_explanation": "Farklı sayılar bilginin zaman içinde güncellenmesinden ya da farklı kaynak kullanımından kaynaklanabilir.",
+   "missing_context": [
+    "Sonraki tahminin önceki değere dayandırıldığını gösteren açık bir ifade"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sağlık Bakanlığı personel alımı 2026 ne zaman?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "başvuruların 1-11 Aralık 2026 tarihleri arasında e-Devlet üzerinden alınacağı belirtildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "başvurular 7-11 Aralık tarihleri arasında e-Devlet üzerinden gerçekleştirilecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde hatırlanan bir öğe ile atfedilen kaynağı arasında açık bir uyuşmazlık ve bunu gösteren bir kayıt ya da düzeltme yok. Takvim 1-11 Aralık, diğerleri 7-11 Aralık diyor; kümede Sağlık Bakanlığı haberi de var. Bunlar aktarım tutarsızlığı ya da kümeleme hatası olabilir; bir hatırlama-kaynak karışıklığı kaydı değil.",
+   "alternative_explanation": "Kurumlar arasındaki farklar, aynı resmi kaynağın farklı saatlerde güncellenen bilgisinden ya da ayrı haberlerin aynı kümede toplanmasından kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların bilgiyi hangi kaynaktan aldığını gösteren kayıt",
+    "Sonradan yayımlanan düzeltmeler"
+   ]
+  }
+ ]
+}

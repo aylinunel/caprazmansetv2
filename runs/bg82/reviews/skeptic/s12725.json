@@ -1,0 +1,187 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kazanın çarpıcı yönleri öne çıkarılıyor; ancak bu belirginliğin bir yargıyı ya da sıklık tahminini haksız biçimde belirlediğine dair açık bir ifade yok.",
+   "alternative_explanation": "Ciddi bir trafik kazasını dramatik dille vermek haber üslubudur; bir karar ya da çıkarım içermez.",
+   "missing_context": [
+    "Kazanın bir risk ya da politika yargısına dayanak yapıldığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kazada yaralanan 18 kişi ambulansla hastaneye kaldırıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz bir olay aktarılıyor; olumsuz kanıta karşılaştırılabilir olumlu kanıta göre orantısız ağırlık verildiğini gösteren bir veri yok.",
+   "alternative_explanation": "Kaza haberinin doğası gereği olumsuz olması negatiflik yanlılığı değildir.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin göz ardı edildiğini gösteren tekrarlı davranış"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sakarya'da zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin kolay hatırlanan örnekleri bir tahmin ya da genelleme gerekçesi olarak kullanmıyor; yalnızca tekil kazalar aktarılıyor.",
+   "alternative_explanation": "Birden fazla kazanın aynı kümeye girmesi haber gruplamasından kaynaklanıyor; bir sıklık çıkarımı yapılmıyor.",
+   "missing_context": [
+    "Kazalardan bir risk genellemesi çıkarıldığını gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gelen ilk bilgiler arasında çok sayıda yaralının olduğu yer aldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde birinin iç durumunun başkalarınca anlaşılabileceğine inandığına dair hiçbir atıf yok.",
+   "alternative_explanation": "Haberler yalnızca olgusal kaza bilgisi veriyor.",
+   "missing_context": []
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kazaya ilişkin inceleme başlatıldı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde belirli bir eyleme bağlı ödül ya da ceza tanımlanmıyor.",
+   "alternative_explanation": "İnceleme başlatılması bir teşvik değil, olağan usul işlemidir.",
+   "missing_context": []
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Olay yerine çok sayıda ambulans ve polis ekibi sevk edilirken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir kaynak tahsisi kararının zihinsel kategorilere göre farklı değerlendirildiğine dair bilgi yok.",
+   "alternative_explanation": "Ekip sevki olağan acil durum müdahalesidir.",
+   "missing_context": []
+  }
+ ]
+}
