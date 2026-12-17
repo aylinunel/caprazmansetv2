@@ -1,6 +1,11 @@
 # Handoff
 
-## Current handoff — SDE → owner / DevOps (2026-12-17)
+## Current handoff — SDE → owner / DevOps (2026-12-17, phase 2)
+Phase 2 built on `claude/tech-debt-phase2`, stacked on phase 1 (`.10x/decisions/sde/tech-debt-2026-12.md`). Merge phase 1 first.
+After billing is fixed, one `gh workflow run scraper-collect-recent.yml` checks the new `recent` artifact hop, the push job
+and the job summary. Phase 3 (repo size) stays an owner decision; recommendation: do not do it.
+
+## Earlier handoff — SDE → owner / DevOps (2026-12-17)
 Phase 1 built and verified locally (`.10x/decisions/sde/tech-debt-2026-12.md`). Owner: review and merge the PR; fix GitHub billing;
 then run `gh workflow run daily-analysis.yml` and `gh workflow run scraper-collect-recent.yml` once and check the `state` artifact,
 the `pipeline-state` push and (on a failure) the issue. Next: phase 2 in the plan.

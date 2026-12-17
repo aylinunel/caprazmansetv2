@@ -12,7 +12,7 @@ from pathlib import Path
 from .config import REPO, SCORER
 
 SITE = REPO / "site"
-VENDOR = REPO / "public" / "vendor"
+VENDOR = SITE / "vendor"
 V7_ORDER = ["logic", "core", "graph", "viz", "dots", "fog", "press", "motion", "home", "anlati", "anlativ", "olay", "oruntu", "kurum", "parti", "yontem", "ilan", "yenilikler", "aiimza", "lens", "desk"]
 
 

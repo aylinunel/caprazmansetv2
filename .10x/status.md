@@ -1,11 +1,13 @@
 # Status
 
 ## tech-debt-2026-12 (2026-12-17)
-Phase: **Phase 1 implemented and verified locally → PR awaiting owner review**
+Phase: **Phase 1 and 2 implemented and verified locally → PRs awaiting owner review**
 - [x] Tech-debt pass, system map, guardrails review
 - [x] 10x review: Staff, DevOps, SRE, QA, Security — all "approve with changes"; plan revised (`.10x/specs/2026-12-17-tech-debt-plan.md`)
 - [x] ADR 0004 (`docs/adr/0004-ci-hardening.md`)
 - [x] Phase 1 tasks 1–9 (branch `claude/tech-debt-phase1`); QA report `.10x/reviews/2026-12-17-qa-report.md`, security `.10x/reviews/2026-12-17-security-review.md`
+- [x] Phase 2: vendor source in `site/vendor`, mesa lab label, smoke polling, collector summary + push job (branch `claude/tech-debt-phase2`)
+- [ ] Owner: protect `main` (Settings → Branches)
 - [ ] Verify workflows with `workflow_dispatch` once billing is fixed
 
 # Status
