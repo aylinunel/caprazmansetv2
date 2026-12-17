@@ -1,0 +1,56 @@
+# Çapraz Manşet — notes for agent sessions
+
+Read these first; they replace re-discovery:
+- `.10x/status.md` and `.10x/handoff.md`: where work stands and what is next.
+- `docs/architecture/ARCHITECTURE.md` (system, schedules, state stores, recovery) and
+  `docs/architecture/SECURITY.md` (trust boundaries, personal-data flow, open risks S1–S7).
+- `docs/adr/` for decisions (0002 pipeline, 0003 daily analysis, 0004 CI hardening).
+- `graphify-out/` (see below) for "where is X / what calls Y".
+
+## Layout
+`scraper/` collector (every 6 h → `backfill-data` branch) · `pipeline/` analysis (`python -m capraz_pipeline`) ·
+`biasguard/` AI review · `shared/analysis/rules.cjs` scorer · `site/` page sources (`site.assemble()` builds one
+`index.html`; `site/vendor/` is the source of the vendored libraries) · `validation/` feedback, gates, labs
+(`mesa_bias_expanded/` is a vendored lab: excluded from ruff, checksummed) · `public/` frozen 8.2 build: never edit by hand.
+
+## Checks (all must pass before a PR)
+```
+cd pipeline && python -m unittest discover -s tests
+python -m unittest discover -s biasguard -t .
+python -m unittest discover -s validation/tests -t .
+python -m unittest discover -s tests_repo -t .
+cd scraper && python -m unittest
+node site/tests/logic.test.cjs
+ruff check --no-cache . && actionlint
+# page: assemble into a scratch dir, then
+node site/tests/lint-page.cjs <dir> && node site/tests/smoke.cjs <dir> <outDir>   # smoke ≈ 8 min
+```
+Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/olaylar?t=liste&f=konu`).
+
+## Rules that are easy to miss
+- Work on a branch and open a PR; merge only when the owner asks. GitHub access is REST via `gh api`
+  (GraphQL is blocked); merge with `merge_method=merge` and a `sha` guard.
+- GitHub Actions is blocked by a billing problem (Dec 2026): workflow changes are verified locally only
+  (actionlint, `tests_repo`, scripts against a bare repo). The session proxy also blocks Actions API paths and
+  repository-settings writes.
+- Every workflow `uses:` is pinned to a 40-char SHA; a job that installs packages never holds a write token
+  (`tests_repo/test_ci.py` enforces both). Python installs for pushing jobs use the hash locks.
+- Never print national ID numbers; report counts only. Masking lives in `pipeline/capraz_pipeline/privacy.py`.
+- Scraping: robots-aware, honest user agent, no block evasion, no live network in tests.
+- The Final CM claude.ai artifact (slug `ceeaed71-b2d6-40b9-9501-f8f02b7666cd`) is public: every publish sets
+  `shared_live="public"` and `artifact_title="Final CM"`. Run `scripts/freshness.sh` before refreshing it.
+- CDN fallback scripts carry SRI hashes in `site/js/v7/core.js` (`CDN_SRI`); a new CDN URL needs a hash
+  (`tests_repo/test_cdn_sri.py`).
+
+## graphify
+
+This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
+If `graphify` is not on PATH (fresh container): `uv tool install graphifyy` (or `pip install graphifyy`). The hooks in
+`.claude/settings.json` skip quietly until it is installed.
+
+Rules:
+- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
+- Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
+- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
