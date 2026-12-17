@@ -14,8 +14,7 @@ function motionLoad() {
   if (motionP) return motionP;
   var one = function (src, i) {
     return new Promise(function (ok, no) {
-      var s = document.createElement("script");
-      s.src = src[i];
+      var s = scriptTag(src[i]);
       s.onload = ok;
       s.onerror = function () { s.remove(); if (i + 1 < src.length) one(src, i + 1).then(ok, no); else no(); };
       document.head.appendChild(s);

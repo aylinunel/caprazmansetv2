@@ -10,8 +10,7 @@ function g6Load(cb) {
   if (G6Q) return G6Q.push(cb);
   G6Q = [cb];
   var i = 0, next = function () {
-    var s = document.createElement("script");
-    s.src = G6_SRC[i++];
+    var s = scriptTag(G6_SRC[i++]);
     s.onload = function () { var q = G6Q; G6Q = null; q.forEach(function (f) { f(); }); };
     s.onerror = function () { if (i < G6_SRC.length) next(); else { G6Q = null; [].forEach.call(document.querySelectorAll(".g6-box"), function (b) { b.classList.add("g6-fail"); }); } };
     document.head.appendChild(s);

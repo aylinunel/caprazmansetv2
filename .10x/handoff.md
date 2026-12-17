@@ -2,7 +2,7 @@
 
 ## Current handoff — security → SDE / owner (2026-12-17, architecture docs)
 Read `docs/architecture/SECURITY.md` §4. Owner: S1 (make `caprazmansetfinal` private), S2 (protect `main`).
-SDE: S3 (SRI on CDN fallbacks or drop them), then S7; S4/S5 when the site next changes.
+SDE: S3 done (SRI); next S7; S4/S5 when the site next changes.
 
 ## Current handoff — SDE → owner / DevOps (2026-12-17, phase 2)
 Phase 2 built on `claude/tech-debt-phase2`, stacked on phase 1 (`.10x/decisions/sde/tech-debt-2026-12.md`). Merge phase 1 first.

@@ -71,7 +71,7 @@ function d3Load(cb) {
   if (D3Q) return D3Q.push(cb);
   D3Q = [cb];
   var i = 0, next = function () {
-    var s = document.createElement("script"); s.src = D3_SRC[i++];
+    var s = scriptTag(D3_SRC[i++]);
     s.onload = function () { var q = D3Q; D3Q = null; q.forEach(function (f) { f(); }); };
     s.onerror = function () { if (i < D3_SRC.length) next(); else { D3Q = null; [].forEach.call(document.querySelectorAll(".ai-d3"), function (b) { b.innerHTML = '<p class="ai-fail">Grafik yüklenemedi; aynı veri “Tabloyu göster” altında.</p>'; }); } };
     document.head.appendChild(s);
