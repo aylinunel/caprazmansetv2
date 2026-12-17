@@ -6,6 +6,9 @@ command -v graphify || uv tool install graphifyy==0.9.114   # or: pip install gr
 graphify query "pipeline entry point"                       # should print nodes from graphify-out/graph.json
 ```
 0.9.114 built the committed graph; upgrade both together.
+The cloud setup script installs it and runs `graphify update .` when code changed after the graph was last committed;
+modified `graphify-out/` files at session start come from that. Commit them on a branch (community names reset to the
+nearest hub label until the next `/graphify --update`).
 
 Read these first; they replace re-discovery:
 - `.10x/status.md` and `.10x/handoff.md`: where work stands and what is next.
