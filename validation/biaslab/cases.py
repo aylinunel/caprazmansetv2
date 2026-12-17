@@ -8,7 +8,6 @@ from typing import Literal
 
 KINDS = ("positive", "inactive_control", "boundary_control", "missing_context", "quoted_control")
 PERTURBATIONS = ("none", "reverse_outlets", "relabel_outlets", "irrelevant_detail")
-STATUSES = ("supported", "contextual_effect", "not_supported", "uncertain", "unassessed", "ineligible", "error")
 _POSITIVE = frozenset({"supported", "contextual_effect"})
 
 

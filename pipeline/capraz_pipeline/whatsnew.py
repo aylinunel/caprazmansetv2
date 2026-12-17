@@ -8,19 +8,15 @@ comparison, so the page needs no 8.0 files at run time. build.py merges it into 
 from __future__ import annotations
 
 import argparse
-import gzip
 import json
 import statistics
 from pathlib import Path
 
+from .aix import _load
 from .config import REPO
 
 OUT = REPO / "data" / "reference" / "whatsnew-81.json"
 NEW_FROM = "2026-11-04"
-
-
-def _load(p: Path) -> dict:
-    return json.loads(gzip.decompress(Path(p).read_bytes()))
 
 
 def _n(v: int) -> str:

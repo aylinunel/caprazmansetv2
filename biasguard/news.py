@@ -38,7 +38,6 @@ log = logging.getLogger(__name__)
 PROPOSED_DIR = Path(__file__).resolve().parents[1] / "validation" / "biaslab" / "proposed_cards"
 MAX_CANDIDATES = 6  # one reviewer batch per role; the 2026-10-28 run lost a case to finish_reason=length
 LEDE_CHARS = 280
-BREAKER = 5  # consecutive failed batches before the dispatcher stops (see AGENT_REVIEW.md)
 
 
 def _load(path: Path) -> Any:
@@ -151,7 +150,7 @@ def selected_cards(bg: BiasGuard, run: Path, item: dict) -> list[str] | None:
     from .engine import _DIRECT_REVIEW_LIMIT
     if len(bg.cards) <= _DIRECT_REVIEW_LIMIT:  # the engine reviews every card of a small catalogue (engine._select_cards)
         return [c["id"] for c in bg.cards]
-    seeds = [c["id"] for c in rank_candidates(bg.cards, item["text"], item["context"], limit=MAX_CANDIDATES)[:min(6, MAX_CANDIDATES)]]
+    seeds = [c["id"] for c in rank_candidates(bg.cards, item["text"], item["context"], limit=MAX_CANDIDATES, key=bg._card_hash)[:min(6, MAX_CANDIDATES)]]
     ids: list[str] = []
     for cid in [*sel["candidate_ids"], *seeds]:
         if cid not in ids and len(ids) < MAX_CANDIDATES:
@@ -496,7 +495,7 @@ def main() -> None:
         from capraz_pipeline.narratives import merge
         merge(core)
         core["BGS"] = json.loads((Path(__file__).resolve().parents[1] / "docs" / "biasguard-simulation" / "summary.json").read_text())
-        write_atomic(core_path, gzip.compress(json.dumps(core, ensure_ascii=False, separators=(",", ":")).encode()))
+        write_atomic(core_path, gzip.compress(json.dumps(core, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))  # mtime=0: same content, same bytes
         print(core_path)
     else:
         res = apply(a.run, a.card_status, a.pack, catalog=a.catalog)

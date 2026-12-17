@@ -517,7 +517,7 @@ class BiasGuard:
         except InputRejectedError as exc:
             return self._input_rejected(text, context, stakes, max_candidates, exc)
 
-        bm25_candidates = rank_candidates(self.cards, text, context, limit=max_candidates)
+        bm25_candidates = rank_candidates(self.cards, text, context, limit=max_candidates, key=self._card_hash)
         base = self._base_output(text, context, stakes, bm25_candidates, max_candidates)
         if mode == "offline":
             base.update({

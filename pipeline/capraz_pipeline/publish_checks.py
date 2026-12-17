@@ -6,13 +6,13 @@ Prints one line per failed check and exits 1 if any failed. The smoke render run
 """
 from __future__ import annotations
 
-import gzip
 import json
 import statistics
 import sys
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from .aix import _load
 from .privacy import _ELEVEN, is_national_id
 
 VOLUME_BAND = 0.40          # newest complete day within ±40 % of the 7 days before it
@@ -24,10 +24,6 @@ ID_CHURN_MAX_SEED = 0.10
 STALE_DAYS = 1              # newest collected day may be at most yesterday
 PACK_MAX = 24 * 2**20       # Claude artifacts take 32 MiB a file; packs grow by 4/3 as base64
 TOTAL_MAX = 250 * 2**20
-
-
-def _load(path: Path):
-    return json.loads(gzip.decompress(path.read_bytes()))
 
 
 def volume(per_day: dict[str, int]) -> list[str]:

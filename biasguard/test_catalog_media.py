@@ -4,7 +4,7 @@
 """
 import unittest
 
-from biasguard.catalog import CatalogError, load_cards, load_media_cards, validate_cards
+from biasguard.catalog import CatalogError, load_cards, load_media_cards, rank_candidates, validate_cards
 from biasguard.engine import BiasGuard
 
 TEXT = "[A · 09:00] Bakan: kriz yok — Açıklama tekrarlandı\n[B · 09:05] Krizi herkes görüyor, bakan inkâr etti"
@@ -50,6 +50,18 @@ class MediaCatalogTest(unittest.TestCase):
         f = r["supported_findings"][0]
         self.assertEqual((f["entry_type"], f["review_policy"], f["not_necessarily_an_error"]),
                          ("media_practice", "media_pattern_review", False))
+
+
+class RankIndexTest(unittest.TestCase):
+    def test_index_is_keyed_on_card_content_not_ids(self):
+        cards = load_cards()[:3]
+        swapped = [{**cards[0], "definition": "zebra quagga okapi"}, *cards[1:]]
+        self.assertNotEqual(rank_candidates(cards, "zebra quagga okapi"), rank_candidates(swapped, "zebra quagga okapi"))
+        self.assertEqual(rank_candidates(swapped, "zebra quagga okapi")[0]["id"], cards[0]["id"])
+
+    def test_engine_ranks_the_same_with_and_without_its_cached_hash(self):
+        bg = BiasGuard()
+        self.assertEqual(rank_candidates(bg.cards, TEXT, key=bg._card_hash), rank_candidates(list(bg.cards), TEXT))
 
 
 if __name__ == "__main__":

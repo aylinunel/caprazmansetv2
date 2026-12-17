@@ -1,5 +1,5 @@
-# Lint gate (ADR 0004): only real errors (undefined names, unused imports, syntax). Set explicitly so a ruff upgrade cannot widen it.
+# Lint gate (ADR 0004): only real errors (undefined names, unused imports, syntax, unclosed files). Set explicitly so a ruff upgrade cannot widen it.
 extend-exclude = ["validation/mesa_bias_expanded", "public", "runs", "node_modules"]
 
 [lint]
-select = ["F", "E9"]
+select = ["F", "E9", "SIM115"]  # SIM115: files opened without a with-block are never closed

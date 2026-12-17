@@ -33,7 +33,7 @@ cd scraper && python -m unittest
 node site/tests/logic.test.cjs
 ruff check --no-cache . && actionlint
 # page: assemble into a scratch dir, then
-node site/tests/lint-page.cjs <dir> && node site/tests/smoke.cjs <dir> <outDir>   # smoke ≈ 8 min
+node site/tests/lint-page.cjs <dir> && node site/tests/smoke.cjs <dir> <outDir>   # smoke ≈ 12 min
 ```
 Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/olaylar?t=liste&f=konu`).
 

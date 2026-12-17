@@ -12,7 +12,6 @@ S = sum of the top three, events need two focus dimensions, at most KEEP per wee
 from __future__ import annotations
 
 import argparse
-import gzip
 import json
 import math
 import re
@@ -20,6 +19,7 @@ from datetime import date, timedelta
 from itertools import combinations
 from pathlib import Path
 
+from .aix import _load
 from .config import REPO
 
 WEEKS = [("w7", "11–17 Ekim", "2026-10-11", "2026-10-17"), ("w8", "18–24 Ekim", "2026-10-18", "2026-10-24"),
@@ -45,10 +45,6 @@ WEIGHT = {"blame": 1.2, "sol": 1.2, "frame": 1.0, "cause": 1.0, "moral": 1.0, "s
 OUT = REPO / "data" / "reference" / "narratives-7.json"
 METHOD = ("Başlıklardan otomatik kodlandı: her kurumun bu olaydaki ilk başlığını bir Claude ajanı okuyup dokuz boyut atadı "
           "(Yöntem § 6 şeması). Başlığın desteklemediği boyut boş bırakıldı. İnsan kodlayıcı denetiminden geçmedi.")
-
-
-def _load(p: Path):
-    return json.loads(gzip.decompress(p.read_bytes()))
 
 
 def _words(t: str) -> set[str]:

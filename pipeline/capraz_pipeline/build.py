@@ -115,7 +115,9 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
     classify.apply(store, ref, models, work, days, report["classify"]["key"])
     arts, ledes = load_articles(store, work, days)
     by_store = {a["_id"]: a for a in arts}
-    ref_e = {r["id"]: r.get("e") for r in map(json.loads, gzip.open(ref / "labels.jsonl.gz", "rt")) if "e" in r}
+    with gzip.open(ref / "labels.jsonl.gz", "rt") as fh:
+        ref_rows = [json.loads(line) for line in fh]
+    ref_e = {r["id"]: r.get("e") for r in ref_rows if "e" in r}
     report["score"]["refHeadlines"] = len(ref_e)
     report["score"]["evidenceChanged"] = sum(1 for k, e in ref_e.items() if k in by_store and by_store[k]["e"] != e)
     by_i = {a["i"]: a for a in arts}
@@ -138,7 +140,7 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
     found, rejected = cluster.cluster(cl_input, locked)
     groups = [[cl_input[k]["id"] for k in g] for g in found]
     if validate:
-        labelled = {json.loads(l)["id"] for l in gzip.open(ref / "labels.jsonl.gz", "rt")}
+        labelled = {r["id"] for r in ref_rows}
         report["cluster"] = cluster.pair_scores(groups, [t["members"] for t in refev["topics"]], labelled - locked)
     act_set, act = an.active_outlets(arts, lean, len(days))
     prev_path = out / "events-members.json"
