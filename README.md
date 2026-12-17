@@ -104,7 +104,7 @@ The collector ([`scraper/`](scraper/README.md), 72-publisher registry) now suppl
 - [Limits and responsible use](#limits-and-responsible-use)
 
 **For builders**
-- [System architecture](#system-architecture)
+- [System architecture](#system-architecture) ([detailed](docs/architecture/ARCHITECTURE.md), [security](docs/architecture/SECURITY.md))
 - [The analysis pipeline](#the-analysis-pipeline)
 - [Data packs](#data-packs)
 - [Front-end architecture](#front-end-architecture)
@@ -213,6 +213,10 @@ flowchart LR
 
 The whole system is a **batch pipeline that writes static files**, and a **static website that reads them**.
 There is no server and no database at run time.
+
+Detailed diagrams: [system architecture](docs/architecture/ARCHITECTURE.md) (context, containers, schedules,
+CI permissions, state stores, failure and recovery, browser runtime) and
+[security architecture](docs/architecture/SECURITY.md) (trust boundaries, personal-data flow, CI tokens, open risks).
 
 ```mermaid
 flowchart LR
