@@ -125,7 +125,7 @@ The collector ([`scraper/`](scraper/README.md), 72-publisher registry) now suppl
 
 ## In one minute
 
-1. **We collect** every headline that about 37 Turkish news outlets publish (388,760 headlines from 51
+1. **We collect** every headline from a registry of 72 Turkish news outlets (388,760 headlines from 51
    outlets between 1 September and 13 November 2026; 8.0 had 245,935 from 33 outlets).
 2. **We group** headlines that report the same thing into **events** (9,230 of them).
 3. **We compare** how each outlet wrote its headline: which words differ, how loaded the language is,
@@ -217,7 +217,7 @@ There is no server and no database at run time.
 ```mermaid
 flowchart LR
     subgraph sources ["News sources"]
-        OUT["~37 Turkish outlets<br/>RSS feeds + XML sitemaps"]
+        OUT["72 registered Turkish outlets<br/>RSS feeds + XML sitemaps"]
     end
     subgraph collect ["Collection (this repo: scraper/)"]
         COL["collector, every 6 h<br/>masked exports on backfill-data"]
