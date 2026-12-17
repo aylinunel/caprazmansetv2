@@ -32,9 +32,9 @@ Python 3.11+ and Node 22 (the scorer runs in Node).
 python -m pip install -r pipeline/requirements.txt
 cd pipeline
 
-# 1. collected articles: e.g. the backfill-data branch of aylinunel/turkish-news-scraper
-git -C ../../turkish-news-scraper fetch origin backfill-data
-mkdir -p /tmp/runs && git -C ../../turkish-news-scraper archive origin/backfill-data | tar -x -C /tmp/runs
+# 1. collected articles: the backfill-data branch of this repository (written by scraper/)
+git fetch origin backfill-data
+mkdir -p /tmp/runs && git archive origin/backfill-data | tar -x -C /tmp/runs
 
 # 2. everything: ingest + build + site  (first run ≈ 12 min; later runs reuse cached days)
 python -m capraz_pipeline run --from /tmp/runs/data --since 2026-09-01

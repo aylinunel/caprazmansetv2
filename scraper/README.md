@@ -6,11 +6,10 @@ Built using the [Ponytail coding workflow](https://github.com/DietrichGebert/pon
 
 ## Run
 
-Clone the repository, then:
+The collector lives in `scraper/` of this repository. From a checkout:
 
 ```bash
-git clone https://github.com/aylinunel/turkish-news-scraper.git
-cd turkish-news-scraper
+cd scraper
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
