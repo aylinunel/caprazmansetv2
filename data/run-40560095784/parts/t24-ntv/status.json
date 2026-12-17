@@ -1,0 +1,127 @@
+{
+  "checked_at": "2026-10-27T19:25:16.658616+00:00",
+  "sources": [
+    {
+      "source": "t24",
+      "name": "T24",
+      "url": "https://t24.com.tr/",
+      "checked_at": "2026-10-27T18:27:58.349002+00:00",
+      "status": "no_articles",
+      "window": [
+        "2026-09-01",
+        "2026-10-25"
+      ],
+      "sitemaps": 2,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://t24.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "per_day": 100,
+      "days_full": 0,
+      "days_empty": 55,
+      "seconds": 6.1
+    },
+    {
+      "source": "ntv",
+      "name": "NTV",
+      "url": "https://www.ntv.com.tr/",
+      "checked_at": "2026-10-27T18:27:58.349147+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-10-25"
+      ],
+      "sitemaps": 112,
+      "candidates": 8571,
+      "found": 4083,
+      "new": 1112,
+      "skipped_robots": 0,
+      "out_of_window": 84810,
+      "unparsed": 4345,
+      "section_skipped": 3372,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.ntv.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        }
+      ],
+      "per_day": 100,
+      "days_full": 40,
+      "days_empty": 0,
+      "seconds": 3438.3
+    }
+  ]
+}

@@ -1,0 +1,3209 @@
+{
+  "checked_at": "2026-11-05T20:14:30.044951+00:00",
+  "sources": [
+    {
+      "source": "hurriyet",
+      "name": "Hürriyet",
+      "url": "https://www.hurriyet.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769057+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 139,
+      "found": 139,
+      "new": 70,
+      "skipped_robots": 0,
+      "out_of_window": 406,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 6,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemaps/posts.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.hurriyet.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.hurriyet.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 31.8
+    },
+    {
+      "source": "mynet",
+      "name": "Mynet",
+      "url": "https://www.mynet.com/",
+      "checked_at": "2026-11-05T19:59:29.769158+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 38,
+      "candidates": 76509,
+      "found": 564,
+      "new": 164,
+      "skipped_robots": 0,
+      "out_of_window": 81737,
+      "unparsed": 1063,
+      "section_skipped": 0,
+      "sitemaps_pruned": 2,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.mynet.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.mynet.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.mynet.com/sitemaps/evergreen/evergreen-2.xml",
+          "error": "TimeoutError: "
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.0
+    },
+    {
+      "source": "sabah",
+      "name": "Sabah",
+      "url": "https://www.sabah.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769213+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 10,
+      "candidates": 1090,
+      "found": 1017,
+      "new": 331,
+      "skipped_robots": 0,
+      "out_of_window": 1210,
+      "unparsed": 37,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 6,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.sabah.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sabah.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.sabah.com.tr/apara/canli-yayin",
+          "error": "ValueError: Cross-publisher redirect: https://www.apara.com.tr/canli-yayin"
+        }
+      ],
+      "seconds": 97.6
+    },
+    {
+      "source": "milliyet",
+      "name": "Milliyet",
+      "url": "https://www.milliyet.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769252+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 99,
+      "found": 99,
+      "new": 44,
+      "skipped_robots": 0,
+      "out_of_window": 121,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 6,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.milliyet.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/rss/rssnew/egitimrss.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/rss/rssnew/egitimrss.xml'"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/rss/rssnew/kitaprss.xml",
+          "error": "No recognizable publisher stories in feed"
+        },
+        {
+          "url": "https://www.milliyet.com.tr/rss/rssnew/kultursanatrss.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milliyet.com.tr/rss/rssnew/kultursanatrss.xml'"
+        }
+      ],
+      "seconds": 36.6
+    },
+    {
+      "source": "sozcu",
+      "name": "Sözcü",
+      "url": "https://www.sozcu.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769285+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 4,
+      "candidates": 705,
+      "found": 686,
+      "new": 233,
+      "skipped_robots": 0,
+      "out_of_window": 1026,
+      "unparsed": 6,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1,
+      "feeds": 4,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.sozcu.com.tr/feeds/rsssubpub",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.sozcu.com.tr/2026-fifa-dunya-kupasi/haberler",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sozcu.com.tr/2026-fifa-dunya-kupasi/haberler'"
+        }
+      ],
+      "seconds": 40.2
+    },
+    {
+      "source": "sondakika",
+      "name": "Sondakika.com",
+      "url": "https://www.sondakika.com/",
+      "checked_at": "2026-11-05T19:59:29.769319+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 114,
+      "candidates": 808117,
+      "found": 1004,
+      "new": 1004,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 900,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.sondakika.com/sitemaps/rss_newsstand.aspx",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.sondakika.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sondakika.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.sondakika.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sondakika.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.sondakika.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sondakika.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.sondakika.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sondakika.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.sondakika.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.sondakika.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.0
+    },
+    {
+      "source": "haberturk",
+      "name": "Habertürk",
+      "url": "https://www.haberturk.com/",
+      "checked_at": "2026-11-05T19:59:29.769368+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 111,
+      "candidates": 4389,
+      "found": 551,
+      "new": 216,
+      "skipped_robots": 0,
+      "out_of_window": 742905,
+      "unparsed": 622,
+      "section_skipped": 0,
+      "sitemaps_pruned": 2,
+      "feeds": 7,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "rss",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.haberturk.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberturk.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202611.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202510.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202508.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202506.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202409.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202311.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202305.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "url": "https://www.haberturk.com/sitemap_post_202109.xml",
+          "error": "ClientPayloadError: Response payload is not completed: <TransferEncodingError: 400, message='Not enough data to satisfy transfer length header.'>"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://yerel-haberler.haberturk.com/robots.txt",
+          "error": "TimeoutError: "
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.2
+    },
+    {
+      "source": "halktv",
+      "name": "Halk TV",
+      "url": "https://halktv.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769398+00:00",
+      "status": "no_articles",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 50,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://halktv.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://halktv.com.tr/",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://halktv.com.tr/'"
+        }
+      ],
+      "seconds": 19.5
+    },
+    {
+      "source": "onedio",
+      "name": "Onedio",
+      "url": "https://onedio.com/",
+      "checked_at": "2026-11-05T19:59:29.769427+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 111,
+      "candidates": 4823,
+      "found": 1815,
+      "new": 690,
+      "skipped_robots": 0,
+      "out_of_window": 283597,
+      "unparsed": 24,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://onedio.com/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://onedio.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://onedio.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://onedio.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bartin-ulus-hava-durumu-yarin",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bartin-ulus-hava-durumu-yarin'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bayburt-aydintepe-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bayburt-aydintepe-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bayburt-aydintepe-hava-durumu-bugun-saatlik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bayburt-aydintepe-hava-durumu-bugun-saatlik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bingol-yedisu-hava-durumu-haftalik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bingol-yedisu-hava-durumu-haftalik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bitlis-ahlat-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bitlis-ahlat-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bitlis-bitlis-hava-durumu-bugun-saatlik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bitlis-bitlis-hava-durumu-bugun-saatlik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bitlis-mutki-hava-durumu-haftalik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bitlis-mutki-hava-durumu-haftalik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/bursa-yildirim-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/bursa-yildirim-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/canakkale-ayvacik-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/canakkale-ayvacik-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/canakkale-bayramic-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/canakkale-bayramic-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/canakkale-canakkale-hava-durumu-yarin",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/canakkale-canakkale-hava-durumu-yarin'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/canakkale-gelibolu-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/canakkale-gelibolu-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/canakkale-lapseki-hava-durumu-yarin",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/canakkale-lapseki-hava-durumu-yarin'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/cankiri-cankiri-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/cankiri-cankiri-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/cankiri-kizilirmak-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/cankiri-kizilirmak-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/cankiri-kursunlu-hava-durumu-yarin",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/cankiri-kursunlu-hava-durumu-yarin'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/cankiri-sabanozu-hava-durumu-bugun-saatlik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/cankiri-sabanozu-hava-durumu-bugun-saatlik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/corum-mecitozu-hava-durumu-15-gunluk",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/corum-mecitozu-hava-durumu-15-gunluk'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/corum-ortakoy-hava-durumu-bugun-saatlik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/corum-ortakoy-hava-durumu-bugun-saatlik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/corum-osmancik-hava-durumu-haftalik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/corum-osmancik-hava-durumu-haftalik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/denizli-babadag-hava-durumu-bugun-saatlik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/denizli-babadag-hava-durumu-bugun-saatlik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/denizli-buldan-hava-durumu-haftalik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/denizli-buldan-hava-durumu-haftalik'"
+        },
+        {
+          "url": "https://onedio.com/hava-durumu/denizli-cal-hava-durumu-haftalik",
+          "error": "ClientResponseError: 429, message='Too Many Requests', url='https://onedio.com/hava-durumu/denizli-cal-hava-durumu-haftalik'"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "birgun",
+      "name": "BirGün",
+      "url": "https://www.birgun.net/",
+      "checked_at": "2026-11-05T19:59:29.769456+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 7,
+      "candidates": 4428,
+      "found": 375,
+      "new": 100,
+      "skipped_robots": 0,
+      "out_of_window": 626,
+      "unparsed": 1297,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.birgun.net/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "t24",
+      "name": "T24",
+      "url": "https://t24.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769487+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 1,
+      "candidates": 200,
+      "found": 200,
+      "new": 200,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 10,
+      "listing_candidates": 200,
+      "methods": [
+        "listing"
+      ],
+      "errors": [
+        {
+          "url": "https://t24.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://t24.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://t24.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://t24.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://media-cdn.t24.com.tr/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://media-cdn.t24.com.tr/robots.txt'"
+        }
+      ],
+      "seconds": 37.2
+    },
+    {
+      "source": "ntv",
+      "name": "NTV",
+      "url": "https://www.ntv.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769517+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 112,
+      "candidates": 4772,
+      "found": 279,
+      "new": 88,
+      "skipped_robots": 0,
+      "out_of_window": 91876,
+      "unparsed": 1133,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 6,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.ntv.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://www.ntv.com.tr/hava-durumu/astana",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/hava-durumu/astana'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/hava-durumu/bozcaada",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/hava-durumu/bozcaada'"
+        },
+        {
+          "url": "https://www.ntv.com.tr/hava-durumu/gokceada",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ntv.com.tr/hava-durumu/gokceada'"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "karar",
+      "name": "Karar",
+      "url": "https://www.karar.com/",
+      "checked_at": "2026-11-05T19:59:29.769545+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 5,
+      "candidates": 247,
+      "found": 247,
+      "new": 40,
+      "skipped_robots": 0,
+      "out_of_window": 126353,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.karar.com/sitemap.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemap_index.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemap/index.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemap-index.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.karar.com/news-sitemap.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemap_news.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.karar.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.karar.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 30.6
+    },
+    {
+      "source": "memurlar",
+      "name": "Memurlar.net",
+      "url": "https://www.memurlar.net/",
+      "checked_at": "2026-11-05T19:59:29.769575+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.memurlar.net/sitemap.aspx",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap.aspx'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap_index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap/index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap-index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemap_google_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.memurlar.net/",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.memurlar.net/'"
+        }
+      ],
+      "seconds": 18.3
+    },
+    {
+      "source": "yenisafak",
+      "name": "Yeni Şafak",
+      "url": "https://www.yenisafak.com/",
+      "checked_at": "2026-11-05T19:59:29.769604+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 111,
+      "candidates": 10302,
+      "found": 3656,
+      "new": 1310,
+      "skipped_robots": 0,
+      "out_of_window": 18774,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 3,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.yenisafak.com/sitemap.xml",
+          "error": "TooManyRedirects: 0, message='', url='https://www.yenisafak.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yenisafak.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemap_index.xml",
+          "error": "TooManyRedirects: 0, message='', url='https://www.yenisafak.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yenisafak.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemap-index.xml",
+          "error": "TooManyRedirects: 0, message='', url='https://www.yenisafak.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yenisafak.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemap_news.xml",
+          "error": "TooManyRedirects: 0, message='', url='https://www.yenisafak.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yenisafak.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.yenisafak.com/sitemap_google_news.xml",
+          "error": "TooManyRedirects: 0, message='', url='https://www.yenisafak.com/sitemap_google_news.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://www.yenisafak.com/rss?xml=egitim",
+          "error": "No recognizable publisher stories in feed"
+        },
+        {
+          "url": "https://www.yenisafak.com/rss?xml=kultur-sanat",
+          "error": "No recognizable publisher stories in feed"
+        },
+        {
+          "url": "https://www.yenisafak.com/rss?xml=siyaset",
+          "error": "No recognizable publisher stories in feed"
+        },
+        {
+          "url": "https://www.yenisafak.com/rss?xml=yazarlar",
+          "error": "No recognizable publisher stories in feed"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "haber7",
+      "name": "Haber7",
+      "url": "https://www.haber7.com/",
+      "checked_at": "2026-11-05T19:59:29.769636+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 95,
+      "found": 95,
+      "new": 95,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.haber7.com/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.haber7.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haber7.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 25.8
+    },
+    {
+      "source": "bloomberght",
+      "name": "Bloomberg HT",
+      "url": "https://www.bloomberght.com/",
+      "checked_at": "2026-11-05T19:59:29.769663+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 113,
+      "candidates": 942,
+      "found": 920,
+      "new": 43,
+      "skipped_robots": 0,
+      "out_of_window": 109268,
+      "unparsed": 4,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.bloomberght.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.bloomberght.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://www.bloomberght.com/borsa/hisse/aapl:uw-apple-hissesi-detay",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/borsa/hisse/aapl:uw-apple-hissesi-detay'"
+        },
+        {
+          "url": "https://www.bloomberght.com/borsa/hisse/gsdde -gsd-denizcilik-detay",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/borsa/hisse/gsdde%20-gsd-denizcilik-detay'"
+        },
+        {
+          "url": "https://www.bloomberght.com/altin/onstl",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/altin/onstl'"
+        },
+        {
+          "url": "https://www.bloomberght.com/borsa/hisse/sohoe-soho-giyim-ve-enerji-as-detay",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bloomberght.com/borsa/hisse/sohoe-soho-giyim-ve-enerji-as-detay'"
+        }
+      ],
+      "seconds": 152.3
+    },
+    {
+      "source": "cnnturk",
+      "name": "CNN Türk",
+      "url": "https://www.cnnturk.com/",
+      "checked_at": "2026-11-05T19:59:29.769749+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 88,
+      "found": 88,
+      "new": 45,
+      "skipped_robots": 0,
+      "out_of_window": 48,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 4,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.cnnturk.com/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.cnnturk.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cnnturk.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 30.3
+    },
+    {
+      "source": "akit",
+      "name": "Yeni Akit",
+      "url": "https://www.yeniakit.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769776+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 3,
+      "candidates": 508,
+      "found": 508,
+      "new": 259,
+      "skipped_robots": 0,
+      "out_of_window": 89,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 5,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [],
+      "seconds": 31.2
+    },
+    {
+      "source": "internethaber",
+      "name": "İnternet Haber",
+      "url": "https://www.internethaber.com/",
+      "checked_at": "2026-11-05T19:59:29.769804+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.internethaber.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.internethaber.com/robots.txt'"
+        }
+      ],
+      "seconds": 0.7
+    },
+    {
+      "source": "aa",
+      "name": "Anadolu Ajansı",
+      "url": "https://www.aa.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769828+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 66,
+      "candidates": 3375,
+      "found": 2244,
+      "new": 828,
+      "skipped_robots": 0,
+      "out_of_window": 14892,
+      "unparsed": 25,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.aa.com.tr/tr/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/en/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/ar/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/ru/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/fr/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/ba/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/ks/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/sq/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/fa/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/mk/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/id/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/es/SiteMap/InfoGraphics",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeritrabzonspor-freiburga-yenildi/8",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeritrabzonspor-freiburga-yenildi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifransada-gostericiler-cumhuriyet-meydaninda-toplandi/4",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifransada-gostericiler-cumhuriyet-meydaninda-toplandi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifransada-kusatma-eylemi-yapan-ogrencilere-polis-mudahalesi/4",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifransada-kusatma-eylemi-yapan-ogrencilere-polis-mudahalesi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeri2026115151111_israil-saldirilari-altindaki-gazzede-su-krizi-suruyor/4",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeri2026115151111_israil-saldirilari-altindaki-gazzede-su-krizi-suruyor/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerimunzurdan-salordeke-uzanan-guz-renkleri-tuncelinin-doga-turizmini-canlandirdi/2",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerimunzurdan-salordeke-uzanan-guz-renkleri-tuncelinin-doga-turizmini-canlandirdi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriyasam-alani-kuzey-amerika-olan-cayirkosari-turkiyede-ilk-kez-antalyada-goruntulendi/17",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriyasam-alani-kuzey-amerika-olan-cayirkosari-turkiyede-ilk-kez-antalyada-goruntulendi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriagridaki-menderesler-sonbahar-renklerine-burundu/2",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriagridaki-menderesler-sonbahar-renklerine-burundu/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriyemende-catismalar-nedeniyle-yerinden-edilen-yuzlerce-aile-yasam-mucadelesi-veriyor/4",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriyemende-catismalar-nedeniyle-yerinden-edilen-yuzlerce-aile-yasam-mucadelesi-veriyor/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifenerbahce-uefa-sampiyonlar-liginde-liverpoolu-yendi/8",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerifenerbahce-uefa-sampiyonlar-liginde-liverpoolu-yendi/623",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeripapaganin-zeytin-keyfi/17",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeripapaganin-zeytin-keyfi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeri2026114131124_torontoda-gunluk-yasam/17",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeri2026114131124_torontoda-gunluk-yasam/623",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriisrail-ordusu-el-halil-kentinde-is-yerlerini-kapatarak-filistinlilerin-hareketini-kisitladi/4",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galeriisrail-ordusu-el-halil-kentinde-is-yerlerini-kapatarak-filistinlilerin-hareketini-kisitladi/623",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "url": "https://www.aa.com.tr/tr/pg/foto-galerigoksu-travertenlerini-yaklasik-275-bin-kisi-ziyaret-etti/2",
+          "error": "ClientOSError: [Errno 104] Connection reset by peer"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "tv100",
+      "name": "TV100",
+      "url": "https://www.tv100.com/",
+      "checked_at": "2026-11-05T19:59:29.769857+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.tv100.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.tv100.com/robots.txt'"
+        }
+      ],
+      "seconds": 0.7
+    },
+    {
+      "source": "ekonomim",
+      "name": "Ekonomim",
+      "url": "https://www.ekonomim.com/",
+      "checked_at": "2026-11-05T19:59:29.769884+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.ekonomim.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ekonomim.com/robots.txt'"
+        }
+      ],
+      "seconds": 0.7
+    },
+    {
+      "source": "nefes",
+      "name": "Nefes",
+      "url": "https://www.nefes.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769910+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.nefes.com.tr/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.nefes.com.tr/robots.txt'"
+        }
+      ],
+      "seconds": 0.8
+    },
+    {
+      "source": "diken",
+      "name": "Diken",
+      "url": "https://www.diken.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769933+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 7,
+      "candidates": 138,
+      "found": 126,
+      "new": 41,
+      "skipped_robots": 0,
+      "out_of_window": 1013,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1024,
+      "feeds": 7,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.diken.com.tr/sitemap.rss",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 45.2
+    },
+    {
+      "source": "trthaber",
+      "name": "TRT Haber",
+      "url": "https://www.trthaber.com/",
+      "checked_at": "2026-11-05T19:59:29.769956+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 15,
+      "candidates": 1204,
+      "found": 227,
+      "new": 69,
+      "skipped_robots": 0,
+      "out_of_window": 24432,
+      "unparsed": 185,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 2,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.trthaber.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/rss",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/rss'"
+        },
+        {
+          "url": "https://www.trthaber.com/rss.html",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/rss.html'"
+        },
+        {
+          "url": "https://www.trthaber.com/ekonomi.rss",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/ekonomi.rss'"
+        },
+        {
+          "url": "https://www.trthaber.com/dunya.rss",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/dunya.rss'"
+        },
+        {
+          "url": "https://www.trthaber.com/gundem.rss",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/gundem.rss'"
+        },
+        {
+          "url": "https://www.trthaber.com/dosya-haber/hafize-yurt-ates-6/",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://www.trthaber.com/dosya-haber/tulay-toklu-kulak-22/",
+          "error": "TimeoutError: "
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "cumhuriyet",
+      "name": "Cumhuriyet",
+      "url": "https://www.cumhuriyet.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.769984+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 4,
+      "candidates": 723,
+      "found": 712,
+      "new": 242,
+      "skipped_robots": 0,
+      "out_of_window": 1196,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 89,
+      "feeds": 6,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.cumhuriyet.com.tr/oyun/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.cumhuriyet.com.tr/oyun/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/oyun/gunluk-kare-bulmaca/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.cumhuriyet.com.tr/oyun/gunluk-kare-bulmaca/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/oyun/sudoku/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.cumhuriyet.com.tr/oyun/sudoku/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.cumhuriyet.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.cumhuriyet.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 41.3
+    },
+    {
+      "source": "ensonhaber",
+      "name": "En Son Haber",
+      "url": "https://www.ensonhaber.com/",
+      "checked_at": "2026-11-05T19:59:29.770008+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.ensonhaber.com/sitemaps/google-news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemaps/google-news.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap_index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap/index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap-index.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/ensonhaber.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/ensonhaber.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/dunya.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/dunya.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/ekonomi.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/ekonomi.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/medya.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/medya.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/politika.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/politika.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/rss/teknoloji.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/rss/teknoloji.xml'"
+        },
+        {
+          "url": "https://www.ensonhaber.com/",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.ensonhaber.com/'"
+        }
+      ],
+      "seconds": 33.0
+    },
+    {
+      "source": "aksam",
+      "name": "Akşam",
+      "url": "https://www.aksam.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770035+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 2,
+      "candidates": 643,
+      "found": 643,
+      "new": 244,
+      "skipped_robots": 0,
+      "out_of_window": 18,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.aksam.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.aksam.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.aksam.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 17.9
+    },
+    {
+      "source": "posta",
+      "name": "Posta",
+      "url": "https://www.posta.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770060+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 109,
+      "found": 109,
+      "new": 109,
+      "skipped_robots": 0,
+      "out_of_window": 15,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 3,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.posta.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.posta.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.posta.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 26.3
+    },
+    {
+      "source": "haberglobal",
+      "name": "Haber Global",
+      "url": "https://haberglobal.com/",
+      "checked_at": "2026-11-05T19:59:29.770085+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://haberglobal.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://haberglobal.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.0
+    },
+    {
+      "source": "odatv",
+      "name": "Oda TV",
+      "url": "https://www.odatv.com/",
+      "checked_at": "2026-11-05T19:59:29.770110+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.odatv.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.odatv.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.0
+    },
+    {
+      "source": "gercekgundem",
+      "name": "Gerçek Gündem",
+      "url": "https://www.gercekgundem.com/",
+      "checked_at": "2026-11-05T19:59:29.770136+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.gercekgundem.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.gercekgundem.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.0
+    },
+    {
+      "source": "takvim",
+      "name": "Takvim",
+      "url": "https://www.takvim.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770168+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 13,
+      "candidates": 3870,
+      "found": 391,
+      "new": 126,
+      "skipped_robots": 0,
+      "out_of_window": 293,
+      "unparsed": 1282,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.takvim.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.takvim.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.takvim.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "ahaber",
+      "name": "A Haber",
+      "url": "https://www.ahaber.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770191+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 7,
+      "candidates": 527,
+      "found": 519,
+      "new": 191,
+      "skipped_robots": 0,
+      "out_of_window": 713,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 5,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.ahaber.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.ahaber.com.tr/rss/kultur-sanat.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.ahaber.com.tr/rss/kultur-sanat.xml'"
+        }
+      ],
+      "seconds": 37.8
+    },
+    {
+      "source": "aydinlik",
+      "name": "Aydınlık",
+      "url": "https://www.aydinlik.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770216+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.aydinlik.com.tr/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.aydinlik.com.tr/robots.txt'"
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "source": "star",
+      "name": "Star",
+      "url": "https://www.star.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770240+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 10,
+      "candidates": 657,
+      "found": 509,
+      "new": 196,
+      "skipped_robots": 0,
+      "out_of_window": 1098,
+      "unparsed": 146,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 5,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "rss",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.star.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/rss/kultur-sanat.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.star.com.tr/rss/kultur-sanat.xml'"
+        },
+        {
+          "url": "https://www.star.com.tr/rss/yazarlar.xml",
+          "error": "No recognizable publisher stories in feed"
+        }
+      ],
+      "seconds": 182.7
+    },
+    {
+      "source": "tgrt",
+      "name": "TGRT Haber",
+      "url": "https://www.tgrthaber.com/",
+      "checked_at": "2026-11-05T19:59:29.770263+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 3,
+      "candidates": 470,
+      "found": 468,
+      "new": 184,
+      "skipped_robots": 0,
+      "out_of_window": 314,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.tgrthaber.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.tgrthaber.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.tgrthaber.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 31.8
+    },
+    {
+      "source": "dunya",
+      "name": "Dünya",
+      "url": "https://www.dunya.com/",
+      "checked_at": "2026-11-05T19:59:29.770328+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.dunya.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.dunya.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.2
+    },
+    {
+      "source": "turkiyegz",
+      "name": "Türkiye Gazetesi",
+      "url": "https://www.turkiyegazetesi.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770355+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 5,
+      "candidates": 500,
+      "found": 465,
+      "new": 164,
+      "skipped_robots": 0,
+      "out_of_window": 630,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.turkiyegazetesi.com.tr/rss/manset",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.turkiyegazetesi.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.turkiyegazetesi.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.turkiyegazetesi.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.turkiyegazetesi.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.turkiyegazetesi.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.turkiyegazetesi.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 35.9
+    },
+    {
+      "source": "oksijen",
+      "name": "Oksijen",
+      "url": "https://gazeteoksijen.com/",
+      "checked_at": "2026-11-05T19:59:29.770382+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://gazeteoksijen.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://gazeteoksijen.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "source": "f5haber",
+      "name": "F5Haber",
+      "url": "https://www.f5haber.com/",
+      "checked_at": "2026-11-05T19:59:29.770410+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.f5haber.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.f5haber.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.3
+    },
+    {
+      "source": "haberler",
+      "name": "Haberler.com",
+      "url": "https://www.haberler.com/",
+      "checked_at": "2026-11-05T19:59:29.770437+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 114,
+      "candidates": 6319,
+      "found": 2995,
+      "new": 1377,
+      "skipped_robots": 0,
+      "out_of_window": 3557,
+      "unparsed": 984,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.haberler.com/sitemap_index.xml",
+          "error": "ClientResponseError: 410, message='Gone', url='https://www.haberler.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.haberler.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.haberler.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.haberler.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.haberler.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.haberler.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        },
+        {
+          "url": "https://www.haberler.com/ozel-gazi-hastanesi/",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/ozel-gazi-hastanesi/'"
+        },
+        {
+          "url": "https://www.haberler.com/mustafa-ozyagci/",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.haberler.com/mustafa-ozyagci/'"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 900.3
+    },
+    {
+      "source": "milligazete",
+      "name": "Milli Gazete",
+      "url": "https://www.milligazete.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770467+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 3,
+      "candidates": 601,
+      "found": 593,
+      "new": 222,
+      "skipped_robots": 0,
+      "out_of_window": 751,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.milligazete.com.tr/rss?yandex=turbo",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.milligazete.com.tr/rss?yandex=turbo'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.milligazete.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/rss",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.milligazete.com.tr/rss'"
+        },
+        {
+          "url": "https://www.milligazete.com.tr/rss/<category>.xml",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.milligazete.com.tr/rss/%3Ccategory%3E.xml'"
+        }
+      ],
+      "seconds": 30.7
+    },
+    {
+      "source": "vatan",
+      "name": "Vatan",
+      "url": "https://www.gazetevatan.com/",
+      "checked_at": "2026-11-05T19:59:29.770494+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 75,
+      "found": 75,
+      "new": 75,
+      "skipped_robots": 0,
+      "out_of_window": 75,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 3,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.gazetevatan.com/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.gazetevatan.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.gazetevatan.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 26.3
+    },
+    {
+      "source": "dirilis",
+      "name": "Diriliş Postası",
+      "url": "https://www.dirilispostasi.com/",
+      "checked_at": "2026-11-05T19:59:29.770517+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 3,
+      "candidates": 248,
+      "found": 247,
+      "new": 98,
+      "skipped_robots": 0,
+      "out_of_window": 383,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.dirilispostasi.com/rss?yandex=turbo",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.dirilispostasi.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dirilispostasi.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 26.3
+    },
+    {
+      "source": "yeniasya",
+      "name": "Yeni Asya",
+      "url": "https://www.yeniasya.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770539+00:00",
+      "status": "ok",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 2,
+      "candidates": 82,
+      "found": 82,
+      "new": 11,
+      "skipped_robots": 0,
+      "out_of_window": 1834,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 1,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.yeniasya.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.yeniasya.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.yeniasya.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 29.0
+    },
+    {
+      "source": "artigercek",
+      "name": "Artı Gerçek",
+      "url": "https://artigercek.com/",
+      "checked_at": "2026-11-05T19:59:29.770564+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://artigercek.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://artigercek.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.4
+    },
+    {
+      "source": "dha",
+      "name": "Demirören Haber Ajansı",
+      "url": "https://www.dha.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770588+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 45,
+      "found": 42,
+      "new": 42,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 3,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 2,
+      "listing_candidates": 45,
+      "methods": [
+        "listing+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.dha.com.tr/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.dha.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.dha.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 62.0
+    },
+    {
+      "source": "yenicag",
+      "name": "Yeni Çağ",
+      "url": "https://www.yenicaggazetesi.com/",
+      "checked_at": "2026-11-05T19:59:29.770613+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.yenicaggazetesi.com/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.yenicaggazetesi.com/robots.txt'"
+        }
+      ],
+      "seconds": 1.5
+    },
+    {
+      "source": "instacp",
+      "name": "Instacp",
+      "url": "https://www.instacp.com/",
+      "checked_at": "2026-11-05T19:59:29.770641+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.instacp.com/robots.txt",
+          "error": "ClientConnectorDNSError: Cannot connect to host www.instacp.com:443 ssl:default [Name or service not known]"
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "source": "gazetelerdebugun",
+      "name": "GazetelerdeBugün",
+      "url": "https://www.gazetelerdebugun.com/",
+      "checked_at": "2026-11-05T19:59:29.770666+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.gazetelerdebugun.com/robots.txt",
+          "error": "ClientConnectorDNSError: Cannot connect to host www.gazetelerdebugun.com:443 ssl:default [Name or service not known]"
+        }
+      ],
+      "seconds": 5.1
+    },
+    {
+      "source": "tele1",
+      "name": "TELE1",
+      "url": "https://www.tele1.com.tr/",
+      "checked_at": "2026-11-05T19:59:29.770688+00:00",
+      "status": "partial",
+      "window": [
+        "2026-11-04",
+        "2026-11-05"
+      ],
+      "sitemaps": 3,
+      "candidates": 29,
+      "found": 28,
+      "new": 16,
+      "skipped_robots": 0,
+      "out_of_window": 23,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "sitemaps_pruned": 1,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap"
+      ],
+      "errors": [
+        {
+          "url": "https://www.tele1.com.tr/rss?yandex=turbo",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 29.0
+    }
+  ]
+}

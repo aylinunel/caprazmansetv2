@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-13T17:16:11.645080+00:00",
+  "sources": [
+    {
+      "source": "bbcturkce",
+      "name": "BBC News Türkçe",
+      "url": "https://www.bbc.com/turkce",
+      "checked_at": "2026-11-13T17:00:56.322218+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-11-13"
+      ],
+      "sitemaps": 90,
+      "candidates": 1224,
+      "found": 738,
+      "new": 738,
+      "skipped_robots": 0,
+      "out_of_window": 1628596,
+      "unparsed": 435,
+      "section_skipped": 113436,
+      "sitemaps_pruned": 98,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.bbc.com/tajik/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/tajik/sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
+          "error": "ValueError: Cross-publisher request"
+        },
+        {
+          "url": "https://www.bbc.com/turkce/world-cup-2018",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/turkce/world-cup-2018'"
+        }
+      ],
+      "seconds": 915.3
+    }
+  ]
+}

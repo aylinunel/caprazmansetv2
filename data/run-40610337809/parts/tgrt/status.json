@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-10-28T00:45:27.097404+00:00",
+  "sources": [
+    {
+      "source": "tgrt",
+      "name": "TGRT Haber",
+      "url": "https://www.tgrthaber.com/",
+      "checked_at": "2026-10-28T00:44:34.474399+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-10-28"
+      ],
+      "sitemaps": 3,
+      "candidates": 648,
+      "found": 647,
+      "new": 647,
+      "skipped_robots": 0,
+      "out_of_window": 128,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "methods": [
+        "sitemap",
+        "rss",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.tgrthaber.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.tgrthaber.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.tgrthaber.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tgrthaber.com/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "feeds": 1,
+      "seconds": 52.6
+    }
+  ]
+}

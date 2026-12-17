@@ -1,0 +1,67 @@
+{
+  "checked_at": "2026-10-28T01:31:14.926037+00:00",
+  "sources": [
+    {
+      "source": "tele1",
+      "name": "TELE1",
+      "url": "https://www.tele1.com.tr/",
+      "checked_at": "2026-10-28T01:25:51.795158+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-10-28"
+      ],
+      "sitemaps": 5,
+      "candidates": 545,
+      "found": 544,
+      "new": 544,
+      "skipped_robots": 0,
+      "out_of_window": 3269,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.tele1.com.tr/rss?yandex=turbo",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.tele1.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.tele1.com.tr/sitemaps/news-sitemap.xml'"
+        }
+      ],
+      "seconds": 323.1
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "checked_at": "2026-12-05T18:11:10.073485+00:00",
+  "sources": [
+    {
+      "source": "aydinlik",
+      "name": "Aydınlık",
+      "url": "https://www.aydinlik.com.tr/",
+      "checked_at": "2026-12-05T17:50:55.095023+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-12-04"
+      ],
+      "sitemaps": 0,
+      "candidates": 0,
+      "found": 0,
+      "new": 0,
+      "requests": 3,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 0,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 0,
+      "methods": [],
+      "errors": [
+        {
+          "url": "https://www.aydinlik.com.tr/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.aydinlik.com.tr/robots.txt'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr%2F&matchType=prefix&from=20260901&to=20260901&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr/&matchType=prefix&from=20260901&to=20260901&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr%2F&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 504, message='Gateway Time-out', url='https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr/&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr%2F&matchType=prefix&from=20260903&to=20260903&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=aydinlik.com.tr/&matchType=prefix&from=20260903&to=20260903&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        }
+      ],
+      "per_day": 30,
+      "days_full": 0,
+      "days_empty": 95,
+      "seconds": 146.4
+    },
+    {
+      "source": "bbcturkce",
+      "name": "BBC News Türkçe",
+      "url": "https://www.bbc.com/turkce",
+      "checked_at": "2026-12-05T17:50:55.095145+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-12-04"
+      ],
+      "sitemaps": 89,
+      "candidates": 1502,
+      "found": 998,
+      "new": 998,
+      "requests": 1583,
+      "skipped_robots": 0,
+      "out_of_window": 1622905,
+      "unparsed": 435,
+      "section_skipped": 149371,
+      "sitemaps_pruned": 98,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 0,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.bbc.com/tajik/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/tajik/sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.bbc.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://feeds.bbci.co.uk/turkce/rss.xml",
+          "error": "ValueError: Cross-publisher request"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=bbc.com%2Fturkce&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=bbc.com/turkce&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=bbc.com%2Fturkce&matchType=prefix&from=20260903&to=20260903&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=bbc.com/turkce&matchType=prefix&from=20260903&to=20260903&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=bbc.com%2Fturkce&matchType=prefix&from=20260905&to=20260905&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=bbc.com/turkce&matchType=prefix&from=20260905&to=20260905&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://www.bbc.com/turkce/world-cup-2018",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.bbc.com/turkce/world-cup-2018'"
+        }
+      ],
+      "per_day": 30,
+      "days_full": 0,
+      "days_empty": 0,
+      "seconds": 1215.0
+    }
+  ]
+}

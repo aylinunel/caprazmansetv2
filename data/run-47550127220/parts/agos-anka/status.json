@@ -1,0 +1,179 @@
+{
+  "checked_at": "2026-12-05T18:20:12.820409+00:00",
+  "sources": [
+    {
+      "source": "anka",
+      "name": "ANKA Haber Ajansı",
+      "url": "https://ankahaber.net/",
+      "checked_at": "2026-12-05T17:50:42.348039+00:00",
+      "status": "ok",
+      "window": [
+        "2026-09-01",
+        "2026-12-04"
+      ],
+      "sitemaps": 10,
+      "candidates": 19361,
+      "found": 2850,
+      "new": 2850,
+      "requests": 2880,
+      "skipped_robots": 0,
+      "out_of_window": 304458,
+      "unparsed": 12,
+      "section_skipped": 41,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 0,
+      "methods": [
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://ankahaber.net/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_index.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap/index.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/news-sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_news.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/kategori/ankaenglish",
+          "error": "ValueError: Cross-publisher redirect: https://ankaenglish.net/"
+        }
+      ],
+      "per_day": 30,
+      "days_full": 95,
+      "days_empty": 0,
+      "seconds": 1770.5
+    },
+    {
+      "source": "agos",
+      "name": "Agos",
+      "url": "https://www.agos.com.tr/tr",
+      "checked_at": "2026-12-05T17:50:42.348125+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-12-04"
+      ],
+      "sitemaps": 19,
+      "candidates": 998,
+      "found": 722,
+      "new": 722,
+      "requests": 1008,
+      "skipped_robots": 0,
+      "out_of_window": 38728,
+      "unparsed": 66,
+      "section_skipped": 334,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 365,
+      "methods": [
+        "sitemap",
+        "sitemap+html",
+        "wayback+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.agos.com.tr/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.agos.com.tr/sitemap/projects.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.agos.com.tr/sitemap/projects.xml'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 504, message='Gateway Time-out', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260902&to=20260902&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260907&to=20260907&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260907&to=20260907&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260909&to=20260909&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260909&to=20260909&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260912&to=20260912&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260912&to=20260912&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260913&to=20260913&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Temporarily Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260913&to=20260913&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260916&to=20260916&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260916&to=20260916&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260918&to=20260918&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260918&to=20260918&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=agos.com.tr%2Ftr&matchType=prefix&from=20260919&to=20260919&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 504, message='Gateway Time-out', url='https://web.archive.org/cdx/search/cdx?url=agos.com.tr/tr&matchType=prefix&from=20260919&to=20260919&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/web/20260914114325id_/http://www.agos.com.tr/tr/yazi/hdp-es-genel-baskani-demirtas-hakkinda-fezleke-duzenlendi-12298",
+          "error": "ClientResponseError: 404, message='NOT FOUND', url='https://web.archive.org/web/20260914114325id_/http://www.agos.com.tr/tr/yazi/hdp-es-genel-baskani-demirtas-hakkinda-fezleke-duzenlendi-12298'"
+        }
+      ],
+      "per_day": 30,
+      "days_full": 0,
+      "days_empty": 0,
+      "seconds": 1596.9
+    }
+  ]
+}

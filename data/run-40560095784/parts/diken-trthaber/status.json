@@ -1,0 +1,130 @@
+{
+  "checked_at": "2026-10-27T19:08:36.334300+00:00",
+  "sources": [
+    {
+      "source": "diken",
+      "name": "Diken",
+      "url": "https://www.diken.com.tr/",
+      "checked_at": "2026-10-27T18:28:00.416194+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-10-25"
+      ],
+      "sitemaps": 115,
+      "candidates": 3162,
+      "found": 3030,
+      "new": 826,
+      "skipped_robots": 0,
+      "out_of_window": 106075,
+      "unparsed": 0,
+      "section_skipped": 8,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.diken.com.tr/sitemap.rss",
+          "error": "Advertised sitemap could not be read as a sitemap index or URL set"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.diken.com.tr/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.diken.com.tr/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "error": "--max-sitemaps reached; raise it to traverse remaining archives"
+        }
+      ],
+      "per_day": 100,
+      "days_full": 0,
+      "days_empty": 0,
+      "seconds": 1069.0
+    },
+    {
+      "source": "trthaber",
+      "name": "TRT Haber",
+      "url": "https://www.trthaber.com/",
+      "checked_at": "2026-10-27T18:28:00.416338+00:00",
+      "status": "partial",
+      "window": [
+        "2026-09-01",
+        "2026-10-25"
+      ],
+      "sitemaps": 19,
+      "candidates": 7187,
+      "found": 5145,
+      "new": 1323,
+      "skipped_robots": 0,
+      "out_of_window": 23752,
+      "unparsed": 1142,
+      "section_skipped": 803,
+      "methods": [
+        "sitemap",
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.trthaber.com/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.trthaber.com/radyo-frekans-listesi.html",
+          "error": "ValueError: Cross-publisher redirect: https://radyo.trt.net.tr/frekanslar"
+        },
+        {
+          "url": "https://www.trthaber.com/radyo-dinle.html",
+          "error": "ValueError: Cross-publisher redirect: https://www.trtdinle.com/channel/trt-radyo-haber"
+        },
+        {
+          "url": "https://www.trthaber.com/vime/",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.trthaber.com/vime/'"
+        }
+      ],
+      "per_day": 100,
+      "days_full": 33,
+      "days_empty": 0,
+      "seconds": 2435.9
+    }
+  ]
+}
