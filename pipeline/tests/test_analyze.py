@@ -20,6 +20,16 @@ class AnalyzeTest(unittest.TestCase):
         self.assertEqual(r["blocs"]["left>right"], {"n": 1, "coveredShare": 1.0, "medLag": 30})
         self.assertEqual(r["blocs"]["left>mid"]["coveredShare"], 0.0)
 
+    def test_lead_lag_ignores_outlets_past_the_horizon(self):
+        arts = {a["i"]: a for a in [art("a", "L1", "2026-10-01T10:00"), art("b", "R1", "2026-10-03T10:00"),
+                                    art("c", "R2", "2026-10-03T11:00")]}
+        r = lead_lag(arts, [{"a": ["a", "b", "c"]}], {"L1": 30, "R1": 70, "R2": 80})
+        self.assertEqual(r["horizonHours"], 48)
+        self.assertEqual(r["outlets"]["R1"]["medLag"], 2880)   # exactly 48 h: still in
+        self.assertNotIn("R2", r["outlets"])                    # 49 h: not part of this event's race
+        late = {a["i"]: a for a in [art("a", "L1", "2026-10-01T10:00"), art("b", "R1", "2026-10-03T11:00")]}
+        self.assertEqual(lead_lag(late, [{"a": ["a", "b"]}], {"L1": 30, "R1": 70})["blocs"]["left>right"]["coveredShare"], 0.0)
+
     def test_gap_is_headline_minus_lede_and_skips_missing_ledes(self):
         g = headline_lede_gap([{**art("a", "X", "2026-10-01T10:00", v=40, lv=5), "st": "s1"}, art("b", "X", "2026-10-01T10:00", v=5)], {"a": "lede"})
         self.assertEqual(g["outlets"]["X"], {"n": 1, "mean": 35.0, "hotter": 1.0, "cooler": 0.0})
