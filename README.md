@@ -12,6 +12,25 @@ It does not judge who is right. It shows who wrote what, and how.
 
 ---
 
+## About
+
+Turkish readers get the same story from dozens of outlets, each choosing its own words: who is named, who is blamed,
+what is left out. Those choices shape opinion, yet no single reader can see them. **Çapraz Manşet makes them visible.**
+
+It reads every headline, not a sample: **388,760 headlines from 51 outlets** in its first season (1 September –
+13 November 2026). It groups them into **9,230 events** and shows, for each event, how every outlet told it. Across
+the season it measures who covers what, how loaded the language is, who is held responsible and who reports first.
+Collection runs every six hours from a 72-publisher registry, and the analysis rebuilds itself daily.
+
+Trust comes first in the design:
+- Every number is computed from the data, and the method is published beside it.
+- Event grouping is checked against hand-made reference events (pair-F1 0.847).
+- AI output appears only as a labelled **hypothesis**, never as a verdict.
+
+Çapraz Manşet does not tell readers who is right. It shows them who wrote what, and how.
+
+---
+
 ## What is new in 8.2
 
 8.2 is the current, official build. Its data, events and analyses are those of 8.1 (51 outlets,
@@ -71,13 +90,14 @@ Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the 
 
 ## What is new in 8.1
 
-The collector ([`aylinunel/turkish-news-scraper`](https://github.com/aylinunel/turkish-news-scraper), 72-publisher registry) now supplies 51 outlets through 13 November. Every analysis was recomputed and the site has a page, **8.1’de yeni** (`#/yenilikler`), comparing each result with 8.0. `python -m capraz_pipeline.whatsnew --old <8.0 core.bin> --new <8.1 core.bin>` regenerates it. Anlatı haritası covers 1–13 November (AI-coded, marked YZ); BiasGuard still reviews only the 8.0 events. A Parti is a minor party and never ranks as an outlet's nearest party. Anlatı haritası is its own topic (`#/anlati`: Nasıl okunur, Sezon haritası, Olay haritası); bias names from the AI review carry a short inline explanation.
+The collector ([`scraper/`](scraper/README.md), 72-publisher registry) now supplies 51 outlets through 13 November. Every analysis was recomputed and the site has a page, **8.1’de yeni** (`#/yenilikler`), comparing each result with 8.0. `python -m capraz_pipeline.whatsnew --old <8.0 core.bin> --new <8.1 core.bin>` regenerates it. Anlatı haritası covers 1–13 November (AI-coded, marked YZ); BiasGuard still reviews only the 8.0 events. A Parti is a minor party and never ranks as an outlet's nearest party. Anlatı haritası is its own topic (`#/anlati`: Nasıl okunur, Sezon haritası, Olay haritası); bias names from the AI review carry a short inline explanation.
 
 ---
 
 ## Contents
 
 **For everyone**
+- [About](#about)
 - [In one minute](#in-one-minute)
 - [Why this exists](#why-this-exists)
 - [What is on the site](#what-is-on-the-site)
@@ -199,8 +219,8 @@ flowchart LR
     subgraph sources ["News sources"]
         OUT["~37 Turkish outlets<br/>RSS feeds + XML sitemaps"]
     end
-    subgraph collect ["Collection (separate repo)"]
-        COL["collector<br/>aylinunel/turkish-news-scraper"]
+    subgraph collect ["Collection (this repo: scraper/)"]
+        COL["collector, every 6 h<br/>masked exports on backfill-data"]
     end
     subgraph analyse ["Analysis (this repo: pipeline/)"]
         ST[("Day store<br/>gzip JSONL per Türkiye day")]
@@ -225,7 +245,7 @@ flowchart LR
 
 | Part | Owns | Hands on |
 |---|---|---|
-| **Collector** (other repo) | fetching feeds and sitemaps | raw run files |
+| **Collector** (`scraper/`) | fetching feeds and sitemaps every 6 h, robots-aware; masking national ID numbers | compact exports on the `backfill-data` branch |
 | **Pipeline** (`pipeline/`) | the day store, every analysis stage, the data bundle | data packs |
 | **Shared scorer** (`shared/analysis/rules.cjs`) | the loaded-language rules; runs in the pipeline (Node) and in the browser | a 0–100 score per headline |
 | **BiasGuard** (`biasguard/`) | experimental AI review of the most covered events | review results, labelled **YZ** |
@@ -664,6 +684,6 @@ See [`NOTICE.md`](NOTICE.md). In short:
 
 - Outlet placements, ownership notes, party positions, narrative codings and hand-checked events are supplied
   material, carried unchanged.
-- The collector comes from [`aylinunel/turkish-news-scraper`](https://github.com/aylinunel/turkish-news-scraper),
-  whose redistribution licence is unknown.
+- The collector in [`scraper/`](scraper/README.md) was imported from the owner's earlier collector repository
+  (commit recorded in `NOTICE.md`); that tree had no licence file, so its redistribution licence is unknown.
 - No licence is asserted for this repository. Resolve permissions before redistributing it publicly.
