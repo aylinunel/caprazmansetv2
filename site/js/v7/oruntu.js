@@ -554,6 +554,26 @@ function orAnlati() {
 }
 
 /* ======================================================= hiz */
+/* Every outlet counts however late; this note says how many came late or reported an event more than once. */
+function orLateNote() {
+  if (ORD.late == null) {
+    var H = ((D.meta.params || {}).leadlag_horizon_hours || 48) * 60, pairs = 0, late = 0, rep = 0;
+    orEvents().forEach(function (e) {
+      var t = {}, n = {}, t0 = Infinity;
+      e.a.forEach(function (i) {
+        var a = ART[i]; if (!a) return;
+        var m = Date.parse(a.d + ":00Z") / 6e4;
+        n[a.s] = (n[a.s] || 0) + 1;
+        if (!(a.s in t) || m < t[a.s]) t[a.s] = m;
+        if (m < t0) t0 = m;
+      });
+      Object.keys(t).forEach(function (s) { pairs++; if (t[s] - t0 > H) late++; if (n[s] > 1) rep++; });
+    });
+    ORD.late = pairs ? orN(late) + " kurum-olay çiftinde (" + orP(late / pairs) + ") kurumun ilk başlığı ilk haberden " + H / 60 + " saatten sonra geldi; " +
+      orN(rep) + " çiftte (" + orP(rep / pairs) + ") kurum olayı birden çok başlıkla verdi. Olay sayfası aynı kurumun ilk ve son başlığı arasındaki farkı gösterir." : "";
+  }
+  return ORD.late;
+}
 function orFindLead() {
   var LL = (V5.leadLag || {}).outlets || {}, ks = ACT5.filter(function (s) { return LL[s] && LL[s].firstShare != null && LL[s].medLag != null; });
   var xs = ks.map(function (s) { return LL[s].firstShare * 100; }), ys = ks.map(function (s) { return LL[s].medLag; });
@@ -580,7 +600,7 @@ function orFindLead() {
     means: "İlk olmadığında tipik bir kurum ilk haberden " + dur5(my) + " sonra yetişiyor. " + (cor < -.3 ? "Sık ilk veren kurumlar, ilk olmadıklarında da genellikle çabuk yetişiyor." : cor > .3 ? "Sık ilk veren kurumlar, ilk olmadıklarında daha geç yetişiyor." : "Sık ilk veren olmak ile geç yetişmek arasında belirgin bir bağ yok.") + " " +
       "Bir kurumun çok olayı ilk vermesi daha hızlı olduğunu da, daha çok haber yayımladığını da gösterebilir; ölçü yalnızca aynı olaydaki sıralamaya bakar. Gecikme, kurumun ilk olmadığı olaylarda ilk habere göre ölçülür.",
     how: orHow(["En yüksek ilk veren payı " + esc(srcName(fast)) + " " + pc5(LL[fast].firstShare) + "; kurumların ortanca ilk veren payı %" + dec(mx, 1) + ", ortanca gecikme " + dur5(my) + ". İlk veren payı ile gecikme arasındaki sıra korelasyonu " + dec(cor, 2) + ".",
-      "Her olayda kurumun ilk başlığının saati; ilk yayınlayan kurum ve diğerlerinin ilk habere göre gecikmesi. Birim: olay başına kurum, " + (V5.leadLag.horizonHours || 48) + " saatlik pencere içinde.",
+      "Her olayda kurumun ilk başlığının saati; ilk yayınlayan kurum ve diğerlerinin ilk habere göre gecikmesi. Birim: olay başına kurum. Her kurumun ilk başlığı, ilk haberden ne kadar sonra gelirse gelsin sayılır. " + orLateNote(),
       "Etkin kurumlar (" + ks.length + "), yalnızca kendi haberlerinin payı; ham sayılar karşılaştırılmaz."], "veri") };
 }
 function orFindBlocLag() {
@@ -647,7 +667,7 @@ function orFindFollow() {
     means: "Okların " + orP(cross / tot) + "’i yelpazenin bir ucundan öbür ucuna (sol ↔ sağ) gidiyor. " +
       "Bir okun kalın olması iki kurumun birbirini izlediğini göstermez: çok haber yayımlayan kurum çok olayda önce çıkar ve sık yayımlayan başka kurumlar onu doğal olarak izler. " +
       "Ağ, bir olayı kimin önce, kimin sonra verdiğinin tekrar eden düzenini gösterir, haberin nereden alındığını değil.",
-    how: orHow(["Birim: en az 5 kurumun verdiği olaylar (resmî ilanlar hariç). Her olayda ilk başlığı atan kurumdan, 48 saat içinde ilk başlığını atan her kuruma bir ok sayılır.",
+    how: orHow(["Birim: en az 5 kurumun verdiği olaylar (resmî ilanlar hariç). Her olayda ilk başlığı atan kurumdan, ilk başlığını ne kadar sonra atarsa atsın her kuruma bir ok sayılır.",
       "Gösterilen oklar: her kurum için onu en sık önceleyen iki kurum ve bütün ağın en sık 24 sırası. Gecikme ortancadır."], "veri") };
 }
 function orHiz() { return orPage("hiz", [orFindLead(), orFindFollow(), orFindBlocLag(), orFindGap()], orExamples("hiz")); }

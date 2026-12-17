@@ -89,7 +89,6 @@ def lead_lag(arts_by_i: dict, events: list[dict], lean: dict) -> dict:
             if a["s"] not in t0 or t < t0[a["s"]]:
                 t0[a["s"]] = t
         start = min(t0.values())
-        t0 = {s: t for s, t in t0.items() if t - start <= PARAMS.leadlag_horizon_hours * 60}  # later outlets are not in the race
         leader = min(t0, key=lambda s: (t0[s], s))
         first_n[leader] += 1
         for s, t in t0.items():

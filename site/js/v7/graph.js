@@ -162,7 +162,7 @@ G6K.agenda = function (arg, t) {
 /* ------------------------------------------------------- who reports after whom */
 function g6FollowData() {
   if (ORD.follow) return ORD.follow;
-  var H = 48 * 60, m = {}, first = {}, cov = {};
+  var m = {}, first = {}, cov = {};
   orEvents().forEach(function (e) {
     if (e.s.length < 5) return;
     var seen = {}, f = [];
@@ -173,7 +173,7 @@ function g6FollowData() {
     first[s0] = (first[s0] || 0) + 1;
     f.forEach(function (a) { cov[a.s] = (cov[a.s] || 0) + 1; });
     f.slice(1).forEach(function (a) {
-      var lag = (Date.parse(a.d + ":00Z") - t0) / 6e4; if (lag > H || !SRC[a.s]) return;
+      var lag = (Date.parse(a.d + ":00Z") - t0) / 6e4; if (!SRC[a.s]) return;
       var k = s0 + ">" + a.s, x = m[k] = m[k] || { a: s0, b: a.s, n: 0, lags: [] }; x.n++; x.lags.push(lag);
     });
   });
