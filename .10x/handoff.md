@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — team review → SDE (2026-12-17)
+Read `.10x/specs/2026-12-17-tech-debt-plan.md` and `docs/adr/0004-ci-hardening.md`. Implement phase 1 tasks 1–9 in order on
+`claude/tech-debt-phase1`, test guard first. Workflow changes: verify locally (actionlint, tests_repo, bare repo).
+
 ## Current handoff — 10x audit → modernize review (2026-12-12)
 Read `.10x/reviews/2026-12-12-code-audit.md`. Proposed: F1–F5. Deferred: F6–F8. No action: F9.
 
