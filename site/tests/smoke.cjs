@@ -13,6 +13,8 @@ const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s437
   "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Poll the page until fn(arg) is truthy, up to ms; on timeout do nothing, so the assertion that follows reports the failure. */
+const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { timeout: ms }).catch(() => {});
 (async () => {
   fs.mkdirSync(outDir, { recursive: true });
   const root = path.resolve(siteDir);
@@ -68,7 +70,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     }
     if (route.startsWith("#/olaylar?t=liste&f=konu") && w === 1280) {
       const n0 = await page.$eval("#fcount", (e) => e.textContent);
-      await page.click(".v7-tchips .chip"); await sleep(800);
+      await page.click(".v7-tchips .chip"); await until(page, (n) => document.getElementById("fcount").textContent !== n, n0);
       const n1 = await page.$eval("#fcount", (e) => e.textContent);
       if (n0 === n1) fails.push(`${tag}: topic chip did not change event count (${n0})`);
     }
@@ -149,7 +151,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const sel = `details[data-lazy="${key}"]`;
         if (!(await page.$(sel))) { fails.push(`${tag}: missing ${key} row`); continue; }
         if (await page.$eval(sel + " .v7-lz", (e) => e.childElementCount)) fails.push(`${tag}: ${key} built before open`);
-        await page.click(sel + " summary"); await sleep(600);
+        await page.click(sel + " summary"); await until(page, (s) => document.querySelector(s + " .v7-lz").childElementCount, sel);
         if (!(await page.$eval(sel + " .v7-lz", (e) => e.childElementCount))) fails.push(`${tag}: ${key} row empty after open`);
       }
     }
@@ -209,10 +211,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       }, route);
       if (bad) fails.push(`${tag}: yontem ${bad}`);
       if (route === "#/yontem?s=kavramlar") {
-        await page.fill("#cq", "kisiye saldiri"); await sleep(300);
+        const all = await page.evaluate(() => [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).length);
+        await page.fill("#cq", "kisiye saldiri"); await until(page, (a) => [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).length !== a, all);
         const n = await page.evaluate(() => [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).length);
         if (n < 1 || n > 20) fails.push(`${tag}: folded search 'kisiye saldiri' shows ${n}`);
-        await page.fill("#cq", ""); await page.click('.v7-cl-chips [data-tier="detected"]'); await sleep(200);
+        await page.fill("#cq", ""); await page.click('.v7-cl-chips [data-tier="detected"]'); await until(page, () => [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).length && [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).every((c) => c.dataset.tier === "detected"));
         const d = await page.evaluate(() => [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).every((c) => c.dataset.tier === "detected") && [...document.querySelectorAll(".v7-concept")].filter((c) => !c.hidden).length);
         if (!d) fails.push(`${tag}: tier chip filter wrong`);
         await page.click('.v7-cl-chips [data-tier="all"]');
@@ -221,12 +224,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (route === "#/ilan") {
       const ov = await page.evaluate(() => ({ line: !!document.querySelector(".vz-line"), rows: !!document.querySelector(".vz .vz-r"), cv: [...document.querySelectorAll("canvas.vz-cv")].map((c) => c.width > 0 && !!c.getContext("2d").getImageData(0, 0, c.width, c.height).data.some((v, i) => i % 4 === 3 && v)) }));
       if (!ov.line || !ov.rows || !ov.cv.length || !ov.cv.every(Boolean)) fails.push(`${tag}: ilan overview missing .vz-line / .vz lollipop / painted canvas.vz-cv ${JSON.stringify(ov)}`);
-      const rows = async (t) => { await page.fill("#ilanq", t); await sleep(400); return page.evaluate(() => [document.querySelectorAll(".v7-ilan-row").length, (document.querySelector("#ilanres") || {}).textContent || ""]); };
-      const [n] = await rows("icra");
+      const rows = async (t, ready) => { await page.fill("#ilanq", t); await until(page, ready); return page.evaluate(() => [document.querySelectorAll(".v7-ilan-row").length, (document.querySelector("#ilanres") || {}).textContent || ""]); };
+      const [n] = await rows("icra", () => document.querySelectorAll(".v7-ilan-row").length);
       if (n < 1) fails.push(`${tag}: ilan 'icra' gives no .v7-ilan-row`);
-      const [, txt] = await rows("zzzz");
+      const [, txt] = await rows("zzzz", () => ((document.querySelector("#ilanres") || {}).textContent || "").includes("eşleşen ilan"));
       if (!txt.includes("Bu aramayla eşleşen ilan bizim derlemimizde yok. Resmî ilanların tamamı için ilan.gov.tr adresine bakabilirsiniz.")) fails.push(`${tag}: ilan empty-state text missing`);
-      await rows("");
+      await rows("", () => document.querySelectorAll(".v7-ilan-row").length);
       if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: ilan horizontal scroll after typing`);
     }
     if (route.startsWith("#/anlati")) {
@@ -286,7 +289,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       if (wantCh && q.chap !== wantCh) fails.push(`${tag}: deep link opened ${q.chap}, wanted ${wantCh}`);
       if (route === "#/yontem") {
         if (q.chap === "cm3method" && (q.pn !== 1 || !/s=veri$/.test(q.nextHref || ""))) fails.push(`${tag}: first chapter should have only a next link to veri ${JSON.stringify(q)}`);
-        await page.evaluate(() => document.querySelector(".ym-pn .next").click()); await sleep(300);
+        await page.evaluate(() => document.querySelector(".ym-pn .next").click()); await until(page, () => location.hash === "#/yontem?s=veri" && document.activeElement && document.activeElement.tagName === "H2");
         const n2 = await page.evaluate(() => ({ chap: [...document.querySelectorAll(".ym-panel")].filter((p) => !p.hidden).map((p) => p.dataset.ch).join(), hash: location.hash, focus: document.activeElement && document.activeElement.tagName }));
         if (n2.chap !== "veri" || n2.hash !== "#/yontem?s=veri" || n2.focus !== "H2") fails.push(`${tag}: next button ${JSON.stringify(n2)}`);
       }
@@ -349,13 +352,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         if (await page.isVisible("#feed-more")) fails.push(`${tag}: #feed-more still visible after all cards shown`);
       }
       await page.evaluate(() => { window.__E = CM.data.E; CM.data.E = window.__E.slice(0, 1); location.hash = "#/olaylar"; });
-      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);
+      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await until(page, () => document.querySelector("#bu-hafta .v7-fc-none"));
       const zero = await page.evaluate(() => { CM.data.E = window.__E; return [document.querySelectorAll("#bu-hafta .v7-fc").length, (document.querySelector("#bu-hafta .v7-fc-none") || {}).textContent, (document.querySelector("#bu-hafta .lnk") || {}).textContent, !document.querySelector("#feed-more") || document.querySelector("#feed-more").hidden]; });
       if (zero[0] !== 0 || zero[1] !== "Bu hafta iki taraftan da verilen olay yok" || zero[2] !== "Tüm olaylar →" || !zero[3]) fails.push(`${tag}: zero-event feed wrong: ${zero}`);
       /* Longest headline pair among hero-eligible events (s3522, 288 chars, found over CM.data on 2026-11-06), staged as the week's lead. */
       const LONG = "s3522";
       await page.evaluate(([L0, h]) => { const E = window.__E, L = E.find((e) => e.i === L0), H = E.find((e) => e.i === h); window.__L = [L.f, L.p]; L.f = H.f; L.p = H.p + 1; CM.data.E = [L]; location.hash = "#/olaylar"; }, [LONG, hid[0]]);
-      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);
+      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);   /* fixed on purpose: the hero animates in, and the checks below measure its visible state */
       const staged = await page.evaluate(() => (document.querySelector(".fh") || {}).getAttribute && document.querySelector(".fh").getAttribute("data-e"));
       if (staged !== LONG) fails.push(`${tag}: could not stage ${LONG} as the hero (got ${staged})`);
       else { await hero(`${tag} ${LONG}`); await page.screenshot({ path: path.join(outDir, `hero-long-${w}-${theme}.png`) }); }
@@ -423,20 +426,20 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await ctx.newPage();
     page.on("pageerror", (e) => fails.push(`touch: pageerror ${e.message}`));
-    await page.goto(`http://127.0.0.1:${port}/index.html#/oruntu?q=secim`); await sleep(2500);
+    await page.goto(`http://127.0.0.1:${port}/index.html#/oruntu?q=secim`); await until(page, () => document.querySelector(".vz-r[data-vtip]"), null, 15000);
     const row = await page.$(".vz-r[data-vtip]");
     if (!row) fails.push("touch: no .vz-r[data-vtip] on #/oruntu?q=secim");
     else {
-      await row.scrollIntoViewIfNeeded(); await row.tap(); await sleep(500);
+      await row.scrollIntoViewIfNeeded(); await row.tap(); await until(page, () => document.getElementById("tip").classList.contains("on"));
       const on = () => page.$eval("#tip", (t) => t.classList.contains("on"));
       if (!(await on())) fails.push("touch: tap on .vz-r did not show #tip.on");
       else {
         await sleep(1500);
         if (!(await on())) fails.push("touch: pinned tooltip vanished by itself");
-        await page.evaluate(() => { const h = document.querySelector("#view h1, #view h2"); h.scrollIntoView({ block: "start" }); });
+        await page.evaluate(() => { const h = document.querySelector("#view h1, #view h2"); h.scrollIntoView({ block: "center" }); });   /* not "start": the sticky nav covers it there, and a tap on it goes home */
         await sleep(300);
         const pt = await page.evaluate(() => { const h = document.querySelector("#view h1, #view h2").getBoundingClientRect(); return [h.left + 4, h.top + h.height / 2]; });
-        await page.touchscreen.tap(pt[0], pt[1]); await sleep(400);
+        await page.touchscreen.tap(pt[0], pt[1]); await until(page, () => !document.getElementById("tip").classList.contains("on"));
         if (await on()) fails.push("touch: tap elsewhere did not hide the pinned tooltip");
       }
       /* a non-navigating mark pins without changing the hash */
@@ -579,14 +582,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await ctx.close();
     /* (c) libraries blocked: the page still reads, without console errors */
     [ctx, page] = await open("motion c", 800, true);
-    await page.goto(url("#/olay?e=s4374")); await sleep(3000);
+    await page.goto(url("#/olay?e=s4374")); await until(page, () => ((document.getElementById("view") || {}).innerText || "").length > 500, null, 15000);
     const len = await page.evaluate(() => (document.getElementById("view") || {}).innerText.length || 0);
     if (len <= 500) fails.push(`motion c: #view text ${len} chars with libraries blocked`);
     await ctx.close();
     /* (d) the wheel inside a dialog scrolls the dialog, not the page */
     [ctx, page] = await open("motion d", 400);
-    await page.goto(url("#/olay?e=s4374")); await sleep(3000);
-    await page.click("[data-fix]"); await sleep(300);
+    await page.goto(url("#/olay?e=s4374")); await until(page, () => document.querySelector("[data-fix]") && document.documentElement.classList.contains("lenis"), null, 15000); /* the check is about Lenis wheel handling */
+    await page.click("[data-fix]"); await until(page, () => document.querySelector(".xfix-f"));
     const box = await page.$(".xfix-f"), bb = box && await box.boundingBox();
     if (!bb) fails.push("motion d: .xfix-f did not open");
     else {
@@ -619,7 +622,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const left = await up.$$eval('a[href^="#/git?a="]', (l) => l.length);
         if (left) fails.push(`urls: ${left} placeholder link(s) left after the URLs arrived`);
         const dp = await uctx.newPage(); asked.length = 0;
-        await dp.goto(url(ph)); await sleep(9000);
+        await dp.goto(url(ph)); for (let t = 0; t < 40 && !asked.includes(want); t++) await sleep(500);
         if (!asked.includes(want)) fails.push("urls: a placeholder opened directly did not reach its story");
       }
       await uctx.close();

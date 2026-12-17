@@ -74,6 +74,24 @@ class CiTest(unittest.TestCase):
         self.assertNotIn("npm ", save)
         self.assertEqual(jobs.count("contents: write"), 1)
 
+    def test_collector_push_job_runs_no_scraper_code_and_saves_the_cache_last(self):
+        text = (WORKFLOWS / "scraper-collect-recent.yml").read_text(encoding="utf-8")
+        top, jobs = text.split("\njobs:\n")
+        self.assertIn("contents: read", top)
+        self.assertNotIn("contents: write", top)
+        collect, rest = jobs.split("\n  push:\n")
+        push = rest.split("\n  notify:\n")[0]
+        self.assertEqual(jobs.count("contents: write"), 1)
+        self.assertIn("contents: write", push)
+        self.assertIn("needs: collect", push)
+        for banned in ("pip install", "npm ", "scraper/", "backfill.py", "export_compact"):
+            self.assertNotIn(banned, push.split("Keep only the last week")[0], banned)
+        # A failed push must not save the database, or that run's stories are never exported again.
+        self.assertLess(push.index("git push -q origin backfill-data"), push.index("actions/cache/save@"))
+        self.assertNotIn("actions/cache/save@", collect)
+        self.assertNotIn("git push", collect)
+        self.assertIn("status_summary.py part/backfill_status.json >> \"$GITHUB_STEP_SUMMARY\"", collect)
+
     def test_failures_open_an_issue(self):
         for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
             notify = (WORKFLOWS / name).read_text(encoding="utf-8").split("\n  notify:\n")[1]

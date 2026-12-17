@@ -51,6 +51,12 @@ and a learning loop ([`docs/validation/ITERATIONS.md`](docs/validation/ITERATION
 replay set, error reports and a promotion gate for detector changes. The next steps for the lab are in
 [`docs/validation/lab-roadmap/ROADMAP.md`](docs/validation/lab-roadmap/ROADMAP.md).
 
+**`validation/mesa_bias_expanded/` is a separate, vendored research lab, not part of the product.** It is an
+agent-based Mesa model with 138 bias mechanisms on synthetic scenarios (`empirically_validated: false`), with its own README, pinned requirements, checksums
+(`SHA256SUMS.json`) and tests (the `mesa` job in `checks.yml`). Only the offline biaslab simulation
+(`validation/biaslab/sim.py`, `build_crosswalk.py`) imports it; the pipeline, BiasGuard and the site do not.
+It is excluded from `ruff` and keeps its own code style. Change it only together with its checksums.
+
 ### Site
 
 Örüntüler opens on **Genel bakış** (`#/oruntu?q=genel`): every outlet on nine measures (registry, rule-based,
@@ -60,7 +66,7 @@ cell for the scatter), and linked outlet strips. The AI analyses sit on the page
 (headline AUC 0.48) and technique x bloc on Nasıl anlatıyor; AI responsibility framing vs Anlatı haritası's
 'sorumlu tutulan' (κ 0.08) on Kimi sorumlu tutuyor; where findings cluster on Kim neyi haber yapıyor. These
 AI analyses were computed on the 8.2 test build, when all 17 media cards were live. Charts use D3 7.9.0
-(`public/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
+(`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 
 ## What is new in 8.1
@@ -425,7 +431,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    SRC["site/<br/>styles.css · head.html ·<br/>js/app.js · js/v7/*.js"] --> ASM["site.py assemble()"]
+    SRC["site/<br/>styles.css · head.html ·<br/>js/app.js · js/v7/*.js · vendor/"] --> ASM["site.py assemble()"]
     RULES["shared/analysis/rules.cjs"] --> ASM
     DATA[("data packs")] --> ASM
     ASM -->|"normal"| PUB["public/<br/>index.html + data/*.bin + vendor/"]
@@ -434,8 +440,8 @@ flowchart LR
 
 - `public/` is the deployable site: serve the folder from any static host.
 - The artifact build exists because artifacts serve no binary files; the packs are base64 text (+33 %).
-- Motion libraries are vendored in `public/vendor/` (GSAP 3.12.5, ScrollTrigger 3.12.5, Lenis 1.1.13, AntV G6),
-  with pinned CDN copies as a fallback.
+- Motion libraries are vendored in `site/vendor/` (GSAP 3.12.5, ScrollTrigger 3.12.5, Lenis 1.1.13, AntV G6),
+  with pinned CDN copies as a fallback. `assemble()` copies them into `public/vendor/`; update them in `site/vendor/`.
 
 > **Never edit `public/index.html` by hand.** It is generated from `site/` by `pipeline/capraz_pipeline/site.py`.
 
@@ -588,10 +594,11 @@ caprazmansetnov26/
 ├── public/                  the built website: serve this folder
 │   ├── index.html           generated single page (styles and scripts inlined)
 │   ├── data/*.bin           gzip JSON packs: core, monthly headlines, monthly ledes
-│   └── vendor/              GSAP, ScrollTrigger, Lenis, AntV G6
+│   └── vendor/              copied from site/vendor/ by assemble()
 ├── site/                    website sources
 │   ├── styles.css           all styles; later blocks override earlier ones
 │   ├── head.html, logo.json
+│   ├── vendor/              GSAP, ScrollTrigger, Lenis, AntV G6, D3 (source copies)
 │   ├── js/loader.js         fetches and unpacks the data packs
 │   ├── js/app.js            router, data access, shared helpers, older views
 │   ├── js/turkish-layer.js  Turkish-language helpers

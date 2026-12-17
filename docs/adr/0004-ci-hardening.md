@@ -26,6 +26,11 @@ GitHub Actions is blocked by billing, so workflow changes can only be checked lo
    (one implementation) before anything is committed to `backfill-data`.
 6. **Locked dependencies.** `pipeline/` and `scraper/` install from hash-locked files (`--require-hashes`);
    Playwright and ESLint come from a root `package.json` + `package-lock.json` via `npm ci`.
+7. **Collector split (phase 2).** `scraper-collect-recent.yml` runs at `contents: read`. The `collect` job scrapes,
+   exports and uploads artifact `recent` (export + database, 2 days). The `push` job, the only one with `contents: write`,
+   runs no scraper code or installs: it commits the export to `backfill-data`, then trims the database and saves the cache.
+   The cache is saved only after a successful push, as before, because the export takes only stories fetched in this run.
+   Unfinished publishers (exit code 3) are listed in the job summary by `scraper/status_summary.py`, counts only.
 
 ## Alternatives considered
 | Alternative | Why not |
@@ -40,7 +45,7 @@ GitHub Actions is blocked by billing, so workflow changes can only be checked lo
 ## Consequences
 - **Positive:** renames that break cross-file calls fail in seconds; up to 14 restore points at no repo cost; the owner hears about
   failures; collected data is masked from now on; installs are reproducible.
-- **Negative:** one more job hop (artifact download) in the daily run; lock files must be regenerated to upgrade a dependency.
+- **Negative:** one more job hop (artifact download) in the daily and collector runs; lock files must be regenerated to upgrade a dependency.
 - **Risks:** the workflow changes cannot run until billing is fixed — verify with one `workflow_dispatch` run each. IDs already
   committed to `backfill-data` stay in its history until the owner decides on a rewrite.
 

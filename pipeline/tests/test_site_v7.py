@@ -39,6 +39,13 @@ class VendorCopied(unittest.TestCase):
             self.assertTrue(wanted)
             self.assertEqual({p.name for p in (t / "out" / "vendor").iterdir()} & wanted, wanted)
 
+    def test_committed_public_vendor_matches_its_site_source(self):
+        # site/vendor is the source; public/vendor is build output and must not drift from it.
+        src, built = site.VENDOR, site.REPO / "public" / "vendor"
+        self.assertEqual(sorted(p.name for p in src.iterdir()), sorted(p.name for p in built.iterdir()))
+        for f in src.iterdir():
+            self.assertEqual(f.read_bytes(), (built / f.name).read_bytes(), f.name)
+
 
 if __name__ == "__main__":
     unittest.main()
