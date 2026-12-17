@@ -1,22 +1,49 @@
+import re
 import unittest
 from pathlib import Path
 
-WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/checks.yml"
+REPO = Path(__file__).resolve().parents[1]
+WORKFLOWS = REPO / ".github/workflows"
+WORKFLOW = WORKFLOWS / "checks.yml"
+
+# Every folder that holds tests, and the workflow command that runs it. A new test folder must be added here
+# (and to a workflow), so it cannot go silently unrun.
+RUNNERS = {
+    "pipeline/tests": ("checks.yml", "python -m unittest discover -s tests -v"),
+    "biasguard": ("checks.yml", "python -m unittest discover -s biasguard -t . -v"),
+    "tests_repo": ("checks.yml", "python -m unittest discover -s tests_repo -t . -v"),
+    "validation/tests": ("checks.yml", "python -m unittest discover -s validation/tests -t . -v"),
+    "validation/mesa_bias_expanded/tests": ("checks.yml", "python -m pytest -q"),
+    "site/tests": ("checks.yml", "node --test site/tests/logic.test.cjs"),
+    "scraper": ("scraper-backfill.yml", "python -m unittest -v"),  # runs on every PR that touches scraper/
+}
 
 
 class CiTest(unittest.TestCase):
     def test_every_suite_has_a_ci_step(self):
         text = WORKFLOW.read_text(encoding="utf-8")
         for command in ("python -m unittest discover -s tests -v",
-                        "python -m unittest biasguard.test_news -v",
-                        "python -m unittest biasguard.test_routing -v",
-                        "python -m unittest biasguard.test_catalog_media -v",
+                        "python -m unittest discover -s biasguard -t . -v",
                         "node --test site/tests/logic.test.cjs",
+                        "node site/tests/lint-page.cjs public",
                         "node site/tests/smoke.cjs public",
                         "python -m unittest discover -s tests_repo -t . -v",
                         "python -m unittest discover -s validation/tests -t . -v",
-                        "python -m pytest -q"):
+                        "python -m pytest -q",
+                        "ruff check --no-cache ."):
             self.assertIn(command, text, command)
+
+    def test_every_test_folder_has_a_runner(self):
+        found = set()
+        for f in REPO.rglob("*"):
+            if any(p in f.parts for p in ("node_modules", "runs", ".git", "public")):
+                continue
+            if f.is_file() and (re.fullmatch(r"test_.*\.py", f.name) or f.name.endswith(".test.cjs")):
+                found.add(str(f.parent.relative_to(REPO)))
+        unmapped = {d for d in found if not any(d == k or d.startswith(k + "/") for k in RUNNERS)}
+        self.assertEqual(unmapped, set(), "test folders with no CI runner: add them to RUNNERS and a workflow")
+        for folder, (workflow, command) in RUNNERS.items():
+            self.assertIn(command, (WORKFLOWS / workflow).read_text(encoding="utf-8"), folder)
 
     def test_workflow_is_read_only_and_secret_free(self):
         text = WORKFLOW.read_text(encoding="utf-8")
@@ -24,13 +51,56 @@ class CiTest(unittest.TestCase):
         self.assertNotIn("secrets.", text)
 
     def test_daily_job_checks_before_it_publishes(self):
-        text = (WORKFLOW.parent / "daily-analysis.yml").read_text(encoding="utf-8")
+        text = (WORKFLOWS / "daily-analysis.yml").read_text(encoding="utf-8")
         order = [text.index(step) for step in ("python -m capraz_pipeline run ",
                                                "python -m capraz_pipeline.publish_checks",
                                                "node site/tests/smoke.cjs",
-                                               "upload-artifact@", "git push -qf")]
+                                               "name: site",
+                                               "name: state",
+                                               "scripts/push-state.sh state")]
         self.assertEqual(order, sorted(order))
         self.assertNotIn("public/data/", text.split("Restore the day store")[1])  # never writes the frozen site
+        self.assertIn("git push -qf", (REPO / "scripts/push-state.sh").read_text(encoding="utf-8"))
+
+    def test_only_jobs_that_install_nothing_hold_write_tokens(self):
+        # ADR 0004: pip/npm install scripts never share a job with a token that can push.
+        text = (WORKFLOWS / "daily-analysis.yml").read_text(encoding="utf-8")
+        top, jobs = text.split("\njobs:\n")
+        self.assertIn("contents: read", top)
+        save = jobs.split("\n  save-state:\n")[1].split("\n  notify:\n")[0]
+        self.assertIn("needs: analyse", save)
+        self.assertIn("contents: write", save)
+        self.assertNotIn("pip install", save)
+        self.assertNotIn("npm ", save)
+        self.assertEqual(jobs.count("contents: write"), 1)
+
+    def test_failures_open_an_issue(self):
+        for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
+            notify = (WORKFLOWS / name).read_text(encoding="utf-8").split("\n  notify:\n")[1]
+            self.assertIn("if: failure()", notify, name)
+            self.assertIn("issues: write", notify, name)
+            self.assertIn("gh issue create", notify, name)
+
+    def test_pushing_jobs_install_locked_dependencies(self):
+        for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
+            text = (WORKFLOWS / name).read_text(encoding="utf-8")
+            self.assertIn("--require-hashes -r", text, name)
+            self.assertNotIn("npm i ", text, name)
+        for name in WORKFLOWS.glob("*.yml"):
+            self.assertNotIn("npm i --no-save", name.read_text(encoding="utf-8"), name.name)  # tools come from package-lock.json
+
+    def test_locks_match_their_requirements(self):
+        for folder in ("pipeline", "scraper"):
+            pins = {l.split("==")[0].lower(): l.split("==")[1].strip()
+                    for l in (REPO / folder / "requirements.txt").read_text().splitlines() if "==" in l}
+            lock = (REPO / folder / "requirements.lock").read_text()
+            for name, version in pins.items():
+                self.assertRegex(lock, rf"(?im)^{re.escape(name)}=={re.escape(version)} \\", f"{folder}: {name} {version}")
+
+    def test_every_action_is_pinned_to_a_commit(self):
+        for f in WORKFLOWS.glob("*.yml"):
+            for ref in re.findall(r"uses:\s*([^\s#]+)", f.read_text(encoding="utf-8")):
+                self.assertRegex(ref, r"@[0-9a-f]{40}$", f"{f.name}: {ref}")
 
 
 if __name__ == "__main__":

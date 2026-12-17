@@ -439,6 +439,12 @@ flowchart LR
 
 > **Never edit `public/index.html` by hand.** It is generated from `site/` by `pipeline/capraz_pipeline/site.py`.
 
+**Before refreshing the Final CM artifact**, run `scripts/freshness.sh`: it fails when the collector (12 h) or the
+daily analysis (36 h) has stopped committing, which GitHub Actions cannot report while it is not running.
+Each daily run keeps its checked state for 14 days; to roll `pipeline-state` back, see the runbook in
+`docs/adr/0004-ci-hardening.md` (`scripts/restore-state.sh <run id>`). A failed daily or collector run opens or
+comments on an issue titled "Daily analysis failed" / "Collector failed".
+
 ---
 
 ## Quick start
@@ -537,6 +543,9 @@ hypothesis that either reviewer rejected is not published. `runs/bg` is the earl
 | Smoke | `node site/tests/smoke.cjs public <outDir> [routes…]` | every route at 1280 px and 390 px, light and dark: no console errors, no horizontal scroll, 44 px touch targets, a table for every chart, the hero states, pinned tickets with exact counters, no animation leaks between pages, one smooth-scroll instance, a readable page with the motion libraries blocked, the Partiler sections and the plain methodology layout |
 | Performance | `node site/tests/perf.cjs public [route]` | scrolls a route top to bottom with the CPU slowed 4×; reports long tasks over 50 ms |
 | Pipeline | `cd pipeline && python -m unittest discover -s tests` | offline pipeline tests (store, cluster, events, topics, analyse, build, site) |
+| Page lint | `npm ci && node site/tests/lint-page.cjs public` | every function the assembled page calls is defined (a rename across site files fails in seconds) |
+| Python lint | `ruff check .` (ruff 0.17.7, rules in `ruff.toml`) | undefined names, unused imports, syntax errors |
+| Repo guards | `python -m unittest discover -s tests_repo -t .` | CI runs every test folder, jobs that push install nothing and use hash-locked dependencies, actions pinned to commits, the state push script |
 
 ---
 

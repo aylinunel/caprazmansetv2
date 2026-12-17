@@ -1,5 +1,15 @@
 # Status
 
+## tech-debt-2026-12 (2026-12-17)
+Phase: **Phase 1 implemented and verified locally → PR awaiting owner review**
+- [x] Tech-debt pass, system map, guardrails review
+- [x] 10x review: Staff, DevOps, SRE, QA, Security — all "approve with changes"; plan revised (`.10x/specs/2026-12-17-tech-debt-plan.md`)
+- [x] ADR 0004 (`docs/adr/0004-ci-hardening.md`)
+- [x] Phase 1 tasks 1–9 (branch `claude/tech-debt-phase1`); QA report `.10x/reviews/2026-12-17-qa-report.md`, security `.10x/reviews/2026-12-17-security-review.md`
+- [ ] Verify workflows with `workflow_dispatch` once billing is fixed
+
+# Status
+
 ## code-audit-v2 (2026-12-12)
 Phase: **Audit complete → modernize review → Karpathy final review → owner approval**
 - [x] 10x audit: `.10x/reviews/2026-12-12-code-audit.md` (F1–F9)

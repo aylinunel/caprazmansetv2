@@ -19,6 +19,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import logging
 import os
 import re
 import tempfile
@@ -30,6 +31,8 @@ from .engine import BiasGuard
 from .providers import PROMPTS_VERSION, ProviderCallError, _selector_system_prompt, _system_prompt, _selector_schema
 from .routing import in_audit_sample, review_queue, tier
 from .schemas import build_reviewer_schema
+
+log = logging.getLogger(__name__)
 
 # Lab candidates for the media catalogue; a run card that is not here and not live was retired.
 PROPOSED_DIR = Path(__file__).resolve().parents[1] / "validation" / "biaslab" / "proposed_cards"
@@ -141,7 +144,8 @@ def selected_cards(bg: BiasGuard, run: Path, item: dict) -> list[str] | None:
         return None
     try:
         sel = bg._validate_selection(json.loads(p.read_text()), MAX_CANDIDATES)
-    except Exception:
+    except Exception as exc:  # the class only: validator messages can echo the selector's output
+        log.warning("invalid selection file %s (%s): no review task for this event", p, type(exc).__name__)
         return None
     from .catalog import rank_candidates
     from .engine import _DIRECT_REVIEW_LIMIT
@@ -398,9 +402,10 @@ def explain_dir(run: Path) -> Path:
 
 
 def merge_explain(bg: dict, run: Path) -> dict[str, int]:
-    """Attach valid runs/<run>/explain/<event>__<card>.json as finding['explain']; skip invalid or missing."""
+    """Attach valid runs/<run>/explain/<event>__<card>.json as finding['explain']. A missing file is normal;
+    an invalid one is counted and logged (file, error class, problem codes: never the text, which can quote the event)."""
     texts = {it["event"]: it["text"] for it in _inputs(run)} if (run / "inputs.jsonl").exists() else {}
-    live = explained = 0
+    live = explained = invalid = 0
     for ev in bg.get("events", []) + bg.get("pending", {}).get("events", []):
         for f in ev.get("supported", []) + ev.get("uncertain", []):
             live += 1
@@ -409,14 +414,25 @@ def merge_explain(bg: dict, run: Path) -> dict[str, int]:
                 continue
             try:
                 x = json.loads(p.read_text())
-                if validate_explain(x, texts.get(ev["event"], "")):
-                    continue
-            except Exception:
+                probs = validate_explain(x, texts.get(ev["event"], ""))
+            except Exception as exc:
+                invalid += 1
+                log.warning("invalid explain file %s (%s)", p, type(exc).__name__)
+                continue
+            if probs:
+                invalid += 1
+                log.warning("invalid explain file %s: %s", p, "; ".join(sorted({_problem_code(q) for q in probs})))
                 continue
             f["explain"] = {"noticed": x["noticed"].strip(), "why": x["why"].strip(),
                             **({"means": x["means"].strip()} if x.get("means") else {})}
             explained += 1
-    return {"explained": explained, "live": live}
+    return {"explained": explained, "live": live, "invalid": invalid}
+
+
+def _problem_code(prob: str) -> str:
+    """'noticed: quote not in event text: <words>' -> 'noticed: quote not in event text' (drops quoted content)."""
+    field, _, rest = prob.partition(": ")
+    return f"{field}: {rest.split(':')[0].split(chr(39))[0].strip()}"
 
 
 def main() -> None:
@@ -437,7 +453,18 @@ def main() -> None:
     p.add_argument("--since", default="", help="inputs: add the top events first seen on or after this day (YYYY-MM-DD) "
                                               "to the run's inputs.jsonl, keeping the events it already holds")
     p.add_argument("--tasks-dir", type=Path, help="tasks: write here instead of <run>/tasks (keeps earlier batches)")
+    p.add_argument("--allow-invalid", action="store_true",
+                   help="apply/pack: write results even when an explain file is invalid (default: exit 2, nothing written)")
     a = p.parse_args()
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")  # stderr; stdout is JSON
+
+    def explained(bg: dict, run: Path) -> None:
+        counts = merge_explain(bg, run)
+        print(json.dumps(counts))
+        if counts["invalid"] and not a.allow_invalid:
+            log.error("%d invalid explain file(s) in %s: fix them, or pass --allow-invalid", counts["invalid"], run)
+            raise SystemExit(2)
+
     a.run.mkdir(parents=True, exist_ok=True)
     if a.cmd == "inputs":
         held = _inputs(a.run) if a.since and (a.run / "inputs.jsonl").exists() else []
@@ -463,8 +490,8 @@ def main() -> None:
         if (a.build / "biasguard-media.json").exists():   # the Medyanın oyunları pass, when it has been run
             core["BGM"] = json.loads((a.build / "biasguard-media.json").read_text())
             if a.media_run:
-                print(json.dumps(merge_explain(core["BGM"], a.media_run)))
-        print(json.dumps(merge_explain(core["BG"], a.run)))
+                explained(core["BGM"], a.media_run)
+        explained(core["BG"], a.run)
         import sys; sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
         from capraz_pipeline.narratives import merge
         merge(core)
@@ -474,7 +501,7 @@ def main() -> None:
     else:
         res = apply(a.run, a.card_status, a.pack, catalog=a.catalog)
         if explain_dir(a.run).is_dir():  # texts from python -m biasguard.explain_rules (run it after a first apply)
-            print(json.dumps(merge_explain(res, a.run)))
+            explained(res, a.run)
         write_results(a.out or a.run / "biasguard.json", res)
         print(json.dumps({k: v for k, v in res["summary"].items() if k not in ("cards", "outlets")}))
 

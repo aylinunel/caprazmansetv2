@@ -55,5 +55,35 @@ class ExportCompactTests(unittest.TestCase):
         self.assertEqual(sorted(r['source'] for r in self.read(out)), ['b', 'c'])
 
 
+def synthetic_national_id(first9='100000001'):
+    """A made-up number that passes the national ID checksum (no real person's)."""
+    d = [int(c) for c in first9]
+    d.append((sum(d[0:9:2]) * 7 - sum(d[1:8:2])) % 10)
+    d.append(sum(d) % 10)
+    return ''.join(map(str, d))
+
+
+class MaskTests(unittest.TestCase):
+    def test_national_ids_are_masked_in_titles_and_summaries(self):
+        tc = synthetic_national_id()
+        with tempfile.TemporaryDirectory() as d:
+            src, out = Path(d) / 'src', Path(d) / 'out'
+            src.mkdir()
+            db = sqlite3.connect(src / 'backfill.sqlite3')
+            db.execute('CREATE TABLE articles (id TEXT PRIMARY KEY, source TEXT, url TEXT, title TEXT, '
+                       'published_at TEXT, fetched_at TEXT, payload TEXT NOT NULL)')
+            a = dict(source='a', url='https://a.test/1', title=f'İlan: T.C. {tc} sayılı', published_at='2026-10-11T09:00:00+03:00',
+                     summary=f'kimlik no {tc}, dosya 12345678901', method='sitemap')
+            db.execute('INSERT INTO articles VALUES (?,?,?,?,?,?,?)', ('1', 'a', a['url'], a['title'],
+                       a['published_at'], a['published_at'], json.dumps(a)))
+            db.commit(); db.close()
+            export_compact.main(src, out, '2026-10-11', '2026-10-11')
+            raw = gzip.open(out / 'articles.jsonl.gz', 'rt', encoding='utf-8').read()
+        self.assertNotIn(tc, raw)
+        row = json.loads(raw)
+        self.assertIn('***********', row['title'])
+        self.assertIn('12345678901', row['summary'])  # fails the checksum: not an ID, left alone
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -10,13 +10,22 @@ Rows outside the date window (Türkiye time) are left out. With a slug list,
 only those publishers are exported (a parallel job exports its own group).
 With since (UTC, e.g. 2026-11-04T12:00:00), only rows fetched at or after it are
 exported, so a recurring run commits just its new stories.
+National ID numbers in titles and summaries are masked before anything is written (ADR 0004),
+with the same function the site build uses.
 """
-import gzip, json, sqlite3, sys
+import gzip, importlib.util, json, sqlite3, sys
 from collections import Counter
 from pathlib import Path
 
 from backfill import parse_day
 from datetime import date
+
+# One implementation of the mask: load the pipeline's privacy.py by path (the scraper does not install the pipeline).
+_spec = importlib.util.spec_from_file_location(
+    "capraz_privacy", Path(__file__).resolve().parents[1] / "pipeline" / "capraz_pipeline" / "privacy.py")
+_privacy = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_privacy)
+mask = lambda s: _privacy.mask_national_ids(s) if isinstance(s, str) else s
 
 
 def main(src, out, start, end, only="", since=""):
@@ -36,8 +45,9 @@ def main(src, out, start, end, only="", since=""):
             day = parse_day(a.get("published_at"))
             if not day or not (start <= day <= end):
                 continue
-            f.write(json.dumps({k: a.get(k) for k in ("source", "url", "title", "published_at", "summary", "method")},
-                               ensure_ascii=False) + "\n")
+            row = {k: a.get(k) for k in ("source", "url", "title", "published_at", "summary", "method")}
+            row["title"], row["summary"] = mask(row["title"]), mask(row["summary"])
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
             per[(a["source"], str(day))] += 1
             n += 1
     status = src / "backfill_status.json"

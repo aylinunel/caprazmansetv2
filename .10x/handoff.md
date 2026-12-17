@@ -1,5 +1,14 @@
 # Handoff
 
+## Current handoff — SDE → owner / DevOps (2026-12-17)
+Phase 1 built and verified locally (`.10x/decisions/sde/tech-debt-2026-12.md`). Owner: review and merge the PR; fix GitHub billing;
+then run `gh workflow run daily-analysis.yml` and `gh workflow run scraper-collect-recent.yml` once and check the `state` artifact,
+the `pipeline-state` push and (on a failure) the issue. Next: phase 2 in the plan.
+
+## Earlier handoff — team review → SDE (2026-12-17)
+Read `.10x/specs/2026-12-17-tech-debt-plan.md` and `docs/adr/0004-ci-hardening.md`. Implement phase 1 tasks 1–9 in order on
+`claude/tech-debt-phase1`, test guard first. Workflow changes: verify locally (actionlint, tests_repo, bare repo).
+
 ## Current handoff — 10x audit → modernize review (2026-12-12)
 Read `.10x/reviews/2026-12-12-code-audit.md`. Proposed: F1–F5. Deferred: F6–F8. No action: F9.
 
