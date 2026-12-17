@@ -602,7 +602,7 @@ hypothesis that either reviewer rejected is not published. `runs/bg` is the earl
 | **Placement and bloc** | registry position from 0 to 100 | left below 45, right above 55, otherwise centre |
 | **Loaded language** | rule-based scorer giving each headline and lede 0–100 | rules in `shared/analysis/rules.cjs`; "loaded" means 25 or more |
 | **Blind spot (kör nokta)** | one side covered an event markedly less than its number of active outlets predicts | binomial test, p < 0.10 |
-| **Who's first** | each outlet's first headline per event and its lag behind the first publisher | 48 h horizon |
+| **Who's first** | each outlet's first headline per event and its lag behind the first publisher | every first headline counts; those after 48 h and repeat headlines are flagged |
 | **Agenda similarity** | φ correlation of which events two outlets covered, Mantel test against placement | 9,999 permutations |
 | **Writing style** | PCA over how often each framing structure appears in political headlines, per outlet | Spearman ρ with placement; both axes labelled with their share of variation |
 | **Narrative coding** | nine dimensions (frame, blame, solution, …) per outlet per event; early weeks by hand, later weeks by an AI agent marked **YZ** | see *Nasıl çalışır* |
