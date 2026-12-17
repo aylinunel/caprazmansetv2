@@ -1,5 +1,15 @@
 # Çapraz Manşet — notes for agent sessions
 
+**First, in a fresh container:** install graphify, which the rules below and the hooks rely on:
+```
+command -v graphify || uv tool install graphifyy==0.9.114   # or: pip install graphifyy==0.9.114
+graphify query "pipeline entry point"                       # should print nodes from graphify-out/graph.json
+```
+0.9.114 built the committed graph; upgrade both together.
+The cloud setup script installs it and runs `graphify update .` when code changed after the graph was last committed;
+modified `graphify-out/` files at session start come from that. Commit them on a branch (community names reset to the
+nearest hub label until the next `/graphify --update`).
+
 Read these first; they replace re-discovery:
 - `.10x/status.md` and `.10x/handoff.md`: where work stands and what is next.
 - `docs/architecture/ARCHITECTURE.md` (system, schedules, state stores, recovery) and
@@ -45,8 +55,7 @@ Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/ola
 ## graphify
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
-If `graphify` is not on PATH (fresh container): `uv tool install graphifyy` (or `pip install graphifyy`). The hooks in
-`.claude/settings.json` skip quietly until it is installed.
+Install it first (top of this file). Until then the hooks in `.claude/settings.json` only print an install reminder.
 
 Rules:
 - When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
