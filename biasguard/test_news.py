@@ -134,6 +134,55 @@ class ExplainTests(unittest.TestCase):
             self.assertEqual(ev["supported"][0]["explain"], GOOD)
             self.assertNotIn("explain", ev["uncertain"][0])
 
+    def test_invalid_explain_files_are_counted_and_logged_without_content(self):
+        quote = "Bakan tamamen yalan söyledi ve istifa etti"
+        with tempfile.TemporaryDirectory() as d:
+            run = Path(d)
+            (run / "explain").mkdir()
+            (run / "explain" / "e0__c1.json").write_text("{not json")
+            (run / "explain" / "e0__c2.json").write_text(json.dumps({**GOOD, "noticed": f"B başlığında “{quote}” yazıyor ve A bunu vermedi."}))
+            (run / "inputs.jsonl").write_text(json.dumps({"event": "e0", "text": TEXT, "context": CONTEXT}) + "\n")
+            bg = {"events": [{"event": "e0", "supported": [{"id": "c1"}, {"id": "c2"}, {"id": "c3"}], "uncertain": []}]}
+            with self.assertLogs("biasguard.news", "WARNING") as logs:
+                counts = merge_explain(bg, run)
+        self.assertEqual(counts, {"explained": 0, "live": 3, "invalid": 2})  # c3 has no file: missing, not invalid
+        text = "\n".join(logs.output)
+        self.assertIn("e0__c1.json", text)
+        self.assertIn("JSONDecodeError", text)
+        self.assertIn("e0__c2.json", text)
+        self.assertIn("quote not in event text", text)
+        self.assertNotIn(quote[:20], text)  # never the reviewer's words: they can hold event text or model output
+
+    def test_apply_stops_before_writing_when_an_explain_file_is_invalid(self):
+        import biasguard.news as news
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "explain").mkdir()
+            argv = ["news", "apply", "--run", d]
+            with mock.patch.object(news, "apply", return_value={"summary": {}}), \
+                 mock.patch.object(news, "merge_explain", return_value={"explained": 0, "live": 1, "invalid": 1}), \
+                 mock.patch.object(news, "write_results") as written, mock.patch("sys.argv", argv), \
+                 self.assertLogs("biasguard.news", "ERROR"):
+                with self.assertRaises(SystemExit) as stop:
+                    news.main()
+            self.assertEqual(stop.exception.code, 2)
+            written.assert_not_called()
+            with mock.patch.object(news, "apply", return_value={"summary": {}}), \
+                 mock.patch.object(news, "merge_explain", return_value={"explained": 0, "live": 1, "invalid": 1}), \
+                 mock.patch.object(news, "write_results") as written, mock.patch("sys.argv", argv + ["--allow-invalid"]):
+                news.main()
+            written.assert_called_once()
+
+    def test_invalid_selection_is_logged_and_skipped(self):
+        from biasguard.news import selected_cards
+        with tempfile.TemporaryDirectory() as d:
+            run = Path(d)
+            (run / "selections").mkdir()
+            (run / "selections" / "e0.json").write_text(json.dumps({"candidate_ids": "not-a-list"}))
+            with self.assertLogs("biasguard.news", "WARNING") as logs:
+                self.assertIsNone(selected_cards(BiasGuard(), run, {"event": "e0", "text": TEXT, "context": CONTEXT}))
+        self.assertIn("e0.json", logs.output[0])
+        self.assertIsNone(selected_cards(BiasGuard(), Path(d), {"event": "e9", "text": TEXT, "context": CONTEXT}))  # missing: silent
+
 
 class TaskCatalogTests(unittest.TestCase):
     def _run(self, d):

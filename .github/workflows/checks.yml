@@ -37,14 +37,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r biasguard/requirements.txt
-      - name: BiasGuard offline tests (no provider calls)
-        run: python -m unittest biasguard.test_news -v
-      - name: Review-status routing on the recorded run
-        run: python -m unittest biasguard.test_routing -v
-      - name: Media-technique catalogue
-        run: python -m unittest biasguard.test_catalog_media -v
-      - name: BiasGuard explanation composer
-        run: python -m unittest biasguard.test_explain_rules -v
+      - name: BiasGuard offline tests (no provider calls; every biasguard/test_*.py)
+        run: python -m unittest discover -s biasguard -t . -v
 
   site-logic:
     runs-on: ubuntu-latest
@@ -66,11 +60,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26
-      - name: Install Playwright Chromium
-        run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - name: Install pinned tools (Playwright, ESLint) and Chromium
+        run: npm ci && npx playwright install --with-deps chromium
       - name: Assemble the page from site/
         working-directory: pipeline
         run: python3 -c "from pathlib import Path; from capraz_pipeline import site; site.assemble(Path('../public/data'), Path('../public'))"
+      - name: Page lint (every called name is defined)
+        run: node site/tests/lint-page.cjs public
       - name: Smoke render
         run: node site/tests/smoke.cjs public /tmp/smoke
 
@@ -84,6 +80,8 @@ jobs:
           python-version: "3.12"
       - name: Provenance and CI coverage tests
         run: python -m unittest discover -s tests_repo -t . -v
+      - name: Python lint (ruff.toml - undefined names, unused imports, syntax)
+        run: python -m pip install ruff==0.17.7 && ruff check --no-cache .
 
   lab:
     runs-on: ubuntu-latest

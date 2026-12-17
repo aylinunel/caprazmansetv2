@@ -156,8 +156,8 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-          cache-dependency-path: scraper/requirements.txt
-      - run: python -m pip install -r requirements.txt
+          cache-dependency-path: scraper/requirements.lock
+      - run: python -m pip install --require-hashes -r requirements.lock  # this job can push (ADR 0004)
       - name: Restore earlier results
         if: inputs.resume_run != ''
         continue-on-error: true
@@ -278,8 +278,8 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-          cache-dependency-path: scraper/requirements.txt
-      - run: python -m pip install -r requirements.txt
+          cache-dependency-path: scraper/requirements.lock
+      - run: python -m pip install --require-hashes -r requirements.lock  # this job can push (ADR 0004)
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: backfill-results

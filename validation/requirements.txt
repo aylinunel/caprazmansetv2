@@ -1,3 +1,2 @@
-mesa==3.5.2
-numpy>=1.26,<3
-pytest>=8,<10
+# The validation lab and the vendored Mesa lab share one dependency list.
+-r mesa_bias_expanded/requirements.txt

@@ -8,7 +8,9 @@ name: Daily analysis
 # State between runs:
 #   pipeline-state branch  the last checked build's core.bin, events-members.json and the
 #                          carried-forward BiasGuard results (keeps event ids and reviews stable);
-#                          one force-pushed commit, so history does not grow
+#                          one force-pushed commit, so history does not grow; each run also keeps
+#                          its checked state as the `state` artifact (14 days): the restore points
+#                          (scripts/restore-state.sh, runbook in docs/adr/0004-ci-hardening.md)
 #   Actions cache          the day store and caches under pipeline-root (derivable from
 #                          backfill-data; a cache miss only makes the run slower)
 # public/ on main stays the frozen 8.2 snapshot; this job never writes to main.
@@ -18,7 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write  # only the state push uses it, through a step-scoped token
+  contents: read  # analyse installs packages (pip, npm): it never holds a write token. save-state and notify widen their own.
 
 concurrency:
   group: daily-analysis
@@ -41,11 +43,11 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: pipeline/requirements.txt
+          cache-dependency-path: pipeline/requirements.lock
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 26
-      - run: python -m pip install -r pipeline/requirements.txt
+      - run: python -m pip install --require-hashes -r pipeline/requirements.lock
       - name: Restore the last published state
         env:
           GH_TOKEN: ${{ github.token }}
@@ -97,7 +99,7 @@ jobs:
         working-directory: pipeline
         run: python -m capraz_pipeline.publish_checks ../state --prev ../prev --site ../build-site
       - name: Install Playwright Chromium
-        run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+        run: npm ci && npx playwright install --with-deps chromium
       - name: Smoke render
         run: node site/tests/smoke.cjs build-site /tmp/smoke
       - name: Keep the checked site
@@ -106,17 +108,56 @@ jobs:
           name: site
           path: build-site
           retention-days: 7
-      # Saved only after every check passed, so the next run compares against a good build.
+      # Kept only after every check passed, so the next run compares against a good build.
+      - name: Drop the rebuilt packs from the state
+        run: find state -maxdepth 1 -name '*.bin' ! -name core.bin -delete  # packs are rebuilt each run
+      - name: Keep the checked state (restore point)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: state
+          path: state
+          retention-days: 14
+
+  save-state:
+    # The only job that can write to the repository; nothing is installed here.
+    needs: analyse
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: state
+          path: state
       - name: Save the checked state
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          cd state
-          git init -q -b pipeline-state
-          find . -maxdepth 1 -name '*.bin' ! -name core.bin -delete  # packs are rebuilt each run
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898285+github-actions[bot]@users.noreply.github.com" \
-            commit -qm "Checked state (run $GITHUB_RUN_ID)"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.https://github.com/.extraheader GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          git push -qf "https://github.com/$GITHUB_REPOSITORY.git" pipeline-state
+          scripts/push-state.sh state "https://github.com/$GITHUB_REPOSITORY.git" "Checked state (run $GITHUB_RUN_ID)"
+
+  notify:
+    # One open issue per workflow collects the failures, so nobody has to look at the runs to notice.
+    needs: [analyse, save-state]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Daily analysis failed
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "Failed again: $RUN_URL"
+          else gh issue create --title "$TITLE" --body "Run failed: $RUN_URL. Close this issue once a run passes."; fi
