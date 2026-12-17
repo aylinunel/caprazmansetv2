@@ -119,7 +119,7 @@ function turkiyeBlocks() {
   out.push(trBlock("pencere", P.cluster_window_hours + " saatlik pencere",
     "Aynı konu haftalarca gündemde kalabilir (faiz kararı, deprem, seçim). Zaman sınırı olmazsa benzer başlıklar farklı günlerin farklı olaylarını tek kümede zincirler. Site haritaları yayın saatini verdiği için sınır RSS’e ihtiyaç duymadan uygulanabilir.",
     "Yalnızca birbirinden en çok " + P.cluster_window_hours + " saat arayla yayımlanmış başlıklar arasında bağ kurulur (kosinüs ≥ " + dec(P.cluster_threshold, 2) + "). İki küme ancak olası çiftlerin %" + Math.round(100 * P.cluster_merge_link_share) + "’i bağlıysa birleşir, küme " + P.cluster_max_size +
-    " başlığı geçmez, olay için en az " + P.event_min_outlets + " kurum gerekir. Gün sınırları Türkiye saatine (UTC+3) göredir. Hız ölçüsü (kim önce veriyor) aynı " + P.leadlag_horizon_hours + " saatlik ufukla sınırlıdır.",
+    " başlığı geçmez, olay için en az " + P.event_min_outlets + " kurum gerekir. Gün sınırları Türkiye saatine (UTC+3) göredir. Hız ölçüsü (kim önce veriyor) bir olayda yalnızca ilk başlıktan sonraki " + P.leadlag_horizon_hours + " saat içinde yayımlayan kurumları sayar; daha geç gelenler o olayın sıralamasına girmez.",
     P.cluster_window_hours + " saat bir çift sınırıdır, olayın toplam süresi değil: " + trN(D.E.length) + " olayın " + trN(over) + " tanesinde ilk ve son başlık arası " + P.cluster_window_hours + " saati aşıyor (en uzunu " + mx +
     " saat). Yavaş gelişen bir haber birkaç olaya bölünebilir ya da zincirlenebilir; kümeler editoryal olarak doğrulanmamıştır."));
 

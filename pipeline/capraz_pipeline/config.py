@@ -33,7 +33,8 @@ class Params:
     bs_max_side_outlets: int = 10
     bs_min_other_share: float = 0.33
     bs_binom_p: float = 0.10
-    # Agenda lead–lag: an outlet "follows" when it publishes within this many hours of the first.
+    # Agenda lead–lag: an outlet "follows" when it publishes within this many hours of the first;
+    # an outlet whose first headline comes later is left out of that event's lead–lag counts.
     leadlag_horizon_hours: int = 48
     # Similarity map: outlets need this many event appearances to be placed.
     similarity_min_events: int = 30
