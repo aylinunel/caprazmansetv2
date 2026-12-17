@@ -64,7 +64,7 @@ flowchart LR
 | **B2** read job → write job | Elevation: a malicious package or parser bug gains push rights | write token only in jobs that install nothing and run no scraper code; actions pinned to commit SHAs; hash-locked Python; `npm ci` from a lock | in place, test-enforced |
 | **B3** BiasGuard ↔ AI provider | Information disclosure; tampering with output | key never in CI, code or logs; provider errors redacted; output validated against a JSON schema (`biasguard/schemas.py`) and the explain rules; invalid files stop `apply` (exit 2) | in place |
 | **B4** build → readers | Tampering: altered findings | PR review on `main`; publish checks gate every build; AI output labelled *AI hipotezi* | branch protection **pending (owner)** |
-| **B5** CDN → reader | Tampering: compromised CDN file runs in the page | local `vendor/` copy loaded first; versions pinned in URLs | **no SRI** on the fallback (finding S3) |
+| **B5** CDN → reader | Tampering: compromised CDN file runs in the page | local `vendor/` copy loaded first; versions pinned in URLs; Subresource Integrity (`CDN_SRI` in `site/js/v7/core.js`), so a changed file is refused | in place (S3 fixed 2026-12-17) |
 | page rendering | Spoofing, XSS: publisher text in the page | text from the data is escaped with `esc()` before it is inserted (315 call sites in `app.js`) | in place |
 
 ## 2. Personal data: national ID numbers
@@ -108,7 +108,7 @@ flowchart TB
 |---|---|---|---|
 | S1 | The old public repo `caprazmansetfinal` still has unmasked national IDs in its history | **HIGH** | make it private (owner) |
 | S2 | `main` has no branch protection: a leaked token or mistake can push or force-push | MEDIUM | Settings → Branches: require PR, block force pushes and deletion (owner) |
-| S3 | CDN fallback scripts load without Subresource Integrity | MEDIUM | add `integrity` + `crossorigin` to the fallback URLs, or drop the fallback |
+| S3 | ~~CDN fallback scripts load without Subresource Integrity~~ | fixed | SRI hashes on all five fallbacks; `tests_repo/test_cdn_sri.py`. Note: the G6 fallback pins 5.0.51, the local copy is 5.1.1 |
 | S4 | No Content-Security-Policy on the page | LOW | add a CSP meta tag once inline scripts get hashes; the claude.ai sandbox limits impact today |
 | S5 | Google Fonts sees readers' IP addresses (KVKK/GDPR) | LOW | self-host the three font families |
 | S6 | Unreachable objects from the old `backfill-data` history may stay on GitHub until garbage collection | LOW | ask GitHub Support to purge (optional) |
@@ -124,5 +124,6 @@ flowchart TB
 | Masking at export | `scraper/test_export_compact.py` |
 | Privacy gate before publish | `pipeline/tests/test_privacy.py`, `test_publish_checks.py`; runs in every daily build |
 | Invalid AI review files stop publishing | `biasguard/test_news.py` |
+| Every CDN fallback has an SRI hash; hashes match the local copies | `tests_repo/test_cdn_sri.py` |
 | No undefined names in the shipped page | `site/tests/lint-page.cjs` in CI |
 | Dependency advisories | `npm audit` 0 findings at phase 1; re-run on each lock change |

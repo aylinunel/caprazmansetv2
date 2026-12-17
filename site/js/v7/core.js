@@ -1,5 +1,20 @@
 /* v7 core: navigation, YZ marker and the finding block (inlined into app.js IIFE after logic.js). */
 
+/* Subresource Integrity for the CDN fallbacks (local vendor/ copies load first): a changed CDN file is refused,
+   which fires onerror, so each loader moves on exactly as for a network failure. Hashes are of the files each URL served on 2026-12-17. */
+var CDN_SRI = {
+  "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js": "sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt",
+  "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js": "sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d",
+  "https://unpkg.com/lenis@1.1.13/dist/lenis.min.js": "sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed",
+  "https://cdn.jsdelivr.net/npm/@antv/g6@5.0.51/dist/g6.min.js": "sha384-cNgRJSlusGfDcSg9+Rtd5bQ8dSAXyR8uZJ7c6UA+gecmFmsa1ZB7erB5CrJXeaWK",
+  "https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js": "sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i"};
+function scriptTag(src) {
+  var s = document.createElement("script");
+  s.src = src;
+  if (CDN_SRI[src]) { s.integrity = CDN_SRI[src]; s.crossOrigin = "anonymous"; }
+  return s;
+}
+
 /* Navigation: four sections (Anlatı haritası is a sub-tab of Olaylar); Bulgular and Çerçeveleme fold into Örüntüler/Yöntem via redirectRoute. */
 NAV = [["/olaylar", "Olaylar", ["/olay", "/konu"]], ["/anlati", "Anlatı haritası", []], ["/oruntu", "Örüntüler", []],
   ["/kurumlar", "Kurumlar", ["/kurum"]], ["/yontem", "Nasıl çalışır", []]];
