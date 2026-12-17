@@ -42,11 +42,14 @@ Security also confirmed: all `uses:` are pinned to commit SHAs (keep it that way
 - Collector: list partial publishers (exit code 3) in the job summary (SRE); split its push into its own job like daily-analysis (Security).
 - Move vendor libraries from `public/vendor` to `site/vendor` (item 4).
 - Label `validation/mesa_bias_expanded` as a separate lab in the README (item 8).
-- Owner: protect `main` (branch protection) — the workflow token can push there (Security).
+- Owner: protect `main` (decided 2026-12-17: yes — require a PR, block force pushes and deletion, no required checks while Actions is blocked). The session's proxy cannot change repository settings, so the owner applies it in Settings → Branches.
 
 ## Phase 3 (owner decision)
 - Repo size: move `runs/` and `public/data` to release assets or LFS (item 9).
-- History rewrite of `backfill-data` to remove the unmasked IDs already committed; same decision as the old public repo.
+- ~~History rewrite of `backfill-data`~~ **Done 2026-12-17 (owner delegated the decision):** the 291 commits were replaced by one
+  commit (71b706d) of the same 759 files and 1,400,231 rows with the 559 ID numbers masked (308 summaries in 28 files); verified
+  0 left. Nothing read the branch history. Left for the owner: delete the Actions caches `recent-db-*` and `pipeline-root-*`
+  (they hold unmasked copies) and, if wanted, ask GitHub Support to purge unreachable objects.
 
 ## Standing constraints
 Branch + PR, merge only when the owner asks. No secrets in env vars or scripts. No live network scraping in tests. Every `uses:` pinned to a SHA.
