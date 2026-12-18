@@ -200,7 +200,7 @@ flowchart LR
 
 | Section | In plain words |
 |---|---|
-| **Giriş (home)** | The biggest split of the week: two outlets' headlines on the same event, side by side, with the words they share in the middle. Click an outlet label and the scene tints to its side. Below it, this week's most differently told events. |
+| **Giriş (home)** | The biggest split of the week: two outlets' headlines on the same event, side by side, with the words they share in the middle. Click an outlet label and the scene tints to its side. Below it, in reading order: what Çapraz Manşet is, how it works, who it is for, then this week's most differently told events. |
 | **Olaylar** | Every event with search and filters; the **Anlatı haritası** (how outlets framed one event: which actor, which cause, which solution, as a flow, a network or a table, with a full explainer); events one side barely covered (*kör noktalar*); a finder for official notices (*resmî ilanlar*). |
 | **Event page** | Every headline about the event, a short summary (*Kısaca*), the numbers in it, what all outlets agree on, where they split, who was first. |
 | **Örüntüler** | Four questions, each answered by a few findings. Every finding reads in three layers: a claim, a chart, then *Nasıl ölçtük?* with the statistics and the data table. |
