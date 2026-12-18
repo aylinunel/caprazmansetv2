@@ -35,13 +35,23 @@ function pgHome7() {
     var nv = NAV.filter(function (n) { return n[0] === r; })[0];
     return nv ? '<a class="v7-hc" href="#' + r + '"><b>' + esc(nv[1]) + "</b><span>" + esc(NAV_SUB[r]) + "</span></a>" : "";
   }).join("");
-  var h = fogHero(lead) + '<section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="wrap page v7-home">';
-  h += '<section class="v7-how">' + pGlass(6) + '<div class="p-ne">' + pHead("Nasıl çalışır", "Çapraz Manşet nasıl çalışır") +
+  var who = function (t, l) { return '<li><b class="hs-t">' + esc(t) + '</b><p class="hs-x">' + esc(l) + "</p></li>"; };
+  /* Reading order before the feed: what it is, how it works, who it is for; then this week's events. */
+  var h = fogHero(lead) + '<div class="wrap page v7-home v7-intro">';
+  h += '<section class="v7-what">' + pHead("Nedir", "Çapraz Manşet nedir?") +
+    '<p class="p-lead">Aynı olay, farklı manşet. Çapraz Manşet, haber kurumlarının aynı olaya attığı başlıkları yan yana koyar ve sözcüklerin nerede ayrıştığını gösterir. ' +
+    "Kimin haklı olduğunu söylemez; kimin neyi nasıl yazdığını gösterir.</p></section>";
+  h += '<section class="v7-how">' + pGlass(6) + '<div class="p-ne">' + pHead("Nasıl çalışır", "Çapraz Manşet nasıl çalışır?") +
     pTickets([{ n: m.articles, label: "başlık" }, { n: D.E.length, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) + /* steps sit inside the pinned block, so no blank screen follows the tickets while the counters scrub */
     '<ol class="v7-hsteps">' +
     step(1, "Karşılaştır", "Aynı olayın bütün başlıklarını yan yana koyarız.") +
     step(2, "Fark et", "Kurumlar arasında ayrışan sözcükleri işaretleriz.") +
     step(3, "Ölç", "Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.") + "</ol></div></section>";
+  h += '<section class="v7-who">' + pHead("Kimin için", "Çapraz Manşet kimin için?") + '<ul class="v7-hsteps">' +
+    who("Okurlar", "Bir haberi tek kaynaktan değil, bütün kurumların gözünden görmek isteyenler.") +
+    who("Gazeteciler", "Kendi başlıklarını aynı olayı veren diğer kurumlarla karşılaştırmak isteyenler.") +
+    who("Araştırmacılar", "Medya dilini veriyle incelemek ya da medya okuryazarlığı öğretmek isteyenler.") + "</ul></section>";
+  h += '</div><section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="wrap page v7-home">';
   if (D.W82) h += '<section class="v7-yn-band"><a class="v7-hc" href="#/yeni82"><b>8.2’de yeni</b><span>' + esc(D.W82.band) + "</span></a></section>" +
     '<section class="v7-yn-band"><a class="v7-hc" href="#/oruntu?q=yz"><b>AI ne buldu</b><span>En çok kurumun verdiği olaylarda AI’nin fark ettiği medya teknikleri ve yanlılıklar, ne anlama geldikleriyle.</span></a></section>';
   if (D.W81) h += '<section class="v7-yn-band"><a class="v7-hc" href="#/yenilikler"><b>8.1’de yeni</b><span>' + orN(m.articles) + " başlık, " + D.meta.sources.length +
