@@ -6,6 +6,9 @@
 (function () {
   "use strict";
   var BASE = "data/";
+  // theme first, so the loading screen already has the reader's saved colours
+  try { var t = localStorage.getItem("yh-theme");
+    document.documentElement.setAttribute("data-theme", t || "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
   var app = document.getElementById("app");
 
   function status(title, detail) {

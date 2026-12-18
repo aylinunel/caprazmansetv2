@@ -12,6 +12,7 @@ var motionP = null, motionPend = null, motionRO = null;
 
 function motionLoad() {
   if (motionP) return motionP;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return (motionP = Promise.resolve(false));
   var one = function (src, i) {
     return new Promise(function (ok, no) {
       var s = scriptTag(src[i]);
