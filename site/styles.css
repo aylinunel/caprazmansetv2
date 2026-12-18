@@ -1687,6 +1687,54 @@ h2,h3,.sec>h2,.xpaper h2,.find h3,.xcard h3,.xcard h2{letter-spacing:-.02em}
 .fh-toggle button:is([data-k="0"],[data-k="1"])::before{background:linear-gradient(160deg,color-mix(in srgb,var(--pill) 14%,var(--paper)),color-mix(in srgb,var(--pill) 30%,var(--paper)) 90%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pill) 55%,transparent)}
 .fh-toggle button:is([data-k="0"],[data-k="1"]) :is(b,small){color:color-mix(in srgb,var(--ink) calc(var(--on)*100%),var(--ink2))}
 .fh-lab{color:color-mix(in srgb,var(--lean) 45%,var(--ink2))}
+/* From Uiverse.io by dopekid_9309 - https://uiverse.io/dopekid_9309/tiny-dog-80
+   MIT License, Copyright (c) dopekid_9309 (Brian Mutugi)
+   Comic-brutal treatment of the hero cards, in the site palette: resting tilt + skew, offset hard shadow, framed outline,
+   halftone dots + ink splatter on hover, hover tilt/scale with the shadow sliding. Press (burst, action lines) and the dashed
+   focus frame sit on the clickable .fh-toggle buttons. Side colours stay red (--left) / blue (--right); yellow stays for marks. */
+.fh{--fh-o:max(4px,calc(9*var(--u)));--fh-sh:rgba(0,0,0,.75);--fh-dot:rgba(0,0,0,.09)}
+:root[data-theme="dark"] .fh{--fh-sh:rgba(0,0,0,.9);--fh-dot:rgba(245,240,227,.09)}
+.fh-set{--r:-1deg;--sk:-1deg,.4deg;border-radius:6px;transform:rotate(var(--r)) skew(var(--sk));transform-origin:center;
+  background:radial-gradient(circle at 30% 30%,var(--fh-dot) .1em,transparent .1em) 0 0/.5em .5em,var(--surface);
+  box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink),var(--fh-o) var(--fh-o) 0 5px var(--fh-sh);
+  transition:transform .15s cubic-bezier(.22,.61,.36,1),box-shadow .15s cubic-bezier(.22,.61,.36,1),opacity .6s,filter .6s}
+.fh-set.r{--r:.8deg;--sk:1deg,-.3deg}
+.fh-set:hover{transform:rotate(calc(var(--r)/2)) skew(calc(var(--sk-x,-1deg)*1.5),.6deg) scale(1.02);
+  box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--lean),calc(var(--fh-o)*1.5) calc(var(--fh-o)*1.5) 0 5px var(--fh-sh)}
+.fh-set.r:hover{--sk-x:1deg}
+.fh-set.is-on{transform:translateZ(calc(60*var(--u))) rotate(0) scale(1.03)}
+.fh-set.is-on:hover{transform:translateZ(calc(60*var(--u))) rotate(0) scale(1.03)}
+.fh-set::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s ease;
+  background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--lean) 22%,transparent) 0,color-mix(in srgb,var(--lean) 10%,transparent) 20%,transparent 50%),
+    radial-gradient(circle at 70% 65%,color-mix(in srgb,var(--lean) 22%,transparent) 0,color-mix(in srgb,var(--lean) 10%,transparent) 25%,transparent 50%),
+    radial-gradient(circle at 40% 50%,color-mix(in srgb,var(--lean) 16%,transparent) 0,transparent 55%),
+    radial-gradient(circle at 85% 15%,color-mix(in srgb,var(--lean) 22%,transparent) 0,color-mix(in srgb,var(--lean) 10%,transparent) 15%,transparent 40%),
+    radial-gradient(circle at 30% 30%,var(--fh-dot) .1em,transparent .1em) 0 0/.5em .5em}
+.fh-set:hover::after{opacity:1}
+.fh-lab,.fh-h{position:relative;z-index:1}
+.fh-band{transform:rotate(.6deg);border:2px solid var(--ink);border-radius:6px;
+  background-image:radial-gradient(circle at 30% 30%,var(--fh-dot) .1em,transparent .1em);background-size:.5em .5em;
+  box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink),var(--fh-o) var(--fh-o) 0 5px var(--fh-sh);
+  transition:transform .15s cubic-bezier(.22,.61,.36,1),box-shadow .15s cubic-bezier(.22,.61,.36,1)}
+.fh-band:hover{transform:rotate(-.4deg) scale(1.04);box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink),calc(var(--fh-o)*1.5) calc(var(--fh-o)*1.5) 0 5px var(--fh-sh)}
+/* clickable pills: halftone on hover, press scale + text burst + action lines, dashed focus frame */
+@keyframes fh-cb-burst{0%{transform:scale(.95)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes fh-cb-lines{0%{opacity:0;transform:scale(.7)}50%{opacity:1}100%{opacity:0;transform:scale(1.2)}}
+.fh-toggle button{transition:transform .15s cubic-bezier(.22,.61,.36,1)}
+.fh-toggle button:hover{background:radial-gradient(circle at 30% 30%,var(--fh-dot) .1em,transparent .1em) 0 0/.5em .5em}
+.fh-toggle button:active{transform:scale(.98)}
+.fh-toggle button:active :is(b,small){animation:fh-cb-burst .3s cubic-bezier(.175,.885,.32,1.275)}
+.fh-toggle button:active::after{content:"";position:absolute;inset:-1em;pointer-events:none;opacity:0;mix-blend-mode:overlay;
+  background-image:radial-gradient(var(--ink) 0%,transparent 70%),repeating-conic-gradient(transparent 0%,transparent 5%,var(--ink) 5%,var(--ink) 6%);
+  animation:fh-cb-lines .5s ease-out forwards}
+.fh-toggle button:focus-visible{outline:.15em dashed var(--ink);outline-offset:-.4em}
+@media (max-width:760px){.fh{--fh-o:5px}}
+@media (prefers-reduced-motion:reduce){
+  .fh-set:hover,.fh-band:hover{transform:rotate(var(--r,.6deg)) skew(var(--sk,0deg))}
+  .fh-set.is-on:hover{transform:translateZ(calc(60*var(--u))) rotate(0) scale(1.03)}
+  .fh-toggle button:active{transform:none}
+  .fh-toggle button:active :is(b,small),.fh-toggle button:active::after{animation:none}
+}
 .fh h1 .y{color:color-mix(in srgb,color-mix(in srgb,var(--left) calc((1 - var(--k))*100%),var(--right)) calc(var(--kt)*14%),var(--ink))}
 .fh h1 .l1{color:color-mix(in srgb,color-mix(in srgb,var(--left) calc((1 - var(--k2))*100%),var(--right)) calc(var(--kt)*18%),var(--muted))}
 
