@@ -78,7 +78,8 @@ class MaskTests(unittest.TestCase):
                        a['published_at'], a['published_at'], json.dumps(a)))
             db.commit(); db.close()
             export_compact.main(src, out, '2026-10-11', '2026-10-11')
-            raw = gzip.open(out / 'articles.jsonl.gz', 'rt', encoding='utf-8').read()
+            with gzip.open(out / 'articles.jsonl.gz', 'rt', encoding='utf-8') as f:
+                raw = f.read()
         self.assertNotIn(tc, raw)
         row = json.loads(raw)
         self.assertIn('***********', row['title'])

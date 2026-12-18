@@ -123,7 +123,8 @@ _STOPWORDS = frozenset({
 
 
 def _tokens(value: str) -> list[str]:
-    return [token.lower() for token in _TOKEN_RE.findall(value) if len(token) > 1 and token.lower() not in _STOPWORDS]
+    # length is checked on the original token: lower() can lengthen one ("İ" -> "i̇")
+    return [low for token in _TOKEN_RE.findall(value) if len(token) > 1 and (low := token.lower()) not in _STOPWORDS]
 
 
 def _card_document(card: dict[str, Any]) -> list[str]:
@@ -131,24 +132,36 @@ def _card_document(card: dict[str, Any]) -> list[str]:
     return _tokens(" ".join(parts))
 
 
-def rank_candidates(cards: list[dict[str, Any]], text: str, context: str = "", limit: int = 8) -> list[dict[str, Any]]:
-    """Return deterministic BM25 candidates, explicitly not findings or probabilities."""
+_INDEX: dict[str, tuple] = {}  # card_hash -> (documents, term counts, document frequency, average length)
+
+
+def _card_index(cards: list[dict[str, Any]], key: str) -> tuple:
+    if key not in _INDEX:
+        if len(_INDEX) >= 16:  # a run uses one or two catalogues; never grow without bound
+            _INDEX.clear()
+        documents = [_card_document(card) for card in cards]
+        document_frequency: Counter[str] = Counter()
+        for document in documents:
+            document_frequency.update(set(document))
+        avg_len = sum(len(doc) for doc in documents) / len(documents) or 1.0
+        _INDEX[key] = (documents, [Counter(doc) for doc in documents], document_frequency, avg_len)
+    return _INDEX[key]
+
+
+def rank_candidates(cards: list[dict[str, Any]], text: str, context: str = "", limit: int = 8,
+                    key: str | None = None) -> list[dict[str, Any]]:
+    """Return deterministic BM25 candidates, explicitly not findings or probabilities.
+
+    key: card_hash(cards), when the caller already has it (BiasGuard does); the card index is built once per key."""
     query = _tokens(f"{text}\n{context}")
-    if not query:
+    if not query or not cards:
         return []
-    documents = [_card_document(card) for card in cards]
-    if not documents:
-        return []
+    documents, term_frequencies, document_frequency, avg_len = _card_index(cards, key or card_hash(cards))
     doc_count = len(documents)
-    avg_len = sum(len(doc) for doc in documents) / doc_count or 1.0
-    document_frequency: Counter[str] = Counter()
-    for document in documents:
-        document_frequency.update(set(document))
     query_terms = set(query)
     k1, b = 1.2, 0.75
     ranked: list[tuple[float, dict[str, Any]]] = []
-    for card, document in zip(cards, documents):
-        term_frequency = Counter(document)
+    for card, document, term_frequency in zip(cards, documents, term_frequencies):
         score = 0.0
         for term in query_terms:
             freq = term_frequency.get(term, 0)

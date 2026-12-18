@@ -22,8 +22,6 @@ from .metrics import Row, paired_bootstrap, summarize
 from .renderer import _RENDERERS, assert_no_leak, kinds, render, variants
 from .sim import realize, scenario
 
-PILOT = ("selective_statistics", "illusory_truth_effect")   # the first two concepts the lab was built on
-
 
 def lab_concepts() -> tuple[str, ...]:
     """Every concept that has both a renderer and a card under the candidate configuration."""
