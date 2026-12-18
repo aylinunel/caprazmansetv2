@@ -45,7 +45,6 @@ function foilMount(root) {
     s.setProperty("--foil-shift", pct(p * .82 + (px - .5) * .18));
     s.setProperty("--foil-y-shift", pct(p * .28 + (py - .5) * .12));
     s.setProperty("--glare-x", pct(px)); s.setProperty("--glare-y", pct(py));
-    s.setProperty("--pointer-x", pct(px)); s.setProperty("--pointer-y", pct(py));
     s.setProperty("--shine-angle", (105 + p * 80 + (px - .5) * 28).toFixed(2) + "deg");
     s.setProperty("--shine-opacity", (.56 + Math.abs(px - .5) * .24 + p * .12).toFixed(3));
   };
