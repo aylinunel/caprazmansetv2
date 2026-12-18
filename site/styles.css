@@ -146,11 +146,43 @@
 /* Register outlets without a placement (Panel sağlığı) */
 .cm3-ph-row.none .cm3-ph-h .xlean{border-style:dashed}
 
-/* ===================== Iridescent foil sticker (port of IridescentFoil.module.css) =====================
-   Same layer stack and custom properties. Changes for this site: no yellow stops (yellow marks
-   differing words only), theme switch on [data-theme]. */
-
-/* The sticker on the home hero: a press-badge for the event shown, pinned to the split card's corner */
+/* ===================== Iridescent foil behind the home intro (port of IridescentFoil.module.css) =====================
+   Same layer stack and custom properties (set by foilMount in home.js). Changes for this site: the hues are the
+   left (red) and right (blue) bloc colours, no yellow (yellow marks differing words only); the base is the paper,
+   kept faint so text keeps its contrast; no filters (a full-width band repaints on every move); theme on [data-theme]. */
+.v7-band{position:relative;isolation:isolate}
+.v7-band>.wrap{position:relative;z-index:1}
+.v7-foil{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;
+  --foil-shift:0%;--foil-y-shift:0%;--glare-x:50%;--glare-y:50%;--pointer-x:50%;--pointer-y:50%;--shine-angle:135deg;--shine-opacity:.62;
+  --shine-scale:1;--pearl-opacity:.7;--glare-opacity:.5;
+  --pr:20%;--pb:30%;--sr:5%;--sb:7%; /* tint strengths: faint stripes, so red never crosses onto the blue side; checked with the step numbers below at 4.5:1 or better */
+  --hl-r:var(--left);--hl-b:var(--right);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent)}
+:root[data-theme="dark"] .v7-foil{--pr:24%;--pb:30%;--sr:7%;--sb:10%;--pearl-opacity:0;--glare-opacity:.12;--shine-scale:.2} /* white haze on dark paper cost contrast */
+.v7-foil i{position:absolute;inset:-48%;background-repeat:no-repeat;will-change:background-position}
+.v7-foil .glare{inset:0}
+.v7-foil .foil{ /* moving diagonal stripes, red and blue apart with clear paper between: overlapping, they read as purple */
+  background:linear-gradient(112deg,transparent 0%,transparent 26%,color-mix(in srgb,var(--hl-b) var(--sb),transparent) 30%,color-mix(in srgb,var(--hl-b) var(--sb),transparent) 37%,
+    transparent 41%,transparent 47%,color-mix(in srgb,var(--hl-r) var(--sr),transparent) 51%,color-mix(in srgb,var(--hl-r) var(--sr),transparent) 58%,transparent 62%,
+    transparent 68%,color-mix(in srgb,var(--hl-b) var(--sb),transparent) 72%,color-mix(in srgb,var(--hl-b) var(--sb),transparent) 77%,transparent 81%,transparent 100%);
+  background-position:var(--foil-shift) center;background-size:320% 100%}
+.v7-foil .film{inset:0; /* the left (red) bloc on the left, the right (blue) bloc on the right; they drift but never meet */
+  background:radial-gradient(ellipse 40% 60% at calc(14% + var(--foil-shift) * .12) calc(30% + var(--foil-y-shift) * .2),color-mix(in srgb,var(--hl-r) var(--pr),transparent),transparent 70%),
+    radial-gradient(ellipse 34% 50% at calc(24% - var(--foil-shift) * .08) 82%,color-mix(in srgb,var(--hl-r) var(--pr),transparent),transparent 70%),
+    radial-gradient(ellipse 40% 60% at calc(86% - var(--foil-shift) * .12) calc(26% + var(--foil-y-shift) * .2),color-mix(in srgb,var(--hl-b) var(--pb),transparent),transparent 70%),
+    radial-gradient(ellipse 34% 50% at calc(76% + var(--foil-shift) * .08) 80%,color-mix(in srgb,var(--hl-b) var(--pb),transparent),transparent 70%)}
+.v7-foil .pearl{opacity:var(--pearl-opacity);mix-blend-mode:soft-light; /* white only: a coloured pearl tints both hues toward purple */
+  background:radial-gradient(ellipse at calc(var(--glare-x) * .9) calc(var(--glare-y) * .85),rgba(255,255,255,.5) 0%,rgba(255,255,255,.18) 22%,transparent 54%),
+    linear-gradient(112deg,rgba(255,255,255,.3) 0%,transparent 28%,transparent 48%,rgba(255,255,255,.28) 72%,transparent 100%);
+  background-repeat:no-repeat;background-position:center,var(--foil-shift) center;background-size:100% 100%,180% 100%}
+.v7-foil .shine{opacity:calc(var(--shine-opacity) * var(--shine-scale));mix-blend-mode:soft-light;
+  background:linear-gradient(var(--shine-angle),transparent 0%,rgba(255,255,255,.06) 12%,rgba(255,255,255,.55) 31%,transparent 50%,rgba(255,255,255,.3) 88%,transparent 100%);
+  background-position:calc(50% + (var(--pointer-x) - 50%) * .35) calc(50% + (var(--pointer-y) - 50%) * .24);background-size:220% 100%}
+.v7-foil .glare{opacity:var(--glare-opacity);mix-blend-mode:soft-light;
+  background:radial-gradient(circle at var(--glare-x) var(--glare-y),rgba(255,255,255,.55) 0%,rgba(255,255,255,.2) 9%,rgba(255,255,255,.08) 22%,transparent 36%)}
+@media (forced-colors:active){.v7-foil{display:none}}
+.v7-band .hs-n{color:color-mix(in srgb,var(--hot) 58%,var(--ink))} /* 12px numbers keep 4.5:1 on the tinted band */
+:root[data-theme="dark"] .v7-band .hs-n{color:color-mix(in srgb,var(--hot) 85%,var(--ink))}
 
 /* Phone first: the split card comes right after the headline */
 
