@@ -1,7 +1,7 @@
 # Status
 
 ## tech-debt-2026-12 (2026-12-17)
-Phase: **Phase 1 and 2 implemented and verified locally → PRs awaiting owner review**
+Phase: **Phase 1 and 2 merged; review fixes merged in PRs #27–#29 (2026-12-18)**
 - [x] Tech-debt pass, system map, guardrails review
 - [x] 10x review: Staff, DevOps, SRE, QA, Security — all "approve with changes"; plan revised (`.10x/specs/2026-12-17-tech-debt-plan.md`)
 - [x] ADR 0004 (`docs/adr/0004-ci-hardening.md`)

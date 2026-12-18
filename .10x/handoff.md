@@ -2,11 +2,12 @@
 
 ## Current handoff — any session (2026-12-17, onboarding)
 Start with `CLAUDE.md` (read order, checks, easy-to-miss rules). The graph in `graphify-out/` covers everything up to
-PR #20 (3,674 nodes, 199 communities); use `graphify query` before grepping, and run `graphify update .` after code changes.
+PR #25 (3,698 nodes, 198 communities); use `graphify query` before grepping, and run `graphify update .` after code changes.
 
 ## Current handoff — security → SDE / owner (2026-12-17, architecture docs)
 Read `docs/architecture/SECURITY.md` §4. Owner: S1 (make `caprazmansetfinal` private), S2 (protect `main`).
-SDE: S3 done (SRI); next S7; S4/S5 when the site next changes.
+SDE: S3 and S7 done; S4/S5 when the site next changes. The G6 CDN fallback pins 5.0.51 while `site/vendor/g6.min.js`
+is a 5.1.1 build whose bytes differ from npm's 5.1.1: find where the local copy came from before re-pinning.
 
 ## Current handoff — SDE → owner / DevOps (2026-12-17, phase 2)
 Phase 2 built on `claude/tech-debt-phase2`, stacked on phase 1 (`.10x/decisions/sde/tech-debt-2026-12.md`). Merge phase 1 first.
