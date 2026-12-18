@@ -5153,8 +5153,7 @@ function route() {
   };
   [].slice.call(document.querySelectorAll("#theme, .theme-t")).forEach(function (th) { th.onclick = function () {
     var cur2 = document.documentElement.getAttribute("data-theme");
-    var next = cur2 === "dark" ? "light" : cur2 === "light" ? "dark" :
-      matchMedia("(prefers-color-scheme:dark)").matches ? "light" : "dark";
+    var next = cur2 === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("yh-theme", next); } catch (e) {}
   }; });

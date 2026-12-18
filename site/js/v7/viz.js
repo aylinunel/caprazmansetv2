@@ -249,7 +249,7 @@ function vzLine(id, xl, series, o) {
   var paint = function (cv) {
     var W = cv.clientWidth, H = cv.clientHeight, a = (cv.getAttribute("data-cv") || "").split(":"), S = VZ[a[1]];
     if (!W || !H || !S) return;
-    var key = W + "x" + H + "|" + (document.documentElement.getAttribute("data-theme") || "") + (matchMedia("(prefers-color-scheme: dark)").matches ? "d" : "l");
+    var key = W + "x" + H + "|" + document.documentElement.getAttribute("data-theme");
     if (cv._k === key) return;
     cv._k = key;
     var D = Math.min(2, devicePixelRatio || 1), ctx = cv.getContext("2d");
@@ -268,7 +268,6 @@ function vzLine(id, xl, series, o) {
   new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
   new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   addEventListener("resize", all);
-  var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", all);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(all);
   all();
 })();

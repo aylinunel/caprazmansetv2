@@ -32,8 +32,7 @@ var FOG_FS = "#version 300 es\nprecision highp float;\n" +
 
 var FOG_LIVE = null;
 function fogDark() {
-  var t = document.documentElement.getAttribute("data-theme");
-  return t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  return document.documentElement.getAttribute("data-theme") === "dark";
 }
 function fogSmooth(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
 
@@ -155,7 +154,6 @@ function fogMount(root) {
   var retheme = function () { if (!alive()) return; S.dark = fogDark() ? 1 : 0; if (!S.vis) still(); };
   var mo = new MutationObserver(retheme); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   offs.push(function () { mo.disconnect(); });
-  var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) { mq.addEventListener("change", retheme); offs.push(function () { mq.removeEventListener("change", retheme); }); }
   var rz = function () { if (alive()) size(); };
   addEventListener("resize", rz); offs.push(function () { removeEventListener("resize", rz); });
   set("--k", ".5"); set("--k2", ".5"); set("--kt", "0"); set("--turn", "0"); set("--dip", "0"); set("--sink", "0px"); set("--surge", "0");
