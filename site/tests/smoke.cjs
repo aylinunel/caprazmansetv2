@@ -24,15 +24,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     s.writeHead(200, { "content-type": TYPES[path.extname(f)] || "application/octet-stream" }); s.end(fs.readFileSync(f));
   }).listen(0);
   const port = srv.address().port, browser = await chromium.launch(), fails = [];
-  let first = true;
-  for (const route of ROUTES) for (const w of [1280, 390]) for (const theme of ["light", "dark"]) {
+  /* Route checks run in POOL browser contexts at once; each context has its own storage, so they cannot see each other. */
+  const POOL = 3, jobs = [];
+  for (const route of ROUTES) for (const w of [1280, 390]) for (const theme of ["light", "dark"]) jobs.push([route, w, theme]);
+  let started = 0;
+  const one = async ([route, w, theme]) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 800 } });
     await ctx.addInitScript((t) => { try { localStorage.setItem("yh-theme", t); } catch (e) {} }, theme);
     const page = await ctx.newPage(), tag = `${route} ${w} ${theme}`;
     page.on("pageerror", (e) => fails.push(`${tag}: pageerror ${e.message}`));
     page.on("console", (m) => { if (m.type() === "error") fails.push(`${tag}: console ${m.text()}`); if (/Too many active WebGL contexts/.test(m.text())) fails.push(`${tag}: WebGL context leak: ${m.text()}`); });
     await page.goto(`http://127.0.0.1:${port}/index.html${route}`);
-    await sleep(first ? 9000 : 2500); first = false;
+    await sleep(started++ < POOL ? 9000 : 2500); /* the first wave loads cold */
     await page.waitForFunction(() => !document.getElementById("app").classList.contains("intro"), null, { timeout: 6000 }).catch(() => {}); /* measure after the intro zoom */
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
@@ -420,7 +423,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (await page.$(".gl-pop")) fails.push(`${tag}: .gl-pop survives navigation`);
     }
     await ctx.close();
-  }
+  };
+  await Promise.all(Array.from({ length: POOL }, async () => { while (jobs.length) await one(jobs.shift()); }));
   /* Touch: a tap on a chart row pins its tooltip; a tap elsewhere closes it. */
   {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

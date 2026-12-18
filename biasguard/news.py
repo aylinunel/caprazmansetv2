@@ -271,7 +271,8 @@ def apply(run: Path, card_status_path: Path | None = None, pack_version: str = "
         if not present:
             results.append({"event": ev, "title": it["title"], "outlets": it["outlets"], "status": "not_attempted"})
             continue
-        r = BiasGuard(cards=bg.cards, reviewer=FileReviewer(run, ev)).analyze(
+        bg.reviewer = FileReviewer(run, ev)  # reuse one engine: cards, source index and hashes are per-run
+        r = bg.analyze(
             it["text"], it["context"], stakes="medium", mode="ai", max_candidates=MAX_CANDIDATES)
         lines = [(l[1:l.index(" ·")], l) for l in it["text"].splitlines() if l.startswith("[") and " ·" in l]
         who = lambda q: sorted({o for o, l in lines if q in l})  # outlets whose headline line holds the quote
