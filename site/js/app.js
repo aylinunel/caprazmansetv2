@@ -5448,8 +5448,6 @@ window.CM = { data: D, actorMatrix: actorMatrix, actorsOf: actorsOf,
   timingProfile: timingProfile, registerCheck: registerCheck,
   blameStats: blameStats, runRules: runRules };
 
-try { var t = localStorage.getItem("yh-theme");
-  document.documentElement.setAttribute("data-theme", t || "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
 /* Intro zoom: once per session, pure CSS from first paint; the class sits on #app so fragment (artifact) mode needs no <body> hook. */
 try {
   var introEl = document.getElementById("app");

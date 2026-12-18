@@ -465,6 +465,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (!/^#\/kurum\?s=/.test(await page.evaluate(() => location.hash))) fails.push("touch: first tap on .or-dot did not navigate to #/kurum?s=..."); }
     await ctx.close();
   }
+  /* Reduced motion: the motion libraries are never requested, the intro ends, the page still renders. */
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: "reduce" });
+    const page = await ctx.newPage(), libs = [];
+    page.on("pageerror", (e) => fails.push(`reduced motion: pageerror ${e.message}`));
+    page.on("request", (q) => { if (/gsap|ScrollTrigger|lenis/i.test(q.url())) libs.push(q.url()); });
+    await page.goto(`http://127.0.0.1:${port}/index.html#/`); await until(page, () => document.querySelector("#view h1, #view h2"), null, 15000);
+    await sleep(2500);
+    if (libs.length) fails.push(`reduced motion: motion libraries requested: ${libs.join(" ")}`);
+    if (await page.evaluate(() => document.getElementById("app").classList.contains("intro"))) fails.push("reduced motion: intro still running after 2.5 s");
+    await ctx.close();
+  }
   /* Motion runtime (GSAP, ScrollTrigger, Lenis): lifecycle, races, offline fallback, scroll boxes. */
   {
     const url = (r) => `http://127.0.0.1:${port}/index.html${r}`;
