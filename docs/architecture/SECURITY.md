@@ -112,7 +112,7 @@ flowchart TB
 | S4 | No Content-Security-Policy on the page | LOW | add a CSP meta tag once inline scripts get hashes; the claude.ai sandbox limits impact today |
 | S5 | Google Fonts sees readers' IP addresses (KVKK/GDPR) | LOW | self-host the three font families |
 | S6 | Unreachable objects from the old `backfill-data` history may stay on GitHub until garbage collection | LOW | ask GitHub Support to purge (optional) |
-| S7 | `esc()` does not escape `'` | LOW | no single-quoted attribute takes data today; escape it anyway on the next site change |
+| S7 | ~~`esc()` does not escape `'`~~ | fixed | `esc()` now also escapes `'` as `&#39;` (2026-12-18) |
 
 ## 5. How the controls are verified
 

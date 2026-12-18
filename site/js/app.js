@@ -7,7 +7,7 @@
 var D = window.DATA;
 var $ = function (s, r) { return (r || document).querySelector(s); };
 var el = function (t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
-var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); };
+var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); };
 var pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
 
 /* ---------------------------------------------------------------- index */

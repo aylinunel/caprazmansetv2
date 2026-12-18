@@ -570,7 +570,7 @@ hypothesis that either reviewer rejected is not published. `runs/bg` is the earl
 | Suite | Command | What it covers |
 |---|---|---|
 | Logic | `node --test site/tests/logic.test.cjs` | 32 tests: redirects, weekly splits, "what differs", Turkish suffixes, glossary, number and split parsers on real narrative text, party distance, party name matching (including false positives), small-cell suppression |
-| Smoke | `node site/tests/smoke.cjs public <outDir> [routes…]` | every route at 1280 px and 390 px, light and dark: no console errors, no horizontal scroll, 44 px touch targets, a table for every chart, the hero states, pinned tickets with exact counters, no animation leaks between pages, one smooth-scroll instance, a readable page with the motion libraries blocked, the Partiler sections and the plain methodology layout |
+| Smoke | `node site/tests/smoke.cjs public <outDir> [routes…]` | every route at 1280 px and 390 px, light and dark: no console errors, no horizontal scroll, 44 px touch targets, a table for every chart, the hero states, pinned tickets with exact counters, no animation leaks between pages, one smooth-scroll instance, a readable page with the motion libraries blocked, no motion libraries loaded under reduced motion, the Partiler sections and the plain methodology layout |
 | Performance | `node site/tests/perf.cjs public [route]` | scrolls a route top to bottom with the CPU slowed 4×; reports long tasks over 50 ms |
 | Pipeline | `cd pipeline && python -m unittest discover -s tests` | offline pipeline tests (store, cluster, events, topics, analyse, build, site) |
 | Page lint | `npm ci && node site/tests/lint-page.cjs public` | every function the assembled page calls is defined (a rename across site files fails in seconds) |
