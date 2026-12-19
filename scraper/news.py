@@ -50,14 +50,17 @@ NON_ARTICLE_PATH = re.compile(
 # Sections whose undated pages are services that sitemaps re-date on every fetch (prayer times, weather,
 # league tables). Unlike NON_ARTICLE_PATH this keeps columns, and dated stories filed in these sections.
 SERVICE_SECTION = re.compile(r"/(?:hava-durumu|namaz-vakitleri|nobetci-eczane|puan-durumu|fikstur|burclar|"
-                             r"yayin-akisi|canli-yayin|canli-izle|deprem|[\w-]*otobus-saatleri)(?:/|$)", re.I)
+                             r"yayin-akisi|canli-yayin|canli-izle|deprem)(?:/|$)", re.I)
+# Bus timetables, election results and photo-gallery listings: a number there names a line or a year, not a story.
+SERVICE_ANY = re.compile(r"/(?:[\w-]*otobus-saatleri|yerel-secim-\d{4}|[\w-]*-fotograf-galerileri\.html)(?:/|$)", re.I)
 
 
 def service_page(path: str) -> bool:
     """A self-updating page, not a story: stock quotes, price calculators ("1 gram altın kaç TL"), or a
-    service-section page with no id or date."""
+    service-section page with no id or date, or a timetable, election-result or gallery listing."""
     low = path.lower().rstrip("/")
-    return "/borsa/hisse/" in low or low.endswith("-kac-tl") or bool(SERVICE_SECTION.search(path) and not re.search(r"\d{3,}", path))
+    return ("/borsa/hisse/" in low or low.endswith("-kac-tl") or bool(SERVICE_ANY.search(path))
+            or bool(SERVICE_SECTION.search(path) and not re.search(r"\d{3,}", path)))
 
 
 async def bounded_map(function, values, concurrency):

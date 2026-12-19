@@ -85,6 +85,13 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(status['status'], 'partial')
         self.assertTrue(any('--max-sitemaps' in e['error'] for e in status['errors']))
 
+    async def test_sitemap_limit_is_a_note_in_a_dated_only_run(self):
+        self.args.max_sitemaps, self.args.dated_only = 1, True
+        maps = {'/news.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        code, rows, status, _ = await self.run_maps(maps, f'Sitemap: {BASE}/news.xml\n'.encode())
+        self.assertEqual((code, status['status'], len(rows)), (0, 'ok', 1))
+        self.assertTrue(any('--max-sitemaps' in e['error'] for e in status['errors']))
+
     async def test_robots_disallows_sitemap_requests(self):
         code, rows, status, hits = await self.run_maps({'/secret.xml': urls(('/first', '2026-09-02'))},
             f'User-agent: *\nDisallow: /secret.xml\nSitemap: {BASE}/secret.xml\n'.encode())
@@ -230,13 +237,15 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
     async def test_service_pages_in_sitemaps_are_skipped(self):
         maps = {'/sitemap.xml': urls(('/namaz-vakitleri/guaruja-sp', '2026-09-02'), ('/borsa/hisse/98825-', '2026-09-02'),
                                     ('/ntvpara/altin/gram-altin/101-gram-altin-kac-tl', '2026-09-02'),
-                                    ('/iett-otobus-saatleri/ÇM42', '2026-09-02'), ('/deprem/adana', '2026-09-02'),
+                                    ('/eshot-otobus-saatleri/102', '2026-09-02'), ('/deprem/adana', '2026-09-02'),
+                                    ('/yerel-secim-2024/adana-adaylari', '2026-09-02'),
                                     ('/hava-durumu/2-eylul-hava-durumu-3487300', '2026-09-02'),
                                     ('/yazarlar/ahmet/gundem-yazisi', '2026-09-02'), ('/first', '2026-09-02')),
                 '/namaz-vakitleri/guaruja-sp': page('Prayer times', '2026-09-02'),
                 '/borsa/hisse/98825-': page('Stock quote', '2026-09-02'),
                 '/ntvpara/altin/gram-altin/101-gram-altin-kac-tl': page('Gold price', '2026-09-02'),
-                '/iett-otobus-saatleri/ÇM42': page('Bus times', '2026-09-02'), '/deprem/adana': page('Quakes', '2026-09-02'),
+                '/eshot-otobus-saatleri/102': page('Bus times', '2026-09-02'), '/deprem/adana': page('Quakes', '2026-09-02'),
+                '/yerel-secim-2024/adana-adaylari': page('Results', '2026-09-02'),
                 '/hava-durumu/2-eylul-hava-durumu-3487300': page('Forecast story', '2026-09-02'),
                 '/yazarlar/ahmet/gundem-yazisi': page('Column', '2026-09-02'), '/first': page('First', '2026-09-02')}
         _, rows, status, hits = await self.run_maps(maps)
@@ -245,8 +254,8 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('/namaz-vakitleri/guaruja-sp', hits)
         self.assertNotIn('/borsa/hisse/98825-', hits)
         self.assertNotIn('/ntvpara/altin/gram-altin/101-gram-altin-kac-tl', hits)
-        self.assertNotIn('/iett-otobus-saatleri/ÇM42', hits)
-        self.assertEqual(status['section_skipped'], 5)
+        self.assertNotIn('/eshot-otobus-saatleri/102', hits)
+        self.assertEqual(status['section_skipped'], 6)
 
     async def test_transient_article_failure_is_retried_on_resume(self):
         maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
@@ -360,6 +369,45 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.args.db = Path(self.tmp.name) / 'empty.sqlite3'
         code, rows, status, _ = await self.run_maps({'/broken.xml': maps['/broken.xml']}, robots)
         self.assertEqual((code, status['status'], rows), (2, 'partial', []))
+
+    async def test_gone_story_and_media_host_robots_do_not_mark_partial(self):
+        from yarl import URL
+        def refused(code):
+            return aiohttp.ClientResponseError(aiohttp.RequestInfo(URL(BASE), 'GET', {}, URL(BASE)), (), status=code)
+        gone = refused(404)
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02'), ('/deleted', '2026-09-02'),
+                                     ('https://media.example.com/photo', '2026-09-02')),
+                '/first': page('First', '2026-09-02'), '/deleted': gone,
+                'https://media.example.com/robots.txt': refused(500)}
+        maps['/sitemap.xml'] = maps['/sitemap.xml'].replace(b'https://example.comhttps://', b'https://')
+        code, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual((code, status['status'], [r['title'] for r in rows]), (0, 'ok', ['First']))
+        _, _, _, hits = await self.run_maps(maps)
+        self.assertNotIn('/deleted', hits)  # a 404 is final: never fetched again
+        maps['/first'] = aiohttp.ClientConnectionError('offline')
+        self.args.db = Path(self.tmp.name) / 'fresh.sqlite3'
+        self.assertEqual((await self.run_maps(maps))[2]['status'], 'partial')  # a transient failure still is
+
+    def test_tag_static_and_other_edition_sitemaps_are_skipped(self):
+        skip = backfill.skip_map
+        self.assertTrue(skip('https://onedio.com/secure/sitemap/tagsSiteMap.xml.gz'))
+        self.assertTrue(skip('https://www.haberler.com/terimler_sitemap.xml'))
+        self.assertFalse(skip('https://www.haberler.com/konu_sitemap.xml'))  # stories grouped by topic
+        self.assertTrue(skip('https://www.dw.com/tr/auto-topic-sitemap.xml', '/tr/'))
+        self.assertTrue(skip('https://www.trthaber.com/sitemaps/pages.xml'))
+        self.assertTrue(skip('https://www.dw.com/de/news-sitemap.xml', '/tr/'))
+        self.assertFalse(skip('https://www.dw.com/tr/news-sitemap.xml', '/tr/'))
+        self.assertFalse(skip('https://www.agos.com.tr/sitemap/haberler', '/tr/'))
+        self.assertFalse(skip('https://example.com/sitemap.xml?page=2'))  # pagination, not a static map
+        self.assertFalse(skip('https://www.yenisafak.com/sitemap/news-sitemap?category=ozgun'))
+
+    async def test_advertised_tag_sitemap_is_not_read(self):
+        robots = f'Sitemap: {BASE}/terimler_sitemap.xml\nSitemap: {BASE}/sitemap.xml\n'.encode()
+        maps = {'/terimler_sitemap.xml': urls(('/savas/', '2026-09-02')), '/sitemap.xml': urls(('/first', '2026-09-02')),
+                '/first': page('First', '2026-09-02'), '/savas/': page('Tag', '2026-09-02')}
+        _, rows, _, hits = await self.run_maps(maps, robots)
+        self.assertEqual([r['title'] for r in rows], ['First'])
+        self.assertNotIn('/terimler_sitemap.xml', hits)
 
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))
