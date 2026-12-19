@@ -45,18 +45,26 @@ WAYBACK_DELAY = 1.0  # seconds between request starts to the archive, shared by 
 WAYBACK_LIMIT = 300
 WAYBACK_TIMEOUT = 60  # CDX index queries took over 20 s in the first live run
 WAYBACK_BELOW = 10  # ask the archive for each day on which the publisher's own routes yield fewer URLs
-# An outlet's Google News publication page (registry "google_news": its publication id). Its robots.txt lets
-# every user agent read /publications/ but not /read/, so only the listed titles and times are kept.
-GOOGLE_NEWS = "https://news.google.com"
-GOOGLE_NEWS_DELAY = 2.0  # seconds between request starts to Google News, shared by all publishers
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
                "/sitemap_google_news.xml", "/sitemaps/news-sitemap.xml")
 # Child sitemaps that never list news articles.
-SKIP_MAP = re.compile(r"(?:image|video|gallery|galeri|foto|tags?(?![a-z])|etiket|categor|kategori|author|"
-                      r"sitemappages|static|eczane|namaz|hava-durumu|astroloji|burc|sozluk|bilmece|"
-                      r"sondeprem|sans-oyun|ruya|webstories|amp-stories)", re.I)
+# (?-i:...) keeps the word end case-sensitive, so camelCase names ("tagsSiteMap") still end the word.
+SKIP_MAP = re.compile(r"(?:image|video|galler(?:y|ies)|galeri|foto|tags?(?-i:(?![a-z]))|etiket|categor|kategori|"
+                      r"terim|topic|navigation|author|person|pages(?-i:(?![a-z]))|static|schedule|program|eczane|pharmacy|"
+                      r"namaz|hava-durumu|weather|astroloji|burc|sozluk|bilmece|sondeprem|sans-oyun|ruya|"
+                      r"webstories|amp-stories)", re.I)
+def skip_map(url: str, root: str = "/") -> bool:
+    """A sitemap that never lists this publisher's news: a tag, topic or static map, or one under
+    another edition's folder when the publisher is registered under a path."""
+    path = urlsplit(url).path
+    first = path.strip("/").split("/")[0]
+    other_edition = root != "/" and path.count("/") > 1 and first != root.strip("/").split("/")[0] and "sitemap" not in first
+    # A map named for news stays, whatever its filter says ("news-sitemap?category=ozgun").
+    return other_edition or ("news" not in path.lower() and bool(SKIP_MAP.search(path + "?" + urlsplit(url).query)))
+
+
 # Article paths outside general news. Used by --news-only to spend the page
 # budget on agenda, politics, economy and world coverage.
 NON_NEWS_PATH = re.compile(r"/(?:spor|sport|futbol|basketbol|voleybol|magazin|yasam|life|saglik|saglikli|"
@@ -132,7 +140,7 @@ class Backfill(news.Collector):
         self.max_bytes = 40 * 1024 * 1024  # monthly archive sitemaps can be large
         self.start, self.end = args.start, args.end
         self.months = month_span(self.start, self.end)
-        self.request_delays = {WAYBACK_HOST: WAYBACK_DELAY, urlsplit(GOOGLE_NEWS).hostname: GOOGLE_NEWS_DELAY}
+        self.request_delays = {WAYBACK_HOST: WAYBACK_DELAY}
         self.host_timeouts = {WAYBACK_HOST: WAYBACK_TIMEOUT}
         # Read-only now: rows from older runs, which only knew their own window.
         self.db.execute("""CREATE TABLE IF NOT EXISTS backfill_checked (
@@ -172,10 +180,11 @@ class Backfill(news.Collector):
         slack = timedelta(days=getattr(self.args, "lastmod_slack", 3))
         return lastmod is not None and lastmod < self.start - slack
 
-    def child_relevant(self, entry: dict) -> bool | None:
-        """True: names a month in the window. False: names only other months or is
-        clearly not news. None: no date information."""
-        if SKIP_MAP.search(urlsplit(entry["loc"]).path + "?" + urlsplit(entry["loc"]).query):
+    def child_relevant(self, entry: dict, root: str = "/") -> bool | None:
+        """True: names a month in the window. False: names only other months, another
+        edition of a shared host (dw.com/de/… for dw.com/tr) or is clearly not news.
+        None: no date information."""
+        if skip_map(entry["loc"], root):
             return False
         months, days = url_dates(entry["loc"])
         if days:
@@ -254,39 +263,6 @@ class Backfill(news.Collector):
                 status["errors"].append({"url": cdx, "error": f"{type(exc).__name__}: {exc}"[:300]})
         return candidates
 
-    async def google_news_candidates(self, source, get, policy_for, status):
-        """Stories on the outlet's Google News publication page, for an outlet whose own site refuses us."""
-        page = f"{GOOGLE_NEWS}/publications/{source['google_news']}?hl=tr&gl=TR&ceid=TR:tr"
-        policy = await policy_for(page)
-        if policy is None or not policy.can_fetch(news.USER_AGENT, page):
-            status["skipped_robots"] += policy is not None
-            return {}
-        result = await get(page, required=False, archive=True)  # off-site like the archive; robots checked above
-        candidates = {}
-        # A story is the nearest element around a <time> that holds one titled /read/ link (the page has no
-        # <article> cards); an element holding two different stories is ambiguous and skipped.
-        for time_tag in news.document(result[0]).iter("time") if result else ():
-            stamp, link = time_tag.get("datetime", ""), None
-            for card in time_tag.iterancestors():
-                links = {a.get("href"): a for a in card.iter("a")
-                         if "/read/" in (a.get("href") or "") and news.clean(a.text_content())}
-                if links:
-                    link = next(iter(links.values())) if len(links) == 1 else None
-                    break
-            if link is None or not self.in_window(parse_day(stamp)):
-                continue
-            # The /read/ link is the story's id only: robots.txt forbids following it, and nothing does.
-            url = news.canonical(urljoin(GOOGLE_NEWS + "/", link.get("href")))  # ./read/ is relative to the site root
-            candidates.setdefault(url, {"loc": url, "lastmod": "", "title": news.clean(link.text_content()),
-                                        "published": stamp, "method": "google-news"})
-        if result and not candidates:
-            # The page's shape only, never its text: tells a changed layout from a page built by scripts.
-            shape = ", ".join(f"{name}={result[0].count(mark)}" for name, mark in (
-                ("article", b"<article"), ("read_links", b"/read/"), ("time", b"<time"), ("script", b"<script"),
-                ("data_callbacks", b"AF_initDataCallback")))
-            status["errors"].append({"url": page, "error": f"No stories in window: {shape}, bytes={len(result[0])}"})
-        return candidates
-
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
@@ -294,10 +270,12 @@ class Backfill(news.Collector):
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "requests": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
                   "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
-                  "google_news_candidates": 0,
                   "methods": [], "errors": []}
 
         incomplete = False
+        gone = set()  # pages with a permanent answer (404/410, off-site): a rerun cannot finish them
+        own_origin = "{0.scheme}://{0.netloc}".format(urlsplit(source["url"]))
+        map_failed = False  # an advertised sitemap failed: only unfinished if nothing was found either
         roots = []
         reported = set()
 
@@ -309,13 +287,15 @@ class Backfill(news.Collector):
                 reported.add(origin)
                 roots.extend(sitemaps)
                 if error:
-                    # A robots failure blocks that origin, rather than silently allowing it.
-                    incomplete = True
+                    # A robots failure blocks that origin, rather than silently allowing it; only the
+                    # publisher's own origin leaves the run unfinished (not an image or media host).
+                    incomplete |= origin == own_origin
                     status["errors"].append({"url": origin + "/robots.txt", "error": error})
             return policy
 
         async def get(url, required=True, archive=False):
             nonlocal incomplete
+            raw = url
             try:
                 url = news.canonical(url)
                 if archive:  # Internet Archive copy: no request reaches the publisher
@@ -334,7 +314,10 @@ class Backfill(news.Collector):
                 return await self.fetch(session, url)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"[:300]})
-                incomplete |= required
+                if isinstance(exc, ValueError) or getattr(exc, "status", None) in (404, 410):
+                    gone.update((raw, url))
+                else:
+                    incomplete |= required
                 return None
 
         try:
@@ -347,22 +330,26 @@ class Backfill(news.Collector):
                 advertised = set(roots)
                 roots += [urljoin(source["url"], p) for p in COMMON_MAPS]
                 queue, visited, candidates = deque(), set(), {}
+                edition = urlsplit(source["url"]).path.rstrip("/") + "/"
                 for url in dict.fromkeys(roots):
+                    if url not in source.get("sitemaps", []) and skip_map(url, edition):
+                        continue
                     try:
                         queue.append((news.canonical(url), False, url in advertised))
                     except ValueError:
                         pass
                 async def read_map(item):
-                    nonlocal incomplete
+                    nonlocal map_failed
                     url, scoped, required = item
-                    result = await get(url, required=required)
+                    result = await get(url, required=False)
                     if not result:
+                        map_failed |= required
                         return item, None, []
                     try:
                         kind, entries = parse_sitemap(*result)
                     except (etree.Error, ValueError, OSError, EOFError) as exc:
                         status["errors"].append({"url": url, "error": str(exc)[:300]})
-                        incomplete |= required
+                        map_failed |= required
                         return item, None, []
                     return item, kind, entries
 
@@ -380,7 +367,7 @@ class Backfill(news.Collector):
                             if kind is None:
                                 continue
                             if not kind:
-                                incomplete |= required
+                                map_failed |= required
                                 if required:
                                     status["errors"].append({"url": url, "error": "Advertised sitemap could not be read as a sitemap index or URL set"})
                                 continue
@@ -389,7 +376,7 @@ class Backfill(news.Collector):
                                 children, stale = [], []
                                 prune = getattr(self.args, "prune_sitemaps", True)
                                 for entry in entries:
-                                    rel = self.child_relevant(entry)
+                                    rel = self.child_relevant(entry, edition)
                                     if rel is False:
                                         continue
                                     child = (entry["loc"], scoped or rel is True, True)
@@ -409,7 +396,12 @@ class Backfill(news.Collector):
                                 lastmod = parse_day(entry["lastmod"])
                                 # lastmod is an edit date, never a publication date or upper bound.
                                 # URLs may name an event date: only publication metadata decides inclusion.
-                                keep = self.in_window(published) if published else not (lastmod and lastmod < self.start)
+                                if published:
+                                    keep = self.in_window(published)
+                                elif lastmod:
+                                    keep = lastmod >= self.start
+                                else:  # undated: archive pages, unless --dated-only drops them (a new story carries a date)
+                                    keep = not getattr(self.args, "dated_only", False) or any(map(self.in_window, url_dates(entry["loc"])[1]))
                                 if keep:
                                     previous = candidates.get(entry["loc"])
                                     if previous is None or (entry["published"] and not previous["published"]):
@@ -417,7 +409,9 @@ class Backfill(news.Collector):
                                 else:
                                     status["out_of_window"] += 1
                 if any(item[0] not in visited for item in queue):
-                    incomplete = True
+                    # shortcut: a --dated-only (recent) run treats the cap as a note, because 2-4x the cap found
+                    # about 1 more story each on 3 outlets (19 Dec 2026); upgrade if recent runs miss stories.
+                    incomplete |= not getattr(self.args, "dated_only", False)
                     status["errors"].append({"error": "--max-sitemaps reached; raise it to traverse remaining archives"})
                 # Publisher feeds hold only recent items, but for an outlet without a news sitemap they
                 # are the only route; they go through the same robots check as everything else.
@@ -471,11 +465,6 @@ class Backfill(news.Collector):
                     archived = filter_sections(await self.wayback_candidates(source, get, status, thin))
                     status["wayback_candidates"] = len(archived)
                     candidates = {**archived, **candidates}
-                # Only for an outlet that gave us nothing and has not told our collector to stay away.
-                if not candidates and source.get("google_news") and (
-                        home_policy is None or home_policy.can_fetch(news.USER_AGENT, source["url"])):
-                    candidates = await self.google_news_candidates(source, get, policy_for, status)
-                    status["google_news_candidates"] = len(candidates)
                 status["candidates"] = len(candidates)
                 per_day = getattr(self.args, "per_day", 0) or 0
                 counts = dict.fromkeys(days, 0)
@@ -549,10 +538,9 @@ class Backfill(news.Collector):
                     if url in checked or page_limit:
                         return
                     # Robots also applies when metadata means no page request is needed.
-                    google = entry.get("method") == "google-news"  # no request: the listing had title and time
-                    policy = None if google else await policy_for(url)
+                    policy = await policy_for(url)
                     wayback = entry.get("method") == "wayback"
-                    if policy is None and not (wayback or google):
+                    if policy is None and not wayback:
                         return
                     if policy is not None and not policy.can_fetch(news.USER_AGENT, url):
                         status["skipped_robots"] += 1
@@ -565,7 +553,7 @@ class Backfill(news.Collector):
                         return
                     attempted += 1
                     fetched = False
-                    if entry["title"] and entry["published"] and (google or not self.args.full_text):
+                    if entry["title"] and entry["published"] and not self.args.full_text:
                         article = news.Article(source["slug"], source["name"], url, news.plain(entry["title"]),
                                                news.date(entry["published"]), summary=entry.get("summary", ""),
                                                method=entry.get("method", "sitemap"))
@@ -596,6 +584,8 @@ class Backfill(news.Collector):
                         status["unparsed"] += 1
                         if fetched:  # no dated story: retried on a later day, a bounded number of times
                             self.mark_checked(source["slug"], url)
+                        elif url in gone:  # never refetched
+                            self.mark_checked(source["slug"], url, tries=EMPTY_PAGE_TRIES)
                         else:
                             incomplete = True
                         return
@@ -639,6 +629,7 @@ class Backfill(news.Collector):
                         status["found"] = max(status["found"], sum(counts.values()))
                 if status["found"]:
                     status["status"] = "ok"
+                incomplete |= map_failed and not status["found"]
                 if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
                     status["status"] = "partial"
         except TimeoutError:
@@ -676,6 +667,8 @@ def main():
                    help="Keep at most N stories per publisher per day, spread evenly over the window (0 = all)")
     p.add_argument("--wayback", action="store_true",
                    help="Read Internet Archive copies when a publisher's own routes yield almost nothing")
+    p.add_argument("--dated-only", action="store_true",
+                   help="Skip sitemap entries with no publication or edit date (for recent windows)")
     p.add_argument("--news-only", action="store_true",
                    help="Skip sport, magazine, lifestyle and other non-news sections")
     args = p.parse_args()
