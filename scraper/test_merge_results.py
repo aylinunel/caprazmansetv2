@@ -14,7 +14,7 @@ def part(root, name, rows, statuses):
     db.executescript(merge_results.SCHEMA)
     db.executemany("INSERT INTO articles VALUES (?,?,?,?,?,?,?)",
                    [(f"{s}|{u}", s, u, "T", "2026-09-02", "2026-09-03", json.dumps({"url": u})) for s, u in rows])
-    db.executemany("INSERT INTO backfill_pages VALUES (?,?,?)", [(s, u + "/old", "2026-08-01") for s, u in rows])
+    db.executemany("INSERT INTO backfill_pages VALUES (?,?,?,?,?)", [(s, u + "/old", "", 2, "2026-09-03") for s, u in rows])
     db.commit()
     db.close()
     (folder / "backfill_status.json").write_text(json.dumps({"checked_at": statuses[0]["checked_at"], "sources": statuses}))
@@ -33,6 +33,7 @@ class MergeTests(unittest.TestCase):
             self.assertEqual(merge_results.merge(parts, out), {"articles": 3, "sources": 2})
             merged = sqlite3.connect(out / "backfill.sqlite3")
             self.assertEqual(merged.execute("SELECT COUNT(*) FROM backfill_pages").fetchone()[0], 3)  # checked pages travel too
+            self.assertEqual(merged.execute("SELECT DISTINCT tries FROM backfill_pages").fetchall(), [(2,)])  # with their retry count
             merged.close()
             self.assertEqual(len((out / "backfill.jsonl").read_text().splitlines()), 3)
             statuses = {s["source"]: s for s in json.loads((out / "backfill_status.json").read_text())["sources"]}

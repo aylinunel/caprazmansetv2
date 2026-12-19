@@ -229,10 +229,14 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_service_pages_in_sitemaps_are_skipped(self):
         maps = {'/sitemap.xml': urls(('/namaz-vakitleri/guaruja-sp', '2026-09-02'), ('/borsa/hisse/98825-', '2026-09-02'),
+                                    ('/ntvpara/altin/gram-altin/101-gram-altin-kac-tl', '2026-09-02'),
+                                    ('/iett-otobus-saatleri/ÇM42', '2026-09-02'), ('/deprem/adana', '2026-09-02'),
                                     ('/hava-durumu/2-eylul-hava-durumu-3487300', '2026-09-02'),
                                     ('/yazarlar/ahmet/gundem-yazisi', '2026-09-02'), ('/first', '2026-09-02')),
                 '/namaz-vakitleri/guaruja-sp': page('Prayer times', '2026-09-02'),
                 '/borsa/hisse/98825-': page('Stock quote', '2026-09-02'),
+                '/ntvpara/altin/gram-altin/101-gram-altin-kac-tl': page('Gold price', '2026-09-02'),
+                '/iett-otobus-saatleri/ÇM42': page('Bus times', '2026-09-02'), '/deprem/adana': page('Quakes', '2026-09-02'),
                 '/hava-durumu/2-eylul-hava-durumu-3487300': page('Forecast story', '2026-09-02'),
                 '/yazarlar/ahmet/gundem-yazisi': page('Column', '2026-09-02'), '/first': page('First', '2026-09-02')}
         _, rows, status, hits = await self.run_maps(maps)
@@ -240,7 +244,9 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(sorted(r['title'] for r in rows), ['Column', 'First', 'Forecast story'])
         self.assertNotIn('/namaz-vakitleri/guaruja-sp', hits)
         self.assertNotIn('/borsa/hisse/98825-', hits)
-        self.assertEqual(status['section_skipped'], 2)
+        self.assertNotIn('/ntvpara/altin/gram-altin/101-gram-altin-kac-tl', hits)
+        self.assertNotIn('/iett-otobus-saatleri/ÇM42', hits)
+        self.assertEqual(status['section_skipped'], 5)
 
     async def test_transient_article_failure_is_retried_on_resume(self):
         maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': aiohttp.ClientConnectionError('offline')}
@@ -334,6 +340,26 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertIn('/sitemap.xml', hits)
         self.assertNotIn('/news/two', hits)
         self.assertEqual(len((await self.run_maps(maps))[1]), 2)  # the first run saved one of the three
+
+    async def test_dated_only_skips_undated_sitemap_entries(self):
+        maps = {'/sitemap.xml': urls(('/dated', '2026-09-02'), ('/undated', ''), ('/gundem/2026/09/03/named', '')),
+                '/dated': page('Dated', '2026-09-02'), '/undated': page('Undated', '2026-09-04'),
+                '/gundem/2026/09/03/named': page('Named', '2026-09-03')}
+        self.args.dated_only = True
+        _, rows, _, hits = await self.run_maps(maps)
+        self.assertEqual(sorted(r['title'] for r in rows), ['Dated', 'Named'])  # a date in the URL counts
+        self.assertNotIn('/undated', hits)
+
+    async def test_unreadable_advertised_sitemap_marks_partial_only_when_nothing_was_found(self):
+        robots = f'Sitemap: {BASE}/broken.xml\nSitemap: {BASE}/sitemap.xml\n'.encode()
+        maps = {'/broken.xml': b'<html>not a sitemap</html>', '/sitemap.xml': urls(('/first', '2026-09-02')),
+                '/first': page('First', '2026-09-02')}
+        code, rows, status, _ = await self.run_maps(maps, robots)
+        self.assertEqual((code, status['status'], len(rows)), (0, 'ok', 1))
+        self.assertTrue(any('broken.xml' in e.get('url', '') for e in status['errors']))  # still reported
+        self.args.db = Path(self.tmp.name) / 'empty.sqlite3'
+        code, rows, status, _ = await self.run_maps({'/broken.xml': maps['/broken.xml']}, robots)
+        self.assertEqual((code, status['status'], rows), (2, 'partial', []))
 
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))

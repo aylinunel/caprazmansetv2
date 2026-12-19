@@ -22,10 +22,11 @@ SCHEMA = '''CREATE TABLE IF NOT EXISTS articles (
 CREATE TABLE IF NOT EXISTS backfill_checked (
     source TEXT, url TEXT, start TEXT, end TEXT, PRIMARY KEY(source, url, start, end));
 CREATE TABLE IF NOT EXISTS backfill_pages (
-    source TEXT, url TEXT, day TEXT, PRIMARY KEY(source, url));'''
+    source TEXT, url TEXT, day TEXT, tries INTEGER NOT NULL DEFAULT 0, checked TEXT NOT NULL DEFAULT '',
+    PRIMARY KEY(source, url));'''
 # Tables a part may hold, with the columns copied from each.
 TABLES = {"articles": "id, source, url, title, published_at, fetched_at, payload",
-          "backfill_checked": "source, url, start, end", "backfill_pages": "source, url, day"}
+          "backfill_checked": "source, url, start, end", "backfill_pages": "source, url, day, tries, checked"}
 
 
 def merge(parts: Path, out: Path) -> dict:

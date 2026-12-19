@@ -66,6 +66,7 @@ PUBLISHER_BODY = {
     "t24.com.tr": '//*[@id="story-content-wrapper"]//p',
 }
 # fundus's Anadolu Ajansı byline: "Ad Soyad |" before the date.
+PUBLISHER_DATE = {"jinnews.net": '//ul[contains(@class,"post-tools") and contains(@class,"pull-left")]/li[i[contains(@class,"ti-time")]]'}  # sidebar lists share post-tools
 PUBLISHER_AUTHOR = {"aa.com.tr": '//div[contains(@class,"detay-bg")]/div/div/div/span[1]'}
 BODY_CLASSES = ("article-body", "articlebody", "article-content", "article-text", "news-content",
                 "news-text", "news-detail-text", "haber-text", "haber-detay", "haber-icerik",
@@ -149,7 +150,8 @@ def turkish_date(value: str | None) -> str | None:
         if not m:
             return None
         day, month, year = int(m.group(1)), int(m.group(2)), int(m.group(3))
-    clock = re.search(r"(?<![\d.])([01]?\d|2[0-3])[:.]([0-5]\d)(?![\d.])", s[m.end():])
+    hhmm = r"(?<![\d.])([01]?\d|2[0-3])[:.]([0-5]\d)(?![\d.])"
+    clock = re.search(hhmm, s[m.end():]) or re.search(hhmm, s[:m.start()])
     try:
         dt = datetime(year, month, day, *(int(g) for g in clock.groups()) if clock else (0, 0))
     except ValueError:
@@ -406,6 +408,10 @@ def extract(body: bytes, url: str, publisher: str = "") -> dict | None:
     dates = doc.xpath('//*[@itemprop="datePublished"]/@datetime | //*[@itemprop="datePublished"]/@content | '
                       '//*[@itemprop="datePublished"]/text()')
     publication = publication or next((d for d in dates if date(d)), None)
+    host = (urlsplit(url).hostname or "").removeprefix("www.")
+    host_date = next((x for h, x in PUBLISHER_DATE.items() if host == h or host.endswith("." + h)), None)
+    if not publication and host_date:
+        publication = next((t for n in doc.xpath(host_date)[:1] if turkish_date(t := clean(n.text_content()))), None)
     if not news and meta.get("og:type", "").lower() != "article" and not micro_article and not date(publication):
         return None
     publication = publication or next(iter(doc.xpath('//article//time/@datetime | //time[@pubdate]/@datetime')), None)
@@ -424,7 +430,6 @@ def extract(body: bytes, url: str, publisher: str = "") -> dict | None:
         or clean(" ".join(doc.xpath('//title//text()')))
     if not isinstance(title, str) or not clean(title):
         return None
-    host = (urlsplit(url).hostname or "").removeprefix("www.")
     publisher_ld = news.get("publisher")
     site_names = [publisher, meta.get("og:site_name", ""), meta.get("application-name", ""),
                   host.split(".")[0], *(strings(publisher_ld)[:1] if publisher_ld else [])]

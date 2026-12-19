@@ -33,6 +33,13 @@ UNMARKED = f'''<html lang="tr-TR"><head><title>Merkez Bankası faizi sabit tuttu
 
 
 class ExtractionTests(unittest.TestCase):
+    def test_jinnews_date_beats_the_header_date_and_reads_a_clock_before_it(self):
+        body = ('<html><head><title>Haber</title></head><body><ul><li class="top-date">Cumartesi 20 Aralık 2026</li></ul>'
+                '<ul class="post-tools"><li> <i class="ti-time"></i> 08:00</li></ul><h1>Barajda yeni gelişme</h1><ul class="post-tools pull-left"><li> <i class="ti-time"></i> 09:08 19 Aralık 2026'
+                '</li></ul></body></html>').encode()
+        fields = extract.extract(body, "https://jinnews.net/GUNCEL/content/view/294334", "JINNEWS")
+        self.assertEqual(fields["published_at"], "2026-12-19T09:08:00")
+
     def test_gravity_body_and_metadata_without_known_containers(self):
         article = news.parse_article(UNMARKED, HURRIYET, STORY)
         self.assertEqual(article.title, "Merkez Bankası faizi sabit tuttu")

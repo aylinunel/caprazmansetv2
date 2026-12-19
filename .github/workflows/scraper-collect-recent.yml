@@ -65,7 +65,7 @@ jobs:
           mkdir -p part
           echo "SINCE=$(date -u +%FT%T)" >> "$GITHUB_ENV"
           code=0
-          python backfill.py --from "$START" --to "$END" --site-timeout 900 --concurrency "${CONCURRENCY:-48}" \
+          python backfill.py --from "$START" --to "$END" --dated-only --site-timeout 900 --concurrency "${CONCURRENCY:-48}" \
             --db part/backfill.sqlite3 --status part/backfill_status.json > /dev/null || code=$?
           # 0 = done, 3 = some publishers partial; anything else is a crash or bad input.
           [ "$code" = 0 ] || [ "$code" = 3 ]

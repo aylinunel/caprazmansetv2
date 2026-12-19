@@ -77,8 +77,6 @@ python backfill.py --from 2026-09-01 --to 2026-10-10 \
 
 For windows touching the last three Türkiye calendar days, the backfill tries a public listing when sitemaps and feeds leave no candidates after section filtering. It checks configured `recent_pages` or the homepage and verifies dates on the article pages. T24 has dated story cards on its public Son Dakika page, so the collector can retain headline, URL, and publication time directly from up to 10 listing pages. `--full-text` requests the article pages as well. Listings and articles go through the backfill's existing robots checks.
 
-An outlet whose site refuses the collector (an HTTP error or an unreadable robots.txt, never a robots.txt rule that disallows us) can be read from its Google News publication page when sources.json gives its id: `"google_news": "CAAq…"`, the part after `/publications/` in the page's address. Google News' robots.txt allows `/publications/` for every user agent and disallows `/read/`, so the collector keeps the listed headline, time and Google link and never follows the link. The page shows only recent stories. These rows have `method` `google-news` and no lede.
-
 Use the bundled `sources.json` for the verified Posta, Vatan, Haber7, and DHA route overrides. If you supply a custom workbook, include the RSS URLs in its **Canlı Akışlar** sheet or use a JSON registry with the same overrides. RSS feeds roll over and the public listings are bounded. The new routes support recent collection, with historical coverage still dependent on publisher archives.
 
 ### Run on GitHub without a connected computer
@@ -91,7 +89,7 @@ For a continuation, enter the previous workflow run ID in **resume_run**, using 
 
 **Actions → Test and backfill → Run workflow** with **mode = quick** splits the publishers across parallel runners (2 per job by default), keeps at most `per_day` stories per publisher per day (default 30), spreads them evenly over the whole window, and skips sport, magazine, lifestyle and other non-news sections (`--news-only`). A final job merges every part into the same **backfill-results** artifact the full workflow produces, so either workflow can resume the other via `resume_run`. Locally: `python backfill.py --from 2026-09-01 --to 2026-10-10 --news-only --per-day 30`. `backfill_status.json` reports `days_full` and `days_empty` per publisher.
 
-Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. Child sitemaps whose own `lastmod` is more than `--lastmod-slack` days (default 3) before the window, and whose URL names no date, are skipped (a file last changed before the window cannot list a story published in it); the count is reported as `sitemaps_pruned`. If every child of an index looks stale, all are visited. `--no-prune-sitemaps` turns this off. A story's own `lastmod` (an edit date) never excludes it. Quota runs (`--per-day`) fetch story pages with the per-site concurrency, reserving a day's slot before each request, so filled days are not overfetched.
+Exit codes: `0` means the selected traversal finished and found records; `2` means no records were found; `3` means at least one publisher was incomplete. An advertised sitemap that cannot be read stays in the error list but makes the publisher `partial` only when it found no stories at all. Limits, failures, and timeouts are reported explicitly. A partial Actions run fails visibly but still uploads its results. Increase `--max-sitemaps` if that limit was reached; rerunning alone cannot cross the same sitemap cap. Child sitemaps whose own `lastmod` is more than `--lastmod-slack` days (default 3) before the window, and whose URL names no date, are skipped (a file last changed before the window cannot list a story published in it); the count is reported as `sitemaps_pruned`. If every child of an index looks stale, all are visited. `--no-prune-sitemaps` turns this off. A story's own `lastmod` (an edit date) never excludes it. Quota runs (`--per-day`) fetch story pages with the per-site concurrency, reserving a day's slot before each request, so filled days are not overfetched.
 
 Robots rules apply separately to each origin, including sitemap requests and publisher subdomains. An unavailable or forbidden `robots.txt` blocks that origin; it is asked again after five minutes, and a readable file is re-read once a day. HTTP 404/410 means no robots file exists. Sitemap `.gz` archives are supported with a decompressed size limit.
 
@@ -199,8 +197,8 @@ items: those publishers can be covered from the day collection starts, not backf
 
 - **Backfill, uncapped:** *Test and backfill* → mode `quick`, `per_day` `0`, `sources` blank (all 72),
   `per_job` `1`, `to_branch` on, `all_sections` on.
-- **Recent stories:** `.github/workflows/collect-recent.yml` collects the last two days from every
-  publisher every six hours and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
+- **Recent stories:** `.github/workflows/scraper-collect-recent.yml` collects the last two days from every
+  publisher every six hours (with `--dated-only`: sitemap entries without a publication or edit date are skipped, since a new story carries one) and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
   the workflow is on the default branch.
 
 Publishers that refuse `robots.txt` (HTTP 403 in the audit) are never contacted beyond that request. With
