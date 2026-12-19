@@ -1,0 +1,56 @@
+{
+  "dataset": "TuPC-2016 (Eyecioglu & Keller 2016, CICLing), osf.io/wp83a; not redistributed",
+  "files": {
+    "whole": "6968329ed06c7225ce69d391bc799f4f6dbe92157780e61f9af2de19ad671582",
+    "train": "4067d92278411d81b348428db6d45b6d24b2d9a6ea7306c6bee9f4dc1303ffe1",
+    "test": "9cbcac1bd13e1c361225e1c8baed9b986663110bb706d9cfda670438be3995a6"
+  },
+  "fingerprint": {
+    "threshold": 0.33,
+    "cosines": [
+      0.9981,
+      0.9776,
+      0.0,
+      0.9497,
+      0.9467,
+      0.0706
+    ]
+  },
+  "pairs": {
+    "whole": 994,
+    "whole_rated_0_or_1": 843,
+    "dropped_repeats": 8,
+    "train": 500,
+    "test": 347,
+    "test_also_in_train": 1
+  },
+  "spearman_whole": 0.62,
+  "auc_whole": 0.833,
+  "current_threshold": 0.33,
+  "best_threshold_on_train": 0.37,
+  "train_at_best": {
+    "precision": 0.786,
+    "recall": 0.909,
+    "f1": 0.843
+  },
+  "test_at_current": {
+    "precision": 0.735,
+    "recall": 0.942,
+    "f1": 0.826
+  },
+  "test_at_best": {
+    "precision": 0.758,
+    "recall": 0.897,
+    "f1": 0.822
+  },
+  "test_f1_best_minus_current_ci95": [
+    -0.023,
+    0.015
+  ],
+  "limits": [
+    "Pairs of sentences, not events: merge, the 48-hour window and the outlet floor are not tested.",
+    "TuPC sentences are about twice as long as headlines (median 20 words).",
+    "32 positive pairs are near copies; TuPC negatives are hard (topically close).",
+    "IDF is fitted on TuPC sentences, not on a day of headlines."
+  ]
+}

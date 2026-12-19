@@ -9,6 +9,7 @@ Offline tooling for testing BiasGuard. Nothing here is imported by `pipeline/`, 
 | `reference_adapter/` | The integration guide's mock demo, kept for comparison only. |
 | `feedback/` | Imports the site's review export into labels; per-card statistics and the gate. |
 | `learning/` | The learning loop: snapshots, error analysis, replay set, promotion gate, insights. See `docs/validation/ITERATIONS.md`. |
+| `simbench/` | Scores the event clusterer's similarity on TuPC-2016 paraphrase pairs: `python -m validation.simbench --tupc-dir <dir>` (data from osf.io/wp83a, never committed) writes `reference/simbench.json`. |
 | `reference/` | Labels, gates, card status, snapshots, replay cases, version decisions. |
 | `tests/` | `python -m unittest discover -s validation/tests -t . -v` |
 

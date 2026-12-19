@@ -1,5 +1,11 @@
 # Status
 
+## simbench (2026-12-19)
+Phase: **Built on `claude/simbench`; awaiting owner merge**
+- [x] System design, QA, DevOps, guardrails review (`.10x/specs/2026-12-19-simbench-plan.md` §1–§4)
+- [x] `validation/simbench/`, tests in the `lab` job, `validation/reference/simbench.json` from the real data
+- Result: test F1 0.826 at the current 0.33; the train-tuned 0.37 gives 0.822, 95% CI of the gap [−0.023, +0.015]. Threshold unchanged.
+
 ## tech-debt-2026-12 (2026-12-17)
 Phase: **Phase 1 and 2 merged; review fixes merged in PRs #27–#29 (2026-12-18)**
 - [x] Tech-debt pass, system map, guardrails review

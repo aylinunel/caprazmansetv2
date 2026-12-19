@@ -1,5 +1,10 @@
 # Handoff
 
+## Current handoff — SDE → owner (2026-12-19, simbench)
+`python -m validation.simbench --tupc-dir <dir>` scores `cluster.vectors()` on TuPC-2016 (osf.io/wp83a; no licence, never
+commit it). If you change the vectorizer or `cluster_threshold`, `test_simbench` fails until you download TuPC and rerun.
+Next candidates from the dataset review: own answer key, PII privacy fixtures.
+
 ## Current handoff — any session (2026-12-17, onboarding)
 Start with `CLAUDE.md` (read order, checks, easy-to-miss rules). The graph in `graphify-out/` covers everything up to
 PR #25 (3,698 nodes, 198 communities); use `graphify query` before grepping, and run `graphify update .` after code changes.
