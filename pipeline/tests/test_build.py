@@ -110,3 +110,15 @@ class OptionalReviewKeysTest(unittest.TestCase):
             keys = review_keys(out)
             self.assertEqual(keys["BGM"], {"summary": {}, "events": []})
             self.assertNotIn("BG", keys)
+
+    def test_lab_gates_are_copied_to_core_as_WG_only_when_the_file_exists(self):
+        from unittest import mock
+        from capraz_pipeline import build
+        with tempfile.TemporaryDirectory() as d:
+            repo = Path(d)
+            with mock.patch.object(build, "REPO", repo):
+                self.assertNotIn("WG", build.review_keys(repo))
+                g = repo / "validation" / "reference"
+                g.mkdir(parents=True)
+                (g / "turkishlab-gates.json").write_text(json.dumps({"measures": {"2_agency": {"public": False}}}))
+                self.assertEqual(build.review_keys(repo)["WG"]["measures"]["2_agency"]["public"], False)
