@@ -24,11 +24,24 @@ inside an event (wire copies: 8,290) count once. Kurmanji headlines are taken ou
 | 5 | Whose deaths, which frame | own | Worker deaths agentless −27.5 [−41.6, −14.2], 31 events; soldier/police "accident" −29.9 [−55.4, −5.2], 11 |
 | 6 | One source, two languages | own; Bianet ku–tr (CC BY-SA 4.0) next | 1,182 Kurmanji headlines: AA 1,123, Bianet 48; only 6 sit inside events |
 | 7 | Parliament language echoed by outlets | ParlaMint-TR (CC BY 4.0) or TBMM transcripts (CC BY-NC 4.0) | Code ready, not run: needs `--parl-dir` with one `<party>.txt` per party |
-| 8 | Deference: a title before a power holder's name | own | Erdoğan titled +46 pts [+35, +57], 85 events (left 16%, right 68%); Bahçeli +25 [+11, +37], 19; İmamoğlu's title almost never used by any bloc |
+| 8 | Deference: a title before a power holder's name | own | Erdoğan titled +44 pts [+33, +56], 86 events (left 17%, right 68%); Bahçeli +26 [+11, +40], 21; İmamoğlu's title almost never used by any bloc |
 
 Read 8 with care: pro-government outlets write "Başkan Erdoğan", not "Cumhurbaşkanı Erdoğan" (A Haber, Sabah, Takvim near
 0% for the full title); the measure counts both. Style books differ, which is the deference choice itself, but a split
 by title form is in the backlog.
+
+## On the site (2026-12-20, branch claude/wording-site)
+Three backlog items moved onto the page, computed in the browser from the headlines it already loads, so they work on
+the current data without a pipeline run:
+- **Kurum: titles before names** (measure 8). For each person the outlet names in 20+ headlines: its share with a title,
+  against the outlets' median. Same rule as the lab, now allowing two words between title and name ("Cumhurbaşkanı
+  Recep Tayyip Erdoğan"), which moved the lab's Erdoğan gap from +46 to +44 pts.
+- **Olay: AA headline comparison** (backlog 1, first step). AA's first headline, the outlets with the same text, and the
+  words each other outlet's first headline adds. "Same text" is not called copying: times cannot show who was first.
+- **Batch publication times out of "who was first"** (Opus data finding). An outlet's minute of the day holding 1% (and
+  20) of its headlines is a publishing slot (Yeni Asya 00:00, Sabah 07:00): 6.1% of headlines. The Olay timing text,
+  the spread chart and the pipeline's lead-lag figures skip them. Court-notice events were already kept out of the
+  event lists by the notice filter (turkish-layer.js `notices`), so they needed no change.
 
 ## Corrections found while building it (they change earlier numbers)
 - A pack's `s` indexes `core["meta"]["packs"]["sources"]` (51 names), not `core["FD"]`. Every per-outlet figure given

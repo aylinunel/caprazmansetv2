@@ -718,8 +718,45 @@ function narrQualityLine(nq) {
     (nq.codebook_approved === false ? " Kategori listesi henüz onaylanmadı." : "");
 }
 
+/* Titles before a power holder's name (validation/turkishlab/lexicon.py TITLE and ACTORS; up to two words between,
+   for "Cumhurbaşkanı Recep Tayyip Erdoğan"). arts: [{s, t}] -> {outlet: {actor: [titled, named]}}. */
+var RESPECT_ACTORS = [["erdogan", "Erdoğan", "erdoğan"], ["bahceli", "Bahçeli", "bahçeli"], ["imamoglu", "İmamoğlu", "imamoğlu"],
+  ["ozel", "Özgür Özel", "özgür özel"], ["yavas", "Mansur Yavaş", "mansur yavaş"]];
+function respectCounts(arts) {
+  var title = "(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\\S+ ){0,2}";
+  var R = RESPECT_ACTORS.map(function (x) { return [x[0], new RegExp("(?<![a-zçğıöşüâîû])" + x[2]), new RegExp(title + x[2])]; }), out = {};
+  arts.forEach(function (a) {
+    var t = String(a.t).toLocaleLowerCase("tr").replace(/’/g, "'");
+    R.forEach(function (r) {
+      if (!r[1].test(t)) return;
+      var o = out[a.s] = out[a.s] || {}, c = o[r[0]] = o[r[0]] || [0, 0];
+      c[1]++; if (r[2].test(t)) c[0]++;
+    });
+  });
+  return out;
+}
+/* Batch publication times: an outlet's minute of the day that holds at least 1% of its headlines (and 20) is a
+   publishing slot, not a real time (Yeni Asya 00:00, Sabah 07:00). arts: [{s, d}] -> {outlet: {"HH:MM": 1}}. */
+function batchMinutes(arts) {
+  var by = {}, n = {}, out = {};
+  arts.forEach(function (a) { var m = a.d.slice(11, 16), c = by[a.s] = by[a.s] || {}; c[m] = (c[m] || 0) + 1; n[a.s] = (n[a.s] || 0) + 1; });
+  Object.keys(by).forEach(function (s) {
+    Object.keys(by[s]).forEach(function (m) { if (by[s][m] >= Math.max(20, 0.01 * n[s])) (out[s] = out[s] || {})[m] = 1; });
+  });
+  return out;
+}
+/* One event's headlines against AA's: AA's first headline, outlets whose first headline is the same text, and the rest. */
+function aaCompare(arts) {
+  var first = {}, norm = function (t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
+  arts.slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).forEach(function (a) { if (!first[a.s]) first[a.s] = a; });
+  var aa = first.aa;
+  if (!aa) return null;
+  var others = Object.keys(first).filter(function (s) { return s !== "aa"; }).map(function (s) { return first[s]; });
+  return { aa: aa, same: others.filter(function (a) { return norm(a.t) === norm(aa.t); }), changed: others.filter(function (a) { return norm(a.t) !== norm(aa.t); }) };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, whatDiffers: whatDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

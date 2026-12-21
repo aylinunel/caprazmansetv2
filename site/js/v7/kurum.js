@@ -25,6 +25,16 @@ function kuFirst(k) {
   var xs = Object.keys(o).filter(function (s) { return o[s].firstShare != null; }).map(function (s) { return o[s].firstShare; });
   return { v: ll.firstShare, med: median5(xs) };
 }
+/* Titles before power holders' names: this outlet's share per person it names in 20+ headlines, and the outlets' median. */
+var KURESP = null, KURESP_N = -1;  /* rebuilt when more months of headlines have loaded */
+function kuRespect(k) {
+  if (KURESP_N !== D.A.length) { KURESP = respectCounts(D.A); KURESP_N = D.A.length; }
+  var R = KURESP, mine = R[k] || {}, ok = function (s, a) { return R[s][a] && R[s][a][1] >= 20; };
+  return RESPECT_ACTORS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
+    return { name: x[1], n: mine[x[0]][1], v: mine[x[0]][0] / mine[x[0]][1],
+      med: median5(Object.keys(R).filter(function (s) { return ok(s, x[0]); }).map(function (s) { return R[s][x[0]][0] / R[s][x[0]][1]; })) };
+  }).sort(function (a, b) { return b.n - a.n; });
+}
 function kurumFindings7(s) {
   var evs = orEvents(), mine = evs.filter(function (e) { return e.s.indexOf(s) >= 0; }), L = [], blocks = "";
   if (!mine.length) return "";
@@ -49,6 +59,13 @@ function kurumFindings7(s) {
     viz: fig("cdil", "bu kurum ve kendi bloğu · 0–100"),
     read: "Nokta bu kurum" + (dl.bl != null ? ", dikey çizgi kendi bloğunun ortalaması" : "") + ". " + kuLink("dil", "dil-yuklu", "Bütün kurumlarla yüklü dil →"),
     table: vzTable(["", "Ortalama", "Başlık"], [[name, dec(dl.row.mean, 1), orN(dl.row.n)]].concat(dl.bl != null ? [["Kendi bloğu", dec(dl.bl, 1), ""]] : [])) });
+  var rs = kuRespect(s);
+  if (rs.length) blocks += findingBlock({ id: "kurum-unvan",
+    claim: "<b>" + esc(rs[0].name) + "</b> adının geçtiği başlıklarının " + orPcS(rs[0].v, "de") + " adın önünde bir unvan var; kurumların ortancası " + orPc(rs[0].med) + ".",
+    viz: fig("cunvan", "unvanla anma payı · bu kurum ve kurumların ortancası"),
+    read: "Nokta bu kurum, dikey çizgi kurumların ortancası. Unvan, adın hemen önündeki “Cumhurbaşkanı”, “Başkan”, “Genel Başkanı”, “Bakanı” ya da “lideri”dir; “Başkan Erdoğan” da unvanlı sayılır. Yalnızca kişiyi en az 20 başlıkta anan kurumlar karşılaştırılır.",
+    table: vzTable(["Kişi", "Başlık", "Unvanla", "Kurumların ortancası"], rs.map(function (r) { return [r.name, orN(r.n), orPc(r.v), orPc(r.med)]; })),
+    how: "Bütün başlıklar sayılır; aynı olaydaki sol ve sağ kurumların farkı ayrıca ölçüldü (validation/turkishlab, ölçüm 8). Kurumların yazım kılavuzu da bu payı etkiler." });
   var fp = kuFp(s).filter(function (x) { return x.value > 0; }), top = fp.filter(function (x) { return x.n >= 5; })[0];
   if (fp.length) blocks += findingBlock({ id: "kurum-parmak",
     claim: top && top.value >= 1.5 ? "En belirgin farkı <b>" + esc(kuName(top.k)) + "</b> yapısında: bu kurum ona bütün haberlerin ortalamasından " + dec(top.value, 1) + " kat sık başvuruyor." :

@@ -205,9 +205,7 @@ G6K.follow = function (arg, t) {
 /* ------------------------------------------------------- one event: who followed the first headline */
 G6K.spread = function (arg, t) {
   var e = EV[arg]; if (!e) return null;
-  var seen = {}, f = [];
-  e.a.map(function (i) { return ART[i]; }).filter(Boolean).sort(function (a, b) { return a.d.localeCompare(b.d); })
-    .forEach(function (a) { if (!seen[a.s]) { seen[a.s] = 1; f.push(a); } });
+  var f = timedFirsts(e);
   if (f.length < 2) return null;
   var t0 = Date.parse(f[0].d + ":00Z"), W = Math.max(560, Math.min(1080, innerWidth - 48)), Hh = innerWidth < 640 ? 340 : 400;
   var lag = function (a) { return (Date.parse(a.d + ":00Z") - t0) / 6e4; }, mlag = Math.max(60, lag(f[f.length - 1]));

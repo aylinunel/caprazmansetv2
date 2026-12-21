@@ -584,3 +584,33 @@ test("narrQualityLine", () => {
     "Bu kodlama, elle kodlanmış 61 olayda insan kodlamasıyla karşılaştırıldı: sorumlu tutmada %82, çerçevede %60 uyum.");
   assert.ok(L.narrQualityLine({ ...nq, codebook_approved: false }).endsWith(" Kategori listesi henüz onaylanmadı."));
 });
+test("respectCounts: Turkish casing, apostrophes, two words between title and name, no partial name", () => {
+  const c = L.respectCounts([
+    { s: "a", t: "Cumhurbaşkanı Recep Tayyip Erdoğan konuştu" },
+    { s: "a", t: "Erdoğan’dan açıklama" },
+    { s: "a", t: "İBB Başkanı Ekrem İmamoğlu" },
+    { s: "b", t: "Başkan Erdoğan" },
+    { s: "b", t: "Serdoğan maçı" },
+  ]);
+  assert.deepEqual(c.a.erdogan, [1, 2]);
+  assert.deepEqual(c.a.imamoglu, [1, 1]);
+  assert.deepEqual(c.b, { erdogan: [1, 1] });
+});
+test("batchMinutes flags an outlet's publishing slot, not ordinary minutes", () => {
+  const arts = [];
+  for (let i = 0; i < 30; i++) arts.push({ s: "x", d: "2026-10-0" + (1 + (i % 9)) + "T07:00" });
+  for (let i = 0; i < 30; i++) arts.push({ s: "x", d: "2026-10-01T1" + (i % 10) + ":" + String(10 + i).padStart(2, "0") });
+  for (let i = 0; i < 19; i++) arts.push({ s: "y", d: "2026-10-01T07:00" });
+  assert.deepEqual(L.batchMinutes(arts), { x: { "07:00": 1 } });
+});
+test("aaCompare: same text ignores case and punctuation; each outlet's first headline only", () => {
+  const r = L.aaCompare([
+    { s: "aa", t: "Deprem: 5 ölü", d: "2026-10-01T10:00" },
+    { s: "b", t: "DEPREM 5 ÖLÜ!", d: "2026-10-01T10:05" },
+    { s: "c", t: "Deprem felaketi: 5 kişi öldü", d: "2026-10-01T10:06" },
+    { s: "c", t: "Deprem: 5 ölü", d: "2026-10-01T12:00" },
+  ]);
+  assert.deepEqual(r.same.map((a) => a.s), ["b"]);
+  assert.deepEqual(r.changed.map((a) => a.s), ["c"]);
+  assert.equal(L.aaCompare([{ s: "b", t: "x", d: "2026-10-01T10:00" }]), null);
+});

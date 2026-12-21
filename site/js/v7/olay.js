@@ -100,16 +100,42 @@ function olayReview(e) {
   }).join("");
 }
 
+/* AA's headline against each other outlet's first headline on the story; outlets left to right by placement. */
+function olayAA(e) {
+  var r = aaCompare(e.a.map(function (i) { return ART[i]; }).filter(Boolean));
+  if (!r || !(r.same.length + r.changed.length)) return "";
+  var ld = function (a) { return SRC[a.s] && SRC[a.s].lean != null ? SRC[a.s].lean : 999; };
+  var ch = r.changed.sort(function (x, y) { return ld(x) - ld(y); });
+  return '<section class="sec v7-aa"><h2>AA başlığıyla karşılaştırma</h2><p>Anadolu Ajansı: <b>' + esc(r.aa.t) + "</b></p>" +
+    (r.same.length ? "<p>" + r.same.length + " kurum aynı başlığı attı: " + r.same.map(function (a) { return esc(srcName(a.s)); }).join(", ") + ".</p>" : "") +
+    (ch.length ? '<h4 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h4>" + ch.slice(0, 8).map(function (a) {
+      return '<p class="rv-line"><b>' + esc(srcName(a.s)) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
+      '<p class="xsmall">' + (ch.length > 8 ? "Ve " + (ch.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler AA'nın başlığında yok. Aynı başlık kopyalama demek değildir; kurum AA'dan önce de yayımlamış olabilir.</p>" : "") + "</section>";
+}
+/* Each outlet's first headline with a real publication time, oldest first; .untimed: outlets with only batch times. */
+var BATCH5 = null, BATCH5_N = -1;  /* rebuilt when more months of headlines have loaded */
+function timedFirsts(e) {
+  if (BATCH5_N !== D.A.length) { BATCH5 = batchMinutes(D.A); BATCH5_N = D.A.length; }
+  var B = BATCH5, seen = {}, all = {}, out = [];
+  e.a.map(function (i) { return ART[i]; }).filter(Boolean).sort(function (a, b) { return a.d.localeCompare(b.d); }).forEach(function (a) {
+    all[a.s] = 1;
+    if (!seen[a.s] && !(B[a.s] && B[a.s][a.d.slice(11, 16)])) { seen[a.s] = 1; out.push(a); }
+  });
+  out.untimed = Object.keys(all).filter(function (s) { return !seen[s]; });
+  return out;
+}
 function olayTiming(e) {
   var arts = e.a.map(function (i) { return ART[i]; }).sort(function (a, b) { return a.d.localeCompare(b.d); });
   var first = {}, firsts = [];
   arts.forEach(function (a) { if (!first[a.s]) { first[a.s] = a; firsts.push(a); } });
-  var h = "";
-  if (firsts.length) {
-    var t0 = Date.parse(firsts[0].d + ":00Z"), lags = firsts.slice(1).map(function (a) { return Math.round((Date.parse(a.d + ":00Z") - t0) / 60000); });
-    h += "<p>İlk başlığı <b>" + esc(srcName(firsts[0].s)) + "</b> verdi (" + fmtDT(firsts[0].d) + ")" +
+  var h = "", tf = timedFirsts(e);
+  if (tf.length) {
+    var t0 = Date.parse(tf[0].d + ":00Z"), lags = tf.slice(1).map(function (a) { return Math.round((Date.parse(a.d + ":00Z") - t0) / 60000); });
+    h += "<p>İlk başlığı <b>" + esc(srcName(tf[0].s)) + "</b> verdi (" + fmtDT(tf[0].d) + ")" +
       (lags.length ? "; diğer kurumların ilk başlığı medyan " + dur5(median5(lags)) + " sonra geldi." : ".") + "</p>";
   }
+  if (tf.untimed.length) h += '<p class="xsmall">Yayın saati toplu görünen (her gün aynı dakikaya yığılan) ' + tf.untimed.length + " kurum sıralamaya alınmadı: " +
+    tf.untimed.map(function (s) { return esc(srcName(s)); }).join(", ") + ".</p>";
   var gap = firsts.filter(function (a) { return a.lv != null && a.v - a.lv >= 15; }).sort(function (a, b) { return (b.v - b.lv) - (a.v - a.lv); })[0];
   if (gap) h += "<p>Başlığı spotundan en çok yüklü kurum: <b>" + esc(srcName(gap.s)) + "</b> (" + (gap.v - gap.lv) + " puan fark).</p>";
   /* An outlet that reported the event again: its first and latest headline, words only in each one marked. */
@@ -123,7 +149,7 @@ function olayTiming(e) {
     return '<p class="rv-line"><b>' + esc(srcName(r.a.s)) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
       " (" + dur5(r.gap) + " sonra; yüklü dil " + r.a.v + " → " + r.b.v + ")</p>";
   }).join("") + '<p class="xsmall">' + (reps.length > 8 ? "Ve " + (reps.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler yalnızca o başlıkta geçiyor.</p>";
-  if (firsts.length >= 3) h += '<div class="v7-scroll g6-spread">' + g6Box("spread", e.i, "Kurumların bu olaydaki ilk başlıklarının zaman sırası") + "</div>" +
+  if (tf.length >= 3) h += '<div class="v7-scroll g6-spread">' + g6Box("spread", e.i, "Kurumların bu olaydaki ilk başlıklarının zaman sırası") + "</div>" +
     legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }], "Yayılım") +
     '<p class="v7-note">Soldan sağa: ilk başlıktan sonra geçen süre (karekök ölçek, ilk saatler geniş). Yukarıdan aşağıya: kurumun yerleşimi, sol üstte. Her düğüm kurumun bu olaydaki ilk başlığıdır.</p>';
   return h ? '<section class="sec v7-time"><h2>Kim önce verdi</h2>' + h + "</section>" : "";
@@ -144,7 +170,7 @@ function pgOlay7(q) {
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");
   if (v3on("echoChain") && (CM3.clusters(D).byEvent[e.i] || []).length) deep += olayDeep("echo", "Benzer başlıklar", "");
-  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayTiming(e) + deep + olayOutlets(e) + "</div>";
+  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayTiming(e) + deep + olayOutlets(e) + "</div>";
 }
 
 /* Coverage-bar labels: full text, else just the percentage, else none; measured, never clipped. */

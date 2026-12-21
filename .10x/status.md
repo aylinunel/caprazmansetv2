@@ -4,7 +4,8 @@
 Phase: **Lab v1 built on `claude/turkishlab`; four outside reviews in `.10x/reviews/2026-12-20-turkishlab/`**
 - [x] Eight within-event measures, tests, `validation/reference/turkishlab.json` (plan `.10x/specs/2026-12-20-turkishlab-plan.md`)
 - [x] Fixed: pack `s` indexes `meta.packs.sources`, not `FD` (earlier per-outlet figures were misattributed)
-- [ ] Backlog items 1–11 in the plan, to tackle together
+- [x] On the site (`claude/wording-site`): Kurum titles chart, Olay AA comparison, batch times out of "who was first"
+- [ ] Rest of backlog 1–11 in the plan, to tackle together
 
 ## tech-debt-2026-12 (2026-12-17)
 Phase: **Phase 1 and 2 merged; review fixes merged in PRs #27–#29 (2026-12-18)**

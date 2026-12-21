@@ -39,7 +39,7 @@ THREAT = r"istila|\bakın|kaçak|sızma|sızdı|tehdit|işgal|provokatör|sapkı
 
 # 8. Deference: whether an outlet puts a title ("Cumhurbaşkanı", "Genel Başkanı", "İBB Başkanı") right before a power
 # holder's name. A former title ("eski İBB Başkanı") counts as a title.
-TITLE = r"(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\w+ )?"
+TITLE = r"(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\S+ ){0,2}"
 ACTORS = {
     "erdogan": r"erdoğan",
     "ozel": r"özgür özel",
