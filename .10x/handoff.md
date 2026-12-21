@@ -1,5 +1,10 @@
 # Handoff
 
+## Current handoff — SDE → owner (2026-12-19, simbench)
+`python -m validation.simbench --tupc-dir <dir>` scores `cluster.vectors()` on TuPC-2016 (osf.io/wp83a; no licence, never
+commit it). If you change the vectorizer or `cluster_threshold`, `test_simbench` fails until you download TuPC and rerun.
+Next candidates from the dataset review: own answer key, PII privacy fixtures.
+
 ## Current handoff — lab → owner / coders (2026-12-21, turkishlab ideas)
 Everything is on `claude/wording-site` (based on `claude/turkishlab`). Every lab measure is closed in
 `validation/reference/turkishlab-gates.json` until two coders hand-check it (`python -m validation.turkishlab.handcheck sample`).

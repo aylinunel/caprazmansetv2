@@ -1,5 +1,11 @@
 # Status
 
+## simbench (2026-12-19)
+Phase: **Built on `claude/simbench`; awaiting owner merge**
+- [x] System design, QA, DevOps, guardrails review (`.10x/specs/2026-12-19-simbench-plan.md` §1–§4)
+- [x] `validation/simbench/`, tests in the `lab` job, `validation/reference/simbench.json` from the real data
+- Result: test F1 0.826 at the current 0.33; the train-tuned 0.37 gives 0.822, 95% CI of the gap [−0.023, +0.015]. Threshold unchanged.
+
 ## turkishlab (2026-12-20)
 Phase: **Lab v1 built on `claude/turkishlab`; four outside reviews in `.10x/reviews/2026-12-20-turkishlab/`**
 - [x] Eight within-event measures, tests, `validation/reference/turkishlab.json` (plan `.10x/specs/2026-12-20-turkishlab-plan.md`)
