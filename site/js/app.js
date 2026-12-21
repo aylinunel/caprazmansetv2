@@ -5088,6 +5088,12 @@ function route() {
         vzRows(rr.map(function (r) { return { k: r.name, label: r.name, sw: lc, ref: 100 * r.med, span: "ref", val: orPc(r.v), pts: [{ v: 100 * r.v, c: lc, big: true }],
           tip: "<span class='k'>" + esc(r.name) + "</span>Unvanla " + orPc(r.v) + " (" + orN(r.n) + " başlık)<br>Kurumların ortancası " + orPc(r.med) }; }),
         { min: 0, max: 100, lw: 120, vw: 40, fmt: function (v) { return "%" + v; }, axis: "Kişiyi anan başlıklarda adın önünde unvan olma payı." }));
+      var gg = kuGrammar(k0);
+      if (gg.length) vzPut("cgram", vzKey([{ c: lc, t: "bu kurum" }, { kind: "t", t: "kurumların ortancası" }]) +
+        vzRows(gg.map(function (r) { return { k: r.f, label: r.name, sw: lc, ref: 100 * r.med, span: "ref", val: orPc(r.v), pts: [{ v: 100 * r.v, c: lc, big: true }],
+          tip: "<span class='k'>" + esc(r.name) + "</span>" + orPc(r.v) + " (" + orN(r.hit) + " / " + orN(r.n) + " başlık)<br>Kurumların ortancası " + orPc(r.med) }; }),
+        { min: 0, max: Math.max(10, Math.ceil(100 * Math.max.apply(null, gg.map(function (r) { return Math.max(r.v, r.med || 0); })) * 1.4 / 5) * 5), lw: 140, vw: 40,
+          fmt: function (v) { return "%" + v; }, axis: "Başlıkların bu kalıbı taşıma payı." }));
       var ff = kuFirst(k0);
       if (ff) vzPut("cfirst", vzKey([{ c: lc, t: "bu kurum" }, { kind: "t", t: "kurumların ortancası" }]) +
         vzRows([{ k: k0, label: srcName(k0), sw: lc, ref: 100 * ff.med, span: "ref", val: orPc(ff.v), pts: [{ v: 100 * ff.v, c: lc, big: true }],

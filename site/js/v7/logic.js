@@ -791,8 +791,101 @@ function ownerSameText(events, arts, s, groupOf) {
   return r;
 }
 
+/* Wording lab on the page (validation/turkishlab/lexicon.py + __main__.py are the source; keep the patterns in step).
+   Python \b and \w know Turkish letters, JavaScript's do not, so tre() swaps them for letter classes. Text is
+   toLocaleLowerCase("tr") with ’ turned into '. */
+var TRL = "a-z0-9_çğıöşüâîû";
+function tre(src, pre) {
+  return new RegExp((pre || "") + src.replace(/\\b/g, function (m, i) { return /[\wçğıöşüâîû)]/.test(src[i - 1] || "") ? "(?![" + TRL + "])" : "(?<![" + TRL + "])"; })
+    .replace(/\\w/g, "[" + TRL + "]"));
+}
+var LAB = (function () {
+  var R = String.raw, map = function (o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = tre(o[k]); }); return r; };
+  return {
+    death: map({ agentless: R`hayatını kaybett|yaşamını yitirdi|can verdi|\böldü\b|ölü bulundu|cansız bedeni`,
+      agent_named: R`öldürüldü|katledildi|\bvuruldu|bıçaklandı|boğazlandı|kurşunlandı|\böldürdü|katletti`,
+      sacred: R`\bşehit|hakkın rahmetine|vefat|ebediyete|son yolculuğ` }),
+    evidential: tre(R`iddia|öne sürül|ileri sürül|öğrenildi|bildirildi|belirtildi|\bgöre\b|\w+(?:mış|miş|muş|müş)\s*$`),
+    victim: map({ worker: R`\bişçi|iş yerinde|maden|inşaatta|şantiyede`,
+      woman: R`\bkadın|\beşini|\bkarısını|\bnişanlısını|\bsevgilisini|eski eşini`,
+      migrant: R`göçmen|sığınmacı|mülteci|\bsuriyeli|\bafgan`,
+      child: R`\bçocuk|\bbebek|\bminik|\bkız çocuğu|\böğrenci`,
+      soldier_police: R`\basker|\bpolis|mehmetçik|uzman çavuş|astsubay|jandarma` }),
+    frame: map({ excuse: R`cinnet|kıskançlık|aile faciası|tartıştığı|namus|ağır tahrik|sinir krizi`,
+      harm_named: R`iş cinayeti|kadın cinayeti|katledildi|vahşet|cinayet`,
+      accident: R`iş kazası|\bkaza|talihsiz|feci şekilde` }),
+    quoted: tre(R`(?:^|[\s(,])['‘"“]([^'‘’"“”]{1,40})['’"”](?=[\s).,;!?]|$)`, ""),
+    speech: tre(R`\b(?:dedi|diyerek|diye|dedi ki|iddia|sözleri|çağrısı|tepkisi|açıklaması|mesajı|vurgusu|yanıtı|cevabı|sorusu|uyarısı)`),
+    gore: tre(R`\bgöre\b`),
+    speechStart: tre(R`\b(?:dedi|diyerek|diye|dedi ki|iddia|sözleri|çağrısı|tepkisi|açıklaması|mesajı|vurgusu|yanıtı|cevabı|sorusu|uyarısı)`, "^"),
+    kurmanji: tre(R`(?=.*[êîû])(?=.*\b(?:û|ji|di|ku|bi|li|ên|yên|hat|dike|dibe|ya|yê)\b)`, "^")
+  };
+})();
+function labText(t) { return String(t == null ? "" : t).toLocaleLowerCase("tr").replace(/’/g, "'"); }
+function isKurmanji(t) { return LAB.kurmanji.test(labText(t)); }
+/* 'reported' when a speaker colon comes before the span or a speech word right after it; else the outlet's own voice. */
+function quoteKinds(t) {
+  t = labText(t);
+  var re = new RegExp(LAB.quoted.source, "g"), out = [], m;
+  while ((m = re.exec(t))) {
+    var rest = t.slice(m.index + m[0].length).replace(/^[ '’"”]+/, "");
+    out.push(t.slice(0, m.index + 1).indexOf(":") >= 0 || LAB.speechStart.test(rest) ? "reported" : "own");
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return out;
+}
+/* A colon with at most four words before it, not a section label ("son dakika:", "günlük burç yorumları:", "maç sonucu:"). */
+function speakerColon(s) {
+  var m = /:\s/.exec(s);
+  return !!m && s.slice(0, m.index).split(/\s+/).length <= 4 && !/son daki|haber|burç|maç sonucu|canlı|flaş|video|foto|galeri|soruşturma/.test(s.slice(0, m.index));
+}
+/* Features of one headline: death:agentless|agent_named|sacred, evidential, quote:own|reported,
+   grief:<victim>:<register>, attributed (the claim names a source: a speaker colon, "göre", "açıkladı" or a speech word). */
+function headTags(t) {
+  var s = labText(t), out = [];
+  Object.keys(LAB.death).forEach(function (k) { if (LAB.death[k].test(s)) out.push("death:" + k); });
+  if (LAB.evidential.test(s)) out.push("evidential");
+  quoteKinds(s).forEach(function (k) { if (out.indexOf("quote:" + k) < 0) out.push("quote:" + k); });
+  var deaths = out.filter(function (o) { return o.indexOf("death:") === 0; });
+  if (deaths.length) {
+    var regs = Object.keys(LAB.frame).filter(function (k) { return LAB.frame[k].test(s); }).concat(deaths.map(function (o) { return o.slice(6); }));
+    Object.keys(LAB.victim).forEach(function (v) { if (LAB.victim[v].test(s)) regs.forEach(function (g) { out.push("grief:" + v + ":" + g); }); });
+  }
+  if (speakerColon(s) || LAB.gore.test(s) || /açıkladı/.test(s) || LAB.speech.test(s)) out.push("attributed");
+  return out;
+}
+/* Per outlet, [hits, total] for each Kurum grammar row (Turkish headlines only). Agentless is counted among death headlines. */
+function grammarCounts(arts) {
+  var out = {};
+  arts.forEach(function (a) {
+    if (isKurmanji(a.t)) return;
+    var tg = headTags(a.t), o = out[a.s] = out[a.s] || { agentless: [0, 0], evidential: [0, 0], own: [0, 0], reported: [0, 0], attributed: [0, 0] };
+    var has = function (x) { return tg.indexOf(x) >= 0; }, add = function (k, hit) { o[k][1]++; if (hit) o[k][0]++; };
+    if (tg.some(function (x) { return x.indexOf("death:") === 0; })) add("agentless", has("death:agentless"));
+    add("evidential", has("evidential")); add("own", has("quote:own")); add("reported", has("quote:reported")); add("attributed", has("attributed"));
+  });
+  return out;
+}
+/* Content words only one side's outlets used in a story. rows: one per outlet, {b: "left"|"right"|..., toks: [{stem, core}]}.
+   Needs both blocs; at most `max` words per side, most outlets first. */
+function sideWords(rows, max) {
+  var cnt = { left: {}, right: {} }, form = {}, n = { left: 0, right: 0 };
+  rows.forEach(function (r) {
+    if (!cnt[r.b]) return;
+    n[r.b]++;
+    var seen = {};
+    r.toks.forEach(function (t) { if (seen[t.stem]) return; seen[t.stem] = 1; cnt[r.b][t.stem] = (cnt[r.b][t.stem] || 0) + 1; if (!form[t.stem]) form[t.stem] = t.core; });
+  });
+  if (!n.left || !n.right) return null;
+  var pick = function (a, b) {
+    return Object.keys(cnt[a]).filter(function (k) { return !cnt[b][k]; })
+      .sort(function (x, y) { return cnt[a][y] - cnt[a][x] || form[y].length - form[x].length || (form[x] < form[y] ? -1 : 1); })
+      .slice(0, max || 6).map(function (k) { return form[k]; });
+  };
+  return { left: pick("left", "right"), right: pick("right", "left") };
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { silentOutlets: silentOutlets, ownerSameText: ownerSameText, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, whatDiffers: whatDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
