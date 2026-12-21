@@ -614,3 +614,20 @@ test("aaCompare: same text ignores case and punctuation; each outlet's first hea
   assert.deepEqual(r.changed.map((a) => a.s), ["c"]);
   assert.equal(L.aaCompare([{ s: "b", t: "x", d: "2026-10-01T10:00" }]), null);
 });
+test("silentOutlets: usual topic outlets that are absent, needs 20+ topic events, notice-free input assumed", () => {
+  const ev = (i, s, tp = ["siyaset"]) => ({ i, tp, s });
+  const evs = [];
+  for (let i = 0; i < 20; i++) evs.push(ev("e" + i, i < 14 ? ["a", "b"] : ["a"]));  // b covers 14/20 = 0.7
+  const target = ev("t", ["a"]);
+  evs.push(target);
+  assert.deepEqual(L.silentOutlets(evs, target, ["a", "b", "c"]).map((x) => [x.s, x.share]), [["b", 0.7]]);
+  assert.deepEqual(L.silentOutlets(evs.slice(0, 10).concat(target), target, ["a", "b"]), []);  // too few topic events
+  assert.deepEqual(L.silentOutlets(evs, ev("t2", ["a"], ["spor"]), ["a", "b"]), []);
+});
+test("ownerSameText: same-owner and other-owner pairs, identical text after folding", () => {
+  const arts = { 1: { s: "x", t: "Deprem: 5 ölü" }, 2: { s: "y", t: "DEPREM 5 ÖLÜ!" }, 3: { s: "z", t: "Başka başlık" } };
+  const grp = (o) => ({ x: "G", y: "G", z: "H" }[o] || "");
+  const r = L.ownerSameText([{ s: ["x", "y", "z"], a: [1, 2, 3] }, { s: ["x", "z"], a: [1, 3] }], arts, "x", grp);
+  assert.deepEqual(r, { same: { k: 1, n: 1 }, diff: { k: 0, n: 2 } });
+  assert.deepEqual(L.ownerSameText([{ s: ["x"], a: [1] }], arts, "q", grp).same, { k: 0, n: 0 });
+});
