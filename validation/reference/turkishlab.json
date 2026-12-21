@@ -4671,9 +4671,566 @@
   "kurmanji_in_events": 6,
   "events_with_same_outlet_in_both_languages": 3
  },
+ "6_languages_matched": {
+  "run": true,
+  "map_pairs": 1288,
+  "kurmanji_headlines": 1123,
+  "turkish_headlines": 7048,
+  "matched_pairs": 112,
+  "tags": {
+   "death": {
+    "turkish_n": 11,
+    "kept": 7,
+    "kept_share": 0.6364,
+    "ci95": [
+     0.3538,
+     0.8483
+    ],
+    "kurmanji_only": 3
+   },
+   "death:agentless": {
+    "turkish_n": 11,
+    "kept": 3,
+    "kept_share": 0.2727,
+    "ci95": [
+     0.0975,
+     0.5657
+    ],
+    "kurmanji_only": 1
+   },
+   "death:agent_named": {
+    "turkish_n": 0,
+    "kept": 0,
+    "kept_share": null,
+    "ci95": null,
+    "kurmanji_only": 6
+   },
+   "death:sacred": {
+    "turkish_n": 0,
+    "kept": 0,
+    "kept_share": null,
+    "ci95": null,
+    "kurmanji_only": 0
+   },
+   "evidential": {
+    "turkish_n": 0,
+    "kept": 0,
+    "kept_share": null,
+    "ci95": null,
+    "kurmanji_only": 1
+   }
+  },
+  "how": "AA Kurmanji to AA Turkish within 48 h, Jaccard >= 0.3 on mapped words, >= 2 shared; Turkish tags from the lab lexicon, Kurmanji tags from a small v1 list; kept = the Kurmanji headline carries the same tag"
+ },
  "7_parliament": {
-  "run": false,
-  "how": "pass --parl-dir with one UTF-8 <party>.txt of speeches per party (ParlaMint-TR or TBMM)"
+  "run": true,
+  "parties": [
+   "AKP",
+   "CHP",
+   "HDP",
+   "IYI",
+   "MHP"
+  ],
+  "phrases": {
+   "AKP": [
+    "sayın başkanım",
+    "recep tayyip",
+    "sayın başkan",
+    "tayyip erdoğan",
+    "parti sıralarından",
+    "sayın recep",
+    "başkan değerli",
+    "sayın cumhurbaşkanımız",
+    "katılmıyoruz sayın",
+    "sayın cumhurbaşkanımızın",
+    "saygıyla selamlıyorum",
+    "ifade etmek",
+    "kurulu saygıyla",
+    "cumhurbaşkanımız sayın",
+    "genel kurulu",
+    "hayırlı olmasını",
+    "etmek isterim",
+    "teşekkür ediyorum",
+    "olmak üzere",
+    "devam etmektedir",
+    "selamlıyorum teşekkürler",
+    "devam edeceğiz",
+    "aziz milletimizi",
+    "şunu ifade",
+    "aziz milletimizin",
+    "ediyor genel",
+    "devam ediyoruz",
+    "devam edecektir",
+    "sonuç itibarıyla",
+    "tan rahmet"
+   ],
+   "CHP": [
+    "chp sıralarından",
+    "değerli arkadaşlarım",
+    "cumhuriyet halk",
+    "halk partisi",
+    "sayın bakan",
+    "değerli arkadaşlar",
+    "teşekkür ederim",
+    "sıralarından alkışlar",
+    "ederim sayın",
+    "değerli milletvekili",
+    "milletvekili arkadaşlarım",
+    "ediyorum teşekkür",
+    "bir önce",
+    "ederim teşekkür",
+    "anayasa nın",
+    "bin lira",
+    "halk partisinin",
+    "kemal kılıçdaroğlu",
+    "adalet kalkınma",
+    "emeklilikte yaşa",
+    "talep ediyorum",
+    "milyon lira",
+    "merak ediyorum",
+    "tek adam",
+    "teşekkür ediyorum",
+    "biraz önce",
+    "bakın değerli",
+    "ekrem imamoğlu",
+    "yüzde zam",
+    "var değerli"
+   ],
+   "HDP": [
+    "insan hakları",
+    "değerli arkadaşlar",
+    "her gün",
+    "akp nin",
+    "sayın vekiller",
+    "selahattin demirtaş",
+    "avrupa insan",
+    "kez daha",
+    "bir kez",
+    "karşı karşıyayız",
+    "halkların demokratik",
+    "hdp sıralarından",
+    "akp iktidarı",
+    "arkadaşlar bakın",
+    "biliyor musunuz",
+    "gözaltına alındı",
+    "esas itibarıyla",
+    "çok açık",
+    "yaşamını yitirdi",
+    "leyla güven",
+    "bir mesele",
+    "demokratik bir",
+    "demokratik partisi",
+    "karşı karşıya",
+    "devam ediyor",
+    "iyi biliyoruz",
+    "bir şey",
+    "hdp nin",
+    "bir kadın",
+    "tek bir"
+   ],
+   "IYI": [
+    "iyi parti",
+    "parti olarak",
+    "saygılarımla selamlıyorum",
+    "değerli milletvekilleri",
+    "doğu türkistan",
+    "kurulu saygılarımla",
+    "meral akşener",
+    "türk milletinin",
+    "sayın meral",
+    "biz iyi",
+    "türk milleti",
+    "parti grubu",
+    "sayın cumhurbaşkanının",
+    "saygıyla selamlarım",
+    "sayın cumhurbaşkanı",
+    "hiç olmazsa",
+    "sayın erdoğan",
+    "yüce türk",
+    "parti iktidarında",
+    "parti chp",
+    "kanun teklifinin",
+    "partili cumhurbaşkanlığı",
+    "sayın milletvekilleri",
+    "heyetinizi saygıyla",
+    "merkez bankası",
+    "yüce heyetinizi",
+    "türk milletine",
+    "merkez bankasının",
+    "türk milletini",
+    "torba kanun"
+   ],
+   "MHP": [
+    "milliyetçi hareket",
+    "hareket partisi",
+    "partisi olarak",
+    "türk milletinin",
+    "türk milleti",
+    "hareket partisinin",
+    "devlet bahçeli",
+    "partisi grubu",
+    "önem arz",
+    "türk milletini",
+    "büyük türk",
+    "arz etmektedir",
+    "sayın devlet",
+    "doğu akdeniz",
+    "cumhur ittifakı",
+    "türk milletine",
+    "cumhurbaşkanlığı hükûmet",
+    "aziz türk",
+    "yanı sıra",
+    "olmak üzere",
+    "gazi mustafa",
+    "alakalı olarak",
+    "alparslan türkeş",
+    "saygıdeğer milletvekilleri",
+    "cenab allah",
+    "önemli bir",
+    "büyük önem",
+    "rahmet minnetle",
+    "abd nin",
+    "gazi meclisimizi"
+   ]
+  },
+  "outlet_rate": {
+   "10haber": {
+    "AKP": 0.00268,
+    "CHP": 0.0226,
+    "HDP": 0.02547,
+    "IYI": 0.01283,
+    "MHP": 0.00498
+   },
+   "aa": {
+    "AKP": 0.00244,
+    "CHP": 0.00296,
+    "HDP": 0.00472,
+    "IYI": 0.00167,
+    "MHP": 0.00304
+   },
+   "agos": {
+    "AKP": 0.00129,
+    "CHP": 0.00388,
+    "HDP": 0.04657,
+    "IYI": 0.00129,
+    "MHP": 0.00129
+   },
+   "ahaber": {
+    "AKP": 0.00746,
+    "CHP": 0.0124,
+    "HDP": 0.03136,
+    "IYI": 0.00565,
+    "MHP": 0.01129
+   },
+   "akit": {
+    "AKP": 0.00698,
+    "CHP": 0.01584,
+    "HDP": 0.03244,
+    "IYI": 0.00604,
+    "MHP": 0.00886
+   },
+   "aksam": {
+    "AKP": 0.00656,
+    "CHP": 0.00996,
+    "HDP": 0.02286,
+    "IYI": 0.00453,
+    "MHP": 0.00973
+   },
+   "anka": {
+    "AKP": 0.03201,
+    "CHP": 0.0963,
+    "HDP": 0.04547,
+    "IYI": 0.03162,
+    "MHP": 0.0213
+   },
+   "aydinlik": {
+    "AKP": 0.00497,
+    "CHP": 0.01528,
+    "HDP": 0.03446,
+    "IYI": 0.00728,
+    "MHP": 0.00711
+   },
+   "bbcturkce": {
+    "AKP": 0.00541,
+    "CHP": 0.01488,
+    "HDP": 0.01624,
+    "IYI": 0.01218,
+    "MHP": 0.00812
+   },
+   "bianet": {
+    "AKP": 0.00248,
+    "CHP": 0.01485,
+    "HDP": 0.06931,
+    "IYI": 0.00495,
+    "MHP": 0.0
+   },
+   "birgun": {
+    "AKP": 0.004,
+    "CHP": 0.01313,
+    "HDP": 0.04253,
+    "IYI": 0.00999,
+    "MHP": 0.00714
+   },
+   "bloomberght": {
+    "AKP": 0.00377,
+    "CHP": 0.0125,
+    "HDP": 0.00637,
+    "IYI": 0.01863,
+    "MHP": 0.00165
+   },
+   "cnnturk": {
+    "AKP": 0.00888,
+    "CHP": 0.0123,
+    "HDP": 0.02322,
+    "IYI": 0.00888,
+    "MHP": 0.00751
+   },
+   "cumhuriyet": {
+    "AKP": 0.00395,
+    "CHP": 0.01436,
+    "HDP": 0.03638,
+    "IYI": 0.00556,
+    "MHP": 0.00471
+   },
+   "dha": {
+    "AKP": 0.02161,
+    "CHP": 0.01179,
+    "HDP": 0.02161,
+    "IYI": 0.00589,
+    "MHP": 0.01768
+   },
+   "diken": {
+    "AKP": 0.00456,
+    "CHP": 0.0195,
+    "HDP": 0.03545,
+    "IYI": 0.0114,
+    "MHP": 0.0043
+   },
+   "dirilis": {
+    "AKP": 0.00996,
+    "CHP": 0.01294,
+    "HDP": 0.02706,
+    "IYI": 0.00848,
+    "MHP": 0.00788
+   },
+   "dwturkce": {
+    "AKP": 0.00037,
+    "CHP": 0.00037,
+    "HDP": 0.00074,
+    "IYI": 0.00074,
+    "MHP": 0.0
+   },
+   "ensonhaber": {
+    "AKP": 0.00699,
+    "CHP": 0.02331,
+    "HDP": 0.03963,
+    "IYI": 0.00932,
+    "MHP": 0.01399
+   },
+   "evrensel": {
+    "AKP": 0.00825,
+    "CHP": 0.02135,
+    "HDP": 0.05047,
+    "IYI": 0.00857,
+    "MHP": 0.00631
+   },
+   "haber7": {
+    "AKP": 0.00501,
+    "CHP": 0.01146,
+    "HDP": 0.01862,
+    "IYI": 0.0043,
+    "MHP": 0.00716
+   },
+   "haberler": {
+    "AKP": 0.01096,
+    "CHP": 0.0228,
+    "HDP": 0.02896,
+    "IYI": 0.00668,
+    "MHP": 0.01228
+   },
+   "haberturk": {
+    "AKP": 0.00718,
+    "CHP": 0.01593,
+    "HDP": 0.02054,
+    "IYI": 0.00464,
+    "MHP": 0.00735
+   },
+   "hurriyet": {
+    "AKP": 0.0107,
+    "CHP": 0.0175,
+    "HDP": 0.04375,
+    "IYI": 0.00681,
+    "MHP": 0.01604
+   },
+   "karar": {
+    "AKP": 0.00473,
+    "CHP": 0.01773,
+    "HDP": 0.0322,
+    "IYI": 0.00791,
+    "MHP": 0.00339
+   },
+   "kisadalga": {
+    "AKP": 0.008,
+    "CHP": 0.03055,
+    "HDP": 0.08582,
+    "IYI": 0.01236,
+    "MHP": 0.01091
+   },
+   "memurlar": {
+    "AKP": 0.00179,
+    "CHP": 0.01909,
+    "HDP": 0.01253,
+    "IYI": 0.00418,
+    "MHP": 0.00477
+   },
+   "milligazete": {
+    "AKP": 0.00297,
+    "CHP": 0.01134,
+    "HDP": 0.02545,
+    "IYI": 0.00363,
+    "MHP": 0.00382
+   },
+   "milliyet": {
+    "AKP": 0.00902,
+    "CHP": 0.0123,
+    "HDP": 0.02869,
+    "IYI": 0.00656,
+    "MHP": 0.00902
+   },
+   "mynet": {
+    "AKP": 0.00371,
+    "CHP": 0.01019,
+    "HDP": 0.02775,
+    "IYI": 0.00433,
+    "MHP": 0.00395
+   },
+   "ntv": {
+    "AKP": 0.00509,
+    "CHP": 0.01961,
+    "HDP": 0.03286,
+    "IYI": 0.00456,
+    "MHP": 0.00456
+   },
+   "onedio": {
+    "AKP": 0.00053,
+    "CHP": 0.00502,
+    "HDP": 0.01533,
+    "IYI": 0.00278,
+    "MHP": 0.00119
+   },
+   "posta": {
+    "AKP": 0.00669,
+    "CHP": 0.02483,
+    "HDP": 0.0382,
+    "IYI": 0.01051,
+    "MHP": 0.00382
+   },
+   "sabah": {
+    "AKP": 0.00627,
+    "CHP": 0.01236,
+    "HDP": 0.03258,
+    "IYI": 0.00571,
+    "MHP": 0.00522
+   },
+   "sol": {
+    "AKP": 0.00719,
+    "CHP": 0.02278,
+    "HDP": 0.06755,
+    "IYI": 0.00879,
+    "MHP": 0.00839
+   },
+   "sondakika": {
+    "AKP": 0.00926,
+    "CHP": 0.02557,
+    "HDP": 0.02806,
+    "IYI": 0.0072,
+    "MHP": 0.01202
+   },
+   "sozcu": {
+    "AKP": 0.00254,
+    "CHP": 0.01795,
+    "HDP": 0.03811,
+    "IYI": 0.00561,
+    "MHP": 0.00316
+   },
+   "star": {
+    "AKP": 0.01137,
+    "CHP": 0.0103,
+    "HDP": 0.02591,
+    "IYI": 0.00666,
+    "MHP": 0.00996
+   },
+   "t24": {
+    "AKP": 0.01128,
+    "CHP": 0.02524,
+    "HDP": 0.04296,
+    "IYI": 0.0102,
+    "MHP": 0.00752
+   },
+   "takvim": {
+    "AKP": 0.00499,
+    "CHP": 0.01373,
+    "HDP": 0.02958,
+    "IYI": 0.00487,
+    "MHP": 0.00924
+   },
+   "tele1": {
+    "AKP": 0.02537,
+    "CHP": 0.02388,
+    "HDP": 0.04478,
+    "IYI": 0.02239,
+    "MHP": 0.01642
+   },
+   "tgrt": {
+    "AKP": 0.00636,
+    "CHP": 0.01244,
+    "HDP": 0.0431,
+    "IYI": 0.01273,
+    "MHP": 0.01041
+   },
+   "trthaber": {
+    "AKP": 0.01565,
+    "CHP": 0.01978,
+    "HDP": 0.02667,
+    "IYI": 0.01089,
+    "MHP": 0.01277
+   },
+   "turkiyegz": {
+    "AKP": 0.0054,
+    "CHP": 0.01598,
+    "HDP": 0.02994,
+    "IYI": 0.00675,
+    "MHP": 0.00833
+   },
+   "vatan": {
+    "AKP": 0.00865,
+    "CHP": 0.02422,
+    "HDP": 0.01903,
+    "IYI": 0.00519,
+    "MHP": 0.02422
+   },
+   "yeniasya": {
+    "AKP": 0.0019,
+    "CHP": 0.01077,
+    "HDP": 0.01521,
+    "IYI": 0.00697,
+    "MHP": 0.0019
+   },
+   "yenisafak": {
+    "AKP": 0.00173,
+    "CHP": 0.00564,
+    "HDP": 0.00973,
+    "IYI": 0.00188,
+    "MHP": 0.0027
+   },
+   "yeniyasam": {
+    "AKP": 0.00556,
+    "CHP": 0.0141,
+    "HDP": 0.08504,
+    "IYI": 0.00556,
+    "MHP": 0.00598
+   }
+  }
  },
  "8_deference": {
   "erdogan": {
@@ -5915,6 +6472,6 @@
   "Left-placed outlets carry few headlines; unplaced sources are left out of every bloc comparison.",
   "Headline length is not controlled in 8; titles are also cut for space, and some outlets' style books always or never use them: read 8 with its per-outlet rates.",
   "Timestamps are often batch slots, so no measure here uses publication order.",
-  "Kurmanji headlines are counted in 6 and left out of every Turkish measure."
+  "Kurmanji headlines are counted in 6 (and matched to Turkish ones in 6_languages_matched) and left out of every Turkish measure."
  ]
 }
