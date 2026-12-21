@@ -624,6 +624,17 @@ test("silentOutlets: usual topic outlets that are absent, needs 20+ topic events
   assert.deepEqual(L.silentOutlets(evs.slice(0, 10).concat(target), target, ["a", "b"]), []);  // too few topic events
   assert.deepEqual(L.silentOutlets(evs, ev("t2", ["a"], ["spor"]), ["a", "b"]), []);
 });
+test("aaCompare: AA's other-language headlines are skipped; only foreign AA headlines -> null", () => {
+  const ku = { s: "aa", t: "Li Stenbolê 3 kes hatin girtin û ji bo lêpirsînê", d: "2026-10-01T08:00" };
+  const bs = { s: "aa", t: "Christiane Amanpour napušta CNN nakon 40 godina", d: "2026-10-01T08:30" };
+  const en = { s: "aa", t: "Japanese novelist dies at 74 after illness", d: "2026-10-01T08:40" };
+  const tr = { s: "aa", t: "İstanbul'da 3 kişi gözaltına alındı", d: "2026-10-01T09:00" };
+  const b = { s: "b", t: "İstanbul'da 3 kişi gözaltına alındı", d: "2026-10-01T10:00" };
+  const r = L.aaCompare([ku, bs, en, tr, b]);
+  assert.equal(r.aa, tr);
+  assert.deepEqual(r.same, [b]);
+  assert.equal(L.aaCompare([ku, bs, en, b]), null);
+});
 test("ownerSameText: same-owner and other-owner pairs, identical text after folding", () => {
   const arts = { 1: { s: "x", t: "Deprem: 5 ölü" }, 2: { s: "y", t: "DEPREM 5 ÖLÜ!" }, 3: { s: "z", t: "Başka başlık" } };
   const grp = (o) => ({ x: "G", y: "G", z: "H" }[o] || "");

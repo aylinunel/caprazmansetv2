@@ -746,9 +746,13 @@ function batchMinutes(arts) {
   return out;
 }
 /* One event's headlines against AA's: AA's first headline, outlets whose first headline is the same text, and the rest. */
+function foldHead(t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+/* AA's feed also carries its Kurdish, Bosnian, Albanian, Russian and English services; those are not compared. */
 function aaCompare(arts) {
-  var first = {}, norm = function (t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
-  arts.slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).forEach(function (a) { if (!first[a.s]) first[a.s] = a; });
+  var first = {}, norm = foldHead;
+  arts.slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).forEach(function (a) {
+    if (!first[a.s] && !(a.s === "aa" && foreignHead(a.t))) first[a.s] = a;
+  });
   var aa = first.aa;
   if (!aa) return null;
   var others = Object.keys(first).filter(function (s) { return s !== "aa"; }).map(function (s) { return first[s]; });
@@ -773,7 +777,7 @@ function silentOutlets(events, ev, active) {
    headline text (case and punctuation folded). Split by same owner group vs other owners. groupOf(outlet) -> group or "".
    arts: id -> {s, t}. -> {same: {k, n}, diff: {k, n}}. */
 function ownerSameText(events, arts, s, groupOf) {
-  var norm = function (t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
+  var norm = foldHead;
   var g = groupOf(s), r = { same: { k: 0, n: 0 }, diff: { k: 0, n: 0 } };
   if (!g) return r;
   events.forEach(function (e) {
@@ -823,6 +827,9 @@ var LAB = (function () {
 })();
 function labText(t) { return String(t == null ? "" : t).toLocaleLowerCase("tr").replace(/’/g, "'"); }
 function isKurmanji(t) { return LAB.kurmanji.test(labText(t)); }
+/* shortcut: letters outside the Turkish alphabet or common English words; misses other-language text written in Turkish letters. */
+var EN_WORDS = tre(String.raw`\b(?:and|with|of|for|after)\b`);
+function foreignHead(t) { var s = labText(t); return isKurmanji(t) || /[^\s\d\p{P}\p{S}a-zçğıöşüâîû]/u.test(s) || EN_WORDS.test(s); }
 /* 'reported' when a speaker colon comes before the span or a speech word right after it; else the outlet's own voice. */
 function quoteKinds(t) {
   t = labText(t);

@@ -201,8 +201,8 @@ function yzMethodHtml() {
     (M ? "Aracın kendi sınamasında " + M.cases + " senaryonun " + M.primaryCompleted + "’ü tamamlanmış, tamamlananlarda beklenen " + M.recall.of + " etiketin " + M.recall.captured + "’ü yakalanmıştır; etiketler insan doğrulamasından geçmemiştir." : "") + "</p>";
 }
 /* Yayın kapısı: which lab measures may be shown as findings. Nothing without D.WG (the frozen build has none). */
-var WG_NAME = { "1_wording": "Sözcük seçimi", "2_agency": "Fail ve kanıt bildirimi", "3_quotes": "Tırnak içi söz", "4_groups": "Anılan gruplar",
-  "5_grief": "Kimin ölümü, hangi çerçeve", "6_languages": "İki dil", "7_parliament": "Meclis dili", "8_deference": "Unvan kullanımı" };
+var WG_NAME = { "1_wording": "Sözcük seçimi", "2_agency": "Fail ve kanıt bildirimi", "3_quotes": "Tırnak içi söz", "4_groups": "Anılan gruplar", "4_groups_classifier": "Gruplara düşmanlık (sınıflandırıcı)",
+  "6_languages_matched": "Aynı haberin iki dildeki başlığı", "16_spread": "İfadelerin yayılması", "5_grief": "Kimin ölümü, hangi çerçeve", "6_languages": "İki dil", "7_parliament": "Meclis dili", "8_deference": "Unvan kullanımı" };
 var WG_WHY = { no_handcheck: "elle denetim yok", ci_includes_zero: "olay içi fark sıfırdan ayrılmıyor", no_within_event_ci: "olay içi fark ölçülmüyor",
   kappa_low: "kodlayıcı uyumu düşük", precision_low: "etiket kesinliği düşük", too_few_coded: "kodlanan başlık az" };
 function gateHtml() {
@@ -210,7 +210,7 @@ function gateHtml() {
   var T = D.WG.thresholds || {}, ks = Object.keys(W);
   var open = ks.filter(function (k) { return W[k].public; }).length;
   return '<h3 id="yayin-kapisi">Yayın kapısı</h3><p>Laboratuvar ölçümleri iki koşul birlikte sağlanana kadar bulgu olarak gösterilmez: olay içi farkın %95 aralığı sıfırı içermemeli ve iki kodlayıcının elle denetimi Cohen kappa ≥ ' +
-    dec(T.kappa_min, 1) + " ile etiket kesinliği ≥ " + dec(T.precision_min, 1) + " vermeli. Şu an açık: " + open + " / " + ks.length + ".</p><ul>" +
+    dec(T.kappa_min, 1) + " ile etiket kesinliği ≥ " + dec(T.precision_min, 1) + " vermeli. Şu an açık: " + open + " / " + ks.length + ". Kurum ve olay sayfalarındaki unvan, dilbilgisi ve kelime işaretleri bu ölçümlerin ham sayımlarıdır; kapısı kapalı bir ölçüm kesin bulgu sayılmamalıdır.</p><ul>" +
     ks.map(function (k) { var m = W[k]; return "<li><b>" + esc(WG_NAME[k] || k) + ":</b> " + (m.public ? "açık" : "kapalı (" + m.reasons.map(function (r) { return WG_WHY[r] || r; }).join(", ") + ")") + "</li>"; }).join("") + "</ul>";
 }
 
