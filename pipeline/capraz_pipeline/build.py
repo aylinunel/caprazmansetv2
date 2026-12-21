@@ -92,10 +92,11 @@ def review_keys(out: Path) -> dict:
     """Optional AI-review keys, each added only when its file exists, so a plain build still works.
 
     BG: behavioural review; BGM: media-technique review ("Medyanın oyunları"), same shape as BG;
-    BGS: the archived 2026-10-28 simulation metrics.
+    BGS: the archived 2026-10-28 simulation metrics; WG: the lab's publication gates (validation/reference).
     """
     files = (("BG", out / "biasguard.json"), ("BGM", out / "biasguard-media.json"),
-             ("BGS", REPO / "docs" / "biasguard-simulation" / "summary.json"))
+             ("BGS", REPO / "docs" / "biasguard-simulation" / "summary.json"),
+             ("WG", REPO / "validation" / "reference" / "turkishlab-gates.json"))
     return {key: json.loads(path.read_text()) for key, path in files if path.exists()}
 
 
