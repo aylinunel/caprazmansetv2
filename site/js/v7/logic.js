@@ -755,8 +755,44 @@ function aaCompare(arts) {
   return { aa: aa, same: others.filter(function (a) { return norm(a.t) === norm(aa.t); }), changed: others.filter(function (a) { return norm(a.t) !== norm(aa.t); }) };
 }
 
+/* Active outlets that did not cover `ev` although they usually cover its main topic (ev.tp[0]). Expected share =
+   the outlet's share of the other events on that topic it covered; needs 20+ such events. events: [{i, tp, s}]. */
+function silentOutlets(events, ev, active) {
+  var t = (ev.tp || [])[0], n = 0, got = {}, out = [];
+  if (!t) return out;
+  events.forEach(function (e) {
+    if (e.i === ev.i || (e.tp || [])[0] !== t) return;
+    n++;
+    e.s.forEach(function (o) { got[o] = (got[o] || 0) + 1; });
+  });
+  if (n < 20) return out;
+  active.forEach(function (o) { if (ev.s.indexOf(o) < 0 && (got[o] || 0) / n >= 0.5) out.push({ s: o, share: got[o] / n, n: n }); });
+  return out.sort(function (a, b) { return b.share - a.share; }).slice(0, 8);
+}
+/* Outlet s against the other outlets on events they share: share of (event, other outlet) pairs where both ran identical
+   headline text (case and punctuation folded). Split by same owner group vs other owners. groupOf(outlet) -> group or "".
+   arts: id -> {s, t}. -> {same: {k, n}, diff: {k, n}}. */
+function ownerSameText(events, arts, s, groupOf) {
+  var norm = function (t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); };
+  var g = groupOf(s), r = { same: { k: 0, n: 0 }, diff: { k: 0, n: 0 } };
+  if (!g) return r;
+  events.forEach(function (e) {
+    if (e.s.indexOf(s) < 0) return;
+    var by = {};
+    e.a.forEach(function (i) { var a = arts[i]; if (a) (by[a.s] = by[a.s] || {})[norm(a.t)] = 1; });
+    if (!by[s]) return;
+    Object.keys(by).forEach(function (o) {
+      if (o === s) return;
+      var c = groupOf(o) === g ? r.same : r.diff;
+      c.n++;
+      if (Object.keys(by[o]).some(function (h) { return by[s][h]; })) c.k++;
+    });
+  });
+  return r;
+}
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { silentOutlets: silentOutlets, ownerSameText: ownerSameText, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, whatDiffers: whatDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

@@ -44,6 +44,14 @@ function kurumFindings7(s) {
   var r = bg7Rates()[s];
   if (r && r.cov >= 5) L.push(kuLink("dil", "dil-yz", "YZ incelemesi") + " " + yzBadge() + ": incelenen " + orN(r.cov) + " olayın " + orN(r.hit) +
     bg7loc(r.hit) + " başlığı YZ incelemesinde kanıt olarak alıntılandı (" + orPc(r.rate) + "). Alıntı bir yanlılık hükmü değildir.");
+  var og = CM3.ownerGroups(D).filter(function (g) { return g.members.indexOf(s) >= 0; })[0];
+  if (og) {
+    var gk = {}; CM3.ownerGroups(D).forEach(function (g) { g.members.forEach(function (m) { gk[m] = g.key; }); });
+    var os = ownerSameText(evs, ART, s, function (o) { return gk[o] || ""; });
+    if (os.same.n >= 20 && os.diff.n) L.push("Sahip: " + esc(og.label) + " çatısındaki " + og.members.filter(function (m) { return m !== s; }).map(srcName).map(esc).join(", ") +
+      " ile ortak olaylarda aynı başlık metnini kullanma oranı %" + dec(100 * os.same.k / os.same.n, 1) + " (" + orN(os.same.n) + " kurum-olay çifti); başka sahipli kurumlarla " +
+      "%" + dec(100 * os.diff.k / os.diff.n, 1) + ". Büyük/küçük harf ve noktalama farkı sayılmadı. Bu oran bir nedeni göstermez.");
+  }
   var A = ADV && ADV.agenda, name = srcName(s);
   if (A && A.phi[s]) {
     var nb = A.order.filter(function (x) { return x !== s; }).sort(function (a, b) { return A.phi[s][b] - A.phi[s][a]; }).slice(0, 7);

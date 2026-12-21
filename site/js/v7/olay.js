@@ -162,6 +162,17 @@ function olayOutlets(e) {
   }).join(" ") + "</p></section>";
 }
 
+/* Active outlets that usually cover this event's topic but are not among its outlets. */
+function olaySilence(e) {
+  if (v3isIlanEvent(e)) return "";
+  var r = silentOutlets(orEvents(), e, ACT5);
+  if (!r.length) return "";
+  return '<section class="sec v7-silence"><h2>Kimler vermedi</h2><p class="v7-outlets">' + r.map(function (x) {
+    return '<a class="lnk" href="#/kurum?s=' + x.s + '"><i class="v7-ld ' + bloc(x.s) + '"></i>' + esc(srcName(x.s)) + "</a> (" + orPc(x.share) + ")";
+  }).join(", ") + '</p><p class="xsmall">Aynı konudaki ' + orN(r[0].n) + " olayın en az yarısını veren kurumlar; parantezde o olaylardaki payı. " +
+    "Kurum bu olayı, olaya bağlayamadığımız bir başlıkla ya da okumadığımız kaynaklarda vermiş olabilir.</p></section>";
+}
+
 function pgOlay7(q) {
   var e = EV[q.e];
   if (!e) return '<div class="wrap page"><div class="phead"><h1>Olay bulunamadı</h1><p class="lede"><a class="lnk" href="#/olaylar">Olay listesine dön</a></p></div></div>';
@@ -170,7 +181,7 @@ function pgOlay7(q) {
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");
   if (v3on("echoChain") && (CM3.clusters(D).byEvent[e.i] || []).length) deep += olayDeep("echo", "Benzer başlıklar", "");
-  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayTiming(e) + deep + olayOutlets(e) + "</div>";
+  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayTiming(e) + deep + olayOutlets(e) + olaySilence(e) + "</div>";
 }
 
 /* Coverage-bar labels: full text, else just the percentage, else none; measured, never clipped. */
