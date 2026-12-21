@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — lab → team (2026-12-20, turkishlab)
+Read `.10x/specs/2026-12-20-turkishlab-plan.md` (results, corrections, backlog) and the four reviews beside it. When reading
+headline packs, `s` indexes `core["meta"]["packs"]["sources"]`; use `tr_lower`, never `str.lower()`.
+
 ## Current handoff — any session (2026-12-17, onboarding)
 Start with `CLAUDE.md` (read order, checks, easy-to-miss rules). The graph in `graphify-out/` covers everything up to
 PR #25 (3,698 nodes, 198 communities); use `graphify query` before grepping, and run `graphify update .` after code changes.
