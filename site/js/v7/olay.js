@@ -112,6 +112,21 @@ function olayAA(e) {
       return '<p class="rv-line"><b>' + esc(srcName(a.s)) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
       '<p class="xsmall">' + (ch.length > 8 ? "Ve " + (ch.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler AA'nın başlığında yok. Aynı başlık kopyalama demek değildir; kurum AA'dan önce de yayımlamış olabilir.</p>" : "") + "</section>";
 }
+/* "Kelime seçimi": words only one bloc's outlets used in the story, and the wording marks on each outlet's first headline (see headTags). */
+var TAG_TR = { "death:agentless": "fail belirsiz", "death:agent_named": "fail belli", "death:sacred": "anma dili", evidential: "duyuma dayalı",
+  "quote:own": "kendi tırnağı", "quote:reported": "aktarılan tırnak", attributed: "kaynak belirtilmiş" };
+function olayWording(e) {
+  var first = {}, firsts = [];
+  e.a.forEach(function (i) { var a = ART[i]; if (a && !first[a.s] && !isKurmanji(a.t)) { first[a.s] = 1; firsts.push(a); } });
+  var sw = sideWords(firsts.map(function (a) { return { b: bloc(a.s), toks: htoks(a.t).filter(function (t) { return t.content; }) }; }), 6);
+  var marked = firsts.map(function (a) { return { a: a, tags: headTags(a.t).filter(function (t) { return TAG_TR[t]; }) }; }).filter(function (x) { return x.tags.length; });
+  if (!(sw && (sw.left.length || sw.right.length)) && !marked.length) return "";
+  var ws = function (side, label) { return sw && sw[side].length ? "<p><b>" + label + "</b> kurumların yalnızca kendi başlıklarında geçen: " + sw[side].map(esc).join(", ") + ".</p>" : ""; };
+  return '<section class="sec v7-wording"><h2>Kelime seçimi</h2>' + ws("left", "Sol") + ws("right", "Sağ") +
+    (marked.length ? '<h4 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h4>' + marked.slice(0, 12).map(function (x) {
+      return '<p class="rv-line"><b>' + esc(srcName(x.a.s)) + "</b>: " + esc(x.a.t) + " " + x.tags.map(function (t) { return '<span class="v7-wtag">' + TAG_TR[t] + "</span>"; }).join(" ") + "</p>"; }).join("") : "") +
+    '<p class="xsmall">Kelimeler her kurumun bu olaydaki ilk başlığından alınır; bir kelimenin geçmesi niyet göstermez. İşaretler: “fail belirsiz” ölümde kimin yaptığı yazılmamış, “fail belli” yazılmış; “anma dili” şehit, vefat gibi sözler; “duyuma dayalı” iddia, “göre” gibi aktarım kalıpları; “kendi tırnağı” kaynağı belirtilmeden tırnağa alınan söz; “aktarılan tırnak” konuşana verilen söz; “kaynak belirtilmiş” başlıkta bir konuşan ya da kaynak var.</p></section>';
+}
 /* Each outlet's first headline with a real publication time, oldest first; .untimed: outlets with only batch times. */
 var BATCH5 = null, BATCH5_N = -1;  /* rebuilt when more months of headlines have loaded */
 function timedFirsts(e) {
@@ -170,7 +185,7 @@ function pgOlay7(q) {
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");
   if (v3on("echoChain") && (CM3.clusters(D).byEvent[e.i] || []).length) deep += olayDeep("echo", "Benzer başlıklar", "");
-  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayTiming(e) + deep + olayOutlets(e) + "</div>";
+  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayWording(e) + olayTiming(e) + deep + olayOutlets(e) + "</div>";
 }
 
 /* Coverage-bar labels: full text, else just the percentage, else none; measured, never clipped. */
