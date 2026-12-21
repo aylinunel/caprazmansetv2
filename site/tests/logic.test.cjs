@@ -584,3 +584,109 @@ test("narrQualityLine", () => {
     "Bu kodlama, elle kodlanmış 61 olayda insan kodlamasıyla karşılaştırıldı: sorumlu tutmada %82, çerçevede %60 uyum.");
   assert.ok(L.narrQualityLine({ ...nq, codebook_approved: false }).endsWith(" Kategori listesi henüz onaylanmadı."));
 });
+test("respectCounts: Turkish casing, apostrophes, two words between title and name, no partial name", () => {
+  const c = L.respectCounts([
+    { s: "a", t: "Cumhurbaşkanı Recep Tayyip Erdoğan konuştu" },
+    { s: "a", t: "Erdoğan’dan açıklama" },
+    { s: "a", t: "İBB Başkanı Ekrem İmamoğlu" },
+    { s: "b", t: "Başkan Erdoğan" },
+    { s: "b", t: "Serdoğan maçı" },
+  ]);
+  assert.deepEqual(c.a.erdogan, [1, 2]);
+  assert.deepEqual(c.a.imamoglu, [1, 1]);
+  assert.deepEqual(c.b, { erdogan: [1, 1] });
+});
+test("batchMinutes flags an outlet's publishing slot, not ordinary minutes", () => {
+  const arts = [];
+  for (let i = 0; i < 30; i++) arts.push({ s: "x", d: "2026-10-0" + (1 + (i % 9)) + "T07:00" });
+  for (let i = 0; i < 30; i++) arts.push({ s: "x", d: "2026-10-01T1" + (i % 10) + ":" + String(10 + i).padStart(2, "0") });
+  for (let i = 0; i < 19; i++) arts.push({ s: "y", d: "2026-10-01T07:00" });
+  assert.deepEqual(L.batchMinutes(arts), { x: { "07:00": 1 } });
+});
+test("aaCompare: same text ignores case and punctuation; each outlet's first headline only", () => {
+  const r = L.aaCompare([
+    { s: "aa", t: "Deprem: 5 ölü", d: "2026-10-01T10:00" },
+    { s: "b", t: "DEPREM 5 ÖLÜ!", d: "2026-10-01T10:05" },
+    { s: "c", t: "Deprem felaketi: 5 kişi öldü", d: "2026-10-01T10:06" },
+    { s: "c", t: "Deprem: 5 ölü", d: "2026-10-01T12:00" },
+  ]);
+  assert.deepEqual(r.same.map((a) => a.s), ["b"]);
+  assert.deepEqual(r.changed.map((a) => a.s), ["c"]);
+  assert.equal(L.aaCompare([{ s: "b", t: "x", d: "2026-10-01T10:00" }]), null);
+});
+test("silentOutlets: usual topic outlets that are absent, needs 20+ topic events, notice-free input assumed", () => {
+  const ev = (i, s, tp = ["siyaset"]) => ({ i, tp, s });
+  const evs = [];
+  for (let i = 0; i < 20; i++) evs.push(ev("e" + i, i < 14 ? ["a", "b"] : ["a"]));  // b covers 14/20 = 0.7
+  const target = ev("t", ["a"]);
+  evs.push(target);
+  assert.deepEqual(L.silentOutlets(evs, target, ["a", "b", "c"]).map((x) => [x.s, x.share]), [["b", 0.7]]);
+  assert.deepEqual(L.silentOutlets(evs.slice(0, 10).concat(target), target, ["a", "b"]), []);  // too few topic events
+  assert.deepEqual(L.silentOutlets(evs, ev("t2", ["a"], ["spor"]), ["a", "b"]), []);
+});
+test("aaCompare: AA's other-language headlines are skipped; only foreign AA headlines -> null", () => {
+  const ku = { s: "aa", t: "Li Stenbolê 3 kes hatin girtin û ji bo lêpirsînê", d: "2026-10-01T08:00" };
+  const bs = { s: "aa", t: "Christiane Amanpour napušta CNN nakon 40 godina", d: "2026-10-01T08:30" };
+  const en = { s: "aa", t: "Japanese novelist dies at 74 after illness", d: "2026-10-01T08:40" };
+  const tr = { s: "aa", t: "İstanbul'da 3 kişi gözaltına alındı", d: "2026-10-01T09:00" };
+  const b = { s: "b", t: "İstanbul'da 3 kişi gözaltına alındı", d: "2026-10-01T10:00" };
+  const r = L.aaCompare([ku, bs, en, tr, b]);
+  assert.equal(r.aa, tr);
+  assert.deepEqual(r.same, [b]);
+  assert.equal(L.aaCompare([ku, bs, en, b]), null);
+});
+test("ownerSameText: same-owner and other-owner pairs, identical text after folding", () => {
+  const arts = { 1: { s: "x", t: "Deprem: 5 ölü" }, 2: { s: "y", t: "DEPREM 5 ÖLÜ!" }, 3: { s: "z", t: "Başka başlık" } };
+  const grp = (o) => ({ x: "G", y: "G", z: "H" }[o] || "");
+  const r = L.ownerSameText([{ s: ["x", "y", "z"], a: [1, 2, 3] }, { s: ["x", "z"], a: [1, 3] }], arts, "x", grp);
+  assert.deepEqual(r, { same: { k: 1, n: 1 }, diff: { k: 0, n: 2 } });
+  assert.deepEqual(L.ownerSameText([{ s: ["x"], a: [1] }], arts, "q", grp).same, { k: 0, n: 0 });
+});
+test("headTags: agentless vs agent-named death, Turkish casing, evidential", () => {
+  assert.ok(L.headTags("İşçi hayatını kaybetti").includes("death:agentless"));
+  assert.ok(L.headTags("Kadın EŞİ tarafından ÖLDÜRÜLDÜ").includes("death:agent_named"));
+  assert.ok(L.headTags("Bakan: Şehit sayısı arttı").includes("death:sacred"));
+  assert.ok(!L.headTags("Öldüren ölümcül kaza").includes("death:agentless"));
+  assert.ok(L.headTags("Maden ocağında iddia edilen kaza").includes("evidential"));
+  assert.ok(L.headTags("Hırsız yakalanmış").includes("evidential"));
+  assert.ok(!L.headTags("Yakalanmış hırsız tutuklandı").includes("evidential"));
+});
+test("headTags: ’ apostrophe, scare quote own vs reported", () => {
+  assert.deepEqual(L.quoteKinds("Erzincan’da 22 kat ‘daha ballı’ ihale"), ["own"]);
+  assert.deepEqual(L.quoteKinds("Balıkçılar ‘vira bismillah’ dedi"), ["reported"]);
+  assert.deepEqual(L.quoteKinds("Bakan: ‘Derhal uzaklaşın’"), ["reported"]);
+  assert.deepEqual(L.quoteKinds("Erzincan'da 22 kat 'daha ballı' ihale"), ["own"]);
+  const t = L.headTags("Balıkçılar 'vira bismillah' dedi");
+  assert.ok(t.includes("quote:reported") && !t.includes("quote:own") && t.includes("attributed"));
+  assert.ok(!L.headTags("Erzincan'da 'daha ballı' ihale").includes("attributed"));
+});
+test("headTags: grief victim x register, attributed sources", () => {
+  const g = L.headTags("Şantiyede işçi hayatını kaybetti");
+  assert.ok(g.includes("grief:worker:agentless"));
+  assert.ok(L.headTags("İş kazasında işçi öldü").includes("grief:worker:accident"));
+  assert.ok(!L.headTags("Şantiyede işçiler toplandı").some((x) => x.startsWith("grief:")));
+  assert.ok(L.headTags("Bakanlığa göre rakamlar düştü").includes("attributed"));
+  assert.ok(L.headTags("Kurum açıkladı").includes("attributed"));
+  assert.ok(!L.headTags("Rakamlar düştü").includes("attributed"));
+});
+test("isKurmanji: tells Kurmanji from Turkish", () => {
+  assert.ok(L.isKurmanji("Tevî barana zêde li Gola Wanê zexta hişkesaliyê berdewam e"));
+  assert.ok(!L.isKurmanji("Van Gölü'nde kuraklık sürüyor"));
+});
+test("grammarCounts: agentless counted among death headlines only, Kurmanji left out", () => {
+  const c = L.grammarCounts([{ s: "a", t: "İşçi hayatını kaybetti" }, { s: "a", t: "Kadın öldürüldü" }, { s: "a", t: "Hava güzel" },
+    { s: "a", t: "Tevî barana zêde li Gola Wanê zexta hişkesaliyê berdewam e" }]);
+  assert.deepEqual(c.a.agentless, [1, 2]); assert.deepEqual(c.a.evidential, [0, 3]);
+});
+test("sideWords: words only one bloc used, needs both blocs, capped", () => {
+  const tk = (...w) => w.map((x) => ({ stem: x, core: x }));
+  const rows = [{ b: "left", toks: tk("kaza", "ortak") }, { b: "left", toks: tk("kaza", "ortak") }, { b: "right", toks: tk("ortak", "saldırı") }];
+  assert.deepEqual(L.sideWords(rows, 6), { left: ["kaza"], right: ["saldırı"] });
+  assert.equal(L.sideWords(rows.slice(0, 2), 6), null);
+  assert.equal(L.sideWords(rows.concat([{ b: "right", toks: tk("a1", "a2", "a3", "a4", "a5", "a6", "a7") }]), 3).right.length, 3);
+});
+test("attributed: a speaker colon counts, a section label does not", () => {
+  assert.ok(L.headTags("Bakan Kurum: Konutlar teslim edilecek").includes("attributed"));
+  assert.ok(!L.headTags("SON DAKİKA: Deprem oldu").includes("attributed"));
+  assert.ok(!L.headTags("Günlük burç yorumları: 3 Aralık").includes("attributed"));
+});

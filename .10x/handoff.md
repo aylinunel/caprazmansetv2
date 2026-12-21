@@ -5,6 +5,17 @@
 commit it). If you change the vectorizer or `cluster_threshold`, `test_simbench` fails until you download TuPC and rerun.
 Next candidates from the dataset review: own answer key, PII privacy fixtures.
 
+## Current handoff — lab → owner / coders (2026-12-21, turkishlab ideas)
+Everything is on `claude/wording-site` (based on `claude/turkishlab`). Every lab measure is closed in
+`validation/reference/turkishlab-gates.json` until two coders hand-check it (`python -m validation.turkishlab.handcheck sample`).
+The parliament and Kurdish runs need downloads that are not committed: ParlaMint-TR 4.1 (`--parl-dir`) and the OPUS
+Bianet map source; the built map is committed at `validation/turkishlab/data/ku_tr_map.json` (CC BY-SA 4.0).
+AA's feed mixes in its other-language services: compare against AA's Turkish headlines only (`foreignHead` in logic.js).
+
+## Current handoff — lab → team (2026-12-20, turkishlab)
+Read `.10x/specs/2026-12-20-turkishlab-plan.md` (results, corrections, backlog) and the four reviews beside it. When reading
+headline packs, `s` indexes `core["meta"]["packs"]["sources"]`; use `tr_lower`, never `str.lower()`.
+
 ## Current handoff — any session (2026-12-17, onboarding)
 Start with `CLAUDE.md` (read order, checks, easy-to-miss rules). The graph in `graphify-out/` covers everything up to
 PR #25 (3,698 nodes, 198 communities); use `graphify query` before grepping, and run `graphify update .` after code changes.

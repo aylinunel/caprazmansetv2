@@ -6,6 +6,16 @@ Phase: **Built on `claude/simbench`; awaiting owner merge**
 - [x] `validation/simbench/`, tests in the `lab` job, `validation/reference/simbench.json` from the real data
 - Result: test F1 0.826 at the current 0.33; the train-tuned 0.37 gives 0.822, 95% CI of the gap [−0.023, +0.015]. Threshold unchanged.
 
+## turkishlab (2026-12-20)
+Phase: **Lab v1 built on `claude/turkishlab`; four outside reviews in `.10x/reviews/2026-12-20-turkishlab/`**
+- [x] Eight within-event measures, tests, `validation/reference/turkishlab.json` (plan `.10x/specs/2026-12-20-turkishlab-plan.md`)
+- [x] Fixed: pack `s` indexes `meta.packs.sources`, not `FD` (earlier per-outlet figures were misattributed)
+- [x] On the site (`claude/wording-site`): Kurum titles chart, Olay AA comparison, batch times out of "who was first"
+- [x] Remaining ideas (2026-12-21, same branch): silence and owners, wording panel and Kurum grammar, exports,
+  axislab (gate fail: held-out Spearman 0.497), hand-check gate (0 / 11 open), hostility classifier (not validated,
+  AUC 0.687), phrase spread, parliament phrases (ParlaMint-TR 4.1), AA Kurdish-Turkish pilot (11 pairs)
+- [ ] Hand-check coding by two coders opens the gates (`validation/turkishlab/handcheck.py`)
+
 ## tech-debt-2026-12 (2026-12-17)
 Phase: **Phase 1 and 2 merged; review fixes merged in PRs #27–#29 (2026-12-18)**
 - [x] Tech-debt pass, system map, guardrails review

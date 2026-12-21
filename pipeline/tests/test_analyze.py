@@ -30,6 +30,16 @@ class AnalyzeTest(unittest.TestCase):
         late = {a["i"]: a for a in [art("a", "L1", "2026-10-01T10:00"), art("b", "R1", "2026-10-03T11:00")]}
         self.assertEqual(lead_lag(late, [{"a": ["a", "b"]}], {"L1": 30, "R1": 70})["blocs"]["left>right"]["coveredShare"], 1.0)
 
+    def test_lead_lag_skips_batch_publication_times(self):
+        # Y stamps 20 headlines at 07:00 every day: its 07:00 headline cannot be the first report.
+        filler = [art(f"y{k}", "Y", f"2026-09-{k + 1:02d}T07:00") for k in range(20)]
+        ev_arts = [art("y", "Y", "2026-10-01T07:00"), art("x", "X", "2026-10-01T09:00"), art("y2", "Y", "2026-10-01T09:30")]
+        arts = {a["i"]: a for a in filler + ev_arts}
+        r = lead_lag(arts, [{"a": ["y", "x", "y2"]}, {"a": ["y"]}], {"X": 30, "Y": 70})
+        self.assertEqual(r["outlets"]["X"]["first"], 1)
+        self.assertEqual(r["outlets"]["Y"]["medLag"], 30)       # its real-time headline counts
+        self.assertEqual(r["outlets"]["Y"]["events"], 1)        # the event with only a batch time is skipped
+
     def test_gap_is_headline_minus_lede_and_skips_missing_ledes(self):
         g = headline_lede_gap([{**art("a", "X", "2026-10-01T10:00", v=40, lv=5), "st": "s1"}, art("b", "X", "2026-10-01T10:00", v=5)], {"a": "lede"})
         self.assertEqual(g["outlets"]["X"], {"n": 1, "mean": 35.0, "hotter": 1.0, "cooler": 0.0})

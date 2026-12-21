@@ -25,6 +25,28 @@ function kuFirst(k) {
   var xs = Object.keys(o).filter(function (s) { return o[s].firstShare != null; }).map(function (s) { return o[s].firstShare; });
   return { v: ll.firstShare, med: median5(xs) };
 }
+/* Titles before power holders' names: this outlet's share per person it names in 20+ headlines, and the outlets' median. */
+var KURESP = null, KURESP_N = -1;  /* rebuilt when more months of headlines have loaded */
+function kuRespect(k) {
+  if (KURESP_N !== D.A.length) { KURESP = respectCounts(D.A); KURESP_N = D.A.length; }
+  var R = KURESP, mine = R[k] || {}, ok = function (s, a) { return R[s][a] && R[s][a][1] >= 20; };
+  return RESPECT_ACTORS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
+    return { name: x[1], n: mine[x[0]][1], v: mine[x[0]][0] / mine[x[0]][1],
+      med: median5(Object.keys(R).filter(function (s) { return ok(s, x[0]); }).map(function (s) { return R[s][x[0]][0] / R[s][x[0]][1]; })) };
+  }).sort(function (a, b) { return b.n - a.n; });
+}
+/* Wording marks (lab measures 1-3, 5): this outlet's share of its headlines with each mark, and the median of outlets with 30+ relevant headlines. */
+var KUGRAM = null, KUGRAM_N = -1;  /* rebuilt when more months of headlines have loaded */
+var KUGRAM_ROWS = [["agentless", "fail belirsiz ölüm"], ["evidential", "duyuma dayalı"], ["own", "kendi tırnağı"], ["reported", "aktarılan tırnak"], ["attributed", "kaynak belirtilmiş"]];
+function kuGrammar(k) {
+  if (KUGRAM_N !== D.A.length) { KUGRAM = grammarCounts(D.A); KUGRAM_N = D.A.length; }
+  var G = KUGRAM, mine = G[k], ok = function (s, f) { return G[s][f][1] >= 30; };
+  if (!mine) return [];
+  return KUGRAM_ROWS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
+    return { f: x[0], name: x[1], n: mine[x[0]][1], hit: mine[x[0]][0], v: mine[x[0]][0] / mine[x[0]][1],
+      med: median5(Object.keys(G).filter(function (s) { return ok(s, x[0]); }).map(function (s) { return G[s][x[0]][0] / G[s][x[0]][1]; })) };
+  });
+}
 function kurumFindings7(s) {
   var evs = orEvents(), mine = evs.filter(function (e) { return e.s.indexOf(s) >= 0; }), L = [], blocks = "";
   if (!mine.length) return "";
@@ -34,6 +56,14 @@ function kurumFindings7(s) {
   var r = bg7Rates()[s];
   if (r && r.cov >= 5) L.push(kuLink("dil", "dil-yz", "YZ incelemesi") + " " + yzBadge() + ": incelenen " + orN(r.cov) + " olayın " + orN(r.hit) +
     bg7loc(r.hit) + " başlığı YZ incelemesinde kanıt olarak alıntılandı (" + orPc(r.rate) + "). Alıntı bir yanlılık hükmü değildir.");
+  var og = CM3.ownerGroups(D).filter(function (g) { return g.members.indexOf(s) >= 0; })[0];
+  if (og) {
+    var gk = {}; CM3.ownerGroups(D).forEach(function (g) { g.members.forEach(function (m) { gk[m] = g.key; }); });
+    var os = ownerSameText(evs, ART, s, function (o) { return gk[o] || ""; });
+    if (os.same.n >= 20 && os.diff.n) L.push("Sahip: " + esc(og.label) + " çatısındaki " + og.members.filter(function (m) { return m !== s; }).map(srcName).map(esc).join(", ") +
+      " ile ortak olaylarda aynı başlık metnini kullanma oranı %" + dec(100 * os.same.k / os.same.n, 1) + " (" + orN(os.same.n) + " kurum-olay çifti); başka sahipli kurumlarla " +
+      "%" + dec(100 * os.diff.k / os.diff.n, 1) + ". Büyük/küçük harf ve noktalama farkı sayılmadı. Bu oran bir nedeni göstermez.");
+  }
   var A = ADV && ADV.agenda, name = srcName(s);
   if (A && A.phi[s]) {
     var nb = A.order.filter(function (x) { return x !== s; }).sort(function (a, b) { return A.phi[s][b] - A.phi[s][a]; }).slice(0, 7);
@@ -49,6 +79,20 @@ function kurumFindings7(s) {
     viz: fig("cdil", "bu kurum ve kendi bloğu · 0–100"),
     read: "Nokta bu kurum" + (dl.bl != null ? ", dikey çizgi kendi bloğunun ortalaması" : "") + ". " + kuLink("dil", "dil-yuklu", "Bütün kurumlarla yüklü dil →"),
     table: vzTable(["", "Ortalama", "Başlık"], [[name, dec(dl.row.mean, 1), orN(dl.row.n)]].concat(dl.bl != null ? [["Kendi bloğu", dec(dl.bl, 1), ""]] : [])) });
+  var rs = kuRespect(s);
+  if (rs.length) blocks += findingBlock({ id: "kurum-unvan",
+    claim: "<b>" + esc(rs[0].name) + "</b> adının geçtiği başlıklarının " + orPcS(rs[0].v, "de") + " adın önünde bir unvan var; kurumların ortancası " + orPc(rs[0].med) + ".",
+    viz: fig("cunvan", "unvanla anma payı · bu kurum ve kurumların ortancası"),
+    read: "Nokta bu kurum, dikey çizgi kurumların ortancası. Unvan, adın hemen önündeki “Cumhurbaşkanı”, “Başkan”, “Genel Başkanı”, “Bakanı” ya da “lideri”dir; “Başkan Erdoğan” da unvanlı sayılır. Yalnızca kişiyi en az 20 başlıkta anan kurumlar karşılaştırılır.",
+    table: vzTable(["Kişi", "Başlık", "Unvanla", "Kurumların ortancası"], rs.map(function (r) { return [r.name, orN(r.n), orPc(r.v), orPc(r.med)]; })),
+    how: "Bütün başlıklar sayılır; aynı olaydaki sol ve sağ kurumların farkı ayrıca ölçüldü (validation/turkishlab, ölçüm 8). Kurumların yazım kılavuzu da bu payı etkiler." });
+  var gr = kuGrammar(s);
+  if (gr.length) blocks += findingBlock({ id: "kurum-dilbilgisi",
+    claim: "Başlıklarda söz kalıpları: " + gr.map(function (r) { return r.name + " " + orPc(r.v) + " (ortanca " + orPc(r.med) + ")"; }).join("; ") + ".",
+    viz: fig("cgram", "başlıkların payı · bu kurum ve kurumların ortancası"),
+    read: "Nokta bu kurum, dikey çizgi kurumların ortancası. “Fail belirsiz ölüm”, “hayatını kaybetti” gibi kimin yaptığını yazmayan ölüm başlıklarının, ölüm geçen bütün başlıklara oranı; diğerleri tüm Türkçe başlıkların payı. “Duyuma dayalı”: iddia, “göre”, bildirildi gibi kalıplar; “kendi tırnağı”: konuşan belirtilmeden tırnağa alınan söz; “aktarılan tırnak”: konuşana ya da söze bağlanan tırnak; “kaynak belirtilmiş”: başlıkta konuşan ya da kaynak var. En az 30 ilgili başlığı olan kurumlar karşılaştırılır.",
+    table: vzTable(["Kalıp", "Başlık", "Bu kurum", "Kurumların ortancası"], gr.map(function (r) { return [r.name, orN(r.n), orPc(r.v), orPc(r.med)]; })),
+    how: "Kalıplar sözlükle işaretlenir (validation/turkishlab); bir kalıp tek başına niyet göstermez, kurumlar arası fark başlık yazım alışkanlığını da yansıtır." });
   var fp = kuFp(s).filter(function (x) { return x.value > 0; }), top = fp.filter(function (x) { return x.n >= 5; })[0];
   if (fp.length) blocks += findingBlock({ id: "kurum-parmak",
     claim: top && top.value >= 1.5 ? "En belirgin farkı <b>" + esc(kuName(top.k)) + "</b> yapısında: bu kurum ona bütün haberlerin ortalamasından " + dec(top.value, 1) + " kat sık başvuruyor." :
