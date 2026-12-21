@@ -17,7 +17,9 @@ sys.path.insert(0, str(REPO / "pipeline"))
 from capraz_pipeline.aix import _bloc, boot_mean_ci, wilson  # noqa: E402
 from capraz_pipeline.store import tr_lower  # noqa: E402
 
+from . import hostility, spread  # noqa: E402
 from . import lexicon as L  # noqa: E402
+from .kumap import matched  # noqa: E402
 
 OUT = REPO / "validation" / "reference" / "turkishlab.json"
 WORD = re.compile(r"(?<![a-zçğıöşüâîû'])[a-zçğıöşüâîû]{3,}")  # 3+ letters; the suffix after an apostrophe is not a word
@@ -153,20 +155,25 @@ def parliament(parl_dir: Path | None, rows, texts) -> dict:
             "outlet_rate": {o: {p: round(use[o][p] / n[o], 5) for p in phrases} for o in sorted(n) if n[o] >= MIN_OUTLET}}
 
 
-def run(core: dict, packs: list[dict], lemmas: dict | None = None, parl_dir: Path | None = None) -> dict:
+def run(core: dict, packs: list[dict], lemmas: dict | None = None, parl_dir: Path | None = None,
+        hate_dir: Path | None = None) -> dict:
     lean = {s["s"]: s.get("lean") for s in core["S"]}
     src = core["meta"]["packs"]["sources"]  # a pack's s indexes this list (build.py), not core["FD"]
-    rows, texts, where, kurdish = [], [], {}, Counter()
+    rows, texts, where, kurdish, aa_ku, aa_tr = [], [], {}, Counter(), [], []
     for p in packs:
-        for i, s, t in zip(p["i"], p["s"], p["t"]):
+        for i, s, t, d in zip(p["i"], p["s"], p["t"], p.get("d") or [None] * len(p["i"])):
             t, o = tr_lower(t).replace("’", "'"), src[s]
             if is_kurmanji(t):
                 kurdish[o] += 1
                 where[i] = ("ku", o)
+                if o == "aa" and d:
+                    aa_ku.append((d, t))
                 continue
             where[i] = len(rows)
             rows.append((_bloc(lean.get(o)) or "unplaced", o, tags(t)))
             texts.append(t)
+            if o == "aa" and d:
+                aa_tr.append((d, t, rows[-1][2]))
     events_idx, ku_in_events, two_lang, wire = [], 0, 0, 0
     for e in core["E"]:
         idx, seen = [], set()
@@ -194,10 +201,13 @@ def run(core: dict, packs: list[dict], lemmas: dict | None = None, parl_dir: Pat
         "2_agency": {f: measure(rows, events, f, outlets=True) for f in pick("death:") + ["evidential"]},
         "3_quotes": {f: measure(rows, events, f, outlets=True) for f in pick("quote:")},
         "4_groups": {f: measure(rows, events, f) for f in pick("group:") + pick("group_threat:")},
+        "4_groups_classifier": hostility.section(hate_dir, core, packs, gap),
         "5_grief": {f: measure(rows, events, f) for f in pick("grief:") if sum(f in r[2] for r in rows) >= 30},
         "6_languages": {"kurmanji_by_outlet": dict(kurdish.most_common()), "kurmanji_in_events": ku_in_events,
                         "events_with_same_outlet_in_both_languages": two_lang},
+        "6_languages_matched": matched(aa_ku, aa_tr),
         "7_parliament": parliament(parl_dir, rows, texts),
+        "16_spread": spread.run(core, packs, lean),
         "8_deference": {a: {"mentions": rates(rows, f"actor:{a}"),
                             "titled_share": measure(rows, events, f"actor_titled:{a}", cond=f"actor:{a}", outlets=True)}
                         for a in L.ACTORS},
@@ -206,7 +216,7 @@ def run(core: dict, packs: list[dict], lemmas: dict | None = None, parl_dir: Pat
                    "Headline length is not controlled in 8; titles are also cut for space, and some outlets' style books "
                    "always or never use them: read 8 with its per-outlet rates.",
                    "Timestamps are often batch slots, so no measure here uses publication order.",
-                   "Kurmanji headlines are counted in 6 and left out of every Turkish measure."],
+                   "Kurmanji headlines are counted in 6 (and matched to Turkish ones in 6_languages_matched) and left out of every Turkish measure."],
     }
 
 
@@ -215,10 +225,11 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="validation.turkishlab")
     ap.add_argument("--data", type=Path, default=REPO / "public" / "data")
     ap.add_argument("--boun-dir", type=Path, help="UD_Turkish-BOUN checkout (CC BY-SA 4.0) for lemmas in measure 1")
+    ap.add_argument("--hate-dir", type=Path, help="TurkishHateMap checkout (<config>/<split>.jsonl) for measure 4's classifier")
     ap.add_argument("--parl-dir", type=Path, help="folder of <party>.txt speech files for measure 7")
     a = ap.parse_args(argv)
     res = run(_load(a.data / "core.bin"), [_load(p) for p in sorted(a.data.glob("a-*.bin"))],
-              lemma_map(a.boun_dir) if a.boun_dir else None, a.parl_dir)
+              lemma_map(a.boun_dir) if a.boun_dir else None, a.parl_dir, a.hate_dir)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(res["corpus"], ensure_ascii=False))
 

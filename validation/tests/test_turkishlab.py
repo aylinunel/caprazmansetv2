@@ -6,6 +6,7 @@ from pathlib import Path
 
 from validation.turkishlab.__main__ import gap, is_kurmanji, lemma_map, logodds, parliament, quote_kinds, run, tags
 from validation.turkishlab.__main__ import tr_lower
+from validation.turkishlab.kumap import build_map, ku_tags, match, matched
 
 T = lambda s: tags(tr_lower(s))  # noqa: E731
 
@@ -73,6 +74,45 @@ class StatsTest(unittest.TestCase):
             texts = ["milli irade vurgusu"] * 300 + ["hukuk devleti çağrısı"] * 300
             res = parliament(Path(d), rows, texts)
             self.assertGreater(res["outlet_rate"]["x"]["a"], res["outlet_rate"]["x"]["b"])
+
+
+filler = lambda p: [p + chr(97 + i // 26) + chr(97 + i % 26) + "x" for i in range(300)]  # noqa: E731  one unique word per line
+
+
+class MatchedLanguagesTest(unittest.TestCase):
+    KMAP = {"walî": "valil", "sêvan": "elmal", "bajar": "şehir", "teqîn": "patla"}  # tiny synthetic map
+
+    def test_build_map_takes_the_top_stem_per_word_at_the_count_floor(self):
+        ku = ["walî bajar", "walî dibêje", "walî hat", "walî çû", "walî ma", "bajar mezin"] + filler("k")
+        tr = ["vali şehir", "vali söyledi", "vali geldi", "vali gitti", "vali kaldı", "şehir büyük"] + filler("t")
+        m = build_map(ku, tr, min_count=5, min_dice=0.3)
+        self.assertEqual(m["walî"], "vali")
+        self.assertNotIn("bajar", m)  # seen twice: under the floor
+
+    def test_match_needs_two_shared_words_jaccard_and_48_hours(self):
+        tr = [("2026-10-01T10:00", "valilik elmalı şehir açıklaması", set()), ("2026-10-09T10:00", "valil elmal şehir", set())]
+        ku = [("2026-10-01T12:00", "walî sêvan bajar")]
+        self.assertEqual(len(match(ku, [("2026-10-01T10:00", "valil elmal şehir", {"death:agentless"})], self.KMAP)), 1)
+        self.assertEqual(match(ku, tr[1:], self.KMAP), [])  # eight days apart
+        self.assertEqual(match([("2026-10-01T12:00", "walî")], [("2026-10-01T10:00", "valil elmal", set())], self.KMAP), [])
+
+    def test_matched_counts_kept_and_dropped_tags_and_writes_no_text(self):
+        ku = [("2026-10-01T12:00", "walî sêvan bajar 3 kes hatin kuştin"), ("2026-10-02T12:00", "walî sêvan bajar 5 kes")]
+        tr = [("2026-10-01T10:00", "valil elmal şehir 3 kişi hayatını kaybetti", {"death:agentless"}),
+              ("2026-10-02T10:00", "valil elmal şehir 5 kişi öldü", {"death:agentless"})]
+        res = matched(ku, tr, self.KMAP)
+        self.assertEqual(res["matched_pairs"], 2)
+        self.assertEqual((res["tags"]["death"]["turkish_n"], res["tags"]["death"]["kept"]), (2, 1))
+        self.assertEqual(res["tags"]["death:agent_named"]["kurmanji_only"], 1)
+        self.assertNotIn("kişi", json.dumps(res, ensure_ascii=False))
+
+    def test_other_language_headlines_are_not_turkish_candidates(self):
+        ku = [("2026-10-01T12:00", "walî sêvan bajar")]
+        self.assertEqual(matched(ku, [("2026-10-01T10:00", "valil elmal šehir je došao", set())], self.KMAP)["matched_pairs"], 0)
+
+    def test_kurmanji_tags(self):
+        self.assertEqual(ku_tags("4 kesan jiyana xwe ji dest da"), {"death", "death:agentless"})
+        self.assertIn("evidential", ku_tags("hat îdiakirin ku trump"))
 
 
 class RunTest(unittest.TestCase):

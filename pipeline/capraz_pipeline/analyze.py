@@ -77,17 +77,30 @@ def outlet_summary(arts: list[dict], events: list[dict]) -> dict[str, dict]:
 
 
 # ------------------------------------------------------------------ new analyses
+def batch_minutes(arts) -> set[tuple[str, str]]:
+    """(outlet, "HH:MM") slots holding at least 1% (and 20) of an outlet's headlines: publishing slots, not real
+    times (Yeni Asya 00:00, Sabah 07:00). Same rule as site/js/v7/logic.js batchMinutes."""
+    arts = list(arts)
+    n = Counter(a["s"] for a in arts)
+    return {k for k, c in Counter((a["s"], a["d"][11:16]) for a in arts).items() if c >= max(20, 0.01 * n[k[0]])}
+
+
 def lead_lag(arts_by_i: dict, events: list[dict], lean: dict) -> dict:
-    """Who reports an event first, how fast others follow, and cross-bloc pickup."""
+    """Who reports an event first, how fast others follow, and cross-bloc pickup. Batch-stamped headlines are left out."""
     first_n, n_ev, lags = Counter(), Counter(), defaultdict(list)
     pick = defaultdict(lambda: {"n": 0, "covered": 0, "lags": []})
+    batch = batch_minutes(arts_by_i.values())
     for e in events:
         t0: dict[str, int] = {}
         for i in e["a"]:
             a = arts_by_i[i]
+            if (a["s"], a["d"][11:16]) in batch:
+                continue
             t = minutes(a["d"])
             if a["s"] not in t0 or t < t0[a["s"]]:
                 t0[a["s"]] = t
+        if not t0:
+            continue
         start = min(t0.values())
         leader = min(t0, key=lambda s: (t0[s], s))
         first_n[leader] += 1

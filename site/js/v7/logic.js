@@ -718,8 +718,181 @@ function narrQualityLine(nq) {
     (nq.codebook_approved === false ? " Kategori listesi henüz onaylanmadı." : "");
 }
 
+/* Titles before a power holder's name (validation/turkishlab/lexicon.py TITLE and ACTORS; up to two words between,
+   for "Cumhurbaşkanı Recep Tayyip Erdoğan"). arts: [{s, t}] -> {outlet: {actor: [titled, named]}}. */
+var RESPECT_ACTORS = [["erdogan", "Erdoğan", "erdoğan"], ["bahceli", "Bahçeli", "bahçeli"], ["imamoglu", "İmamoğlu", "imamoğlu"],
+  ["ozel", "Özgür Özel", "özgür özel"], ["yavas", "Mansur Yavaş", "mansur yavaş"]];
+function respectCounts(arts) {
+  var title = "(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\\S+ ){0,2}";
+  var R = RESPECT_ACTORS.map(function (x) { return [x[0], new RegExp("(?<![a-zçğıöşüâîû])" + x[2]), new RegExp(title + x[2])]; }), out = {};
+  arts.forEach(function (a) {
+    var t = String(a.t).toLocaleLowerCase("tr").replace(/’/g, "'");
+    R.forEach(function (r) {
+      if (!r[1].test(t)) return;
+      var o = out[a.s] = out[a.s] || {}, c = o[r[0]] = o[r[0]] || [0, 0];
+      c[1]++; if (r[2].test(t)) c[0]++;
+    });
+  });
+  return out;
+}
+/* Batch publication times: an outlet's minute of the day that holds at least 1% of its headlines (and 20) is a
+   publishing slot, not a real time (Yeni Asya 00:00, Sabah 07:00). arts: [{s, d}] -> {outlet: {"HH:MM": 1}}. */
+function batchMinutes(arts) {
+  var by = {}, n = {}, out = {};
+  arts.forEach(function (a) { var m = a.d.slice(11, 16), c = by[a.s] = by[a.s] || {}; c[m] = (c[m] || 0) + 1; n[a.s] = (n[a.s] || 0) + 1; });
+  Object.keys(by).forEach(function (s) {
+    Object.keys(by[s]).forEach(function (m) { if (by[s][m] >= Math.max(20, 0.01 * n[s])) (out[s] = out[s] || {})[m] = 1; });
+  });
+  return out;
+}
+/* One event's headlines against AA's: AA's first headline, outlets whose first headline is the same text, and the rest. */
+function foldHead(t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+/* AA's feed also carries its Kurdish, Bosnian, Albanian, Russian and English services; those are not compared. */
+function aaCompare(arts) {
+  var first = {}, norm = foldHead;
+  arts.slice().sort(function (x, y) { return x.d < y.d ? -1 : x.d > y.d ? 1 : 0; }).forEach(function (a) {
+    if (!first[a.s] && !(a.s === "aa" && foreignHead(a.t))) first[a.s] = a;
+  });
+  var aa = first.aa;
+  if (!aa) return null;
+  var others = Object.keys(first).filter(function (s) { return s !== "aa"; }).map(function (s) { return first[s]; });
+  return { aa: aa, same: others.filter(function (a) { return norm(a.t) === norm(aa.t); }), changed: others.filter(function (a) { return norm(a.t) !== norm(aa.t); }) };
+}
+
+/* Active outlets that did not cover `ev` although they usually cover its main topic (ev.tp[0]). Expected share =
+   the outlet's share of the other events on that topic it covered; needs 20+ such events. events: [{i, tp, s}]. */
+function silentOutlets(events, ev, active) {
+  var t = (ev.tp || [])[0], n = 0, got = {}, out = [];
+  if (!t) return out;
+  events.forEach(function (e) {
+    if (e.i === ev.i || (e.tp || [])[0] !== t) return;
+    n++;
+    e.s.forEach(function (o) { got[o] = (got[o] || 0) + 1; });
+  });
+  if (n < 20) return out;
+  active.forEach(function (o) { if (ev.s.indexOf(o) < 0 && (got[o] || 0) / n >= 0.5) out.push({ s: o, share: got[o] / n, n: n }); });
+  return out.sort(function (a, b) { return b.share - a.share; }).slice(0, 8);
+}
+/* Outlet s against the other outlets on events they share: share of (event, other outlet) pairs where both ran identical
+   headline text (case and punctuation folded). Split by same owner group vs other owners. groupOf(outlet) -> group or "".
+   arts: id -> {s, t}. -> {same: {k, n}, diff: {k, n}}. */
+function ownerSameText(events, arts, s, groupOf) {
+  var norm = foldHead;
+  var g = groupOf(s), r = { same: { k: 0, n: 0 }, diff: { k: 0, n: 0 } };
+  if (!g) return r;
+  events.forEach(function (e) {
+    if (e.s.indexOf(s) < 0) return;
+    var by = {};
+    e.a.forEach(function (i) { var a = arts[i]; if (a) (by[a.s] = by[a.s] || {})[norm(a.t)] = 1; });
+    if (!by[s]) return;
+    Object.keys(by).forEach(function (o) {
+      if (o === s) return;
+      var c = groupOf(o) === g ? r.same : r.diff;
+      c.n++;
+      if (Object.keys(by[o]).some(function (h) { return by[s][h]; })) c.k++;
+    });
+  });
+  return r;
+}
+
+/* Wording lab on the page (validation/turkishlab/lexicon.py + __main__.py are the source; keep the patterns in step).
+   Python \b and \w know Turkish letters, JavaScript's do not, so tre() swaps them for letter classes. Text is
+   toLocaleLowerCase("tr") with ’ turned into '. */
+var TRL = "a-z0-9_çğıöşüâîû";
+function tre(src, pre) {
+  return new RegExp((pre || "") + src.replace(/\\b/g, function (m, i) { return /[\wçğıöşüâîû)]/.test(src[i - 1] || "") ? "(?![" + TRL + "])" : "(?<![" + TRL + "])"; })
+    .replace(/\\w/g, "[" + TRL + "]"));
+}
+var LAB = (function () {
+  var R = String.raw, map = function (o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = tre(o[k]); }); return r; };
+  return {
+    death: map({ agentless: R`hayatını kaybett|yaşamını yitirdi|can verdi|\böldü\b|ölü bulundu|cansız bedeni`,
+      agent_named: R`öldürüldü|katledildi|\bvuruldu|bıçaklandı|boğazlandı|kurşunlandı|\böldürdü|katletti`,
+      sacred: R`\bşehit|hakkın rahmetine|vefat|ebediyete|son yolculuğ` }),
+    evidential: tre(R`iddia|öne sürül|ileri sürül|öğrenildi|bildirildi|belirtildi|\bgöre\b|\w+(?:mış|miş|muş|müş)\s*$`),
+    victim: map({ worker: R`\bişçi|iş yerinde|maden|inşaatta|şantiyede`,
+      woman: R`\bkadın|\beşini|\bkarısını|\bnişanlısını|\bsevgilisini|eski eşini`,
+      migrant: R`göçmen|sığınmacı|mülteci|\bsuriyeli|\bafgan`,
+      child: R`\bçocuk|\bbebek|\bminik|\bkız çocuğu|\böğrenci`,
+      soldier_police: R`\basker|\bpolis|mehmetçik|uzman çavuş|astsubay|jandarma` }),
+    frame: map({ excuse: R`cinnet|kıskançlık|aile faciası|tartıştığı|namus|ağır tahrik|sinir krizi`,
+      harm_named: R`iş cinayeti|kadın cinayeti|katledildi|vahşet|cinayet`,
+      accident: R`iş kazası|\bkaza|talihsiz|feci şekilde` }),
+    quoted: tre(R`(?:^|[\s(,])['‘"“]([^'‘’"“”]{1,40})['’"”](?=[\s).,;!?]|$)`, ""),
+    speech: tre(R`\b(?:dedi|diyerek|diye|dedi ki|iddia|sözleri|çağrısı|tepkisi|açıklaması|mesajı|vurgusu|yanıtı|cevabı|sorusu|uyarısı)`),
+    gore: tre(R`\bgöre\b`),
+    speechStart: tre(R`\b(?:dedi|diyerek|diye|dedi ki|iddia|sözleri|çağrısı|tepkisi|açıklaması|mesajı|vurgusu|yanıtı|cevabı|sorusu|uyarısı)`, "^"),
+    kurmanji: tre(R`(?=.*[êîû])(?=.*\b(?:û|ji|di|ku|bi|li|ên|yên|hat|dike|dibe|ya|yê)\b)`, "^")
+  };
+})();
+function labText(t) { return String(t == null ? "" : t).toLocaleLowerCase("tr").replace(/’/g, "'"); }
+function isKurmanji(t) { return LAB.kurmanji.test(labText(t)); }
+/* shortcut: letters outside the Turkish alphabet or common English words; misses other-language text written in Turkish letters. */
+var EN_WORDS = tre(String.raw`\b(?:and|with|of|for|after)\b`);
+function foreignHead(t) { var s = labText(t); return isKurmanji(t) || /[^\s\d\p{P}\p{S}a-zçğıöşüâîû]/u.test(s) || EN_WORDS.test(s); }
+/* 'reported' when a speaker colon comes before the span or a speech word right after it; else the outlet's own voice. */
+function quoteKinds(t) {
+  t = labText(t);
+  var re = new RegExp(LAB.quoted.source, "g"), out = [], m;
+  while ((m = re.exec(t))) {
+    var rest = t.slice(m.index + m[0].length).replace(/^[ '’"”]+/, "");
+    out.push(t.slice(0, m.index + 1).indexOf(":") >= 0 || LAB.speechStart.test(rest) ? "reported" : "own");
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return out;
+}
+/* A colon with at most four words before it, not a section label ("son dakika:", "günlük burç yorumları:", "maç sonucu:"). */
+function speakerColon(s) {
+  var m = /:\s/.exec(s);
+  return !!m && s.slice(0, m.index).split(/\s+/).length <= 4 && !/son daki|haber|burç|maç sonucu|canlı|flaş|video|foto|galeri|soruşturma/.test(s.slice(0, m.index));
+}
+/* Features of one headline: death:agentless|agent_named|sacred, evidential, quote:own|reported,
+   grief:<victim>:<register>, attributed (the claim names a source: a speaker colon, "göre", "açıkladı" or a speech word). */
+function headTags(t) {
+  var s = labText(t), out = [];
+  Object.keys(LAB.death).forEach(function (k) { if (LAB.death[k].test(s)) out.push("death:" + k); });
+  if (LAB.evidential.test(s)) out.push("evidential");
+  quoteKinds(s).forEach(function (k) { if (out.indexOf("quote:" + k) < 0) out.push("quote:" + k); });
+  var deaths = out.filter(function (o) { return o.indexOf("death:") === 0; });
+  if (deaths.length) {
+    var regs = Object.keys(LAB.frame).filter(function (k) { return LAB.frame[k].test(s); }).concat(deaths.map(function (o) { return o.slice(6); }));
+    Object.keys(LAB.victim).forEach(function (v) { if (LAB.victim[v].test(s)) regs.forEach(function (g) { out.push("grief:" + v + ":" + g); }); });
+  }
+  if (speakerColon(s) || LAB.gore.test(s) || /açıkladı/.test(s) || LAB.speech.test(s)) out.push("attributed");
+  return out;
+}
+/* Per outlet, [hits, total] for each Kurum grammar row (Turkish headlines only). Agentless is counted among death headlines. */
+function grammarCounts(arts) {
+  var out = {};
+  arts.forEach(function (a) {
+    if (isKurmanji(a.t)) return;
+    var tg = headTags(a.t), o = out[a.s] = out[a.s] || { agentless: [0, 0], evidential: [0, 0], own: [0, 0], reported: [0, 0], attributed: [0, 0] };
+    var has = function (x) { return tg.indexOf(x) >= 0; }, add = function (k, hit) { o[k][1]++; if (hit) o[k][0]++; };
+    if (tg.some(function (x) { return x.indexOf("death:") === 0; })) add("agentless", has("death:agentless"));
+    add("evidential", has("evidential")); add("own", has("quote:own")); add("reported", has("quote:reported")); add("attributed", has("attributed"));
+  });
+  return out;
+}
+/* Content words only one side's outlets used in a story. rows: one per outlet, {b: "left"|"right"|..., toks: [{stem, core}]}.
+   Needs both blocs; at most `max` words per side, most outlets first. */
+function sideWords(rows, max) {
+  var cnt = { left: {}, right: {} }, form = {}, n = { left: 0, right: 0 };
+  rows.forEach(function (r) {
+    if (!cnt[r.b]) return;
+    n[r.b]++;
+    var seen = {};
+    r.toks.forEach(function (t) { if (seen[t.stem]) return; seen[t.stem] = 1; cnt[r.b][t.stem] = (cnt[r.b][t.stem] || 0) + 1; if (!form[t.stem]) form[t.stem] = t.core; });
+  });
+  if (!n.left || !n.right) return null;
+  var pick = function (a, b) {
+    return Object.keys(cnt[a]).filter(function (k) { return !cnt[b][k]; })
+      .sort(function (x, y) { return cnt[a][y] - cnt[a][x] || form[y].length - form[x].length || (form[x] < form[y] ? -1 : 1); })
+      .slice(0, max || 6).map(function (k) { return form[k]; });
+  };
+  return { left: pick("left", "right"), right: pick("right", "left") };
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, whatDiffers: whatDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

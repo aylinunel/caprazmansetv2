@@ -9,7 +9,7 @@ Offline tooling for testing BiasGuard. Nothing here is imported by `pipeline/`, 
 | `reference_adapter/` | The integration guide's mock demo, kept for comparison only. |
 | `feedback/` | Imports the site's review export into labels; per-card statistics and the gate. |
 | `learning/` | The learning loop: snapshots, error analysis, replay set, promotion gate, insights. See `docs/validation/ITERATIONS.md`. |
-| `turkishlab/` | Eight within-event measures of Turkish newsroom wording (agency, quotes, deference, two languages and more): `python -m validation.turkishlab [--boun-dir <UD_Turkish-BOUN>]` writes `reference/turkishlab.json`. Plan: `.10x/specs/2026-12-20-turkishlab-plan.md`. |
+| `turkishlab/` | Eight within-event measures of Turkish newsroom wording (agency, quotes, deference, two languages and more): `python -m validation.turkishlab [--boun-dir <UD_Turkish-BOUN>]` writes `reference/turkishlab.json`. Plan: `.10x/specs/2026-12-20-turkishlab-plan.md`. `python -m validation.turkishlab.handcheck sample|agree|pairs|bt|gate`: hand-check sheets, paired labelling and the publication gate (`reference/turkishlab-gates.json`); plan: `.10x/specs/2026-12-21-gate-plan.md`. |
 | `reference/` | Labels, gates, card status, snapshots, replay cases, version decisions. |
 | `tests/` | `python -m unittest discover -s validation/tests -t . -v` |
 

@@ -39,7 +39,7 @@ THREAT = r"istila|\bakın|kaçak|sızma|sızdı|tehdit|işgal|provokatör|sapkı
 
 # 8. Deference: whether an outlet puts a title ("Cumhurbaşkanı", "Genel Başkanı", "İBB Başkanı") right before a power
 # holder's name. A former title ("eski İBB Başkanı") counts as a title.
-TITLE = r"(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\w+ )?"
+TITLE = r"(?:cumhurbaşkanı(?:mız)?|başkanı|başkan|lideri|bakanı) (?:\S+ ){0,2}"
 ACTORS = {
     "erdogan": r"erdoğan",
     "ozel": r"özgür özel",
@@ -54,3 +54,14 @@ KURMANJI = r"(?=.*[êîû])(?=.*\b(?:û|ji|di|ku|bi|li|ên|yên|hat|dike|dibe|ya
 # 3. A short quoted span is the outlet's own voice unless a speaker or a speech word marks it as reported.
 QUOTED = r"(?:^|[\s(,])['‘\"“]([^'‘’\"“”]{1,40})['’\"”](?=[\s).,;!?]|$)"
 SPEECH = r"\b(?:dedi|diyerek|diye|dedi ki|iddia|sözleri|çağrısı|tepkisi|açıklaması|mesajı|vurgusu|yanıtı|cevabı|sorusu|uyarısı)"
+
+# 6. The same tags in Kurmanji (v1, small: AA's own Kurdish wording), and words left out of headline matching because
+# they are the tag words themselves (a pair must not match just because both sides say "killed").
+KU_DEATH = {
+    "agentless": r"jiyana xwe ji dest da|canê xwe da|\bmirin\b|\bmir[îi]\b",
+    "agent_named": r"\bkuşt|\bqetil",
+    "sacred": r"şehî?d",
+}
+KU_EVIDENTIAL = r"\bîdia|\biddî|\bli gorî\b|\bhat (?:gotin|ragihandin)"
+KU_TAGWORD = r"kuş|qetil|jiyan|^mir|şehî|^îdi|iddî|ragih|gotin|^hat|^dest|^canê|^xwe$"
+TR_TAGWORD = r"kayb|yitir|öldü|ölü|katled|şehit|vuruld|bıçak|iddia|sürül|öğren|bildir|belirt|göre|hayat|yaşam|^can$"
