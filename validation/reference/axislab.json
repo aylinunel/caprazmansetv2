@@ -1,0 +1,281 @@
+{
+ "method": "ridge on event-centred word shares; leave-one-outlet-out; bootstrap over events",
+ "gate_rule": "held-out Spearman >= 0.8",
+ "gate": "fail",
+ "spearman_held_out": 0.497,
+ "spearman_ci95": [
+  0.306,
+  0.626
+ ],
+ "bootstrap": 200,
+ "events": 5919,
+ "unplaced_outlets_scored": 22,
+ "words": 9506,
+ "alpha": 0.0031622776601683794,
+ "placed": {
+  "ahaber": {
+   "lean": 85,
+   "score": 76.8,
+   "ci95": [
+    70.7,
+    80.6
+   ],
+   "n_events": 1915
+  },
+  "akit": {
+   "lean": 92,
+   "score": 63.8,
+   "ci95": [
+    55.5,
+    67.8
+   ],
+   "n_events": 544
+  },
+  "aydinlik": {
+   "lean": 40,
+   "score": 65.3,
+   "ci95": [
+    60.1,
+    68.8
+   ],
+   "n_events": 1172
+  },
+  "birgun": {
+   "lean": 16,
+   "score": 39.8,
+   "ci95": [
+    33.7,
+    52.2
+   ],
+   "n_events": 969
+  },
+  "cnnturk": {
+   "lean": 56,
+   "score": 71.1,
+   "ci95": [
+    58.3,
+    77.5
+   ],
+   "n_events": 296
+  },
+  "cumhuriyet": {
+   "lean": 30,
+   "score": 54.4,
+   "ci95": [
+    51.2,
+    58.0
+   ],
+   "n_events": 3634
+  },
+  "diken": {
+   "lean": 34,
+   "score": 46.7,
+   "ci95": [
+    39.8,
+    53.5
+   ],
+   "n_events": 1082
+  },
+  "ensonhaber": {
+   "lean": 52,
+   "score": 46.7,
+   "ci95": [
+    33.3,
+    60.6
+   ],
+   "n_events": 118
+  },
+  "haber7": {
+   "lean": 78,
+   "score": 59.9,
+   "ci95": [
+    49.7,
+    69.3
+   ],
+   "n_events": 224
+  },
+  "haberler": {
+   "lean": 50,
+   "score": 58.0,
+   "ci95": [
+    55.2,
+    63.6
+   ],
+   "n_events": 1386
+  },
+  "haberturk": {
+   "lean": 55,
+   "score": 64.1,
+   "ci95": [
+    59.8,
+    69.4
+   ],
+   "n_events": 3098
+  },
+  "hurriyet": {
+   "lean": 62,
+   "score": 58.4,
+   "ci95": [
+    51.9,
+    66.3
+   ],
+   "n_events": 379
+  },
+  "karar": {
+   "lean": 60,
+   "score": 60.5,
+   "ci95": [
+    56.6,
+    62.5
+   ],
+   "n_events": 2401
+  },
+  "milligazete": {
+   "lean": 72,
+   "score": 41.8,
+   "ci95": [
+    30.4,
+    51.4
+   ],
+   "n_events": 1612
+  },
+  "milliyet": {
+   "lean": 58,
+   "score": 63.0,
+   "ci95": [
+    51.4,
+    70.9
+   ],
+   "n_events": 171
+  },
+  "mynet": {
+   "lean": 50,
+   "score": 64.2,
+   "ci95": [
+    54.3,
+    68.0
+   ],
+   "n_events": 1991
+  },
+  "ntv": {
+   "lean": 58,
+   "score": 55.6,
+   "ci95": [
+    51.5,
+    58.5
+   ],
+   "n_events": 2153
+  },
+  "sabah": {
+   "lean": 80,
+   "score": 66.5,
+   "ci95": [
+    62.7,
+    68.6
+   ],
+   "n_events": 3317
+  },
+  "sozcu": {
+   "lean": 42,
+   "score": 63.2,
+   "ci95": [
+    58.5,
+    63.7
+   ],
+   "n_events": 2980
+  },
+  "star": {
+   "lean": 80,
+   "score": 65.4,
+   "ci95": [
+    60.3,
+    67.5
+   ],
+   "n_events": 2262
+  },
+  "t24": {
+   "lean": 38,
+   "score": 51.1,
+   "ci95": [
+    43.3,
+    56.1
+   ],
+   "n_events": 540
+  },
+  "takvim": {
+   "lean": 84,
+   "score": 69.6,
+   "ci95": [
+    64.0,
+    72.6
+   ],
+   "n_events": 1486
+  },
+  "trthaber": {
+   "lean": 70,
+   "score": 53.0,
+   "ci95": [
+    48.8,
+    56.6
+   ],
+   "n_events": 1396
+  },
+  "turkiyegz": {
+   "lean": 76,
+   "score": 64.8,
+   "ci95": [
+    58.5,
+    68.8
+   ],
+   "n_events": 904
+  },
+  "yenisafak": {
+   "lean": 82,
+   "score": 60.9,
+   "ci95": [
+    56.1,
+    65.1
+   ],
+   "n_events": 1065
+  }
+ },
+ "words_toward_high_lean": [
+  "işte",
+  "maç",
+  "başkan",
+  "soruşturmasında",
+  "gelişme",
+  "var",
+  "ile",
+  "canlı",
+  "haber",
+  "operasyon",
+  "kim",
+  "şüpheli",
+  "son",
+  "çıktı",
+  "sonucu"
+ ],
+ "words_toward_low_lean": [
+  "kişi",
+  "akp",
+  "soruşturması",
+  "saat",
+  "kaçta",
+  "gözaltına",
+  "açıklaması",
+  "hakkında",
+  "kaybetti",
+  "alındı",
+  "yanıt",
+  "kararı",
+  "belli",
+  "açıkladı",
+  "duyurdu"
+ ],
+ "limits": [
+  "The score is on the hand-lean scale (0-100) and is learned from it: it can only repeat the hand placements' view, not test it.",
+  "Only outlets with 30+ events shared with both blocs get a score.",
+  "Word choice also follows house style (wire use, SEO formats, length); event centring removes the story mix, not style."
+ ]
+}
