@@ -1,5 +1,14 @@
 # Status
 
+## ux-fixes (2026-12-22)
+Phase: **Built on `claude/upbeat-fermat-nea4bw`; not published, no PR yet**
+- [x] UX audit (`.10x/reviews/2026-12-22-audit-as-ux-eng.md`): critical issues C1–C7 fixed; R1–R9 and N1–N6 open
+- [x] Design-critique quick fixes 1–9 (fix 7 in part: 8 AI concept names have no Turkish name in the data)
+- `bloc()` now returns "none" for the 17 outlets with no placement; they were counted as centre in the browser only
+- [ ] Not done from C5: opening the site with the months that did load (missing article ids would break lookups)
+- [ ] Owner: public contact address or endpoint for error reports; the two forms cannot send until one exists
+- [ ] Owner: the stemmer splits "Belediye" / "Belediyesi" (about 1% of marks); fixing it changes the published method
+
 ## simbench (2026-12-19)
 Phase: **Built on `claude/simbench`; awaiting owner merge**
 - [x] System design, QA, DevOps, guardrails review (`.10x/specs/2026-12-19-simbench-plan.md` §1–§4)
