@@ -112,7 +112,7 @@ var TR = {
   flowEarlier: "Önce görülen",
   flowLater: "Sonra görülen",
   flowCount: "Çift",
-  appealBtn: "İşareti itiraz et",
+  appealBtn: "İşarete itiraz et",
   appealTitle: "Bu işaret yanlış mı?",
   appealScope: "Bu form başlığın doğru olup olmadığını değil, kelimenin işaretlenmesini ilgilendirir.",
   appealNoPromise: "Gönderim bir değişiklik güvencesi vermez.",

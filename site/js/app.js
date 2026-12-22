@@ -3618,7 +3618,7 @@ function navHTML(path, over, tab) {
     '<nav class="pill-nav" aria-label="Ana gezinme"><ul class="xnav-l">' + items + "</ul></nav>" +
     '<div class="navtools">' +
       '<form class="xsearch navq" role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false"><input type="search" name="q" id="navq" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
-      '<a class="xutil xnav-pill' + (g === "/benim" ? " on" : "") + '" href="#/benim">Benim</a>' +
+      '<a class="xutil xnav-pill' + (g === "/benim" ? ' on" aria-current="page' : "") + '" href="#/benim">Benim</a>' +
       '<a class="icobtn navqi" href="#/ara" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>' +
       '<button class="icobtn" id="theme" aria-label="Açık/koyu tema"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7.5 1.6a5.9 5.9 0 1 0 5.9 5.9 4.6 4.6 0 0 1-5.9-5.9Z"/></svg></button>' +
       '<button class="icobtn burger" id="burger" aria-label="Menü" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h11M2 10.5h11"/></svg></button>' +
@@ -3671,13 +3671,16 @@ function compareHeads(a, b) {
   };
   return { shared: shared.slice(0, 5), markA: pick(A, sb, a), markB: pick(B, sa, b) };
 }
+/* The words come from compareHeads, so they are compared with the same tokens: "Belediye" never matches inside "Belediyesi'ne". */
 function markText(t, words) {
-  var out = esc(t);
-  (words || []).forEach(function (w) {
-    var ew = esc(w), i = out.indexOf(ew);
-    if (i >= 0) out = out.slice(0, i) + '<mark class="mw">' + ew + "</mark>" + out.slice(i + ew.length);
-  });
-  return out;
+  var left = (words || []).slice();
+  return String(t || "").split(/(\s+)/).map(function (raw) {
+    var tok = htoks(raw)[0], i = tok ? left.indexOf(tok.core) : -1;
+    if (i < 0) return esc(raw);
+    left.splice(i, 1);
+    var at = raw.indexOf(tok.core);
+    return esc(raw.slice(0, at)) + '<mark class="mw">' + esc(tok.core) + "</mark>" + esc(raw.slice(at + tok.core.length));
+  }).join("");
 }
 function artOf(e, s) {
   var as = e.a.map(function (i) { return ART[i]; }).filter(function (a) { return a && a.s === s; });
@@ -3689,6 +3692,7 @@ function defaultPair(e) {
   return ss.length >= 2 ? [ss[0], ss[ss.length - 1]] : null;
 }
 var SPLITPAIR = {};
+function toneLine(a, b) { return "Yüklü dil puanı: " + srcName(a.s) + " " + a.v + ", " + srcName(b.s) + " " + b.v; }
 function splitCard(e, pair, opt) {
   opt = opt || {};
   pair = pair || SPLITPAIR[e.i] || defaultPair(e);
@@ -3793,7 +3797,7 @@ function pgSource(q) {
     rs.map(function (x) {
       var a = artOf(x.e, k), b = artOf(x.e, x.other);
       return '<a class="v7-fc" href="#/olay?e=' + x.e.i + '"><h3 class="v7-fc-t">' + esc(storyLabel(x.e, 90)) + "</h3>" + splitCard(x.e, [k, x.other], { small: true, link: false }) +
-        '<p class="v7-fc-d">' + "Yüklü dil puanı: " + esc(p.n) + " " + a.v + ", " + esc(srcName(x.other)) + " " + b.v + '</p><p class="v7-fc-n num">' + esc(fmtD(x.e.f)) + " · " + x.e.s.length + " kurum verdi</p></a>";
+        '<p class="v7-fc-d">' + esc(toneLine(a, b)) + '</p><p class="v7-fc-n num">' + esc(fmtD(x.e.f)) + " · " + x.e.s.length + " kurum verdi</p></a>";
     }).join("") + "</div></section>";
   h += kurumFindings7(k);
   h += '<details class="v7-dd" data-lazy="arts" data-k="' + esc(k) + '"><summary>En yüklü başlıkları</summary><div class="v7-lz"></div></details>';
@@ -5423,9 +5427,8 @@ document.addEventListener("click", function (ev) {
 });
 function bg7CardLine(e) {
   var x = bg7ev(e.i); if (!x || x.status !== "review_complete") return "";
-  var fs = bg7Live(x);
-  return '<p class="yz-line">' + bg7AiTag() + " " +
-    (fs.length ? "dikkat çektiği kavramlar (kesin değil): " + fs.map(biasChip).join(", ") : "seçilen kavramların hiçbiri öne çıkmadı") + "</p>";
+  var fs = bg7Live(x); if (!fs.length) return "";
+  return '<p class="yz-line">' + bg7AiTag() + " dikkat çektiği kavramlar (kesin değil): " + fs.map(biasChip).join(", ") + "</p>";
 }
 function bg7Concept(key) {
   var r = bg7Stats()[key]; if (!r) return "";
