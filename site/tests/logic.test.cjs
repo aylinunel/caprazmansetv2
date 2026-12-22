@@ -121,8 +121,10 @@ test("glossTerms wraps first occurrence outside tags only", () => {
   const h = L.glossTerms("Bu bir kör nokta olayı, ikinci kör nokta.");
   assert.equal((h.match(/data-gl="kör nokta"/g) || []).length, 1);
   assert.equal(L.glossTerms('<a title="kör nokta">x</a>'), '<a title="kör nokta">x</a>');
+  assert.equal(L.glossTerms("<button>AI <b>hipotezi</b> kör nokta</button>"), "<button>AI <b>hipotezi</b> kör nokta</button>");
+  assert.equal((L.glossTerms("<a>kör nokta</a> kör nokta").match(/data-gl/g) || []).length, 1);
   assert.equal(L.glossTerms("düz metin"), "düz metin");
-  assert.ok(Object.keys(L.GLOSSARY).length === 7 && L.GLOSSARY["φ"]);
+  assert.ok(Object.keys(L.GLOSSARY).length === 8 && L.GLOSSARY["φ"] && L.GLOSSARY["AI hipotezi"]);
 });
 
 test("outletKisaca: placed, band edges, unplaced, empty nb", () => {

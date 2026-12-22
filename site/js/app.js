@@ -5455,7 +5455,7 @@ function bg7Concept(key) {
 }
 /* ---- 7.0 public views built on the reviews ---- */
 document.addEventListener("click", function (ev) {
-  var r = ev.target.closest && ev.target.closest("[data-bias7]"); if (r) openBias(r.getAttribute("data-bias7"));
+  var r = ev.target.closest && !ev.target.closest(".gl,.gl-pop") && ev.target.closest("[data-bias7]"); if (r) openBias(r.getAttribute("data-bias7"));
 });
 /* Outlet rates: events where this outlet's headline was quoted as AI evidence, over reviewed events it covered. */
 function bg7Rates() {
