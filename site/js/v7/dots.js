@@ -1,6 +1,6 @@
 /* v7 dot matrix: LED-halftone canvases redrawn every frame (no image, no video). Text is drawn small into an offscreen
    "field" (one pixel per dot), read back and turned into rows of quantised dots.
-   dmMake: the page-header band, the section name in ink, drifting quietly behind each .phead.
+   dmMake: the page-header band, the section name in ink, drifting quietly beside the text of each .phead.
    (The homepage hero is the fog split card in fog.js.) */
 var DM_LIVE = [];
 
@@ -12,27 +12,41 @@ function dmColor(v) {
 }
 var DM_FONT = '700 {px}px Inter, "Helvetica Neue", Arial, sans-serif';
 
+/* Right edge of the header's text and controls, in canvas pixels. */
+function dmTextRight(cv) {
+  var w = document.createTreeWalker(cv.parentNode, NodeFilter.SHOW_TEXT), g = document.createRange(), right = 0, n;
+  var see = function (r) { if (r.width) right = Math.max(right, r.right); };
+  while ((n = w.nextNode())) if (n.data.trim()) { g.selectNodeContents(n); [].forEach.call(g.getClientRects(), see); }
+  [].forEach.call(cv.parentNode.querySelectorAll("button,input,select,.chip,svg,img"), function (el) { see(el.getBoundingClientRect()); });
+  return right - cv.getBoundingClientRect().left;
+}
+
 /* Page-header band: one word, right-aligned, drifting and breathing a little. */
 function dmMake(cv, mode, data) {
   var S = { cv: cv, mode: mode, t0: performance.now(), alive: true, vis: true, last: 0 };
-  var LOOP = 20, LEVELS = [0, .26, .52, .78, 1], F = document.createElement("canvas"), fc = F.getContext("2d", { willReadFrequently: true }), ctx = cv.getContext("2d");
+  var LOOP = 20, LEVELS = [0, .26, .52, .78, 1], F = document.createElement("canvas"), fc = F.getContext("2d", { willReadFrequently: true }), ctx = cv.getContext("2d"), word = data.words.map(function (o) { return o.w; }).join(" ");
   S.size = function () {
     var W = cv.clientWidth, H = cv.clientHeight; if (!W || !H) return false;
     var DPR = Math.min(2, devicePixelRatio || 1), step = Math.max(4, W / 200), rowStep = step * 1.5, cols = Math.ceil(W / step), rows = Math.ceil(H / rowStep), seed = new Float32Array(cols * rows);
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); F.width = cols; F.height = rows;
     for (var j = 0; j < rows; j++) for (var i = 0; i < cols; i++) seed[j * cols + i] = .55 * dmHash(i, j) + .45 * dmHash(j * 3.1, 7.7);
     S.g = { W: W, H: H, DPR: DPR, step: step, rowStep: rowStep, cols: cols, rows: rows, R: step * .48, seed: seed };
+    /* the word lives in the free space right of the text: shrink it to fit (3% spare for the drift), hide it below half size */
+    var x0 = dmTextRight(cv) + 24, full = Math.min(H * .45, W * .085);
+    fc.font = DM_FONT.replace("{px}", 100);
+    var fit = (W * .95 - x0) / (fc.measureText(word).width / 100 * 1.03);
+    S.g.x0 = x0; S.g.px = fit < full / 2 ? 0 : Math.min(full, fit);
     S.ink = dmColor("var(--ink)");
     return true;
   };
   S.render = function (tt) {
-    if (!S.g && !S.size()) return;
+    if (!S.g && !S.size() || !S.g.px) return;
     var g = S.g, W = g.W, H = g.H, cols = g.cols, rows = g.rows, t = ((tt % LOOP) + LOOP) % LOOP, a = 2 * Math.PI * t / LOOP, tick = Math.floor(t * 7);
-    var reach = (.012 * Math.sin(a) + .004 * Math.sin(2 * a + 1.3)) * W, sc = 1 + .025 * Math.sin(a + .9), px = Math.min(H * .45, W * .085);
+    var reach = (.012 * Math.sin(a) + .004 * Math.sin(2 * a + 1.3)) * W, sc = 1 + .025 * Math.sin(a + .9), px = g.px;
     fc.setTransform(1, 0, 0, 1, 0, 0); fc.fillStyle = "#fff"; fc.fillRect(0, 0, cols, rows);
     fc.setTransform(cols / W, 0, 0, rows / H, 0, 0); fc.translate(W, H / 2); fc.rotate(-.012 * Math.sin(a + 2.1)); fc.scale(sc, sc); fc.translate(-W - reach, -H / 2);
     fc.font = DM_FONT.replace("{px}", px); fc.fillStyle = "#2a2a2a"; fc.textAlign = "right"; fc.textBaseline = "alphabetic";
-    fc.fillText(data.words.map(function (o) { return o.w; }).join(" "), W * .98, H / 2 + px * .36);
+    fc.fillText(word, W * .98, H / 2 + px * .36);
     var D = fc.getImageData(0, 0, cols, rows).data, P = new Path2D();
     ctx.setTransform(g.DPR, 0, 0, g.DPR, 0, 0); ctx.clearRect(0, 0, W, H);
     for (var j = 0; j < rows; j++) {
@@ -43,7 +57,7 @@ function dmMake(cv, mode, data) {
         v *= (.86 + .14 * Math.sin(t * 3.2 + sd * 40)) * dmSmooth(.25, .7, (i + .5) / cols);
         var lv = 0; for (var q = 4; q > 0; q--) if (v >= LEVELS[q] - .13) { lv = q; break; }
         if (!lv) continue;
-        var r = g.R * (lv === 1 ? .38 : LEVELS[lv]), x = (i + .5) * g.step; P.moveTo(x + r, yy); P.arc(x, yy, r, 0, 6.283);
+        var r = g.R * (lv === 1 ? .38 : LEVELS[lv]), x = (i + .5) * g.step; if (x - r < g.x0) continue; P.moveTo(x + r, yy); P.arc(x, yy, r, 0, 6.283);
       }
     }
     ctx.globalAlpha = .16; ctx.fillStyle = S.ink; ctx.fill(P); ctx.globalAlpha = 1;
