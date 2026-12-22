@@ -79,7 +79,11 @@ document.addEventListener("click", function (ev) {
   b.setAttribute("aria-expanded", on); if (t) t.hidden = !on;
 }, true);
 
-function yzBadge() { return '<span class="yz-badge" title="Yapay zekânın öne sürdüğü bir hipotez; insan tarafından doğrulanmadı · Yöntem › YZ">AI hipotezi</span>'; }
+/* The stamp opens the glossary popup. plain: a label only, for places already inside a button. */
+function yzBadge(plain) {
+  var t = 'title="' + esc(GLOSSARY["AI hipotezi"]) + '">AI hipotezi</';
+  return plain ? '<span class="yz-badge" ' + t + "span>" : '<button type="button" class="gl yz-badge" data-gl="AI hipotezi" ' + t + "button>";
+}
 
 function yzBlock(innerHtml, title) {
   return '<section class="yz">' + (title ? "<h3>" + esc(title) + " " + yzBadge() + "</h3>" : "") + innerHtml + "</section>";
@@ -103,7 +107,8 @@ function glOpen(b) {
   var cur = document.querySelector(".gl-pop"); if (cur && cur.previousSibling === b) return;
   glClose(); var t = b.getAttribute("data-gl"), d = GLOSSARY[t]; if (!d) return;
   var p = document.createElement("span"); p.className = "gl-pop"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", t); p.tabIndex = -1;
-  p.innerHTML = "<b>" + esc(t) + "</b> " + esc(d) + ' <a href="#/yontem?s=sozluk">Sözlük →</a>';
+  p.innerHTML = "<b>" + esc(t) + "</b> " + esc(d) +
+    (t === "AI hipotezi" ? ' <a href="#/yontem?s=ai-hipotezi">Yayın kuralı →</a>' : ' <a href="#/yontem?s=sozluk">Sözlük →</a>');
   b.parentNode.insertBefore(p, b.nextSibling);
   var r = b.getBoundingClientRect(), w = p.offsetWidth, o = (p.offsetParent || document.documentElement).getBoundingClientRect();
   p.style.left = (Math.max(8, Math.min(innerWidth - w - 8, r.left)) - o.left) + "px"; p.style.top = (r.bottom - o.top + 6) + "px";

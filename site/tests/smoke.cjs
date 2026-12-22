@@ -242,6 +242,11 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         const cs = document.querySelectorAll(".v7-concept").length;
         if (cs < 129) return `only ${cs} .v7-concept`;
         if (document.querySelectorAll(".v7-concept .yz-badge").length < 1) return "no yz badge in concepts";
+        document.querySelector(".v7-concept .yz-badge").click();   // the stamp opens its glossary popup, not the card it sits in
+        const pop = document.querySelector(".v7-concept .gl-pop"), dlg = document.getElementById("mdlB");
+        if (!pop || !document.querySelector(".ym " + "#" + pop.querySelector("a").getAttribute("href").split("s=")[1])) return "badge popup or its link target missing";
+        if (dlg && dlg.textContent) return "badge click opened the concept card";
+        document.body.click(); if (document.querySelector(".gl-pop")) return "badge popup does not close";
         return "";
       }, route);
       if (bad) fails.push(`${tag}: yontem ${bad}`);

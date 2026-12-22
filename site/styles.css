@@ -1256,7 +1256,7 @@ th{color:var(--ink);border-bottom-width:3px}
 .gl{all:unset;cursor:help;text-decoration:underline dotted;text-underline-offset:3px;color:inherit;font:inherit}
 .gl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .gl-pop{display:block;position:absolute;z-index:60;max-width:min(320px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--line2);
-  border-radius:8px;padding:10px 12px;font:400 0.8125rem/1.45 var(--ff-b);box-shadow:var(--shadow-pop);animation:glin .15s ease}
+  border-radius:8px;padding:10px 12px;font:400 0.8125rem/1.45 var(--ff-b);letter-spacing:normal;text-transform:none;text-align:left;white-space:normal;box-shadow:var(--shadow-pop);animation:glin .15s ease}
 .gl-pop a{display:inline-block;min-height:24px;color:var(--ink);font-weight:600;white-space:nowrap}
 @keyframes glin{from{opacity:0}to{opacity:1}}
 .v7-gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:0}
@@ -2320,7 +2320,7 @@ html.menu-lock,html.menu-lock body{overflow:hidden}
 .bx-b{font:500 0.75rem var(--ff-m);color:var(--ink2);background:none;border:0;border-bottom:1px dashed var(--line2);padding:2px 0;margin-left:6px;cursor:pointer}
 .bx-b[aria-expanded=true]{color:var(--ink)}
 .bx-t{display:block;max-width:46ch;margin:6px 0 4px;padding:8px 12px;font-size:0.8125rem;line-height:1.5;color:var(--ink2);background:var(--surface,var(--paper));border:1px solid var(--line2);border-radius:8px}
-.xcard .bx{position:relative;z-index:2}
+.xcard .bx,.xcard .yz-badge{position:relative;z-index:2}
 @media (max-width:600px){.bx-b{min-height:44px;min-width:44px;padding:12px 4px}}
 .an-toc a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;text-decoration:none}
 .bx-t[hidden]{display:none}
@@ -2389,6 +2389,7 @@ h1,.phead h1,.v7-claim,.xh1{font-family:var(--ff-d)}
 .yz-badge{display:inline-flex;align-items:center;gap:6px;vertical-align:.12em;margin-left:4px;padding:2px 8px 2px 7px;border:1px solid var(--ink);border-radius:3px;
   background:var(--np);color:var(--ink);font:600 0.75rem/1.4 var(--ff-m);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .yz-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--hot)}
+@media (max-width:600px){.yz-badge.gl{position:relative}.yz-badge.gl::after{content:"";position:absolute;inset:-12px 0}}
 .yz{border-left:0;padding-left:0}
 
 /* evidence card: one AI finding */

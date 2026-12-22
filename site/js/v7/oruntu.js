@@ -368,7 +368,7 @@ function orFindTop20() {
   return { id: "dil-yapilar",
     claim: (top ? "Sözcük kurallarının en sık bulduğu yapı <b>" + esc(nm(top)) + "</b>: <b>" + orN(st[top].n) + "</b> başlıkta. " : "") +
       "Listedeki " + (all.nr + all.na) + " yapının " + orNS(all.nr) + " sözcük kurallarıyla, " + orNS(all.na) + " yapay zekâ incelemesiyle bulundu.",
-    viz: '<div class="or-ctl"><span class="or-cl">Kaynak</span>' + chip("hepsi", "Hepsi", true) + chip("kural", "Kural", false) + chip("yz", "YZ " + yzBadge(), false) +
+    viz: '<div class="or-ctl"><span class="or-cl">Kaynak</span>' + chip("hepsi", "Hepsi", true) + chip("kural", "Kural", false) + chip("yz", "YZ " + yzBadge(true), false) +
       '</div><div id="or-t20">' + orTop20Html("hepsi") + "</div>",
     read: "Her satır bir yapı; sayı kural satırlarında başlık, YZ satırlarında olay. Bir satıra " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ": tanım, örnekler ve ilgili olaylar.",
     means: "Kural satırlarının sayısı başlık, YZ satırlarının sayısı olay birimindedir; iki sayı doğrudan karşılaştırılamaz. " +
@@ -471,7 +471,7 @@ function orFindDims() {
   var ord = NORD.slice().sort(function (a, b) { return sh[b] - sh[a]; });
   var chip = function (v, t, on) { return '<button type="button" class="chip" data-an="' + v + '" aria-pressed="' + on + '">' + t + "</button>"; };
   var nAi = orAnKeys("ai").length, c0 = Math.round(sh[ord[0]] * n), cl = ord[ord.length - 1];
-  var viz = '<div class="or-ctl"><span class="or-cl">Hafta</span>' + chip("all", "Hepsi", true) + chip("hand", "Elle kodlanan", false) + chip("ai", "YZ ile kodlanan " + yzBadge(), false) +
+  var viz = '<div class="or-ctl"><span class="or-cl">Hafta</span>' + chip("all", "Hepsi", true) + chip("hand", "Elle kodlanan", false) + chip("ai", "YZ ile kodlanan " + yzBadge(true), false) +
     ws.map(function (w) { return chip(w.k, esc(w.l), false); }).join("") + '</div><div id="or-an">' + orAnBars("all") + "</div>";
   return { id: "anlati-boyut",
     claim: "Kodlanan <b>" + orN(n) + "</b> olayın " + (c0 === n ? "hepsinde" : "<b>" + orNS(c0, "de") + "</b>") + " kurumlar “" + esc(NDL[ord[0]]) + "” boyutunda ayrıştı; “" + esc(NDL[cl]) + "” boyutunda ayrıştıkları olay yalnızca <b>" + orN(Math.round(sh[cl] * n)) + "</b>.",

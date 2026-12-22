@@ -71,6 +71,7 @@ function olayHeadlines(e) {
       return '<button class="xtab' + (t[0] === ARTSIDE ? " on" : "") + '" data-as="' + t[0] + '"' + (n ? "" : " disabled") + ">" + t[1] + ' <span class="num">' + n + "</span></button>";
     }).join("") + '<select id="asort" aria-label="Sırala" style="margin-left:auto"><option value="lean">Yerleşime göre (sol → sağ)</option>' +
     '<option value="time">Zamana göre</option><option value="load">Yüklü dile göre</option></select></div>' +
+    '<p class="xsmall">' + glossTerms("Başlıkların altındaki etiketlerde sayı, 100 üzerinden yüklü dil puanıdır (en düşük " + runScore("", []) + "). Etiketin adı puan aralığını anlatır, haberin kaynağını değil; “spot” ayrıca puanlanır.") + "</p>" +
     ledeButton5() + '<div id="alist"></div>' + fixLink("olay", e.i, e.t) + "</section>";
 }
 

@@ -315,8 +315,10 @@ function redirectRoute(path, params) {
   return null;
 }
 
-/* Glossary: one plain sentence per term; glossTerms wraps the first occurrence of each term in the text parts of an html string. */
+/* Glossary: one plain sentence per term; glossTerms wraps the first occurrence of each term in the text parts of an html string,
+   except inside links and buttons (a button there would be invalid). */
 var GLOSSARY = {
+  "AI hipotezi": "Yapay zekânın öne sürdüğü bir yorumdur; insan tarafından doğrulanmamıştır, kesin bulgu sayılmaz.",
   "kör nokta": "Bir olayı bir taraftaki kurumların, kendi sayılarına göre belirgin biçimde az vermesidir.",
   "yerleşim": "Bir kurumun, elimizdeki kayda göre 0 ile 100 arasındaki siyasi konumudur; bu konumu biz doğrulamadık.",
   "yüklü dil": "Haberin olguyu aktarmakla kalmayıp yargı ya da duygu taşıyan sözcüklerle anlatılmasıdır.",
@@ -326,9 +328,10 @@ var GLOSSARY = {
   "kodlama": "Her başlığın hangi çerçeveye ve hangi anlatı unsurlarına girdiğinin tek tek işaretlenmesidir."
 };
 function glossTerms(html) {
-  var seen = {}, keys = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
+  var seen = {}, inside = false, keys = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
   return String(html == null ? "" : html).split(/(<[^>]*>)/).map(function (part) {
-    if (part.charAt(0) === "<") return part;
+    if (part.charAt(0) === "<") { if (/^<\/?(a|button)\b/i.test(part)) inside = part.charAt(1) !== "/"; return part; }
+    if (inside) return part;
     keys.forEach(function (k) {
       if (seen[k]) return;
       var i = part.indexOf(k); if (i < 0) return;
