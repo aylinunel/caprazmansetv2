@@ -27,7 +27,7 @@ DETAIL["/oruntu"] = { fn: pgOruntu, of: "/oruntu" };
 
 /* A bias the AI named: link to the concept library plus an optional short explanation that opens in place. */
 function biasChip(f) {
-  var link = '<a class="lnk" href="#/yontem?s=kavramlar&k=' + encodeURIComponent(bg7k(f.id)) + '">' + esc(f.name) + "</a>", b = biasBrief(f.id, BREG, bg7k);
+  var b = biasBrief(f.id, BREG, bg7k), link = '<a class="lnk" href="#/yontem?s=kavramlar&k=' + encodeURIComponent(bg7k(f.id)) + '">' + esc(b ? b.name : f.name) + "</a>";
   if (!b) return link;
   var id = "bx-" + bg7k(f.id) + "-" + (biasChip.n = (biasChip.n || 0) + 1);
   return '<span class="bx">' + link + ' <button type="button" class="bx-b" aria-expanded="false" aria-controls="' + id + '">Kısaca ne demek?</button>' +
