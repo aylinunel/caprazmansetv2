@@ -1,10 +1,10 @@
 /* Homepage: what the site does, one live card per function. Each card states the function in one line
    and shows one number computed from this build's data. */
 function feedCard(e) {
-  var nk = NBYEV[e.i], narr = nk && narrOk(nk) ? D.N[nk] : null, sc = splitCard(e, null, { small: true, link: false });
+  var nk = NBYEV[e.i], narr = nk && narrOk(nk) ? D.N[nk] : null, pair = SPLITPAIR[e.i] || defaultPair(e), sc = splitCard(e, pair, { small: true, link: false });
   if (!sc) return "";
   return '<a class="v7-fc" href="#/olay?e=' + e.i + '"><h3 class="v7-fc-t">' + esc(storyLabel(e, 90)) + "</h3>" + sc +
-    '<p class="v7-fc-d">' + esc(whatDiffers(e, narr)) + '</p><p class="v7-fc-n num">' + e.s.length + " kurum verdi</p></a>";
+    '<p class="v7-fc-d">' + esc(blameDiffers(narr) ? "Sorumlu tutulan farklı" : toneLine(artOf(e, pair[0]), artOf(e, pair[1]))) + '</p><p class="v7-fc-n num">' + e.s.length + " kurum verdi</p></a>";
 }
 var FEED = { list: [], shown: 0 };
 function feedMore() {

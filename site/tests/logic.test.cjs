@@ -104,12 +104,10 @@ test("weeklySplits: window, both sides, >=6 outlets, exclude, order, empty", () 
   assert.deepEqual(L.weeklySplits(evs, "2026-11-05", { cov: () => [0, 1, 1] }), []);
 });
 
-test("whatDiffers rules", () => {
-  assert.equal(L.whatDiffers({ p: 45 }), "Birinde belirgin biçimde daha sert bir dil var");
-  assert.equal(L.whatDiffers({ p: 25 }), "Birinde daha yüklü bir dil var");
-  assert.equal(L.whatDiffers({ p: 5 }), "Aynı olay, farklı sözcükler");
-  assert.equal(L.whatDiffers({ p: 45 }, { rows: [{ blame: "A" }, { blame: "B" }] }), "Sorumlu tutulan farklı");
-  assert.equal(L.whatDiffers({ p: 45 }, { rows: [{ blame: "A" }, { blame: "A" }] }), "Birinde belirgin biçimde daha sert bir dil var");
+test("blameDiffers: two named parties, one, none", () => {
+  assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "B" }] }), true);
+  assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "A" }, { blame: "" }] }), false);
+  assert.equal(L.blameDiffers(null), false);
 });
 test("glossTerms wraps first occurrence outside tags only", () => {
   const h = L.glossTerms("Bu bir kör nokta olayı, ikinci kör nokta.");

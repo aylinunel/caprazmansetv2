@@ -3658,6 +3658,7 @@ function compareHeads(a, b) {
   };
   return { shared: shared.slice(0, 5), markA: pick(A, sb, a), markB: pick(B, sa, b) };
 }
+/* The words come from compareHeads, so they are compared with the same tokens: "Belediye" never matches inside "Belediyesi'ne". */
 function markText(t, words) {
   var out = esc(t);
   (words || []).forEach(function (w) {
@@ -3676,6 +3677,7 @@ function defaultPair(e) {
   return ss.length >= 2 ? [ss[0], ss[ss.length - 1]] : null;
 }
 var SPLITPAIR = {};
+function toneLine(a, b) { return "Yüklü dil puanı: " + srcName(a.s) + " " + a.v + ", " + srcName(b.s) + " " + b.v; }
 function splitCard(e, pair, opt) {
   opt = opt || {};
   pair = pair || SPLITPAIR[e.i] || defaultPair(e);
@@ -3780,7 +3782,7 @@ function pgSource(q) {
     rs.map(function (x) {
       var a = artOf(x.e, k), b = artOf(x.e, x.other);
       return '<a class="v7-fc" href="#/olay?e=' + x.e.i + '"><h3 class="v7-fc-t">' + esc(storyLabel(x.e, 90)) + "</h3>" + splitCard(x.e, [k, x.other], { small: true, link: false }) +
-        '<p class="v7-fc-d">' + "Yüklü dil puanı: " + esc(p.n) + " " + a.v + ", " + esc(srcName(x.other)) + " " + b.v + '</p><p class="v7-fc-n num">' + esc(fmtD(x.e.f)) + " · " + x.e.s.length + " kurum verdi</p></a>";
+        '<p class="v7-fc-d">' + esc(toneLine(a, b)) + '</p><p class="v7-fc-n num">' + esc(fmtD(x.e.f)) + " · " + x.e.s.length + " kurum verdi</p></a>";
     }).join("") + "</div></section>";
   h += kurumFindings7(k);
   h += '<details class="v7-dd" data-lazy="arts" data-k="' + esc(k) + '"><summary>En yüklü başlıkları</summary><div class="v7-lz"></div></details>';
