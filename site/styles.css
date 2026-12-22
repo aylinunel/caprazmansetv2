@@ -2086,11 +2086,11 @@ section.v7-how{padding-bottom:28px}
 .v7-how .p-tix{gap:20px;margin:40px 0 8px}
 .v7-how .tix{background:var(--np);box-shadow:inset 0 0 0 1px var(--np-line)}
 .v7-how .tix-l{border-top-color:color-mix(in srgb,var(--ink) 40%,transparent)}
-/* the three steps sit side by side, all readable at rest (deck §01: rule, index, marked word, sentence) */
+/* the three steps sit side by side, all readable at rest (deck §01: rule, index, bold word, sentence) */
 .v7-hsteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:40px 0 0;padding:0}
 .v7-hsteps li{display:grid;gap:10px;align-content:start;justify-items:start;border-top:2px solid var(--ink);padding-top:16px}
 .hs-n{font:600 0.75rem var(--ff-m);letter-spacing:.16em;color:color-mix(in srgb,var(--hot) 85%,var(--ink))}
-.hs-t{font:600 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--serif);letter-spacing:-.01em;padding:1px 8px 3px;border-radius:5px;background:var(--hl);color:#1B1813}
+.hs-t{font:600 clamp(1.375rem,2.2vw,1.75rem)/1.15 var(--serif);letter-spacing:-.01em}
 .hs-x{font:400 clamp(1.0625rem,1.5vw,1.25rem)/1.45 var(--serif);color:var(--ink);max-width:28ch;text-wrap:pretty}
 @media (max-width:760px){.v7-hsteps{grid-template-columns:1fr;gap:22px}.hs-x{max-width:none}}
 .v7-home>section+section{margin-top:24px}
