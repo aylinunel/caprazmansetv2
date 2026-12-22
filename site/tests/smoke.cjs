@@ -118,7 +118,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           const a = sp.getBoundingClientRect(), b = i.getBoundingClientRect();
           if (a.left < b.left - 0.5 || a.right > b.right + 0.5) return "coverage bar label clipped: " + sp.textContent;
         }
-        const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En farklı iki başlık") return "split block title";
+        const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En soldaki ve en sağdaki kurum") return "split block title";
         if (!/Başka iki kurumu karşılaştır/.test(q(".xspwrap").textContent)) return "picker label";
         if (!q("#asort") || q("#asort").value !== "lean") return "headline sort not lean";
         if (!/kurum verdi · \d+ sol, \d+ merkez, \d+ sağ/.test(q(".xstory").textContent)) return "header count line";
@@ -541,25 +541,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (t !== 3) fails.push(`kisaca ${w}: s5316 has ${t} tickets, want 3`);
       const tf2 = await tfProbe();
       if (tf2.length) fails.push(`kisaca ${w}: transformed ancestor after navigation ${tf2.join(" | ")}`);
-      /* scroll in steps past the ticket block: every counter ends on its exact figure */
-      for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 350); await sleep(250); }
-      await sleep(2500);
-      const cnt = await page.evaluate(() => [...document.querySelectorAll(".tix-n")].filter((b) => b.textContent !== (+b.dataset.n).toLocaleString("tr")).map((b) => b.textContent + "≠" + b.dataset.n));
-      if (cnt.length) fails.push(`kisaca ${w}: counters past the block ${cnt.join(" ")}`);
-      /* and back above the block: no reversed "0" left behind */
-      for (let i = 0; i < 16; i++) { await page.mouse.wheel(0, -350); await sleep(250); }
-      await sleep(2500);
-      const back = await page.evaluate(() => [scrollY, ...[...document.querySelectorAll(".tix-n")].filter((b) => b.textContent !== (+b.dataset.n).toLocaleString("tr")).map((b) => b.textContent + "≠" + b.dataset.n)]);
-      if (back.length > 1) fails.push(`kisaca ${w}: counters back above the block (scrollY ${back[0]}) ${back.slice(1).join(" ")}`);
+      /* scroll in steps past the ticket block and back: every counter shows its exact figure at every stop */
+      const cnt = new Set();
+      for (let i = 0; i < 28; i++) {
+        await page.mouse.wheel(0, i < 12 ? 350 : -350); await sleep(250);
+        for (const x of await page.evaluate(() => [...document.querySelectorAll(".tix-n")].filter((b) => b.textContent !== (+b.dataset.n).toLocaleString("tr")).map((b) => b.textContent + "≠" + b.dataset.n))) cnt.add(x);
+      }
+      if (cnt.size) fails.push(`kisaca ${w}: counters off while scrolling ${[...cnt].slice(0, 4).join(" ")}`);
       await page.evaluate(() => { location.hash = "#/olay?e=s5450"; }); await sleep(1500);
       const n = await page.evaluate(() => [".v7-kisaca [data-m=lead]", "[data-m=tickets]", "[data-m=splits]"].map((s) => document.querySelectorAll(s).length).join(","));
       if (n !== "1,0,0") fails.push(`kisaca ${w}: uncoded event s5450 lead,tickets,splits = ${n}, want 1,0,0`);
       await ctx.close();
     }
-    /* cold load straight onto the event: the ticket block still pins */
-    [ctx, page] = await open("kisaca cold");
-    await page.goto(url("#/olay?e=s5316")); await settle(page);
-    if (!await page.evaluate(() => typeof ScrollTrigger !== "undefined" && ScrollTrigger.getAll().some((t) => t.pin))) fails.push("kisaca cold: no pinned ScrollTrigger on #/olay?e=s5316");
     /* cold load: the first ready-path mount must not slide the page in */
     [ctx, page] = await open("cold no slide");
     await page.goto(url("#/olay?e=s5316")); await page.waitForFunction(() => window.ScrollTrigger && ScrollTrigger.getAll().length, null, { timeout: 15000 }); await sleep(100);
@@ -567,7 +560,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (ns !== "1 none") fails.push(`cold #/olay?e=s5316 ~100 ms after motion starts: #view ${ns}, want "1 none"`);
     await ctx.close();
     /* intro: class on #app at first paint of a cold #/ (empty sessionStorage), gone after ~2 s with no transform/filter left;
-       a reload in the same session has no intro; home -> event still pins */
+       a reload in the same session has no intro; home -> event leaves no transform */
     [ctx, page] = await open("intro");
     const introState = () => page.evaluate(() => ({ cls: document.getElementById("app").classList.contains("intro"),
       tf: ["app", "view"].map((i) => document.getElementById(i)).concat([document.querySelector("main")]).filter(Boolean).map((e) => { const s = getComputedStyle(e); return s.transform + " " + s.filter; }).filter((s) => s !== "none none") }));
@@ -583,11 +576,28 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await sleep(2000);
     const l2 = await h1Lines(); if (l2 !== 2) fails.push(`intro: h1 renders on ${l2} lines on a same-session reload, want 2`);
     await page.evaluate(() => { location.hash = "#/olay?e=s5316"; });
-    // a slow runner can take longer than a fixed wait to mount the pin: poll up to 20 s, then judge
-    await page.waitForFunction(() => document.querySelectorAll(".pin-spacer").length && getComputedStyle(document.getElementById("view")).transform === "none",
+    // a slow runner can take longer than a fixed wait to mount the page: poll up to 20 s, then judge
+    await page.waitForFunction(() => document.querySelector("[data-m=tickets]") && getComputedStyle(document.getElementById("view")).transform === "none",
       null, { timeout: 20000 }).catch(() => {});
-    const i2 = await page.evaluate(() => [document.querySelectorAll(".pin-spacer").length, getComputedStyle(document.getElementById("view")).transform]);
-    if (!i2[0] || i2[1] !== "none") fails.push(`intro: home -> event pin-spacers ${i2[0]}, #view transform ${i2[1]}`);
+    const i2 = await page.evaluate(() => [document.querySelectorAll("[data-m=tickets]").length, getComputedStyle(document.getElementById("view")).transform]);
+    if (!i2[0] || i2[1] !== "none") fails.push(`intro: home -> event ticket blocks ${i2[0]}, #view transform ${i2[1]}`);
+    await ctx.close();
+    /* UX audit 2026-12-22: unplaced outlets carry no position, search folds accents and word order, Benim is paged, charts stay out of the tab order */
+    [ctx, page] = await open("ux audit");
+    await page.goto(url("#/olay?e=s4374")); await settle(page);
+    await until(page, () => document.querySelector(".g6-box canvas"));
+    const ux = await page.evaluate(() => [/· null/.test(document.getElementById("view").innerText), document.querySelectorAll('[tabindex="1"]').length]);
+    if (ux[0]) fails.push("ux audit: an unplaced outlet prints a null placement");
+    if (ux[1]) fails.push(`ux audit: ${ux[1]} element(s) with tabindex=1 come before the skip link`);
+    const found = async (q) => { await page.evaluate((x) => { location.hash = "#/ara?q=" + encodeURIComponent(x); }, q); await sleep(1500); return page.evaluate(() => (document.querySelector("#sres h2 .num") || {}).textContent); };
+    const s1 = await found("Erdoğan"), s2 = await found("erdogan"); if (!(+s1 > 0) || s1 !== s2) fails.push(`ux audit: search "Erdoğan" ${s1}, "erdogan" ${s2}`);
+    await page.evaluate(() => { location.hash = "#/benim"; }); await until(page, () => document.querySelector("[data-fk=t]"));
+    await page.click("[data-fk=t]");
+    if (!(await page.evaluate(() => /^1 konu/.test(document.getElementById("mcount").textContent) && document.getElementById("mshow")))) fails.push("ux audit: Benim does not acknowledge a follow");
+    await page.evaluate(() => { location.hash = "#/olaylar"; }); await sleep(1200);
+    if (await page.evaluate(() => /null%/.test(document.getElementById("view").innerHTML))) fails.push("ux audit: a card places an outlet at left:null%");
+    await page.evaluate(() => { location.hash = "#/benim"; }); await sleep(1500);
+    const mine = await page.evaluate(() => document.querySelectorAll("#view .xcard").length); if (!mine || mine > 60) fails.push(`ux audit: Benim renders ${mine} cards at once, want 1-60`);
     await ctx.close();
     /* (b) three hash changes within 300 ms of a cold load: one Lenis, no errors */
     [ctx, page] = await open("motion b");

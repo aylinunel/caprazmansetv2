@@ -106,17 +106,10 @@ MOTION_K.lead = function (el, first) {
   gsap.from(el.querySelector(".p-cap"), { scale: 0, rotate: -12, transformOrigin: "40% 80%", duration: 1.2, ease: "back.out(1.7)", scrollTrigger: { trigger: el, start: "top 85%" } });
   gsap.fromTo(motionWords(el), { opacity: .5 }, { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: el, start: "top 82%", end: "bottom 40%", scrub: .6 } });
 };
-/* Desktop pins the tickets' block (their parent: head, lead, tickets) just under the sticky nav while the counters scrub;
-   phone counts once on enter. Counters count only inside the range: at progress 0 and 1 they show their exact value. */
+/* Tickets fade in on enter. The figures are never animated: a count caught mid-scroll reads as a wrong number. */
 MOTION_K.tickets = function (el, first) {
-  var sec = el.parentNode, wide = innerWidth >= 901, ns = [].slice.call(el.querySelectorAll(".tix-n")), os = ns.map(function () { return { v: 0 }; });
-  var nf = new Intl.NumberFormat("tr"), tl, show = function () { if (!tl) return; var p = tl.progress(); ns.forEach(function (b, i) { b.textContent = nf.format(p > 0 && p < 1 ? Math.round(os[i].v) : +b.dataset.n); }); };
-  var top = function () { var n = document.querySelector(".navbar"); return "top " + ((n ? n.offsetHeight : 64) + 24) + "px"; };
-  tl = gsap.timeline({ onUpdate: show, onComplete: show, onReverseComplete: show,
-    scrollTrigger: wide ? { trigger: sec, start: top, end: "+=45%", pin: sec, scrub: .5, onLeave: show, onLeaveBack: show } : { trigger: el, start: "top 85%" } });
-  if (!(first && motionInView(el))) tl.from(el.querySelectorAll(".tix"), { y: 90, rotateX: -55, transformPerspective: 900, transformOrigin: "50% 100%", opacity: 0, duration: .5, stagger: .12, ease: "power3.out" }, 0);
-  ns.forEach(function (b, i) { tl.to(os[i], { v: +b.dataset.n, duration: wide ? 1 : 2, ease: wide ? "none" : "power2.out" }, wide ? .15 : 0); });
-  show();
+  if (first && motionInView(el)) return;
+  gsap.from(el.querySelectorAll(".tix"), { opacity: 0, duration: .5, stagger: .12, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%" } });
 };
 MOTION_K.common = function (el, first) {
   if (first && motionInView(el)) return;
@@ -162,26 +155,8 @@ MOTION_K.cascade = function (el, first) {
     c.addEventListener("pointerleave", function () { rx(0); ry(0); gsap.to(g, { opacity: 0, duration: .5, overwrite: "auto" }); });
   });
 };
-/* Wraps each count in el's text (1.234 · 42 · 3,5) in span.sc-n; skips years and day-of-month dates ("27 Ekim"). */
-var MOTION_MON = /^\s*(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)/;
-function motionNums(el) {
-  var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ts = [], out = [], t, re = /\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
-  while ((t = w.nextNode())) ts.push(t);
-  ts.forEach(function (t) {
-    var s = t.nodeValue, f = document.createDocumentFragment(), i = 0, n = out.length, m;
-    re.lastIndex = 0;
-    while ((m = re.exec(s))) {
-      if (/^\d{4}$/.test(m[0]) || MOTION_MON.test(s.slice(re.lastIndex)) || /\p{L}$/u.test(s.slice(0, m.index))) continue;
-      f.appendChild(document.createTextNode(s.slice(i, m.index)));
-      var sp = document.createElement("span"); sp.className = "sc-n"; sp.textContent = m[0]; f.appendChild(sp); out.push(sp); i = re.lastIndex;
-    }
-    if (out.length === n) return;
-    f.appendChild(document.createTextNode(s.slice(i))); t.parentNode.replaceChild(f, t);
-  });
-  return out;
-}
 /* Finding scene: on desktop the claim pins under the nav while its chart scrolls up beneath it; chart rows (and their bars) draw in
-   sequence with scroll and the claim's counts climb with them. Counts show their exact text outside the drawing range. A G6 network scales in instead. */
+   sequence with scroll. The claim's figures stay exact throughout. A G6 network scales in instead. */
 MOTION_K.scene = function (el, first) {
   var claim = el.querySelector(".v7-claim"), viz = el.querySelector(".v7-viz"), g6 = viz && viz.querySelector(".g6-box");
   if (!claim || !viz) return;
@@ -192,21 +167,11 @@ MOTION_K.scene = function (el, first) {
     end: function () { return "bottom " + (top() + claim.offsetHeight + 24) + "px"; }, pin: claim, pinSpacing: false, toggleClass: "is-pin" });
   if (g6 && !(first && motionInView(g6))) gsap.from(g6, { scale: .86, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: g6, start: "top 85%" } });
   var rows = g6 ? [] : [].slice.call(viz.querySelectorAll(".vz-r:not(.vz-ax),.or-bar")), bars = viz.querySelectorAll(".vz-span,.or-bt i");
-  /* data-nocount: the block brings its own D3 motion and its claim carries statistics (ρ, AUC, κ, a fixed 0,50)
-     that must never be shown mid-count, so neither the counts nor the row fade apply */
+  /* data-nocount: the block brings its own D3 motion, so the row fade does not apply */
   var noCount = el.hasAttribute("data-nocount");
-  var ns = noCount ? [] : motionNums(claim), os = ns.map(function (b) { var t = b.textContent; return { v: 0, n: +t.replace(/\./g, "").replace(",", "."), d: (t.split(",")[1] || "").length, t: t }; });
-  var nfs = {}, nf = function (d) { return nfs[d] || (nfs[d] = new Intl.NumberFormat("tr", { minimumFractionDigits: d, maximumFractionDigits: d })); };
-  var tl, show = function () {
-    var p = tl.progress();
-    ns.forEach(function (b, i) { var o = os[i]; b.textContent = p > 0 && p < 1 ? nf(o.d).format(o.v) : o.t; });
-  };
-  tl = gsap.timeline({ onUpdate: show, scrollTrigger: { trigger: viz, start: "top 85%", end: "bottom 55%", scrub: .6, onLeave: show, onLeaveBack: show } });
+  var tl = gsap.timeline({ scrollTrigger: { trigger: viz, start: "top 85%", end: "bottom 55%", scrub: .6 } });
   if (!g6 && !noCount) tl.from(rows.length ? rows : viz, { opacity: 0, y: 24, duration: .4, stagger: .08, ease: "power2.out" }, 0);
   if (bars.length) tl.from(bars, { scaleX: 0, transformOrigin: "0 50%", duration: .4, stagger: .08, ease: "power2.out" }, .1);
-  var d = Math.max(.6, tl.duration());
-  os.forEach(function (o) { tl.to(o, { v: o.n, duration: d, ease: "power1.out", onUpdate: function () { if (!o.d) o.v = Math.round(o.v); } }, 0); });
-  show();
 };
 
 /* Footer mark: three dots bounce and merge on the centre of the real logo mark, the logo scales in, the ring draws around it.

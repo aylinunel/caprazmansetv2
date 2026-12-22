@@ -7,6 +7,14 @@ test("weekEvents filters, orders by score desc, unknown week", () => {
   assert.deepEqual(L.weekEvents(N, NW, "w8", (k) => k !== "c"), ["b", "a", "d"]);
   assert.deepEqual(L.weekEvents(N, NW, "w99", () => true), []);
 });
+test("matchWords ignores accents, case and word order", () => {
+  const t = L.trFold("Erdoğan'a suikast timindeki FETÖ'cü Burkay KARATEPE'nin İstanbul cezası");
+  for (const q of ["erdogan", "Erdoğan", "karatepe suikast", "ISTANBUL", "istanbul", " fetö  ceza "]) assert.ok(L.matchWords(q)(t), q);
+  assert.ok(!L.matchWords("karatepe ankara")(t));
+});
+test("dietLean says nothing below ten left and right headlines", () => {
+  assert.deepEqual([[1, 0], [9, 0], [10, 0], [6, 4], [5, 5], [4, 7]].map((x) => L.dietLean(...x)), ["few", "few", "left", "even", "even", "right"]);
+});
 test("narrGroups", () => {
   const rows = [["a", "Şüpheliler"], ["b", "Şüpheliler"], ["c", "Çete"], ["d", ""]].map(([s, blame]) => ({ s, blame }));
   const g = L.narrGroups(rows, "blame");
@@ -104,12 +112,10 @@ test("weeklySplits: window, both sides, >=6 outlets, exclude, order, empty", () 
   assert.deepEqual(L.weeklySplits(evs, "2026-11-05", { cov: () => [0, 1, 1] }), []);
 });
 
-test("whatDiffers rules", () => {
-  assert.equal(L.whatDiffers({ p: 45 }), "Birinde belirgin biçimde daha sert bir dil var");
-  assert.equal(L.whatDiffers({ p: 25 }), "Birinde daha yüklü bir dil var");
-  assert.equal(L.whatDiffers({ p: 5 }), "Aynı olay, farklı sözcükler");
-  assert.equal(L.whatDiffers({ p: 45 }, { rows: [{ blame: "A" }, { blame: "B" }] }), "Sorumlu tutulan farklı");
-  assert.equal(L.whatDiffers({ p: 45 }, { rows: [{ blame: "A" }, { blame: "A" }] }), "Birinde belirgin biçimde daha sert bir dil var");
+test("blameDiffers: two named parties, one, none", () => {
+  assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "B" }] }), true);
+  assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "A" }, { blame: "" }] }), false);
+  assert.equal(L.blameDiffers(null), false);
 });
 test("glossTerms wraps first occurrence outside tags only", () => {
   const h = L.glossTerms("Bu bir kör nokta olayı, ikinci kör nokta.");
@@ -689,4 +695,16 @@ test("attributed: a speaker colon counts, a section label does not", () => {
   assert.ok(L.headTags("Bakan Kurum: Konutlar teslim edilecek").includes("attributed"));
   assert.ok(!L.headTags("SON DAKİKA: Deprem oldu").includes("attributed"));
   assert.ok(!L.headTags("Günlük burç yorumları: 3 Aralık").includes("attributed"));
+});
+test("markText marks whole words only (app.js source, sliced)", () => {
+  const src = require("fs").readFileSync(require("path").join(__dirname, "../js/app.js"), "utf8");
+  const ctx = { v3on: () => false, esc: (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;") };
+  require("vm").runInNewContext(src.slice(src.indexOf("var TRSTOP"), src.indexOf("function artOf(")), ctx);
+  const m = (t, w) => ctx.markText(t, w).replace(/<mark class="mw">/g, "[").replace(/<\/mark>/g, "]");
+  assert.equal(m("Bolu Belediyesi'ne operasyon: Belediye Başkan Yardımcısı dahil", ["Belediye", "dahil"]), "Bolu Belediyesi&#39;ne operasyon: [Belediye] Başkan Yardımcısı [dahil]");
+  assert.equal(m("Şişli’de iş, eğiş", ["iş"]), "Şişli’de [iş], eğiş");
+  assert.equal(m("Ankara'da Ankara", ["Ankara"]), "Ankara&#39;da [Ankara]");
+  assert.equal(m('"Fon" & \'amp\' <b>', ["Fon", "amp"]), "&quot;[Fon]&quot; &amp; &#39;[amp]&#39; &lt;b>");
+  assert.equal(m("Meclis’te kavga", ["Meclis’te"]), "[Meclis’te] kavga");
+  assert.equal(m("kelime", null), "kelime");
 });

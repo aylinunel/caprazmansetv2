@@ -14,11 +14,13 @@ function ynCard(f, i) {
     (rows.length ? '<div class="scroller panel"><table class="yn-t"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" : "") +
     (f.note ? '<p class="xsmall yn-note">' + esc(f.note) + "</p>" : "") + "</article>";
 }
+/* 8.1's own headline and outlet counts, not the current pack's: they belong with "13 Kasım’a kadar". */
+function yn81Counts() { var r = D.W81.findings.filter(function (f) { return f.id === "veri"; })[0].rows; return { articles: r[0][2], outlets: r[1][2] }; }
 function pgYenilikler() {
-  var W = D.W81, m = D.meta.counts;
+  var W = D.W81, c = W && yn81Counts();
   if (!W) return '<div class="wrap page"><div class="phead"><h1>8.1’de yeni</h1><p class="lede">Bu sürümde karşılaştırma verisi yok.</p></div></div>';
   return '<div class="wrap page v7-yn"><div class="phead"><div class="eyebrow">Çapraz Manşet 8.1</div><h1>8.1’de yeni: eklenen veri neyi değiştirdi?</h1>' +
-    '<p class="lede">8.0, 1 Eylül–3 Kasım arasındaki 33 kurumun başlıklarına dayanıyordu. 8.1, toplayıcıdaki gelişmelerle ' + orN(m.articles) + ' başlığa, ' + D.meta.sources.length +
+    '<p class="lede">8.0, 1 Eylül–3 Kasım arasındaki 33 kurumun başlıklarına dayanıyordu. 8.1, toplayıcıdaki gelişmelerle ' + c.articles + ' başlığa, ' + c.outlets +
     " kuruma ve 13 Kasım’a kadar uzanan bir pencereye geçti. Aşağıda bütün analizlerin iki sürümdeki sonucu yan yana; <b>Yeni</b> yalnızca 8.1’de olabilen bulgu, <b>Değişti</b> sonucu kayan, " +
     "<b>Sürüyor</b> aynı kalan bulgudur. Her sayı iki veri paketinden hesaplanır.</p></div>" +
     '<div class="yn-grid">' + W.findings.map(ynCard).join("") + "</div>" +

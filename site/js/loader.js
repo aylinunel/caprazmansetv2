@@ -78,6 +78,7 @@
   var ledes = null;
   window.cmLedes = function () {
     if (!ledes) ledes = Promise.all(window.DATA.meta.packs.months.map(function (m) { return load("l-" + m + ".bin"); }))
+      .catch(function (e) { ledes = null; throw e; })  /* a failed load can be retried */
       .then(function (ps) {
         var map = new Map();
         ps.forEach(function (p) { for (var j = 0; j < p.i.length; j++) map.set(p.i[j], p.l[j]); });
@@ -86,29 +87,35 @@
     return ledes;
   };
 
-  status("Veri yükleniyor", "Olaylar ve kurumlar hazırlanıyor…");
   window.CM_LOGO = JSON.parse(document.getElementById("cm-logo").textContent);
-  load("core.bin").then(function (core) {
-    var months = core.meta.packs.months, done = 0, member = {};
-    core.E.forEach(function (e) { e.a.forEach(function (i) { member[i] = e.i; }); });
-    status("Veri yükleniyor", "Başlıklar yükleniyor: 0 / " + months.length + " ay");
-    return Promise.all(months.map(function (m) {
-      return load("a-" + m + ".bin").then(function (p) {
-        var el = document.getElementById("cm-load");
-        if (el) el.textContent = "Başlıklar yükleniyor: " + (++done) + " / " + months.length + " ay";
-        return unpack(p, core.meta.packs, member);
+  function boot() {
+    var failed = false; /* progress from the other months must not overwrite the failure message */
+    status("Veri yükleniyor", "Olaylar ve kurumlar hazırlanıyor…");
+    load("core.bin").then(function (core) {
+      var months = core.meta.packs.months, done = 0, member = {};
+      core.E.forEach(function (e) { e.a.forEach(function (i) { member[i] = e.i; }); });
+      status("Veri yükleniyor", "Başlıklar yükleniyor: 0 / " + months.length + " ay");
+      return Promise.all(months.map(function (m) {
+        return load("a-" + m + ".bin").then(function (p) {
+          var el = document.getElementById("cm-load");
+          if (el && !failed) el.textContent = "Başlıklar yükleniyor: " + (++done) + " / " + months.length + " ay";
+          return unpack(p, core.meta.packs, member);
+        });
+      })).then(function (parts) {
+        core.A = [].concat.apply([], parts);
+        window.DATA = core;
+        start(core);
+        /* background prefetch; a failure is reported here and retried on the next click (cmUrls resets) */
+        if (!parts.length || !parts[0].length || parts[0][0].u == null) setTimeout(function () {
+          window.cmUrls().catch(function (e) { console.error("Çapraz Manşet: haber bağlantıları yüklenemedi", e); });
+        }, 1500);
       });
-    })).then(function (parts) {
-      core.A = [].concat.apply([], parts);
-      window.DATA = core;
-      start(core);
-      /* background prefetch; a failure is reported here and retried on the next click (cmUrls resets) */
-      if (!parts.length || !parts[0].length || parts[0][0].u == null) setTimeout(function () {
-        window.cmUrls().catch(function (e) { console.error("Çapraz Manşet: haber bağlantıları yüklenemedi", e); });
-      }, 1500);
+    }).catch(function (err) {
+      console.error("Çapraz Manşet data load failed", err);
+      failed = true;
+      status("Veri yüklenemedi", 'Veri dosyalarına şu anda erişilemiyor. <button type="button" class="xbtn" id="cm-retry">Yeniden dene</button>');
+      document.getElementById("cm-retry").onclick = boot;
     });
-  }).catch(function (err) {
-    console.error("Çapraz Manşet data load failed", err);
-    status("Veri yüklenemedi", "Veri dosyalarına şu anda erişilemiyor. Sayfayı yenileyerek yeniden deneyin.");
-  });
+  }
+  boot();
 })();
