@@ -44,7 +44,7 @@ function fogHero(e) {
     var one = function (art, marks, cls) {
       var bl = bloc(art.s), w = SIDE[bl], c = bl === "left" ? "var(--left)" : bl === "right" ? "var(--right)" : "var(--mid)", ln = SRC[art.s] && SRC[art.s].lean;
       return '<div class="fh-set ' + cls + '" style="--lean:' + c + '"><p class="fh-lab">' + esc(srcName(art.s).toLocaleUpperCase("tr")) + " · " +
-        esc(w.toLocaleUpperCase("tr")) + (ln != null ? " " + ln : "") + '</p><p class="fh-h">' + markText(art.t, marks) + "</p></div>";
+        esc(w.toLocaleUpperCase("tr")) + (ln != null ? " " + ln : "") + '</p><p class="fh-h"><a href="#' + olayRoute(e) + '">' + markText(art.t, marks) + "</a></p></div>";
     };
     var btn = function (art) {
       var ln = SRC[art.s] && SRC[art.s].lean, bl = bloc(art.s);
@@ -144,7 +144,7 @@ function fogMount(root) {
   var cta = el.querySelector(".fh-cta");
   if (cta) cta.addEventListener("click", function (ev) {
     var t = document.getElementById("bu-hafta"); if (!t) return;
-    ev.preventDefault(); if (MOTION.lenis) MOTION.lenis.scrollTo("#bu-hafta"); else t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    ev.preventDefault(); if (MOTION.lenis) MOTION.lenis.scrollTo("#bu-hafta", { offset: -64 }); /* clear the sticky nav, as scroll-margin does below */ else t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   });
   /* Off-screen: stop. Theme change: re-read the colours (the CSS side follows the tokens by itself). */
   if ("IntersectionObserver" in window) {

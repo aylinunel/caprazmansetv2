@@ -315,8 +315,10 @@ function redirectRoute(path, params) {
   return null;
 }
 
-/* Glossary: one plain sentence per term; glossTerms wraps the first occurrence of each term in the text parts of an html string. */
+/* Glossary: one plain sentence per term; glossTerms wraps the first occurrence of each term in the text parts of an html string,
+   except inside links and buttons (a button there would be invalid). */
 var GLOSSARY = {
+  "AI hipotezi": "Yapay zekânın öne sürdüğü bir yorumdur; insan tarafından doğrulanmamıştır, kesin bulgu sayılmaz.",
   "kör nokta": "Bir olayı bir taraftaki kurumların, kendi sayılarına göre belirgin biçimde az vermesidir.",
   "yerleşim": "Bir kurumun, elimizdeki kayda göre 0 ile 100 arasındaki siyasi konumudur; bu konumu biz doğrulamadık.",
   "yüklü dil": "Haberin olguyu aktarmakla kalmayıp yargı ya da duygu taşıyan sözcüklerle anlatılmasıdır.",
@@ -326,9 +328,10 @@ var GLOSSARY = {
   "kodlama": "Her başlığın hangi çerçeveye ve hangi anlatı unsurlarına girdiğinin tek tek işaretlenmesidir."
 };
 function glossTerms(html) {
-  var seen = {}, keys = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
+  var seen = {}, inside = false, keys = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
   return String(html == null ? "" : html).split(/(<[^>]*>)/).map(function (part) {
-    if (part.charAt(0) === "<") return part;
+    if (part.charAt(0) === "<") { if (/^<\/?(a|button)\b/i.test(part)) inside = part.charAt(1) !== "/"; return part; }
+    if (inside) return part;
     keys.forEach(function (k) {
       if (seen[k]) return;
       var i = part.indexOf(k); if (i < 0) return;
@@ -754,6 +757,20 @@ function batchMinutes(arts) {
 }
 /* One event's headlines against AA's: AA's first headline, outlets whose first headline is the same text, and the rest. */
 function foldHead(t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+/* `arts` in their given order, with headlines that at least two outlets ran word for word collected at the first one's place.
+   Same rule as aaCompare, except that an opening quote mark counts as a word, so 'X' iddiası and X iddiası stay apart.
+   The pipeline's e.rep (cosine 0.90) is too loose here: it joins "3 yaralı" with "4 yaralı" and "kabul etti" with "kabul edecek".
+   all: every headline of the event, so n (outlets) does not depend on the side shown. -> [{n, arts}] */
+function headGroups(arts, all) {
+  var key = function (a) { return foldHead(String(a.t).replace(/(^|[\s(,:])['‘’"“”«]+(?=\S)/g, "$1 tırnakaç ")); }, by = {}, at = {}, out = [];
+  all.forEach(function (a) { var k = key(a); (by[k] = by[k] || {})[a.s] = 1; });
+  arts.forEach(function (a) {
+    var k = key(a), n = Object.keys(by[k]).length;
+    if (n > 1 && at[k]) { at[k].arts.push(a); return; }
+    out.push(at[k] = { n: n, arts: [a] });
+  });
+  return out;
+}
 /* AA's feed also carries its Kurdish, Bosnian, Albanian, Russian and English services; those are not compared. */
 function aaCompare(arts) {
   var first = {}, norm = foldHead;
@@ -898,10 +915,54 @@ function sideWords(rows, max) {
   };
   return { left: pick("left", "right"), right: pick("right", "left") };
 }
+/* ---------- Views in the address ----------
+   Olaylar filters <-> route parameters. Only values that differ from the default are written. feedFrom takes nothing it does not
+   know; topic, section, framing, outlet and review keys are checked again by the page's own <select> options. */
+var FEED_DEF = { q: "", topic: "", sort: "s", from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "", view: "cards" };
+var FEED_OK = { q: /^[^]{1,200}$/, topic: /^[\w.:-]{1,60}$/, sort: /^[lonpm]$/, from: /^\d{4}-\d\d-\d\d$/, to: /^\d{4}-\d\d-\d\d$/, sec: /^[\w.:-]{1,60}$/,
+  key: /^[\w.:-]{1,60}$/, min: /^(8|10|14)$/, side: /^(left|mid|right|bs)$/, src: /^[\w.:-]{1,60}$/, vmin: /^(10|15|25)$/, bg: /^[\w.:-]{1,60}$/, view: /^(spectrum|table)$/ };
+function feedFrom(q) {
+  var F = {};
+  Object.keys(FEED_DEF).forEach(function (k) {
+    var v = q && q[k], d = FEED_DEF[k];
+    F[k] = typeof v === "string" && FEED_OK[k].test(v) ? (typeof d === "number" ? +v : v) : d;
+  });
+  return F;
+}
+function feedRoute(F) {
+  var p = Object.keys(FEED_DEF).filter(function (k) { return F[k] != null && String(F[k]).trim() !== String(FEED_DEF[k]); })
+    .map(function (k) { return k + "=" + encodeURIComponent(String(F[k]).trim()); });
+  return "/olaylar" + (p.length ? "?t=liste&" + p.join("&") : "");
+}
+/* The claude.ai frame passes only a plain #name (ASCII letters, digits, hyphens) between its address and ours, so shared links use one:
+   /olay?e=s4374&a=x&b=y <-> olay-s4374-a-x-b-y. Parts are joined with "-"; any other byte, and Z itself, becomes Z + two hex digits.
+   SHARE_PATHS value: the parameter written right after the page name, without its key. shareRoute gives null for every other name (#view, #bu-hafta). */
+var SHARE_PATHS = { olay: "e", olaylar: "", kurumlar: "" };
+function shareName(route) {
+  var m = /^\/([a-z]+)(?:\?([^]*))?$/.exec(route || "");
+  if (!m || !Object.prototype.hasOwnProperty.call(SHARE_PATHS, m[1])) return "";
+  var enc = function (s) { return encodeURIComponent(s).replace(/[-_.!~*'()Z]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase(); }).replace(/%/g, "Z"); };
+  var out = [m[1]], rest = [];
+  (m[2] || "").split("&").forEach(function (pair) {
+    var kv = pair.split("="), k = safeDecode(kv[0]), v = safeDecode(kv[1] || "");
+    if (!k || !v) return;
+    if (k === SHARE_PATHS[m[1]]) out[1] = enc(v); else rest.push(enc(k), enc(v));
+  });
+  return out.concat(rest).join("-");
+}
+function shareRoute(name) {
+  var t = String(name || "").split("-"), path = t.shift(), q = [];
+  if (!Object.prototype.hasOwnProperty.call(SHARE_PATHS, path)) return null;
+  try { t = t.map(function (x) { if (!/^([A-Ya-z0-9]|Z[0-9A-F]{2})+$/.test(x)) throw 0; return decodeURIComponent(x.replace(/Z/g, "%")); }); } catch (e) { return null; }
+  if (t.length % 2) { if (!SHARE_PATHS[path]) return null; t.unshift(SHARE_PATHS[path]); }
+  for (var i = 0; i < t.length; i += 2) q.push(encodeURIComponent(t[i]) + "=" + encodeURIComponent(t[i + 1]));
+  return "/" + path + (q.length ? "?" + q.join("&") : "");
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { dietLean: dietLean, matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { dietLean: dietLean, matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
+    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };
 }

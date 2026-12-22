@@ -121,8 +121,10 @@ test("glossTerms wraps first occurrence outside tags only", () => {
   const h = L.glossTerms("Bu bir kör nokta olayı, ikinci kör nokta.");
   assert.equal((h.match(/data-gl="kör nokta"/g) || []).length, 1);
   assert.equal(L.glossTerms('<a title="kör nokta">x</a>'), '<a title="kör nokta">x</a>');
+  assert.equal(L.glossTerms("<button>AI <b>hipotezi</b> kör nokta</button>"), "<button>AI <b>hipotezi</b> kör nokta</button>");
+  assert.equal((L.glossTerms("<a>kör nokta</a> kör nokta").match(/data-gl/g) || []).length, 1);
   assert.equal(L.glossTerms("düz metin"), "düz metin");
-  assert.ok(Object.keys(L.GLOSSARY).length === 7 && L.GLOSSARY["φ"]);
+  assert.ok(Object.keys(L.GLOSSARY).length === 8 && L.GLOSSARY["φ"] && L.GLOSSARY["AI hipotezi"]);
 });
 
 test("outletKisaca: placed, band edges, unplaced, empty nb", () => {
@@ -641,6 +643,14 @@ test("aaCompare: AA's other-language headlines are skipped; only foreign AA head
   assert.deepEqual(r.same, [b]);
   assert.equal(L.aaCompare([ku, bs, en, b]), null);
 });
+test("headGroups: only word-for-word headlines of two or more outlets, every headline kept, count independent of the side shown", () => {
+  const T = [["a", "Kaza: 3 yaralı"], ["b", "KAZA 3 YARALI!"], ["c", "Kaza: 4 yaralı"], ["a", "Kaza: 3 yaralı"], ["d", "Erdoğan kabul etti"], ["e", "Erdoğan kabul edecek"],
+    ["a", "Kişiye özel kadro iddiası"], ["b", "'Kişiye özel kadro' iddiası"], ["f", "Tekrar"], ["f", "Tekrar"]].map(([s, t], i) => ({ s, t, i }));
+  const g = L.headGroups(T, T);
+  assert.deepEqual(g.map((x) => x.arts.map((a) => a.i)), [[0, 1, 3], [2], [4], [5], [6], [7], [8], [9]]);
+  assert.equal(g[0].n, 2);
+  assert.deepEqual(L.headGroups([T[1]], T), [{ n: 2, arts: [T[1]] }]);
+});
 test("ownerSameText: same-owner and other-owner pairs, identical text after folding", () => {
   const arts = { 1: { s: "x", t: "Deprem: 5 ölü" }, 2: { s: "y", t: "DEPREM 5 ÖLÜ!" }, 3: { s: "z", t: "Başka başlık" } };
   const grp = (o) => ({ x: "G", y: "G", z: "H" }[o] || "");
@@ -707,4 +717,26 @@ test("markText marks whole words only (app.js source, sliced)", () => {
   assert.equal(m('"Fon" & \'amp\' <b>', ["Fon", "amp"]), "&quot;[Fon]&quot; &amp; &#39;[amp]&#39; &lt;b>");
   assert.equal(m("Meclis’te kavga", ["Meclis’te"]), "[Meclis’te] kavga");
   assert.equal(m("kelime", null), "kelime");
+});
+
+test("feedFrom/feedRoute keep Olaylar filters in the address and refuse unknown values", () => {
+  const parse = (r) => Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""));
+  assert.equal(L.feedRoute(L.feedFrom({})), "/olaylar");
+  assert.equal(L.feedRoute(L.feedFrom({ t: "liste", f: "konu" })), "/olaylar");
+  const F = { ...L.feedFrom({}), q: "Şişli & 50% = <b>", topic: "yargi_x", sort: "l", from: "2026-12-01", min: 8, vmin: 10, side: "bs", src: "takvim", view: "table" };
+  assert.deepEqual(L.feedFrom(parse(L.feedRoute(F))), F);
+  assert.deepEqual(L.feedFrom({ sort: "constructor", from: '"><img>', to: "2026-13", min: "7", vmin: "-1", side: "x", src: 'a"b', view: "cards2", q: "a".repeat(201), nope: "1" }), L.feedFrom({}));
+});
+test("shareName/shareRoute round-trip through a plain #name", () => {
+  const same = (a, b) => { const p = (r) => [r.split("?")[0], Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""))]; assert.deepEqual(p(a), p(b)); };
+  assert.equal(L.shareName("/olay?e=s4374"), "olay-s4374");
+  assert.equal(L.shareRoute("olay-s4374"), "/olay?e=s4374");
+  assert.equal(L.shareName("/kurumlar?t=karsilastir&a=takvim&b=birgun"), "kurumlar-t-karsilastir-a-takvim-b-birgun");
+  for (const r of ["/olaylar", "/olay?e=s4374&a=yeni_safak&b=t24", "/kurumlar?t=karsilastir&a=takvim&b=birgun",
+    "/olaylar?t=liste&q=" + encodeURIComponent("Zonguldak’ta \"şehit\" - 50% & a=b 👍 (x)*!~'._") + "&from=2026-12-01&sort=l&view=table"]) {
+    const n = L.shareName(r);
+    assert.match(n, /^[A-Za-z0-9-]+$/); same(L.shareRoute(n), r);
+  }
+  for (const bad of ["", "view", "bu-hafta", "constructor-a", "comment-12", "settings", "/olay?e=s1", "olay-", "olay--s1", "olay-Zzz", "olay-ZFF", "olay-a_b", "olaylar-q", "olay-s1-a-b-c-d-", null]) assert.equal(L.shareRoute(bad), null, String(bad));
+  assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
 });

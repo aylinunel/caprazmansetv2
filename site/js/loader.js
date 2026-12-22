@@ -12,7 +12,7 @@
   var app = document.getElementById("app");
 
   function status(title, detail) {
-    app.innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:22px">' +
+    app.innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">' +
       title + '</h1><p class="lede" id="cm-load">' + detail + "</p></section>";
   }
 
