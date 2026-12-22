@@ -18,7 +18,8 @@ function dmTextRight(cv) {
   var see = function (r) { if (r.width) right = Math.max(right, r.right); };
   while ((n = w.nextNode())) if (n.data.trim()) { g.selectNodeContents(n); [].forEach.call(g.getClientRects(), see); }
   [].forEach.call(cv.parentNode.querySelectorAll("button,input,select,.chip,svg,img"), function (el) { see(el.getBoundingClientRect()); });
-  return right - cv.getBoundingClientRect().left;
+  var box = cv.getBoundingClientRect();
+  return (right - box.left) * cv.clientWidth / box.width; /* rects shrink while the page scales in; canvas pixels do not */
 }
 
 /* Page-header band: one word, right-aligned, drifting and breathing a little. */

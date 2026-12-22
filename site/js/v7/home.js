@@ -27,10 +27,10 @@ function feedHTML(lead) {
     '<p class="v7-fc-none">Bu hafta iki taraftan da verilen olay yok</p>') +
     '<div class="v7-fm"><button type="button" class="xbtn" id="feed-more"' + (FEED.shown >= FEED.list.length ? " hidden" : "") + ">Daha fazla göster</button>" + all + "</div></div>";
 }
-/* Iridescent foil behind the home intro: the IridescentFoil component's layers (foil, film, pearl, shine, glare) and
+/* Iridescent foil behind the home how-it-works strip: the IridescentFoil component's layers (foil, film, pearl, shine, glare) and
    custom properties, in plain JS. Scroll and pointer move the colour and the glare, batched in one requestAnimationFrame.
    Red and blue are the left and right bloc colours; yellow stays out, it marks differing words. The layers sit beside the
-   content, never around it: a filter or containment on an ancestor would break the pinned how-it-works block. */
+   content, never around it: a filter or containment on an ancestor would repaint the text on every move. */
 var FOIL_LAYERS = '<div class="v7-foil" aria-hidden="true"><i class="foil"></i><i class="film"></i><i class="pearl"></i><i class="shine"></i><i class="glare"></i></div>';
 function foilMount(root) {
   var el = (root || document).querySelector(".v7-foil");
@@ -76,27 +76,21 @@ function pgHome7() {
     var nv = NAV.filter(function (n) { return n[0] === r; })[0];
     return nv ? '<a class="v7-hc" href="#' + r + '"><b>' + esc(nv[1]) + "</b><span>" + esc(NAV_SUB[r]) + "</span></a>" : "";
   }).join("");
-  var who = function (t, l) { return '<li><b class="hs-t">' + esc(t) + '</b><p class="hs-x">' + esc(l) + "</p></li>"; };
-  /* Reading order before the feed: what it is, how it works, who it is for; then this week's events. */
-  var h = fogHero(lead) + '<div class="v7-band">' + FOIL_LAYERS + '<div class="wrap page v7-home v7-intro">';
-  h += '<section class="v7-what">' + pHead("Nedir", "Çapraz Manşet nedir?") +
-    '<p class="p-lead">Aynı olay, farklı manşet. Çapraz Manşet, haber kurumlarının aynı olaya attığı başlıkları yan yana koyar ve sözcüklerin nerede ayrıştığını gösterir. ' +
-    "Kimin haklı olduğunu söylemez; kimin neyi nasıl yazdığını gösterir.</p></section>";
-  h += '<section class="v7-how"><div class="p-ne">' + pHead("Nasıl çalışır", "Çapraz Manşet nasıl çalışır?") +
+  /* Reading order: hero, this week's events, how it works in one strip, what is new, then the deeper pages. */
+  var h = fogHero(lead) + '<section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="v7-band">' + FOIL_LAYERS + '<div class="wrap page v7-home v7-intro">';
+  h += '<section class="v7-how">' + pHead("Yöntem", "Nasıl çalışır?") +
     pTickets([{ n: m.articles, label: "başlık" }, { n: D.E.length, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) +
     '<ol class="v7-hsteps">' +
     step(1, "Karşılaştır", "Aynı olayın bütün başlıklarını yan yana koyarız.") +
     step(2, "Fark et", "Kurumlar arasında ayrışan sözcükleri işaretleriz.") +
-    step(3, "Ölç", "Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.") + "</ol></div></section>";
-  h += '<section class="v7-who">' + pHead("Kimin için", "Çapraz Manşet kimin için?") + '<ul class="v7-hsteps">' +
-    who("Okurlar", "Bir haberi tek kaynaktan değil, bütün kurumların gözünden görmek isteyenler.") +
-    who("Gazeteciler", "Kendi başlıklarını aynı olayı veren diğer kurumlarla karşılaştırmak isteyenler.") +
-    who("Araştırmacılar", "Medya dilini veriyle incelemek ya da medya okuryazarlığı öğretmek isteyenler.") + "</ul></section>";
-  h += '</div></div><section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="wrap page v7-home">';
-  if (D.W82) h += '<section class="v7-yn-band"><a class="v7-hc" href="#/yeni82"><b>8.2’de yeni</b><span>' + esc(D.W82.band) + "</span></a></section>" +
-    '<section class="v7-yn-band"><a class="v7-hc" href="#/oruntu?q=yz"><b>AI ne buldu</b><span>En çok kurumun verdiği olaylarda AI’nin fark ettiği medya teknikleri ve yanlılıklar, ne anlama geldikleriyle.</span></a></section>';
-  if (D.W81) h += '<section class="v7-yn-band"><a class="v7-hc" href="#/yenilikler"><b>8.1’de yeni</b><span>' + yn81Counts().articles + " başlık, " + yn81Counts().outlets +
-    " kurum, 13 Kasım’a kadar: eklenen veri hangi bulguları değiştirdi?</span></a></section>";
+    step(3, "Ölç", "Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.") + "</ol>" +
+    '<p class="v7-who">Haberi bütün kurumların gözünden görmek isteyen okurlar, başlığını diğerleriyle karşılaştıran gazeteciler ve medya dilini inceleyen araştırmacılar için.</p></section>';
+  h += '</div></div><div class="wrap page v7-home">';
+  var news = function (r, t, l) { return '<a class="v7-hc" href="#' + r + '"><b>' + t + "</b><span>" + esc(l) + "</span></a>"; }, y81 = D.W81 && yn81Counts();
+  var yn = (D.W82 ? news("/yeni82", "8.2’de yeni", D.W82.band) +
+      news("/oruntu?q=yz", "AI ne buldu", "En çok kurumun verdiği olaylarda AI’nin fark ettiği medya teknikleri ve yanlılıklar, ne anlama geldikleriyle.") : "") +
+    (y81 ? news("/yenilikler", "8.1’de yeni", y81.articles + " başlık, " + y81.outlets + " kurum, 13 Kasım’a kadar: eklenen veri hangi bulguları değiştirdi?") : "");
+  if (yn) h += '<section class="v7-yn-band" aria-label="Yenilikler">' + yn + "</section>";
   h += "<section>" + pHead("Çapraz Manşet", "Daha derine in") + '<div class="v7-hgrid">' + deep + "</div></section>";
   if (ADV && ADV.agenda) h += '<section class="v7-hnet"><div class="v7-hnet-t"><p class="eyebrow">Gündem ağı · ' + ADV.agenda.order.length + ' kurum</p><h2 class="v7-hh">Kim kiminle aynı haberleri seçiyor?</h2>' +
     '<p class="lede">Birlikte çok olay haber yapan kurumlar birbirine çekilir. Renk kayıt defterindeki yerleşim, büyüklük verilen olay sayısı. Bir kuruma ' + orTap() + ', komşuları öne çıksın.</p>' +

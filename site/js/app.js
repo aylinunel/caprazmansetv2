@@ -767,10 +767,10 @@ function pgSources(q) {
       '<p class="lede">İki kurum seçin: ikisinin de verdiği olaylarda başlıklar yan yana ' +
       "gelsin. Aynı olguyu bildiren iki cümle arasındaki farkı görmenin en doğrudan yolu budur.</p></div>";
     h += '<div class="cmp-pick">' + ["a", "b"].map(function (w) {
-      return '<div class="cmp-p"><h2 class="kp-t">Kurum ' + w.toUpperCase() + ': <b id="cmpn-' + w + '">' + (CMP[w] ? esc(srcName(CMP[w])) : "seçilmedi") + "</b></h2>" +
-        '<input type="search" class="kp-q" data-for="kp-' + w + '" placeholder="Kurum ara…" aria-label="Kurum ' + w.toUpperCase() + ' ara">' + outletPicker("kp-" + w, null, w) + "</div>";
+      return '<details class="cmp-p v7-dd" id="cmpp-' + w + '"' + (CMP[w] ? "" : " open") + '><summary><h2 class="kp-t">Kurum ' + w.toUpperCase() + ': <b id="cmpn-' + w + '">' + (CMP[w] ? esc(srcName(CMP[w])) : "seçilmedi") + '</b></h2><span class="cmp-ch"></span></summary><div class="cmp-in">' +
+        '<input type="search" class="kp-q" data-for="kp-' + w + '" placeholder="Kurum ara…" aria-label="Kurum ' + w.toUpperCase() + ' ara">' + outletPicker("kp-" + w, null, w) + "</div></details>";
     }).join("") + "</div>";
-    h += '<div id="cmpbox"></div>';
+    h += '<p id="cmpsay" class="visually-hidden" role="status"></p><div id="cmpbox"></div>';
   }
 
   if (tab === "liste") {
@@ -2593,25 +2593,21 @@ function pgEvents(q) {
   if (tab === "ilan") return pgIlan();
   var h = '<div class="wrap page">';
   if (tab === "liste") {
+    FEEDF = feedFrom(q); FEEDVIEW = FEEDF.view; if (!bg7()) FEEDF.bg = "";
     h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
-      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Her kartta olayın tarafsız başlığı, " +
-      "onu veren kurumların yelpazedeki dağılımı ve kurum sayısı var. Kartı açınca özet, bütün başlıklar " +
-      "ve olayın ayrıntılı analizi gelir. Tarih, haber türü, yanlılık türü, kapsama, taraf, kurum ve yoğunluk " +
-      "süzgeçleri birlikte çalışır.</p></div>" +
-      '<details class="v7-topics"' + (q.f === "konu" ? " open" : "") + '><summary>Konuya göre süz</summary><div class="v7-tchips" role="group" aria-label="Konular">' +
-      v3topicList().slice().sort(function (a, b) { return b.e.length - a.e.length; }).map(function (t) {
-        return '<button type="button" class="chip" data-tchip="' + esc(t.k) + '" aria-pressed="false">' + esc(t.n) + " (" + t.e.length + ")</button>"; }).join("") +
-      "</div></details>" +
-      '<div class="ctl"><input type="search" id="fq" placeholder="Olay, kurum ya da konu ara…" style="min-width:220px" value="' + esc(FEEDF.q) + '">' +
+      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
+      '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
-        .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; })) +
+        .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; }), "Konu") +
+      '<button type="button" class="chip" id="fbtn" aria-expanded="false" aria-controls="fpanel">Süzgeçler</button>' +
+      '<span class="fctl-b"></span>' +
       fSel("fsort", null, [["s", "En çok kurumun verdiği"], ["l", "En yeni"], ["o", "En eski"], ["n", "En çok haber"],
         ["p", "En ayrışan (yoğunluk aralığı)"], ["m", "En yüklü (ortalama yoğunluk)"]]) +
-      '<span style="display:inline-flex;gap:4px;margin-left:auto">' +
+      '<span class="fctl-v" role="group" aria-label="Görünüm">' +
       ["cards:Kartlar", "spectrum:Şerit", "table:Tablo"].map(function (x) {
-        var p = x.split(":"); return '<button class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
+        var p = x.split(":"); return '<button type="button" class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
           (FEEDVIEW === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</span></div>" + feedFilters() +
-      '<div class="ctl xfcount"><span id="fcount" class="mono" style="font-size:var(--fs-s);color:var(--muted)"></span></div><div id="flist"></div>';
+      '<div class="ctl xfcount"><span id="fcount" class="mono" role="status"></span><span id="fchips"></span></div><div id="flist"></div>';
   }
   if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
@@ -2648,10 +2644,14 @@ function renderFeed() {
     return b.s.length - a.s.length || b.l.localeCompare(a.l);
   });
   var sig = JSON.stringify(F);
-  var c = $("#fcount"); if (c) c.textContent = list.length + " olay";
+  var c = $("#fcount"); if (c) c.textContent = list.length.toLocaleString("tr") + " olay";
   if (renderFeed._q !== sig) { FEEDN = 60; renderFeed._q = sig; }
-  feedChips();
-  if (!list.length) { box.innerHTML = '<p class="xempty">Bu süzgeçlerle eşleşen olay yok. <button class="chip" data-freset>Süzgeçleri temizle</button></p>'; wireFeedReset(box); return; }
+  var act = feedChips();
+  if (!list.length) {
+    box.innerHTML = act.length ? '<p class="xempty">Bu süzgeçlerle eşleşen olay yok: <b>' + act.map(function (x) { return esc(x[1]); }).join(", ") +
+      '</b>.</p><button type="button" class="chip" data-fx>Süzgeçleri temizle</button>' : '<p class="xempty">Gösterilecek olay yok.</p>';
+    return;
+  }
   box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
     '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
     list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
@@ -2665,7 +2665,10 @@ function renderFeed() {
    (the section most of its headlines carry), the framing keys any of its headlines carry,
    and which side covered it more once each side is divided by its active outlets
    (e.ns, the blind-spot normalisation): ≥ 60 % left share is "left", ≤ 40 % is "right". */
-var FEEDF = { q: "", topic: "", sort: "s", from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "" };
+/* The address holds these (feedFrom/feedRoute in v7/logic.js); a page visit reads them back, feedSync writes them after each change. */
+var FEEDF; /* set in v7/core.js */
+function feedNow() { return feedRoute(Object.assign({}, FEEDF, { view: FEEDVIEW })); }
+function feedSync() { renderFeed(); setRoute(feedNow()); }
 var EVX = {};
 function evx(e) {
   if (EVX[e.i]) return EVX[e.i];
@@ -2678,7 +2681,7 @@ function evx(e) {
     side: ns == null ? "" : ns >= 60 ? "left" : ns <= 40 ? "right" : "mid" });
 }
 function fSel(id, all, opts, label) {
-  var v = FEEDF[{ ftopic: "topic", fsort: "sort", fsec: "sec", fkey: "key", fmin: "min", fside: "side", fsrc: "src", fvmin: "vmin" }[id]];
+  var v = FEEDF[id.slice(1)];
   return '<select id="' + id + '" aria-label="' + esc(label || all || "Sırala") + '">' + (all ? '<option value="">' + esc(all) + "</option>" : "") +
     opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
 }
@@ -2690,8 +2693,7 @@ function feedFilters() {
     Object.keys(x.keys).forEach(function (k) { keys[k] = (keys[k] || 0) + 1; }); });
   var d0 = DAYS[0], d1 = DAYS[DAYS.length - 1];
   var back = function (n) { var d = new Date(d1 + "T00:00Z"); d.setUTCDate(d.getUTCDate() - n + 1); return d.toISOString().slice(0, 10); };
-  return '<details class="xfilters"' + (window.innerWidth > 700 ? " open" : "") + '><summary>Süzgeçler <span id="fchips"></span></summary>' +
-    '<div class="xfgrid">' +
+  return '<div class="xfilters" id="fpanel" role="group" aria-label="Süzgeçler" hidden><div class="xfgrid">' +
     '<div class="xf"><span class="xfl">Tarih</span><div class="xfr">' +
       '<input type="date" id="ffrom" aria-label="Başlangıç günü" min="' + d0 + '" max="' + d1 + '" value="' + FEEDF.from + '">' +
       '<span aria-hidden="true">–</span><input type="date" id="fto" aria-label="Bitiş günü" min="' + d0 + '" max="' + d1 + '" value="' + FEEDF.to + '"></div>' +
@@ -2713,7 +2715,7 @@ function feedFilters() {
         .map(function (k) { return [k, "YZ: " + bg7Stats()[k].name + " (" + (bg7Stats()[k].unc + bg7Stats()[k].sup) + ")"]; })), "Bilişsel inceleme") + "</div>" : "") +
     '</div><p class="xsmall">Taraf, her tarafın verdiği kurum sayısı kendi etkin kurum sayısına bölündükten sonra ' +
     'hesaplanır (kör nokta kuralıyla aynı): sol payı %60 ve üstü “solda daha çok”, %40 ve altı “sağda daha çok”. ' +
-    'Haber türü olaydaki başlıkların çoğunun bölümü; yanlılık türü, olaydaki en az bir başlıkta görülen yapı.</p></details>';
+    'Haber türü olaydaki başlıkların çoğunun bölümü; yanlılık türü, olaydaki en az bir başlıkta görülen yapı.</p></div>';
 }
 function readFeedF() {
   var v = function (id, d) { var n = $(id); return n ? n.value : d; };
@@ -2723,29 +2725,38 @@ function readFeedF() {
     bg: v("#fbg", FEEDF.bg) };
   if (FEEDF.from && FEEDF.to && FEEDF.from > FEEDF.to) { var t = FEEDF.from; FEEDF.from = FEEDF.to; FEEDF.to = t; }
 }
-function feedChips() {
-  var F = FEEDF, c = [], box = $("#fchips"); if (!box) return;
+/* Every active filter as [FEEDF keys, label]; input ids are "f" + key. */
+function feedActive() {
+  var F = FEEDF, c = [];
   var day = function (d) { return fmtD(d + "T00:00"); };
-  if (F.from || F.to) c.push((F.from ? day(F.from) : "başından") + " – " + (F.to ? day(F.to) : "bugüne"));
-  if (F.sec) c.push(SECT[F.sec] || F.sec);
-  if (F.key) c.push(BIA[F.key] ? BIA[F.key].tr : F.key);
-  if (F.min > 5) c.push("≥ " + F.min + " kurum");
-  if (F.side) c.push({ left: "solda daha çok", mid: "dengeli", right: "sağda daha çok", bs: "kör nokta" }[F.side]);
-  if (F.src) c.push(srcName(F.src));
-  if (F.vmin) c.push("yoğunluk ≥ " + F.vmin);
-  if (F.bg) c.push(F.bg === "rev" ? "bilişsel inceleme yapılan" : "YZ: " + (bg7Stats()[F.bg] || {}).name);
-  box.innerHTML = c.length ? c.map(function (x) { return '<span class="xfchip">' + esc(x) + "</span>"; }).join("") +
-    '<button class="chip" data-freset>Temizle</button>' : "";
-  wireFeedReset(box);
+  if (F.q.trim()) c.push(["q", "“" + F.q.trim() + "”"]);
+  if (F.topic) c.push(["topic", TPX[F.topic] ? TPX[F.topic].n : F.topic]);
+  if (F.from || F.to) c.push(["from to", (F.from ? day(F.from) : "başından") + " – " + (F.to ? day(F.to) : "bugüne")]);
+  if (F.sec) c.push(["sec", SECT[F.sec] || F.sec]);
+  if (F.key) c.push(["key", BIA[F.key] ? BIA[F.key].tr : F.key]);
+  if (F.min > 5) c.push(["min", "≥ " + F.min + " kurum"]);
+  if (F.side) c.push(["side", { left: "solda daha çok", mid: "dengeli", right: "sağda daha çok", bs: "kör nokta" }[F.side]]);
+  if (F.src) c.push(["src", srcName(F.src)]);
+  if (F.vmin) c.push(["vmin", "yoğunluk ≥ " + F.vmin]);
+  if (F.bg) c.push(["bg", F.bg === "rev" ? "bilişsel inceleme yapılan" : "YZ: " + (bg7Stats()[F.bg] || {}).name]);
+  return c;
 }
-function wireFeedReset(root) {
-  [].forEach.call(root.querySelectorAll("[data-freset]"), function (b) {
-    b.onclick = function (ev) { ev.preventDefault();
-      FEEDF = { q: "", topic: "", sort: FEEDF.sort, from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "" };
-      FEEDIDS.forEach(function (id) { var n = $(id); if (!n) return;
-        if (id === "#fsort") return; n.value = id === "#fmin" ? "5" : id === "#fvmin" ? "0" : ""; });
-      renderFeed(); };
-  });
+function feedChips() {
+  var act = feedActive(), n = act.filter(function (x) { return x[0] !== "q" && x[0] !== "topic"; }).length;
+  $("#fbtn").innerHTML = "Süzgeçler" + (n ? ' <b class="num">' + n + '</b><span class="visually-hidden"> etkin</span>' : "");
+  $("#fchips").innerHTML = act.length ? act.map(function (x) {
+    return '<button type="button" class="chip xfchip" data-fx="' + x[0] + '" aria-label="Süzgeci kaldır: ' + esc(x[1]) + '"><span>' + esc(x[1]) + '</span><span aria-hidden="true">×</span></button>'; }).join("") +
+    '<button type="button" class="chip" data-fx>Tümünü temizle</button>' + shareBtn(feedNow()) : "";
+  return act;
+}
+/* A chip clears its own keys, an empty data-fx clears them all. Focus: the chip that took its place, else the filter button. */
+function feedClear(b) {
+  var keys = b.getAttribute("data-fx"), at = [].indexOf.call(document.querySelectorAll("#fchips .xfchip"), b);
+  (keys || "q topic from to sec key min side src vmin bg").split(" ").forEach(function (k) {
+    var n = $("#f" + k), v = { min: 5, vmin: 0 }[k] || ""; FEEDF[k] = v; if (n) n.value = k === "vmin" ? "0" : v; });
+  feedSync();
+  var left = document.querySelectorAll("#fchips .xfchip");
+  (keys && left[Math.min(at, left.length - 1)] || $("#fbtn")).focus();
 }
 
 /* ---------- Kör noktalar ---------- */
@@ -2841,7 +2852,7 @@ document.addEventListener("click", function (ev) {
     function () { b.disabled = false; b.textContent = "Spotlar yüklenemedi, yeniden deneyin"; });
 });
 function artRows(e) {
-  var arts = e.a.map(function (i) { return ART[i]; }).filter(function (a) {
+  var all = e.a.map(function (i) { return ART[i]; }), arts = all.filter(function (a) {
     return ARTSIDE === "all" || sideOf(a.s) === ARTSIDE; });
   arts.sort(function (x, y) {
     if (ARTSORT === "lean") {
@@ -2853,8 +2864,9 @@ function artRows(e) {
     return x.d.localeCompare(y.d);
   });
   var read = readLog().a;
-  return arts.map(function (a) {
+  var row = function (a, g) {
     var sd = sideOf(a.s), o = ownOf(a.s), rep = e.rep && e.rep[a.i];
+    if (g.arts.indexOf(ART[rep]) >= 0) rep = null;
     return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) + "</a>" +
       '<span class="xlean ' + sd + '">' + SIDE[sd] + (SRC[a.s] && SRC[a.s].lean != null ? " · " + SRC[a.s].lean : "") + "</span>" +
       '<span class="xsmall">' + esc(o[1]) + "</span>" +
@@ -2864,8 +2876,19 @@ function artRows(e) {
       '<div class="xart-f"><span class="tag' + (a.v >= 45 ? " b" : "") + '">' + esc(bandOf(a.v).tr) + " · " + a.v + "</span>" +
       (a.lv != null ? '<span class="tag" title="Aynı kurallarla spotun puanı">spot · ' + a.lv + "</span>" : "") +
       (rep ? '<span class="tag">' + esc(srcName(ART[rep].s)) + " başlığının neredeyse aynısı</span>" : "") + v3noticeTag(a) +
+      (g.n > 1 && g.arts.length === 1 ? '<span class="tag">' + (g.n - 1) + " kurum daha aynı başlığı kullandı</span>" : "") +
       (read.indexOf(a.i) >= 0 ? '<span class="tag g">okundu</span>' : "") + "</div></div>";
-  }).join("") || '<p class="xempty">Bu tarafta haber yok.</p>';
+  };
+  var groups = headGroups(arts, all);
+  return (groups.some(function (g) { return g.arts.length > 1; }) ? '<p class="xsmall" style="margin:0 0 10px">Kelimeleri aynı olan başlıklar birlikte gösterilir; tırnağa alınan söz farklıysa ayrı kalır. Aynı başlık, kimin kimden aldığını göstermez.</p>' : "") +
+    groups.map(function (g) {
+      if (g.arts.length === 1) return row(g.arts[0], g);
+      var outs = g.arts.map(function (a) { return a.s; }).filter(function (s, i, x) { return x.indexOf(s) === i; });
+      return '<details class="xart xart-g"><summary><span class="xart-t">' + esc(g.arts[0].t) + '</span><span class="xart-gn"><b>' + g.n + " kurum aynı başlığı kullandı</b>" +
+        (ARTSIDE !== "all" ? " · bu sekmede " + g.arts.length + " başlık" : g.arts.length > g.n ? " · " + g.arts.length + " başlık" : "") + "</span>" +
+        '<span class="xart-gs">' + outs.map(function (s) { return '<span><i class="v7-ld ' + bloc(s) + '"></i>' + esc(srcName(s)) + "</span>"; }).join(" ") + "</span></summary>" +
+        g.arts.map(function (a) { return row(a, g); }).join("") + "</details>";
+    }).join("") || '<p class="xempty">Bu tarafta haber yok.</p>';
 }
 /* ================================================================ BENİM */
 function forYou() {
@@ -3068,17 +3091,20 @@ function v2After(path, tab, params) {
   wireGo(document); wireFollow(document);
   if (path === "/olaylar" && tab === "liste") {
     renderFeed();
+    $("#fbtn").onclick = function () { var p = $("#fpanel"); p.hidden = !p.hidden; this.setAttribute("aria-expanded", String(!p.hidden)); };
+    $("#fchips").onclick = $("#flist").onclick = function (ev) { var b = ev.target.closest("[data-fx]"); if (b) feedClear(b); };
+    if (params.f === "konu") $("#ftopic").focus();
     FEEDIDS.forEach(function (s) {
-      var n = $(s); if (n) n[s === "#fq" ? "oninput" : "onchange"] = renderFeed; });
+      var n = $(s); if (n) n[s === "#fq" ? "oninput" : "onchange"] = feedSync; });
     [].forEach.call(document.querySelectorAll("[data-frange]"), function (b) {
-      b.onclick = function () { $("#ffrom").value = b.getAttribute("data-frange"); $("#fto").value = ""; renderFeed(); };
+      b.onclick = function () { $("#ffrom").value = b.getAttribute("data-frange"); $("#fto").value = ""; feedSync(); };
     });
     [].forEach.call(document.querySelectorAll("[data-fv2]"), function (b) {
       b.onclick = function () {
         FEEDVIEW = b.getAttribute("data-fv2");
         [].forEach.call(document.querySelectorAll("[data-fv2]"), function (o) {
           o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-        renderFeed();
+        feedSync();
       };
     });
   }
@@ -3192,16 +3218,6 @@ function v2bAfter(path, tab, params) {
   dmHeads(document.getElementById("view")); dmMount(document.getElementById("view")); fogMount(document.getElementById("view")); foilMount(document.getElementById("view")); dmFeedWatch(document.getElementById("view"));
   if (path === "/oruntu") wireOruntu(params.q || "genel", params.f);
   if (path === "/olaylar" && tab === "ilan") wireIlan();
-  if (path === "/olaylar" && tab === "liste") {
-    [].forEach.call(document.querySelectorAll("[data-tchip]"), function (b) {
-      b.onclick = function () {
-        var on = b.getAttribute("aria-pressed") !== "true", sel = $("#ftopic");
-        [].forEach.call(document.querySelectorAll("[data-tchip]"), function (o) { o.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        if (sel) { sel.value = on ? b.getAttribute("data-tchip") : ""; renderFeed(); }
-      };
-    });
-  }
   /* Every page header names its section and says what the section is for (after dmHeads, which reads the old eyebrow). */
   var sg = navGroup(path), sn = sg && NAV_SUB[sg];
   if (sn) {
@@ -3738,7 +3754,7 @@ function splitBlock(e) {
   return '<section class="xspwrap" id="spwrap"><div class="xsec-h"><h2>' + splitTitle(e) + '</h2></div>' +
     '<div id="spcard">' + splitCard(e, pair) + "</div>" +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
-    '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label></div>" +
+    '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
     '<div class="xsp-leg"><span><mark class="mw">İşaretli kelime</mark>: kurumlar arasında ayrışan</span>' +
     '<span>Varsayılan çift, olayı veren en soldaki ve en sağdaki kurum. Başlıklar kısaltılmadan, olduğu gibi.</span>' +
     '<button class="xflag' + (flagged ? " on" : "") + '" id="markflag">' + (flagged ? "Bildirildi — teşekkürler" : "Bu işaret yanlış mı?") + "</button></div></section>";
@@ -3797,7 +3813,8 @@ function pgSource(q) {
   var chip = '<span class="xlean ' + (placed ? sd : "none") + '">' + glossTerms(placed ? SIDE[sd] + " · yerleşim " + p.lean + "/100" : "Yerleşimsiz · yerleşim kaydı yok") + "</span>";
   var h = '<div class="wrap page v7-kp"><nav class="v7-bc" aria-label="Konum"><a href="#/kurumlar">Kurumlar</a><span aria-hidden="true">›</span><span aria-current="page">' + name + "</span></nav>" +
     '<div class="phead"><div class="eyebrow">Kurum</div><h1>' + name + "</h1>" + (p.note ? '<p class="lede">' + esc(p.note) + "</p>" : "") +
-    '<div class="xsrc-top">' + chip + '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + '</span><span class="xsmall num">' + v3haberCount(k, st.n) + " haber</span>" + followBtn("s", k) + "</div></div>";
+    '<div class="xsrc-top">' + chip + '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + '</span><span class="xsmall num">' + v3haberCount(k, st.n) + " haber</span>" + followBtn("s", k) +
+    '<a class="xfollow" href="#/kurumlar?t=karsilastir&a=' + encodeURIComponent(k) + '">Karşılaştır</a></div></div>';
   h += lensSection(k);
   var evs = orEvents(), mine = evs.filter(function (e) { return e.s.indexOf(k) >= 0; }), dl = kuDil(k), rr = rank5Rows().filter(function (x) { return x.s === k; })[0];
   var kis = outletKisaca({ name: p.n, events: mine.length, total: evs.length, mean: dl && dl.row.mean, blocMean: dl && dl.bl, placed: placed,
@@ -3837,7 +3854,7 @@ function pgSource(q) {
 function compareMark(a, b) {
   var col = function (s) { var sd = bloc(s); return sd === "left" ? "#E8556B" : sd === "right" ? "#4586EE" : "#8A93B0"; };
   return '<img class="xcmp-mark" alt="Karşılaştırma işareti: üst yarı ' + esc(srcName(a)) + ", alt yarı " + esc(srcName(b)) + '" src="' +
-    svgURI((LOGO.cmp || "").replace("#E8556B", col(a)).replace("#4586EE", col(b))) + '">';
+    svgURI((LOGO.cmp || "").replace(/#E8556B|#4586EE/g, function (c) { return col(c === "#E8556B" ? a : b); })) + '">';
 }
 var CMP = { a: "", b: "" };
 /* Opens on a pair that actually has shared stories and a real gap, so the view demonstrates itself instead of starting empty. */
@@ -3887,7 +3904,7 @@ function renderCompare() {
   });
   rows.sort(function (x, y) { return y.e.s.length - x.e.s.length || y.d - x.d; });
   var nA = srcName(A), nB = srcName(B);
-  var h = '<section class="sec v7-kisaca"><h2>Kısaca</h2><ul class="v7-brief">' + cmpBrief(A, B, rows).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
+  var h = '<section class="sec v7-kisaca"><h2>Kısaca</h2><ul class="v7-brief">' + cmpBrief(A, B, rows).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + shareBtn("/kurumlar?t=karsilastir&a=" + A + "&b=" + B) + "</section>";
   if (!rows.length) { box.innerHTML = h; return; }
   var mA = rows.reduce(function (t, r) { return t + r.a.v; }, 0) / rows.length, mB = rows.reduce(function (t, r) { return t + r.b.v; }, 0) / rows.length;
   h += '<div class="xcmp-sum panel">' + compareMark(A, B) + '<div class="xcmp-k"><b class="num">' + rows.length + "</b><span>ortak olay</span></div>" +
@@ -3960,14 +3977,56 @@ document.addEventListener("click", function (ev) {
   var nm = document.getElementById("cmpn-" + w); if (nm) nm.textContent = CMP[w] ? srcName(CMP[w]) : "seçilmedi";
   try { history.replaceState(null, "", "#/kurumlar?t=karsilastir&a=" + CMP.a + "&b=" + CMP.b); } catch (e) {}
   renderCompare();
+  /* a chosen outlet folds its picker, so the result below moves into view; screen readers hear the result's first line */
+  if (CMP[w]) {
+    var p = document.getElementById("cmpp-" + w), q = p.querySelector(".kp-q");
+    q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true }));
+    p.open = false; p.querySelector("summary").focus();
+  }
+  var line = $("#cmpbox .v7-brief li, #cmpbox .note");
+  $("#cmpsay").textContent = (CMP.a && CMP.b ? srcName(CMP.a) + " ve " + srcName(CMP.b) + ": " : "") + (line ? line.textContent : "");
 });
 
 /* ------------------------------------------------------------ corrections */
 function fixLink(kind, id, label) {
   return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Hata notu al</button>';
 }
-function openFix(kind, id, label) {
-  var old = $("#xfix"); if (old) old.remove();
+/* Both dialogs (correction note, headline objection): one at a time; Escape, a click outside and a route change close it; Tab stays
+   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. */
+var DRAFTS = {}, DLG_CLOSE = null;
+function wireDialog(d, opener, key) {
+  var f = d.querySelector("form"), old = DRAFTS[key] || {};
+  if (DLG_CLOSE) DLG_CLOSE(true);
+  var fields = function () { return [].filter.call(f.elements, function (x) { return x.name && x.type !== "checkbox"; }); }; /* consent is given anew each time */
+  fields().forEach(function (x) {
+    if (old[x.name] === undefined) return;
+    if (x.type === "radio") x.checked = x.value === old[x.name]; else x.value = old[x.name];
+  });
+  f.addEventListener("input", function () {
+    var v = DRAFTS[key] = {};
+    fields().forEach(function (x) { if (x.type !== "radio" || x.checked) v[x.name] = x.value; });
+  });
+  var onKey = function (ev) {
+    if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
+    if (ev.key !== "Tab") return;
+    var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) {
+      return !x.disabled && x.tabIndex >= 0 && x.offsetParent !== null && (x.type !== "radio" || x.checked); });
+    var first = fo[0], last = fo[fo.length - 1], at = document.activeElement, out = !f.contains(at);
+    if (ev.shiftKey && (out || at === first)) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && (out || at === last)) { ev.preventDefault(); first.focus(); }
+  };
+  function close(leaving) {
+    document.removeEventListener("keydown", onKey); DLG_CLOSE = null;
+    d.remove(); if (leaving !== true) opener.focus();
+  }
+  DLG_CLOSE = close;
+  document.addEventListener("keydown", onKey); /* on the document: a click on plain text moves focus out of the form */
+  d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.closest("[data-x]")) close(); });
+  document.body.appendChild(d);
+  return { done: function () { delete DRAFTS[key]; } };
+}
+addEventListener("hashchange", function () { if (DLG_CLOSE) DLG_CLOSE(true); });
+function openFix(kind, id, label, opener) {
   var target = { olay: "Olay", kurum: "Kurum profili", ozet: "Özet", genel: "Genel" }[kind] || "Genel";
   var d = document.createElement("div");
   d.id = "xfix"; d.className = "xfix"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "xfix-h");
@@ -3977,12 +4036,7 @@ function openFix(kind, id, label) {
     '<label>Kanıt bağlantısı <span class="xsmall">(isteğe bağlı, https://)</span><input name="url" type="url" inputmode="url" placeholder="https://"></label>' +
     '<p class="xsmall"><b>Bu not kimseye gönderilmez.</b> Yalnızca bu tarayıcıda saklanır ve sitedeki kaydı değiştirmez.</p>' +
     '<p class="xfix-err" role="alert"></p><div class="xfix-b"><button type="button" class="chip" data-x>Vazgeç</button><button type="submit" class="xbtn">Bu tarayıcıya kaydet</button></div></form>';
-  document.body.appendChild(d);
-  var f = d.querySelector("form"), err = d.querySelector(".xfix-err");
-  var close = function () { d.remove(); };
-  d.querySelector("[data-x]").onclick = close;
-  d.addEventListener("click", function (ev) { if (ev.target === d) close(); });
-  d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  var f = d.querySelector("form"), err = d.querySelector(".xfix-err"), dlg = wireDialog(d, opener, "fix|" + kind + "|" + id);
   f.onsubmit = function (ev) {
     ev.preventDefault();
     var what = f.what.value.trim(), url = f.url.value.trim();
@@ -3990,10 +4044,10 @@ function openFix(kind, id, label) {
     if (url && !/^https:\/\/\S+\.\S+/.test(url)) { err.textContent = "Kanıt bağlantısı https:// ile başlamalı."; f.url.focus(); return; }
     var list = lsGet("cm2-fixes", []) || [];
     list.push({ kind: kind, id: id, label: label, what: what, url: url, at: new Date().toISOString(), status: "kaydedildi" });
-    lsSet("cm2-fixes", list);
+    lsSet("cm2-fixes", list); dlg.done();
     f.innerHTML = '<h2 id="xfix-h">Notunuz bu tarayıcıya kaydedildi.</h2><p>Kimseye gönderilmedi.</p>' +
       '<div class="xfix-b"><button type="button" class="xbtn" data-x>Kapat</button></div>';
-    f.querySelector("[data-x]").onclick = close; f.querySelector("[data-x]").focus();
+    f.querySelector("[data-x]").focus();
   };
   setTimeout(function () { f.what.focus(); }, 20);
 }
@@ -4001,7 +4055,7 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-fix]");
   if (!b) return;
   var p = b.getAttribute("data-fix").split("|");
-  openFix(p[0], p[1], p.slice(2).join("|"));
+  openFix(p[0], p[1], p.slice(2).join("|"), b);
 });
 
 /* -------------------------------------------------------------- method */
@@ -4181,6 +4235,7 @@ function v2cAfter(path, tab, params) {
       SPLITPAIR[e.i] = [a.value, b.value];
       box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : splitCard(e, [a.value, b.value]);
       $("#spwrap h2").textContent = splitTitle(e);
+      setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;
@@ -4477,20 +4532,10 @@ function v3openAppeal(btn) {
     '<p class="xsmall">' + esc(t3("appealNoPromise")) + "</p>" +
     '<p class="cm3-err" role="alert"></p>' +
     '<div class="cm3-a-b"><button type="button" class="chip" data-x>' + esc(t3("appealCancel")) + '</button><button type="submit" class="xbtn">' + esc(t3("appealSend")) + "</button></div></form>";
-  document.body.appendChild(d);
   var f = d.querySelector("form"), err = d.querySelector(".cm3-err"), cnt = d.querySelector("#cm3a-c");
-  var close = function () { d.remove(); btn.focus(); };
-  d.querySelector("[data-x]").onclick = close;
-  d.addEventListener("click", function (ev) { if (ev.target === d) close(); });
-  d.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
-    if (ev.key !== "Tab") return;
-    var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) { return !x.disabled && x.tabIndex >= 0 && x.offsetParent !== null; });
-    var first = fo[0], last = fo[fo.length - 1];
-    if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
-  });
+  var dlg = wireDialog(d, btn, "appeal|" + sp.getAttribute("data-e") + "|" + A.outlet + "|" + B.outlet);
   f.text.oninput = function () { cnt.textContent = t3("appealCount", { n: f.text.value.trim().length }); };
+  f.text.oninput();
   var ERR = { name: "errName", email: "errEmail", text: "errText", link: "errLink", consent: "errConsent", word: "errWord" };
   function failMessage(r, first) {
     if (first) return t3(ERR[first]);
@@ -4507,8 +4552,9 @@ function v3openAppeal(btn) {
     var storage = null; try { storage = window.localStorage; } catch (e) {}
     CM3.appeal.submit(inp, { fetch: window.fetch && window.fetch.bind(window), endpoint: CM3.CONFIG.correctionEndpoint, storage: storage }).then(function (r) {
       if (r.ok) {
+        dlg.done();
         f.innerHTML = '<h2 id="cm3a-h">' + esc(t3("appealOk", { id: r.id })) + '</h2><div class="cm3-a-b"><button type="button" class="xbtn" data-x>' + esc(t3("close")) + "</button></div>";
-        var x = f.querySelector("[data-x]"); x.onclick = close; x.focus();
+        f.querySelector("[data-x]").focus();
         return;
       }
       var first = r.errors && r.errors.filter(function (k) { return ERR[k]; })[0];
@@ -4990,7 +5036,8 @@ function route() {
   motionUnmount();
   v3readShadow();
   v3scrub();
-  var raw = location.hash.replace(/^#/, "") || "/";
+  var raw = location.hash.replace(/^#/, "") || "/", shared = shareRoute(raw);
+  if (shared) { setRoute(shared); raw = shared; }
   var qi = raw.indexOf("?"), params = {}, path = raw;
   if (qi >= 0) {
     path = raw.slice(0, qi);
@@ -5019,6 +5066,7 @@ function route() {
   var home = false;
   var admin = path === ADMIN.p;
   document.body.classList.toggle("admin", admin);
+  document.title = pageTitle(path, sec, tab, params);
 
   var skip = '<a class="skip visually-hidden focusable" href="#view">İçeriğe atla</a>';
   document.getElementById("app").innerHTML = skip + (admin
@@ -5455,7 +5503,7 @@ function bg7Concept(key) {
 }
 /* ---- 7.0 public views built on the reviews ---- */
 document.addEventListener("click", function (ev) {
-  var r = ev.target.closest && ev.target.closest("[data-bias7]"); if (r) openBias(r.getAttribute("data-bias7"));
+  var r = ev.target.closest && !ev.target.closest(".gl,.gl-pop") && ev.target.closest("[data-bias7]"); if (r) openBias(r.getAttribute("data-bias7"));
 });
 /* Outlet rates: events where this outlet's headline was quoted as AI evidence, over reviewed events it covered. */
 function bg7Rates() {

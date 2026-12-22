@@ -71,11 +71,40 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const got = (await page.$$eval(".xnav-l a", (as) => as.map((a) => a.textContent.trim()))).join(",");
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
+    if (route === "#/olaylar" && w === 1280 && theme === "light") {
+      /* filters live in the address: they survive a reload, and the plain #name a shared link carries restores the same view */
+      const view = () => page.evaluate(() => [location.hash, document.querySelector("#fcount").textContent, document.querySelector("#fq").value, document.querySelector("#fmin").value, document.querySelector('[data-fv2="table"]').getAttribute("aria-pressed")].join("|"));
+      const n0 = await page.evaluate(() => history.length);
+      await page.fill("#fq", "ankara"); await page.click("#fbtn"); await page.selectOption("#fmin", "8"); await page.click('[data-fv2="table"]');
+      const v0 = await view(), n1 = await page.evaluate(() => history.length);
+      if (!v0.startsWith("#/olaylar?t=liste&q=ankara&min=8&view=table|") || n1 !== n0) fails.push(`${tag}: filters not kept in the address, or new history entries (${n0} to ${n1}): ${v0}`);
+      await page.reload(); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
+      if (await view() !== v0) fails.push(`${tag}: after reload ${await view()}, want ${v0}`);
+      await page.evaluate(() => { location.hash = "#/yontem"; }); await until(page, () => !document.querySelector("#fcount"));
+      await page.evaluate(() => { location.hash = "#olaylar-t-liste-q-ankara-min-8-view-table"; }); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
+      if (await view() !== v0) fails.push(`${tag}: shared name gave ${await view()}, want ${v0}`);
+    }
     if (route.startsWith("#/olaylar?t=liste&f=konu") && w === 1280) {
-      const n0 = await page.$eval("#fcount", (e) => e.textContent);
-      await page.click(".v7-tchips .chip"); await until(page, (n) => document.getElementById("fcount").textContent !== n, n0);
-      const n1 = await page.$eval("#fcount", (e) => e.textContent);
-      if (n0 === n1) fails.push(`${tag}: topic chip did not change event count (${n0})`);
+      /* the topic link lands on the topic select; every other filter waits behind one button; chips undo filters one by one */
+      const st = () => page.evaluate(() => { const q = (s) => document.querySelector(s); return { n: q("#fcount").textContent, chips: document.querySelectorAll("#fchips .xfchip").length,
+        btn: q("#fbtn").textContent, open: !q("#fpanel").hidden && q("#fbtn").getAttribute("aria-expanded") === "true", focus: document.activeElement.id || document.activeElement.dataset.fx }; });
+      const s0 = await st();
+      if (s0.focus !== "ftopic" || s0.open || s0.chips) fails.push(`${tag}: topic link landed wrong: ${JSON.stringify(s0)}`);
+      await page.selectOption("#ftopic", { index: 1 });
+      const s1 = await st();
+      if (s1.n === s0.n || s1.chips !== 1) fails.push(`${tag}: topic did not change event count (${s0.n}) or add a chip (${s1.chips})`);
+      await page.click("#fbtn"); await page.selectOption("#fmin", "8"); await page.selectOption("#fvmin", "10");
+      const s2 = await st();
+      if (!s2.open || s2.chips !== 3 || !/2 etkin/.test(s2.btn)) fails.push(`${tag}: filter panel or count wrong: ${JSON.stringify(s2)}`);
+      await page.click("#fchips [data-fx=topic]");
+      const s3 = await st();
+      if (s3.chips !== 2 || s3.focus !== "min" || await page.inputValue("#ftopic")) fails.push(`${tag}: removing a chip: ${JSON.stringify(s3)}`);
+      await page.fill("#fq", "zzqxw");
+      const empty = await page.$eval("#flist", (e) => e.textContent);
+      if (!/zzqxw/.test(empty) || !/≥ 8 kurum/.test(empty)) fails.push(`${tag}: empty result does not name its filters: ${empty}`);
+      await page.click("#flist [data-fx]");
+      const s4 = await st();
+      if (s4.n !== s0.n || s4.chips || s4.focus !== "fbtn") fails.push(`${tag}: clearing all: ${JSON.stringify(s4)}, want ${s0.n}`);
     }
     if (route.startsWith("#/olay?e=")) {
       // 8.2: every AI finding is an evidence card with exactly one "AI hipotezi" stamp, and no line reports a zero as a result.
@@ -103,9 +132,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (w === 1280 && theme === "light") console.log(`review status on ${route}: ${rv.n} findings; ${rv.line}`);
       const ok = await page.evaluate(() => {
         const q = (s) => document.querySelector(s);
-        const seq = [q(".xstory .xh1") || q(".phead"), q(".v7-kisaca"), q(".xspwrap"), q("#alist"), q(".v7-time")]
+        const seq = [q(".xstory .xh1") || q(".phead"), q(".xspwrap"), q(".v7-kisaca"), q("#alist"), q(".v7-time")]
           .concat([...document.querySelectorAll("details.v7-deep")], [q(".v7-outsec")]);
-        const nm = ["header", ".v7-kisaca", ".xspwrap", "#alist", ".v7-time", "deep", "deep", "deep", "deep", ".v7-outsec"];
+        const nm = ["header", ".xspwrap", ".v7-kisaca", "#alist", ".v7-time", "deep", "deep", "deep", "deep", ".v7-outsec"];
         let prev = null;
         for (let i = 0; i < seq.length; i++) {
           if (!seq[i]) { if (i < 5 || i === seq.length - 1) return "missing " + nm[i]; continue; }
@@ -120,6 +149,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         }
         const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En soldaki ve en sağdaki kurum") return "split block title";
         if (!/Başka iki kurumu karşılaştır/.test(q(".xspwrap").textContent)) return "picker label";
+        const tab = +q('[data-as="all"] .num').textContent, links = document.querySelectorAll("#alist a.xart-t").length;
+        if (links !== tab) return `headline list links ${links} of ${tab} headlines`;
+        if ([...document.querySelectorAll("#alist details.xart-g")].some((d) => d.querySelectorAll("a.xart-t").length < 2)) return "headline group with fewer than 2 headlines";
         if (!q("#asort") || q("#asort").value !== "lean") return "headline sort not lean";
         if (!/kurum verdi · \d+ sol, \d+ merkez, \d+ sağ/.test(q(".xstory").textContent)) return "header count line";
         for (const el of document.querySelectorAll("[data-cm3], .cm3-voices, .cm3-counter, .xvoices"))
@@ -210,6 +242,11 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         const cs = document.querySelectorAll(".v7-concept").length;
         if (cs < 129) return `only ${cs} .v7-concept`;
         if (document.querySelectorAll(".v7-concept .yz-badge").length < 1) return "no yz badge in concepts";
+        document.querySelector(".v7-concept .yz-badge").click();   // the stamp opens its glossary popup, not the card it sits in
+        const pop = document.querySelector(".v7-concept .gl-pop"), dlg = document.getElementById("mdlB");
+        if (!pop || !document.querySelector(".ym " + "#" + pop.querySelector("a").getAttribute("href").split("s=")[1])) return "badge popup or its link target missing";
+        if (dlg && dlg.textContent) return "badge click opened the concept card";
+        document.body.click(); if (document.querySelector(".gl-pop")) return "badge popup does not close";
         return "";
       }, route);
       if (bad) fails.push(`${tag}: yontem ${bad}`);
@@ -307,6 +344,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (route === "#/") {
       const g = await page.evaluate(() => { const b = [...document.querySelectorAll(".fh [role=group] button")]; return [b.length, b.filter((x) => x.getAttribute("aria-pressed") === "true").length, (document.querySelector(".fh-cta") || {}).textContent, document.querySelector(".fh-cta") && document.querySelector(".fh-cta").getAttribute("href"), !!document.getElementById("bu-hafta")]; });
       if (g[0] !== 2) fails.push(`${tag}: .fh toggle has ${g[0]} buttons`);
+      const go = await page.$$eval(".fh-set", (x) => x.map((s) => { const a = s.querySelectorAll("a[href^='#/olay?e=']"), r = s.getBoundingClientRect(); return a.length === 1 && document.elementFromPoint(r.left + 20, r.top + r.height / 2) === a[0]; }).join());
+      if (go !== "true,true") fails.push(`${tag}: each hero card must be one link to the event: ${go}`);
       /* Hero: both headlines visible, neutral at load (none pressed, --k .5), a click tints toward the clicked outlet's bloc
          (Sol 0, Sağ 1 — by bloc, not position), the other label swaps, clicking the pressed one returns to neutral; the card ends above the dock. */
       const hero = async (lbl) => {
@@ -334,6 +373,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (g[2] !== "Bu haftanın ayrışmalarını gör ↓" || g[3] !== "#bu-hafta" || !g[4]) fails.push(`${tag}: .fh-cta / #bu-hafta wrong: ${g}`);
       const fd = await page.evaluate(() => [document.querySelectorAll("#bu-hafta .v7-fc").length, !!document.querySelector("#bu-hafta h2"), document.querySelectorAll(".v7-how .v7-hsteps > li").length === 3, document.querySelectorAll(".v7-hgrid .v7-hc").length, document.documentElement.scrollWidth > innerWidth]);
       if (fd[0] > 6 || !fd[1] || !fd[2] || fd[3] !== 5) fails.push(`${tag}: homepage feed/steps/links wrong: ${fd}`);
+      const od = await page.evaluate(() => [document.querySelector(".fh").nextElementSibling.id, document.querySelectorAll(".v7-yn-band").length, [...document.querySelectorAll(".v7-yn-band a")].map((x) => x.getAttribute("href")).join()]);
+      if (od.join("|") !== "bu-hafta|1|#/yeni82,#/oruntu?q=yz,#/yenilikler") fails.push(`${tag}: feed is not right after the hero, or the news band lost a link: ${od.join("|")}`);
       if (w === 390 && fd[4]) fails.push(`${tag}: home horizontal scroll`);
       const bt = await page.evaluate(() => document.body.innerText);
       if (/orTap\(\)/.test(bt) || bt.indexOf('" + ') >= 0) fails.push(`${tag}: homepage text shows leaked code`);
@@ -654,6 +695,45 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       }
       await uctx.close();
     }
+  }
+  /* Compare page (R4) and dialogs (R7): picking an outlet folds its picker and shows the result; dialogs close on Escape and Back,
+     keep Tab inside, return focus and keep typed text until it is saved. */
+  {
+    const url = (r) => `http://127.0.0.1:${port}/index.html${r}`, ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+    const bad = (m) => fails.push(`compare/dialogs: ${m}`), go = async (h, sel) => { await page.evaluate((x) => { location.hash = x; }, h); await until(page, (s) => document.querySelector(s), sel); await sleep(300); };
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await page.goto(url("#/kurum?s=aa")); await until(page, () => document.querySelector(".xsrc-top a.xfollow"), null, 15000);
+    await page.click(".xsrc-top a.xfollow"); await until(page, () => document.querySelector("#cmpp-b"));
+    if (await page.evaluate(() => document.querySelector("#cmpp-a").open || !document.querySelector("#cmpp-b").open)) bad("profile link: want A chosen and folded, B open");
+    const none = await page.evaluate(() => { const s = DATA.S.find((x) => x.lean == null && x.s !== "aa" && document.querySelector(`#kp-b [data-s="${x.s}"]`)); return s && s.s; });
+    if (!none) bad("no unplaced outlet in picker B");
+    else {
+      await page.focus(`#kp-b [data-s="${none}"]`); await page.keyboard.press("Enter"); await sleep(300);
+      const o = await page.evaluate(() => ({ open: document.querySelector("#cmpp-b").open, f: document.activeElement === document.querySelector("#cmpp-b summary"), say: document.querySelector("#cmpsay").textContent, y: document.querySelector("#cmpbox").getBoundingClientRect().top + scrollY, h: location.hash }));
+      if (o.open || !o.f || !/ ve .+: ./.test(o.say) || o.y > 600 || !o.h.endsWith("&b=" + none)) bad(`after picking B: ${JSON.stringify(o)}`);
+    }
+    for (const [name, btn, dlg, field] of [["note", ".xfoot [data-fix]", ".xfix", "what"], ["objection", ".cm3-appeal", ".cm3-dlg", "text"]]) {
+      if (name === "objection") await page.evaluate(() => { CM3.CONFIG.correctionEndpoint = "https://test.invalid"; window.fetch = async () => ({ json: async () => ({ result: { data: { json: { id: 7 } } } }) }); });
+      await go("#/", "#view"); await go("#/olay?e=s4374", btn);
+      const show = async () => { await page.focus(btn); await page.keyboard.press("Enter"); await until(page, (s) => document.querySelector(s), dlg); await sleep(100); };
+      const st = () => page.evaluate(([b, d, f]) => ({ n: document.querySelectorAll(d).length, back: document.activeElement === document.querySelector(b), in: !!document.activeElement.closest(d), v: (document.querySelector(`${d} [name=${f}]`) || {}).value }), [btn, dlg, field]);
+      const T = "Bu kelime alıntının içinde geçiyor.";
+      await show(); await page.fill(`${dlg} [name=${field}]`, T);
+      for (const k of ["Tab", "Shift+Tab"]) for (let i = 0; i < 14; i++) { await page.keyboard.press(k); if (!(await st()).in) { bad(`${name}: ${k} left the dialog`); break; } }
+      await page.click(`${dlg} h2`); await page.keyboard.press("Escape");
+      let s = await st(); if (s.n || !s.back) bad(`${name}: Escape after a click on text ${JSON.stringify(s)}`);
+      await show(); s = await st(); if (s.v !== T) bad(`${name}: draft lost on Escape`);
+      await page.mouse.click(5, 5); s = await st(); if (s.n || !s.back) bad(`${name}: outside click ${JSON.stringify(s)}`);
+      await show(); await page.goBack(); await sleep(800); s = await st(); if (s.n) bad(`${name}: still open after Back`);
+      await page.goForward(); await until(page, (b) => document.querySelector(b), btn); await sleep(800);
+      await show(); s = await st(); if (s.v !== T) bad(`${name}: draft lost on Back`);
+      if (name === "objection") { await page.fill(`${dlg} [name=name]`, "Deneme"); await page.fill(`${dlg} [name=email]`, "deneme@example.com"); await page.check(`${dlg} [name=consent]`); }
+      await page.click(`${dlg} [type=submit]`); await until(page, (d) => !document.querySelector(d + " textarea"), dlg);
+      await page.click(`${dlg} [data-x]`); s = await st(); if (s.n || !s.back) bad(`${name}: close after saving ${JSON.stringify(s)}`);
+      await show(); s = await st(); if (s.v !== "") bad(`${name}: draft kept after saving`);
+      await page.keyboard.press("Escape");
+    }
+    await ctx.close();
   }
   await browser.close(); srv.close();
   fails.forEach((f) => console.error("FAIL", f));
