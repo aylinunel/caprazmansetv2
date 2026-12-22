@@ -52,18 +52,18 @@ function ptHeat(o) {
   var cw = 40, rh = 22, lw = 140, top = 100, W = lw + o.cols.length * cw + 70, H = top + o.rows.length * rh + 8, g = "";
   o.cols.forEach(function (c, i) {
     g += '<g transform="translate(' + (lw + i * cw + cw / 2) + "," + (top - 8) + ') rotate(-45)"><circle cx="-8" cy="-3.5" r="3" fill="' + lean(c.lean) + '"/>' +
-      '<text x="0" y="0" font-size="11" fill="var(--ink2)" font-family="var(--ff-m)">' + esc(c.label) + "</text></g>";
+      '<text x="0" y="0" font-size="13" fill="var(--ink2)" font-family="var(--ff-m)">' + esc(c.label) + "</text></g>";
   });
   o.rows.forEach(function (r, ri) {
     var y = top + ri * rh;
-    g += '<text x="' + (lw - 16) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" font-size="11.5" fill="var(--ink)">' + esc(r.label) + "</text>" +
+    g += '<text x="' + (lw - 16) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" font-size="13" fill="var(--ink)">' + esc(r.label) + "</text>" +
       '<circle cx="' + (lw - 7) + '" cy="' + (y + rh / 2) + '" r="3.2" fill="' + lean(r.lean) + '"/>';
     o.cols.forEach(function (c, ci) {
       var x = lw + ci * cw, cell = o.cell(ri, ci);
       if (!cell) { g += '<rect x="' + x + '" y="' + y + '" width="' + (cw - 2) + '" height="' + (rh - 2) + '" rx="2" fill="var(--line)" fill-opacity=".35"/>'; return; }
       g += '<g' + vzTipAttr(cell.tip) + '><rect x="' + x + '" y="' + y + '" width="' + (cw - 2) + '" height="' + (rh - 2) + '" rx="2" fill="var(--seq4)" fill-opacity="' +
         (.1 + .85 * cell.t).toFixed(2) + '"' + (cell.ring ? ' stroke="var(--ink)" stroke-width="2"' : "") + "/>" +
-        '<text x="' + (x + (cw - 2) / 2) + '" y="' + (y + rh / 2 + 3.5) + '" text-anchor="middle" font-size="10.5" font-family="var(--ff-m)" fill="var(--ink)" stroke="var(--paper)" stroke-width="2.4" paint-order="stroke">' + esc(cell.txt) + "</text></g>";
+        '<text x="' + (x + (cw - 2) / 2) + '" y="' + (y + rh / 2 + 3.5) + '" text-anchor="middle" font-size="13" font-family="var(--ff-m)" fill="var(--ink)" stroke="var(--paper)" stroke-width="2.4" paint-order="stroke">' + esc(cell.txt) + "</text></g>";
     });
   });
   return '<div class="pt-scroll" tabindex="0" role="region" aria-label="' + esc(o.label) + '"><svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(o.label) + '">' + g + "</svg></div>" +

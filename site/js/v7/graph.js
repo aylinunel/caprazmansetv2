@@ -80,7 +80,7 @@ function g6NodeStyle(t, o) {
       radius: 6,
       labelText: function (d) { return d.data.label || ""; },
       labelFill: function (d) { return d.data.labelFill || t.ink; },
-      labelFontFamily: t.font, labelFontSize: o.fs || 11.5,
+      labelFontFamily: t.font, labelFontSize: o.fs || 13,
       labelFontWeight: function (d) { return d.data.bold ? 600 : 500; },
       labelPlacement: function (d) { return d.data.lp || "bottom"; },
       labelBackground: true, labelBackgroundFill: t.paper, labelBackgroundOpacity: .82, labelBackgroundRadius: 3,
@@ -265,7 +265,7 @@ G6K.narr = function (key, t) {
     nodes.push({ id: id, data: { shape: "rect", label: NDL[x.d] + ": " + clip(x.v, 34), c: col[x.d][x.v], size: [12 + 6 * x.s.length, 12 + 6 * x.s.length], lp: "bottom",
       labelFill: t.ink, tip: "<span class='k'>" + esc(NDL[x.d]) + "</span>“" + esc(x.v) + "”<br>" + x.s.length + " kurum: " + x.s.map(srcName).map(esc).join(", ") } });
   });
-  return { height: innerWidth < 640 ? 440 : 560, opts: { data: { nodes: nodes, edges: edges }, node: g6NodeStyle(t, { fs: 11 }), edge: g6EdgeStyle(t),
+  return { height: innerWidth < 640 ? 440 : 560, opts: { data: { nodes: nodes, edges: edges }, node: g6NodeStyle(t, {}), edge: g6EdgeStyle(t),
     layout: { type: "d3-force", animation: false, link: { distance: 90, strength: .7 }, manyBody: { strength: -260 }, collide: { radius: 30 }, x: { strength: .07 }, y: { strength: .07 } } } };
 };
 
@@ -287,6 +287,6 @@ G6K.blame = function (arg, t) {
   });
   Object.keys(os).forEach(function (s) { nodes.push({ id: "o:" + s, data: { label: srcName(s), c: g6Bloc(t, s), size: 14 + 3 * Math.sqrt(os[s]), go: "#/kurum?s=" + s,
     tip: "<span class='k'>" + esc(srcName(s)) + "</span>Bu listedeki aktörleri " + os[s] + " kez sorumlu tuttu<br>Tıklayın: kurum sayfası" } }); });
-  return { height: innerWidth < 640 ? 440 : 540, opts: { data: { nodes: nodes, edges: edges }, node: g6NodeStyle(t, { fs: 11 }), edge: g6EdgeStyle(t),
+  return { height: innerWidth < 640 ? 440 : 540, opts: { data: { nodes: nodes, edges: edges }, node: g6NodeStyle(t, {}), edge: g6EdgeStyle(t),
     layout: { type: "d3-force", animation: false, link: { distance: 130, strength: .4 }, manyBody: { strength: -420 }, collide: { radius: 36 }, x: { strength: .06 }, y: { strength: .06 } } } };
 };

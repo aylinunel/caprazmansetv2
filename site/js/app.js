@@ -105,7 +105,7 @@ function tx(s, x, y, str, o) {
   o = o || {};
   var role = o.role || "nm";
   var at = { x: x, y: y, fill: o.fill || (role === "val" ? "var(--ink2)" : role === "eb" ? "var(--muted)" : "var(--ink2)"),
-    "font-size": o.size || (role === "eb" ? 10 : role === "val" ? 11 : 11.5),
+    "font-size": o.size || 13,
     "text-anchor": o.anchor || "start" };
   if (role === "eb" || role === "val") { at["font-family"] = "var(--ff-m)"; }
   if (role === "eb") { at["letter-spacing"] = ".14em"; }
@@ -205,9 +205,9 @@ function dumbbellChart(rows, opt) {
   (opt.ticks || [lo, (lo + hi) / 2, hi]).forEach(function (v) {
     var x = G4(X(v));
     vrule(s, x, padT - 12, h - padB + 4);
-    tx(s, x, h - padB + 20, v, { role: "val", anchor: "middle", size: 10, fill: "var(--muted)" });
+    tx(s, x, h - padB + 20, v, { role: "val", anchor: "middle", fill: "var(--muted)" });
   });
-  if (opt.axis) tx(s, padL, 14, opt.axis, { role: "eb", size: 9.5 });
+  if (opt.axis) tx(s, padL, 14, opt.axis, { role: "eb" });
 
   rows.forEach(function (r, i) {
     var y = G4(padT + i * rh) + rh / 2;
@@ -250,12 +250,12 @@ function matrixChart(srcs) {
   var max = 0; srcs.forEach(function (k) { DAYS.forEach(function (d) { max = Math.max(max, STAT[k].days[d] || 0); }); });
   DAYS.forEach(function (d, j) {
     var t = mk("text", { x: padL + j * cw + cw / 2, y: padT - 10, "text-anchor": "middle",
-      fill: "var(--muted)", "font-size": 10, "font-family": "var(--ff-m)" });
+      fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)" });
     t.textContent = d.slice(8); s.appendChild(t);
   });
   srcs.forEach(function (k, i) {
     var y = padT + i * ch;
-    var lb = mk("text", { x: padL - 9, y: y + ch / 2 + 3.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 11 });
+    var lb = mk("text", { x: padL - 9, y: y + ch / 2 + 3.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 13 });
     lb.textContent = (srcName(k)); s.appendChild(lb);
     DAYS.forEach(function (d, j) {
       var n = STAT[k].days[d] || 0;
@@ -279,7 +279,7 @@ function spreadChart(evs) {
     var x = padL + iw * v / 100;
     s.appendChild(mk("line", { x1: x, x2: x, y1: padT - 6, y2: h - 22, stroke: "var(--line)", "stroke-width": 1 }));
     var t = mk("text", { x: x, y: h - 8, "text-anchor": "middle", fill: "var(--muted)",
-      "font-size": 10, "font-family": "var(--ff-m)" }); t.textContent = v; s.appendChild(t);
+      "font-size": 13, "font-family": "var(--ff-m)" }); t.textContent = v; s.appendChild(t);
   });
   evs.forEach(function (e, i) {
     var arts = e.a.map(function (id) { return ART[id]; });
@@ -287,7 +287,7 @@ function spreadChart(evs) {
     var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
     var y = padT + i * rh + rh / 2;
     var g = mk("g", { style: "cursor:pointer" });
-    var lb = mk("text", { x: padL - 9, y: y + 3.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 11 });
+    var lb = mk("text", { x: padL - 9, y: y + 3.5, "text-anchor": "end", fill: "var(--ink2)", "font-size": 13 });
     lb.textContent = clip(storyLabel(e, 26), 25); g.appendChild(lb);
     g.appendChild(mk("line", { x1: padL + iw * lo / 100, x2: padL + iw * hi / 100, y1: y, y2: y,
       stroke: "var(--line2)", "stroke-width": 2, "stroke-linecap": "round" }));
@@ -564,11 +564,11 @@ function spectrumCard(e) {
     dots + "</div>" +
     '<div class="spec-scale"><span>Sol</span><span>Merkez</span><span>Sağ</span></div>' +
     '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px;' +
-    'font-size:12.5px;color:var(--ink2)">' +
-    '<div><span class="eyebrow" style="font-size:9px">En yalın</span><div style="margin-top:3px">' +
+    'font-size:var(--fs-s);color:var(--ink2)">' +
+    '<div><span class="eyebrow" style="font-size:var(--fs-s)">En yalın</span><div style="margin-top:3px">' +
     esc(srcName(bot.s)) + ' <span class="num" style="color:var(--muted)">' +
     bot.v + "</span></div></div>" +
-    '<div><span class="eyebrow" style="font-size:9px">En yüklü</span><div style="margin-top:3px">' +
+    '<div><span class="eyebrow" style="font-size:var(--fs-s)">En yüklü</span><div style="margin-top:3px">' +
     esc(srcName(top.s)) + ' <span class="num" style="color:var(--hot)">' +
     top.v + "</span></div></div></div>" +
     (c.left === 0 || c.right === 0 ?
@@ -588,9 +588,9 @@ function evTable(list) {
       '<td class="r num">' + e.s.length + "</td><td class=\"r num\">" + e.n + "</td>" +
       '<td class="r num">' + e.m + "</td>" +
       '<td style="white-space:nowrap"><span style="display:inline-flex;align-items:center;gap:8px">' +
-      rangeStrip(e) + '<b class="num" style="font-size:12.5px;color:' +
+      rangeStrip(e) + '<b class="num" style="font-size:var(--fs-s);color:' +
       (e.p >= 30 ? "var(--hot)" : "var(--ink2)") + '">' + e.p + "</b></span></td>" +
-      "<td class=\"mono\" style=\"font-size:12px;color:var(--muted)\">" + fmtD(e.f) + "</td></tr>";
+      "<td class=\"mono\" style=\"font-size:var(--fs-s);color:var(--muted)\">" + fmtD(e.f) + "</td></tr>";
   });
   return h + "</tbody></table></div>";
 }
@@ -787,7 +787,7 @@ function pgSources(q) {
     h += '<div class="scroller panel"><table id="stab"><thead><tr><th>Kurum</th>' +
       '<th>Yerleşim</th><th class="r">0–100</th><th class="r">Haber</th><th class="r">Gün</th>' +
       '<th class="r">Ort. yoğunluk</th><th>Sahiplik</th></tr></thead><tbody></tbody></table></div>';
-    h += '<p style="margin-top:12px;font-size:12.5px;color:var(--muted)">Satıra tıklayarak ' +
+    h += '<p style="margin-top:12px;font-size:var(--fs-s);color:var(--muted)">Satıra tıklayarak ' +
       "kurumun dönem dökümünü açın.</p>";
     if (noData.length) {
       h += '<div class="note warn" style="margin-top:26px"><b>Kayıt defterinde olup bu dönem ' +
@@ -811,7 +811,7 @@ function pgSources(q) {
       REG.map(function (r) {
         var live = STAT[r.s];
         return "<tr><td>" + esc(r.n) + '</td><td style="color:var(--muted)">' + esc(r.lab || "—") + "</td>" +
-          '<td class="r mono" style="font-size:12px">' + esc(r.v || "—") + "</td>" +
+          '<td class="r mono" style="font-size:var(--fs-s)">' + esc(r.v || "—") + "</td>" +
           '<td class="r num">' + (live ? live.n : '<span style="color:var(--muted)">—</span>') + "</td>" +
           "<td>" + (live ? '<span class="tag g">veri verdi</span>' :
             '<span class="tag">akışta kayıt yok</span>') + "</td></tr>";
@@ -825,13 +825,13 @@ function pgSources(q) {
       '<p class="lede">Reuters Institute Digital News Report anket verisi. İki ayrı sayı ' +
       "var ve karıştırılmamaları önemli.</p>";
     h += '<div class="grid g2">' +
-      '<div class="card"><h3 style="font-size:17px">Kullananlar arasında güven</h3>' +
-      '<p style="margin-top:7px;font-size:13.5px;color:var(--ink2);line-height:1.6">' +
+      '<div class="card"><h3 style="font-size:var(--fs-l)">Kullananlar arasında güven</h3>' +
+      '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Bir kurumu <b>takip edenlerin</b> ona verdiği güven puanı (0–10). Neredeyse her " +
       "kurumda yüksektir — insanlar güvenmedikleri yayını zaten okumaz. Bu yüzden tek " +
       "başına kalite göstergesi değildir.</p></div>" +
-      '<div class="card"><h3 style="font-size:17px">Genel güven ile farkı</h3>' +
-      '<p style="margin-top:7px;font-size:13.5px;color:var(--ink2);line-height:1.6">' +
+      '<div class="card"><h3 style="font-size:var(--fs-l)">Genel güven ile farkı</h3>' +
+      '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Aynı kuruma <b>herkesin</b> verdiği puanla arasındaki fark. Fark büyüdükçe kurum " +
       "kutuplaştırıcıdır: kendi okuru güvenir, dışarısı güvenmez. Kutuplaşmayı gösteren " +
       "sayı budur, güvenin kendisi değil.</p></div></div>";
@@ -907,7 +907,7 @@ function renderSources() {
       '<td class="r num">' + r.n1 + v3noticeBeside(r.k) + "</td><td class=\"r num\">" + r.days + "</td>" +
       '<td class="r num" style="color:' + ((r.mean || 0) >= 14 ? "var(--hot)" : "var(--ink2)") + '">' +
         (r.mean == null ? "—" : r.mean.toFixed(1)) + "</td>" +
-      '<td style="color:var(--muted);font-size:12.5px">' + esc(r.own || "—") + "</td></tr>";
+      '<td style="color:var(--muted);font-size:var(--fs-s)">' + esc(r.own || "—") + "</td></tr>";
   }).join("");
 }
 
@@ -916,7 +916,7 @@ function renderSources() {
 
 
 function kpi(v, l) {
-  return '<div class="card"><div class="num" style="font-size:26px">' + (v == null ? "—" : v) + "</div>" +
+  return '<div class="card"><div class="num" style="font-size:var(--fs-h2)">' + (v == null ? "—" : v) + "</div>" +
     '<div class="eyebrow" style="margin-top:3px">' + l + "</div></div>";
 }
 
@@ -999,7 +999,7 @@ function pgAdminV1(q) {
       '<select id="qpri"><option value="all">Tüm öncelikler</option>' +
       '<option value="high">Yüksek (45+)</option><option value="med">Orta (25–44)</option>' +
       '<option value="low">Düşük (&lt;25)</option></select>' +
-      '<span id="qcount" style="font-size:12.5px;color:var(--muted)"></span></div>';
+      '<span id="qcount" style="font-size:var(--fs-s);color:var(--muted)"></span></div>';
     h += '<div class="panel" style="padding:2px 18px 14px" id="qlist"></div>';
   }
 
@@ -1012,9 +1012,9 @@ function pgAdminV1(q) {
       "<th>Son kayıt</th><th>Sorun</th></tr></thead><tbody>" +
       bad.concat(stale).map(function (f) {
         return "<tr><td>" + esc(srcName(f.s)) + "</td>" +
-          '<td class="mono" style="font-size:11.5px;color:var(--muted);max-width:360px;overflow-wrap:anywhere">' +
+          '<td class="mono" style="font-size:var(--fs-s);color:var(--muted);max-width:360px;overflow-wrap:anywhere">' +
           esc(f.u || "—") + "</td>" +
-          '<td class="mono" style="font-size:12px">' + esc(f.l || "—") + "</td>" +
+          '<td class="mono" style="font-size:var(--fs-s)">' + esc(f.l || "—") + "</td>" +
           "<td>" + (f.ok ? '<span class="tag b">pencerede kayıt yok</span>' :
             '<span class="tag">' + esc(f.e || "yanıt yok") + "</span>") + "</td></tr>";
       }).join("") + "</tbody></table></div>";
@@ -1056,11 +1056,11 @@ function renderQueue() {
     return '<div class="rq" data-id="' + a.i + '">' +
       '<div style="display:flex;gap:11px"><span class="pri" style="background:' + pri + '"></span>' +
       "<div>" + artRow(a).replace('<div class="artrow">', '<div class="artrow" style="border-top:0;padding-top:0">') +
-      '<div style="font-size:12px;color:var(--muted);margin-top:6px">' +
+      '<div style="font-size:var(--fs-s);color:var(--muted);margin-top:6px">' +
       a.e.map(function (x) {
         return esc(BIA[x[0]] ? BIA[x[0]].en : x[0]) + " → “" + esc(x[1]) + "”"; }).join(" · ") +
       "</div>" +
-      '<div style="margin-top:7px;font-size:11.5px;color:var(--muted)">' +
+      '<div style="margin-top:7px;font-size:var(--fs-s);color:var(--muted)">' +
       '<span class="tag' + (cur === "pending" ? "" : " g") + '">' +
       (cur === "pending" ? "makine çıktısı — incelenmedi" : "incelendi: " + esc(cur)) + "</span>" +
       (rec && rec.trail && rec.trail.length ?
@@ -1107,12 +1107,12 @@ function parallelCoords(o) {
     s.appendChild(mk("line", { x1: ax(i), x2: ax(i), y1: padT, y2: padT + ih,
       stroke: "var(--line2)", "stroke-width": 1 }));
     var t = mk("text", { x: ax(i), y: padT - 18, "text-anchor": "middle", fill: "var(--ink2)",
-      "font-size": 10, "font-family": "var(--ff-m)", "letter-spacing": ".05em" });
+      "font-size": 10.5, "font-family": "var(--ff-m)", "letter-spacing": ".05em" });
     t.textContent = a[1].toLocaleUpperCase("tr"); s.appendChild(t);
   });
   [0, 50, 100].forEach(function (v) {
     var g = mk("text", { x: padL - 10, y: Y(v) + 3.5, "text-anchor": "end", fill: "var(--muted)",
-      "font-size": 10, "font-family": "var(--ff-m)" });
+      "font-size": 10.5, "font-family": "var(--ff-m)" });
     g.textContent = v; s.appendChild(g);
   });
   var lines = [];
@@ -1147,7 +1147,7 @@ function parallelCoords(o) {
   ends.sort(function (a, b) { return a.y - b.y; });
   ends.forEach(function (e, i) { if (i && e.y < ends[i - 1].y + 10.5) e.y = ends[i - 1].y + 10.5; });
   ends.forEach(function (e) {
-    var t = mk("text", { x: padL + iw + 8, y: e.y + 3.5, fill: e.c, "font-size": 10, "font-family": "var(--ff-m)", "font-weight": 600 });
+    var t = mk("text", { x: padL + iw + 8, y: e.y + 3.5, fill: e.c, "font-size": 10.5, "font-family": "var(--ff-m)", "font-weight": 600 });
     t.textContent = e.n; s.appendChild(t);
   });
   var lg = mk("text", { x: padL, y: h - 14, fill: "var(--muted)", "font-size": 10.5 });
@@ -1224,12 +1224,12 @@ function atlasScatter() {
     vrule(s, X(v), pad, pad + ih, v === 50);
     rule(s, pad, pad + iw, Y(v), v === 50);
   });
-  tx(s, pad, pad + ih + 28, ax[2], { role: "eb", size: 9.5 });
-  tx(s, pad + iw, pad + ih + 28, ax[3], { role: "eb", size: 9.5, anchor: "end" });
-  tx(s, pad + iw / 2, pad + ih + 46, ax[1], { role: "eb", size: 10, anchor: "middle", fill: "var(--ink2)" });
-  tx(s, 24, pad + ih, ay[2], { role: "eb", size: 9.5, anchor: "start", rotate: -90 });
-  tx(s, 24, pad + 4, ay[3], { role: "eb", size: 9.5, anchor: "end", rotate: -90 });
-  tx(s, 42, pad + ih / 2, ay[1], { role: "eb", size: 10, anchor: "middle", rotate: -90, fill: "var(--ink2)" });
+  tx(s, pad, pad + ih + 28, ax[2], { role: "eb" });
+  tx(s, pad + iw, pad + ih + 28, ax[3], { role: "eb", anchor: "end" });
+  tx(s, pad + iw / 2, pad + ih + 46, ax[1], { role: "eb", anchor: "middle", fill: "var(--ink2)" });
+  tx(s, 24, pad + ih, ay[2], { role: "eb", anchor: "start", rotate: -90 });
+  tx(s, 24, pad + 4, ay[3], { role: "eb", anchor: "end", rotate: -90 });
+  tx(s, 42, pad + ih / 2, ay[1], { role: "eb", anchor: "middle", rotate: -90, fill: "var(--ink2)" });
 
   var taken = [];
   atlasEntities().forEach(function (e) {
@@ -1311,12 +1311,12 @@ function atlasParallel() {
 
   AX.forEach(function (a, i) {
     vrule(s, ax(i), padT, padT + ih, true);
-    tx(s, ax(i), padT - 26, a[1], { role: "eb", size: 9, anchor: "middle", fill: "var(--ink2)" });
-    tx(s, ax(i), padT - 12, a[3], { role: "eb", size: 8, anchor: "middle" });
-    tx(s, ax(i), padT + ih + 16, a[2], { role: "eb", size: 8, anchor: "middle" });
+    tx(s, ax(i), padT - 26, a[1], { role: "eb", size: 10.5, anchor: "middle", fill: "var(--ink2)" });
+    tx(s, ax(i), padT - 12, a[3], { role: "eb", size: 10.5, anchor: "middle" });
+    tx(s, ax(i), padT + ih + 16, a[2], { role: "eb", size: 10.5, anchor: "middle" });
   });
   [0, 50, 100].forEach(function (v) {
-    tx(s, padL - 12, Y(v) + 4, v, { role: "val", anchor: "end", size: 10, fill: "var(--muted)" });
+    tx(s, padL - 12, Y(v) + 4, v, { role: "val", anchor: "end", fill: "var(--muted)" });
   });
 
   var BL = [["left", "var(--left)", "sola yerleşik"], ["mid", "var(--mid)", "merkez"],
@@ -1398,7 +1398,7 @@ function atlasNeighbours() {
 
   var row = function (p) {
     return '<div style="display:grid;grid-template-columns:1fr auto 1fr 92px;gap:12px;' +
-      'align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">' +
+      'align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--fs-s)">' +
       '<span style="text-align:right"><b>' + esc(p.a.n) + "</b>" +
       '<span class="mono" style="color:' + lean(p.a.lean) + ';margin-left:7px">' + p.a.lean + "</span></span>" +
       '<span style="color:var(--muted)">↔</span>' +
@@ -1408,15 +1408,15 @@ function atlasNeighbours() {
   };
   return '<div class="grid g2" style="gap:26px"><div>' +
     '<div class="eyebrow">Altı boyutta en yakın çiftler</div>' +
-    '<p style="font-size:12.5px;color:var(--muted);margin:8px 0 12px">Sayı, altı eksende ' +
+    '<p style="font-size:var(--fs-s);color:var(--muted);margin:8px 0 12px">Sayı, altı eksende ' +
     "aradaki toplam mesafedir — küçük değer benzer profil demektir.</p>" +
     near.map(row).join("") + "</div><div>" +
     '<div class="eyebrow">Profili yakın, yerleşimi uzak</div>' +
-    '<p style="font-size:12.5px;color:var(--muted);margin:8px 0 12px">Altı boyutta ' +
+    '<p style="font-size:var(--fs-s);color:var(--muted);margin:8px 0 12px">Altı boyutta ' +
     "komşu ama sol–sağ ekseninde en az 25 puan ayrı duran çiftler. Tek eksenli bir " +
     "haritanın gizlediği tam olarak bunlardır.</p>" +
     (surprising.length ? surprising.map(row).join("") :
-      '<p style="color:var(--muted);font-size:13px">Bu filtrede çift yok.</p>') +
+      '<p style="color:var(--muted);font-size:var(--fs-s)">Bu filtrede çift yok.</p>') +
     "</div></div>";
 }
 
@@ -1543,15 +1543,15 @@ function paintAtlasSel() {
   var st2 = STAT[e.id];
   var h = '<div class="card" style="margin-top:20px;border-left:3px solid ' + atlasColor(e) + '">' +
     '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">' +
-    '<h3 style="font-size:22px">' + esc(e.n) + "</h3>" +
+    '<h3 style="font-size:var(--fs-h3)">' + esc(e.n) + "</h3>" +
     '<span class="tag">' + (e.kind === "party" ? "siyasi parti" :
       e.kind === "tv" ? "televizyon" : e.kind === "online" ? "çevrimiçi" : "basılı") + "</span></div>" +
-    (e.note ? '<p style="font-size:13.5px;color:var(--ink2);margin:10px 0 16px;line-height:1.6">' +
+    (e.note ? '<p style="font-size:var(--fs-m);color:var(--ink2);margin:10px 0 16px;line-height:1.6">' +
       esc(e.note) + "</p>" : "") +
     '<div style="display:flex;flex-direction:column;gap:9px">' +
     AXES6.map(function (a) {
       return '<div style="display:grid;grid-template-columns:150px 1fr 34px;gap:12px;' +
-        'align-items:center;font-size:12.5px">' +
+        'align-items:center;font-size:var(--fs-s)">' +
         '<span style="color:var(--ink2)">' + esc(a[1]) + "</span>" +
         '<span class="spec" style="height:6px"><i style="left:calc(' + e[a[0]] +
         '% - 1px);height:14px;top:-4px"></i></span>' +
@@ -1559,7 +1559,7 @@ function paintAtlasSel() {
     }).join("") + "</div>";
   if (st2) {
     h += '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);' +
-      'font-size:13px;color:var(--ink2)">Bu dönemdeki toplamada <b>' + st2.n +
+      'font-size:var(--fs-s);color:var(--ink2)">Bu dönemdeki toplamada <b>' + st2.n +
       "</b> haber, ortalama yoğunluk <b>" + (st2.mean == null ? "—" : st2.mean.toFixed(1)) +
       '</b>. <a class="lnk" href="#/kurum?s=' + e.id + '">Kurum sayfası →</a></div>';
   }
@@ -1594,11 +1594,11 @@ function narrBox(key) {
 
   var h = '<div class="panel" style="padding:18px 20px">';
   h += '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;justify-content:space-between">' +
-    "<h3 style=\"font-size:20px;max-width:56ch\">" + esc(narrName(key)) + "</h3>" +
+    "<h3 style=\"font-size:var(--fs-h3);max-width:56ch\">" + esc(narrName(key)) + "</h3>" +
     '<span class="tag' + (n.status === "machine_assisted" ? " b" : " g") + '">' +
     (n.status === "hand_coded" ? "elle kodlandı" : n.status === "headline_coded" ? "başlıklardan elle kodlandı" : "makine destekli · inceleme bekliyor") +
     "</span></div>";
-  h += '<p style="margin-top:9px;font-size:14px;color:var(--ink2);max-width:74ch">' +
+  h += '<p style="margin-top:9px;font-size:var(--fs-m);color:var(--ink2);max-width:74ch">' +
     rows.length + " kurum kodlandı." +
     (top.length ? " En çok ayrışılan boyut: <b>" + esc(top[0].label) + "</b> — " +
       top[0].distinct + " farklı değer." : "") +
@@ -1641,7 +1641,7 @@ function narrBox(key) {
       take: "Her çizgi bir kurumun bu olayda kurduğu hikâyedir. Çizgiler ortada " +
         "birbirinden ayrılıyorsa, kurumlar aynı olguyu bildirip farklı sorumluluk " +
         "atfediyor demektir." }) +
-      '<p style="font-size:12.5px;color:var(--muted);margin-top:9px;max-width:74ch">' +
+      '<p style="font-size:var(--fs-s);color:var(--muted);margin-top:9px;max-width:74ch">' +
       "Her çizgi bir kurumun bu olay için kurduğu yolu gösterir: olayı hangi tür hikâye " +
       "saydığı, kimi sorumlu tuttuğu, hangi çözümü meşrulaştırdığı. Çizgiler birleştiğinde " +
       "kurumlar aynı hikâyeyi anlatıyor; ayrıldığında aynı olaydan farklı sonuçlar " +
@@ -1755,7 +1755,7 @@ function narrativeFlow(rows) {
   COLS.forEach(function (c, i) {
     var lane = lanes[i];
     var t = mk("text", { x: X(i), y: 20, "text-anchor": i === 0 ? "start" : i === COLS.length - 1 ? "end" : "middle",
-      fill: "var(--muted)", "font-size": 10.5, "font-family": "var(--ff-m)", "letter-spacing": ".08em" });
+      fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)", "letter-spacing": ".08em" });
     t.textContent = c[1].toLocaleUpperCase("tr"); s.appendChild(t);
     var off = (maxNodes - lane.length) * rowH / 2;
     lane.forEach(function (nd, j) {
@@ -1772,13 +1772,13 @@ function narrativeFlow(rows) {
          exactly where the diagram is busiest. */
       var lab = mk("text", { x: anchor === "start" ? X(i) + 9 : anchor === "end" ? X(i) - 9 : X(i),
         y: anchor === "middle" ? y - 15 : y + 4, "text-anchor": anchor,
-        fill: UNSET(nd.v) ? "var(--muted)" : "var(--ink)", "font-size": 11.5,
+        fill: UNSET(nd.v) ? "var(--muted)" : "var(--ink)", "font-size": 13,
         stroke: "var(--surface)", "stroke-width": 3.5, "paint-order": "stroke fill" });
       lab.textContent = nd.v.length > 30 ? nd.v.slice(0, 29) + "…" : nd.v;
       g.appendChild(lab);
       var cnt = mk("text", { x: anchor === "start" ? X(i) + 9 : anchor === "end" ? X(i) - 9 : X(i),
         y: anchor === "middle" ? y + 20 : y + 17, "text-anchor": anchor,
-        fill: "var(--muted)", "font-size": 10, "font-family": "var(--ff-m)",
+        fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)",
         stroke: "var(--surface)", "stroke-width": 3, "paint-order": "stroke fill" });
       cnt.textContent = nd.n + " kurum"; g.appendChild(cnt);
       s.appendChild(g);
@@ -1865,11 +1865,11 @@ function blameChart() {
   var max = st.actor[st.shared[0]].n;
   var unit = iw / Math.max(4, max);
 
-  tx(s, padL, 16, "kaç kurum sorumlu tuttu", { role: "eb", size: 9.5 });
+  tx(s, padL, 16, "kaç kurum sorumlu tuttu", { role: "eb" });
   [0, 2, 4, 6].filter(function (v) { return v <= Math.max(4, max); }).forEach(function (v) {
     var x = G4(padL + unit * v);
     vrule(s, x, padT - 12, h - padB + 4);
-    tx(s, x, h - padB + 18, v, { role: "val", anchor: "middle", size: 10, fill: "var(--muted)" });
+    tx(s, x, h - padB + 18, v, { role: "val", anchor: "middle", fill: "var(--muted)" });
   });
 
   st.shared.forEach(function (t, i) {
@@ -1891,7 +1891,7 @@ function blameChart() {
       s.appendChild(g);
       x += segw;
     });
-    tx(s, w - padR + 12, y + bh / 2 + 4, a.n + " kurum", { role: "val", size: 10.5,
+    tx(s, w - padR + 12, y + bh / 2 + 4, a.n + " kurum", { role: "val",
       fill: "var(--ink2)" });
   });
   return s;
@@ -1914,14 +1914,14 @@ function topicHeat() {
   });
   SEC.forEach(function (sec, j) {
     var t = mk("text", { x: padL + j * cw + cw / 2, y: padT - 12, "text-anchor": "middle",
-      fill: "var(--muted)", "font-size": 10, "font-family": "var(--ff-m)",
+      fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)",
       "letter-spacing": ".05em" });
     t.textContent = (SECT[sec] || sec).toLocaleUpperCase("tr"); s.appendChild(t);
   });
   live.forEach(function (k, i) {
     var y = padT + i * ch;
     var lb = mk("text", { x: padL - 9, y: y + ch / 2 + 3.5, "text-anchor": "end",
-      fill: "var(--ink2)", "font-size": 11 });
+      fill: "var(--ink2)", "font-size": 13 });
     lb.textContent = srcName(k); s.appendChild(lb);
     SEC.forEach(function (sec, j) {
       var c = cell[k + "|" + sec];
@@ -1940,7 +1940,7 @@ function topicHeat() {
          recover without hovering — which a touch device cannot do at all. */
       if (c) {
         tx(s, padL + j * cw + cw / 2, y + ch / 2 + 4, (c.sum / c.n).toFixed(0),
-          { role: "val", anchor: "middle", size: 10,
+          { role: "val", anchor: "middle", size: 13,
             fill: (c.sum / c.n) >= 20 ? "var(--paper)" : "var(--ink2)",
             opacity: c.n < 3 ? .55 : 1 });
       }
@@ -2428,7 +2428,7 @@ function openBias(key, hit) {
       h += '<p style="margin-top:8px"><span class="tag ' + V[1] + '">' + esc(V[0]) +
         '</span> <span class="en" style="margin:0">“' + esc(sd.text) + "”</span></p>";
     });
-    h += '<p style="margin-top:10px;font-size:12.5px;color:var(--muted)">Bu cümleler ' +
+    h += '<p style="margin-top:10px;font-size:var(--fs-s);color:var(--muted)">Bu cümleler ' +
       "yüklenen dizinin kendi <b>sentetik İngilizce</b> örnekleridir; Türk basınından " +
       "alınmamış ve bağımsız incelemeden geçmemiştir. Kavramın sınırını göstermek için " +
       "buradalar.</p></div>";
@@ -2611,7 +2611,7 @@ function pgEvents(q) {
       ["cards:Kartlar", "spectrum:Şerit", "table:Tablo"].map(function (x) {
         var p = x.split(":"); return '<button class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
           (FEEDVIEW === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</span></div>" + feedFilters() +
-      '<div class="ctl xfcount"><span id="fcount" class="mono" style="font-size:12px;color:var(--muted)"></span></div><div id="flist"></div>';
+      '<div class="ctl xfcount"><span id="fcount" class="mono" style="font-size:var(--fs-s);color:var(--muted)"></span></div><div id="flist"></div>';
   }
   if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
@@ -3531,7 +3531,7 @@ function dBox(x, y, w, h, t, sub, o) {
   return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="10" fill="var(--surface)" stroke="' +
     (o.hi ? "var(--cy)" : "var(--line2)") + '" stroke-width="' + (o.hi ? 1.6 : 1) + '"/>' +
     '<text x="' + (x + 12) + '" y="' + (y + 22) + '" font-size="13" font-weight="600" fill="var(--ink)">' + t + "</text>" +
-    (sub ? '<text x="' + (x + 12) + '" y="' + (y + 40) + '" font-size="11" fill="var(--muted)" font-family="var(--ff-m)">' + sub + "</text>" : "");
+    (sub ? '<text x="' + (x + 12) + '" y="' + (y + 40) + '" font-size="13" fill="var(--muted)" font-family="var(--ff-m)">' + sub + "</text>" : "");
 }
 function dArrow(x1, y1, x2, y2) {
   return '<path d="M' + x1 + " " + y1 + " L" + x2 + " " + y2 + '" stroke="var(--ink2)" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>';
@@ -3568,8 +3568,8 @@ function diaBlind(raw, fin, finL) {
   s += dArrow(640, 186, 640, 228) + dBox(530, 232, 220, 54, "Kör nokta", fin + " olay · " + finL + " sol, " + (fin - finL) + " sağ", { hi: 1 });
   s += dArrow(526, 155, 300, 155) + dBox(80, 128, 216, 54, "Kör nokta değil", "şansla açıklanabilir");
   s += '<rect x="10" y="232" width="350" height="54" rx="10" fill="none" stroke="var(--hot)" stroke-dasharray="4 4"/>' +
-    '<text x="24" y="254" font-size="12.5" font-weight="600" fill="var(--hot)">Karşılaştırma: ham sayım</text>' +
-    '<text x="24" y="272" font-size="11" fill="var(--muted)" font-family="var(--ff-m)">bir blok hiç yoksa → ' + raw + " olay</text>";
+    '<text x="24" y="254" font-size="13" font-weight="600" fill="var(--hot)">Karşılaştırma: ham sayım</text>' +
+    '<text x="24" y="272" font-size="13" fill="var(--muted)" font-family="var(--ff-m)">bir blok hiç yoksa → ' + raw + " olay</text>";
   return s + "</svg>";
 }
 function diaScheme() {
@@ -3582,7 +3582,7 @@ function diaScheme() {
     s += '<text x="' + g[2] + '" y="116" font-size="10.5" fill="var(--cy)" font-family="var(--ff-m)" letter-spacing=".06em">' + g[0].toLocaleUpperCase("tr") + "</text>";
     g[1].forEach(function (d, i) {
       s += '<rect x="' + g[2] + '" y="' + (126 + i * 40) + '" width="170" height="32" rx="8" fill="var(--surface)" stroke="var(--line2)"/>' +
-        '<text x="' + (g[2] + 10) + '" y="' + (147 + i * 40) + '" font-size="12" fill="var(--ink)">' + NDL[d] + "</text>";
+        '<text x="' + (g[2] + 10) + '" y="' + (147 + i * 40) + '" font-size="13" fill="var(--ink)">' + NDL[d] + "</text>";
     });
   });
   return s + "</svg>";
@@ -5002,7 +5002,7 @@ function route() {
   /* a placeholder opened directly (middle-click, new tab, copied link): wait for the URLs, then go to the story */
   if (path === "/git") {
     var gone = function () {
-      document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:22px">Haber bağlantısı açılamadı</h1>' +
+      document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">Haber bağlantısı açılamadı</h1>' +
         '<p class="lede">Bağlantılar şu anda yüklenemiyor. Sayfayı yenileyip yeniden deneyin ya da <a class="lnk" href="#/">ana sayfaya dönün</a>.</p></section>';
     };
     var known = ART[params.a];
@@ -5165,7 +5165,7 @@ function route() {
     });
     var bch = blameChart(); if (bch) put("cblame", bch);
     else { var cb = $("#cblame");
-      if (cb) cb.innerHTML = '<p style="color:var(--muted);font-size:13.5px">' +
+      if (cb) cb.innerHTML = '<p style="color:var(--muted);font-size:var(--fs-m)">' +
         "Kodlanmış olaylarda sorumluluk atfı yeterince az; grafik çizilmedi.</p>"; }
   }
 
