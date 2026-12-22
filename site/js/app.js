@@ -2875,7 +2875,7 @@ function forYou() {
   }).sort(function (a, b) { return b.l.localeCompare(a.l) || b.s.length - a.s.length; });
 }
 function dietCounts(r) {
-  var c = { left: 0, mid: 0, right: 0 }, src = {}, own = {}, bs = 0, load = [];
+  var c = { left: 0, mid: 0, right: 0, none: 0 }, src = {}, own = {}, bs = 0, load = [];
   var arts = r.a.map(function (i) { return ART[i]; }).filter(Boolean);
   arts.forEach(function (a) {
     var sd = sideOf(a.s); c[sd]++; src[a.s] = (src[a.s] || 0) + 1;
@@ -2889,6 +2889,12 @@ function dietBar(dc) {
   var fake = { cov: [dc.c.left, dc.c.mid, dc.c.right], s: { length: dc.n } };
   return dc.n ? bbar(fake) : '<p class="xsmall">Henüz bir haber başlığına tıklamadınız; dağılım haber tıklamalarından hesaplanır.</p>';
 }
+function mineCount() { var f = follows(); return f.t.length + " konu ve " + f.s.length + " kurum takip ediyorsunuz."; }
+function mineNote() {
+  var f = follows(), n = forYou().length;
+  if (n) return mineCount() + ' <button type="button" class="chip" id="mshow">' + orN(n) + " olayı göster</button>";
+  return (f.t.length + f.s.length ? "Takip ettiklerinizden olay yok." : "Henüz bir şey takip etmiyorsunuz.") + " Aşağıdaki konulardan seçin ya da bir kurum sayfasında “Takip et”e basın.";
+}
 function pgMine(q) {
   var tab = tabOf(secFor("/benim"), q);
   var h = '<div class="wrap page">';
@@ -2896,11 +2902,10 @@ function pgMine(q) {
   if (tab === "akis") {
     var list = forYou();
     h += '<div class="phead"><div class="eyebrow">Size özel</div><h1>Takip ettiklerinizden olaylar</h1>' +
-      '<p class="lede">' + f.t.length + " konu ve " + f.s.length + " kurum takip ediyorsunuz. Liste bu tarayıcıda " +
+      '<p class="lede"><span id="mcount">' + mineCount() + "</span> Liste bu tarayıcıda " +
       "tutulur; hesap yok, sunucuya bir şey gönderilmez.</p></div>";
     h += list.length ? '<div class="xcards">' + cards(list.slice(0, 60)) + "</div>" + moreBtn("mmore", list.length, 60, "olay") :
-      '<div class="note">Henüz bir şey takip etmiyorsunuz. Aşağıdaki konulardan seçin ya da bir kurum sayfasında ' +
-      "“Takip et”e basın.</div>" + topicsIndex().replace(/<div class="phead">[\s\S]*?<\/p><\/div>/, "");
+      '<div class="note" id="mnote" role="status">' + mineNote() + "</div>" + topicsIndex().replace(/<div class="phead">[\s\S]*?<\/p><\/div>/, "");
   }
   if (tab === "denge") {
     var r = readLog(), dc = dietCounts(r);
@@ -2922,12 +2927,12 @@ function pgMine(q) {
             SIDE[sideOf(s)] + '</span><b class="num">' + dc.src[s] + "</b></li>"; }).join("") + "</ol></section>";
     }
     h += '<section class="sec"><h2>Kör noktalar</h2><p>Açtığınız ' + dc.st + " olaydan <b>" + dc.bs +
-      "</b> tanesi kör nokta. " + (dc.st && dc.c.left + dc.c.right ?
-      (dc.c.left > dc.c.right * 1.5 ? "Okumanız sola ağırlıklı; sağın daha çok verdiği olaylara göz atmak için " +
-        '<a class="lnk" href="#/olaylar?t=kor&y=left">solun az verdikleri</a>.' :
-       dc.c.right > dc.c.left * 1.5 ? "Okumanız sağa ağırlıklı; solun daha çok verdiği olaylar için " +
-        '<a class="lnk" href="#/olaylar?t=kor&y=right">sağın az verdikleri</a>.' :
-       "Okumanız iki taraf arasında görece dengeli.") : "") + "</p></section>";
+      "</b> tanesi kör nokta. " + {
+      few: "Okumanızın bir tarafa ağırlık verip vermediğini söylemek için sol ve sağdaki kurumlardan en az " + DIET_MIN + " başlık gerekiyor; şu ana kadar " + (dc.c.left + dc.c.right) + ".",
+      left: "Okumanız sola ağırlıklı; sağın daha çok verdiği olaylara göz atmak için " + '<a class="lnk" href="#/olaylar?t=kor&y=left">solun az verdikleri</a>.',
+      right: "Okumanız sağa ağırlıklı; solun daha çok verdiği olaylar için " + '<a class="lnk" href="#/olaylar?t=kor&y=right">sağın az verdikleri</a>.',
+      even: "Okumanız iki taraf arasında görece dengeli."
+    }[dietLean(dc.c.left, dc.c.right)] + "</p></section>";
     h += '<button class="chip" id="clearread">Okuma geçmişini sil</button>';
   }
   if (tab === "takip") {
@@ -2945,6 +2950,7 @@ function pgMine(q) {
 }
 
 document.addEventListener("click", function (ev) {
+  if (ev.target.id === "mshow") { route(); return; }
   var b = ev.target.closest && ev.target.closest("#mmore"); if (!b) return;
   var g = b.previousElementSibling, list = forYou(), n = g.children.length;
   g.insertAdjacentHTML("beforeend", cards(list.slice(n, n + 60))); wireGo(g);
@@ -3047,6 +3053,8 @@ function wireFollow(root) {
       ev.preventDefault(); ev.stopPropagation();
       var kind = b.getAttribute("data-fk"), k = b.getAttribute("data-fv");
       toggleFollow(kind, k);
+      if ($("#mcount")) $("#mcount").textContent = mineCount();
+      if ($("#mnote")) $("#mnote").innerHTML = mineNote();
       [].forEach.call(document.querySelectorAll('[data-fk="' + kind + '"][data-fv="' + k + '"]'), function (o) {
         var on = isFollowing(kind, k);
         o.classList.toggle("on", on); o.setAttribute("aria-pressed", on);
@@ -3713,6 +3721,11 @@ function splitCard(e, pair, opt) {
     '<span class="xsp-bl">ORTAK OLAN</span><span class="xsp-bw">' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</span></div>";
   return '<div class="xsplit' + (opt.small ? " small" : "") + '" data-e="' + e.i + '">' + panel(a, sa, cmp.markA, "top") + band + panel(b, sb, cmp.markB, "bot") + "</div>";
 }
+/* Not "the two ends of the spectrum": on some events both outlets sit on the same side. */
+function splitTitle(e) {
+  var p = SPLITPAIR[e.i];
+  return p && p.join() !== defaultPair(e).join() ? "Seçtiğiniz iki başlık" : "En soldaki ve en sağdaki kurum";
+}
 function splitBlock(e) {
   var pair = SPLITPAIR[e.i] || defaultPair(e);
   if (!pair) return "";
@@ -3722,7 +3735,7 @@ function splitBlock(e) {
       return '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(srcName(s)) + " · " + SIDE[bloc(s)] + "</option>"; }).join("") + "</select>";
   };
   var flagged = (lsGet("cm2-markflags", []) || []).some(function (f) { return f.e === e.i; });
-  return '<section class="xspwrap" id="spwrap"><div class="xsec-h"><h2>En farklı iki başlık</h2></div>' +
+  return '<section class="xspwrap" id="spwrap"><div class="xsec-h"><h2>' + splitTitle(e) + '</h2></div>' +
     '<div id="spcard">' + splitCard(e, pair) + "</div>" +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
     '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label></div>" +
@@ -4167,6 +4180,7 @@ function v2cAfter(path, tab, params) {
       var a = $("#spA"), b = $("#spB"), box = $("#spcard"); if (!a || !b || !box) return;
       SPLITPAIR[e.i] = [a.value, b.value];
       box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : splitCard(e, [a.value, b.value]);
+      $("#spwrap h2").textContent = splitTitle(e);
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;

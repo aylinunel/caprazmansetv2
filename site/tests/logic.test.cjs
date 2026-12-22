@@ -12,6 +12,9 @@ test("matchWords ignores accents, case and word order", () => {
   for (const q of ["erdogan", "Erdoğan", "karatepe suikast", "ISTANBUL", "istanbul", " fetö  ceza "]) assert.ok(L.matchWords(q)(t), q);
   assert.ok(!L.matchWords("karatepe ankara")(t));
 });
+test("dietLean says nothing below ten left and right headlines", () => {
+  assert.deepEqual([[1, 0], [9, 0], [10, 0], [6, 4], [5, 5], [4, 7]].map((x) => L.dietLean(...x)), ["few", "few", "left", "even", "even", "right"]);
+});
 test("narrGroups", () => {
   const rows = [["a", "Şüpheliler"], ["b", "Şüpheliler"], ["c", "Çete"], ["d", ""]].map(([s, blame]) => ({ s, blame }));
   const g = L.narrGroups(rows, "blame");

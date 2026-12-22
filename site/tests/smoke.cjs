@@ -118,7 +118,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           const a = sp.getBoundingClientRect(), b = i.getBoundingClientRect();
           if (a.left < b.left - 0.5 || a.right > b.right + 0.5) return "coverage bar label clipped: " + sp.textContent;
         }
-        const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En farklı iki başlık") return "split block title";
+        const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En soldaki ve en sağdaki kurum") return "split block title";
         if (!/Başka iki kurumu karşılaştır/.test(q(".xspwrap").textContent)) return "picker label";
         if (!q("#asort") || q("#asort").value !== "lean") return "headline sort not lean";
         if (!/kurum verdi · \d+ sol, \d+ merkez, \d+ sağ/.test(q(".xstory").textContent)) return "header count line";
@@ -592,7 +592,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     const found = async (q) => { await page.evaluate((x) => { location.hash = "#/ara?q=" + encodeURIComponent(x); }, q); await sleep(1500); return page.evaluate(() => (document.querySelector("#sres h2 .num") || {}).textContent); };
     const s1 = await found("Erdoğan"), s2 = await found("erdogan"); if (!(+s1 > 0) || s1 !== s2) fails.push(`ux audit: search "Erdoğan" ${s1}, "erdogan" ${s2}`);
     await page.evaluate(() => { location.hash = "#/benim"; }); await until(page, () => document.querySelector("[data-fk=t]"));
-    await page.click("[data-fk=t]"); await page.evaluate(() => { location.hash = "#/olaylar"; }); await sleep(1200);
+    await page.click("[data-fk=t]");
+    if (!(await page.evaluate(() => /^1 konu/.test(document.getElementById("mcount").textContent) && document.getElementById("mshow")))) fails.push("ux audit: Benim does not acknowledge a follow");
+    await page.evaluate(() => { location.hash = "#/olaylar"; }); await sleep(1200);
     if (await page.evaluate(() => /null%/.test(document.getElementById("view").innerHTML))) fails.push("ux audit: a card places an outlet at left:null%");
     await page.evaluate(() => { location.hash = "#/benim"; }); await sleep(1500);
     const mine = await page.evaluate(() => document.querySelectorAll("#view .xcard").length); if (!mine || mine > 60) fails.push(`ux audit: Benim renders ${mine} cards at once, want 1-60`);

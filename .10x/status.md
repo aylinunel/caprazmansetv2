@@ -2,7 +2,7 @@
 
 ## ux-fixes (2026-12-22)
 Phase: **Built on `claude/upbeat-fermat-nea4bw`; not published, no PR yet**
-- [x] UX audit (`.10x/reviews/2026-12-22-audit-as-ux-eng.md`): critical issues C1–C7 fixed; R1–R9 and N1–N6 open
+- [x] UX audit (`.10x/reviews/2026-12-22-audit-as-ux-eng.md`): critical issues C1–C7, R3 and R6 fixed; the other R and N items open
 - [x] Design-critique quick fixes 1–9 (fix 7 in part: 8 AI concept names have no Turkish name in the data)
 - `bloc()` now returns "none" for the 17 outlets with no placement; they were counted as centre in the browser only
 - [ ] Not done from C5: opening the site with the months that did load (missing article ids would break lookups)
