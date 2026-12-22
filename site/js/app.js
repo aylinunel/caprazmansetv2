@@ -3660,12 +3660,14 @@ function compareHeads(a, b) {
 }
 /* The words come from compareHeads, so they are compared with the same tokens: "Belediye" never matches inside "Belediyesi'ne". */
 function markText(t, words) {
-  var out = esc(t);
-  (words || []).forEach(function (w) {
-    var ew = esc(w), i = out.indexOf(ew);
-    if (i >= 0) out = out.slice(0, i) + '<mark class="mw">' + ew + "</mark>" + out.slice(i + ew.length);
-  });
-  return out;
+  var left = (words || []).slice();
+  return String(t || "").split(/(\s+)/).map(function (raw) {
+    var tok = htoks(raw)[0], i = tok ? left.indexOf(tok.core) : -1;
+    if (i < 0) return esc(raw);
+    left.splice(i, 1);
+    var at = raw.indexOf(tok.core);
+    return esc(raw.slice(0, at)) + '<mark class="mw">' + esc(tok.core) + "</mark>" + esc(raw.slice(at + tok.core.length));
+  }).join("");
 }
 function artOf(e, s) {
   var as = e.a.map(function (i) { return ART[i]; }).filter(function (a) { return a && a.s === s; });
