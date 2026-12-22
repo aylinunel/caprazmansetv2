@@ -83,7 +83,7 @@ function pgHome7() {
     '<p class="p-lead">Aynı olay, farklı manşet. Çapraz Manşet, haber kurumlarının aynı olaya attığı başlıkları yan yana koyar ve sözcüklerin nerede ayrıştığını gösterir. ' +
     "Kimin haklı olduğunu söylemez; kimin neyi nasıl yazdığını gösterir.</p></section>";
   h += '<section class="v7-how"><div class="p-ne">' + pHead("Nasıl çalışır", "Çapraz Manşet nasıl çalışır?") +
-    pTickets([{ n: m.articles, label: "başlık" }, { n: D.E.length, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) + /* steps sit inside the pinned block, so no blank screen follows the tickets while the counters scrub */
+    pTickets([{ n: m.articles, label: "başlık" }, { n: D.E.length, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) +
     '<ol class="v7-hsteps">' +
     step(1, "Karşılaştır", "Aynı olayın bütün başlıklarını yan yana koyarız.") +
     step(2, "Fark et", "Kurumlar arasında ayrışan sözcükleri işaretleriz.") +
