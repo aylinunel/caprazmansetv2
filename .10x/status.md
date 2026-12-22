@@ -1,13 +1,18 @@
 # Status
 
 ## ux-fixes (2026-12-22)
-Phase: **Built on `claude/upbeat-fermat-nea4bw`; not published, no PR yet**
-- [x] UX audit (`.10x/reviews/2026-12-22-audit-as-ux-eng.md`): critical issues C1–C7, R3 and R6 fixed; the other R and N items open
-- [x] Design-critique quick fixes 1–9 (fix 7 in part: 8 AI concept names have no Turkish name in the data)
-- `bloc()` now returns "none" for the 17 outlets with no placement; they were counted as centre in the browser only
+Phase: **Part 1 merged (PR 36) and published; part 2 built on `claude/upbeat-fermat-nea4bw`, not published**
+- [x] Part 1: audit C1–C7, R3, R6, N4 (`.10x/reviews/2026-12-22-audit-as-ux-eng.md`); design-critique quick fixes 1–9
+- [x] Part 2: home order, event page order, grouped identical headlines, Olaylar filters, type scale
+  (`tests_repo/test_type_scale.py`: 13px floor), R1 share links and filters in the address, R2, R4, R5, R7, N1, N2
+- [ ] Open: R8 not-found page, R9 download size, N3 (rest), N5, N6; staged loading, swipe comparison, ⌘K search, one component set
 - [ ] Not done from C5: opening the site with the months that did load (missing article ids would break lookups)
+- [ ] Charts that shrink to fit still draw text under 13px on phones
+- [ ] After publishing: try a copied link on claude.ai (the frame passes only plain `#names`; simulated here, not tested)
 - [ ] Owner: public contact address or endpoint for error reports; the two forms cannot send until one exists
+- [ ] Owner: 8 AI concept names have no Turkish name in the data
 - [ ] Owner: the stemmer splits "Belediye" / "Belediyesi" (about 1% of marks); fixing it changes the published method
+- [ ] Owner: should media-technique cards also be withheld on one AI rejection, as behavioural cards are?
 
 ## simbench (2026-12-19)
 Phase: **Built on `claude/simbench`; awaiting owner merge**

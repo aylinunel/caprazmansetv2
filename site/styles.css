@@ -1057,7 +1057,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 @keyframes spTop{from{transform:translateY(-10px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes spBot{from{transform:translateY(10px);opacity:.4}to{transform:none;opacity:1}}
 .xspwrap{margin:22px 0 8px}
-.xsp-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:12px}
+.xsp-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
 .xsp-ctl label{display:flex;gap:8px;align-items:center}
 .xsp-ctl select{max-width:220px}
 .xsp-leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin-top:10px;font-size:var(--fs-m);color:var(--muted)}
@@ -1101,7 +1101,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xcmp-leg i.o{border:2px solid var(--muted)}
 .xcmp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:22px}
 .xcmp-i .eyebrow{text-transform:none;letter-spacing:0;font-family:var(--ff-b);font-size:var(--fs-m);margin-bottom:8px}
-@media (max-width:760px){.xcmp-sum{grid-template-columns:72px 1fr}.xcmp-mark{width:72px;height:72px}.xcmp-list{grid-template-columns:1fr}}
+@media (max-width:760px){.xcmp-sum{grid-template-columns:72px 1fr}.xcmp-k+.xcmp-k{grid-column:1/-1}.xcmp-mark{width:72px;height:72px}.xcmp-list{grid-template-columns:1fr}}
 
 /* ---- method: the annotated example */
 
