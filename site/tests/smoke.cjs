@@ -13,6 +13,8 @@ const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s437
   "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+/* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
+const settle = async (read, ok, ms = 8000) => { const end = Date.now() + ms; let v; while (!ok(v = await read()) && Date.now() < end) await sleep(400); return v; };
 /* Poll the page until fn(arg) is truthy, up to ms; on timeout do nothing, so the assertion that follows reports the failure. */
 const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { timeout: ms }).catch(() => {});
 (async () => {
@@ -42,7 +44,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (w === 1280 && await page.evaluate(() => [...document.querySelectorAll(".pin-spacer")].some((e) => e.offsetHeight > 0.6 * document.documentElement.scrollHeight))) fails.push(`${tag}: a pin spans most of the page`);
     if (w === 390) {
       /* Touch targets: every a/button/[role=link]/summary in #view is >= 44x44, unless inline text in a paragraph (.lnk, .gl always allowed). */
-      const small = await page.evaluate(() => {
+      const small = await settle(() => page.evaluate(() => {
         const out = [];
         for (const el of document.querySelectorAll("#view a, #view button, #view [role=link], #view summary")) {
           if (el.closest(".lnk, .gl, [hidden]") && (el.matches(".lnk, .gl") || el.closest("[hidden]"))) continue;
@@ -56,7 +58,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           out.push((el.tagName + "." + (el.className || "").toString().split(" ")[0] + " " + el.textContent.trim().slice(0, 24) + " " + Math.round(r.width) + "x" + Math.round(r.height)));
         }
         return out;
-      });
+      }), (v) => !v.length);
       /* EXEMPT: #/yonetim is the dense admin review table, out of scope for the phone pass (spec section 7); it still gets the no-overflow rule below */
       if (small.length && !route.startsWith("#/yonetim")) fails.push(`${tag}: ${small.length} touch target(s) < 44px: ${[...new Set(small)].slice(0, 6).join(" | ")}`);
       const wide = await page.evaluate(() => [...document.querySelectorAll("#view *")].filter((e) => {
@@ -364,9 +366,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
             fails.push(`${lbl} ${what}: pressed ${s.pressed} is-on ${s.on} --k ${s.k}, want button ${want} and --k ${k}`);
           return s;
         };
-        const click = async (n) => { await page.click(`.fh [role=group] button:nth-child(${n})`); await sleep(1500); return st(); };
+        const click = async (n, want) => { await page.click(`.fh [role=group] button:nth-child(${n})`);
+          return settle(st, (s) => s.card <= s.dock && Math.abs(s.k - (want < 0 ? .5 : s.side[want])) <= .01); };
         const s0 = check(await st(), -1, "load");
-        check(await click(1), 0, "click 1"); check(await click(2), 1, "click 2"); check(await click(2), -1, "click 2 again");
+        check(await click(1, 0), 0, "click 1"); check(await click(2, 1), 1, "click 2"); check(await click(2, -1), -1, "click 2 again");
         return s0;
       };
       if (g[0] === 2) await hero(tag);
