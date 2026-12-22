@@ -71,6 +71,19 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const got = (await page.$$eval(".xnav-l a", (as) => as.map((a) => a.textContent.trim()))).join(",");
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
+    if (route === "#/olaylar" && w === 1280 && theme === "light") {
+      /* filters live in the address: they survive a reload, and the plain #name a shared link carries restores the same view */
+      const view = () => page.evaluate(() => [location.hash, document.querySelector("#fcount").textContent, document.querySelector("#fq").value, document.querySelector("#fmin").value, document.querySelector('[data-fv2="table"]').getAttribute("aria-pressed")].join("|"));
+      const n0 = await page.evaluate(() => history.length);
+      await page.fill("#fq", "ankara"); await page.click("#fbtn"); await page.selectOption("#fmin", "8"); await page.click('[data-fv2="table"]');
+      const v0 = await view(), n1 = await page.evaluate(() => history.length);
+      if (!v0.startsWith("#/olaylar?t=liste&q=ankara&min=8&view=table|") || n1 !== n0) fails.push(`${tag}: filters not kept in the address, or new history entries (${n0} to ${n1}): ${v0}`);
+      await page.reload(); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
+      if (await view() !== v0) fails.push(`${tag}: after reload ${await view()}, want ${v0}`);
+      await page.evaluate(() => { location.hash = "#/yontem"; }); await until(page, () => !document.querySelector("#fcount"));
+      await page.evaluate(() => { location.hash = "#olaylar-t-liste-q-ankara-min-8-view-table"; }); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
+      if (await view() !== v0) fails.push(`${tag}: shared name gave ${await view()}, want ${v0}`);
+    }
     if (route.startsWith("#/olaylar?t=liste&f=konu") && w === 1280) {
       /* the topic link lands on the topic select; every other filter waits behind one button; chips undo filters one by one */
       const st = () => page.evaluate(() => { const q = (s) => document.querySelector(s); return { n: q("#fcount").textContent, chips: document.querySelectorAll("#fchips .xfchip").length,
@@ -326,6 +339,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (route === "#/") {
       const g = await page.evaluate(() => { const b = [...document.querySelectorAll(".fh [role=group] button")]; return [b.length, b.filter((x) => x.getAttribute("aria-pressed") === "true").length, (document.querySelector(".fh-cta") || {}).textContent, document.querySelector(".fh-cta") && document.querySelector(".fh-cta").getAttribute("href"), !!document.getElementById("bu-hafta")]; });
       if (g[0] !== 2) fails.push(`${tag}: .fh toggle has ${g[0]} buttons`);
+      const go = await page.$$eval(".fh-set", (x) => x.map((s) => { const a = s.querySelectorAll("a[href^='#/olay?e=']"), r = s.getBoundingClientRect(); return a.length === 1 && document.elementFromPoint(r.left + 20, r.top + r.height / 2) === a[0]; }).join());
+      if (go !== "true,true") fails.push(`${tag}: each hero card must be one link to the event: ${go}`);
       /* Hero: both headlines visible, neutral at load (none pressed, --k .5), a click tints toward the clicked outlet's bloc
          (Sol 0, Sağ 1 — by bloc, not position), the other label swaps, clicking the pressed one returns to neutral; the card ends above the dock. */
       const hero = async (lbl) => {

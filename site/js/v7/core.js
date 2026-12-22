@@ -15,6 +15,45 @@ function scriptTag(src) {
   return s;
 }
 
+/* ---------- Page name, address and "Bağlantıyı kopyala" ---------- */
+var SITE_TITLE = document.title;
+FEEDF = feedFrom();
+function pageTitle(path, sec, tab, params) {
+  var e = path === "/olay" && EV[params.e], nv = NAV.filter(function (n) { return n[0] === sec.p; })[0], tb = tab && sec.tabs.filter(function (t) { return t[0] === tab; })[0];
+  var t = e ? e.t : path === "/kurum" && SRC[params.s] ? srcName(params.s) : path === "/konu" && TPX[params.k] ? TPX[params.k].n : path === "/ara" ? "Arama" :
+    sec.p === "/" ? "" : tb && tb !== sec.tabs[0] ? tb[1] : nv ? nv[1] : sec.label;
+  return (t ? t + " · " : "") + SITE_TITLE;
+}
+/* Same page, new address: no history entry, scroll position kept. Browsers refuse very frequent calls; the page itself is right either way. */
+function setRoute(r) { try { history.replaceState(history.state, "", "#" + r); } catch (e) {} }
+function olayRoute(e) {
+  var p = SPLITPAIR[e.i], d = defaultPair(e);
+  return "/olay?e=" + e.i + (p && p[0] !== p[1] && p.join() !== d.join() ? "&a=" + p[0] + "&b=" + p[1] : "");
+}
+/* The only place that knows about the claude.ai frame: that build sets CM_PACK_SUFFIX, and there our own location is not the reader's address. */
+var CM_PUBLIC = "https://claude.ai/artifact/SYxpvVVEu1xAq3PPcE8m2U";
+function shareLink(route) {
+  if (window.CM_PACK_SUFFIX) { var n = shareName(route); return CM_PUBLIC + (n ? "#" + n : ""); }
+  return location.href.replace(/#[^]*$/, "") + "#" + route;
+}
+function shareBtn(route) {
+  return '<span class="xshare"><button type="button" class="chip" data-share="' + esc(route) + '">Bağlantıyı kopyala</button><span class="xsmall" role="status"></span></span>';
+}
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest("[data-share]"); if (!b) return;
+  var box = b.parentNode, st = box.querySelector("[role=status]"), url = shareLink(b.getAttribute("data-share")), old = box.querySelector("input");
+  if (old) old.remove();
+  st.textContent = "";
+  var done = function () { st.textContent = "Kopyalandı"; setTimeout(function () { if (st.textContent === "Kopyalandı") st.textContent = ""; }, 4000); };
+  var refused = function () {
+    var i = document.createElement("input");
+    i.readOnly = true; i.value = url; i.setAttribute("aria-label", "Bu görünümün bağlantısı");
+    box.appendChild(i); i.focus(); i.select();
+    st.textContent = "Tarayıcı izin vermedi; bağlantıyı buradan kopyalayın:";
+  };
+  try { navigator.clipboard.writeText(url).then(done, refused); } catch (e) { refused(); }
+});
+
 /* Navigation: four sections (Anlatı haritası is a sub-tab of Olaylar); Bulgular and Çerçeveleme fold into Örüntüler/Yöntem via redirectRoute. */
 NAV = [["/olaylar", "Olaylar", ["/olay", "/konu"]], ["/anlati", "Anlatı haritası", []], ["/oruntu", "Örüntüler", []],
   ["/kurumlar", "Kurumlar", ["/kurum"]], ["/yontem", "Nasıl çalışır", []]];

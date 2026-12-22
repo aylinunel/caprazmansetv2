@@ -3,11 +3,11 @@
 function olayHead(e) {
   var c = covOf(e), side = e.bs === "left" ? "Sol" : "Sağ";
   var bs = e.bs ? '<span class="xbs ' + e.bs + '">' + side + " kurumların çoğu bu olayı vermedi</span>" : "";
-  return '<nav class="xcrumb" aria-label="Konum"><a href="#/olaylar">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(storyLabel(e, 40)) + "</span></nav>" +
+  return '<nav class="xcrumb" aria-label="Konum"><a href="#' + feedNow() + '">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(storyLabel(e, 40)) + "</span></nav>" +
     '<h1 class="xh1">' + esc(e.t) + "</h1>" +
     '<div class="xmeta" style="margin-top:8px">' + tpChips(e, 4) + "</div>" +
     '<div class="xmeta" style="margin-top:10px"><span>' + e.s.length + " kurum verdi · " + c[0] + " sol, " + c[1] + " merkez, " + c[2] + " sağ" + (e.s.length > c[0] + c[1] + c[2] ? ", " + (e.s.length - c[0] - c[1] - c[2]) + " yerleşimsiz" : "") + " · " +
-    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + "</div>" + bbar(e, true);
+    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + (defaultPair(e) ? "" : shareBtn(olayRoute(e))) + "</div>" + bbar(e, true);
 }
 
 /* Content words (stemmed, as compareHeads) that more than half of the outlets' first headlines share; one display form each. */
@@ -192,6 +192,10 @@ function pgOlay7(q) {
   var e = EV[q.e];
   if (!e) return '<div class="wrap page"><div class="phead"><h1>Olay bulunamadı</h1><p class="lede"><a class="lnk" href="#/olaylar">Olay listesine dön</a></p></div></div>';
   logStory(e.i);
+  /* a pair in the address wins; without one the reader's own choice from this visit stays, and the address says so */
+  var ok = function (s) { return e.s.indexOf(s) >= 0 && SRC[s] && artOf(e, s); };
+  if (ok(q.a) && ok(q.b) && q.a !== q.b && defaultPair(e)) SPLITPAIR[e.i] = [q.a, q.b];
+  else if (SPLITPAIR[e.i] || q.a || q.b) setRoute(olayRoute(e));
   var nk = NBYEV[e.i], x = bg7ev(e.i), deep = "";
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");

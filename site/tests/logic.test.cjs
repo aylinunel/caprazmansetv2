@@ -716,3 +716,25 @@ test("markText marks whole words only (app.js source, sliced)", () => {
   assert.equal(m("Meclis’te kavga", ["Meclis’te"]), "[Meclis’te] kavga");
   assert.equal(m("kelime", null), "kelime");
 });
+
+test("feedFrom/feedRoute keep Olaylar filters in the address and refuse unknown values", () => {
+  const parse = (r) => Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""));
+  assert.equal(L.feedRoute(L.feedFrom({})), "/olaylar");
+  assert.equal(L.feedRoute(L.feedFrom({ t: "liste", f: "konu" })), "/olaylar");
+  const F = { ...L.feedFrom({}), q: "Şişli & 50% = <b>", topic: "yargi_x", sort: "l", from: "2026-12-01", min: 8, vmin: 10, side: "bs", src: "takvim", view: "table" };
+  assert.deepEqual(L.feedFrom(parse(L.feedRoute(F))), F);
+  assert.deepEqual(L.feedFrom({ sort: "constructor", from: '"><img>', to: "2026-13", min: "7", vmin: "-1", side: "x", src: 'a"b', view: "cards2", q: "a".repeat(201), nope: "1" }), L.feedFrom({}));
+});
+test("shareName/shareRoute round-trip through a plain #name", () => {
+  const same = (a, b) => { const p = (r) => [r.split("?")[0], Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""))]; assert.deepEqual(p(a), p(b)); };
+  assert.equal(L.shareName("/olay?e=s4374"), "olay-s4374");
+  assert.equal(L.shareRoute("olay-s4374"), "/olay?e=s4374");
+  assert.equal(L.shareName("/kurumlar?t=karsilastir&a=takvim&b=birgun"), "kurumlar-t-karsilastir-a-takvim-b-birgun");
+  for (const r of ["/olaylar", "/olay?e=s4374&a=yeni_safak&b=t24", "/kurumlar?t=karsilastir&a=takvim&b=birgun",
+    "/olaylar?t=liste&q=" + encodeURIComponent("Zonguldak’ta \"şehit\" - 50% & a=b 👍 (x)*!~'._") + "&from=2026-12-01&sort=l&view=table"]) {
+    const n = L.shareName(r);
+    assert.match(n, /^[A-Za-z0-9-]+$/); same(L.shareRoute(n), r);
+  }
+  for (const bad of ["", "view", "bu-hafta", "constructor-a", "comment-12", "settings", "/olay?e=s1", "olay-", "olay--s1", "olay-Zzz", "olay-ZFF", "olay-a_b", "olaylar-q", "olay-s1-a-b-c-d-", null]) assert.equal(L.shareRoute(bad), null, String(bad));
+  assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
+});

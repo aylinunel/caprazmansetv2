@@ -2593,6 +2593,7 @@ function pgEvents(q) {
   if (tab === "ilan") return pgIlan();
   var h = '<div class="wrap page">';
   if (tab === "liste") {
+    FEEDF = feedFrom(q); FEEDVIEW = FEEDF.view; if (!bg7()) FEEDF.bg = "";
     h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
       '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
       '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
@@ -2664,7 +2665,10 @@ function renderFeed() {
    (the section most of its headlines carry), the framing keys any of its headlines carry,
    and which side covered it more once each side is divided by its active outlets
    (e.ns, the blind-spot normalisation): ≥ 60 % left share is "left", ≤ 40 % is "right". */
-var FEEDF = { q: "", topic: "", sort: "s", from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "" };
+/* The address holds these (feedFrom/feedRoute in v7/logic.js); a page visit reads them back, feedSync writes them after each change. */
+var FEEDF; /* set in v7/core.js */
+function feedNow() { return feedRoute(Object.assign({}, FEEDF, { view: FEEDVIEW })); }
+function feedSync() { renderFeed(); setRoute(feedNow()); }
 var EVX = {};
 function evx(e) {
   if (EVX[e.i]) return EVX[e.i];
@@ -2742,7 +2746,7 @@ function feedChips() {
   $("#fbtn").innerHTML = "Süzgeçler" + (n ? ' <b class="num">' + n + '</b><span class="visually-hidden"> etkin</span>' : "");
   $("#fchips").innerHTML = act.length ? act.map(function (x) {
     return '<button type="button" class="chip xfchip" data-fx="' + x[0] + '" aria-label="Süzgeci kaldır: ' + esc(x[1]) + '"><span>' + esc(x[1]) + '</span><span aria-hidden="true">×</span></button>'; }).join("") +
-    '<button type="button" class="chip" data-fx>Tümünü temizle</button>' : "";
+    '<button type="button" class="chip" data-fx>Tümünü temizle</button>' + shareBtn(feedNow()) : "";
   return act;
 }
 /* A chip clears its own keys, an empty data-fx clears them all. Focus: the chip that took its place, else the filter button. */
@@ -2750,7 +2754,7 @@ function feedClear(b) {
   var keys = b.getAttribute("data-fx"), at = [].indexOf.call(document.querySelectorAll("#fchips .xfchip"), b);
   (keys || "q topic from to sec key min side src vmin bg").split(" ").forEach(function (k) {
     var n = $("#f" + k), v = { min: 5, vmin: 0 }[k] || ""; FEEDF[k] = v; if (n) n.value = k === "vmin" ? "0" : v; });
-  renderFeed();
+  feedSync();
   var left = document.querySelectorAll("#fchips .xfchip");
   (keys && left[Math.min(at, left.length - 1)] || $("#fbtn")).focus();
 }
@@ -3091,16 +3095,16 @@ function v2After(path, tab, params) {
     $("#fchips").onclick = $("#flist").onclick = function (ev) { var b = ev.target.closest("[data-fx]"); if (b) feedClear(b); };
     if (params.f === "konu") $("#ftopic").focus();
     FEEDIDS.forEach(function (s) {
-      var n = $(s); if (n) n[s === "#fq" ? "oninput" : "onchange"] = renderFeed; });
+      var n = $(s); if (n) n[s === "#fq" ? "oninput" : "onchange"] = feedSync; });
     [].forEach.call(document.querySelectorAll("[data-frange]"), function (b) {
-      b.onclick = function () { $("#ffrom").value = b.getAttribute("data-frange"); $("#fto").value = ""; renderFeed(); };
+      b.onclick = function () { $("#ffrom").value = b.getAttribute("data-frange"); $("#fto").value = ""; feedSync(); };
     });
     [].forEach.call(document.querySelectorAll("[data-fv2]"), function (b) {
       b.onclick = function () {
         FEEDVIEW = b.getAttribute("data-fv2");
         [].forEach.call(document.querySelectorAll("[data-fv2]"), function (o) {
           o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
-        renderFeed();
+        feedSync();
       };
     });
   }
@@ -3750,7 +3754,7 @@ function splitBlock(e) {
   return '<section class="xspwrap" id="spwrap"><div class="xsec-h"><h2>' + splitTitle(e) + '</h2></div>' +
     '<div id="spcard">' + splitCard(e, pair) + "</div>" +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
-    '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label></div>" +
+    '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
     '<div class="xsp-leg"><span><mark class="mw">İşaretli kelime</mark>: kurumlar arasında ayrışan</span>' +
     '<span>Varsayılan çift, olayı veren en soldaki ve en sağdaki kurum. Başlıklar kısaltılmadan, olduğu gibi.</span>' +
     '<button class="xflag' + (flagged ? " on" : "") + '" id="markflag">' + (flagged ? "Bildirildi — teşekkürler" : "Bu işaret yanlış mı?") + "</button></div></section>";
@@ -3899,7 +3903,7 @@ function renderCompare() {
   });
   rows.sort(function (x, y) { return y.e.s.length - x.e.s.length || y.d - x.d; });
   var nA = srcName(A), nB = srcName(B);
-  var h = '<section class="sec v7-kisaca"><h2>Kısaca</h2><ul class="v7-brief">' + cmpBrief(A, B, rows).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
+  var h = '<section class="sec v7-kisaca"><h2>Kısaca</h2><ul class="v7-brief">' + cmpBrief(A, B, rows).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + shareBtn("/kurumlar?t=karsilastir&a=" + A + "&b=" + B) + "</section>";
   if (!rows.length) { box.innerHTML = h; return; }
   var mA = rows.reduce(function (t, r) { return t + r.a.v; }, 0) / rows.length, mB = rows.reduce(function (t, r) { return t + r.b.v; }, 0) / rows.length;
   h += '<div class="xcmp-sum panel">' + compareMark(A, B) + '<div class="xcmp-k"><b class="num">' + rows.length + "</b><span>ortak olay</span></div>" +
@@ -4193,6 +4197,7 @@ function v2cAfter(path, tab, params) {
       SPLITPAIR[e.i] = [a.value, b.value];
       box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : splitCard(e, [a.value, b.value]);
       $("#spwrap h2").textContent = splitTitle(e);
+      setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;
@@ -5002,7 +5007,8 @@ function route() {
   motionUnmount();
   v3readShadow();
   v3scrub();
-  var raw = location.hash.replace(/^#/, "") || "/";
+  var raw = location.hash.replace(/^#/, "") || "/", shared = shareRoute(raw);
+  if (shared) { setRoute(shared); raw = shared; }
   var qi = raw.indexOf("?"), params = {}, path = raw;
   if (qi >= 0) {
     path = raw.slice(0, qi);
@@ -5031,6 +5037,7 @@ function route() {
   var home = false;
   var admin = path === ADMIN.p;
   document.body.classList.toggle("admin", admin);
+  document.title = pageTitle(path, sec, tab, params);
 
   var skip = '<a class="skip visually-hidden focusable" href="#view">İçeriğe atla</a>';
   document.getElementById("app").innerHTML = skip + (admin
