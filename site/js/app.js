@@ -3838,7 +3838,7 @@ function pgSource(q) {
 function compareMark(a, b) {
   var col = function (s) { var sd = bloc(s); return sd === "left" ? "#E8556B" : sd === "right" ? "#4586EE" : "#8A93B0"; };
   return '<img class="xcmp-mark" alt="Karşılaştırma işareti: üst yarı ' + esc(srcName(a)) + ", alt yarı " + esc(srcName(b)) + '" src="' +
-    svgURI((LOGO.cmp || "").replace("#E8556B", col(a)).replace("#4586EE", col(b))) + '">';
+    svgURI((LOGO.cmp || "").replace(/#E8556B|#4586EE/g, function (c) { return col(c === "#E8556B" ? a : b); })) + '">';
 }
 var CMP = { a: "", b: "" };
 /* Opens on a pair that actually has shared stories and a real gap, so the view demonstrates itself instead of starting empty. */
