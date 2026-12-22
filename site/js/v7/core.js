@@ -26,8 +26,8 @@ function pageTitle(path, sec, tab, params) {
 }
 /* Same page, new address: no history entry, scroll position kept. Browsers refuse very frequent calls; the page itself is right either way. */
 function setRoute(r) { try { history.replaceState(history.state, "", "#" + r); } catch (e) {} }
-function olayRoute(e) {
-  var p = SPLITPAIR[e.i], d = defaultPair(e);
+function olayRoute(e, pair) {
+  var p = pair || SPLITPAIR[e.i], d = introPair(e);
   return "/olay?e=" + e.i + (p && p[0] !== p[1] && p.join() !== d.join() ? "&a=" + p[0] + "&b=" + p[1] : "");
 }
 /* The only place that knows about the claude.ai frame: that build sets CM_PACK_SUFFIX, and there our own location is not the reader's address. */

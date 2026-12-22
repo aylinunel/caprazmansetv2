@@ -3,7 +3,7 @@
 function feedCard(e) {
   var nk = NBYEV[e.i], narr = nk && narrOk(nk) ? D.N[nk] : null, pair = SPLITPAIR[e.i] || defaultPair(e), sc = splitCard(e, pair, { small: true, link: false });
   if (!sc) return "";
-  return '<a class="v7-fc" href="#/olay?e=' + e.i + '"><h3 class="v7-fc-t">' + esc(storyLabel(e, 90)) + "</h3>" + sc +
+  return '<a class="v7-fc" href="#' + olayRoute(e, pair) + '"><h3 class="v7-fc-t">' + esc(storyLabel(e, 90)) + "</h3>" + sc +
     '<p class="v7-fc-d">' + esc(blameDiffers(narr) ? "Sorumlu tutulan farklı" : toneLine(artOf(e, pair[0]), artOf(e, pair[1]))) + '</p><p class="v7-fc-n num">' + e.s.length + " kurum verdi</p></a>";
 }
 var FEED = { list: [], shown: 0 };

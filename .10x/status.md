@@ -6,6 +6,8 @@ Phase: **Done and published (PRs 36 and 40); the remaining fixes are in `.10x/sp
 - [x] Part 2: home order, event page order, grouped identical headlines, Olaylar filters, type scale
   (`tests_repo/test_type_scale.py`: 13px floor), R1 share links and filters in the address, R2, R4, R5, R7, N1, N2
 - [ ] Remaining fixes, owner decisions and live checks: see the file above
+- [x] Event pages open with one side-by-side panel (`vsBlock`, `.xvs`): the two furthest narratives where coded, else the
+  furthest-left and furthest-right outlet; the same panel leads the Anlatı event page. Not merged or published yet.
 
 ## simbench (2026-12-19)
 Phase: **Built on `claude/simbench`; awaiting owner merge**

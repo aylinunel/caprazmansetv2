@@ -97,8 +97,8 @@ function v7BlocTxt(b) {
   return ["left", "mid", "right", "none"].filter(function (k) { return b[k]; })
     .map(function (k) { return b[k] + " " + V7_BL[k]; }).join(", ");
 }
-/* Main-body context: the coded summary (YZ when agent-made), where outlets split, and the two furthest stories. */
-function v7Body(n, e) {
+/* Main-body context: the coded summary (YZ when agent-made) and where outlets split. */
+function v7Body(n) {
   var ai = n.status === "agent_coded", q = n.q || {}, dims = v7Dims(n), tot = n.rows.length;
   var rows = [["Ne oldu", q.happened], ["Ortak nokta", q.agree], ["Ayrışan nokta", q.differ], ["Okuyucu için ne değişiyor", q.care]]
     .filter(function (x) { return x[1]; });
@@ -118,20 +118,6 @@ function v7Body(n, e) {
       (gap ? '<p class="v7-note">' + gap + " kurumun başlığı bu konuda bir şey söylemiyor.</p>" : "") + "</div>";
   }).join("");
   if (split) h += '<section class="v7-ctx"><h2>Kurumlar nerede ayrışıyor</h2><p class="v7-note">Her boyutta aynı olay için seçilen farklı yanıtlar; okuyucunun önce gördüğü şeyi bu seçimler belirler.</p><div class="v7-dims">' + split + "</div></section>";
-  var best = null;
-  for (var i = 0; i < n.rows.length; i++) for (var j = i + 1; j < n.rows.length; j++) {
-    var A = n.rows[i], B = n.rows[j], c = dims.filter(function (d) { var x = String(A[d] || "").trim(), y = String(B[d] || "").trim(); return !UNSET(x) && !UNSET(y) && x !== y; }).length;
-    if (!best || c > best.c) best = { c: c, a: A, b: B };
-  }
-  if (best && best.c >= 2) {
-    var card = function (r) {
-      return '<div class="v7-far1"><p class="v7-cnt">' + esc(srcName(r.s)) + " · " + V7_BL[bloc(r.s)] + '</p><p class="v7-hl">“' + esc(r.hl || "") + "”</p><dl>" +
-        dims.map(function (d) { var v = String(r[d] || "").trim(); return UNSET(v) ? "" : "<dt>" + esc(NDL[d] || d) + "</dt><dd>" + esc(v) + "</dd>"; }).join("") + "</dl></div>";
-    };
-    h += '<section class="v7-ctx"><h2>En uzak iki anlatı</h2><p class="v7-note">' + best.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" +
-      '<div class="v7-far">' + card(best.a) + card(best.b) + "</div></section>";
-  }
-  if (e) h += '<p><a class="lnk" href="#/olay?e=' + e.i + '">Olayın bütün başlıkları →</a></p>';
   return h;
 }
 
@@ -174,6 +160,8 @@ function pgAnlatiOlay(q) {
   h += '<div class="v7-events" role="group" aria-label="Olay">' + wk.keys.map(function (k) {
     return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k, 44)) + "</button>";
   }).join("") + "</div>";
+  var pair = introPair(e, n);
+  if (pair) h += '<section class="an-vs">' + vsBlock(e, pair, n) + (e ? '<p><a class="lnk" href="#/olay?e=' + e.i + '">Olayın bütün başlıkları →</a></p>' : "") + "</section>";
   h += '<div class="v7-body"><div class="v7-mapbox"><p class="v7-meta">' + (ai ? yzBadge() + " Başlıklardan yapay zekâ ile kodlandı. " : "Başlıklardan elle kodlandı. ") +
     '<a class="lnk" href="#/yontem">Yöntem</a></p>' + v7ViewBar(wk.k, key, tab) +
     (tab ? '<div id="v7-map" data-key="' + esc(key) + '">' + narrMap(key) + "</div>" : net ? g6Box("narr", key, "Kurumlar ve seçtikleri anlatılar ağı") +
@@ -182,7 +170,7 @@ function pgAnlatiOlay(q) {
       '<div class="v7-scroll"><div id="v7-flow" data-key="' + esc(key) + '"></div></div><p class="v7-note">Her çizgi bir kurum; rengi kurumun yerleşimini gösterir. ' +
       "Aynı kutudan geçen çizgiler aynı seçimi yapmıştır. Bir çizgiye " + orTap() + ": kurumun seçimleri görünür.</p>" +
       '<p class="v7-leg"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span></p>') +
-    "</div></div>" + anSankey(key) + anMatrix(key) + "</section>" + v7Body(n, e) + (e ? olayReview(e) : "");
+    "</div></div>" + anSankey(key) + anMatrix(key) + "</section>" + v7Body(n) + (e ? olayReview(e) : "");
   var top = latest.keys.map(function (k) { return EV[D.N[k].ev]; }).filter(Boolean)
     .sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 3);
   h += '<section class="v7-weekstrip"><h2>Bu hafta <span class="v7-cnt">' + esc(latest.l) + "</span></h2><div class=\"v7-wk\">" + top.map(function (x) {

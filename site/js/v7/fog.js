@@ -44,7 +44,7 @@ function fogHero(e) {
     var one = function (art, marks, cls) {
       var bl = bloc(art.s), w = SIDE[bl], c = bl === "left" ? "var(--left)" : bl === "right" ? "var(--right)" : "var(--mid)", ln = SRC[art.s] && SRC[art.s].lean;
       return '<div class="fh-set ' + cls + '" style="--lean:' + c + '"><p class="fh-lab">' + esc(srcName(art.s).toLocaleUpperCase("tr")) + " · " +
-        esc(w.toLocaleUpperCase("tr")) + (ln != null ? " " + ln : "") + '</p><p class="fh-h"><a href="#' + olayRoute(e) + '">' + markText(art.t, marks) + "</a></p></div>";
+        esc(w.toLocaleUpperCase("tr")) + (ln != null ? " " + ln : "") + '</p><p class="fh-h"><a href="#' + olayRoute(e, pair) + '">' + markText(art.t, marks) + "</a></p></div>";
     };
     var btn = function (art) {
       var ln = SRC[art.s] && SRC[art.s].lean, bl = bloc(art.s);

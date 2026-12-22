@@ -147,7 +147,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           const a = sp.getBoundingClientRect(), b = i.getBoundingClientRect();
           if (a.left < b.left - 0.5 || a.right > b.right + 0.5) return "coverage bar label clipped: " + sp.textContent;
         }
-        const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En soldaki ve en sağdaki kurum") return "split block title";
+        const sh = q(".xspwrap h2"), coded = !!q(".xspwrap .xvs-n");
+        if (!sh || sh.textContent.trim() !== (coded ? "En uzak iki anlatı" : "En soldaki ve en sağdaki kurum")) return "split block title";
+        if (document.querySelectorAll(".xspwrap .xvs-t").length !== 2) return "side-by-side panel needs two headlines";
+        const shown = [...document.querySelectorAll(".xspwrap .xvs-o")].map((o) => o.textContent.split(" · ")[0]);
+        if (["spA", "spB"].some((id, i) => { const s = document.getElementById(id); return s.selectedOptions[0].textContent.split(" · ")[0].toLocaleUpperCase("tr") !== shown[i]; })) return "pickers name other outlets than the panel";
+        if (coded && document.querySelectorAll(".xspwrap .xvs-r").length < 2) return "furthest narratives without their rows";
         if (!/Başka iki kurumu karşılaştır/.test(q(".xspwrap").textContent)) return "picker label";
         const tab = +q('[data-as="all"] .num').textContent, links = document.querySelectorAll("#alist a.xart-t").length;
         if (links !== tab) return `headline list links ${links} of ${tab} headlines`;
