@@ -72,10 +72,26 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
     if (route.startsWith("#/olaylar?t=liste&f=konu") && w === 1280) {
-      const n0 = await page.$eval("#fcount", (e) => e.textContent);
-      await page.click(".v7-tchips .chip"); await until(page, (n) => document.getElementById("fcount").textContent !== n, n0);
-      const n1 = await page.$eval("#fcount", (e) => e.textContent);
-      if (n0 === n1) fails.push(`${tag}: topic chip did not change event count (${n0})`);
+      /* the topic link lands on the topic select; every other filter waits behind one button; chips undo filters one by one */
+      const st = () => page.evaluate(() => { const q = (s) => document.querySelector(s); return { n: q("#fcount").textContent, chips: document.querySelectorAll("#fchips .xfchip").length,
+        btn: q("#fbtn").textContent, open: !q("#fpanel").hidden && q("#fbtn").getAttribute("aria-expanded") === "true", focus: document.activeElement.id || document.activeElement.dataset.fx }; });
+      const s0 = await st();
+      if (s0.focus !== "ftopic" || s0.open || s0.chips) fails.push(`${tag}: topic link landed wrong: ${JSON.stringify(s0)}`);
+      await page.selectOption("#ftopic", { index: 1 });
+      const s1 = await st();
+      if (s1.n === s0.n || s1.chips !== 1) fails.push(`${tag}: topic did not change event count (${s0.n}) or add a chip (${s1.chips})`);
+      await page.click("#fbtn"); await page.selectOption("#fmin", "8"); await page.selectOption("#fvmin", "10");
+      const s2 = await st();
+      if (!s2.open || s2.chips !== 3 || !/2 etkin/.test(s2.btn)) fails.push(`${tag}: filter panel or count wrong: ${JSON.stringify(s2)}`);
+      await page.click("#fchips [data-fx=topic]");
+      const s3 = await st();
+      if (s3.chips !== 2 || s3.focus !== "min" || await page.inputValue("#ftopic")) fails.push(`${tag}: removing a chip: ${JSON.stringify(s3)}`);
+      await page.fill("#fq", "zzqxw");
+      const empty = await page.$eval("#flist", (e) => e.textContent);
+      if (!/zzqxw/.test(empty) || !/≥ 8 kurum/.test(empty)) fails.push(`${tag}: empty result does not name its filters: ${empty}`);
+      await page.click("#flist [data-fx]");
+      const s4 = await st();
+      if (s4.n !== s0.n || s4.chips || s4.focus !== "fbtn") fails.push(`${tag}: clearing all: ${JSON.stringify(s4)}, want ${s0.n}`);
     }
     if (route.startsWith("#/olay?e=")) {
       // 8.2: every AI finding is an evidence card with exactly one "AI hipotezi" stamp, and no line reports a zero as a result.

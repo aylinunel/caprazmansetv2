@@ -2594,24 +2594,19 @@ function pgEvents(q) {
   var h = '<div class="wrap page">';
   if (tab === "liste") {
     h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
-      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Her kartta olayın tarafsız başlığı, " +
-      "onu veren kurumların yelpazedeki dağılımı ve kurum sayısı var. Kartı açınca özet, bütün başlıklar " +
-      "ve olayın ayrıntılı analizi gelir. Tarih, haber türü, yanlılık türü, kapsama, taraf, kurum ve yoğunluk " +
-      "süzgeçleri birlikte çalışır.</p></div>" +
-      '<details class="v7-topics"' + (q.f === "konu" ? " open" : "") + '><summary>Konuya göre süz</summary><div class="v7-tchips" role="group" aria-label="Konular">' +
-      v3topicList().slice().sort(function (a, b) { return b.e.length - a.e.length; }).map(function (t) {
-        return '<button type="button" class="chip" data-tchip="' + esc(t.k) + '" aria-pressed="false">' + esc(t.n) + " (" + t.e.length + ")</button>"; }).join("") +
-      "</div></details>" +
-      '<div class="ctl"><input type="search" id="fq" placeholder="Olay, kurum ya da konu ara…" style="min-width:220px" value="' + esc(FEEDF.q) + '">' +
+      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
+      '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
-        .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; })) +
+        .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; }), "Konu") +
+      '<button type="button" class="chip" id="fbtn" aria-expanded="false" aria-controls="fpanel">Süzgeçler</button>' +
+      '<span class="fctl-b"></span>' +
       fSel("fsort", null, [["s", "En çok kurumun verdiği"], ["l", "En yeni"], ["o", "En eski"], ["n", "En çok haber"],
         ["p", "En ayrışan (yoğunluk aralığı)"], ["m", "En yüklü (ortalama yoğunluk)"]]) +
-      '<span style="display:inline-flex;gap:4px;margin-left:auto">' +
+      '<span class="fctl-v" role="group" aria-label="Görünüm">' +
       ["cards:Kartlar", "spectrum:Şerit", "table:Tablo"].map(function (x) {
-        var p = x.split(":"); return '<button class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
+        var p = x.split(":"); return '<button type="button" class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
           (FEEDVIEW === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</span></div>" + feedFilters() +
-      '<div class="ctl xfcount"><span id="fcount" class="mono" style="font-size:12px;color:var(--muted)"></span></div><div id="flist"></div>';
+      '<div class="ctl xfcount"><span id="fcount" class="mono" role="status"></span><span id="fchips"></span></div><div id="flist"></div>';
   }
   if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
@@ -2648,10 +2643,14 @@ function renderFeed() {
     return b.s.length - a.s.length || b.l.localeCompare(a.l);
   });
   var sig = JSON.stringify(F);
-  var c = $("#fcount"); if (c) c.textContent = list.length + " olay";
+  var c = $("#fcount"); if (c) c.textContent = list.length.toLocaleString("tr") + " olay";
   if (renderFeed._q !== sig) { FEEDN = 60; renderFeed._q = sig; }
-  feedChips();
-  if (!list.length) { box.innerHTML = '<p class="xempty">Bu süzgeçlerle eşleşen olay yok. <button class="chip" data-freset>Süzgeçleri temizle</button></p>'; wireFeedReset(box); return; }
+  var act = feedChips();
+  if (!list.length) {
+    box.innerHTML = act.length ? '<p class="xempty">Bu süzgeçlerle eşleşen olay yok: <b>' + act.map(function (x) { return esc(x[1]); }).join(", ") +
+      '</b>.</p><button type="button" class="chip" data-fx>Süzgeçleri temizle</button>' : '<p class="xempty">Gösterilecek olay yok.</p>';
+    return;
+  }
   box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
     '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
     list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
@@ -2678,7 +2677,7 @@ function evx(e) {
     side: ns == null ? "" : ns >= 60 ? "left" : ns <= 40 ? "right" : "mid" });
 }
 function fSel(id, all, opts, label) {
-  var v = FEEDF[{ ftopic: "topic", fsort: "sort", fsec: "sec", fkey: "key", fmin: "min", fside: "side", fsrc: "src", fvmin: "vmin" }[id]];
+  var v = FEEDF[id.slice(1)];
   return '<select id="' + id + '" aria-label="' + esc(label || all || "Sırala") + '">' + (all ? '<option value="">' + esc(all) + "</option>" : "") +
     opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(v) ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>";
 }
@@ -2690,8 +2689,7 @@ function feedFilters() {
     Object.keys(x.keys).forEach(function (k) { keys[k] = (keys[k] || 0) + 1; }); });
   var d0 = DAYS[0], d1 = DAYS[DAYS.length - 1];
   var back = function (n) { var d = new Date(d1 + "T00:00Z"); d.setUTCDate(d.getUTCDate() - n + 1); return d.toISOString().slice(0, 10); };
-  return '<details class="xfilters"' + (window.innerWidth > 700 ? " open" : "") + '><summary>Süzgeçler <span id="fchips"></span></summary>' +
-    '<div class="xfgrid">' +
+  return '<div class="xfilters" id="fpanel" role="group" aria-label="Süzgeçler" hidden><div class="xfgrid">' +
     '<div class="xf"><span class="xfl">Tarih</span><div class="xfr">' +
       '<input type="date" id="ffrom" aria-label="Başlangıç günü" min="' + d0 + '" max="' + d1 + '" value="' + FEEDF.from + '">' +
       '<span aria-hidden="true">–</span><input type="date" id="fto" aria-label="Bitiş günü" min="' + d0 + '" max="' + d1 + '" value="' + FEEDF.to + '"></div>' +
@@ -2713,7 +2711,7 @@ function feedFilters() {
         .map(function (k) { return [k, "YZ: " + bg7Stats()[k].name + " (" + (bg7Stats()[k].unc + bg7Stats()[k].sup) + ")"]; })), "Bilişsel inceleme") + "</div>" : "") +
     '</div><p class="xsmall">Taraf, her tarafın verdiği kurum sayısı kendi etkin kurum sayısına bölündükten sonra ' +
     'hesaplanır (kör nokta kuralıyla aynı): sol payı %60 ve üstü “solda daha çok”, %40 ve altı “sağda daha çok”. ' +
-    'Haber türü olaydaki başlıkların çoğunun bölümü; yanlılık türü, olaydaki en az bir başlıkta görülen yapı.</p></details>';
+    'Haber türü olaydaki başlıkların çoğunun bölümü; yanlılık türü, olaydaki en az bir başlıkta görülen yapı.</p></div>';
 }
 function readFeedF() {
   var v = function (id, d) { var n = $(id); return n ? n.value : d; };
@@ -2723,29 +2721,38 @@ function readFeedF() {
     bg: v("#fbg", FEEDF.bg) };
   if (FEEDF.from && FEEDF.to && FEEDF.from > FEEDF.to) { var t = FEEDF.from; FEEDF.from = FEEDF.to; FEEDF.to = t; }
 }
-function feedChips() {
-  var F = FEEDF, c = [], box = $("#fchips"); if (!box) return;
+/* Every active filter as [FEEDF keys, label]; input ids are "f" + key. */
+function feedActive() {
+  var F = FEEDF, c = [];
   var day = function (d) { return fmtD(d + "T00:00"); };
-  if (F.from || F.to) c.push((F.from ? day(F.from) : "başından") + " – " + (F.to ? day(F.to) : "bugüne"));
-  if (F.sec) c.push(SECT[F.sec] || F.sec);
-  if (F.key) c.push(BIA[F.key] ? BIA[F.key].tr : F.key);
-  if (F.min > 5) c.push("≥ " + F.min + " kurum");
-  if (F.side) c.push({ left: "solda daha çok", mid: "dengeli", right: "sağda daha çok", bs: "kör nokta" }[F.side]);
-  if (F.src) c.push(srcName(F.src));
-  if (F.vmin) c.push("yoğunluk ≥ " + F.vmin);
-  if (F.bg) c.push(F.bg === "rev" ? "bilişsel inceleme yapılan" : "YZ: " + (bg7Stats()[F.bg] || {}).name);
-  box.innerHTML = c.length ? c.map(function (x) { return '<span class="xfchip">' + esc(x) + "</span>"; }).join("") +
-    '<button class="chip" data-freset>Temizle</button>' : "";
-  wireFeedReset(box);
+  if (F.q.trim()) c.push(["q", "“" + F.q.trim() + "”"]);
+  if (F.topic) c.push(["topic", TPX[F.topic] ? TPX[F.topic].n : F.topic]);
+  if (F.from || F.to) c.push(["from to", (F.from ? day(F.from) : "başından") + " – " + (F.to ? day(F.to) : "bugüne")]);
+  if (F.sec) c.push(["sec", SECT[F.sec] || F.sec]);
+  if (F.key) c.push(["key", BIA[F.key] ? BIA[F.key].tr : F.key]);
+  if (F.min > 5) c.push(["min", "≥ " + F.min + " kurum"]);
+  if (F.side) c.push(["side", { left: "solda daha çok", mid: "dengeli", right: "sağda daha çok", bs: "kör nokta" }[F.side]]);
+  if (F.src) c.push(["src", srcName(F.src)]);
+  if (F.vmin) c.push(["vmin", "yoğunluk ≥ " + F.vmin]);
+  if (F.bg) c.push(["bg", F.bg === "rev" ? "bilişsel inceleme yapılan" : "YZ: " + (bg7Stats()[F.bg] || {}).name]);
+  return c;
 }
-function wireFeedReset(root) {
-  [].forEach.call(root.querySelectorAll("[data-freset]"), function (b) {
-    b.onclick = function (ev) { ev.preventDefault();
-      FEEDF = { q: "", topic: "", sort: FEEDF.sort, from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "" };
-      FEEDIDS.forEach(function (id) { var n = $(id); if (!n) return;
-        if (id === "#fsort") return; n.value = id === "#fmin" ? "5" : id === "#fvmin" ? "0" : ""; });
-      renderFeed(); };
-  });
+function feedChips() {
+  var act = feedActive(), n = act.filter(function (x) { return x[0] !== "q" && x[0] !== "topic"; }).length;
+  $("#fbtn").innerHTML = "Süzgeçler" + (n ? ' <b class="num">' + n + '</b><span class="visually-hidden"> etkin</span>' : "");
+  $("#fchips").innerHTML = act.length ? act.map(function (x) {
+    return '<button type="button" class="chip xfchip" data-fx="' + x[0] + '" aria-label="Süzgeci kaldır: ' + esc(x[1]) + '"><span>' + esc(x[1]) + '</span><span aria-hidden="true">×</span></button>'; }).join("") +
+    '<button type="button" class="chip" data-fx>Tümünü temizle</button>' : "";
+  return act;
+}
+/* A chip clears its own keys, an empty data-fx clears them all. Focus: the chip that took its place, else the filter button. */
+function feedClear(b) {
+  var keys = b.getAttribute("data-fx"), at = [].indexOf.call(document.querySelectorAll("#fchips .xfchip"), b);
+  (keys || "q topic from to sec key min side src vmin bg").split(" ").forEach(function (k) {
+    var n = $("#f" + k), v = { min: 5, vmin: 0 }[k] || ""; FEEDF[k] = v; if (n) n.value = k === "vmin" ? "0" : v; });
+  renderFeed();
+  var left = document.querySelectorAll("#fchips .xfchip");
+  (keys && left[Math.min(at, left.length - 1)] || $("#fbtn")).focus();
 }
 
 /* ---------- Kör noktalar ---------- */
@@ -3080,6 +3087,9 @@ function v2After(path, tab, params) {
   wireGo(document); wireFollow(document);
   if (path === "/olaylar" && tab === "liste") {
     renderFeed();
+    $("#fbtn").onclick = function () { var p = $("#fpanel"); p.hidden = !p.hidden; this.setAttribute("aria-expanded", String(!p.hidden)); };
+    $("#fchips").onclick = $("#flist").onclick = function (ev) { var b = ev.target.closest("[data-fx]"); if (b) feedClear(b); };
+    if (params.f === "konu") $("#ftopic").focus();
     FEEDIDS.forEach(function (s) {
       var n = $(s); if (n) n[s === "#fq" ? "oninput" : "onchange"] = renderFeed; });
     [].forEach.call(document.querySelectorAll("[data-frange]"), function (b) {
@@ -3204,16 +3214,6 @@ function v2bAfter(path, tab, params) {
   dmHeads(document.getElementById("view")); dmMount(document.getElementById("view")); fogMount(document.getElementById("view")); foilMount(document.getElementById("view")); dmFeedWatch(document.getElementById("view"));
   if (path === "/oruntu") wireOruntu(params.q || "genel", params.f);
   if (path === "/olaylar" && tab === "ilan") wireIlan();
-  if (path === "/olaylar" && tab === "liste") {
-    [].forEach.call(document.querySelectorAll("[data-tchip]"), function (b) {
-      b.onclick = function () {
-        var on = b.getAttribute("aria-pressed") !== "true", sel = $("#ftopic");
-        [].forEach.call(document.querySelectorAll("[data-tchip]"), function (o) { o.setAttribute("aria-pressed", "false"); });
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-        if (sel) { sel.value = on ? b.getAttribute("data-tchip") : ""; renderFeed(); }
-      };
-    });
-  }
   /* Every page header names its section and says what the section is for (after dmHeads, which reads the old eyebrow). */
   var sg = navGroup(path), sn = sg && NAV_SUB[sg];
   if (sn) {
