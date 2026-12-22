@@ -798,7 +798,7 @@ a.xstretch:focus-visible{outline:none}
 
 .xsmall{font-size:0.78125rem;line-height:1.5}
 
-.xfollow{font:inherit;font-size:0.75rem;font-weight:600;border:1px solid var(--line2);background:var(--surface);
+.xfollow{text-decoration:none;font:inherit;font-size:0.75rem;font-weight:600;border:1px solid var(--line2);background:var(--surface);
   color:var(--ink2);border-radius:99px;padding:4px 11px;cursor:pointer;white-space:nowrap}
 .xfollow:hover{border-color:var(--ink);color:var(--ink)}
 .xfollow.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -1665,6 +1665,7 @@ h2,h3,.sec>h2,.xpaper h2,.find h3,.xcard h3,.xcard h2{letter-spacing:-.02em}
 .phead .lede{color:var(--ink2)}
 .phead .eyebrow{color:var(--muted)}
 .phead .lnk,.phead a{color:var(--ink);text-decoration-color:var(--line2)}
+.phead a.xfollow:not(:hover){color:var(--ink2)}
 
 .phead .chip{background:transparent;color:var(--ink);border-color:var(--line2)}
 .phead .chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -1837,10 +1838,15 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .kp-chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .kp-chip[aria-pressed="true"] .v7-ld{box-shadow:0 0 0 1.5px var(--paper)}
 .kp-q{display:block;width:100%;max-width:420px;min-height:44px;box-sizing:border-box;margin:0 0 14px;padding:0 14px;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:9999px}
-.cmp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:26px}
-.cmp-p{min-width:0}
+.cmp-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-bottom:26px;align-items:start}
+.cmp-p.v7-dd{min-width:0;margin:0}
+.cmp-p>summary{justify-content:space-between;gap:12px}
+.cmp-ch{font-size:0.875rem;font-weight:500;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.cmp-ch::after{content:"Değiştir"}
+.cmp-p[open] .cmp-ch::after{content:"Kapat"}
+.cmp-in{padding:14px 18px}
 .cmp-p .kp{max-height:300px;overflow:auto;padding:2px}
-.kp-t{font-size:1.0625rem;margin:0 0 10px}
+.kp-t{font-size:1.0625rem;margin:0}
 @media (max-width:760px){.cmp-pick{grid-template-columns:minmax(0,1fr)}.cmp-p .kp{max-height:240px}}
 .v7-bc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:0.8125rem;color:var(--muted);margin:0 0 14px;min-width:0;overflow-wrap:anywhere}
 .v7-bc a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2)}

@@ -691,6 +691,45 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       await uctx.close();
     }
   }
+  /* Compare page (R4) and dialogs (R7): picking an outlet folds its picker and shows the result; dialogs close on Escape and Back,
+     keep Tab inside, return focus and keep typed text until it is saved. */
+  {
+    const url = (r) => `http://127.0.0.1:${port}/index.html${r}`, ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+    const bad = (m) => fails.push(`compare/dialogs: ${m}`), go = async (h, sel) => { await page.evaluate((x) => { location.hash = x; }, h); await until(page, (s) => document.querySelector(s), sel); await sleep(300); };
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await page.goto(url("#/kurum?s=aa")); await until(page, () => document.querySelector(".xsrc-top a.xfollow"), null, 15000);
+    await page.click(".xsrc-top a.xfollow"); await until(page, () => document.querySelector("#cmpp-b"));
+    if (await page.evaluate(() => document.querySelector("#cmpp-a").open || !document.querySelector("#cmpp-b").open)) bad("profile link: want A chosen and folded, B open");
+    const none = await page.evaluate(() => { const s = DATA.S.find((x) => x.lean == null && x.s !== "aa" && document.querySelector(`#kp-b [data-s="${x.s}"]`)); return s && s.s; });
+    if (!none) bad("no unplaced outlet in picker B");
+    else {
+      await page.focus(`#kp-b [data-s="${none}"]`); await page.keyboard.press("Enter"); await sleep(300);
+      const o = await page.evaluate(() => ({ open: document.querySelector("#cmpp-b").open, f: document.activeElement === document.querySelector("#cmpp-b summary"), say: document.querySelector("#cmpsay").textContent, y: document.querySelector("#cmpbox").getBoundingClientRect().top + scrollY, h: location.hash }));
+      if (o.open || !o.f || !/ ve .+: ./.test(o.say) || o.y > 600 || !o.h.endsWith("&b=" + none)) bad(`after picking B: ${JSON.stringify(o)}`);
+    }
+    for (const [name, btn, dlg, field] of [["note", ".xfoot [data-fix]", ".xfix", "what"], ["objection", ".cm3-appeal", ".cm3-dlg", "text"]]) {
+      if (name === "objection") await page.evaluate(() => { CM3.CONFIG.correctionEndpoint = "https://test.invalid"; window.fetch = async () => ({ json: async () => ({ result: { data: { json: { id: 7 } } } }) }); });
+      await go("#/", "#view"); await go("#/olay?e=s4374", btn);
+      const show = async () => { await page.focus(btn); await page.keyboard.press("Enter"); await until(page, (s) => document.querySelector(s), dlg); await sleep(100); };
+      const st = () => page.evaluate(([b, d, f]) => ({ n: document.querySelectorAll(d).length, back: document.activeElement === document.querySelector(b), in: !!document.activeElement.closest(d), v: (document.querySelector(`${d} [name=${f}]`) || {}).value }), [btn, dlg, field]);
+      const T = "Bu kelime alıntının içinde geçiyor.";
+      await show(); await page.fill(`${dlg} [name=${field}]`, T);
+      for (const k of ["Tab", "Shift+Tab"]) for (let i = 0; i < 14; i++) { await page.keyboard.press(k); if (!(await st()).in) { bad(`${name}: ${k} left the dialog`); break; } }
+      await page.click(`${dlg} h2`); await page.keyboard.press("Escape");
+      let s = await st(); if (s.n || !s.back) bad(`${name}: Escape after a click on text ${JSON.stringify(s)}`);
+      await show(); s = await st(); if (s.v !== T) bad(`${name}: draft lost on Escape`);
+      await page.mouse.click(5, 5); s = await st(); if (s.n || !s.back) bad(`${name}: outside click ${JSON.stringify(s)}`);
+      await show(); await page.goBack(); await sleep(800); s = await st(); if (s.n) bad(`${name}: still open after Back`);
+      await page.goForward(); await until(page, (b) => document.querySelector(b), btn); await sleep(800);
+      await show(); s = await st(); if (s.v !== T) bad(`${name}: draft lost on Back`);
+      if (name === "objection") { await page.fill(`${dlg} [name=name]`, "Deneme"); await page.fill(`${dlg} [name=email]`, "deneme@example.com"); await page.check(`${dlg} [name=consent]`); }
+      await page.click(`${dlg} [type=submit]`); await until(page, (d) => !document.querySelector(d + " textarea"), dlg);
+      await page.click(`${dlg} [data-x]`); s = await st(); if (s.n || !s.back) bad(`${name}: close after saving ${JSON.stringify(s)}`);
+      await show(); s = await st(); if (s.v !== "") bad(`${name}: draft kept after saving`);
+      await page.keyboard.press("Escape");
+    }
+    await ctx.close();
+  }
   await browser.close(); srv.close();
   fails.forEach((f) => console.error("FAIL", f));
   console.log(fails.length ? `${fails.length} failure(s)` : "smoke ok");
