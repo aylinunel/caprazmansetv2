@@ -7,6 +7,11 @@ test("weekEvents filters, orders by score desc, unknown week", () => {
   assert.deepEqual(L.weekEvents(N, NW, "w8", (k) => k !== "c"), ["b", "a", "d"]);
   assert.deepEqual(L.weekEvents(N, NW, "w99", () => true), []);
 });
+test("matchWords ignores accents, case and word order", () => {
+  const t = L.trFold("Erdoğan'a suikast timindeki FETÖ'cü Burkay KARATEPE'nin İstanbul cezası");
+  for (const q of ["erdogan", "Erdoğan", "karatepe suikast", "ISTANBUL", "istanbul", " fetö  ceza "]) assert.ok(L.matchWords(q)(t), q);
+  assert.ok(!L.matchWords("karatepe ankara")(t));
+});
 test("narrGroups", () => {
   const rows = [["a", "Şüpheliler"], ["b", "Şüpheliler"], ["c", "Çete"], ["d", ""]].map(([s, blame]) => ({ s, blame }));
   const g = L.narrGroups(rows, "blame");

@@ -5,6 +5,11 @@ function trFold(s) {
   return String(s == null ? "" : s).replace(/İ/g, "i").replace(/I/g, "ı").toLowerCase()
     .replace(/ı/g, "i").replace(/ç/g, "c").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ö/g, "o").replace(/ü/g, "u");
 }
+/* Search rule: every word of q occurs in the (already folded) text, in any order; accents and case do not matter. */
+function matchWords(q) {
+  var ws = trFold(q).split(/\s+/).filter(Boolean);
+  return function (folded) { return ws.every(function (w) { return folded.indexOf(w) >= 0; }); };
+}
 function trCmp(a, b) { return String(a).localeCompare(String(b), "tr"); }
 
 function weekEvents(N, NW, week, ok) {
@@ -892,7 +897,7 @@ function sideWords(rows, max) {
   return { left: pick("left", "right"), right: pick("right", "left") };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, whatDiffers: whatDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

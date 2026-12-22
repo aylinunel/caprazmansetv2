@@ -598,7 +598,7 @@ function evTable(list) {
 /* Coverage blocs. An outlet counts to a bloc by its register placement, which is
    supplied data, not our assessment — so a bloc count is "outlets the register
    places on this side", never "the left said X". */
-function bloc(slug) { var p = SRC[slug]; if (!p || p.lean == null) return p && p.unplaced ? "none" : "mid";
+function bloc(slug) { var p = SRC[slug]; if (!p || p.lean == null) return "none"; /* no placement on record: never counted as centre */
   return p.lean < 45 ? "left" : p.lean > 55 ? "right" : "mid"; }
 function evCoverage(e) {
   var c = { left: 0, mid: 0, right: 0, none: 0 };
@@ -2536,7 +2536,8 @@ function covPct(e) {
 }
 function domLine(e) {
   var p = covPct(e), i = p.indexOf(Math.max.apply(null, p));
-  return "%" + p[i] + " " + ["Sol", "Merkez", "Sağ"][i] + " kapsama · " + e.s.length + " kurum";
+  var c = covOf(e), none = e.s.length - c[0] - c[1] - c[2];
+  return "%" + p[i] + " " + ["Sol", "Merkez", "Sağ"][i] + " kapsama · " + e.s.length + " kurum" + (none > 0 ? " (" + none + " yerleşimsiz)" : "");
 }
 /* The bar always carries numbers and words beside its colour, so colour is
    never the only carrier of meaning (see Yöntem › Renkler). */
@@ -2615,10 +2616,13 @@ function pgEvents(q) {
   if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
 }
+function moreBtn(id, total, shown, noun) {
+  return total > shown ? '<button type="button" class="chip xmore" id="' + id + '">' + Math.min(60, total - shown) + " " + noun + " daha göster (" + (total - shown) + " kaldı)</button>" : "";
+}
 function renderFeed() {
   var box = $("#flist"); if (!box) return;
   readFeedF();
-  var F = FEEDF, q = F.q.toLocaleLowerCase("tr"), k = F.sort;
+  var F = FEEDF, hit = matchWords(F.q), k = F.sort;
   var list = D.E.filter(function (e) {
     if (v3isIlanEvent(e)) return false;
     var x = evx(e);
@@ -2633,10 +2637,8 @@ function renderFeed() {
     if (e.m < F.vmin) return false;
     if (F.bg) { var bx = bg7ev(e.i); if (!bx || bx.status !== "review_complete") return false;
       if (F.bg !== "rev" && !bg7Live(bx).some(function (f) { return bg7k(f.id) === F.bg; })) return false; }
-    if (!q) return true;
-    var hay = (e.t + " " + e.sum + " " + e.s.map(srcName).join(" ") + " " +
-      e.tp.map(function (x) { return TPX[x] ? TPX[x].n : x; }).join(" ")).toLocaleLowerCase("tr");
-    return hay.indexOf(q) >= 0;
+    return !F.q.trim() || hit(trFold(e.t + " " + e.sum + " " + e.s.map(srcName).join(" ") + " " +
+      e.tp.map(function (x) { return TPX[x] ? TPX[x].n : x; }).join(" ")));
   }).sort(function (a, b) {
     if (k === "l") return b.l.localeCompare(a.l);
     if (k === "o") return a.f.localeCompare(b.f);
@@ -2650,11 +2652,10 @@ function renderFeed() {
   if (renderFeed._q !== sig) { FEEDN = 60; renderFeed._q = sig; }
   feedChips();
   if (!list.length) { box.innerHTML = '<p class="xempty">Bu süzgeçlerle eşleşen olay yok. <button class="chip" data-freset>Süzgeçleri temizle</button></p>'; wireFeedReset(box); return; }
-  box.innerHTML = FEEDVIEW === "table" ? evTable(list) : FEEDVIEW === "spectrum" ?
+  box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
     '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
     list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
-  if (list.length > FEEDN && FEEDVIEW !== "table") box.innerHTML += '<button class="chip xmore" id="fmore">' +
-    Math.min(60, list.length - FEEDN) + " olay daha göster (" + (list.length - FEEDN) + " kaldı)</button>";
+  box.innerHTML += moreBtn("fmore", list.length, FEEDN, "olay");
   var fm = $("#fmore"); if (fm) fm.onclick = function () { FEEDN += 60; renderFeed(); };
   wireGo(box);
 }
@@ -2855,7 +2856,7 @@ function artRows(e) {
   return arts.map(function (a) {
     var sd = sideOf(a.s), o = ownOf(a.s), rep = e.rep && e.rep[a.i];
     return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) + "</a>" +
-      '<span class="xlean ' + sd + '">' + SIDE[sd] + (SRC[a.s] ? " · " + SRC[a.s].lean : "") + "</span>" +
+      '<span class="xlean ' + sd + '">' + SIDE[sd] + (SRC[a.s] && SRC[a.s].lean != null ? " · " + SRC[a.s].lean : "") + "</span>" +
       '<span class="xsmall">' + esc(o[1]) + "</span>" +
       '<span class="xsmall mono" style="margin-left:auto">' + fmtDT(a.d) + "</span></div>" +
       '<a class="xart-t" href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener" data-a="' + a.i + '">' + esc(a.t) + "</a>" +
@@ -2897,7 +2898,7 @@ function pgMine(q) {
     h += '<div class="phead"><div class="eyebrow">Size özel</div><h1>Takip ettiklerinizden olaylar</h1>' +
       '<p class="lede">' + f.t.length + " konu ve " + f.s.length + " kurum takip ediyorsunuz. Liste bu tarayıcıda " +
       "tutulur; hesap yok, sunucuya bir şey gönderilmez.</p></div>";
-    h += list.length ? '<div class="xcards">' + cards(list) + "</div>" :
+    h += list.length ? '<div class="xcards">' + cards(list.slice(0, 60)) + "</div>" + moreBtn("mmore", list.length, 60, "olay") :
       '<div class="note">Henüz bir şey takip etmiyorsunuz. Aşağıdaki konulardan seçin ya da bir kurum sayfasında ' +
       "“Takip et”e basın.</div>" + topicsIndex().replace(/<div class="phead">[\s\S]*?<\/p><\/div>/, "");
   }
@@ -2943,6 +2944,13 @@ function pgMine(q) {
   return h + "</div>";
 }
 
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest("#mmore"); if (!b) return;
+  var g = b.previousElementSibling, list = forYou(), n = g.children.length;
+  g.insertAdjacentHTML("beforeend", cards(list.slice(n, n + 60))); wireGo(g);
+  b.outerHTML = moreBtn("mmore", list.length, n + 60, "olay");
+});
+
 /* ================================================================ SEARCH */
 function pgSearch(q) {
   return '<div class="wrap page"><div class="phead"><div class="eyebrow">Arama</div><h1>Olay, kurum, konu, başlık</h1></div>' +
@@ -2950,39 +2958,44 @@ function pgSearch(q) {
     '<p class="xsmall" style="margin-top:8px">' + (LEDES5 ? "Başlıklarda ve spotlarda aranıyor." : "Yalnızca başlıklarda aranıyor. " + ledeButton5().replace("Spotları göster", "Spotlarda da ara")) +
     '</p><div id="sres"></div></div>';
 }
-/* Folded once on first search (same rule as the repo's search-index.ts): 139k headlines
-   lowercased per keystroke would stall typing. */
-var FOLD5 = null;
-function fold5() {
-  if (!FOLD5) FOLD5 = D.A.map(function (a) { return String(a.t).toLocaleLowerCase("tr"); });
-  if (LEDES5 && !FOLD5.ledes) FOLD5.ledes = D.A.map(function (a) { var l = LEDES5.get(a.i); return l ? l.toLocaleLowerCase("tr") : ""; });
-  return FOLD5;
+/* Folded headlines, kept between keystrokes. Filled only as far as the newest-first scan reaches, so a common word stays
+   fast; a rare word folds all 744k once. */
+var FOLD5 = [], SQ = "", SEN = 60, SAN = 40;
+function fold5(j) {
+  if (FOLD5.ledes !== LEDES5) { FOLD5 = []; FOLD5.ledes = LEDES5; } /* spots arrived: fold again with them */
+  return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5 && LEDES5.get(D.A[j].i) || "")));
 }
 function renderSearch() {
   var box = $("#sres"); if (!box) return;
-  var q = (($("#sq") || {}).value || "").trim().toLocaleLowerCase("tr");
+  var q = (($("#sq") || {}).value || "").trim();
   if (q.length < 2) { box.innerHTML = '<p class="xsmall" style="margin-top:14px">En az iki harf yazın.</p>'; return; }
-  var has = function (s) { return String(s).toLocaleLowerCase("tr").indexOf(q) >= 0; };
-  var es = D.E.filter(function (e) { return !v3isIlanEvent(e) && (has(e.t) || has(e.sum)); });
+  if (q !== SQ) { SQ = q; SEN = 60; SAN = 40; }
+  var hit = matchWords(q), has = function (s) { return hit(trFold(s)); };
+  var es = D.E.filter(function (e) { return !v3isIlanEvent(e) && has(e.t + " " + e.sum); });
   var ts = (D.TP || []).filter(function (t) { return has(t.n); });
   var ss = D.S.filter(function (s) { return has(s.n) && STAT[s.s]; });
-  var F = fold5(), as = [];
-  for (var j = 0; j < D.A.length && as.length < 40; j++)
-    if (F[j].indexOf(q) >= 0 || (F.ledes && F.ledes[j].indexOf(q) >= 0)) as.push(D.A[j]);
+  var as = [];
+  for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
+    if (hit(fold5(j))) as.push(D.A[j]);
+  var more = as.length > SAN; if (more) as.pop();
   var h = "";
   if (ss.length || ts.length) h += '<div class="xchips" style="margin-top:16px">' +
     ss.map(function (s) { return '<a class="xtp" href="#/kurum?s=' + s.s + '">Kurum · ' + esc(s.n) + "</a>"; }).join("") +
     ts.map(function (t) { return '<a class="xtp" href="#/konu?k=' + t.k + '">Konu · ' + esc(t.n) + "</a>"; }).join("") + "</div>";
+  var tip = /\s/.test(q) ? " Daha az sözcükle deneyin." : "";
   h += '<section class="sec"><h2>Olaylar <span class="num xsmall">' + es.length + "</span></h2>" +
-    (es.length ? '<div class="xcards">' + cards(es) + "</div>" : '<p class="xempty">Eşleşen olay yok.</p>') + "</section>";
-  h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (as.length === 40 ? "+" : "") + "</span></h2>" +
+    (es.length ? '<div class="xcards">' + cards(es.slice(0, SEN)) + "</div>" + moreBtn("semore", es.length, SEN, "olay") : '<p class="xempty">Eşleşen olay yok.' + tip + "</p>") + "</section>";
+  h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
     (as.length ? as.map(function (a) {
       return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) +
         '</a><span class="xlean ' + sideOf(a.s) + '">' + SIDE[sideOf(a.s)] + '</span><span class="xsmall mono" style="margin-left:auto">' +
         fmtDT(a.d) + "</span></div>" + (a.st ? '<a class="xart-t" href="#/olay?e=' + a.st + '">' : '<a class="xart-t" href="' +
         esc(artUrl(a)) + '" target="_blank" rel="noopener" data-a="' + a.i + '">') + esc(a.t) + "</a></div>";
-    }).join("") : '<p class="xempty">Eşleşen başlık yok.</p>') + "</section>";
+    }).join("") + (more ? '<button type="button" class="chip xmore" id="samore">Daha eski başlıkları göster</button>' : "") : '<p class="xempty">Eşleşen başlık yok.</p>') + "</section>";
   box.innerHTML = h; wireGo(box);
+  var em = $("#semore"), am = $("#samore");
+  if (em) em.onclick = function () { SEN += 60; renderSearch(); };
+  if (am) am.onclick = function () { SAN += 40; renderSearch(); };
 }
 
 /* ================================================================ OUTLET */
@@ -3716,7 +3729,7 @@ function splitBlock(e) {
 
 /* -------------------------------------------------------- spectrum strip */
 function specStrip(e) {
-  var dots = e.s.filter(function (s) { return SRC[s]; }).map(function (s) {
+  var dots = e.s.filter(function (s) { return SRC[s] && SRC[s].lean != null; }).map(function (s) {
     var sd = bloc(s);
     return '<i class="' + sd + '" style="left:' + SRC[s].lean + '%" title="' + esc(srcName(s) + " · " + SIDE[sd] + " · " + SRC[s].lean) + '"></i>';
   }).join("");
@@ -3934,7 +3947,7 @@ document.addEventListener("click", function (ev) {
 
 /* ------------------------------------------------------------ corrections */
 function fixLink(kind, id, label) {
-  return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Düzeltme iste</button>';
+  return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Hata notu al</button>';
 }
 function openFix(kind, id, label) {
   var old = $("#xfix"); if (old) old.remove();
@@ -3945,11 +3958,8 @@ function openFix(kind, id, label) {
     '<p class="xsmall">Hedef: <b>' + esc(target) + "</b>" + (label ? " · " + esc(label) : "") + "</p>" +
     '<label>Ne yanlış? <span class="xsmall">(zorunlu)</span><textarea name="what" rows="4" maxlength="1200" required></textarea></label>' +
     '<label>Kanıt bağlantısı <span class="xsmall">(isteğe bağlı, https://)</span><input name="url" type="url" inputmode="url" placeholder="https://"></label>' +
-    '<div class="xfix-2"><label>Ad <span class="xsmall">(isteğe bağlı)</span><input name="name" maxlength="80"></label>' +
-    '<label>E-posta <span class="xsmall">(isteğe bağlı)</span><input name="mail" type="email" maxlength="120"></label></div>' +
-    '<p class="xsmall">Düzeltme talebi göndermek bir değişikliği garanti etmez ve kaydı kendiliğinden değiştirmez. ' +
-    "Bu sürümde talep yalnızca bu tarayıcıda saklanır; sunucuya gönderilmez.</p>" +
-    '<p class="xfix-err" role="alert"></p><div class="xfix-b"><button type="button" class="chip" data-x>Vazgeç</button><button type="submit" class="xbtn">Gönder</button></div></form>';
+    '<p class="xsmall"><b>Bu not kimseye gönderilmez.</b> Yalnızca bu tarayıcıda saklanır ve sitedeki kaydı değiştirmez.</p>' +
+    '<p class="xfix-err" role="alert"></p><div class="xfix-b"><button type="button" class="chip" data-x>Vazgeç</button><button type="submit" class="xbtn">Bu tarayıcıya kaydet</button></div></form>';
   document.body.appendChild(d);
   var f = d.querySelector("form"), err = d.querySelector(".xfix-err");
   var close = function () { d.remove(); };
@@ -3958,16 +3968,15 @@ function openFix(kind, id, label) {
   d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
   f.onsubmit = function (ev) {
     ev.preventDefault();
-    var what = f.what.value.trim(), url = f.url.value.trim(), mail = f.mail.value.trim();
+    var what = f.what.value.trim(), url = f.url.value.trim();
     if (what.length < 5) { err.textContent = "Neyin yanlış olduğunu birkaç kelimeyle yazın."; f.what.focus(); return; }
     if (url && !/^https:\/\/\S+\.\S+/.test(url)) { err.textContent = "Kanıt bağlantısı https:// ile başlamalı."; f.url.focus(); return; }
-    if (mail && !/^\S+@\S+\.\S+$/.test(mail)) { err.textContent = "E-posta adresi geçerli görünmüyor."; f.mail.focus(); return; }
     var list = lsGet("cm2-fixes", []) || [];
-    list.push({ kind: kind, id: id, label: label, what: what, url: url, name: f.name.value.trim(), mail: mail, at: new Date().toISOString(), status: "alındı" });
+    list.push({ kind: kind, id: id, label: label, what: what, url: url, at: new Date().toISOString(), status: "kaydedildi" });
     lsSet("cm2-fixes", list);
-    f.innerHTML = '<h2 id="xfix-h">Talebiniz alındı.</h2><p>Durum: <b>alındı</b>. Talep bir değişikliği garanti etmez.</p>' +
+    f.innerHTML = '<h2 id="xfix-h">Notunuz bu tarayıcıya kaydedildi.</h2><p>Kimseye gönderilmedi.</p>' +
       '<div class="xfix-b"><button type="button" class="xbtn" data-x>Kapat</button></div>';
-    f.querySelector("[data-x]").onclick = close;
+    f.querySelector("[data-x]").onclick = close; f.querySelector("[data-x]").focus();
   };
   setTimeout(function () { f.what.focus(); }, 20);
 }
@@ -4003,8 +4012,8 @@ function methodExtras() {
       esc(cmp.shared.join(" ") || "yok") + "</b>. İşaretli kelimeler ekler alınarak karşılaştırılır (İspanya’da = İspanya’nın).</p>" + splitCard(e) +
       '<p class="xsmall" style="margin-top:8px"><a class="lnk" href="#/olay?e=' + e.i + '">Olayın sayfası →</a></p>') + "</ol>" +
     '<p class="ym-promise"><b>Manşet bütün kalır.</b> Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p></section>';
-  var fix = '<section class="sec" id="sfix"><h2>Düzeltme iste</h2><p class="sub">Hatalı bir küme, yanlış bir yerleşim, yanlış bir işaret ya da yanlış bir özet gördüğünüzde bildirin: ' +
-    "ne yanlış, neye dayanarak. Düzeltme talebi göndermek bir değişikliği garanti etmez ve kaydı kendiliğinden değiştirmez.</p>" + fixLink("genel", "yontem", "Yöntem") + "</section>";
+  var fix = '<section class="sec" id="sfix"><h2>Hata notu</h2><p class="sub">Hatalı bir küme, yanlış bir yerleşim, yanlış bir işaret ya da yanlış bir özet gördüğünüzde not alın: ' +
+    "ne yanlış, neye dayanarak. Not yalnızca bu tarayıcıda saklanır; bu sürümde kimseye gönderilmez.</p>" + fixLink("genel", "yontem", "Yöntem") + "</section>";
   return { walk: ex, fix: fix };
 }
 
@@ -4172,12 +4181,12 @@ function pgAdmin(q) {
   var h = pgAdminV2(q);
   if (tabOf(ADMIN, q || {}) !== "ozet") return h;
   var fx = (lsGet("cm2-fixes", []) || []).slice().reverse();
-  var blk = '<section class="sec"><h2>Düzeltme talepleri</h2><p class="sub">“Düzeltme iste” formundan gelenler. Bu sürümde yalnızca bu tarayıcıda saklanır; ' +
+  var blk = '<section class="sec"><h2>Hata notları</h2><p class="sub">“Hata notu al” formuyla kaydedilenler. Yalnızca bu tarayıcıda saklanır; ' +
     "kaydı kendiliğinden değiştirmez.</p>" + (fx.length ? '<div class="scroller panel"><table><thead><tr><th>Tarih</th><th>Hedef</th><th>Ne yanlış</th><th>Kanıt</th><th>Durum</th></tr></thead><tbody>' +
     fx.map(function (f) {
       return '<tr><td class="mono">' + esc(f.at.slice(0, 16).replace("T", " ")) + "</td><td>" + esc(f.kind) + (f.label ? " · " + esc(f.label) : "") + "</td><td>" + esc(f.what) +
         "</td><td>" + (f.url ? '<a class="lnk" href="' + esc(f.url) + '" target="_blank" rel="noopener">bağlantı</a>' : "—") + "</td><td>" + esc(f.status) + "</td></tr>";
-    }).join("") + "</tbody></table></div>" : '<p class="xempty">Talep yok.</p>') + "</section>";
+    }).join("") + "</tbody></table></div>" : '<p class="xempty">Not yok.</p>') + "</section>";
   var j = h.lastIndexOf("</div>");
   return h.slice(0, j) + blk + h.slice(j);
 }
@@ -4417,7 +4426,7 @@ function v3echo(e) {
 
 /* ---------------------------------------------- F12 · marked-word appeal */
 function v3decorateSplits(root) {
-  if (!v3on("appeal")) return;
+  if (!v3on("appeal") || !CM3.CONFIG.correctionEndpoint) return; /* no endpoint: do not collect an objection nobody receives */
   [].forEach.call((root || document).querySelectorAll(".xsplit"), function (sp) {
     if (!sp.querySelector("mark.mw") || sp.closest(".v7-fc")) return;
     var nx = sp.nextElementSibling;

@@ -582,6 +582,21 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     const i2 = await page.evaluate(() => [document.querySelectorAll("[data-m=tickets]").length, getComputedStyle(document.getElementById("view")).transform]);
     if (!i2[0] || i2[1] !== "none") fails.push(`intro: home -> event ticket blocks ${i2[0]}, #view transform ${i2[1]}`);
     await ctx.close();
+    /* UX audit 2026-12-22: unplaced outlets carry no position, search folds accents and word order, Benim is paged, charts stay out of the tab order */
+    [ctx, page] = await open("ux audit");
+    await page.goto(url("#/olay?e=s4374")); await settle(page);
+    await until(page, () => document.querySelector(".g6-box canvas"));
+    const ux = await page.evaluate(() => [/· null/.test(document.getElementById("view").innerText), document.querySelectorAll('[tabindex="1"]').length]);
+    if (ux[0]) fails.push("ux audit: an unplaced outlet prints a null placement");
+    if (ux[1]) fails.push(`ux audit: ${ux[1]} element(s) with tabindex=1 come before the skip link`);
+    const found = async (q) => { await page.evaluate((x) => { location.hash = "#/ara?q=" + encodeURIComponent(x); }, q); await sleep(1500); return page.evaluate(() => (document.querySelector("#sres h2 .num") || {}).textContent); };
+    const s1 = await found("Erdoğan"), s2 = await found("erdogan"); if (!(+s1 > 0) || s1 !== s2) fails.push(`ux audit: search "Erdoğan" ${s1}, "erdogan" ${s2}`);
+    await page.evaluate(() => { location.hash = "#/benim"; }); await until(page, () => document.querySelector("[data-fk=t]"));
+    await page.click("[data-fk=t]"); await page.evaluate(() => { location.hash = "#/olaylar"; }); await sleep(1200);
+    if (await page.evaluate(() => /null%/.test(document.getElementById("view").innerHTML))) fails.push("ux audit: a card places an outlet at left:null%");
+    await page.evaluate(() => { location.hash = "#/benim"; }); await sleep(1500);
+    const mine = await page.evaluate(() => document.querySelectorAll("#view .xcard").length); if (!mine || mine > 60) fails.push(`ux audit: Benim renders ${mine} cards at once, want 1-60`);
+    await ctx.close();
     /* (b) three hash changes within 300 ms of a cold load: one Lenis, no errors */
     [ctx, page] = await open("motion b");
     await page.goto(url("#/")); await page.waitForSelector("#view");

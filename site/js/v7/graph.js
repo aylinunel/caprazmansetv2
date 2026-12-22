@@ -58,7 +58,9 @@ function g6Build(el) {
   graph.on("edge:pointerenter", function (e) { var d = graph.getEdgeData(e.target.id), ne = e.nativeEvent || {}; if (d && d.data.tip) tipOn({ clientX: ne.clientX, clientY: ne.clientY }, d.data.tip); });
   graph.on("edge:pointerleave", tipOff);
   graph.on("node:click", function (e) { var d = graph.getNodeData(e.target.id); tipOff(); if (d && d.data.go) location.hash = d.data.go.replace(/^#/, ""); });
-  graph.render().then(function () { if (spec.after) spec.after(graph, el); else if (graph.getOptions().autoFit) graph.fitView(); }).catch(function () {});
+  graph.render().then(function () {
+    [].forEach.call(el.querySelectorAll("canvas"), function (c) { c.tabIndex = -1; }); /* G6 sets tabindex=1, which put the charts before the skip link */
+    if (spec.after) spec.after(graph, el); else if (graph.getOptions().autoFit) graph.fitView(); }).catch(function () {});
   G6S.push({ el: el, graph: graph });
 }
 /* Theme toggle repaints the canvas graphs. */
