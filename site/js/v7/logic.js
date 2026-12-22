@@ -754,6 +754,20 @@ function batchMinutes(arts) {
 }
 /* One event's headlines against AA's: AA's first headline, outlets whose first headline is the same text, and the rest. */
 function foldHead(t) { return String(t).toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+/* `arts` in their given order, with headlines that at least two outlets ran word for word collected at the first one's place.
+   Same rule as aaCompare, except that an opening quote mark counts as a word, so 'X' iddiası and X iddiası stay apart.
+   The pipeline's e.rep (cosine 0.90) is too loose here: it joins "3 yaralı" with "4 yaralı" and "kabul etti" with "kabul edecek".
+   all: every headline of the event, so n (outlets) does not depend on the side shown. -> [{n, arts}] */
+function headGroups(arts, all) {
+  var key = function (a) { return foldHead(String(a.t).replace(/(^|[\s(,:])['‘’"“”«]+(?=\S)/g, "$1 tırnakaç ")); }, by = {}, at = {}, out = [];
+  all.forEach(function (a) { var k = key(a); (by[k] = by[k] || {})[a.s] = 1; });
+  arts.forEach(function (a) {
+    var k = key(a), n = Object.keys(by[k]).length;
+    if (n > 1 && at[k]) { at[k].arts.push(a); return; }
+    out.push(at[k] = { n: n, arts: [a] });
+  });
+  return out;
+}
 /* AA's feed also carries its Kurdish, Bosnian, Albanian, Russian and English services; those are not compared. */
 function aaCompare(arts) {
   var first = {}, norm = foldHead;
@@ -899,7 +913,7 @@ function sideWords(rows, max) {
   return { left: pick("left", "right"), right: pick("right", "left") };
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { dietLean: dietLean, matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { dietLean: dietLean, matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

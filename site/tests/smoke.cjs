@@ -103,9 +103,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (w === 1280 && theme === "light") console.log(`review status on ${route}: ${rv.n} findings; ${rv.line}`);
       const ok = await page.evaluate(() => {
         const q = (s) => document.querySelector(s);
-        const seq = [q(".xstory .xh1") || q(".phead"), q(".v7-kisaca"), q(".xspwrap"), q("#alist"), q(".v7-time")]
+        const seq = [q(".xstory .xh1") || q(".phead"), q(".xspwrap"), q(".v7-kisaca"), q("#alist"), q(".v7-time")]
           .concat([...document.querySelectorAll("details.v7-deep")], [q(".v7-outsec")]);
-        const nm = ["header", ".v7-kisaca", ".xspwrap", "#alist", ".v7-time", "deep", "deep", "deep", "deep", ".v7-outsec"];
+        const nm = ["header", ".xspwrap", ".v7-kisaca", "#alist", ".v7-time", "deep", "deep", "deep", "deep", ".v7-outsec"];
         let prev = null;
         for (let i = 0; i < seq.length; i++) {
           if (!seq[i]) { if (i < 5 || i === seq.length - 1) return "missing " + nm[i]; continue; }
@@ -120,6 +120,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         }
         const sh = q(".xspwrap h2"); if (!sh || sh.textContent.trim() !== "En soldaki ve en sağdaki kurum") return "split block title";
         if (!/Başka iki kurumu karşılaştır/.test(q(".xspwrap").textContent)) return "picker label";
+        const tab = +q('[data-as="all"] .num').textContent, links = document.querySelectorAll("#alist a.xart-t").length;
+        if (links !== tab) return `headline list links ${links} of ${tab} headlines`;
+        if ([...document.querySelectorAll("#alist details.xart-g")].some((d) => d.querySelectorAll("a.xart-t").length < 2)) return "headline group with fewer than 2 headlines";
         if (!q("#asort") || q("#asort").value !== "lean") return "headline sort not lean";
         if (!/kurum verdi · \d+ sol, \d+ merkez, \d+ sağ/.test(q(".xstory").textContent)) return "header count line";
         for (const el of document.querySelectorAll("[data-cm3], .cm3-voices, .cm3-counter, .xvoices"))
