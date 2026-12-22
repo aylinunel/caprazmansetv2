@@ -196,7 +196,7 @@ function pgOlay7(q) {
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");
   if (v3on("echoChain") && (CM3.clusters(D).byEvent[e.i] || []).length) deep += olayDeep("echo", "Benzer başlıklar", "");
-  return '<div class="wrap page xstory">' + olayHead(e) + olayKisaca(e) + splitBlock(e) + olayHeadlines(e) + olayAA(e) + olayWording(e) + olayTiming(e) + deep + olayOutlets(e) + olaySilence(e) + "</div>";
+  return '<div class="wrap page xstory">' + olayHead(e) + splitBlock(e) + olayKisaca(e) + olayHeadlines(e) + olayAA(e) + olayWording(e) + olayTiming(e) + deep + olayOutlets(e) + olaySilence(e) + "</div>";
 }
 
 /* Coverage-bar labels: full text, else just the percentage, else none; measured, never clipped. */

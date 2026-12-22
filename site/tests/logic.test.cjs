@@ -641,6 +641,14 @@ test("aaCompare: AA's other-language headlines are skipped; only foreign AA head
   assert.deepEqual(r.same, [b]);
   assert.equal(L.aaCompare([ku, bs, en, b]), null);
 });
+test("headGroups: only word-for-word headlines of two or more outlets, every headline kept, count independent of the side shown", () => {
+  const T = [["a", "Kaza: 3 yaralı"], ["b", "KAZA 3 YARALI!"], ["c", "Kaza: 4 yaralı"], ["a", "Kaza: 3 yaralı"], ["d", "Erdoğan kabul etti"], ["e", "Erdoğan kabul edecek"],
+    ["a", "Kişiye özel kadro iddiası"], ["b", "'Kişiye özel kadro' iddiası"], ["f", "Tekrar"], ["f", "Tekrar"]].map(([s, t], i) => ({ s, t, i }));
+  const g = L.headGroups(T, T);
+  assert.deepEqual(g.map((x) => x.arts.map((a) => a.i)), [[0, 1, 3], [2], [4], [5], [6], [7], [8], [9]]);
+  assert.equal(g[0].n, 2);
+  assert.deepEqual(L.headGroups([T[1]], T), [{ n: 2, arts: [T[1]] }]);
+});
 test("ownerSameText: same-owner and other-owner pairs, identical text after folding", () => {
   const arts = { 1: { s: "x", t: "Deprem: 5 ölü" }, 2: { s: "y", t: "DEPREM 5 ÖLÜ!" }, 3: { s: "z", t: "Başka başlık" } };
   const grp = (o) => ({ x: "G", y: "G", z: "H" }[o] || "");

@@ -2841,7 +2841,7 @@ document.addEventListener("click", function (ev) {
     function () { b.disabled = false; b.textContent = "Spotlar yüklenemedi, yeniden deneyin"; });
 });
 function artRows(e) {
-  var arts = e.a.map(function (i) { return ART[i]; }).filter(function (a) {
+  var all = e.a.map(function (i) { return ART[i]; }), arts = all.filter(function (a) {
     return ARTSIDE === "all" || sideOf(a.s) === ARTSIDE; });
   arts.sort(function (x, y) {
     if (ARTSORT === "lean") {
@@ -2853,8 +2853,9 @@ function artRows(e) {
     return x.d.localeCompare(y.d);
   });
   var read = readLog().a;
-  return arts.map(function (a) {
+  var row = function (a, g) {
     var sd = sideOf(a.s), o = ownOf(a.s), rep = e.rep && e.rep[a.i];
+    if (g.arts.indexOf(ART[rep]) >= 0) rep = null;
     return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) + "</a>" +
       '<span class="xlean ' + sd + '">' + SIDE[sd] + (SRC[a.s] && SRC[a.s].lean != null ? " · " + SRC[a.s].lean : "") + "</span>" +
       '<span class="xsmall">' + esc(o[1]) + "</span>" +
@@ -2864,8 +2865,19 @@ function artRows(e) {
       '<div class="xart-f"><span class="tag' + (a.v >= 45 ? " b" : "") + '">' + esc(bandOf(a.v).tr) + " · " + a.v + "</span>" +
       (a.lv != null ? '<span class="tag" title="Aynı kurallarla spotun puanı">spot · ' + a.lv + "</span>" : "") +
       (rep ? '<span class="tag">' + esc(srcName(ART[rep].s)) + " başlığının neredeyse aynısı</span>" : "") + v3noticeTag(a) +
+      (g.n > 1 && g.arts.length === 1 ? '<span class="tag">' + (g.n - 1) + " kurum daha aynı başlığı kullandı</span>" : "") +
       (read.indexOf(a.i) >= 0 ? '<span class="tag g">okundu</span>' : "") + "</div></div>";
-  }).join("") || '<p class="xempty">Bu tarafta haber yok.</p>';
+  };
+  var groups = headGroups(arts, all);
+  return (groups.some(function (g) { return g.arts.length > 1; }) ? '<p class="xsmall" style="margin:0 0 10px">Kelimeleri aynı olan başlıklar birlikte gösterilir; tırnağa alınan söz farklıysa ayrı kalır. Aynı başlık, kimin kimden aldığını göstermez.</p>' : "") +
+    groups.map(function (g) {
+      if (g.arts.length === 1) return row(g.arts[0], g);
+      var outs = g.arts.map(function (a) { return a.s; }).filter(function (s, i, x) { return x.indexOf(s) === i; });
+      return '<details class="xart xart-g"><summary><span class="xart-t">' + esc(g.arts[0].t) + '</span><span class="xart-gn"><b>' + g.n + " kurum aynı başlığı kullandı</b>" +
+        (ARTSIDE !== "all" ? " · bu sekmede " + g.arts.length + " başlık" : g.arts.length > g.n ? " · " + g.arts.length + " başlık" : "") + "</span>" +
+        '<span class="xart-gs">' + outs.map(function (s) { return '<span><i class="v7-ld ' + bloc(s) + '"></i>' + esc(srcName(s)) + "</span>"; }).join(" ") + "</span></summary>" +
+        g.arts.map(function (a) { return row(a, g); }).join("") + "</details>";
+    }).join("") || '<p class="xempty">Bu tarafta haber yok.</p>';
 }
 /* ================================================================ BENİM */
 function forYou() {
