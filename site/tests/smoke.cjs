@@ -368,6 +368,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (g[2] !== "Bu haftanın ayrışmalarını gör ↓" || g[3] !== "#bu-hafta" || !g[4]) fails.push(`${tag}: .fh-cta / #bu-hafta wrong: ${g}`);
       const fd = await page.evaluate(() => [document.querySelectorAll("#bu-hafta .v7-fc").length, !!document.querySelector("#bu-hafta h2"), document.querySelectorAll(".v7-how .v7-hsteps > li").length === 3, document.querySelectorAll(".v7-hgrid .v7-hc").length, document.documentElement.scrollWidth > innerWidth]);
       if (fd[0] > 6 || !fd[1] || !fd[2] || fd[3] !== 5) fails.push(`${tag}: homepage feed/steps/links wrong: ${fd}`);
+      const od = await page.evaluate(() => [document.querySelector(".fh").nextElementSibling.id, document.querySelectorAll(".v7-yn-band").length, [...document.querySelectorAll(".v7-yn-band a")].map((x) => x.getAttribute("href")).join()]);
+      if (od.join("|") !== "bu-hafta|1|#/yeni82,#/oruntu?q=yz,#/yenilikler") fails.push(`${tag}: feed is not right after the hero, or the news band lost a link: ${od.join("|")}`);
       if (w === 390 && fd[4]) fails.push(`${tag}: home horizontal scroll`);
       const bt = await page.evaluate(() => document.body.innerText);
       if (/orTap\(\)/.test(bt) || bt.indexOf('" + ') >= 0) fails.push(`${tag}: homepage text shows leaked code`);
