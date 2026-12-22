@@ -418,7 +418,7 @@ body.admin{--adm:#6D5BD0;--adm-soft:#EFEBFC;--adm-ink:#4B3DA8}
 }
 
 /* ============================================================ page ====== */
-.page{padding:44px 0 88px}
+.page{padding-block:44px 88px}
 .phead{margin-bottom:28px;padding-bottom:18px}
 .phead h1{margin-top:8px}
 .phead .lede{margin-top:12px}
@@ -1139,7 +1139,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 
 .xh1{font-size:clamp(2rem,4vw,3rem);max-width:32ch}
 .xsp-bl{white-space:nowrap}
-@media (max-width:760px){.wrap{padding-left:16px;padding-right:16px}}
+@media (max-width:760px){.wrap,.navrow,.subrow{padding-left:16px;padding-right:16px}}
 /* =========================================== 2.0 · contrast + print textures
    Newsprint grain on the paper, halftone dot screens on ink, page heads set
    as full-width ink bands, darker secondary ink and firmer edges. Cards stay
@@ -1842,7 +1842,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
   summary{display:flex;align-items:center;min-height:44px}
   details p>a:only-child{display:inline-flex;align-items:center;min-height:44px}
   .xtopic-h>a{min-width:44px}
-  .subrow{scroll-padding:0 24px}
+  .subrow{scroll-padding:0 16px}
 }
 .subrow{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
 .subtab{flex:0 0 auto}
@@ -1924,7 +1924,6 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .v7-claim.is-pin{background:var(--paper);box-shadow:0 1px 0 var(--line),0 -48px 0 var(--paper);z-index:3}
 .sc-n{font-variant-numeric:tabular-nums}
 section.v7-how{position:relative;overflow-x:clip;margin:0;font-size:inherit}
-.wrap.page.v7-home{padding-inline:24px}
 .wrap.page.v7-intro{padding-bottom:0}
 /* glass field near the section heads */
 .p-glass{position:absolute;top:30px;right:60px;width:min(40%,440px);height:110px;pointer-events:none;z-index:0}
@@ -2129,6 +2128,7 @@ section.v7-how{padding-bottom:28px}
 /* ===== Anlatı haritası redesign (anlativ.js): reading room, season overview, timeline, ribbons, nine-dimension matrix. Kindred tokens only. */
 .an-room{margin:0 calc(50% - 50vw) 8px;background:var(--sunk);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0 48px}
 .an-wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+@media (max-width:760px){.an-wrap{padding:0 16px}}
 .an-kick{font:500 0.75rem/1.2 var(--ff-m);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
 .an-kick::before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--ink);vertical-align:1px}
 .an-room .an-h{font:500 clamp(1.875rem,4.2vw,3.25rem)/1.06 var(--serif);letter-spacing:-.025em;margin:0 0 26px;max-width:22ch;color:var(--ink);text-wrap:balance}
@@ -2242,7 +2242,6 @@ section.v7-how{padding-bottom:28px}
 }
 @media (max-width:600px){
   .an-room{padding:40px 0 34px}
-  .an-wrap{padding:0 16px}
   .an-ex{padding:18px 16px}
   .an-dl li{grid-template-columns:1fr;gap:2px}
   .an-tr{grid-template-columns:62px minmax(0,1fr)}
