@@ -767,10 +767,10 @@ function pgSources(q) {
       '<p class="lede">İki kurum seçin: ikisinin de verdiği olaylarda başlıklar yan yana ' +
       "gelsin. Aynı olguyu bildiren iki cümle arasındaki farkı görmenin en doğrudan yolu budur.</p></div>";
     h += '<div class="cmp-pick">' + ["a", "b"].map(function (w) {
-      return '<div class="cmp-p"><h2 class="kp-t">Kurum ' + w.toUpperCase() + ': <b id="cmpn-' + w + '">' + (CMP[w] ? esc(srcName(CMP[w])) : "seçilmedi") + "</b></h2>" +
-        '<input type="search" class="kp-q" data-for="kp-' + w + '" placeholder="Kurum ara…" aria-label="Kurum ' + w.toUpperCase() + ' ara">' + outletPicker("kp-" + w, null, w) + "</div>";
+      return '<details class="cmp-p v7-dd" id="cmpp-' + w + '"' + (CMP[w] ? "" : " open") + '><summary><h2 class="kp-t">Kurum ' + w.toUpperCase() + ': <b id="cmpn-' + w + '">' + (CMP[w] ? esc(srcName(CMP[w])) : "seçilmedi") + '</b></h2><span class="cmp-ch"></span></summary><div class="cmp-in">' +
+        '<input type="search" class="kp-q" data-for="kp-' + w + '" placeholder="Kurum ara…" aria-label="Kurum ' + w.toUpperCase() + ' ara">' + outletPicker("kp-" + w, null, w) + "</div></details>";
     }).join("") + "</div>";
-    h += '<div id="cmpbox"></div>';
+    h += '<p id="cmpsay" class="visually-hidden" role="status"></p><div id="cmpbox"></div>';
   }
 
   if (tab === "liste") {
@@ -3797,7 +3797,8 @@ function pgSource(q) {
   var chip = '<span class="xlean ' + (placed ? sd : "none") + '">' + glossTerms(placed ? SIDE[sd] + " · yerleşim " + p.lean + "/100" : "Yerleşimsiz · yerleşim kaydı yok") + "</span>";
   var h = '<div class="wrap page v7-kp"><nav class="v7-bc" aria-label="Konum"><a href="#/kurumlar">Kurumlar</a><span aria-hidden="true">›</span><span aria-current="page">' + name + "</span></nav>" +
     '<div class="phead"><div class="eyebrow">Kurum</div><h1>' + name + "</h1>" + (p.note ? '<p class="lede">' + esc(p.note) + "</p>" : "") +
-    '<div class="xsrc-top">' + chip + '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + '</span><span class="xsmall num">' + v3haberCount(k, st.n) + " haber</span>" + followBtn("s", k) + "</div></div>";
+    '<div class="xsrc-top">' + chip + '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + '</span><span class="xsmall num">' + v3haberCount(k, st.n) + " haber</span>" + followBtn("s", k) +
+    '<a class="xfollow" href="#/kurumlar?t=karsilastir&a=' + encodeURIComponent(k) + '">Karşılaştır</a></div></div>';
   h += lensSection(k);
   var evs = orEvents(), mine = evs.filter(function (e) { return e.s.indexOf(k) >= 0; }), dl = kuDil(k), rr = rank5Rows().filter(function (x) { return x.s === k; })[0];
   var kis = outletKisaca({ name: p.n, events: mine.length, total: evs.length, mean: dl && dl.row.mean, blocMean: dl && dl.bl, placed: placed,
@@ -3960,14 +3961,56 @@ document.addEventListener("click", function (ev) {
   var nm = document.getElementById("cmpn-" + w); if (nm) nm.textContent = CMP[w] ? srcName(CMP[w]) : "seçilmedi";
   try { history.replaceState(null, "", "#/kurumlar?t=karsilastir&a=" + CMP.a + "&b=" + CMP.b); } catch (e) {}
   renderCompare();
+  /* a chosen outlet folds its picker, so the result below moves into view; screen readers hear the result's first line */
+  if (CMP[w]) {
+    var p = document.getElementById("cmpp-" + w), q = p.querySelector(".kp-q");
+    q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true }));
+    p.open = false; p.querySelector("summary").focus();
+  }
+  var line = $("#cmpbox .v7-brief li, #cmpbox .note");
+  $("#cmpsay").textContent = (CMP.a && CMP.b ? srcName(CMP.a) + " ve " + srcName(CMP.b) + ": " : "") + (line ? line.textContent : "");
 });
 
 /* ------------------------------------------------------------ corrections */
 function fixLink(kind, id, label) {
   return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Hata notu al</button>';
 }
-function openFix(kind, id, label) {
-  var old = $("#xfix"); if (old) old.remove();
+/* Both dialogs (correction note, headline objection): one at a time; Escape, a click outside and a route change close it; Tab stays
+   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. */
+var DRAFTS = {}, DLG_CLOSE = null;
+function wireDialog(d, opener, key) {
+  var f = d.querySelector("form"), old = DRAFTS[key] || {};
+  if (DLG_CLOSE) DLG_CLOSE(true);
+  var fields = function () { return [].filter.call(f.elements, function (x) { return x.name && x.type !== "checkbox"; }); }; /* consent is given anew each time */
+  fields().forEach(function (x) {
+    if (old[x.name] === undefined) return;
+    if (x.type === "radio") x.checked = x.value === old[x.name]; else x.value = old[x.name];
+  });
+  f.addEventListener("input", function () {
+    var v = DRAFTS[key] = {};
+    fields().forEach(function (x) { if (x.type !== "radio" || x.checked) v[x.name] = x.value; });
+  });
+  var onKey = function (ev) {
+    if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
+    if (ev.key !== "Tab") return;
+    var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) {
+      return !x.disabled && x.tabIndex >= 0 && x.offsetParent !== null && (x.type !== "radio" || x.checked); });
+    var first = fo[0], last = fo[fo.length - 1], at = document.activeElement, out = !f.contains(at);
+    if (ev.shiftKey && (out || at === first)) { ev.preventDefault(); last.focus(); }
+    else if (!ev.shiftKey && (out || at === last)) { ev.preventDefault(); first.focus(); }
+  };
+  function close(leaving) {
+    document.removeEventListener("keydown", onKey); DLG_CLOSE = null;
+    d.remove(); if (leaving !== true) opener.focus();
+  }
+  DLG_CLOSE = close;
+  document.addEventListener("keydown", onKey); /* on the document: a click on plain text moves focus out of the form */
+  d.addEventListener("click", function (ev) { if (ev.target === d || ev.target.closest("[data-x]")) close(); });
+  document.body.appendChild(d);
+  return { done: function () { delete DRAFTS[key]; } };
+}
+addEventListener("hashchange", function () { if (DLG_CLOSE) DLG_CLOSE(true); });
+function openFix(kind, id, label, opener) {
   var target = { olay: "Olay", kurum: "Kurum profili", ozet: "Özet", genel: "Genel" }[kind] || "Genel";
   var d = document.createElement("div");
   d.id = "xfix"; d.className = "xfix"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "xfix-h");
@@ -3977,12 +4020,7 @@ function openFix(kind, id, label) {
     '<label>Kanıt bağlantısı <span class="xsmall">(isteğe bağlı, https://)</span><input name="url" type="url" inputmode="url" placeholder="https://"></label>' +
     '<p class="xsmall"><b>Bu not kimseye gönderilmez.</b> Yalnızca bu tarayıcıda saklanır ve sitedeki kaydı değiştirmez.</p>' +
     '<p class="xfix-err" role="alert"></p><div class="xfix-b"><button type="button" class="chip" data-x>Vazgeç</button><button type="submit" class="xbtn">Bu tarayıcıya kaydet</button></div></form>';
-  document.body.appendChild(d);
-  var f = d.querySelector("form"), err = d.querySelector(".xfix-err");
-  var close = function () { d.remove(); };
-  d.querySelector("[data-x]").onclick = close;
-  d.addEventListener("click", function (ev) { if (ev.target === d) close(); });
-  d.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  var f = d.querySelector("form"), err = d.querySelector(".xfix-err"), dlg = wireDialog(d, opener, "fix|" + kind + "|" + id);
   f.onsubmit = function (ev) {
     ev.preventDefault();
     var what = f.what.value.trim(), url = f.url.value.trim();
@@ -3990,10 +4028,10 @@ function openFix(kind, id, label) {
     if (url && !/^https:\/\/\S+\.\S+/.test(url)) { err.textContent = "Kanıt bağlantısı https:// ile başlamalı."; f.url.focus(); return; }
     var list = lsGet("cm2-fixes", []) || [];
     list.push({ kind: kind, id: id, label: label, what: what, url: url, at: new Date().toISOString(), status: "kaydedildi" });
-    lsSet("cm2-fixes", list);
+    lsSet("cm2-fixes", list); dlg.done();
     f.innerHTML = '<h2 id="xfix-h">Notunuz bu tarayıcıya kaydedildi.</h2><p>Kimseye gönderilmedi.</p>' +
       '<div class="xfix-b"><button type="button" class="xbtn" data-x>Kapat</button></div>';
-    f.querySelector("[data-x]").onclick = close; f.querySelector("[data-x]").focus();
+    f.querySelector("[data-x]").focus();
   };
   setTimeout(function () { f.what.focus(); }, 20);
 }
@@ -4001,7 +4039,7 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-fix]");
   if (!b) return;
   var p = b.getAttribute("data-fix").split("|");
-  openFix(p[0], p[1], p.slice(2).join("|"));
+  openFix(p[0], p[1], p.slice(2).join("|"), b);
 });
 
 /* -------------------------------------------------------------- method */
@@ -4477,20 +4515,10 @@ function v3openAppeal(btn) {
     '<p class="xsmall">' + esc(t3("appealNoPromise")) + "</p>" +
     '<p class="cm3-err" role="alert"></p>' +
     '<div class="cm3-a-b"><button type="button" class="chip" data-x>' + esc(t3("appealCancel")) + '</button><button type="submit" class="xbtn">' + esc(t3("appealSend")) + "</button></div></form>";
-  document.body.appendChild(d);
   var f = d.querySelector("form"), err = d.querySelector(".cm3-err"), cnt = d.querySelector("#cm3a-c");
-  var close = function () { d.remove(); btn.focus(); };
-  d.querySelector("[data-x]").onclick = close;
-  d.addEventListener("click", function (ev) { if (ev.target === d) close(); });
-  d.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
-    if (ev.key !== "Tab") return;
-    var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) { return !x.disabled && x.tabIndex >= 0 && x.offsetParent !== null; });
-    var first = fo[0], last = fo[fo.length - 1];
-    if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
-    else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
-  });
+  var dlg = wireDialog(d, btn, "appeal|" + sp.getAttribute("data-e") + "|" + A.outlet + "|" + B.outlet);
   f.text.oninput = function () { cnt.textContent = t3("appealCount", { n: f.text.value.trim().length }); };
+  f.text.oninput();
   var ERR = { name: "errName", email: "errEmail", text: "errText", link: "errLink", consent: "errConsent", word: "errWord" };
   function failMessage(r, first) {
     if (first) return t3(ERR[first]);
@@ -4507,8 +4535,9 @@ function v3openAppeal(btn) {
     var storage = null; try { storage = window.localStorage; } catch (e) {}
     CM3.appeal.submit(inp, { fetch: window.fetch && window.fetch.bind(window), endpoint: CM3.CONFIG.correctionEndpoint, storage: storage }).then(function (r) {
       if (r.ok) {
+        dlg.done();
         f.innerHTML = '<h2 id="cm3a-h">' + esc(t3("appealOk", { id: r.id })) + '</h2><div class="cm3-a-b"><button type="button" class="xbtn" data-x>' + esc(t3("close")) + "</button></div>";
-        var x = f.querySelector("[data-x]"); x.onclick = close; x.focus();
+        f.querySelector("[data-x]").focus();
         return;
       }
       var first = r.errors && r.errors.filter(function (k) { return ERR[k]; })[0];
