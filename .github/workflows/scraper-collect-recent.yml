@@ -121,7 +121,7 @@ jobs:
             if git fetch -q origin backfill-data; then git checkout -qfB backfill-data origin/backfill-data
             else git checkout -qf --orphan backfill-data && git rm -rqf .; fi  # first run in this repo
             mkdir -p "$DEST" && cp /tmp/recent/export/* "$DEST"/
-            git add "$DEST"
+            git add --sparse "$DEST"  # the job checks out only .github; data/ lies outside the sparse cone
             git diff --cached --quiet && exit 0  # nothing new; a failed commit still fails the step
             git commit -qm "Recent stories $START to $END (run $GITHUB_RUN_ID)"
             git push -q origin backfill-data && exit 0
