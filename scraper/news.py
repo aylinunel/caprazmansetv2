@@ -36,6 +36,11 @@ ROBOTS_RETRY = 300  # an unreadable robots.txt blocks its origin only until this
 # 403 on most runs, then a run gets through). Ask again after these pauses before giving up.
 ROBOTS_REFUSED_WAITS = (60, 180)
 USER_AGENT = "TurkishNewsCollector/1.0 (public news research)"
+# Status labels written by news.py and backfill.py and read by status_summary.py.
+OK, NO_ARTICLES, PARTIAL, TIMEOUT, PARSE_ERROR, ERROR, REFUSED = (
+    "ok", "no_articles", "partial", "timeout", "parse_error", "error", "refused")
+# The statuses that make backfill.py exit 3. REFUSED is a block by the publisher, which a rerun cannot finish.
+UNFINISHED = (PARTIAL, TIMEOUT, ERROR)
 TURKEY_TIME = timezone(timedelta(hours=3))
 HOST_UPDATES = {"haberglobal.com.tr": "haberglobal.com", "www.haberglobal.com.tr": "haberglobal.com"}
 # Click and campaign identifiers that never change the story (newspaper/fundus URL cleaning).
@@ -169,6 +174,11 @@ def load_sources(path: Path) -> list[dict]:
             if not isinstance(urls, list) or not all(isinstance(url, str) for url in urls):
                 raise ValueError(f"{label} must be an array of URL strings")
             source[key] = list(dict.fromkeys(canonical(url) for url in urls))
+        if "story_path" in source:  # a regular expression a story's URL path matches
+            try:
+                re.compile(source["story_path"])
+            except (TypeError, re.error):
+                raise ValueError(f"story_path must be a regular expression: {source['slug']}") from None
         if "closed" in source:  # the outlet shut down: its last day of publishing (YYYY-MM-DD)
             try:
                 datetime.fromisoformat(source["closed"])
@@ -477,8 +487,11 @@ class Collector:
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
-                  "checked_at": now(), "status": "no_articles", "found": 0, "new": 0,
+                  "checked_at": now(), "status": NO_ARTICLES, "found": 0, "new": 0,
                   "methods": [], "errors": []}
+        own_host = urlsplit(source["url"]).netloc
+        # Publisher refusals: its own robots.txt answered 403 on every try, or every page request answered 403.
+        refusals = {"robots": False, "pages": 0, "forbidden": 0}
         feed_articles = []
         working_feeds = set()
         prefetched_articles = {}
@@ -489,11 +502,14 @@ class Collector:
             policy, _, error = await self.robots(session, url)
             if policy is None or not policy.can_fetch(USER_AGENT, url):
                 status["errors"].append({"url": url, "error": error or "Disallowed by robots.txt"})
+                refusals["robots"] |= (error or "").startswith("ClientResponseError: 403") and urlsplit(url).netloc == own_host
                 return None
             try:
+                refusals["pages"] += 1
                 return await self.fetch(session, url, cache)
             except (aiohttp.ClientError, asyncio.TimeoutError, ValueError, etree.Error) as exc:
                 status["errors"].append({"url": url, "error": f"{type(exc).__name__}: {exc}"})
+                refusals["forbidden"] += isinstance(exc, aiohttp.ClientResponseError) and exc.status == 403
                 if cache and isinstance(exc, aiohttp.ClientResponseError) and exc.status in {404, 410}:
                     self.endpoint_cooldowns[url] = time.monotonic() + 300
                 return None
@@ -626,7 +642,9 @@ class Collector:
                         await collect_pages(await sitemap_candidates())
                     source["_html_fallback"] = bool(status["found"])
                 if status["found"]:
-                    status["status"] = "ok"
+                    status["status"] = OK
+                elif refusals["robots"] or (refusals["pages"] and refusals["forbidden"] == refusals["pages"]):
+                    status["status"] = REFUSED
         except TimeoutError:
             if feed_articles and not status["found"]:
                 articles = sorted({a.url: a for a in feed_articles}.values(),
@@ -635,10 +653,10 @@ class Collector:
                 status["methods"].append("rss")
                 for article in articles[:self.args.limit]:
                     status["new"] += self.save(article)
-            status["status"] = "partial" if status["found"] else "timeout"
+            status["status"] = PARTIAL if status["found"] else TIMEOUT
             status["errors"].append({"error": "Publisher time budget exceeded"})
         except (ValueError, etree.Error, TypeError) as exc:
-            status["status"] = "parse_error"
+            status["status"] = PARSE_ERROR
             status["errors"].append({"error": f"{type(exc).__name__}: {exc}"})
         status["seconds"] = round(time.monotonic() - started, 2)
         LOG.info("%-18s %-12s found=%d new=%d", source["slug"], status["status"], status["found"], status["new"])
@@ -651,7 +669,7 @@ class Collector:
         except Exception as exc:
             LOG.exception("%-18s error", source["slug"])
             return {"source": source["slug"], "name": source["name"], "url": source["url"],
-                    "checked_at": now(), "status": "error", "found": 0, "new": 0, "methods": [],
+                    "checked_at": now(), "status": ERROR, "found": 0, "new": 0, "methods": [],
                     "errors": [{"error": f"{type(exc).__name__}: {exc}"[:300]}]}
 
     async def run(self, sources):

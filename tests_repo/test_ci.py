@@ -90,6 +90,8 @@ class CiTest(unittest.TestCase):
         self.assertLess(push.index("git push -q origin backfill-data"), push.index("actions/cache/save@"))
         self.assertNotIn("actions/cache/save@", collect)
         self.assertNotIn("git push", collect)
+        # The read token that finds the last committed run is used only before any package is installed.
+        self.assertNotIn("GH_TOKEN", collect.split("pip install")[1])
         self.assertIn("status_summary.py part/backfill_status.json >> \"$GITHUB_STEP_SUMMARY\"", collect)
 
     def test_failures_open_an_issue(self):

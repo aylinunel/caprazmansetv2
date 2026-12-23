@@ -56,10 +56,13 @@ SKIP_MAP = re.compile(r"(?:image|video|galler(?:y|ies)|galeri|foto|tags?(?-i:(?!
                       r"terim|topic|navigation|author|person|pages(?-i:(?![a-z]))|static|schedule|program|eczane|pharmacy|"
                       r"namaz|imsakiye|citylist|hava-durumu|weather|astroloji|burc|sozluk|bilmece|sondeprem|sans-oyun|ruya|"
                       r"webstories|amp-stories)", re.I)
-def skip_map(url: str, root: str = "/") -> bool:
-    """A sitemap that never lists this publisher's news: a tag, topic or static map, or one under
-    another edition's folder when the publisher is registered under a path."""
+def skip_map(url: str, root: str = "/", skip: list[str] = ()) -> bool:
+    """A sitemap that never lists this publisher's news: a tag, topic or static map, one under
+    another edition's folder when the publisher is registered under a path, or one whose path
+    contains an entry of the outlet's skip_sitemaps setting."""
     path = urlsplit(url).path
+    if any(part in path for part in skip):
+        return True
     first = path.strip("/").split("/")[0]
     other_edition = root != "/" and path.count("/") > 1 and first != root.strip("/").split("/")[0] and "sitemap" not in first
     # A map named for news stays, whatever its filter says ("news-sitemap?category=ozgun").
@@ -108,6 +111,9 @@ def url_dates(url: str) -> tuple[set[tuple[int, int]], set[Date]]:
     for y, mo in re.findall(r"(?<!\d)(20\d\d)(0[1-9]|1[0-2])(?!\d)", s):
         months.add((int(y), int(mo)))
     for mo, y in re.findall(r"(?<!\d)(0?[1-9]|1[0-2])[-_](20\d\d)(?!\d)", s):
+        months.add((int(y), int(mo)))
+    # Year-letter names: sitemap-posts-y2023-m3 (SZC TV).
+    for y, mo in re.findall(r"(?<![a-z\d])y(20\d\d)-m(0?[1-9]|1[0-2])(?!\d)", s):
         months.add((int(y), int(mo)))
     for name, mo in MONTHS_TR.items():
         for y in re.findall(rf"{name}[-_/]?(20\d\d)|(?<!\d)(20\d\d)[-_/]?{name}", s):
@@ -192,11 +198,11 @@ class Backfill(news.Collector):
         slack = timedelta(days=getattr(self.args, "lastmod_slack", 3))
         return lastmod is not None and lastmod < self.start - slack
 
-    def child_relevant(self, entry: dict, root: str = "/") -> bool | None:
+    def child_relevant(self, entry: dict, root: str = "/", skip: list[str] = ()) -> bool | None:
         """True: names a month in the window. False: names only other months, another
         edition of a shared host (dw.com/de/… for dw.com/tr) or is clearly not news.
         None: no date information."""
-        if skip_map(entry["loc"], root):
+        if skip_map(entry["loc"], root, skip):
             return False
         months, days = url_dates(entry["loc"])
         if days:
@@ -278,7 +284,7 @@ class Backfill(news.Collector):
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
-                  "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
+                  "checked_at": news.now(), "status": news.NO_ARTICLES, "window": [str(self.start), str(self.end)],
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "requests": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
                   "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
@@ -346,7 +352,7 @@ class Backfill(news.Collector):
                 queue, visited, candidates = deque(), set(), {}
                 edition = urlsplit(source["url"]).path.rstrip("/") + "/"
                 for url in dict.fromkeys(roots):
-                    if url not in source.get("sitemaps", []) and skip_map(url, edition):
+                    if url not in source.get("sitemaps", []) and skip_map(url, edition, source.get("skip_sitemaps", [])):
                         continue
                     try:
                         queue.append((news.canonical(url), False, url in advertised))
@@ -390,7 +396,7 @@ class Backfill(news.Collector):
                                 children, stale = [], []
                                 prune = getattr(self.args, "prune_sitemaps", True)
                                 for entry in entries:
-                                    rel = self.child_relevant(entry, edition)
+                                    rel = self.child_relevant(entry, edition, source.get("skip_sitemaps", []))
                                     if rel is False:
                                         continue
                                     child = (entry["loc"], scoped or rel is True, True)
@@ -456,9 +462,12 @@ class Backfill(news.Collector):
                 def filter_sections(entries):
                     # A source registered under a path (bbc.com/turkce) shares its host with other editions.
                     root = urlsplit(source["url"]).path.rstrip("/") + "/"
+                    # A registry story_path replaces the path rule: NOW Haber's stories sit outside /now-haber.
+                    story_path = re.compile(source["story_path"]) if source.get("story_path") else None
                     news_only = getattr(self.args, "news_only", False)
                     kept = {url: entry for url, entry in entries.items()
-                            if (urlsplit(url).path + "/").startswith(root)
+                            if (story_path.search(urlsplit(url).path) if story_path
+                                else (urlsplit(url).path + "/").startswith(root))
                             and not news.service_page(urlsplit(url).path)
                             and not (news_only and NON_NEWS_PATH.search(urlsplit(url).path))}
                     status["section_skipped"] += len(entries) - len(kept)
@@ -657,12 +666,12 @@ class Backfill(news.Collector):
                 have = {parse_day(row[0]) for row in self.db.execute("SELECT published_at FROM articles WHERE source=?", (source["slug"],))}
                 status["days_empty"] = sum(d not in have for d in days)  # "ok" only means the publisher's own lists were read
                 if status["found"]:
-                    status["status"] = "ok"
+                    status["status"] = news.OK
                 incomplete |= map_failed and not status["found"]
                 if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
-                    status["status"] = "refused" if refused and not status["found"] else "partial"
+                    status["status"] = news.REFUSED if refused and not status["found"] else news.PARTIAL
         except TimeoutError:
-            status["status"] = "partial" if status["found"] else "timeout"
+            status["status"] = news.PARTIAL if status["found"] else news.TIMEOUT
             status["errors"].append({"error": "Publisher time budget exceeded; rerun to resume"})
         status["seconds"] = round(time.monotonic() - started, 1)
         LOG.info("%-18s %-11s sitemaps=%d candidates=%d found=%d new=%d days_empty=%s", source["slug"], status["status"],
