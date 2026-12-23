@@ -4127,7 +4127,7 @@ function methodExtras() {
   var arts = e.a.map(function (i) { return ART[i]; });
   var lo = arts.slice().sort(function (x, y) { return x.v - y.v; })[0], hi = arts.filter(function (x) { return x.s !== lo.s; }).sort(function (x, y) { return y.v - x.v; })[0] || lo;
   var cmp = compareHeads(artOf(e, pair[0]), artOf(e, pair[1]));
-  /* the steps as the broadsheet split accordion (pSplits markup; bodies hold links and the split card, so panels are focusable divs) */
+  /* the steps of the worked example */
   var step = function (n, t, body) { return "<li><h3>" + t + "</h3>" + body + "</li>"; };
   var ex = '<section class="sec xwalk">' + "<h2 class=\"ym-h ym-h0\">Bir olayın yolculuğu</h2>" +
     '<p class="sub">Yöntem, kurallar listesinden önce bir örnekle: “' + esc(e.t) + "” olayı, toplamadan split karta kadar.</p><ol class=\"ym-steps\">" +

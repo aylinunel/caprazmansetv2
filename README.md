@@ -351,7 +351,7 @@ flowchart TB
 | `viz.js` | dot, interval and dumbbell rows, distributions, line charts and data tables, drawn as LED dots |
 | `dots.js` | dot-matrix engine for the page-header bands and the feed-card effect |
 | `fog.js` | the homepage hero: both headlines, the shared band, click-to-tint, WebGL2 fog |
-| `press.js` | broadsheet components: section head, lead with drop cap, number tickets, shared band, split accordion, glass |
+| `press.js` | broadsheet components: section head, lead with drop cap, number tickets, shared band, stage and cards for "Ayrışan nokta", glass |
 | `motion.js` | the motion runtime: library loader, smooth scroll, per-page animation lifecycle |
 | `home.js`, `anlati.js`, `olay.js`, `oruntu.js`, `kurum.js`, `parti.js`, `yontem.js`, `ilan.js` | one module per page |
 
