@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import tempfile
+import types
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -174,6 +175,25 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(code, 2)
         self.assertFalse(rows)
         self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'] * 3)
+
+    async def test_publisher_refusing_robots_is_refused_not_unfinished(self):
+        # A firewall that always answers 403 to robots.txt is a block, not work a rerun can finish:
+        # it must not turn every backfill into "some publishers unfinished" (exit 3).
+        info = types.SimpleNamespace(real_url='https://blocked.example/robots.txt')  # str() of a real 403 reads it
+        refused = aiohttp.ClientResponseError(info, (), status=403, message='Forbidden')
+        blocked = dict(SOURCE, slug='blocked', name='Blocked', url='https://blocked.example')
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        async def fetch(_collector, _session, url, cache=False):
+            if url.startswith('https://blocked.example'):
+                raise refused
+            value = maps.get(url.removeprefix(BASE))
+            return (value, url) if value is not None else None
+        with patch.object(backfill.Backfill, 'fetch', fetch), patch('news.ROBOTS_REFUSED_WAITS', (0, 0)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            code = await backfill.Backfill(self.args).run([SOURCE, blocked])
+        statuses = {s['source']: s['status'] for s in json.loads(self.args.status.read_text())['sources']}
+        self.assertEqual(statuses, {'example': 'ok', 'blocked': 'refused'})
+        self.assertEqual(code, 0)
 
     async def test_run_where_no_publisher_found_anything_fails(self):
         # A total outage must not pass as "some publishers partial" (exit 3), which CI accepts.
