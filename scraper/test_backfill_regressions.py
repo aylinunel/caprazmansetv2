@@ -444,6 +444,14 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([r['title'] for r in rows], ['First'])
         self.assertNotIn('/terimler_sitemap.xml', hits)
 
+    async def test_placeholder_date_costs_one_story_not_the_publisher(self):
+        maps = {'/sitemap.xml': urls(('/bad', '2026-09-02'), ('/first', '2026-09-02'), ('/second', '9999-12-31T23:59:59Z')),
+                '/bad': page('Bad', '0001-01-01T00:00:00+03:00'), '/first': page('First', '2026-09-02'),
+                '/second': page('Second', '2026-09-03')}
+        _, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual(sorted(r['title'] for r in rows), ['First', 'Second'])
+        self.assertEqual(status['status'], 'ok')
+
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))
         self.assertEqual(backfill.parse_sitemap(gzip.compress(body), BASE), backfill.parse_sitemap(body, BASE))

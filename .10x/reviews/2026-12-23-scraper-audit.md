@@ -3,7 +3,8 @@
 **Scope:** `scraper/` and the two `scraper-*.yml` workflows at `616bc56`; the older `turkish-news-scraper` repo for comparison.
 **Lenses:** audit-as-backend-eng, audit-as-prod-readiness, audit-as-perf-eng, audit-as-structural-eng, audit-as-repo-maintainer, security-discipline.
 The audit-suite skills assume a Rust/Tauri app; only their general checks were applied.
-**Verdict: approve with changes.** No code was changed.
+**Verdict: approve with changes.** The audit changed no code. Findings 1 (alert) and 2 were fixed afterwards on the same branch;
+the publishers in finding 1 still yield nothing.
 
 **Evidence:** 97 of 97 tests pass on Python 3.13 (91% line coverage including test files; `backfill.py` 85%, `news.py` 83%); ruff clean;
 pip-audit finds no known vulnerabilities; 96 six-hourly exports and 255 article files (1,461,165 rows, 807,508 unique) on `backfill-data`.
