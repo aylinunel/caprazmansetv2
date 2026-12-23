@@ -5,6 +5,7 @@ Phase: **Done and published (PRs 36 and 40); the remaining fixes are in `.10x/sp
 - [x] Part 1: audit C1–C7 (C4 and C5 in part), R3, R6, N4; design-critique quick fixes 1–9 (7 in part)
 - [x] Part 2: home order, event page order, grouped identical headlines, Olaylar filters, type scale
   (`tests_repo/test_type_scale.py`: 13px floor), R1 share links and filters in the address, R2, R4, R5, R7, N1, N2
+- [x] Second round (2026-12-23, `claude/upbeat-fermat-nea4bw`, not published): R8, N6, R9 sizes, Hard 2–4
 - [ ] Remaining fixes, owner decisions and live checks: see the file above
 - [x] Event pages open with one side-by-side panel (`vsBlock`, `.xvs`): the two furthest narratives where coded, else the
   furthest-left and furthest-right outlet; the same panel leads the Anlatı event page. Published (PR 41).

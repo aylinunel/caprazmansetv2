@@ -329,8 +329,19 @@ var ADMIN = { p: "/yonetim", label: "Yönetim", fn: pgAdmin, tabs: [
 function secFor(path) {
   if (path === ADMIN.p) return ADMIN;
   if (DETAIL[path]) path = DETAIL[path].of;
-  return SECTIONS.filter(function (s) { return s.p === path; })[0] || SECTIONS[0];
+  return SECTIONS.filter(function (s) { return s.p === path; })[0] || null;
 }
+/* An address with no page, or a story link whose id is not in the data: a normal page that says so, with no nav item lit. */
+function missingSec(title, text, links) {
+  return { p: null, label: title, fn: function () {
+    return '<div class="wrap page"><div class="phead"><h1>' + title + '</h1><p class="lede">' + text + "</p></div>" +
+      '<form role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false">' +
+      '<input type="search" name="q" class="xsearch" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
+      '<p style="margin-top:16px">' + links.map(function (l) { return '<a class="chip" href="' + l[0] + '">' + l[1] + "</a>"; }).join(" ") + "</p></div>";
+  } };
+}
+var NO_PAGE = missingSec("Sayfa bulunamadı", "Bu adreste bir sayfa yok.", [["#/", "Ana sayfaya dön"]]);
+var NO_STORY = missingSec("Haber bulunamadı", "Bu bağlantıdaki haber sitedeki veride yok.", [["#/ara", "Haber ara"], ["#/", "Ana sayfaya dön"]]);
 function go(h) { location.hash = h; }
 
 
@@ -825,12 +836,12 @@ function pgSources(q) {
       '<p class="lede">Reuters Institute Digital News Report anket verisi. İki ayrı sayı ' +
       "var ve karıştırılmamaları önemli.</p>";
     h += '<div class="grid g2">' +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Kullananlar arasında güven</h3>' +
+      '<div class="card"><h3>Kullananlar arasında güven</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Bir kurumu <b>takip edenlerin</b> ona verdiği güven puanı (0–10). Neredeyse her " +
       "kurumda yüksektir — insanlar güvenmedikleri yayını zaten okumaz. Bu yüzden tek " +
       "başına kalite göstergesi değildir.</p></div>" +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Genel güven ile farkı</h3>' +
+      '<div class="card"><h3>Genel güven ile farkı</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Aynı kuruma <b>herkesin</b> verdiği puanla arasındaki fark. Fark büyüdükçe kurum " +
       "kutuplaştırıcıdır: kendi okuru güvenir, dışarısı güvenmez. Kutuplaşmayı gösteren " +
@@ -2842,7 +2853,8 @@ var ARTSIDE = "all", ARTSORT = "lean";
 /* Ledes are loaded on demand (window.cmLedes, see loader.js) and then shown under each headline. */
 var LEDES5 = null;
 function ledeButton5() {
-  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster</button>';
+  var size = window.cmSize ? window.cmSize("l") : "";
+  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster' + (size && " · " + size) + "</button>";
 }
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-ledes5]");
@@ -2994,15 +3006,29 @@ function fold5(j) {
   if (FOLD5.ledes !== LEDES5) { FOLD5 = []; FOLD5.ledes = LEDES5; } /* spots arrived: fold again with them */
   return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5 && LEDES5.get(D.A[j].i) || "")));
 }
+/* Events newest first, folded once and kept. searchIndex(n) folds n more (the dialog warms it in small steps); without n, all. */
+var SIDX = null, SIDX_N = 0;
+function searchIndex(n) {
+  if (!SIDX) SIDX = D.E.slice().sort(function (a, b) { return a.l < b.l ? 1 : a.l > b.l ? -1 : 0; }).map(function (e) { return { e: e }; });
+  for (var end = n ? Math.min(SIDX_N + n, SIDX.length) : SIDX.length; SIDX_N < end; SIDX_N++) {
+    var x = SIDX[SIDX_N]; x.t = trFold(x.e.t); x.sum = trFold(x.e.sum);
+  }
+  return SIDX_N < SIDX.length;
+}
+/* Events, topics and outlets for a query: names that start with the words first, and events newest first inside each step.
+   The results page and the quick search both read this, so their order and counts agree. */
+function searchHits(q) {
+  var rank = searchRank(q), named = function (x) { return rank(trFold(x.n)); };
+  searchIndex();
+  return { es: rankBy(SIDX, function (x) { return rank(x.t, x.sum); }).map(function (x) { return x.e; }).filter(function (e) { return !v3isIlanEvent(e); }),
+    ts: rankBy(D.TP || [], named), ss: rankBy(D.S.filter(function (s) { return STAT[s.s]; }), named) };
+}
 function renderSearch() {
   var box = $("#sres"); if (!box) return;
   var q = (($("#sq") || {}).value || "").trim();
   if (q.length < 2) { box.innerHTML = '<p class="xsmall" style="margin-top:14px">En az iki harf yazın.</p>'; return; }
   if (q !== SQ) { SQ = q; SEN = 60; SAN = 40; }
-  var hit = matchWords(q), has = function (s) { return hit(trFold(s)); };
-  var es = D.E.filter(function (e) { return !v3isIlanEvent(e) && has(e.t + " " + e.sum); });
-  var ts = (D.TP || []).filter(function (t) { return has(t.n); });
-  var ss = D.S.filter(function (s) { return has(s.n) && STAT[s.s]; });
+  var hit = matchWords(q), H = searchHits(q), es = H.es, ts = H.ts, ss = H.ss;
   var as = [];
   for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
     if (hit(fold5(j))) as.push(D.A[j]);
@@ -3026,6 +3052,97 @@ function renderSearch() {
   if (em) em.onclick = function () { SEN += 60; renderSearch(); };
   if (am) am.onclick = function () { SAN += 40; renderSearch(); };
 }
+
+/* ---------- quick search (⌘K / Ctrl+K, the header's search controls)
+   Events, outlets and topics while typing; headlines stay on #/ara, which Enter opens when no result is highlighted. */
+var MAC = /Mac|iPhone|iPad/.test(navigator.platform || "");
+function openQuick(opener) {
+  var mm = document.getElementById("mobmenu"); if (mm && mm.classList.contains("open")) $("#burger").click();
+  var d = document.createElement("div"), at = -1;
+  d.id = "qs"; d.className = "xfix qs"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Ara");
+  d.innerHTML = '<form class="qs-f" role="search" novalidate><div class="qs-h"><input type="search" name="q" role="combobox" aria-expanded="false" aria-controls="qs-l" ' +
+    'aria-autocomplete="list" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum ya da konu ara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+    '<button type="button" class="qs-x" data-x aria-label="Kapat">×</button></div>' +
+    '<div class="qs-b" data-lenis-prevent><p class="qs-n" role="status"></p><div id="qs-l" role="listbox" aria-label="Sonuçlar"></div></div><a class="qs-all" hidden></a></form>';
+  var f = d.querySelector("form"), box = d.querySelector("#qs-l"), say = d.querySelector(".qs-n"), all = d.querySelector(".qs-all");
+  var vv = window.visualViewport, fit = function () { d.style.setProperty("--vvh", vv.height + "px"); d.style.top = vv.offsetTop + "px"; }; /* the part above the on-screen keyboard */
+  var dlg = wireDialog(d, opener, "ara", function () { menuLock(false); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } });
+  menuLock(true);
+  if (vv) { fit(); vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  var opts = function () { return box.querySelectorAll("[role=option]"); };
+  function mark(i) {
+    at = i;
+    [].forEach.call(opts(), function (o, k) { o.setAttribute("aria-selected", k === i); if (k === i) o.scrollIntoView({ block: "nearest" }); });
+    if (i < 0) f.q.removeAttribute("aria-activedescendant"); else f.q.setAttribute("aria-activedescendant", "qs-o" + i);
+  }
+  function leave(href) {
+    dlg.done();
+    if (location.hash === href) DLG_CLOSE(); else location.hash = href;
+  }
+  function draw() {
+    var q = f.q.value.trim(), n = 0, h = "", num = function (x) { return x.toLocaleString("tr"); };
+    var group = function (id, label, list, max, row) {
+      if (!list.length) return;
+      h += '<div role="group" aria-labelledby="qs-' + id + '"><div class="qs-g" id="qs-' + id + '">' + label + ' <span class="num">' +
+        (list.length > max ? num(list.length) + " içinden ilk " + max : list.length) + "</span></div>" + list.slice(0, max).map(function (x) {
+          var r = row(x); return '<a class="qs-o" role="option" aria-selected="false" tabindex="-1" id="qs-o' + n++ + '" href="' + r[0] + '">' + r[1] + "</a>"; }).join("") + "</div>";
+    };
+    var outlet = function (s) { return ["#/kurum?s=" + s.s, esc(srcName(s.s))]; }, topic = function (t) { return ["#/konu?k=" + t.k, esc(t.n)]; };
+    if (q.length < 2) {
+      var F = follows();
+      if (!q) {
+        group("fs", "Takip ettiğiniz kurumlar", D.S.filter(function (s) { return F.s.indexOf(s.s) >= 0; }), 4, outlet);
+        group("ft", "Takip ettiğiniz konular", (D.TP || []).filter(function (t) { return F.t.indexOf(t.k) >= 0; }), 4, topic);
+      }
+      say.textContent = q ? "En az iki harf yazın." : "Bir olay, kurum ya da konu adı yazın.";
+    } else {
+      var H = searchHits(q);
+      group("ss", "Kurumlar", H.ss, 3, outlet);
+      group("ts", "Konular", H.ts, 3, topic);
+      group("es", "Olaylar", H.es, 6, function (e) {
+        return ["#/olay?e=" + e.i, '<span class="qs-t">' + esc(e.t) + '</span> <span class="qs-m">' + fmtD(e.l) + " · " + e.s.length + " kurum</span>"]; });
+      say.textContent = n ? num(H.ss.length) + " kurum, " + num(H.ts.length) + " konu, " + num(H.es.length) + " olay bulundu." : "Bu aramayla eşleşen olay, kurum ya da konu yok.";
+      all.href = "#/ara?q=" + encodeURIComponent(q);
+      all.textContent = n ? "Bütün sonuçlar ve haber başlıkları →" : "Haber başlıklarında ara →";
+    }
+    all.hidden = q.length < 2;
+    say.classList.toggle("visually-hidden", n > 0); /* the group labels already show the counts */
+    box.innerHTML = h; box.parentNode.scrollTop = 0; mark(-1);
+    f.q.setAttribute("aria-expanded", n > 0);
+  }
+  f.q.oninput = draw; /* also while a word is being composed: Android keyboards compose every word */
+  f.q.onkeydown = function (ev) {
+    var n = opts().length;
+    if (ev.isComposing || !n || ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    ev.preventDefault(); /* one step past either end is "nothing highlighted" */
+    mark((at + 1 + (ev.key === "ArrowDown" ? 1 : n)) % (n + 1) - 1);
+  };
+  f.onsubmit = function (ev) {
+    ev.preventDefault();
+    if (at >= 0) leave(opts()[at].getAttribute("href")); else if (!all.hidden) leave(all.getAttribute("href"));
+  };
+  d.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[href]"); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault(); leave(a.getAttribute("href"));
+  });
+  var sq = $("#sq"); if (sq) f.q.value = sq.value;
+  f.q.focus(); f.q.select(); draw(); /* focus inside the tap, or phones keep the keyboard closed */
+  (function warm() { if (d.isConnected && searchIndex(1000)) setTimeout(warm, 0); })();
+}
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest && ev.target.closest("a[data-qs]");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault(); openQuick(a);
+});
+document.addEventListener("keydown", function (ev) {
+  /* on a Mac, Ctrl+K inside a field deletes to the end of the line */
+  if (String(ev.key).toLowerCase() !== "k" || !(ev.metaKey || ev.ctrlKey && !MAC) || ev.shiftKey || ev.altKey || ev.isComposing) return;
+  if (document.body.classList.contains("admin") || !document.getElementById("nav")) return;
+  var own = document.querySelector("#qs input");
+  if (own) { ev.preventDefault(); own.focus(); own.select(); return; }
+  if (DLG_CLOSE || MODAL && MODAL.classList.contains("on")) return;
+  ev.preventDefault(); openQuick(document.activeElement);
+});
 
 /* ================================================================ OUTLET */
 
@@ -3641,9 +3758,9 @@ function navHTML(path, over, tab) {
     '<img class="xlogo xlogo-d" src="' + (LOGO.hd || "") + '" alt="" aria-hidden="true"></a>' +
     '<nav class="pill-nav" aria-label="Ana gezinme"><ul class="xnav-l">' + items + "</ul></nav>" +
     '<div class="navtools">' +
-      '<form class="xsearch navq" role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false"><input type="search" name="q" id="navq" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
+      '<a class="navq" href="#/ara" data-qs aria-haspopup="dialog" aria-keyshortcuts="' + (MAC ? "Meta" : "Control") + '+K">Olay, kurum, konu ara<kbd aria-hidden="true">' + (MAC ? "⌘K" : "Ctrl K") + "</kbd></a>" +
       '<a class="xutil xnav-pill' + (g === "/benim" ? ' on" aria-current="page' : "") + '" href="#/benim">Benim</a>' +
-      '<a class="icobtn navqi" href="#/ara" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>' +
+      '<a class="icobtn navqi" href="#/ara" data-qs aria-haspopup="dialog" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>' +
       '<button class="icobtn" id="theme" aria-label="Açık/koyu tema"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7.5 1.6a5.9 5.9 0 1 0 5.9 5.9 4.6 4.6 0 0 1-5.9-5.9Z"/></svg></button>' +
       '<button class="icobtn burger" id="burger" aria-label="Menü" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h11M2 10.5h11"/></svg></button>' +
     "</div></div>" + '<div class="mobmenu" id="mobmenu">' + mob + "</div></header>";
@@ -3771,8 +3888,9 @@ function introPair(e, n) {
     return [f.a.s, f.b.s].sort(function (x, y) { return ln(x) - ln(y); });
   return e ? defaultPair(e) : null;
 }
-/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one. */
-function vsBlock(e, pair, n) {
+/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one.
+   step: each side gets previous/next buttons (v2cAfter wires them); narrow screens then always stack the sides, so the buttons fit and stay put. */
+function vsBlock(e, pair, n, step) {
   if (n === undefined) n = narrOf(e);
   var a = vsArt(e, n, pair[0]), b = vsArt(e, n, pair[1]); if (!a || !b) return "";
   var f = n && farPair(n), is = function (p) { return p && p.slice().sort().join() === pair.slice().sort().join(); };
@@ -3781,10 +3899,14 @@ function vsBlock(e, pair, n) {
   /* a coded answer describes one headline; it is shown only beside that headline */
   var row = function (x) { return n && n.rows.filter(function (w) { return w.s === x.s && w.hl === x.t; })[0]; }, ra = row(a), rb = row(b);
   var lean = function (s) { var sd = bloc(s); return sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)"; };
-  var head = function (x, marks) {
+  var nav = function (k) {
+    var b = function (d, w, g) { return '<button type="button" data-step="' + d + '" aria-label="' + k + ". kurum: " + w + '" aria-keyshortcuts="' + (d < 0 ? "ArrowLeft" : "ArrowRight") + '">' + g + "</button>"; };
+    return step ? '<span class="xvs-nav">' + b(-1, "önceki", "‹") + b(1, "sonraki", "›") + "</span>" : "";
+  };
+  var head = function (x, marks, k) {
     var l = SRC[x.s] && SRC[x.s].lean, t = markText(x.t, marks);
     return '<div class="xvs-p" style="--lean:' + lean(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
-      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + '</p><p class="xvs-t">' +
+      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + "</p>" + nav(k) + '<p class="xvs-t">' +
       (x.i != null ? '<a href="' + esc(artUrl(x)) + '" target="_blank" rel="noopener">' + t + "</a>" : t) + "</p></div>";
   };
   var rows = !ra && !rb ? "" : v7Dims(n).map(function (d) {
@@ -3798,9 +3920,25 @@ function vsBlock(e, pair, n) {
   return '<div class="xsec-h"><h2>' + (far ? "En uzak iki anlatı" : ends ? "En soldaki ve en sağdaki kurum" : "Seçtiğiniz iki başlık") + "</h2>" +
     (rows && n.status === "agent_coded" ? yzBadge() : "") + "</div>" +
     (far ? '<p class="xvs-n">' + f.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" : "") +
-    '<div class="xvs' + (Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
-    '<div class="xvs-h">' + head(a, cmp.markA) + head(b, cmp.markB) + "</div>" +
+    '<div class="xvs' + (step || Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
+    '<div class="xvs-h">' + head(a, cmp.markA, 1) + head(b, cmp.markB, 2) + "</div>" +
     '<p class="xvs-c"><span>ORTAK OLAN</span> <b>' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</b></p>" + rows + "</div>";
+}
+/* Redraw the panel around the step buttons: their nodes stay, so focus stays on the one in use. */
+function vsSwap(box, html) {
+  var t = document.createElement("div"); t.innerHTML = html;
+  var o = box.querySelector(".xvs"), n = t.querySelector(".xvs");
+  if (!n || !o || !o.querySelector(".xvs-nav")) { box.innerHTML = html; return; }
+  var np = n.querySelectorAll(".xvs-p");
+  o.style.cssText = n.style.cssText;
+  o.querySelectorAll(".xvs-p").forEach(function (p, i) {
+    p.style.cssText = np[i].style.cssText;
+    [".xvs-o", ".xvs-t"].forEach(function (c) { p.querySelector(c).replaceWith(np[i].querySelector(c)); });
+  });
+  while (o.children[1]) o.children[1].remove();
+  while (n.children[1]) o.appendChild(n.children[1]);
+  [].slice.call(box.children).forEach(function (c) { if (c !== o) c.remove(); });
+  while (t.firstChild !== n) box.insertBefore(t.firstChild, o);
 }
 function splitBlock(e) {
   var pair = SPLITPAIR[e.i] || introPair(e);
@@ -3811,7 +3949,7 @@ function splitBlock(e) {
       return '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(srcName(s)) + " · " + SIDE[bloc(s)] + "</option>"; }).join("") + "</select>";
   };
   var flagged = (lsGet("cm2-markflags", []) || []).some(function (f) { return f.e === e.i; });
-  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair) + "</div>" +
+  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair, undefined, opts.length > 2) + '</div><p class="visually-hidden" id="spsay" role="status"></p>' +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
     '<label class="xsmall">1. kurum ' + sel("spA", pair[0]) + '</label><label class="xsmall">2. kurum ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
     '<div class="xsp-leg"><span>Altı çizili kelimeler ötekinin başlığında yok; her başlıkta en çok iki kelime işaretlenir. Başlıklar kısaltılmaz.</span>' +
@@ -3835,9 +3973,7 @@ function sCard(e, size) {
   }
   var meta = '<div class="xmeta">' + tpChips(e, 2) + '<span class="xpl">' + esc(e.pl || "") + "</span>" +
     '<span class="xdt">' + fmtD(e.l) + "</span></div>";
-  return '<div class="xcard' + (size === "lead" ? " lead" : "") + '">' + meta +
-    (size === "lead" ? tl("h2") + "<p>" + esc(e.sum) + "</p>" : tl("h3")) +
-    v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
+  return '<div class="xcard">' + meta + tl("h3") + v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
 }
 
 /* ---------------------------------------------------------------- home */
@@ -4049,10 +4185,10 @@ document.addEventListener("click", function (ev) {
 function fixLink(kind, id, label) {
   return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Hata notu al</button>';
 }
-/* Both dialogs (correction note, headline objection): one at a time; Escape, a click outside and a route change close it; Tab stays
-   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. */
+/* All dialogs (correction note, headline objection, quick search): one at a time; Escape, a click outside and a route change close it; Tab stays
+   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. onClose runs however the dialog closes. */
 var DRAFTS = {}, DLG_CLOSE = null;
-function wireDialog(d, opener, key) {
+function wireDialog(d, opener, key, onClose) {
   var f = d.querySelector("form"), old = DRAFTS[key] || {};
   if (DLG_CLOSE) DLG_CLOSE(true);
   var fields = function () { return [].filter.call(f.elements, function (x) { return x.name && x.type !== "checkbox"; }); }; /* consent is given anew each time */
@@ -4065,6 +4201,7 @@ function wireDialog(d, opener, key) {
     fields().forEach(function (x) { if (x.type !== "radio" || x.checked) v[x.name] = x.value; });
   });
   var onKey = function (ev) {
+    if (ev.isComposing) return;
     if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
     if (ev.key !== "Tab") return;
     var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) {
@@ -4074,7 +4211,7 @@ function wireDialog(d, opener, key) {
     else if (!ev.shiftKey && (out || at === last)) { ev.preventDefault(); first.focus(); }
   };
   function close(leaving) {
-    document.removeEventListener("keydown", onKey); DLG_CLOSE = null;
+    document.removeEventListener("keydown", onKey); DLG_CLOSE = null; if (onClose) onClose();
     d.remove(); if (leaving !== true) opener.focus();
   }
   DLG_CLOSE = close;
@@ -4290,12 +4427,43 @@ function v2cAfter(path, tab, params) {
     var e = EV[params.e];
     var draw = function () {
       var a = $("#spA"), b = $("#spB"), box = $("#spcard"); if (!a || !b || !box) return;
-      SPLITPAIR[e.i] = [a.value, b.value];
-      box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, SPLITPAIR[e.i]);
+      var was = SPLITPAIR[e.i] || introPair(e), pair = SPLITPAIR[e.i] = [a.value, b.value], same = pair[0] === pair[1];
+      vsSwap(box, same ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, pair, undefined, a.options.length > 2));
+      $("#spsay").textContent = same ? "İki farklı kurum seçin." : pair.filter(function (s, i) { return s !== was[i]; }).map(function (s) {
+        return srcName(s) + ", " + SIDE[bloc(s)] + ": " + vsArt(e, narrOf(e), s).t; }).join(". ");
+      var old = $("#spwrap .xshare input"); if (old) { old.remove(); $("#spwrap .xshare [role=status]").textContent = ""; }   /* it holds the previous pair's link */
       setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;
+    /* Step one side to its previous or next outlet: buttons, arrow keys while focus is in that side, or a sideways swipe on it. */
+    var card = $("#spcard"), from = null;
+    var step = function (p, dir) {
+      var s = p.previousElementSibling ? b : a, top = p.getBoundingClientRect().top, onLink = p.querySelector(".xvs-t").contains(document.activeElement);
+      s.value = stepOutlet([].map.call(s.options, function (o) { return o.value; }), s.value, (s === a ? b : a).value, dir);
+      s.dispatchEvent(new Event("change"));
+      p.querySelector(".xvs-t").classList.add("in");
+      if (onLink) (p.querySelector(".xvs-t a") || p.querySelector("button")).focus({ preventScroll: true });
+      /* The title and note above can change height; the buttons stay under the pointer. A gap rather than a scroll when they shrink: the page may be at its top. */
+      var moved = p.getBoundingClientRect().top - top;
+      if (moved < 0) p.closest(".xvs").previousElementSibling.style.paddingBottom = -moved + "px"; else scrollBy({ top: moved, behavior: "instant" });
+    };
+    var side = function (ev) { var p = ev.target.closest(".xvs-p"); return p && p.querySelector(".xvs-nav") ? p : null; };
+    if (card) {
+      card.onclick = function (ev) { var k = ev.target.closest("[data-step]"); if (k) step(side(ev), +k.getAttribute("data-step")); };
+      card.onkeydown = function (ev) {
+        var dir = { ArrowLeft: -1, ArrowRight: 1 }[ev.key], p = side(ev);
+        if (!dir || !p || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || String(getSelection())) return;
+        ev.preventDefault(); step(p, dir);
+      };
+      card.onpointerdown = function (ev) { from = ev.pointerType === "touch" && ev.isPrimary && side(ev) ? { p: side(ev), x: ev.clientX, y: ev.clientY } : null; };
+      card.onpointercancel = function () { from = null; };   /* the browser took the touch to scroll or zoom */
+      card.onpointerup = function (ev) {
+        var f = from, dx = f && ev.clientX - f.x; from = null;
+        if (!f || Math.abs(dx) < 40 || Math.abs(dx) < 2 * Math.abs(ev.clientY - f.y) || String(getSelection())) return;
+        step(f.p, dx < 0 ? 1 : -1);
+      };
+    }
     var mf = $("#markflag");
     if (mf) mf.onclick = function () {
       var l = lsGet("cm2-markflags", []) || [];
@@ -5082,7 +5250,7 @@ addEventListener("scroll", function () {
   clearTimeout(SCROLL_T);
   SCROLL_T = setTimeout(function () { try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} }, 150);
 }, { passive: true });
-/* While the phone menu is open the page behind it must not scroll (smooth scroll paused, document locked). */
+/* While the phone menu or the quick search is open the page behind it must not scroll (smooth scroll paused, document locked). */
 function menuLock(on) {
   document.documentElement.classList.toggle("menu-lock", !!on);
   if (MOTION.lenis) { if (on) MOTION.lenis.stop(); else MOTION.lenis.start(); }
@@ -5104,20 +5272,21 @@ function route() {
     });
   }
   /* a placeholder opened directly (middle-click, new tab, copied link): wait for the URLs, then go to the story */
-  if (path === "/git") {
+  if (path === "/git" && Object.prototype.hasOwnProperty.call(ART, params.a)) {
     var gone = function () {
       document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">Haber bağlantısı açılamadı</h1>' +
         '<p class="lede">Bağlantılar şu anda yüklenemiyor. Sayfayı yenileyip yeniden deneyin ya da <a class="lnk" href="#/">ana sayfaya dönün</a>.</p></section>';
     };
     var known = ART[params.a];
-    if (known && known.u) { location.replace(known.u); return; }
+    if (known.u) { location.replace(known.u); return; }
     window.cmUrls().then(function () { var a = ART[params.a]; if (a && a.u) location.replace(a.u); else gone(); }, gone);
     return;
   }
   var rd = redirectRoute(path, params);
   if (rd) { location.replace("#" + rd); return; }
   var det = DETAIL[path];
-  var sec = secFor(path);
+  /* a name without a slash (#view, #bu-hafta) is an anchor inside a page, not an address: it keeps showing the home page */
+  var sec = secFor(path) || (path === "/git" ? NO_STORY : path.charAt(0) === "/" ? NO_PAGE : SECTIONS[0]);
   var fn = det ? det.fn : sec.fn;
   var tab = det ? null : tabOf(sec, params);
   var home = false;
@@ -5603,6 +5772,10 @@ try {
   }
 } catch (err) {}
 addEventListener("hashchange", route);
+/* "İçeriğe atla" moves focus without touching the address, which would draw the home page over the current one */
+document.addEventListener("click", function (ev) {
+  if (ev.target.closest && ev.target.closest("a.skip")) { ev.preventDefault(); $("#view").focus(); }
+});
 addEventListener("resize", function () { clearTimeout(window._lt); window._lt = setTimeout(layoutPills, 120); });
 route();
 })();

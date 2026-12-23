@@ -6,6 +6,7 @@ build (older dates, a live run) only replaces the data folder.
 from __future__ import annotations
 
 import base64
+import json
 import shutil
 from pathlib import Path
 
@@ -14,6 +15,18 @@ from .config import REPO, SCORER
 SITE = REPO / "site"
 VENDOR = SITE / "vendor"
 V7_ORDER = ["logic", "core", "graph", "viz", "dots", "fog", "press", "motion", "home", "anlati", "anlativ", "olay", "oruntu", "kurum", "parti", "yontem", "ilan", "yenilikler", "aiimza", "lens", "desk"]
+
+
+def pack_sizes(data_dir: Path) -> dict[str, int]:
+    """Bytes a reader downloads: "first" = core + article packs, "l" = lede packs. A kind with a pack missing is left out."""
+    size = {f.stem: f.stat().st_size for f in data_dir.glob("*.bin")}
+    months = [n[2:] for n in size if n.startswith("a-")]
+    out = {}
+    if months and "core" in size:
+        out["first"] = size["core"] + sum(size["a-" + m] for m in months)
+    if months and all("l-" + m in size for m in months):
+        out["l"] = sum(size["l-" + m] for m in months)
+    return out
 
 
 def assemble(data_dir: Path, dest: Path, title: str = "Çapraz Manşet 8.2", fragment: bool = False) -> Path:
@@ -26,6 +39,7 @@ def assemble(data_dir: Path, dest: Path, title: str = "Çapraz Manşet 8.2", fra
     v7 = [SITE / "js" / "v7" / (n + ".js") for n in V7_ORDER]
     app = app.replace("/*@@V7@@*/", "\n".join(f.read_text(encoding="utf-8") for f in v7 if f.exists()))
     code = lambda s: s.replace("</script", "<\\/script")  # keep inline code from closing its tag
+    sizes = pack_sizes(data_dir)  # raw bytes; loader.js adds the base64 third when CM_PACK_SUFFIX is set
     html = "\n".join([
         "<!doctype html>", '<html lang="tr">', "<head>", '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">',
@@ -34,6 +48,7 @@ def assemble(data_dir: Path, dest: Path, title: str = "Çapraz Manşet 8.2", fra
         '<div id="app"></div>', '<div class="tip" id="tip"></div>',
         '<script type="application/json" id="cm-logo">' + (SITE / "logo.json").read_text(encoding="utf-8").strip() + "</script>",
         ('<script>window.CM_PACK_SUFFIX = ".txt";</script>' if fragment else ""),
+        (f"<script>window.CM_SIZES = {json.dumps(sizes)};</script>" if sizes else ""),
         "<script>" + code((SITE / "js" / "loader.js").read_text(encoding="utf-8")) + "</script>",
         '<script type="text/x-cm">' + code((SITE / "js" / "turkish-layer.js").read_text(encoding="utf-8")) + "</script>",
         '<script type="text/x-cm">' + code(app) + "</script>",

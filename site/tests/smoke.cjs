@@ -10,7 +10,7 @@ for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { 
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
 const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel"];
+  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -29,6 +29,85 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
   /* Route checks run in POOL browser contexts at once; each context has its own storage, so they cannot see each other. */
   const POOL = 3, jobs = [];
   for (const route of ROUTES) for (const w of [1280, 390]) for (const theme of ["light", "dark"]) jobs.push([route, w, theme]);
+  /* Event page: step one side of the comparison to another outlet with buttons, arrow keys and a sideways swipe. */
+  const stepper = async (w) => {
+    const tag = `outlet steps ${w}`, touch = w === 390, ctx = await browser.newContext({ viewport: { width: w, height: 844 }, hasTouch: touch, isMobile: touch });
+    const page = await ctx.newPage(), bad = (m) => fails.push(`${tag}: ${m}`);
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await page.goto(`http://127.0.0.1:${port}/index.html#/olay?e=s4374`);
+    await page.waitForFunction(() => document.getElementById("spwrap") && !document.getElementById("app").classList.contains("intro"), null, { timeout: 60000 });
+    await sleep(1500);
+    const read = () => page.evaluate(() => {
+      const v = (i) => document.getElementById(i), up = (s) => s.toLocaleUpperCase("tr"), f = document.activeElement, sh = document.querySelector("#spwrap [data-share]").getAttribute("data-share");
+      return { a: v("spA").value, b: v("spB").value, opts: [...v("spA").options].map((o) => o.value), n: history.length, hash: location.hash, share: sh, say: v("spsay") ? v("spsay").textContent : null,
+        named: ["spA", "spB"].every((id, i) => ((document.querySelectorAll("#spcard .xvs-o")[i] || {}).textContent || "").startsWith(up(v(id).selectedOptions[0].textContent.split(" · ")[0]) + " · ")),
+        nav: document.querySelectorAll("#spcard [data-step]").length, focus: [...document.querySelectorAll("#spcard [data-step]")].indexOf(f), link: [...document.querySelectorAll("#spcard .xvs-t a")].indexOf(f), y: scrollY };
+    });
+    const next = (r, side, d) => { const l = r.opts.filter((s) => s !== (side ? r.a : r.b)); return l[(l.indexOf(side ? r.b : r.a) + d + l.length) % l.length]; };
+    /* act, then compare with what the list order says */
+    const check = async (name, side, d, act) => {
+      const r = await read(); await act(); await sleep(250); const s = await read(), k = side ? "b" : "a", o = side ? "a" : "b", want = d ? next(r, side, d) : r[k];
+      if (s[k] !== want || s[o] !== r[o]) bad(`${name}: ${r.a}/${r.b} became ${s.a}/${s.b}, expected side ${k} = ${want}`);
+      if (!s.named) bad(`${name}: the panel names other outlets than the selects`);
+      if ("#" + s.share !== s.hash) bad(`${name}: address ${s.hash}, share link ${s.share}`);
+      if (d && s.hash.includes("&a=") && !s.hash.endsWith(`&a=${s.a}&b=${s.b}`)) bad(`${name}: address does not hold the pair: ${s.hash}`);
+      if (s.n !== r.n) bad(`${name}: history grew from ${r.n} to ${s.n}`);
+      if (d && (!s.say || s.say === r.say)) bad(`${name}: change not announced`);
+      return s;
+    };
+    if ((await read()).nav !== 4) { bad("no previous/next buttons"); await ctx.close(); return; }
+    const btn = (i) => page.locator("#spcard [data-step]").nth(i), press = (i) => touch ? btn(i).tap() : btn(i).click();
+    for (const i of [1, 0, 3, 2]) {
+      await btn(i).scrollIntoViewIfNeeded(); await sleep(300);
+      const y = (await btn(i).boundingBox()).y;
+      for (let j = 0; j < 3; j++) {
+        const s = await check(`button ${i}`, i >> 1, i % 2 ? 1 : -1, () => press(i));
+        if (s.focus !== i) bad(`button ${i}: focus moved to ${s.focus}`);
+        const y2 = (await btn(i).boundingBox()).y; if (Math.abs(y2 - y) > 1.5) bad(`button ${i}: moved ${y2 - y}px`);
+      }
+    }
+    if (!touch) {
+      await btn(2).focus();
+      for (const [key, d] of [["ArrowRight", 1], ["ArrowLeft", -1]]) await check(`${key} on a button`, 1, d, () => page.keyboard.press(key));
+      const on = await page.evaluate(() => { const l = document.querySelector("#spcard .xvs-t a"); l.focus(); return +!!l.closest(".xvs-p").previousElementSibling; });   /* a coded headline can lack a link */
+      if ((await check("ArrowRight on a headline", on, 1, () => page.keyboard.press("ArrowRight"))).link !== 0) bad("focus left the headline");
+      await check("Shift+ArrowRight", 0, 0, () => page.keyboard.press("Shift+ArrowRight"));
+      await page.locator("#spwrap [data-share]").focus(); await check("ArrowRight outside the panel", 0, 0, () => page.keyboard.press("ArrowRight"));
+      const y = (await read()).y; await btn(0).focus(); await page.keyboard.press("ArrowDown"); await sleep(600);
+      if ((await read()).y <= y) bad("ArrowDown no longer scrolls the page");
+    } else {
+      const cdp = await ctx.newCDPSession(page);
+      const swipe = async (i, dx, dy) => {
+        await page.locator("#spcard .xvs-p").nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await sleep(300);
+        const t = await page.locator("#spcard .xvs-t").nth(i).boundingBox(), x = t.x + t.width / 2, y = t.y + 12;
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        for (let j = 1; j <= 8; j++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + dx * j / 8, y: y + dy * j / 8 }] }); await sleep(16); }
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      };
+      await check("swipe left on side 1", 0, 1, () => swipe(0, -110, 8));
+      await check("swipe right on side 2", 1, -1, () => swipe(1, 110, -8));
+      await check("short swipe", 0, 0, () => swipe(0, -25, 0));
+      await check("diagonal swipe", 0, 0, () => swipe(0, -70, -90));
+      await page.locator("#spcard .xvs-p").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); const y = (await read()).y;
+      await check("vertical swipe", 0, 0, () => swipe(0, 6, -160)); await sleep(400);
+      if ((await read()).y - y < 60) bad("a vertical swipe on the panel does not scroll the page");
+    }
+    /* The data has no event below five outlets: cut one down to three, then two. */
+    for (const n of [3, 2]) {
+      const id = await page.evaluate((k) => {
+        const D = CM.data, lean = new Set(D.S.filter((s) => s.lean != null).map((s) => s.s)), coded = JSON.stringify(D.N);
+        const e = D.E.find((x) => !coded.includes(x.i) && !x.cut && x.s.filter((s) => lean.has(s)).length >= 3); if (!e) return null;
+        e.cut = 1; e.s = e.s.filter((s) => lean.has(s)).slice(0, k); location.hash = "#/olay?e=" + e.i; return e.i;
+      }, n);
+      await until(page, (k) => document.querySelectorAll("#spA option").length === k, n); await sleep(600);
+      const r = await read();
+      if (r.opts.length !== n) { bad(`could not stage an event with ${n} outlets (${id}: ${r.opts.length})`); continue; }
+      if (r.nav !== (n > 2 ? 4 : 0)) bad(`${n} outlets: ${r.nav} step buttons`);
+      if (n > 2) { await check("3 outlets, next", 0, 1, () => press(1)); await check("3 outlets, back", 0, -1, () => press(0)); }
+      else if (!touch) { await page.locator("#spcard .xvs-t a").first().focus(); await check("2 outlets, ArrowRight", 0, 0, () => page.keyboard.press("ArrowRight")); }
+    }
+    await ctx.close();
+  };
   let started = 0;
   const one = async ([route, w, theme]) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 800 } });
@@ -42,6 +121,13 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
     if (w === 1280 && await page.evaluate(() => [...document.querySelectorAll(".pin-spacer")].some((e) => e.offsetHeight > 0.6 * document.documentElement.scrollHeight))) fails.push(`${tag}: a pin spans most of the page`);
+    /* links that leave the site carry "↗" (styles.css); in-site ones do not. textContent never sees it, so headlines compare and copy as before */
+    const marks = await page.evaluate(() => [...document.querySelectorAll("#view a[href]")].filter((a) =>
+      /^(https?:|#\/git\?)/.test(a.getAttribute("href")) !== getComputedStyle(a, "::after").content.includes("↗") || a.textContent.includes("↗") ||
+      /^(https?:|#\/git\?)/.test(a.getAttribute("href")) && /flex|grid/.test(getComputedStyle(a).display))  /* flex would set the mark apart as its own column */
+      .map((a) => a.getAttribute("href").slice(0, 40) + " " + a.textContent.trim().slice(0, 24)));
+    if (marks.length) fails.push(`${tag}: ${marks.length} link(s) with a wrong outbound mark: ${marks.slice(0, 4).join(" | ")}`);
+    if (route === "#/olay?e=s4374" && !(await page.evaluate(() => !!document.querySelector('.xart-t[href^="http"], .xart-t[href^="#/git?"]') && !!document.querySelector('#view a[href^="#/"]:not([href^="#/git?"])')))) fails.push(`${tag}: outbound mark check has no outbound and in-site link to compare`);
     if (w === 390) {
       /* Touch targets: every a/button/[role=link]/summary in #view is >= 44x44, unless inline text in a paragraph (.lnk, .gl always allowed). */
       const small = await settle(() => page.evaluate(() => {
@@ -167,6 +253,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         return /bağlam gerekli|desteklendi|inceleyiciler ayrıştı/.test(yz) ? "status label in .yz" : "ok";
       });
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
+      if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
     }
     if (route.startsWith("#/oruntu?q=")) {
       const bad = await page.evaluate(() => {
@@ -235,6 +322,48 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("Bu veriyle ölçülemiyor") && document.body.textContent.includes("niyet hakkında bir şey söylemez")))) fails.push(`${tag}: method page lacks the Medyanın oyunları lists`);
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("bütün AI bulguları hipotez olarak gösterilir")))) fails.push(`${tag}: method page lacks the 8.2 explanation of how AI findings are shown`);
+    if (route === "#/yok" || route === "#/git?a=yok") {
+      /* R8: its own page inside the shell, with search and a way home, and no nav item marked current */
+      const want = route === "#/yok" ? "Sayfa bulunamadı" : "Haber bulunamadı";
+      const got = await page.evaluate(() => [(document.querySelector("#view h1") || {}).textContent, document.title.split(" · ")[0],
+        !!document.getElementById("nav") && !!document.querySelector("footer"), document.querySelectorAll('[aria-current="page"], .xnav-a.on, .mobmenu .is-active').length,
+        !!document.querySelector('#view a[href="#/"]'), location.hash]);
+      if (got.join("|") !== [want, want, true, 0, true, route].join("|")) fails.push(`${tag}: not-found page (h1, title, shell, current, home link, hash): ${got.join("|")}`);
+      await page.fill("#view input[type=search]", "deprem").catch((e) => console.log(tag, e.message)); await page.press("#view input[type=search]", "Enter").catch((e) => console.log(tag, e.message));
+      await until(page, () => document.querySelector("#sq"));
+      const q = await page.evaluate(() => [location.hash, (document.querySelector("#sq") || {}).value].join("|"));
+      if (q !== "#/ara?q=deprem|deprem") fails.push(`${tag}: search box gave ${q}`);
+    }
+    if (route === "#/yok" && w === 1280 && theme === "light") {
+      /* valid, old and shared addresses and in-page anchor names never reach the not-found page */
+      const open = async (h) => {
+        await page.evaluate((x) => { location.hash = x; }, h); await sleep(700);
+        return page.evaluate(() => (document.querySelector("#view h1, #view h2") || {}).textContent || "");
+      };
+      for (const h of ["", "#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/benim?t=denge", "#/anlati", "#/kurumlar?t=partiler", "#/yontem", "#/oruntu?q=hiz",
+        "#/ara", "#/kurum?s=aa", "#/olay?e=s4374", "#/yonetim", "#/yenilikler", "#/yeni82", "#/?shadow=1", "#/bulgular", "#/yz", "#/yanlilik", "#/harita", "#/karsilastir", "#/ilan",
+        "#olay-s4374", "#olaylar-t-kor", "#kurumlar-t-partiler", "#view", "#bu-hafta"]) {
+        const t = await open(h);
+        if (!t || /bulunamadı/.test(t)) fails.push(`${tag}: "${h}" shows "${t}"`);
+      }
+      for (const h of ["#/yok", "#/olaylar/yok", "#/git", "#/git?a=constructor"]) {
+        const t = await open(h);
+        if (!/bulunamadı/.test(t)) fails.push(`${tag}: "${h}" shows "${t}", want a not-found page`);
+      }
+      /* the skip link moves focus and leaves the page and address alone */
+      const before = await open("#/olaylar");
+      await page.focus(".skip"); await page.keyboard.press("Enter"); await sleep(700);
+      const after = await page.evaluate(() => [location.hash, (document.querySelector("#view h1, #view h2") || {}).textContent, document.activeElement.id].join("|"));
+      if (after !== `#/olaylar|${before}|view`) fails.push(`${tag}: skip link gave ${after}`);
+      /* a known story whose links cannot load keeps the loading message */
+      const dctx = await browser.newContext(), dp = await dctx.newPage();
+      await dp.route(/\/data\/u-[\d-]+\.bin/, (r) => r.abort());
+      const id = await page.evaluate(() => window.DATA.A[0].i);
+      await dp.goto(`http://127.0.0.1:${port}/index.html#/git?a=${encodeURIComponent(id)}`);
+      await until(dp, () => /açılamadı/.test(document.body.textContent), null, 30000);
+      if (!(await dp.evaluate(() => /Haber bağlantısı açılamadı/.test(document.body.textContent)))) fails.push(`${tag}: a failed link load lost its message`);
+      await dctx.close();
+    }
     if (route.startsWith("#/yontem")) {
       const bad = await page.evaluate((r) => {
         const ids = ["veri", "olay", "dil", "anlati", "yz", "yzicerik", "turkiye", "kavramlar", "sinir", "kaynak"];
@@ -726,6 +855,43 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       await page.focus(`#kp-b [data-s="${none}"]`); await page.keyboard.press("Enter"); await sleep(300);
       const o = await page.evaluate(() => ({ open: document.querySelector("#cmpp-b").open, f: document.activeElement === document.querySelector("#cmpp-b summary"), say: document.querySelector("#cmpsay").textContent, y: document.querySelector("#cmpbox").getBoundingClientRect().top + scrollY, h: location.hash }));
       if (o.open || !o.f || !/ ve .+: ./.test(o.say) || o.y > 600 || !o.h.endsWith("&b=" + none)) bad(`after picking B: ${JSON.stringify(o)}`);
+    }
+    /* quick search: opens by key and by click, matches without accents, keyboard only, and never over another dialog or on the admin page */
+    {
+      const qs = () => page.evaluate(() => { const i = document.querySelector("#qs input"), on = document.querySelectorAll("#qs [aria-selected=true]");
+        return { n: document.querySelectorAll("#qs").length, v: i && i.value, foc: !!i && document.activeElement === i, on: on.length, ok: on.length === 1 && i.getAttribute("aria-activedescendant") === on[0].id,
+          href: on.length ? on[0].getAttribute("href") : "", first: ((document.querySelector("#qs-l [role=option]") || {}).textContent || "").trim(), exp: i && i.getAttribute("aria-expanded"),
+          say: (document.querySelector("#qs [role=status]") || {}).textContent, lock: document.documentElement.classList.contains("menu-lock"), h: location.hash }; });
+      const q = (m, o) => bad(`quick search: ${m} ${JSON.stringify(o)}`);
+      await go("#/yontem", ".navq"); await page.evaluate(() => scrollTo(0, 600)); await sleep(500);
+      await page.focus(".xfoot [data-fix]"); const y = await page.evaluate(() => scrollY);
+      await page.keyboard.press("Control+k"); let o = await qs(); if (o.n !== 1 || !o.foc || !o.lock || o.exp !== "false") q("Ctrl+K", o);
+      if (await page.evaluate(() => Math.round(document.getElementById("nav").getBoundingClientRect().top))) q("the header left its place behind the dialog", {});
+      await page.keyboard.type("sozcu"); o = await qs(); if (o.first !== "Sözcü" || o.exp !== "true" || !/^1 kurum, /.test(o.say)) q('"sozcu" does not find Sözcü first', o);
+      await page.keyboard.press("Control+k"); o = await qs(); if (o.n !== 1 || o.v !== "sozcu") q("a second Ctrl+K", o);
+      for (const k of ["Tab", "Shift+Tab"]) for (let i = 0; i < 4; i++) { await page.keyboard.press(k); if (!(await page.evaluate(() => !!document.activeElement.closest("#qs")))) { q(`${k} left the dialog`, {}); break; } }
+      await page.keyboard.press("Escape");
+      const back = await page.evaluate(() => [document.activeElement.matches(".xfoot [data-fix]"), scrollY]); o = await qs(); if (o.n || o.lock || !back[0] || Math.abs(back[1] - y) > 1) q("Escape", [o, back, y]);
+      await page.click(".navq"); o = await qs(); if (o.n !== 1 || o.h !== "#/yontem") q("header box", o);
+      await page.fill("#qs input", "sozcu"); await page.keyboard.press("ArrowUp"); await page.keyboard.press("ArrowDown"); o = await qs(); if (o.on) q("a step past the end should highlight nothing", o);
+      await page.keyboard.press("ArrowDown"); o = await qs(); if (!o.ok || o.href !== "#/kurum?s=sozcu") q("ArrowDown", o);
+      await page.keyboard.press("Enter"); await until(page, () => location.hash === "#/kurum?s=sozcu" && !document.querySelector("#qs")); o = await qs(); if (o.n || o.lock || o.h !== "#/kurum?s=sozcu") q("Enter on a result", o);
+      await page.keyboard.press("Control+k"); await page.fill("#qs input", "deprem"); const n = ((await qs()).say.match(/([\d.]+) olay/) || [])[1];
+      await page.keyboard.press("Enter"); await until(page, () => document.querySelector("#sres h2 .num"), null, 20000);
+      const full = await page.evaluate(() => [location.hash, (document.querySelector("#sres h2 .num") || {}).textContent]);
+      if (full[0] !== "#/ara?q=deprem" || !(+full[1] > 0) || n.replace(/\./g, "") !== full[1]) q("Enter without a highlight, or the two counts differ", [n, full]);
+      await page.keyboard.press("Control+k"); o = await qs(); if (o.v !== "deprem") q("the results page's words are not taken over", o);
+      await page.fill("#qs input", '"><img src=x onerror=alert(1)> zzqx'); o = await qs(); if (o.exp !== "false" || !/yok\.$/.test(o.say) || await page.$("#qs img")) q("no results", o);
+      await page.click("#qs .qs-all"); await until(page, () => /zzqx/.test(location.hash)); if (!/zzqx/.test((await qs()).h)) q("link to the results page", await qs());
+      await go("#/yonetim", "#view"); await page.keyboard.press("Control+k"); if ((await qs()).n) q("opened on the admin page", {});
+      await go("#/", ".xfoot [data-fix]"); await page.focus(".xfoot [data-fix]"); await page.keyboard.press("Enter"); await sleep(100); await page.fill(".xfix [name=what]", "Yazdığım not");
+      await page.keyboard.press("Control+k"); if ((await qs()).n || await page.inputValue(".xfix [name=what]") !== "Yazdığım not") q("opened over another dialog", {});
+      await page.fill(".xfix [name=what]", ""); await page.keyboard.press("Escape");
+      await page.setViewportSize({ width: 390, height: 844 }); await go("#/olaylar", ".navqi"); await page.click(".navqi"); await page.fill("#qs input", "haber");
+      const m = await page.evaluate(() => { const r = document.querySelector(".qs-f").getBoundingClientRect(); return { w: r.width / document.getElementById("qs").clientWidth, end: r.bottom <= innerHeight, side: document.documentElement.scrollWidth > innerWidth,
+        fs: parseFloat(getComputedStyle(document.querySelector("#qs input")).fontSize), small: [...document.querySelectorAll("#qs input, #qs a:not([hidden]), #qs button")].filter((e) => e.getBoundingClientRect().height < 44).length }; });
+      if (m.w < .95 || !m.end || m.side || m.fs < 16 || m.small) q("phone layout", m);
+      await page.keyboard.press("Escape"); await page.setViewportSize({ width: 1280, height: 800 });
     }
     for (const [name, btn, dlg, field] of [["note", ".xfoot [data-fix]", ".xfix", "what"], ["objection", ".cm3-appeal", ".cm3-dlg", "text"]]) {
       if (name === "objection") await page.evaluate(() => { CM3.CONFIG.correctionEndpoint = "https://test.invalid"; window.fetch = async () => ({ json: async () => ({ result: { data: { json: { id: 7 } } } }) }); });
