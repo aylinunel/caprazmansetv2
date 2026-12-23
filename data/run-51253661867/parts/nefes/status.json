@@ -1,0 +1,61 @@
+{
+  "checked_at": "2026-12-23T05:20:15.052600+00:00",
+  "sources": [
+    {
+      "source": "nefes",
+      "name": "Nefes",
+      "url": "https://www.nefes.com.tr/",
+      "checked_at": "2026-12-23T05:14:18.789471+00:00",
+      "status": "partial",
+      "window": [
+        "2026-08-01",
+        "2026-08-31"
+      ],
+      "sitemaps": 0,
+      "candidates": 3,
+      "found": 2,
+      "new": 2,
+      "requests": 8,
+      "skipped_robots": 0,
+      "out_of_window": 0,
+      "unparsed": 1,
+      "section_skipped": 0,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 3,
+      "methods": [
+        "wayback+html"
+      ],
+      "errors": [
+        {
+          "url": "https://www.nefes.com.tr/robots.txt",
+          "error": "ClientResponseError: 403, message='Forbidden', url='https://www.nefes.com.tr/robots.txt'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=nefes.com.tr%2F&matchType=prefix&from=20260801&to=20260801&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=nefes.com.tr/&matchType=prefix&from=20260801&to=20260801&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=nefes.com.tr%2F&matchType=prefix&from=20260803&to=20260803&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=nefes.com.tr/&matchType=prefix&from=20260803&to=20260803&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=nefes.com.tr%2F&matchType=prefix&from=20260804&to=20260804&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=nefes.com.tr/&matchType=prefix&from=20260804&to=20260804&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=nefes.com.tr%2F&matchType=prefix&from=20260805&to=20260805&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=nefes.com.tr/&matchType=prefix&from=20260805&to=20260805&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        },
+        {
+          "url": "https://web.archive.org/web/20260802113308id_/https://www.nefes.com.tr/en-zoru-gidadan-tasarruf-yapmak-137081",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/web/20260802113308id_/https://www.nefes.com.tr/en-zoru-gidadan-tasarruf-yapmak-137081'"
+        }
+      ],
+      "days_empty": 30,
+      "seconds": 356.3
+    }
+  ]
+}
