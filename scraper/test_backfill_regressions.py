@@ -395,6 +395,11 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(skip('https://www.haberler.com/konu_sitemap.xml'))  # stories grouped by topic
         self.assertTrue(skip('https://www.dw.com/tr/auto-topic-sitemap.xml', '/tr/'))
         self.assertTrue(skip('https://www.trthaber.com/sitemaps/pages.xml'))
+        # Ramadan timetables and city index pages: ~1,000 page requests each for Habertürk and NTV (15-20 Dec 2026).
+        self.assertTrue(skip('https://www.haberturk.com/sitemap_imsakiye.xml'))
+        self.assertTrue(skip('https://www.ntv.com.tr/imsakiye-sitemap'))
+        self.assertTrue(skip('https://www.haberturk.com/sitemap_yerelhabercitylist.xml'))
+        self.assertFalse(skip('https://www.haberturk.com/sitemap_recentlocal_news.xml'))
         self.assertTrue(skip('https://www.dw.com/de/news-sitemap.xml', '/tr/'))
         self.assertFalse(skip('https://www.dw.com/tr/news-sitemap.xml', '/tr/'))
         self.assertFalse(skip('https://www.agos.com.tr/sitemap/haberler', '/tr/'))

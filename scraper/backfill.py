@@ -53,7 +53,7 @@ COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sit
 # (?-i:...) keeps the word end case-sensitive, so camelCase names ("tagsSiteMap") still end the word.
 SKIP_MAP = re.compile(r"(?:image|video|galler(?:y|ies)|galeri|foto|tags?(?-i:(?![a-z]))|etiket|categor|kategori|"
                       r"terim|topic|navigation|author|person|pages(?-i:(?![a-z]))|static|schedule|program|eczane|pharmacy|"
-                      r"namaz|hava-durumu|weather|astroloji|burc|sozluk|bilmece|sondeprem|sans-oyun|ruya|"
+                      r"namaz|imsakiye|citylist|hava-durumu|weather|astroloji|burc|sozluk|bilmece|sondeprem|sans-oyun|ruya|"
                       r"webstories|amp-stories)", re.I)
 def skip_map(url: str, root: str = "/") -> bool:
     """A sitemap that never lists this publisher's news: a tag, topic or static map, or one under
@@ -96,6 +96,11 @@ def url_dates(url: str) -> tuple[set[tuple[int, int]], set[Date]]:
         except ValueError:
             pass
     for y, mo in re.findall(r"(?<!\d)(20\d\d)[-/_](0?[1-9]|1[0-2])(?![\d])", s):
+        months.add((int(y), int(mo)))
+    # Monthly archive names: sitemap_post_202612.xml (Habertürk), 12-2026.xml.gz (Onedio).
+    for y, mo in re.findall(r"(?<!\d)(20\d\d)(0[1-9]|1[0-2])(?!\d)", s):
+        months.add((int(y), int(mo)))
+    for mo, y in re.findall(r"(?<!\d)(0?[1-9]|1[0-2])[-_](20\d\d)(?!\d)", s):
         months.add((int(y), int(mo)))
     for name, mo in MONTHS_TR.items():
         for y in re.findall(rf"{name}[-_/]?(20\d\d)|(?<!\d)(20\d\d)[-_/]?{name}", s):
