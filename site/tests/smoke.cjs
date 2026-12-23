@@ -42,6 +42,13 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
     if (w === 1280 && await page.evaluate(() => [...document.querySelectorAll(".pin-spacer")].some((e) => e.offsetHeight > 0.6 * document.documentElement.scrollHeight))) fails.push(`${tag}: a pin spans most of the page`);
+    /* links that leave the site carry "↗" (styles.css); in-site ones do not. textContent never sees it, so headlines compare and copy as before */
+    const marks = await page.evaluate(() => [...document.querySelectorAll("#view a[href]")].filter((a) =>
+      /^(https?:|#\/git\?)/.test(a.getAttribute("href")) !== getComputedStyle(a, "::after").content.includes("↗") || a.textContent.includes("↗") ||
+      /^(https?:|#\/git\?)/.test(a.getAttribute("href")) && /flex|grid/.test(getComputedStyle(a).display))  /* flex would set the mark apart as its own column */
+      .map((a) => a.getAttribute("href").slice(0, 40) + " " + a.textContent.trim().slice(0, 24)));
+    if (marks.length) fails.push(`${tag}: ${marks.length} link(s) with a wrong outbound mark: ${marks.slice(0, 4).join(" | ")}`);
+    if (route === "#/olay?e=s4374" && !(await page.evaluate(() => !!document.querySelector('.xart-t[href^="http"], .xart-t[href^="#/git?"]') && !!document.querySelector('#view a[href^="#/"]:not([href^="#/git?"])')))) fails.push(`${tag}: outbound mark check has no outbound and in-site link to compare`);
     if (w === 390) {
       /* Touch targets: every a/button/[role=link]/summary in #view is >= 44x44, unless inline text in a paragraph (.lnk, .gl always allowed). */
       const small = await settle(() => page.evaluate(() => {

@@ -533,6 +533,12 @@ mark.hl{background:var(--hot-fill);color:inherit;border-bottom:2px solid var(--h
 mark.hl:hover,mark.hl:focus{background:var(--hot);color:var(--paper);outline:none}
 .hlnk{text-decoration:none;color:inherit;border-bottom:1px solid transparent}
 .hlnk:hover{border-bottom-color:var(--line2)}
+/* A link that leaves the site carries a quiet "↗". Article links start as #/git?a= and become https://, so both forms match.
+   The NBSP keeps it on the last word; the second content line gives screen readers words instead of "arrow". */
+@media screen{
+  a:is([href^="http"],[href^="#/git?a="]):not(.xv1)::after{content:"\202f\2197\fe0e";content:"\202f\2197\fe0e" / " (dış bağlantı)";
+    font:400 var(--fs-s) var(--ff-b);color:var(--muted)}
+}
 .devs{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
 .devchip{font-size:var(--fs-s);letter-spacing:.04em;padding:3px 8px;
   cursor:pointer;transition:background .14s,color .14s}
@@ -1910,6 +1916,9 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
   .chip,.xtab,.kp-chip,.devchip,.xfollow,.xfixlink,.v7-cb,.v7-dh,.v7-out,.xpm-s,.xsrc,.xtp,.hlnk,.xart-t,.xcrumb>a,.xtopic-h>a,.v7-view .chip,.subtab{
     display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box}
   .xart-t,.v7-dh{display:flex}
+  /* flex would set the "↗" beside the headline as its own column; a block keeps it after the last word */
+  a.hlnk:is([href^="http"],[href^="#/git?a="]){display:inline-block;align-content:center}
+  a.xart-t:is([href^="http"],[href^="#/git?a="]){display:block;align-content:center}
   .xtp,.xsrc,.xpm-s,.hlnk,.xcrumb>a,.v7-cb{min-width:44px}
   .xcmp-i .eyebrow>a{display:inline-flex;align-items:center;min-height:44px}
   .xfixlink::before{margin-right:4px}
@@ -1918,7 +1927,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
   .v7-outlets a{display:flex;align-items:center}
   .xsp-h a{display:block}
   summary{display:flex;align-items:center;min-height:44px}
-  details p>a:only-child{display:inline-flex;align-items:center;min-height:44px}
+  details p>a:only-child{display:inline-block;align-content:center;min-height:44px}
   .xtopic-h>a{min-width:44px}
   .subrow{scroll-padding:0 16px}
 }
@@ -1928,7 +1937,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .chip:focus-visible,summary:focus-visible,.vz-r:focus-visible,.gl-pop:focus-visible,.gl-pop a:focus-visible,.subtab:focus-visible,.xtab:focus-visible,.v7-cb:focus-visible,.kp-chip:focus-visible{
   outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 4px var(--paper);border-radius:6px}
 .chip:focus-visible,.kp-chip:focus-visible{border-radius:999px}
-@media (max-width:760px){li>a[target=_blank]:first-child{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
+@media (max-width:760px){li>a[target=_blank]:first-child{display:inline-block;align-content:center;min-height:44px;min-width:44px}}
 
 /* final fixes */
 .mobtheme{display:none}
