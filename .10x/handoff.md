@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-23, UX fixes 2)
+Read `.10x/decisions/senior-engineer/ux-fixes-2.md` before changing cards, chips, search or the comparison panel. What is left is in
+`.10x/specs/2026-12-22-ux-remaining-fixes.md`. Still to try on a real phone: swiping, the search keyboard, ⌘K inside claude.ai.
+
 ## Current handoff — SDE → owner (2026-12-19, simbench)
 `python -m validation.simbench --tupc-dir <dir>` scores `cluster.vectors()` on TuPC-2016 (osf.io/wp83a; no licence, never
 commit it). If you change the vectorizer or `cluster_threshold`, `test_simbench` fails until you download TuPC and rerun.

@@ -3,7 +3,9 @@
 Written 2026-12-22, after PRs [#36](https://github.com/aylinunel/caprazmansetv2/pull/36) and
 [#40](https://github.com/aylinunel/caprazmansetv2/pull/40) were merged and published.
 
-Two reviews made 41 recommendations: 28 are done, 6 are partly done and 7 are not started. This file lists what is left.
+Two reviews made 41 recommendations. **Update 2026-12-23:** R8, N6, the size labels of R9, and Hard 2, 3 and 4 are built on
+`claude/upbeat-fermat-nea4bw` (decisions: [ux-fixes-2](../decisions/senior-engineer/ux-fixes-2.md)). The owner keeps the admin links
+in the footer (N5). Left: C4, C5 and Hard 1, N3 with Quick 7, and the loose ends below.
 
 - **Design critique** (Claude): items named Quick, Medium and Hard. It has no separate report file.
 - **UX audit** (audit agent): items named C, R and N, in [the audit report](../reviews/2026-12-22-audit-as-ux-eng.md).
@@ -13,11 +15,9 @@ Neither review was tested with real users.
 
 ## Suggested order
 
-1. **Small fixes together:** R8, N5, N6, and the size labels from R9.
-2. **Owner decisions:** the contact address (C4) and the Turkish concept names (Quick 7, N3) each unblock a small change.
-3. **Staged loading (Hard 1), as its own project.** It helps readers most and carries the most risk. It also settles C5 and
+1. **Owner decisions:** the contact address (C4) and the Turkish concept names (Quick 7, N3) each unblock a small change.
+2. **Staged loading (Hard 1), as its own project.** It helps readers most and carries the most risk. It also settles C5 and
    the rest of R9.
-4. **Hard 2, 3 and 4** as separate projects, in any order.
 
 ## Decisions for the owner
 
@@ -31,32 +31,17 @@ Neither review was tested with real users.
 ## Small fixes
 
 ### R8. "Not found" page (also Medium 6)
-- **Problem:** an unknown address such as `#/yok` silently opens the home page, so a broken link looks as if it worked. A
-  missing article (`#/git?a=yok`) blames loading and suggests a refresh that cannot help.
-- **Fix:** show "Sayfa bulunamadı" with a search box and a link home. Give a missing article its own message.
-- **Where:** `route()` and `secFor()` in `site/js/app.js`; the missing-article text is in the `/git` branch of `route()`.
-- **Watch for:** old addresses that `redirectRoute()` still handles, and plain share names such as `#olay-s4374`.
-- **Done when:** an unknown address and an unknown article each show the right message, and old and shared links still open.
+**Done 2026-12-23.** `missingSec()` in `site/js/app.js`; smoke opens about 30 valid, old and shared addresses.
 
 ### N5. Admin links in the public footer
-- **Problem:** readers see "Yönetim →" and "Deneme görünümü", though the admin page says it is for editors.
-- **Fix:** remove both from the footer. The owner can still open `#/yonetim` directly.
-- **Where:** `footer2()` in `site/js/app.js`; `previewLink` and the "Deneme görünümü" text in `site/js/turkish-layer.js`.
-- **Watch for:** this hides the links; it does not protect the page.
+**Not wanted for now** (owner, 2026-12-23): both links stay.
 
 ### N6. Mark links that leave the site
-- **Problem:** on one page some headlines stay on the site and others open the news outlet, with no visible difference.
-- **Fix:** add a small "↗" to outbound headlines, with text for screen readers.
-- **Where:** links with `target="_blank"` in `site/js/app.js` and `site/js/v7/`. Prefer one CSS rule to editing every link.
-- **Watch for:** a few `target="_blank"` links open pages on this site (`site/js/v7/desk.js`), and the headline comparison
-  should not count "↗" as a word.
+**Done 2026-12-23.** One CSS rule beside `.hlnk` in `site/styles.css`; smoke checks the mark on every route.
 
 ### R9. Show the download size
-- **Problem:** readers on mobile data cannot see the cost. File sizes: about 48 MB before the first screen, 37 MB of links in
-  the background, and 56 MB more after "Spotları göster".
-- **Fix:** show the site name and size while loading, and put the size on the "Spotları göster" button.
-- **Where:** `boot()` in `site/js/loader.js`; the `data-ledes5` button in `site/js/app.js`.
-- **Watch for:** these are file sizes. Measure what the browser really transfers before printing a number.
+**Sizes done 2026-12-23:** `pack_sizes()` in `site.py` writes them at build time; the loading screen and "Spotları göster" show
+them. They are file sizes (on Final CM a third larger, as base64). The rest is Hard 1.
 
 ### N3 and Quick 7. Consistent AI wording
 - **Problem:** cards say "AI hipotezi" while filters and the Örüntüler page say "YZ". Eight concept names are in English.
@@ -83,20 +68,15 @@ Neither review was tested with real users.
   counts match the current version.
 
 ### Hard 2. Comparison mode
-- **Done already:** the chosen outlet pair is kept in the address and can be shared.
-- **Left:** move between outlets on an event by swiping or with the arrow keys.
-- **Where:** `v2cAfter()` in `site/js/app.js`, `site/js/v7/olay.js`.
-- **Watch for:** arrow keys must not take over from the select boxes or page scrolling.
+**Done 2026-12-23:** buttons, arrow keys and swipe per side (`stepOutlet()`, `v2cAfter()`). Not tried on a real phone.
 
 ### Hard 3. Quick search (⌘K)
-- **Fix:** one box for events, outlets and topics, with results while typing.
-- **Where:** reuse the matching behind `pgSearch()` in `site/js/app.js`, which already ignores Turkish accents and word order,
-  and the dialog behaviour in `wireDialog()`.
+**Done 2026-12-23:** `openQuick()` and `searchHits()` in `site/js/app.js`. Headlines stay on `#/ara`, which now lists the best
+and newest events first. Not tried inside the claude.ai frame or on a real phone.
 
 ### Hard 4. One set of components
-- **Problem:** older and newer pages style cards, chips and headings differently.
-- **Fix:** list the variants, choose one of each, and move pages over one at a time.
-- **Where:** `site/styles.css`. The shared text sizes (`--fs-*`) are already in place.
+**Done 2026-12-23:** shape tokens (`--r`, `--r-s`, `--pill`, `--card`, `--tag`, `--ctl`) and one shared rule per role;
+`tests_repo/test_shapes.py` keeps new corner sizes out. Taste questions for the owner are in the decisions file.
 
 ## Loose ends found while fixing
 
@@ -108,6 +88,9 @@ Neither review was tested with real users.
   use a looser rule that can join "3 yaralı" with "4 yaralı".
 - **Two event totals on Olaylar:** the introduction says 19.290 and the list 19.202, because the list leaves out official
   notices. Add a short explanation.
+- **Small links on phones:** the outlet links on `#/konu` are 22px tall at 390px.
+- **Liste/Harita on Kurumlar** does not show which view is active.
+- **Benim on phones:** the "nothing followed yet" note touches the first card, and "Sol %19" is cut in narrow bars.
 - **Outdated test:** the `#/anlati` check in `site/tests/smoke.cjs` expects a header without the AI coding note. It fails only
   when that route is run by name.
 
