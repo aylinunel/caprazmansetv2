@@ -73,6 +73,9 @@ class ParsingTests(unittest.TestCase):
         self.assertIn('instacp', {s['slug'] for s in sources})
         self.assertIn('tele1', {s['slug'] for s in sources})
         self.assertIn('https://feeds.bbci.co.uk/turkce/rss.xml', by_slug['bbcturkce']['feeds'])
+        # AA shares its host with ~20 foreign-language editions; only the Turkish one is counted.
+        self.assertEqual(by_slug['aa']['url'], 'https://www.aa.com.tr/tr')
+        self.assertEqual(by_slug['nowhaber']['story_path'], '/one-cikan-haber/')
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
@@ -89,6 +92,13 @@ class ClosedOutletTests(unittest.TestCase):
             path = Path(d) / "s.json"
             path.write_text(json.dumps([dict(SOURCE, closed="October")]))
             with self.assertRaisesRegex(ValueError, "closed must be a YYYY-MM-DD date"):
+                news.load_sources(path)
+
+    def test_story_path_must_be_a_regular_expression(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.json"
+            path.write_text(json.dumps([dict(SOURCE, story_path="(")]))
+            with self.assertRaisesRegex(ValueError, "story_path must be a regular expression"):
                 news.load_sources(path)
 
     def test_registry_marks_halk_tv_closed(self):
@@ -122,6 +132,35 @@ class PollingTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual((result['status'], result['found'], result['new']), ('partial', 1, 1))
             self.assertTrue(collector.seen('test', 'https://example.com/story'))
             collector.db.close()
+
+    async def collect_with_answers(self, answer):
+        """Collect SOURCE when every fetch gets answer(url): an HTTP status to raise, or None for an empty feed."""
+        async def fetch(session, url, cache=True):
+            code = answer(url)
+            if code:
+                raise news.aiohttp.ClientResponseError(SimpleNamespace(real_url=url), (), status=code)
+            return b'<rss><channel></channel></rss>', url
+        with tempfile.TemporaryDirectory() as directory:
+            args = SimpleNamespace(db=Path(directory)/'db.sqlite3', concurrency=2,
+                                   site_timeout=5, limit=2, full_text=False)
+            collector = news.Collector(args)
+            with patch.object(collector, 'fetch', side_effect=fetch), patch('news.ROBOTS_REFUSED_WAITS', ()):
+                result = await collector.collect(None, dict(SOURCE, feeds=['https://example.com/rss']))
+            collector.db.close()
+        return result['status']
+
+    async def test_publisher_refusing_robots_or_every_page_is_refused(self):
+        # Same label as the backfill: a block by the publisher, not unfinished work.
+        self.assertEqual(await self.collect_with_answers(lambda url: 403), news.REFUSED)
+        no_robots_all_pages_403 = lambda url: 404 if url.endswith('/robots.txt') else 403  # noqa: E731
+        self.assertEqual(await self.collect_with_answers(no_robots_all_pages_403), news.REFUSED)
+        self.assertNotIn(news.REFUSED, news.UNFINISHED)
+
+    async def test_some_pages_answering_is_no_articles_not_refused(self):
+        some_pages_403 = lambda url: 404 if url.endswith(('/robots.txt', '/rss')) else 403  # noqa: E731
+        self.assertEqual(await self.collect_with_answers(some_pages_403), news.NO_ARTICLES)
+        self.assertEqual(await self.collect_with_answers(lambda url: 404 if url.endswith('/robots.txt') else None),
+                         news.NO_ARTICLES)
 
     async def test_conditional_polling_restart_and_source_failure_isolation(self):
         calls = []
