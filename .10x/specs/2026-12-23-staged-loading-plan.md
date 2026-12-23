@@ -1,7 +1,7 @@
 # Staged loading (Hard 1, C5, rest of R9)
 
-Status: **proposed, waiting for the owner** · 2026-12-23 · Slug: `staged-loading` · Decision record: `docs/adr/0005-staged-loading.md`
-Nothing is built. Sizes are measured on the 23 December data (820,411 headlines, 20,903 events) unless marked *estimate*.
+Status: **release 1 approved and built (2026-12-23), not published; release 2 waits for the owner** · 2026-12-23 · Slug: `staged-loading` · Decision record: `docs/adr/0005-staged-loading.md`
+What was built, and where it differs from this plan: `.10x/decisions/senior-engineer/staged-loading.md`. Sizes are measured on the 23 December data (820,411 headlines, 20,903 events) unless marked *estimate*.
 "Raw" is the gzip pack; Final CM serves it as base64, one third larger, before any compression by the host.
 
 ## 1. Why (CTO, Product Manager)

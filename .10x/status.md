@@ -1,10 +1,14 @@
 # Status
 
 ## staged-loading (2026-12-23)
-Phase: **Planned, not approved; no code** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
+Phase: **Release 1 built on `claude/upbeat-fermat-nea4bw`; not merged, not published** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
 - [x] Plan by CTO, PM, Architect, Staff, DBA, EM, Senior, QA, Security, DevOps and SRE roles, in one file
-- [ ] Owner: approve, and decide how searching all headlines works (plan §9)
+- [x] Owner approved release 1 and the button for searching all headlines (2026-12-23)
 - [x] Task 0: throwaway test; home page 1.35 MB instead of 39.4, first screen 1.9 s instead of 25.4 at 4× slowdown
+- [x] Tasks 1–8. Final CM build, one run, local files: home page 1.0 MB instead of 52.5, 4.3 s instead of 23.6 at 4× slowdown;
+  40 of 41 addresses show the same text and links as the live build, and the 41st is search with its new button
+- [ ] Open a pull request, merge, let one daily run pass, publish to Final CM; then try it on a real phone
+- [ ] Release 2 (tasks 9–11): not approved
 
 ## ux-fixes (2026-12-22)
 Phase: **Done and published (PRs 36, 40 and 60); the remaining fixes are in `.10x/specs/2026-12-22-ux-remaining-fixes.md`**

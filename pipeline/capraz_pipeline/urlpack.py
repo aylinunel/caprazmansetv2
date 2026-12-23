@@ -1,5 +1,5 @@
 """Article URLs leave the startup packs: a-YYYY-MM.bin keeps what the first screen needs, u-YYYY-MM.bin holds the
-URLs and is fetched after the page is up (loader.js window.cmUrls). The only startup logic that read a URL, the
+URLs and is fetched after the page is up (site/js/stage.js stagePrefetch). The only startup logic that read a URL, the
 notice rule (turkish-layer.js ruleHits), gets its answer precomputed per article in column "nu":
 bit 1 = NOTICE_URL[0] (PARAMS.noticeRules.url), bit 2 = NOTICE_URL[1] (PARAMS.noticeRulesV1.url).
 

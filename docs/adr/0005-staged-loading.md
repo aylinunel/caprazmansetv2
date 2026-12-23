@@ -1,6 +1,6 @@
 # ADR-0005: Load the site's data in stages
 
-**Status:** Proposed
+**Status:** Accepted (owner, 2026-12-23: release 1, with the button for searching all headlines)
 **Date:** 2026-12-23
 **Plan:** `.10x/specs/2026-12-23-staged-loading-plan.md`
 
@@ -10,11 +10,13 @@ base64 on Final CM. ADR-0002 said to revisit this "once the corpus passes roughl
 headlines belong to an event. One missing month blocks the site. A partial total must never be shown as final.
 
 ## Decision
-- The build derives staged files from the existing packs: `start.bin` (totals and the last 7 days), `index.bin` (light event rows),
-  `w-YYYY-Www.bin` (one week of events with their headlines) and `r-YYYY-MM.bin` (headlines in no event).
-- Totals that need every headline are computed at build time by the site's own JavaScript, run in Node.
-- Every file carries the build id; the page refuses a file from another build.
-- `D.A` throws until every headline is loaded.
+- `site.assemble()` splits the build's packs (`pipeline/capraz_pipeline/stage.cjs`): `start.bin` (small analyses, totals, the events the
+  home page shows), `index.bin` (a light row per event, official notices, the remaining totals), `w-YYYY-Www.bin` (one week of events
+  with their headlines) and `r-YYYY-MM.bin` (headlines in no event). URLs (`wu-`, `ru-`) and spots (`wl-`, `rl-`) follow the same split.
+- Totals that need every headline are computed at build time by the site's own JavaScript, run in Node (`site/js/stage.js`, `stageBuild`).
+- `start.bin` lists every file with a stamp of its content; the page refuses a file whose stamp differs and offers a reload.
+- Reading something that has not arrived throws a `StageMiss` that names its files. `route()` loads them and draws again, so a page
+  that forgets to say what it needs costs a second draw, never a wrong number.
 - `core.bin` and `a-*.bin` stay as build outputs for BiasGuard, the labs and the checks, but are no longer sent to readers.
 
 ## Alternatives considered
@@ -26,6 +28,7 @@ headlines belong to an event. One missing month blocks the site. A partial total
 
 ## Consequences
 - **Easier:** the home page stops growing with the archive; one missing file affects only its own pages.
-- **Harder:** pages must state what they need and wait for it; there are more files to publish, in a fixed order.
+- **Harder:** a new scan over every headline needs `wholeTotal()` and a line in `stageBuild()`; there are more files to publish, in a fixed
+  order; assembling the page needs Node.
 - **Changes for readers:** searching every headline needs an extra download (owner decision, plan §9).
 - **Next:** `/api/v1` files can replace the staged files one by one. Event addresses stay as they are until that work decides otherwise.
