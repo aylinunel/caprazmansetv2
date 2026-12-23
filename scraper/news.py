@@ -169,6 +169,11 @@ def load_sources(path: Path) -> list[dict]:
             if not isinstance(urls, list) or not all(isinstance(url, str) for url in urls):
                 raise ValueError(f"{label} must be an array of URL strings")
             source[key] = list(dict.fromkeys(canonical(url) for url in urls))
+        if "story_path" in source:  # a regular expression a story's URL path matches
+            try:
+                re.compile(source["story_path"])
+            except (TypeError, re.error):
+                raise ValueError(f"story_path must be a regular expression: {source['slug']}") from None
         if "closed" in source:  # the outlet shut down: its last day of publishing (YYYY-MM-DD)
             try:
                 datetime.fromisoformat(source["closed"])

@@ -73,6 +73,9 @@ class ParsingTests(unittest.TestCase):
         self.assertIn('instacp', {s['slug'] for s in sources})
         self.assertIn('tele1', {s['slug'] for s in sources})
         self.assertIn('https://feeds.bbci.co.uk/turkce/rss.xml', by_slug['bbcturkce']['feeds'])
+        # AA shares its host with ~20 foreign-language editions; only the Turkish one is counted.
+        self.assertEqual(by_slug['aa']['url'], 'https://www.aa.com.tr/tr')
+        self.assertEqual(by_slug['nowhaber']['story_path'], '/one-cikan-haber/')
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
@@ -89,6 +92,13 @@ class ClosedOutletTests(unittest.TestCase):
             path = Path(d) / "s.json"
             path.write_text(json.dumps([dict(SOURCE, closed="October")]))
             with self.assertRaisesRegex(ValueError, "closed must be a YYYY-MM-DD date"):
+                news.load_sources(path)
+
+    def test_story_path_must_be_a_regular_expression(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "s.json"
+            path.write_text(json.dumps([dict(SOURCE, story_path="(")]))
+            with self.assertRaisesRegex(ValueError, "story_path must be a regular expression"):
                 news.load_sources(path)
 
     def test_registry_marks_halk_tv_closed(self):
