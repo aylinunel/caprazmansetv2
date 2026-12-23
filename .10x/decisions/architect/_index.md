@@ -4,6 +4,7 @@
 | Slug | Description | Status |
 |---|---|---|
 | [scalable-architecture](scalable-architecture.md) | Static data contract (`/api/v1`), incremental daily pipeline, durable run state, reader budgets | Approved (council + owner) |
+| [staged-loading](../../specs/2026-12-23-staged-loading-plan.md) | Staged data files, the first step towards the contract (ADR 0005) | Proposed |
 
 ## Cross-cutting principles
 - Readers never download the archive: the pipeline computes, `publish/` writes the contract, the site renders.
