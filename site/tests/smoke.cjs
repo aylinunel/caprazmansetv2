@@ -776,6 +776,43 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const o = await page.evaluate(() => ({ open: document.querySelector("#cmpp-b").open, f: document.activeElement === document.querySelector("#cmpp-b summary"), say: document.querySelector("#cmpsay").textContent, y: document.querySelector("#cmpbox").getBoundingClientRect().top + scrollY, h: location.hash }));
       if (o.open || !o.f || !/ ve .+: ./.test(o.say) || o.y > 600 || !o.h.endsWith("&b=" + none)) bad(`after picking B: ${JSON.stringify(o)}`);
     }
+    /* quick search: opens by key and by click, matches without accents, keyboard only, and never over another dialog or on the admin page */
+    {
+      const qs = () => page.evaluate(() => { const i = document.querySelector("#qs input"), on = document.querySelectorAll("#qs [aria-selected=true]");
+        return { n: document.querySelectorAll("#qs").length, v: i && i.value, foc: !!i && document.activeElement === i, on: on.length, ok: on.length === 1 && i.getAttribute("aria-activedescendant") === on[0].id,
+          href: on.length ? on[0].getAttribute("href") : "", first: ((document.querySelector("#qs-l [role=option]") || {}).textContent || "").trim(), exp: i && i.getAttribute("aria-expanded"),
+          say: (document.querySelector("#qs [role=status]") || {}).textContent, lock: document.documentElement.classList.contains("menu-lock"), h: location.hash }; });
+      const q = (m, o) => bad(`quick search: ${m} ${JSON.stringify(o)}`);
+      await go("#/yontem", ".navq"); await page.evaluate(() => scrollTo(0, 600)); await sleep(500);
+      await page.focus(".xfoot [data-fix]"); const y = await page.evaluate(() => scrollY);
+      await page.keyboard.press("Control+k"); let o = await qs(); if (o.n !== 1 || !o.foc || !o.lock || o.exp !== "false") q("Ctrl+K", o);
+      if (await page.evaluate(() => Math.round(document.getElementById("nav").getBoundingClientRect().top))) q("the header left its place behind the dialog", {});
+      await page.keyboard.type("sozcu"); o = await qs(); if (o.first !== "Sözcü" || o.exp !== "true" || !/^1 kurum, /.test(o.say)) q('"sozcu" does not find Sözcü first', o);
+      await page.keyboard.press("Control+k"); o = await qs(); if (o.n !== 1 || o.v !== "sozcu") q("a second Ctrl+K", o);
+      for (const k of ["Tab", "Shift+Tab"]) for (let i = 0; i < 4; i++) { await page.keyboard.press(k); if (!(await page.evaluate(() => !!document.activeElement.closest("#qs")))) { q(`${k} left the dialog`, {}); break; } }
+      await page.keyboard.press("Escape");
+      const back = await page.evaluate(() => [document.activeElement.matches(".xfoot [data-fix]"), scrollY]); o = await qs(); if (o.n || o.lock || !back[0] || Math.abs(back[1] - y) > 1) q("Escape", [o, back, y]);
+      await page.click(".navq"); o = await qs(); if (o.n !== 1 || o.h !== "#/yontem") q("header box", o);
+      await page.fill("#qs input", "sozcu"); await page.keyboard.press("ArrowUp"); await page.keyboard.press("ArrowDown"); o = await qs(); if (o.on) q("a step past the end should highlight nothing", o);
+      await page.keyboard.press("ArrowDown"); o = await qs(); if (!o.ok || o.href !== "#/kurum?s=sozcu") q("ArrowDown", o);
+      await page.keyboard.press("Enter"); await until(page, () => location.hash === "#/kurum?s=sozcu" && !document.querySelector("#qs")); o = await qs(); if (o.n || o.lock || o.h !== "#/kurum?s=sozcu") q("Enter on a result", o);
+      await page.keyboard.press("Control+k"); await page.fill("#qs input", "deprem"); const n = ((await qs()).say.match(/([\d.]+) olay/) || [])[1];
+      await page.keyboard.press("Enter"); await until(page, () => document.querySelector("#sres h2 .num"), null, 20000);
+      const full = await page.evaluate(() => [location.hash, (document.querySelector("#sres h2 .num") || {}).textContent]);
+      if (full[0] !== "#/ara?q=deprem" || !(+full[1] > 0) || n.replace(/\./g, "") !== full[1]) q("Enter without a highlight, or the two counts differ", [n, full]);
+      await page.keyboard.press("Control+k"); o = await qs(); if (o.v !== "deprem") q("the results page's words are not taken over", o);
+      await page.fill("#qs input", '"><img src=x onerror=alert(1)> zzqx'); o = await qs(); if (o.exp !== "false" || !/yok\.$/.test(o.say) || await page.$("#qs img")) q("no results", o);
+      await page.click("#qs .qs-all"); await until(page, () => /zzqx/.test(location.hash)); if (!/zzqx/.test((await qs()).h)) q("link to the results page", await qs());
+      await go("#/yonetim", "#view"); await page.keyboard.press("Control+k"); if ((await qs()).n) q("opened on the admin page", {});
+      await go("#/", ".xfoot [data-fix]"); await page.focus(".xfoot [data-fix]"); await page.keyboard.press("Enter"); await sleep(100); await page.fill(".xfix [name=what]", "Yazdığım not");
+      await page.keyboard.press("Control+k"); if ((await qs()).n || await page.inputValue(".xfix [name=what]") !== "Yazdığım not") q("opened over another dialog", {});
+      await page.fill(".xfix [name=what]", ""); await page.keyboard.press("Escape");
+      await page.setViewportSize({ width: 390, height: 844 }); await go("#/olaylar", ".navqi"); await page.click(".navqi"); await page.fill("#qs input", "haber");
+      const m = await page.evaluate(() => { const r = document.querySelector(".qs-f").getBoundingClientRect(); return { w: r.width / document.getElementById("qs").clientWidth, end: r.bottom <= innerHeight, side: document.documentElement.scrollWidth > innerWidth,
+        fs: parseFloat(getComputedStyle(document.querySelector("#qs input")).fontSize), small: [...document.querySelectorAll("#qs input, #qs a:not([hidden]), #qs button")].filter((e) => e.getBoundingClientRect().height < 44).length }; });
+      if (m.w < .95 || !m.end || m.side || m.fs < 16 || m.small) q("phone layout", m);
+      await page.keyboard.press("Escape"); await page.setViewportSize({ width: 1280, height: 800 });
+    }
     for (const [name, btn, dlg, field] of [["note", ".xfoot [data-fix]", ".xfix", "what"], ["objection", ".cm3-appeal", ".cm3-dlg", "text"]]) {
       if (name === "objection") await page.evaluate(() => { CM3.CONFIG.correctionEndpoint = "https://test.invalid"; window.fetch = async () => ({ json: async () => ({ result: { data: { json: { id: 7 } } } }) }); });
       await go("#/", "#view"); await go("#/olay?e=s4374", btn);

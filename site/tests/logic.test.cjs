@@ -12,6 +12,15 @@ test("matchWords ignores accents, case and word order", () => {
   for (const q of ["erdogan", "Erdoğan", "karatepe suikast", "ISTANBUL", "istanbul", " fetö  ceza "]) assert.ok(L.matchWords(q)(t), q);
   assert.ok(!L.matchWords("karatepe ankara")(t));
 });
+test("searchRank and rankBy: word starts, then the name, then the rest; given order kept inside a step", () => {
+  const rows = [["Bakanlık", "İstanbul'da yangın"], ["Pazaristanbul", ""], ["İstanbul’da deprem", ""], ["Ankara", ""], ["Büyük İSTANBUL", ""]];
+  const order = (q) => { const r = L.searchRank(q); return L.rankBy(rows, (x) => r(L.trFold(x[0]), L.trFold(x[1]))).map((x) => x[0]); };
+  assert.deepEqual(order("istanbul"), ["İstanbul’da deprem", "Büyük İSTANBUL", "Pazaristanbul", "Bakanlık"]);
+  assert.deepEqual(order("deprem ISTANBUL"), ["İstanbul’da deprem"]);
+  assert.deepEqual(order("yangın bakan"), ["Bakanlık"]); /* one word in the name, one in the rest */
+  assert.deepEqual(order("(yok"), []);
+  assert.equal(L.searchRank("c++ (a")(L.trFold("C++ (a"), ""), 0); /* typed punctuation is text, not a pattern */
+});
 test("dietLean says nothing below ten left and right headlines", () => {
   assert.deepEqual([[1, 0], [9, 0], [10, 0], [6, 4], [5, 5], [4, 7]].map((x) => L.dietLean(...x)), ["few", "few", "left", "even", "even", "right"]);
 });
