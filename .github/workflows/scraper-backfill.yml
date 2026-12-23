@@ -211,6 +211,10 @@ jobs:
           fi
           # 0 = done, 3 = some publishers partial, 2 = nothing found in this group (only this job's
           # publishers, not the whole run); anything else is a crash or bad input.
+          if [ "$code" = 2 ]; then
+            echo "::warning::Group $GROUP found no stories (exit code 2)"
+            echo "**Group $GROUP found no stories** (exit code 2)." >> "$GITHUB_STEP_SUMMARY"
+          fi
           [ "$code" = 0 ] || [ "$code" = 3 ] || [ "$code" = 2 ]
       - name: Commit compact export to backfill-data
         if: always() && inputs.to_branch && env.id != ''
