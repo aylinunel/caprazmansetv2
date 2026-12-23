@@ -836,12 +836,12 @@ function pgSources(q) {
       '<p class="lede">Reuters Institute Digital News Report anket verisi. İki ayrı sayı ' +
       "var ve karıştırılmamaları önemli.</p>";
     h += '<div class="grid g2">' +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Kullananlar arasında güven</h3>' +
+      '<div class="card"><h3>Kullananlar arasında güven</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Bir kurumu <b>takip edenlerin</b> ona verdiği güven puanı (0–10). Neredeyse her " +
       "kurumda yüksektir — insanlar güvenmedikleri yayını zaten okumaz. Bu yüzden tek " +
       "başına kalite göstergesi değildir.</p></div>" +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Genel güven ile farkı</h3>' +
+      '<div class="card"><h3>Genel güven ile farkı</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Aynı kuruma <b>herkesin</b> verdiği puanla arasındaki fark. Fark büyüdükçe kurum " +
       "kutuplaştırıcıdır: kendi okuru güvenir, dışarısı güvenmez. Kutuplaşmayı gösteren " +
@@ -3847,9 +3847,7 @@ function sCard(e, size) {
   }
   var meta = '<div class="xmeta">' + tpChips(e, 2) + '<span class="xpl">' + esc(e.pl || "") + "</span>" +
     '<span class="xdt">' + fmtD(e.l) + "</span></div>";
-  return '<div class="xcard' + (size === "lead" ? " lead" : "") + '">' + meta +
-    (size === "lead" ? tl("h2") + "<p>" + esc(e.sum) + "</p>" : tl("h3")) +
-    v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
+  return '<div class="xcard">' + meta + tl("h3") + v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
 }
 
 /* ---------------------------------------------------------------- home */
