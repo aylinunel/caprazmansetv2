@@ -130,6 +130,8 @@ def date(value: str | None) -> str | None:
             dt = parsedate_to_datetime(value)
         except (ValueError, TypeError, OverflowError, IndexError):
             return turkish_date(value)
+    if not 1900 < dt.year < 2100:  # a CMS's "no date" (0001-01-01, 9999-12-31); zone changes there overflow
+        return None
     # Keep publisher timestamps without a zone as naive: do not invent UTC.
     return dt.astimezone(timezone.utc).isoformat() if dt.tzinfo else dt.isoformat()
 

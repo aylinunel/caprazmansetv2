@@ -201,7 +201,8 @@ items: those publishers can be covered from the day collection starts, not backf
   `per_job` `1`, `to_branch` on, `all_sections` on.
 - **Recent stories:** `.github/workflows/scraper-collect-recent.yml` collects the last two days from every
   publisher every six hours (after downtime it starts from the last committed run's window, at most seven days back) (with `--dated-only`: sitemap entries without a publication or edit date are skipped, since a new story carries one) and commits the stories new in each run to `backfill-data/data/recent/`. Scheduled runs start once
-  the workflow is on the default branch.
+  the workflow is on the default branch. A publisher that gave stories in the past week, then none for 48 hours, is
+  reported once in an open issue, *Publishers went silent* (`silent_publishers.py`); publishers that never gave any, such as known `refused` blocks, are not; one that starts refusing is.
 
 Publishers that refuse `robots.txt` (HTTP 403 in the audit) are never contacted beyond that request. With
 `--wayback` their stories are read from Internet Archive copies instead; without it, the access request pack is

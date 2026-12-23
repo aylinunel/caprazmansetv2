@@ -484,6 +484,14 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual([r['title'] for r in rows], ['First'])
         self.assertNotIn('/terimler_sitemap.xml', hits)
 
+    async def test_placeholder_date_costs_one_story_not_the_publisher(self):
+        maps = {'/sitemap.xml': urls(('/bad', '2026-09-02'), ('/first', '2026-09-02'), ('/second', '9999-12-31T23:59:59Z')),
+                '/bad': page('Bad', '0001-01-01T00:00:00+03:00'), '/first': page('First', '2026-09-02'),
+                '/second': page('Second', '2026-09-03')}
+        _, rows, status, _ = await self.run_maps(maps)
+        self.assertEqual(sorted(r['title'] for r in rows), ['First', 'Second'])
+        self.assertEqual(status['status'], 'ok')
+
     async def test_outlet_skip_sitemaps_drops_advertised_and_child_maps(self):
         robots = f'Sitemap: {BASE}/konu_sitemap.xml\nSitemap: {BASE}/sitemap.xml\n'.encode()
         maps = {'/konu_sitemap.xml': urls(('/savas', '2026-09-02')), '/sitemap.xml': index('/konu_sitemap2.xml', '/news.xml'),

@@ -101,6 +101,18 @@ class CiTest(unittest.TestCase):
             self.assertIn("issues: write", notify, name)
             self.assertIn("gh issue create", notify, name)
 
+    def test_silent_publishers_open_an_issue(self):
+        text = (WORKFLOWS / "scraper-collect-recent.yml").read_text(encoding="utf-8")
+        job = text.split("\n  silent:\n")[1].split("\n  notify:\n")[0]
+        self.assertIn("needs: collect", job)  # not of push: a failed check never holds back the stories
+        self.assertIn("persist-credentials: false", job)
+        self.assertNotIn("pip install", job)
+        check, issue = job.split("Open or update the silence issue")
+        self.assertIn("silent_publishers.py", check)
+        self.assertNotIn("github.token", check)
+        self.assertIn("gh issue create", issue)
+        self.assertIn("needs: [collect, push, silent]", text)  # a broken check is itself reported
+
     def test_pushing_jobs_install_locked_dependencies(self):
         for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
             text = (WORKFLOWS / name).read_text(encoding="utf-8")

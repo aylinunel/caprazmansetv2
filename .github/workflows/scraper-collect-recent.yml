@@ -161,9 +161,51 @@ jobs:
           path: scraper/part/backfill.sqlite3
           key: recent-db-${{ github.run_id }}
 
+  silent:
+    # The collector accepts unfinished publishers, so a run stays green when one stops giving stories.
+    # Separate from push: a failed check never holds back the stories.
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: scraper
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: recent
+          path: /tmp/recent
+      - name: Find publishers that stopped giving stories
+        run: |
+          slugs=$(python3 silent_publishers.py /tmp/recent/export/status.json /tmp/recent/db/backfill.sqlite3)
+          echo "SILENT=$slugs" >> "$GITHUB_ENV"
+      - name: Open or update the silence issue
+        if: env.SILENT != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Publishers went silent
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          n=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          seen=""
+          if [ -n "$n" ]; then seen=$(gh issue view "$n" --json body,comments --jq '.body, .comments[].body'); fi
+          new=""  # each publisher is reported once per open issue, not on every run
+          for slug in ${SILENT//,/ }; do
+            if ! grep -qF "\`$slug\`" <<< "$seen"; then new="$new \`$slug\`"; fi
+          done
+          if [ -z "$new" ]; then exit 0; fi
+          body="No stories for over 48 hours:$new. Run: $RUN_URL. See its job summary for each publisher's status."
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"
+          else gh issue create --title "$TITLE" --body "$body Close this issue once they return stories or are known to be blocked."; fi
+
   notify:
     # One open issue per workflow collects the failures, so nobody has to look at the runs to notice.
-    needs: [collect, push]
+    needs: [collect, push, silent]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5
