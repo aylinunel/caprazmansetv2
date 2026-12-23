@@ -1,0 +1,75 @@
+{
+  "checked_at": "2026-12-23T10:57:02.961134+00:00",
+  "sources": [
+    {
+      "source": "anka",
+      "name": "ANKA Haber Ajansı",
+      "url": "https://ankahaber.net/",
+      "checked_at": "2026-12-23T05:57:02.937751+00:00",
+      "status": "partial",
+      "window": [
+        "2026-08-01",
+        "2026-08-31"
+      ],
+      "sitemaps": 10,
+      "candidates": 27520,
+      "found": 4957,
+      "new": 4957,
+      "requests": 23404,
+      "skipped_robots": 0,
+      "out_of_window": 290847,
+      "unparsed": 33,
+      "section_skipped": 54,
+      "sitemaps_pruned": 0,
+      "feeds": 0,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 0,
+      "methods": [
+        "sitemap+html"
+      ],
+      "errors": [
+        {
+          "url": "https://ankahaber.net/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_index.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap/index.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/news-sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_news.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://ankahaber.net/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://ankahaber.net/haber/bodrum-belediyesi-engelli-vatandasin-cay-icme-hayalini-gerceklestirdi-ceed7264",
+          "error": "TimeoutError: "
+        },
+        {
+          "url": "https://ankahaber.net/kategori/ankaenglish",
+          "error": "ValueError: Cross-publisher redirect: https://ankaenglish.net/"
+        },
+        {
+          "error": "Publisher time budget exceeded; rerun to resume"
+        }
+      ],
+      "seconds": 18000.0
+    }
+  ]
+}
