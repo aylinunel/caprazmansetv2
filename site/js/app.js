@@ -3737,26 +3737,84 @@ function splitCard(e, pair, opt) {
     '<span class="xsp-bl">ORTAK OLAN</span><span class="xsp-bw">' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</span></div>";
   return '<div class="xsplit' + (opt.small ? " small" : "") + '" data-e="' + e.i + '">' + panel(a, sa, cmp.markA, "top") + band + panel(b, sb, cmp.markB, "bot") + "</div>";
 }
-/* Not "the two ends of the spectrum": on some events both outlets sit on the same side. */
-function splitTitle(e) {
-  var p = SPLITPAIR[e.i];
-  return p && p.join() !== defaultPair(e).join() ? "Seçtiğiniz iki başlık" : "En soldaki ve en sağdaki kurum";
+/* The coded narratives of an event (null for the many events without any). */
+function narrOf(e) { var k = NBYEV[e.i]; return k && narrOk(k) && D.N[k] || null; }
+function narrVal(r, d) { var v = String(r && r[d] || "").trim(); return UNSET(v) ? "" : v; }
+/* The two outlets that chose differently on the most dimensions: {c, a, b}, or null below two. */
+function farPair(n) {
+  var best = null, dims = v7Dims(n);
+  n.rows.forEach(function (x, i) {
+    n.rows.slice(i + 1).forEach(function (y) {
+      var c = dims.filter(function (d) { var p = narrVal(x, d), q = narrVal(y, d); return p && q && p !== q; }).length;
+      if (!best || c > best.c) best = { c: c, a: x, b: y };
+    });
+  });
+  return best && best.c >= 2 ? best : null;
+}
+/* The headline to show for an outlet: the coded one when it has a row (without a link if the event no longer lists it), else its first. */
+function vsArt(e, n, s) {
+  var row = n && n.rows.filter(function (x) { return x.s === s; })[0], a;
+  if (!e) return row && { s: s, t: row.hl || "" };
+  a = row && e.a.map(function (i) { return ART[i]; }).filter(function (x) { return x && x.s === s && x.t === row.hl; })[0];
+  return a || row && { s: s, t: row.hl || "" } || artOf(e, s);
+}
+/* Outlets a reader can compare on an event: those it lists, plus any with a coded headline. */
+function vsOutlets(e) {
+  var n = narrOf(e), l = e.s.concat(n ? n.rows.map(function (x) { return x.s; }) : []);
+  return l.filter(function (s, i) { return l.indexOf(s) === i && SRC[s] && vsArt(e, n, s); });
+}
+/* The pair an event opens with: the two furthest narratives where they are coded, else the furthest-left and furthest-right outlet. */
+function introPair(e, n) {
+  if (n === undefined) n = e && narrOf(e);
+  var f = n && farPair(n), ln = function (s) { return SRC[s].lean == null ? 999 : SRC[s].lean; };
+  if (f && SRC[f.a.s] && SRC[f.b.s] && vsArt(e, n, f.a.s) && vsArt(e, n, f.b.s))
+    return [f.a.s, f.b.s].sort(function (x, y) { return ln(x) - ln(y); });
+  return e ? defaultPair(e) : null;
+}
+/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one. */
+function vsBlock(e, pair, n) {
+  if (n === undefined) n = narrOf(e);
+  var a = vsArt(e, n, pair[0]), b = vsArt(e, n, pair[1]); if (!a || !b) return "";
+  var f = n && farPair(n), is = function (p) { return p && p.slice().sort().join() === pair.slice().sort().join(); };
+  var far = f && is([f.a.s, f.b.s]), ends = !far && e && is(defaultPair(e));
+  var cmp = compareHeads(a, b);
+  /* a coded answer describes one headline; it is shown only beside that headline */
+  var row = function (x) { return n && n.rows.filter(function (w) { return w.s === x.s && w.hl === x.t; })[0]; }, ra = row(a), rb = row(b);
+  var lean = function (s) { var sd = bloc(s); return sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)"; };
+  var head = function (x, marks) {
+    var l = SRC[x.s] && SRC[x.s].lean, t = markText(x.t, marks);
+    return '<div class="xvs-p" style="--lean:' + lean(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
+      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + '</p><p class="xvs-t">' +
+      (x.i != null ? '<a href="' + esc(artUrl(x)) + '" target="_blank" rel="noopener">' + t + "</a>" : t) + "</p></div>";
+  };
+  var rows = !ra && !rb ? "" : v7Dims(n).map(function (d) {
+    var p = narrVal(ra, d), q = narrVal(rb, d); if (!p && !q) return "";
+    var val = function (v, s) {
+      return '<span class="xvs-v' + (p && q && p !== q ? " diff" : v ? "" : " none") + '" style="--lean:' + lean(s) + '"><span class="visually-hidden">' + esc(srcName(s)) + ": </span><b>" +
+        esc(v || "başlıkta yok") + "</b></span>";
+    };
+    return '<div class="xvs-r"><span class="xvs-d">' + esc(NDL[d] || d) + "</span>" + val(p, a.s) + val(q, b.s) + "</div>";
+  }).join("");
+  return '<div class="xsec-h"><h2>' + (far ? "En uzak iki anlatı" : ends ? "En soldaki ve en sağdaki kurum" : "Seçtiğiniz iki başlık") + "</h2>" +
+    (rows && n.status === "agent_coded" ? yzBadge() : "") + "</div>" +
+    (far ? '<p class="xvs-n">' + f.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" : "") +
+    '<div class="xvs' + (Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
+    '<div class="xvs-h">' + head(a, cmp.markA) + head(b, cmp.markB) + "</div>" +
+    '<p class="xvs-c"><span>ORTAK OLAN</span> <b>' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</b></p>" + rows + "</div>";
 }
 function splitBlock(e) {
-  var pair = SPLITPAIR[e.i] || defaultPair(e);
+  var pair = SPLITPAIR[e.i] || introPair(e);
   if (!pair) return "";
-  var opts = e.s.filter(function (s) { return SRC[s] && artOf(e, s); }).sort(function (x, y) { return (SRC[x].lean == null ? 999 : SRC[x].lean) - (SRC[y].lean == null ? 999 : SRC[y].lean); });
+  var opts = vsOutlets(e).sort(function (x, y) { return (SRC[x].lean == null ? 999 : SRC[x].lean) - (SRC[y].lean == null ? 999 : SRC[y].lean); });
   var sel = function (id, cur) {
-    return '<select id="' + id + '" aria-label="' + (id === "spA" ? "Üstteki kurum" : "Alttaki kurum") + '">' + opts.map(function (s) {
+    return '<select id="' + id + '" aria-label="' + (id === "spA" ? "Birinci kurum" : "İkinci kurum") + '">' + opts.map(function (s) {
       return '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(srcName(s)) + " · " + SIDE[bloc(s)] + "</option>"; }).join("") + "</select>";
   };
   var flagged = (lsGet("cm2-markflags", []) || []).some(function (f) { return f.e === e.i; });
-  return '<section class="xspwrap" id="spwrap"><div class="xsec-h"><h2>' + splitTitle(e) + '</h2></div>' +
-    '<div id="spcard">' + splitCard(e, pair) + "</div>" +
+  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair) + "</div>" +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
-    '<label class="xsmall">Üst ' + sel("spA", pair[0]) + '</label><label class="xsmall">Alt ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
-    '<div class="xsp-leg"><span><mark class="mw">İşaretli kelime</mark>: kurumlar arasında ayrışan</span>' +
-    '<span>Varsayılan çift, olayı veren en soldaki ve en sağdaki kurum. Başlıklar kısaltılmadan, olduğu gibi.</span>' +
+    '<label class="xsmall">1. kurum ' + sel("spA", pair[0]) + '</label><label class="xsmall">2. kurum ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
+    '<div class="xsp-leg"><span>Altı çizili kelimeler ötekinin başlığında yok; her başlıkta en çok iki kelime işaretlenir. Başlıklar kısaltılmaz.</span>' +
     '<button class="xflag' + (flagged ? " on" : "") + '" id="markflag">' + (flagged ? "Bildirildi — teşekkürler" : "Bu işaret yanlış mı?") + "</button></div></section>";
 }
 
@@ -4233,8 +4291,7 @@ function v2cAfter(path, tab, params) {
     var draw = function () {
       var a = $("#spA"), b = $("#spB"), box = $("#spcard"); if (!a || !b || !box) return;
       SPLITPAIR[e.i] = [a.value, b.value];
-      box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : splitCard(e, [a.value, b.value]);
-      $("#spwrap h2").textContent = splitTitle(e);
+      box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, SPLITPAIR[e.i]);
       setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
@@ -4242,7 +4299,7 @@ function v2cAfter(path, tab, params) {
     var mf = $("#markflag");
     if (mf) mf.onclick = function () {
       var l = lsGet("cm2-markflags", []) || [];
-      if (!l.some(function (f) { return f.e === e.i; })) { l.push({ e: e.i, pair: SPLITPAIR[e.i] || defaultPair(e), at: new Date().toISOString() }); lsSet("cm2-markflags", l); }
+      if (!l.some(function (f) { return f.e === e.i; })) { l.push({ e: e.i, pair: SPLITPAIR[e.i] || introPair(e), at: new Date().toISOString() }); lsSet("cm2-markflags", l); }
       mf.textContent = "Bildirildi — teşekkürler"; mf.classList.add("on");
     };
   }
@@ -4500,7 +4557,7 @@ function v3echo(e) {
 /* ---------------------------------------------- F12 · marked-word appeal */
 function v3decorateSplits(root) {
   if (!v3on("appeal") || !CM3.CONFIG.correctionEndpoint) return; /* no endpoint: do not collect an objection nobody receives */
-  [].forEach.call((root || document).querySelectorAll(".xsplit"), function (sp) {
+  [].forEach.call((root || document).querySelectorAll(".xsplit, .xvs"), function (sp) {
     if (!sp.querySelector("mark.mw") || sp.closest(".v7-fc")) return;
     var nx = sp.nextElementSibling;
     if (nx && nx.classList.contains("cm3-appeal")) return;
@@ -4508,9 +4565,9 @@ function v3decorateSplits(root) {
   });
 }
 function v3openAppeal(btn) {
-  var sp = btn.previousElementSibling; if (!sp || !sp.classList.contains("xsplit")) return;
-  var side = function (p) { return { outlet: (p.querySelector(".xsp-o") || {}).textContent || "", title: (p.querySelector(".xsp-h") || {}).textContent || "" }; };
-  var ps = sp.querySelectorAll(".xsp-p"), A = side(ps[0]), B = side(ps[1]);
+  var sp = btn.previousElementSibling; if (!sp || !sp.matches(".xsplit, .xvs")) return;
+  var side = function (p) { return { outlet: (p.querySelector(".xsp-o, .xvs-o") || {}).textContent || "", title: (p.querySelector(".xsp-h, .xvs-t") || {}).textContent || "" }; };
+  var ps = sp.querySelectorAll(".xsp-p, .xvs-p"), A = side(ps[0]), B = side(ps[1]);
   var words = [], seen = {};
   [].forEach.call(sp.querySelectorAll("mark.mw"), function (m) { if (!seen[m.textContent]) { seen[m.textContent] = 1; words.push(m.textContent); } });
   var d = document.createElement("div");
