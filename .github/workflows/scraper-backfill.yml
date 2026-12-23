@@ -1,6 +1,7 @@
 name: Scraper - test and backfill
 on:
   push:
+    branches: [main]  # branch commits are tested by their pull request; testing the push too doubled the runs
     paths: ['scraper/**', '.github/workflows/scraper-*.yml']
   pull_request:
     paths: ['scraper/**', '.github/workflows/scraper-*.yml']
