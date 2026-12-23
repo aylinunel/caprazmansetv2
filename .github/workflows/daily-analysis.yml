@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
     inputs:
       skip_volume:
-        description: Skip only the volume check, once (after a partial backfill skews the 7-day median)
+        description: Skip only the volume check, once (after a partial backfill skews the median)
         type: boolean
         default: false
 

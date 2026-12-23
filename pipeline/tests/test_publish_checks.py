@@ -72,6 +72,11 @@ class PublishChecksTest(unittest.TestCase):
     def test_volume_spike_fails(self):
         self.assertIn("volume", self.check(per_day([100] * 8 + [150, 10]))[0])
 
+    def test_half_collected_week_does_not_fail_the_normal_days_after_it(self):
+        normal, gap = [100] * 9, [48, 49, 47, 37, 34, 65]
+        self.assertEqual(self.check(per_day(normal + gap + [98, 10])), [])
+        self.assertIn("volume", self.check(per_day(normal + gap[:1] + [10]))[0])  # the gap itself still fails
+
     def test_skip_volume_drops_only_the_volume_check(self):
         days = per_day([100] * 8 + [150, 10])
         self.check(days)

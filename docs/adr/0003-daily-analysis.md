@@ -66,7 +66,7 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
 - **Publish checks** (`capraz_pipeline/publish_checks.py`, unit-tested). Any failure fails the job,
   keeps no `site` artifact and saves no state:
   - freshness: the newest collected day is at most yesterday (the collector has not stalled);
-  - volume: the newest complete day is within ±40 % of the median of the 7 days before it;
+  - volume: the newest complete day is within ±40 % of the median of the 14 days before it (7 until 2026-12-23: the half-collected 15–20 Dec failed the normal days after it);
   - outlets: every active outlet has stories from the last two days;
   - event ids: under 2 % of the last checked build's ids disappear. The first run, against the frozen 8.2 seed, allows
     10 %: moving from 8.2's corpus to the full backfill dissolved 287 borderline 5-outlet events and

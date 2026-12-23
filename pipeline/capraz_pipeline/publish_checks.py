@@ -15,7 +15,8 @@ from pathlib import Path
 from .aix import _load
 from .privacy import _ELEVEN, is_national_id
 
-VOLUME_BAND = 0.40          # newest complete day within ±40 % of the 7 days before it
+VOLUME_BAND = 0.40          # newest complete day within ±40 % of the median of the days before it
+VOLUME_DAYS = 14            # two weeks: a week with days missing or half collected (15-20 Dec 2026) must not fail the normal days after it
 ID_CHURN_MAX = 0.02         # share of the last build's event ids that may disappear
 # First run only, against the frozen 8.2 seed: the corpus grew from 8.2's to the full backfill,
 # so word rarity shifts and borderline 5-outlet events dissolve. Measured 2026-12-14: 555 of
@@ -30,10 +31,10 @@ def volume(per_day: dict[str, int]) -> list[str]:
     days = sorted(per_day)[:-1]            # the last day is still being collected
     if len(days) < 8:
         return []
-    last, before = days[-1], [per_day[d] for d in days[-8:-1]]
+    last, before = days[-1], [per_day[d] for d in days[-VOLUME_DAYS - 1:-1]]
     med = statistics.median(before)
     if abs(per_day[last] - med) > VOLUME_BAND * med:
-        return [f"volume: {last} has {per_day[last]} headlines, 7-day median {med:g}"]
+        return [f"volume: {last} has {per_day[last]} headlines, {len(before)}-day median {med:g}"]
     return []
 
 
