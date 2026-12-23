@@ -11,14 +11,22 @@
     document.documentElement.setAttribute("data-theme", t || "light"); } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
   var app = document.getElementById("app");
 
-  function status(title, detail) {
-    app.innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">' +
-      title + '</h1><p class="lede" id="cm-load">' + detail + "</p></section>";
+  /* The progress line sits outside role="status", so a screen reader is not told every tick. */
+  function status(title, detail, size, progress) {
+    app.innerHTML = '<section class="wrap page" style="padding-top:48px;padding-bottom:48px"><div role="status">' +
+      '<div class="eyebrow">Çapraz Manşet</div><h1 style="font-size:var(--fs-h2)">' + title + '</h1><p class="lede">' + detail + "</p>" +
+      (size ? '<p class="xsmall">' + size + "</p>" : "") + "</div>" +
+      '<p class="xsmall" id="cm-load" style="font-variant-numeric:tabular-nums">' + (progress || "") + "</p></section>";
   }
 
   // Packs are gzip JSON. Hosts that serve only text get them base64-encoded (".txt", see
   // pipeline/capraz_pipeline/site.py); a host may also have decoded the gzip already. Check the bytes.
   var SUFFIX = window.CM_PACK_SUFFIX || "";
+  /* "yaklaşık 61 MB" for a kind in CM_SIZES (pipeline site.py), "" if unknown. A file size: a host may compress further. */
+  window.cmSize = function (kind) {
+    var n = (window.CM_SIZES || {})[kind];
+    return n ? "yaklaşık " + Math.max(1, Math.round((SUFFIX ? n * 4 / 3 : n) / 1e6)) + " MB" : "";
+  };
   function gunzip(bytes) {
     return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
   }
@@ -90,15 +98,17 @@
   window.CM_LOGO = JSON.parse(document.getElementById("cm-logo").textContent);
   function boot() {
     var failed = false; /* progress from the other months must not overwrite the failure message */
-    status("Veri yükleniyor", "Olaylar ve kurumlar hazırlanıyor…");
+    var size = window.cmSize("first");
+    if (size) size = "Açılış için veri boyutu: " + size + ".";
+    status("Veri yükleniyor", "Olaylar ve kurumlar hazırlanıyor…", size);
     load("core.bin").then(function (core) {
       var months = core.meta.packs.months, done = 0, member = {};
       core.E.forEach(function (e) { e.a.forEach(function (i) { member[i] = e.i; }); });
-      status("Veri yükleniyor", "Başlıklar yükleniyor: 0 / " + months.length + " ay");
+      status("Veri yükleniyor", "Başlıklar hazırlanıyor…", size, "Yüklenen: 0 / " + months.length + " ay");
       return Promise.all(months.map(function (m) {
         return load("a-" + m + ".bin").then(function (p) {
           var el = document.getElementById("cm-load");
-          if (el && !failed) el.textContent = "Başlıklar yükleniyor: " + (++done) + " / " + months.length + " ay";
+          if (el && !failed) el.textContent = "Yüklenen: " + (++done) + " / " + months.length + " ay";
           return unpack(p, core.meta.packs, member);
         });
       })).then(function (parts) {

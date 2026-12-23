@@ -2842,7 +2842,8 @@ var ARTSIDE = "all", ARTSORT = "lean";
 /* Ledes are loaded on demand (window.cmLedes, see loader.js) and then shown under each headline. */
 var LEDES5 = null;
 function ledeButton5() {
-  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster</button>';
+  var size = window.cmSize ? window.cmSize("l") : "";
+  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster' + (size && " · " + size) + "</button>";
 }
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-ledes5]");
