@@ -112,6 +112,9 @@ def url_dates(url: str) -> tuple[set[tuple[int, int]], set[Date]]:
         months.add((int(y), int(mo)))
     for mo, y in re.findall(r"(?<!\d)(0?[1-9]|1[0-2])[-_](20\d\d)(?!\d)", s):
         months.add((int(y), int(mo)))
+    # Year-letter names: sitemap-posts-y2023-m3 (SZC TV).
+    for y, mo in re.findall(r"(?<![a-z\d])y(20\d\d)-m(0?[1-9]|1[0-2])(?!\d)", s):
+        months.add((int(y), int(mo)))
     for name, mo in MONTHS_TR.items():
         for y in re.findall(rf"{name}[-_/]?(20\d\d)|(?<!\d)(20\d\d)[-_/]?{name}", s):
             year = y[0] or y[1]
@@ -459,9 +462,12 @@ class Backfill(news.Collector):
                 def filter_sections(entries):
                     # A source registered under a path (bbc.com/turkce) shares its host with other editions.
                     root = urlsplit(source["url"]).path.rstrip("/") + "/"
+                    # A registry story_path replaces the path rule: NOW Haber's stories sit outside /now-haber.
+                    story_path = re.compile(source["story_path"]) if source.get("story_path") else None
                     news_only = getattr(self.args, "news_only", False)
                     kept = {url: entry for url, entry in entries.items()
-                            if (urlsplit(url).path + "/").startswith(root)
+                            if (story_path.search(urlsplit(url).path) if story_path
+                                else (urlsplit(url).path + "/").startswith(root))
                             and not news.service_page(urlsplit(url).path)
                             and not (news_only and NON_NEWS_PATH.search(urlsplit(url).path))}
                     status["section_skipped"] += len(entries) - len(kept)

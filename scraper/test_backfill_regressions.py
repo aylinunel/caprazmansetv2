@@ -387,6 +387,20 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((code, rows, status["listing_pages"]), (2, [], 0))
         self.assertNotIn("/latest", hits)
 
+    async def test_story_path_scopes_a_source_whose_stories_live_outside_its_path(self):
+        # NOW Haber is registered at /now-haber, but its stories live under each news programme's folder:
+        # the path filter dropped all 20,239 sitemap entries (15-20 Dec 2026 run).
+        maps = {'/sitemap.xml': urls(('/Ana-Haber/one-cikan-haber/123456/story', '2026-09-02'),
+                                     ('/Dizi/ozel-sahne/123457/scene', '2026-09-03')),
+                '/Ana-Haber/one-cikan-haber/123456/story': page('News', '2026-09-02'),
+                '/Dizi/ozel-sahne/123457/scene': page('Scene', '2026-09-03')}
+        source = dict(SOURCE, url=f'{BASE}/now-haber', story_path='/one-cikan-haber/')
+        code, rows, status, hits = await self.run_maps(maps, source=source)
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['News'])
+        self.assertEqual(status['section_skipped'], 1)
+        self.assertNotIn('/Dizi/ozel-sahne/123457/scene', hits)
+
     async def test_source_path_limits_candidates_to_its_edition(self):
         maps = {'/sitemap.xml': urls(('/turkce/articles/one', '2026-09-02'), ('/news/two', '2026-09-03'),
                                      ('/turkcell-three', '2026-09-04')),
