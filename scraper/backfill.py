@@ -56,10 +56,13 @@ SKIP_MAP = re.compile(r"(?:image|video|galler(?:y|ies)|galeri|foto|tags?(?-i:(?!
                       r"terim|topic|navigation|author|person|pages(?-i:(?![a-z]))|static|schedule|program|eczane|pharmacy|"
                       r"namaz|imsakiye|citylist|hava-durumu|weather|astroloji|burc|sozluk|bilmece|sondeprem|sans-oyun|ruya|"
                       r"webstories|amp-stories)", re.I)
-def skip_map(url: str, root: str = "/") -> bool:
-    """A sitemap that never lists this publisher's news: a tag, topic or static map, or one under
-    another edition's folder when the publisher is registered under a path."""
+def skip_map(url: str, root: str = "/", skip: list[str] = ()) -> bool:
+    """A sitemap that never lists this publisher's news: a tag, topic or static map, one under
+    another edition's folder when the publisher is registered under a path, or one whose path
+    contains an entry of the outlet's skip_sitemaps setting."""
     path = urlsplit(url).path
+    if any(part in path for part in skip):
+        return True
     first = path.strip("/").split("/")[0]
     other_edition = root != "/" and path.count("/") > 1 and first != root.strip("/").split("/")[0] and "sitemap" not in first
     # A map named for news stays, whatever its filter says ("news-sitemap?category=ozgun").
@@ -192,11 +195,11 @@ class Backfill(news.Collector):
         slack = timedelta(days=getattr(self.args, "lastmod_slack", 3))
         return lastmod is not None and lastmod < self.start - slack
 
-    def child_relevant(self, entry: dict, root: str = "/") -> bool | None:
+    def child_relevant(self, entry: dict, root: str = "/", skip: list[str] = ()) -> bool | None:
         """True: names a month in the window. False: names only other months, another
         edition of a shared host (dw.com/de/… for dw.com/tr) or is clearly not news.
         None: no date information."""
-        if skip_map(entry["loc"], root):
+        if skip_map(entry["loc"], root, skip):
             return False
         months, days = url_dates(entry["loc"])
         if days:
@@ -346,7 +349,7 @@ class Backfill(news.Collector):
                 queue, visited, candidates = deque(), set(), {}
                 edition = urlsplit(source["url"]).path.rstrip("/") + "/"
                 for url in dict.fromkeys(roots):
-                    if url not in source.get("sitemaps", []) and skip_map(url, edition):
+                    if url not in source.get("sitemaps", []) and skip_map(url, edition, source.get("skip_sitemaps", [])):
                         continue
                     try:
                         queue.append((news.canonical(url), False, url in advertised))
@@ -390,7 +393,7 @@ class Backfill(news.Collector):
                                 children, stale = [], []
                                 prune = getattr(self.args, "prune_sitemaps", True)
                                 for entry in entries:
-                                    rel = self.child_relevant(entry, edition)
+                                    rel = self.child_relevant(entry, edition, source.get("skip_sitemaps", []))
                                     if rel is False:
                                         continue
                                     child = (entry["loc"], scoped or rel is True, True)
