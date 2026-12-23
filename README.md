@@ -285,11 +285,12 @@ flowchart TB
 
 ## Data packs
 
-The site reads three kinds of gzip-compressed JSON column packs from `public/data/`.
+The build writes gzip-compressed JSON column packs. `site.assemble()` splits them into the files the page loads in stages
+([ADR 0005](docs/adr/0005-staged-loading.md)); `public/data/` holds the frozen 8.2 build's packs, before the split.
 
 ```mermaid
 flowchart LR
-    subgraph core ["core.bin (loaded first)"]
+    subgraph core ["core.bin"]
         E["E · events"]
         S["S · outlets: placement,<br/>six axes, ownership"]
         P["P · parties: placement,<br/>six axes"]
@@ -298,17 +299,22 @@ flowchart LR
         MISC["TP, G, L, BR, NW, BG, …<br/>topics, graphs, reviews"]
     end
     A["a-YYYY-MM.bin<br/>headlines per month<br/>(title, outlet, time, score,<br/>political flag, event)"]
-    L["l-YYYY-MM.bin<br/>ledes per month<br/>(loaded on demand)"]
-    core --> APP[app]
-    A --> APP
-    L -. when a page asks .-> APP
+    L["l-YYYY-MM.bin<br/>ledes per month"]
+    U["u-YYYY-MM.bin<br/>story URLs per month"]
+    core --> SPLIT["stage.cjs<br/>split"]
+    A --> SPLIT
+    L --> SPLIT
+    U --> SPLIT
+    SPLIT --> APP[app]
 ```
 
-| Pack | Holds | When it loads |
+| File the page loads | Holds | When it loads |
 |---|---|---|
-| `core.bin` | events, outlets, parties, season analyses, codings, graphs | at start |
-| `a-YYYY-MM.bin` | every headline of that month | at start (all months) |
-| `l-YYYY-MM.bin` | the lede (first paragraph) of each story | only when a page needs ledes |
+| `start.bin` | outlets, parties, season analyses, codings, small totals, the week's events on the home page | at start |
+| `index.bin` | one light row per event, official notices, the remaining totals | after the first screen |
+| `w-YYYY-Www.bin` | one week's events with their headlines | an event page: its week; outlet and pattern pages: every week |
+| `r-YYYY-MM.bin` | headlines in no event | only when the reader searches all headlines |
+| `wu-`, `ru-` · `wl-`, `rl-` | story URLs · ledes, split the same way | links on the page · when asked |
 
 A new build only replaces these files; the page itself carries no data.
 

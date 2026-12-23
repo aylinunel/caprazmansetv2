@@ -59,6 +59,7 @@ them. They are file sizes (on Final CM a third larger, as base64). The rest is H
 ## Larger projects
 
 ### Hard 1. Load data in stages (also C5 and most of R9)
+**Planned 2026-12-23:** [staged-loading plan](2026-12-23-staged-loading-plan.md), waiting for the owner.
 - **Problem:** every month must load before anything appears, and one missing month blocks the whole site.
 - **Fix:** open with a small file for the home page and recent events, then fetch each month when it is needed.
 - **Where:** `boot()` in `site/js/loader.js`, and the pack builder in `pipeline/capraz_pipeline/`.

@@ -19,7 +19,7 @@ function feedMore() {
 }
 document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("#feed-more")) feedMore(); });
 function feedHTML(lead) {
-  FEED.list = weeklySplits(D.E, DAYS[DAYS.length - 1], { exclude: [lead.i], cov: covOf }).filter(function (e) { return defaultPair(e); });
+  FEED.list = weeklySplits(D.R7, DAYS[DAYS.length - 1], { exclude: [lead.i], cov: covOf }).filter(function (e) { return defaultPair(e); });
   FEED.shown = Math.min(6, FEED.list.length);
   var all = '<a class="lnk" href="#/olaylar">Tüm olaylar →</a>';
   return '<div class="wrap">' + pHead("Olaylar", "Bu hafta en farklı anlatılan olaylar") + (FEED.list.length ?
@@ -69,7 +69,7 @@ function foilMount(root) {
   addEventListener("pointermove", move, { passive: true }); addEventListener("scroll", go, { passive: true }); addEventListener("resize", go, { passive: true });
 }
 function pgHome7() {
-  var top = weeklySplits(D.E, DAYS[DAYS.length - 1], { cov: covOf }).filter(function (e) { return defaultPair(e); });
+  var top = weeklySplits(D.R7, DAYS[DAYS.length - 1], { cov: covOf }).filter(function (e) { return defaultPair(e); });
   var lead = top[0] || leadEvent();
   var step = function (n, t, l) { return '<li><span class="hs-n">0' + n + '</span><b class="hs-t">' + esc(t) + '</b><p class="hs-x">' + esc(l) + "</p></li>"; }, m = D.meta.counts;
   var deep = ["/olaylar", "/anlati", "/oruntu", "/kurumlar", "/yontem"].map(function (r) {
@@ -79,7 +79,7 @@ function pgHome7() {
   /* Reading order: hero, this week's events, how it works in one strip, what is new, then the deeper pages. */
   var h = fogHero(lead) + '<section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="v7-band">' + FOIL_LAYERS + '<div class="wrap page v7-home v7-intro">';
   h += '<section class="v7-how">' + pHead("Yöntem", "Nasıl çalışır?") +
-    pTickets([{ n: m.articles, label: "başlık" }, { n: D.E.length, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) +
+    pTickets([{ n: m.articles, label: "başlık" }, { n: D.nE, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) +
     '<ol class="v7-hsteps">' +
     step(1, "Karşılaştır", "Aynı olayın bütün başlıklarını yan yana koyarız.") +
     step(2, "Fark et", "Kurumlar arasında ayrışan sözcükleri işaretleriz.") +

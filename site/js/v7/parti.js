@@ -30,9 +30,11 @@ function ptData() {
 function ptMent() {
   var d = ptData(); if (d.stats) return d;
   var parties = d.parties, comp = compileAliases(parties), mp = comp.map(function (c) { return c.s; });
-  var mOuts = d.outs.filter(function (o) { return polOf(o.s).length >= 20; });
-  var rows = []; mOuts.forEach(function (o) { polOf(o.s).forEach(function (a) { rows.push({ s: a.s, t: a.t, v: a.v }); }); });
-  var stats = mentionStats(rows, comp), shares = mentionShares(stats, mp, bloc);
+  var mOuts = d.outs.filter(function (o) { return STAT[o.s].pol >= 20; });
+  var stats = wholeTotal("party", function () {
+    var rows = []; mOuts.forEach(function (o) { polOf(o.s).forEach(function (a) { rows.push({ s: a.s, t: a.t, v: a.v }); }); });
+    return mentionStats(rows, comp);
+  }), shares = mentionShares(stats, mp, bloc);
   var tot = {}, ps = 0, pn = 0, any = 0;
   mp.forEach(function (p) { tot[p] = { c: 0, sum: 0 }; });
   mOuts.forEach(function (o) {
@@ -40,7 +42,7 @@ function ptMent() {
     pn += st.n; any += st.any;
     mp.forEach(function (p) { if (st.m[p]) { tot[p].c += st.m[p].c; tot[p].sum += st.m[p].sum; } });
   });
-  rows.forEach(function (r) { ps += r.v || 0; });
+  mOuts.forEach(function (o) { ps += STAT[o.s].sum; });
   var mparties = parties.filter(function (p) { return tot[p.s]; });
   d.mOuts = mOuts; d.mparties = mparties; d.stats = stats; d.shares = shares; d.tot = tot; d.pn = pn; d.any = any; d.mean = pn ? ps / pn : 0;
   d.top = mparties.slice().sort(function (a, b) { return tot[b.s].c - tot[a.s].c; });

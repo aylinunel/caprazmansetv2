@@ -25,6 +25,7 @@ ID_CHURN_MAX_SEED = 0.10
 STALE_DAYS = 1              # newest collected day may be at most yesterday
 PACK_MAX = 24 * 2**20       # Claude artifacts take 32 MiB a file; packs grow by 4/3 as base64
 TOTAL_MAX = 250 * 2**20
+STAGE_MAX = {"start.bin": 1_500_000, "w-*.bin": 2_000_000}  # what a reader waits for: the first screen, an event page (ADR 0005)
 
 
 def volume(per_day: dict[str, int]) -> list[str]:
@@ -65,16 +66,34 @@ def id_churn(prev_members: dict, new_members: dict, limit: float = ID_CHURN_MAX)
 def sizes(site: Path) -> list[str]:
     files = [p for p in site.rglob("*") if p.is_file()]
     out = [f"size: {p.relative_to(site)} is {p.stat().st_size} bytes" for p in files if p.stat().st_size > PACK_MAX]
+    out += [f"size: {p.name} is {p.stat().st_size} bytes, at most {n} (ADR 0005)" for pat, n in STAGE_MAX.items()
+            for p in sorted((site / "data").glob(pat)) if p.stat().st_size > n]
     total = sum(p.stat().st_size for p in files)
     return out + ([f"size: site is {total} bytes"] if total > TOTAL_MAX else [])
 
 
-def privacy(out: Path) -> list[str]:
-    found = 0
-    for pack, field in [(p, "t") for p in out.glob("a-*.bin")] + [(p, "l") for p in out.glob("l-*.bin")]:
-        for text in _load(pack)[field]:
-            found += sum(is_national_id(m) for m in _ELEVEN.findall(text or ""))
-    return [f"privacy: {found} national ID numbers in titles or ledes"] if found else []
+def _texts(folder: Path):
+    """Headlines, spots and event texts: a build's month packs (a-, l-) or the site's files (stage.cjs).
+    URLs are left out: their long numbers pass the checksum by chance."""
+    for p in sorted(folder.glob("*.bin")):
+        kind = p.stem.split("-")[0]
+        if kind in ("a", "l", "wl", "rl"):
+            yield from _load(p)["t" if kind == "a" else "l"]
+        elif kind in ("start", "index", "w", "r"):
+            o = _load(p)
+            o = o.get("ST", o)
+            yield from o["P"]["t"]
+            if "R" in o:
+                for k, column in zip(o["R"]["k"], o["R"]["c"], strict=True):
+                    if k in ("t", "sum"):
+                        yield from column
+
+
+def privacy(out: Path, site: Path) -> list[str]:
+    """In the build's packs and again in every file the reader's browser gets."""
+    found = {where: sum(is_national_id(m) for text in _texts(folder) for m in _ELEVEN.findall(text or ""))
+             for where, folder in (("titles or ledes", out), ("the site's files", site / "data"))}
+    return [f"privacy: {n} national ID numbers in {where}" for where, n in found.items() if n]
 
 
 def run(out: Path, prev: Path | None, site: Path, today: date, skip_volume: bool = False) -> list[str]:
@@ -87,7 +106,7 @@ def run(out: Path, prev: Path | None, site: Path, today: date, skip_volume: bool
         prev_members, limit = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}, ID_CHURN_MAX_SEED
     new_members = json.loads((out / "events-members.json").read_text())
     return (freshness(per_day, today) + ([] if skip_volume else volume(per_day)) + outlets(core)
-            + id_churn(prev_members, new_members, limit) + sizes(site) + privacy(out))
+            + id_churn(prev_members, new_members, limit) + sizes(site) + privacy(out, site))
 
 
 def main(argv=None) -> int:

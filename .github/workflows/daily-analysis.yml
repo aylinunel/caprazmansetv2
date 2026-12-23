@@ -115,6 +115,13 @@ jobs:
           name: site
           path: build-site
           retention-days: 7
+      # The build before the page's split (ADR 0005): the input of scripts/final_cm.py.
+      - name: Keep the build's data
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: data
+          path: state/*.bin
+          retention-days: 7
       # Kept only after every check passed, so the next run compares against a good build.
       - name: Drop the rebuilt packs from the state
         run: find state -maxdepth 1 -name '*.bin' ! -name core.bin -delete  # packs are rebuilt each run

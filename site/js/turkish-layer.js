@@ -289,15 +289,15 @@ function scanForbidden(text) {
 var CACHE = typeof WeakMap === "function" ? new WeakMap() : null;
 function memo(D, key, fn) {
   if (!CACHE) return fn();
-  var m = CACHE.get(D); if (!m) { m = {}; CACHE.set(D, m); }
+  var m = D.T || CACHE.get(D); if (!m) { m = {}; CACHE.set(D, m); } /* D.T: results the build stored (site/js/stage.js) */
   return key in m ? m[key] : (m[key] = fn());
 }
 function index(D) {
   return memo(D, "index", function () {
     var SRC = {}, ART = {}, EV = {}, FD = {};
     D.S.forEach(function (s) { SRC[s.s] = s; });
-    D.A.forEach(function (a) { ART[a.i] = a; });
-    D.E.forEach(function (e) { EV[e.i] = e; });
+    if (D.ART) { ART = D.ART; EV = D.EV; } /* the page's own maps, which grow as files arrive (site/js/stage.js) */
+    else { D.A.forEach(function (a) { ART[a.i] = a; }); D.E.forEach(function (e) { EV[e.i] = e; }); }
     (D.FD || []).forEach(function (f) { FD[f.s] = f; });
     return { SRC: SRC, ART: ART, EV: EV, FD: FD };
   });
@@ -461,7 +461,7 @@ function classify(a, P) {
 }
 function notices(D, rulesIn) {
   var R = rulesIn || PARAMS.noticeRules;
-  /* a rule other than the two built-in ones reads a.u, which arrives after the first screen (loader.js cmUrls):
+  /* a rule other than the two built-in ones reads a.u, which arrives after the headlines (site/js/stage.js):
      until then its answer is provisional and must not be cached */
   var exact = R.url === PARAMS.noticeRules.url || R.url === PARAMS.noticeRulesV1.url || !D.A.length || D.A[0].u != null;
   var run = function () {
@@ -570,6 +570,16 @@ function firstSeen(articles, interval) {
 
 /* ================================================== T6 near-copy clusters */
 // Reuses 2.0's stored duplicate rule (e.rep: copy -> earliest similar headline). No second implementation.
+function eventClusters(D, e) {
+  var ix = index(D), groups = {};
+  Object.keys(e.rep || {}).forEach(function (c) { var o = e.rep[c]; (groups[o] = groups[o] || []).push(c); });
+  return Object.keys(groups).map(function (o) {
+    var arts = [o].concat(groups[o]).map(function (i) { return ix.ART[i]; });
+    var fs = firstSeen(arts);
+    return { origin: o, members: arts, known: fs.known, order: fs.known ? fs.order :
+      arts.slice().sort(function (x, y) { return cmp(x.s, y.s); }) };
+  });
+}
 function clusters(D) {
   return memo(D, "clusters", function () {
     var ix = index(D), byEvent = {}, copyOf = {}, flowsAll = {}, flowsKnown = {}, blocAll = {}, blocKnown = {};
@@ -577,24 +587,17 @@ function clusters(D) {
     D.E.forEach(function (e) {
       total += e.a.length;
       e.a.forEach(function (i) { var s = ix.ART[i].s; perOutletAll[s] = (perOutletAll[s] || 0) + 1; });
-      var groups = {};
       Object.keys(e.rep || {}).forEach(function (c) {
         var o = e.rep[c]; copyOf[c] = o; copies++;
         var C = ix.ART[c], O = ix.ART[o];
         perOutlet[C.s] = (perOutlet[C.s] || 0) + 1;
-        (groups[o] = groups[o] || []).push(c);
         var k = O.s + ">" + C.s, bk = blocOf(D, O.s)[0] + blocOf(D, C.s)[0];
         flowsAll[k] = (flowsAll[k] || 0) + 1; blocAll[bk] = (blocAll[bk] || 0) + 1;
         if (firstSeen([O, C]).known && O.d < C.d) {
           flowsKnown[k] = (flowsKnown[k] || 0) + 1; blocKnown[bk] = (blocKnown[bk] || 0) + 1;
         }
       });
-      byEvent[e.i] = Object.keys(groups).map(function (o) {
-        var arts = [o].concat(groups[o]).map(function (i) { return ix.ART[i]; });
-        var fs = firstSeen(arts);
-        return { origin: o, members: arts, known: fs.known, order: fs.known ? fs.order :
-          arts.slice().sort(function (x, y) { return cmp(x.s, y.s); }) };
-      });
+      byEvent[e.i] = eventClusters(D, e);
     });
     return { byEvent: byEvent, copyOf: copyOf, total: total, copies: copies, perOutlet: perOutlet,
       perOutletAll: perOutletAll, flowsAll: flowsAll, flowsKnown: flowsKnown, blocAll: blocAll, blocKnown: blocKnown };
@@ -708,7 +711,8 @@ function registerExtras(D) {
 // One row per register outlet: headlines this period, placement if any, collection notes.
 function coverage(D) {
   var ix = index(D), byS = {};
-  D.A.forEach(function (a) { byS[a.s] = (byS[a.s] || 0) + 1; });
+  if (D.T) Object.keys(D.T.STAT).forEach(function (s) { byS[s] = D.T.STAT[s].n; });
+  else D.A.forEach(function (a) { byS[a.s] = (byS[a.s] || 0) + 1; });
   return REGISTER.sources.map(function (r) {
     var f = ix.FD[r.id], p = ix.SRC[r.id];
     var crawled = (f && f.n) || 0;
@@ -863,7 +867,7 @@ var API = { PARAMS: PARAMS, FLAGS: FLAGS, CONFIG: CONFIG, TR: TR, LBL: LBL, FORB
   storedView: storedView, trSuffix: trSuffix, trLower: trLower, trUpper: trUpper, cmp: cmp, fill: fill, pct1: pct1, scanForbidden: scanForbidden, blocOfLean: blocOfLean,
   registryAudit: registryAudit, panel: panel, admittedSet: admittedSet, participation: participation, topicGaps: topicGaps,
   sensitivity: sensitivity, classify: classify, ruleHits: ruleHits, noticeKind: noticeKind, noticePlace: noticePlace, isAllCaps: isAllCaps, notices: notices, ownerGroups: ownerGroups,
-  voices: voices, ownerShadow: ownerShadow, timeQuality: timeQuality, firstSeen: firstSeen, clusters: clusters,
+  voices: voices, ownerShadow: ownerShadow, timeQuality: timeQuality, firstSeen: firstSeen, clusters: clusters, eventClusters: eventClusters,
   rankFlows: rankFlows, pairedLoading: pairedLoading, stemTR: stemTR, suffixOnly: suffixOnly,
   rng: rng, shuffle: shuffle, defaultPairOf: defaultPairOf, reviewSets: reviewSets, scoreIlan: scoreIlan,
   scoreYanki: scoreYanki, scoreIsaret: scoreIsaret, safeId: safeId, applyOwnerSources: applyOwnerSources,

@@ -8,7 +8,7 @@ from pathlib import Path
 
 from capraz_pipeline.build import build
 from capraz_pipeline.ingest import ingest
-from capraz_pipeline.site import assemble
+from capraz_pipeline.site import REPO, assemble
 from capraz_pipeline.store import Store, article_id
 
 OUTLETS = {"o1": 20, "o2": 30, "o3": 40, "o4": 50, "o5": 60, "o6": 70, "o7": 80, "o8": 90}
@@ -83,16 +83,39 @@ class BuildTest(unittest.TestCase):
             core3 = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
             self.assertEqual(sorted(e["i"] for e in core3["E"]), sorted(renamed.get(i, i) for i in ids1))
             self.assertEqual(core3["meta"]["eventIdHigh"], 500)
+            # The page's registry comes from the frozen site; this small build has none.
+            frozen = json.loads(gzip.decompress((REPO / "public" / "data" / "core.bin").read_bytes()))
+            core3 = {**{k: v for k, v in frozen.items() if k not in ("E", "BG", "BGM")}, **core3}
+            (out / "core.bin").write_bytes(gzip.compress(json.dumps(core3).encode()))
             page = assemble(out, tmp / "site")
             html = page.read_text()
             self.assertIn("function runRules", html)                   # shared scorer inlined
             self.assertNotIn("@@RULES@@", html)
-            self.assertTrue((tmp / "site" / "data" / "core.bin").exists())
-            self.assertFalse((tmp / "site" / "data" / "events-members.json").exists())
+            self.check_split(out, core3, tmp / "site" / "data")
             frag = assemble(out, tmp / "frag", fragment=True).read_text()
             self.assertNotIn("<html", frag)
-            txt = (tmp / "frag" / "data" / "core.bin.txt").read_bytes()
+            txt = (tmp / "frag" / "data" / "start.bin.txt").read_bytes()
             self.assertTrue(txt.startswith(b"H4sI"))                    # what loader.js checks for
+
+    def check_split(self, out, core, data):
+        """The files the page loads (stage.cjs) hold the build: nothing lost, nothing twice."""
+        load = lambda p: json.loads(gzip.decompress(p.read_bytes()))
+        files = {p.stem: load(p) for p in data.glob("*.bin")}
+        pack, urls, spots = (load(out / f"{k}-2026-09.bin") for k in "aul")
+        start = files.pop("start")
+        listed = {n: tuple(v) for n, v in start["ST"]["files"].items()}
+        self.assertEqual(listed, {n: (f["stamp"], (data / f"{n}.bin").stat().st_size) for n, f in files.items()})
+        self.assertNotIn("E", start)
+        joined = lambda kinds, get: [x for n, f in files.items() if n.split("-")[0] in kinds for x in get(f)]
+        self.assertEqual(sorted(joined("wr", lambda f: zip(f["P"]["i"], f["P"]["t"], f["P"]["d"], strict=True))),
+                         sorted(zip(pack["i"], pack["t"], pack["d"], strict=True)))
+        self.assertEqual(sorted(joined(("wu", "ru"), lambda f: [(i, f["hosts"][h], u) for i, h, u in zip(f["i"], f["h"], f["u"], strict=True)])),
+                         sorted((i, urls["hosts"][h], u) for i, h, u in zip(pack["i"], urls["h"], urls["u"], strict=True)))
+        self.assertEqual(sorted(joined(("wl", "rl"), lambda f: zip(f["i"], f["l"], strict=True))), sorted(zip(spots["i"], spots["l"], strict=True)))
+        self.assertEqual(sorted((i, a) for i, a, _ in joined("w", lambda f: f["M"])), sorted((e["i"], e["a"]) for e in core["E"]))
+        rows = files["index"]["R"]
+        self.assertEqual(rows["c"][rows["k"].index("i")], [e["i"] for e in core["E"]])
+        self.assertEqual(sum(s["n"] for s in start["ST"]["T"]["STAT"].values()), len(pack["i"]))
 
 
 if __name__ == "__main__":

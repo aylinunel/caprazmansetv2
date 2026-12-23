@@ -1,12 +1,11 @@
-"""Build the Final CM artifact from a daily-analysis `site` artifact's data, on the checked-out code.
+"""Build the Final CM artifact from a daily-analysis run's `data` artifact, on the checked-out code.
 
     python scripts/final_cm.py <data_dir> <out_dir> [--live live.json]
 
-data_dir holds core.bin and the month packs (the run's site/data). The page is always assembled from
-this checkout, never taken from the run, because a run built from an older commit would drop newer
-page changes. live.json is the artifact's list_files answer (or its "files" list); with it the script
+data_dir holds core.bin and the month packs. The page and the files it loads are always made from this
+checkout, never taken from the run, because a run built from an older commit would drop newer page changes. live.json is the artifact's list_files answer (or its "files" list); with it the script
 prints only the files that differ from the live version, grouped into publish batches that fit one
-publish_files call.
+publish_files call. Publish them in that order: the page and its file list come last, once the files they name are live.
 """
 import argparse
 import base64
@@ -28,7 +27,12 @@ LOADER = "<script>/* Çapraz Manşet data loader"
 BATCH_MAX = 60 * 2**20  # publish_files takes at most 64 MiB in one call
 
 
+LAST = ("index.html", "start.bin.txt")
+
+
 def build(data_dir: Path, out: Path) -> Path:
+    if not (data_dir / "core.bin").exists():
+        raise SystemExit(f"{data_dir} has no core.bin: use the run's `data` artifact, not its `site` artifact")
     if out.exists():
         shutil.rmtree(out)
     site.assemble(data_dir, out, title=TITLE)
@@ -53,7 +57,7 @@ def changed(out: Path, live: list[dict]) -> list[Path]:
 
 def batches(files: list[Path], limit: int = BATCH_MAX) -> list[list[Path]]:
     out, size = [[]], 0
-    for f in sorted(files, key=lambda p: p.stat().st_size, reverse=True):
+    for f in sorted(files, key=lambda p: (p.name in LAST, -p.stat().st_size)):
         n = f.stat().st_size
         assert n <= limit, f"{f} alone is over one publish call"
         if size + n > limit:
