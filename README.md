@@ -83,9 +83,10 @@ Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamin
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
 (`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
 cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
-retired). Two comparisons appear once the next media review has run with these cards: AI wording vs the
-rule-based loaded-language score (it also adds a ninth Genel bakış measure) and AI responsibility framing vs
-Anlatı haritası's 'sorumlu tutulan'. Charts use D3 7.9.0
+retired). With them the 250 reviewed events have 455 supported media findings in 220 events (2026-12-23 re-apply
+of `runs/bgm82`; the card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
+rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth Genel bakış measure) and
+AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 
