@@ -285,6 +285,7 @@ class Backfill(news.Collector):
                   "methods": [], "errors": []}
 
         incomplete = False
+        refused = False  # the publisher's own robots.txt answered 403 on every try: a block, not unfinished work
         gone = set()  # pages with a permanent answer (404/410, off-site): a rerun cannot finish them
         own_origin = "{0.scheme}://{0.netloc}".format(urlsplit(source["url"]))
         map_failed = False  # an advertised sitemap failed: only unfinished if nothing was found either
@@ -292,7 +293,7 @@ class Backfill(news.Collector):
         reported = set()
 
         async def policy_for(url):
-            nonlocal incomplete
+            nonlocal incomplete, refused
             policy, sitemaps, error = await self.robots(session, url)
             origin = urlsplit(url).scheme + "://" + urlsplit(url).netloc
             if origin not in reported:  # report each origin once per publisher
@@ -302,6 +303,7 @@ class Backfill(news.Collector):
                     # A robots failure blocks that origin, rather than silently allowing it; only the
                     # publisher's own origin leaves the run unfinished (not an image or media host).
                     incomplete |= origin == own_origin
+                    refused |= origin == own_origin and error.startswith("ClientResponseError: 403")
                     status["errors"].append({"url": origin + "/robots.txt", "error": error})
             return policy
 
@@ -658,7 +660,7 @@ class Backfill(news.Collector):
                     status["status"] = "ok"
                 incomplete |= map_failed and not status["found"]
                 if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
-                    status["status"] = "partial"
+                    status["status"] = "refused" if refused and not status["found"] else "partial"
         except TimeoutError:
             status["status"] = "partial" if status["found"] else "timeout"
             status["errors"].append({"error": "Publisher time budget exceeded; rerun to resume"})

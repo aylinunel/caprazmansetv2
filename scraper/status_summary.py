@@ -12,12 +12,14 @@ UNFINISHED = ("partial", "timeout", "error")  # the statuses that make backfill.
 def summary(status: dict) -> str:
     sources = status["sources"]
     bad = sorted((s for s in sources if s["status"] in UNFINISHED), key=lambda s: (UNFINISHED.index(s["status"]), s["name"]))
+    refused = sorted(s["name"] for s in sources if s["status"] == "refused")  # blocks: a rerun cannot finish them
+    note = f"\n{len(refused)} refused robots.txt (HTTP 403), so they were not collected: {', '.join(refused)}.\n" if refused else ""
     if not bad:
-        return f"All {len(sources)} publishers finished.\n"
+        return f"All {len(sources) - len(refused)} publishers finished.\n" + note
     rows = [f"| {s['name']} | {s['status']} | {s['found']} | {len(s.get('errors', []))} |" for s in bad]
     # Counts only: error texts hold URLs and exception messages, which stay in the status file.
     return "\n".join([f"**{len(bad)} of {len(sources)} publishers did not finish** (exit code 3).", "",
-                      "| Publisher | Status | Stories found | Errors |", "|---|---|---:|---:|", *rows, ""])
+                      "| Publisher | Status | Stories found | Errors |", "|---|---|---:|---:|", *rows, ""]) + note
 
 
 if __name__ == "__main__":

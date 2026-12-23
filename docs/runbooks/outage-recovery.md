@@ -20,7 +20,7 @@ gh api -X POST repos/aylinunel/caprazmansetv2/actions/workflows/scraper-backfill
   -f "inputs[per_day]=0" -f "inputs[per_job]=1" -f "inputs[minutes]=300"
 ```
 - Exit code 3 means some outlets are unfinished. Read `backfill_status.json` in the run's `backfill-results`
-  artifact: `partial` means the outlet stopped early (time or sitemap limit) with stories left to collect; `no_articles` means it had none.
+  artifact: `partial` means the outlet stopped early (time or sitemap limit) with stories left to collect; `no_articles` means it had none; `refused` means the outlet's firewall answered 403 to robots.txt on every try, so it was not collected and a rerun will not help (ask the publisher instead).
 - To finish the unfinished outlets, dispatch again with `inputs[sources]=<their slugs>` and
   `inputs[resume_run]=<run id>`. Stories already saved are skipped.
 - Leave out an outlet whose `candidates` count is in the hundreds of thousands (Sondakika: 821,173): it times out

@@ -18,6 +18,11 @@ class SummaryTests(unittest.TestCase):
     def test_all_finished(self):
         self.assertEqual(summary({"sources": [src("A", "complete", 1)]}), "All 1 publishers finished.\n")
 
+    def test_refused_publishers_are_named_but_do_not_count_as_unfinished(self):
+        out = summary({"sources": [src("A", "complete", 1), src("Z", "refused"), src("Y", "refused")]})
+        self.assertTrue(out.startswith("All 1 publishers finished."))
+        self.assertIn("2 refused robots.txt (HTTP 403), so they were not collected: Y, Z.", out)
+
     def test_error_text_is_never_shown(self):
         s = src("B", "error")
         s["errors"] = [{"url": "https://example.test/secret-path", "error": "TimeoutError: boom"}]
