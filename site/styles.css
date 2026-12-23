@@ -2291,6 +2291,7 @@ section.v7-how{padding-bottom:28px}
 /* phone menu or quick search open: the page behind does not scroll. On html only: a hidden body would become the scroller the sticky
    header sticks to, and the header would jump away. The gutter keeps the page from shifting when the scrollbar goes. */
 html.menu-lock{overflow:hidden;scrollbar-gutter:stable}
+html.menu-lock:has(.qs){background:color-mix(in srgb,rgb(27,24,19) 45%,var(--paper))} /* the gutter lies outside the dialog's shade: same tone */
 
 /* 8.1 Yeni */
 .v7-yn .yn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:20px;margin:28px 0}
