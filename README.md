@@ -78,13 +78,15 @@ It is excluded from `ruff` and keeps its own code style. Change it only together
 
 ### Site
 
-Örüntüler opens on **Genel bakış** (`#/oruntu?q=genel`): every outlet on nine measures (registry, rule-based,
-Anlatı haritası, AI hipotezi), a Spearman matrix with permutation p-values and Benjamini-Hochberg q (click a
+Örüntüler opens on **Genel bakış** (`#/oruntu?q=genel`): every outlet on eight measures (registry, rule-based,
+Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamini-Hochberg q (click a
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
-(`python -m capraz_pipeline.aix`, key AIX): AI concepts, AI wording vs the rule-based loaded-language score
-(headline AUC 0.48) and technique x bloc on Nasıl anlatıyor; AI responsibility framing vs Anlatı haritası's
-'sorumlu tutulan' (κ 0.08) on Kimi sorumlu tutuyor; where findings cluster on Kim neyi haber yapıyor. These
-AI analyses were computed on the 8.2 test build, when all 17 media cards were live. Charts use D3 7.9.0
+(`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
+cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab; today that is one
+of 17 (episodic framing). Two comparisons appear only once their cards pass, so the site does not show them now:
+AI wording vs the rule-based loaded-language score (needs a loaded-language, word-choice or labeling card; it
+also adds a ninth Genel bakış measure) and AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan'
+(needs the responsibility-framing card). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 
