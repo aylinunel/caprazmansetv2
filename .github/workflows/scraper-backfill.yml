@@ -103,7 +103,8 @@ jobs:
           mkdir -p results
           selection=()
           if [ -n "$SOURCES" ]; then selection=(--only "$SOURCES"); fi
-          python backfill.py --from "$START" --to "$END" "${selection[@]}" \
+          # --wayback: thin days, including outlets whose robots.txt refuses us, come from the Internet Archive
+          python backfill.py --from "$START" --to "$END" "${selection[@]}" --wayback \
             --db results/backfill.sqlite3 --status results/backfill_status.json \
             >> results/backfill.jsonl
       - name: Upload results and resumable database
