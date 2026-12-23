@@ -30,6 +30,13 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(backfill.url_dates("https://x.com/sitemap-eylul-2026.xml")[0], {(2026, 9)})
         self.assertEqual(backfill.url_dates("https://x.com/haber-1745994"), (set(), set()))
 
+    def test_compact_month_archive_names(self):
+        # Habertürk sitemap_post_202612.xml and Onedio 12-2026.xml.gz: read as undated, ~110 old months were fetched.
+        self.assertEqual(backfill.url_dates("https://x.com/sitemap_post_202612.xml")[0], {(2026, 12)})
+        self.assertEqual(backfill.url_dates("https://x.com/secure/sitemap/10-2013.xml.gz")[0], {(2013, 10)})
+        self.assertEqual(backfill.url_dates("https://x.com/story-sitemap/957")[0], set())
+        self.assertEqual(backfill.url_dates("https://x.com/haber-1745994")[0], set())
+
     def test_turkey_day_boundary(self):
         # 21:30 UTC on 30 Sept is already 1 Oct in Türkiye.
         self.assertEqual(backfill.parse_day("2026-09-30T21:30:00Z"), date(2026, 10, 1))
