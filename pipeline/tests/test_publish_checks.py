@@ -77,6 +77,13 @@ class PublishChecksTest(unittest.TestCase):
         self.assertEqual(self.check(per_day(normal + gap + [98, 10])), [])
         self.assertIn("volume", self.check(per_day(normal + gap[:1] + [10]))[0])  # the gap itself still fails
 
+    def test_busy_days_after_a_half_collected_week_pass(self):
+        # headlines (hundreds) of 24 Nov - 22 Dec 2026; 15-21 Dec pull the 14-day median down to 93
+        counts = [int(n) for n in "141 144 136 124 98 91 111 108 116 117 122 109 97 131 135 147 135 121 101 94 121 92 57 58 56 44 41 77 117".split()]
+        self.assertEqual(self.check(per_day(counts + [147, 10])), [])       # 9 Dec had 14,727
+        self.assertIn("volume", self.check(per_day(counts + [50, 10]))[0])  # a gap still fails
+        self.assertIn("volume", self.check(per_day(counts + [200, 10]))[0])
+
     def test_skip_volume_drops_only_the_volume_check(self):
         days = per_day([100] * 8 + [150, 10])
         self.check(days)
