@@ -94,6 +94,22 @@ class CiTest(unittest.TestCase):
         self.assertNotIn("GH_TOKEN", collect.split("pip install")[1])
         self.assertIn("status_summary.py part/backfill_status.json >> \"$GITHUB_STEP_SUMMARY\"", collect)
 
+    def test_quick_backfill_pushes_from_a_job_that_runs_no_scraper_code(self):
+        # The collect jobs read untrusted publisher pages with scraper code, so they hold no write token;
+        # a separate job, which installs nothing and runs no scraper code, pushes their exports.
+        text = (WORKFLOWS / "scraper-backfill.yml").read_text(encoding="utf-8")
+        jobs = text.split("\njobs:\n")[1]
+        collect = jobs.split("\n  collect:\n")[1].split("\n  push-parts:\n")[0]
+        push = jobs.split("\n  push-parts:\n")[1].split("\n  merge:\n")[0]
+        self.assertNotIn("contents: write", collect)
+        self.assertNotIn("git push", collect)
+        self.assertNotIn("GH_TOKEN", collect)
+        self.assertIn("contents: write", push)
+        self.assertIn("needs: [plan, collect]", push)
+        for banned in ("pip install", "setup-python", "npm ", "python", "backfill.py", "export_compact"):
+            self.assertNotIn(banned, push, banned)
+        self.assertIn("git push -q origin backfill-data", push)
+
     def test_failures_open_an_issue(self):
         for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
             notify = (WORKFLOWS / name).read_text(encoding="utf-8").split("\n  notify:\n")[1]
