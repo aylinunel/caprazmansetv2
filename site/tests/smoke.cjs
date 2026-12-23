@@ -29,6 +29,85 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
   /* Route checks run in POOL browser contexts at once; each context has its own storage, so they cannot see each other. */
   const POOL = 3, jobs = [];
   for (const route of ROUTES) for (const w of [1280, 390]) for (const theme of ["light", "dark"]) jobs.push([route, w, theme]);
+  /* Event page: step one side of the comparison to another outlet with buttons, arrow keys and a sideways swipe. */
+  const stepper = async (w) => {
+    const tag = `outlet steps ${w}`, touch = w === 390, ctx = await browser.newContext({ viewport: { width: w, height: 844 }, hasTouch: touch, isMobile: touch });
+    const page = await ctx.newPage(), bad = (m) => fails.push(`${tag}: ${m}`);
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await page.goto(`http://127.0.0.1:${port}/index.html#/olay?e=s4374`);
+    await page.waitForFunction(() => document.getElementById("spwrap") && !document.getElementById("app").classList.contains("intro"), null, { timeout: 60000 });
+    await sleep(1500);
+    const read = () => page.evaluate(() => {
+      const v = (i) => document.getElementById(i), up = (s) => s.toLocaleUpperCase("tr"), f = document.activeElement, sh = document.querySelector("#spwrap [data-share]").getAttribute("data-share");
+      return { a: v("spA").value, b: v("spB").value, opts: [...v("spA").options].map((o) => o.value), n: history.length, hash: location.hash, share: sh, say: v("spsay") ? v("spsay").textContent : null,
+        named: ["spA", "spB"].every((id, i) => ((document.querySelectorAll("#spcard .xvs-o")[i] || {}).textContent || "").startsWith(up(v(id).selectedOptions[0].textContent.split(" · ")[0]) + " · ")),
+        nav: document.querySelectorAll("#spcard [data-step]").length, focus: [...document.querySelectorAll("#spcard [data-step]")].indexOf(f), link: [...document.querySelectorAll("#spcard .xvs-t a")].indexOf(f), y: scrollY };
+    });
+    const next = (r, side, d) => { const l = r.opts.filter((s) => s !== (side ? r.a : r.b)); return l[(l.indexOf(side ? r.b : r.a) + d + l.length) % l.length]; };
+    /* act, then compare with what the list order says */
+    const check = async (name, side, d, act) => {
+      const r = await read(); await act(); await sleep(250); const s = await read(), k = side ? "b" : "a", o = side ? "a" : "b", want = d ? next(r, side, d) : r[k];
+      if (s[k] !== want || s[o] !== r[o]) bad(`${name}: ${r.a}/${r.b} became ${s.a}/${s.b}, expected side ${k} = ${want}`);
+      if (!s.named) bad(`${name}: the panel names other outlets than the selects`);
+      if ("#" + s.share !== s.hash) bad(`${name}: address ${s.hash}, share link ${s.share}`);
+      if (d && s.hash.includes("&a=") && !s.hash.endsWith(`&a=${s.a}&b=${s.b}`)) bad(`${name}: address does not hold the pair: ${s.hash}`);
+      if (s.n !== r.n) bad(`${name}: history grew from ${r.n} to ${s.n}`);
+      if (d && (!s.say || s.say === r.say)) bad(`${name}: change not announced`);
+      return s;
+    };
+    if ((await read()).nav !== 4) { bad("no previous/next buttons"); await ctx.close(); return; }
+    const btn = (i) => page.locator("#spcard [data-step]").nth(i), press = (i) => touch ? btn(i).tap() : btn(i).click();
+    for (const i of [1, 0, 3, 2]) {
+      await btn(i).scrollIntoViewIfNeeded(); await sleep(300);
+      const y = (await btn(i).boundingBox()).y;
+      for (let j = 0; j < 3; j++) {
+        const s = await check(`button ${i}`, i >> 1, i % 2 ? 1 : -1, () => press(i));
+        if (s.focus !== i) bad(`button ${i}: focus moved to ${s.focus}`);
+        const y2 = (await btn(i).boundingBox()).y; if (Math.abs(y2 - y) > 1.5) bad(`button ${i}: moved ${y2 - y}px`);
+      }
+    }
+    if (!touch) {
+      await btn(2).focus();
+      for (const [key, d] of [["ArrowRight", 1], ["ArrowLeft", -1]]) await check(`${key} on a button`, 1, d, () => page.keyboard.press(key));
+      const on = await page.evaluate(() => { const l = document.querySelector("#spcard .xvs-t a"); l.focus(); return +!!l.closest(".xvs-p").previousElementSibling; });   /* a coded headline can lack a link */
+      if ((await check("ArrowRight on a headline", on, 1, () => page.keyboard.press("ArrowRight"))).link !== 0) bad("focus left the headline");
+      await check("Shift+ArrowRight", 0, 0, () => page.keyboard.press("Shift+ArrowRight"));
+      await page.locator("#spwrap [data-share]").focus(); await check("ArrowRight outside the panel", 0, 0, () => page.keyboard.press("ArrowRight"));
+      const y = (await read()).y; await btn(0).focus(); await page.keyboard.press("ArrowDown"); await sleep(600);
+      if ((await read()).y <= y) bad("ArrowDown no longer scrolls the page");
+    } else {
+      const cdp = await ctx.newCDPSession(page);
+      const swipe = async (i, dx, dy) => {
+        await page.locator("#spcard .xvs-p").nth(i).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await sleep(300);
+        const t = await page.locator("#spcard .xvs-t").nth(i).boundingBox(), x = t.x + t.width / 2, y = t.y + 12;
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+        for (let j = 1; j <= 8; j++) { await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + dx * j / 8, y: y + dy * j / 8 }] }); await sleep(16); }
+        await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      };
+      await check("swipe left on side 1", 0, 1, () => swipe(0, -110, 8));
+      await check("swipe right on side 2", 1, -1, () => swipe(1, 110, -8));
+      await check("short swipe", 0, 0, () => swipe(0, -25, 0));
+      await check("diagonal swipe", 0, 0, () => swipe(0, -70, -90));
+      await page.locator("#spcard .xvs-p").first().evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); const y = (await read()).y;
+      await check("vertical swipe", 0, 0, () => swipe(0, 6, -160)); await sleep(400);
+      if ((await read()).y - y < 60) bad("a vertical swipe on the panel does not scroll the page");
+    }
+    /* The data has no event below five outlets: cut one down to three, then two. */
+    for (const n of [3, 2]) {
+      const id = await page.evaluate((k) => {
+        const D = CM.data, lean = new Set(D.S.filter((s) => s.lean != null).map((s) => s.s)), coded = JSON.stringify(D.N);
+        const e = D.E.find((x) => !coded.includes(x.i) && !x.cut && x.s.filter((s) => lean.has(s)).length >= 3); if (!e) return null;
+        e.cut = 1; e.s = e.s.filter((s) => lean.has(s)).slice(0, k); location.hash = "#/olay?e=" + e.i; return e.i;
+      }, n);
+      await until(page, (k) => document.querySelectorAll("#spA option").length === k, n); await sleep(600);
+      const r = await read();
+      if (r.opts.length !== n) { bad(`could not stage an event with ${n} outlets (${id}: ${r.opts.length})`); continue; }
+      if (r.nav !== (n > 2 ? 4 : 0)) bad(`${n} outlets: ${r.nav} step buttons`);
+      if (n > 2) { await check("3 outlets, next", 0, 1, () => press(1)); await check("3 outlets, back", 0, -1, () => press(0)); }
+      else if (!touch) { await page.locator("#spcard .xvs-t a").first().focus(); await check("2 outlets, ArrowRight", 0, 0, () => page.keyboard.press("ArrowRight")); }
+    }
+    await ctx.close();
+  };
   let started = 0;
   const one = async ([route, w, theme]) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 800 } });
@@ -174,6 +253,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         return /bağlam gerekli|desteklendi|inceleyiciler ayrıştı/.test(yz) ? "status label in .yz" : "ok";
       });
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
+      if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
     }
     if (route.startsWith("#/oruntu?q=")) {
       const bad = await page.evaluate(() => {

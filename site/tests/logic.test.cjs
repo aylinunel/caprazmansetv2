@@ -1,6 +1,13 @@
 const test = require("node:test"), assert = require("node:assert");
 const L = require("../js/v7/logic.js");
 
+test("stepOutlet follows the list, wraps round and passes over the other side", () => {
+  const l = ["a", "b", "c", "d"], s = (cur, other, dir, list = l) => L.stepOutlet(list, cur, other, dir);
+  assert.deepEqual([s("a", "d", 1), s("b", "d", -1)], ["b", "a"]);
+  assert.deepEqual([s("a", "b", 1), s("c", "b", -1)], ["c", "a"]);
+  assert.deepEqual([s("d", "b", 1), s("a", "b", -1), s("c", "d", 1), s("b", "a", -1)], ["a", "d", "a", "d"]);
+  assert.deepEqual([s("a", "c", 1, ["a", "b", "c"]), s("a", "c", -1, ["a", "b", "c"])], ["b", "b"]);
+});
 test("weekEvents filters, orders by score desc, unknown week", () => {
   const N = { a: { score: 0.2 }, b: { score: 0.9 }, c: { score: 0.5 }, d: {} };
   const NW = [{ k: "w8", keys: ["a", "b", "c", "d"] }];
