@@ -107,6 +107,9 @@ jobs:
           python backfill.py --from "$START" --to "$END" "${selection[@]}" --wayback \
             --db results/backfill.sqlite3 --status results/backfill_status.json \
             >> results/backfill.jsonl
+      - name: List unfinished and thin publishers in the job summary
+        if: always() && hashFiles('scraper/results/backfill_status.json') != ''
+        run: python status_summary.py results/backfill_status.json >> "$GITHUB_STEP_SUMMARY"
       - name: Upload results and resumable database
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -212,7 +215,16 @@ jobs:
           fi
           # 0 = done, 3 = some publishers partial, 2 = nothing found in this group (only this job's
           # publishers, not the whole run); anything else is a crash or bad input.
+          if [ "$code" = 2 ]; then
+            echo "::warning::Group $GROUP found no stories (exit code 2)"
+            echo "**Group $GROUP found no stories** (exit code 2)." >> "$GITHUB_STEP_SUMMARY"
+          fi
           [ "$code" = 0 ] || [ "$code" = 3 ] || [ "$code" = 2 ]
+      # Before the commit step: it checks out backfill-data, which removes status_summary.py.
+      # Without to_branch the merge job summarises the whole run instead.
+      - name: List unfinished and thin publishers in the job summary
+        if: always() && inputs.to_branch && hashFiles('scraper/part/backfill_status.json') != ''
+        run: python status_summary.py part/backfill_status.json >> "$GITHUB_STEP_SUMMARY"
       - name: Commit compact export to backfill-data
         if: always() && inputs.to_branch && env.id != ''
         env:
@@ -259,6 +271,9 @@ jobs:
           pattern: part-*
           path: scraper/parts
       - run: python3 merge_results.py parts results
+      - name: List unfinished and thin publishers in the job summary
+        if: always() && hashFiles('scraper/results/backfill_status.json') != ''
+        run: python3 status_summary.py results/backfill_status.json >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: backfill-results
