@@ -101,6 +101,13 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual(news.page_candidates(page, "https://example.com/", 5),
                          ["https://example.com/ekonomi/faiz-karari-aciklandi-123456"])
 
+    def test_placeholder_dates_are_no_date(self):
+        # CMS defaults for "no date"; near the ends of the calendar a zone change overflows.
+        for value in ("0001-01-01T00:00:00+03:00", "0001-01-01T00:00:00Z", "0001-01-01T00:00:00",
+                      "9999-12-31T23:59:59-03:00", "9999-12-31T23:59:59Z"):
+            with self.subTest(value):
+                self.assertIsNone(extract.date(value))
+
     def test_feed_authors_categories_and_images(self):
         rss = '''<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/">
         <channel><item><title>Haber</title><link>https://example.com/haber-1</link>
