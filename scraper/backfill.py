@@ -45,6 +45,7 @@ WAYBACK_DELAY = 1.0  # seconds between request starts to the archive, shared by 
 WAYBACK_LIMIT = 300
 WAYBACK_TIMEOUT = 60  # CDX index queries took over 20 s in the first live run
 WAYBACK_BELOW = 10  # ask the archive for each day on which the publisher's own routes yield fewer URLs
+OLDER_STOP = 300  # undated stories in a row older than the window: the rest of a newest-first archive is older still
 COMMON_MAPS = ("/sitemap.xml", "/sitemap_index.xml", "/sitemap/index.xml", "/sitemaps/sitemap.xml",
                "/sitemap-index.xml", "/news-sitemap.xml", "/sitemap_news.xml",
                # Google News maps used by fundus for Habertürk and NTV.
@@ -71,6 +72,12 @@ NON_NEWS_PATH = re.compile(r"/(?:spor|sport|futbol|basketbol|voleybol|magazin|ya
                            r"teknoloji|tekno|otomobil|oto|astroloji|burc|galeri|foto|video|yemek|tarif|kadin|"
                            r"seyahat|turizm|emlak|moda|unluler|dizi|tv-rehberi|ruya|bilmece|sans-oyun|"
                            r"hava-durumu|namaz|eczane|ilan|resmi-ilan|webtv|podcast)(?:/|-|$)", re.I)
+
+
+def story_number(url: str) -> int:
+    """The number a story URL ends with (haber-...-20552314/), which grows over time; 0 without one."""
+    m = re.search(r"(\d+)(?:-haberi)?(?:\.html?)?/?$", urlsplit(url).path)
+    return int(m.group(1)) if m else 0
 
 
 def month_span(start: Date, end: Date) -> set[tuple[int, int]]:
@@ -387,6 +394,10 @@ class Backfill(news.Collector):
                                     status["sitemaps_pruned"] += len(stale)
                                 else:
                                     children = stale
+                                # Which end of a numbered, undated archive is new is unknown: read from both, last page first,
+                                # so --max-sitemaps cannot spend a run on the oldest years.
+                                if not any(entry["lastmod"] for entry in entries):
+                                    children = [c for pair in zip(reversed(children), children, strict=True) for c in pair][:len(children)]
                                 # Prioritize dated archives, but always visit undated children too.
                                 children.sort(key=lambda item: not item[1])
                                 queue.extend(children)
@@ -486,7 +497,9 @@ class Backfill(news.Collector):
                     lastmod = parse_day(entry["lastmod"])
                     hints[url] = ((1, url_day) if url_day else
                                   (2, lastmod) if self.in_window(lastmod) else (3, None))
-                ordered = sorted(candidates.items(), key=lambda item: hints[item[0]][0])
+                # Undated stories newest first (highest number), so a time limit cuts the oldest ones.
+                ordered = sorted(candidates.items(), key=lambda item: (
+                    hints[item[0]][0], -story_number(item[0]) if hints[item[0]][0] == 3 else 0))
                 if per_day:
                     # Round-robin across days so a capped run covers the whole window evenly
                     # instead of filling the first days and timing out on the rest.
@@ -509,6 +522,7 @@ class Backfill(news.Collector):
 
                 attempted = 0
                 page_limit = False
+                older = Counter()  # undated stories in a row before the window, per number length (one id sequence each)
                 # Quota runs fetch concurrently but reserve a day's slot before each request,
                 # so filled days are never overfetched (in-flight requests count against the cap).
                 pending = dict.fromkeys(days, 0)
@@ -536,6 +550,9 @@ class Backfill(news.Collector):
                         status["found"] += 1
                         return
                     if url in checked or page_limit:
+                        return
+                    digits = len(str(number)) if hints[url][0] == 3 and (number := story_number(url)) else 0
+                    if older[digits] >= OLDER_STOP:
                         return
                     # Robots also applies when metadata means no page request is needed.
                     policy = await policy_for(url)
@@ -589,6 +606,10 @@ class Backfill(news.Collector):
                         else:
                             incomplete = True
                         return
+                    if digits:
+                        older[digits] = older[digits] + 1 if article_day < self.start else 0
+                        if older[digits] == OLDER_STOP:
+                            status["errors"].append({"error": f"{OLDER_STOP} undated stories in a row were older than the window; skipped the rest"})
                     if not self.in_window(article_day):
                         status["out_of_window"] += 1
                         self.mark_checked(source["slug"], url, article_day)
@@ -624,9 +645,10 @@ class Backfill(news.Collector):
                 if per_day:
                     status["per_day"] = per_day
                     status["days_full"] = sum(counts[d] >= per_day for d in days)
-                    status["days_empty"] = sum(counts[d] == 0 for d in days)
                     if all(counts[d] >= per_day for d in days):
                         status["found"] = max(status["found"], sum(counts.values()))
+                have = {parse_day(row[0]) for row in self.db.execute("SELECT published_at FROM articles WHERE source=?", (source["slug"],))}
+                status["days_empty"] = sum(d not in have for d in days)  # "ok" only means the publisher's own lists were read
                 if status["found"]:
                     status["status"] = "ok"
                 incomplete |= map_failed and not status["found"]
@@ -636,8 +658,8 @@ class Backfill(news.Collector):
             status["status"] = "partial" if status["found"] else "timeout"
             status["errors"].append({"error": "Publisher time budget exceeded; rerun to resume"})
         status["seconds"] = round(time.monotonic() - started, 1)
-        LOG.info("%-18s %-11s sitemaps=%d candidates=%d found=%d new=%d", source["slug"], status["status"],
-                 status["sitemaps"], status["candidates"], status["found"], status["new"])
+        LOG.info("%-18s %-11s sitemaps=%d candidates=%d found=%d new=%d days_empty=%s", source["slug"], status["status"],
+                 status["sitemaps"], status["candidates"], status["found"], status["new"], status.get("days_empty", "?"))
         return status
 
 

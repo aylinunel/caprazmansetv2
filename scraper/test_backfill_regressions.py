@@ -85,6 +85,36 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(status['status'], 'partial')
         self.assertTrue(any('--max-sitemaps' in e['error'] for e in status['errors']))
 
+    async def test_numbered_undated_archive_is_read_newest_first(self):
+        # Sondakika: 1,733 undated archive pages, oldest first; the run stopped in 2012.
+        maps = {'/sitemap.xml': index(*(f'/archive.aspx?Page={n}' for n in range(1, 51)))}
+        for n in range(1, 51):
+            maps[f'/archive.aspx?Page={n}'] = urls((f'/haber-{n}1/', ''), (f'/haber-{n}2/', ''))
+            for i in (1, 2):
+                maps[f'/haber-{n}{i}/'] = page(f'Story {n}{i}', '2026-09-05' if n == 50 else '2012-01-05')
+        self.args.max_sitemaps, self.args.max_pages = 12, 2  # nine standard map addresses come first
+        _, rows, status, hits = await self.run_maps(maps)
+        self.assertEqual({r['title'] for r in rows}, {'Story 501', 'Story 502'})
+        self.assertIn('/archive.aspx?Page=1', hits)  # both ends: some archives list the newest page first
+
+    async def test_undated_archive_stops_once_it_is_older_than_the_window(self):
+        paths = [f'/haber-{n}/' for n in range(100, 200)]
+        maps = {'/sitemap.xml': urls(*((p, '') for p in [*paths, '/about-us-story'])),
+                '/about-us-story': page('No number', '2026-09-07'),
+                **{p: page(p, '2026-09-05' if p >= '/haber-190/' else '2026-08-01') for p in paths}}
+        self.args.max_pages = 1000
+        with patch.object(backfill, 'OLDER_STOP', 5):
+            code, rows, status, hits = await self.run_maps(maps)
+        self.assertEqual(len(rows), 11)  # the ten in the window, and the page without a number
+        self.assertLess(len(hits), 40)
+        self.assertEqual((code, status['status']), (0, 'ok'))
+        self.assertTrue(any('older than the window' in e['error'] for e in status['errors']))
+
+    async def test_days_without_a_story_are_reported_for_a_finished_publisher(self):
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        _, _, status, _ = await self.run_maps(maps)
+        self.assertEqual((status['status'], status['days_empty']), ('ok', 39))
+
     async def test_sitemap_limit_is_a_note_in_a_dated_only_run(self):
         self.args.max_sitemaps, self.args.dated_only = 1, True
         maps = {'/news.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
