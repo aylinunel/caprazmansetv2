@@ -9,7 +9,7 @@ Phase: **Done and published (PRs 36 and 40); the remaining fixes are in `.10x/sp
 - [x] Event pages open with one side-by-side panel (`vsBlock`, `.xvs`): the two furthest narratives where coded, else the
   furthest-left and furthest-right outlet; the same panel leads the Anlatı event page. Published (PR 41).
 - [x] "Ayrışan nokta" on event pages: a stage and cards (`pSplits` in `press.js`, `.ayn` in `styles.css`), replacing the split accordion.
-  Built on the branch; not merged or published yet.
+  Published (PR 44).
 
 ## simbench (2026-12-19)
 Phase: **Built on `claude/simbench`; awaiting owner merge**
