@@ -18,6 +18,11 @@ on:
   schedule:
     - cron: '41 1 * * *'  # 04:41 Türkiye, after the 00:17 UTC collection
   workflow_dispatch:
+    inputs:
+      skip_volume:
+        description: Skip only the volume check, once (after a partial backfill skews the 7-day median)
+        type: boolean
+        default: false
 
 permissions:
   contents: read  # analyse installs packages (pip, npm): it never holds a write token. save-state and notify widen their own.
@@ -97,7 +102,9 @@ jobs:
           key: pipeline-root-${{ github.run_id }}
       - name: Publish checks (volume, freshness, outlets, event ids, sizes, privacy)
         working-directory: pipeline
-        run: python -m capraz_pipeline.publish_checks ../state --prev ../prev --site ../build-site
+        env:
+          SKIP_VOLUME: ${{ inputs.skip_volume && '--skip-volume' || '' }}  # scheduled runs have no inputs: never skipped
+        run: python -m capraz_pipeline.publish_checks ../state --prev ../prev --site ../build-site $SKIP_VOLUME
       - name: Install Playwright Chromium
         run: npm ci && npx playwright install --with-deps chromium
       - name: Smoke render

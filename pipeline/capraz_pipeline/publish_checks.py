@@ -76,7 +76,7 @@ def privacy(out: Path) -> list[str]:
     return [f"privacy: {found} national ID numbers in titles or ledes"] if found else []
 
 
-def run(out: Path, prev: Path | None, site: Path, today: date) -> list[str]:
+def run(out: Path, prev: Path | None, site: Path, today: date, skip_volume: bool = False) -> list[str]:
     core = _load(out / "core.bin")
     per_day = core["meta"]["perDay"]
     prev_members, limit = {}, ID_CHURN_MAX
@@ -85,7 +85,7 @@ def run(out: Path, prev: Path | None, site: Path, today: date) -> list[str]:
     elif prev and (prev / "core.bin").exists():   # seeded from the frozen site: ids are in core.bin
         prev_members, limit = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}, ID_CHURN_MAX_SEED
     new_members = json.loads((out / "events-members.json").read_text())
-    return (freshness(per_day, today) + volume(per_day) + outlets(core)
+    return (freshness(per_day, today) + ([] if skip_volume else volume(per_day)) + outlets(core)
             + id_churn(prev_members, new_members, limit) + sizes(site) + privacy(out))
 
 
@@ -96,8 +96,11 @@ def main(argv=None) -> int:
     p.add_argument("--prev", type=Path)
     p.add_argument("--site", type=Path, required=True)
     p.add_argument("--today", type=date.fromisoformat, default=datetime.now(UTC).date())
+    p.add_argument("--skip-volume", action="store_true", help="one manual run only: after a partial backfill skews the median")
     a = p.parse_args(argv)
-    failed = run(a.out, a.prev, a.site, a.today)
+    if a.skip_volume:
+        print("volume check skipped for this run (--skip-volume)")
+    failed = run(a.out, a.prev, a.site, a.today, a.skip_volume)
     print("\n".join(failed) or "publish checks: all passed")
     return 1 if failed else 0
 

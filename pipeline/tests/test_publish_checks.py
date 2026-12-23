@@ -70,6 +70,14 @@ class PublishChecksTest(unittest.TestCase):
     def test_volume_spike_fails(self):
         self.assertIn("volume", self.check(per_day([100] * 8 + [150, 10]))[0])
 
+    def test_skip_volume_drops_only_the_volume_check(self):
+        days = per_day([100] * 8 + [150, 10])
+        self.check(days)
+        out = self.tmp / "out"
+        self.assertEqual(pc.run(out, self.tmp / "prev", out, TODAY, skip_volume=True), [])
+        write_build(out, days, self.members, title=f"TC {VALID}")
+        self.assertTrue(pc.run(out, self.tmp / "prev", out, TODAY, skip_volume=True)[0].startswith("privacy"))
+
     def test_stale_collection_fails(self):
         days = {(TODAY - timedelta(days=i)).isoformat(): 100 for i in range(2, 12)}
         self.assertTrue(any(f.startswith("freshness") for f in self.check(days)))
