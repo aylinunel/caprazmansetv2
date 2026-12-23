@@ -10,7 +10,7 @@ for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { 
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
 const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel"];
+  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -235,6 +235,48 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("Bu veriyle ölçülemiyor") && document.body.textContent.includes("niyet hakkında bir şey söylemez")))) fails.push(`${tag}: method page lacks the Medyanın oyunları lists`);
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("bütün AI bulguları hipotez olarak gösterilir")))) fails.push(`${tag}: method page lacks the 8.2 explanation of how AI findings are shown`);
+    if (route === "#/yok" || route === "#/git?a=yok") {
+      /* R8: its own page inside the shell, with search and a way home, and no nav item marked current */
+      const want = route === "#/yok" ? "Sayfa bulunamadı" : "Haber bulunamadı";
+      const got = await page.evaluate(() => [(document.querySelector("#view h1") || {}).textContent, document.title.split(" · ")[0],
+        !!document.getElementById("nav") && !!document.querySelector("footer"), document.querySelectorAll('[aria-current="page"], .xnav-a.on, .mobmenu .is-active').length,
+        !!document.querySelector('#view a[href="#/"]'), location.hash]);
+      if (got.join("|") !== [want, want, true, 0, true, route].join("|")) fails.push(`${tag}: not-found page (h1, title, shell, current, home link, hash): ${got.join("|")}`);
+      await page.fill("#view input[type=search]", "deprem").catch((e) => console.log(tag, e.message)); await page.press("#view input[type=search]", "Enter").catch((e) => console.log(tag, e.message));
+      await until(page, () => document.querySelector("#sq"));
+      const q = await page.evaluate(() => [location.hash, (document.querySelector("#sq") || {}).value].join("|"));
+      if (q !== "#/ara?q=deprem|deprem") fails.push(`${tag}: search box gave ${q}`);
+    }
+    if (route === "#/yok" && w === 1280 && theme === "light") {
+      /* valid, old and shared addresses and in-page anchor names never reach the not-found page */
+      const open = async (h) => {
+        await page.evaluate((x) => { location.hash = x; }, h); await sleep(700);
+        return page.evaluate(() => (document.querySelector("#view h1, #view h2") || {}).textContent || "");
+      };
+      for (const h of ["", "#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/benim?t=denge", "#/anlati", "#/kurumlar?t=partiler", "#/yontem", "#/oruntu?q=hiz",
+        "#/ara", "#/kurum?s=aa", "#/olay?e=s4374", "#/yonetim", "#/yenilikler", "#/yeni82", "#/?shadow=1", "#/bulgular", "#/yz", "#/yanlilik", "#/harita", "#/karsilastir", "#/ilan",
+        "#olay-s4374", "#olaylar-t-kor", "#kurumlar-t-partiler", "#view", "#bu-hafta"]) {
+        const t = await open(h);
+        if (!t || /bulunamadı/.test(t)) fails.push(`${tag}: "${h}" shows "${t}"`);
+      }
+      for (const h of ["#/yok", "#/olaylar/yok", "#/git", "#/git?a=constructor"]) {
+        const t = await open(h);
+        if (!/bulunamadı/.test(t)) fails.push(`${tag}: "${h}" shows "${t}", want a not-found page`);
+      }
+      /* the skip link moves focus and leaves the page and address alone */
+      const before = await open("#/olaylar");
+      await page.focus(".skip"); await page.keyboard.press("Enter"); await sleep(700);
+      const after = await page.evaluate(() => [location.hash, (document.querySelector("#view h1, #view h2") || {}).textContent, document.activeElement.id].join("|"));
+      if (after !== `#/olaylar|${before}|view`) fails.push(`${tag}: skip link gave ${after}`);
+      /* a known story whose links cannot load keeps the loading message */
+      const dctx = await browser.newContext(), dp = await dctx.newPage();
+      await dp.route(/\/data\/u-[\d-]+\.bin/, (r) => r.abort());
+      const id = await page.evaluate(() => window.DATA.A[0].i);
+      await dp.goto(`http://127.0.0.1:${port}/index.html#/git?a=${encodeURIComponent(id)}`);
+      await until(dp, () => /açılamadı/.test(document.body.textContent), null, 30000);
+      if (!(await dp.evaluate(() => /Haber bağlantısı açılamadı/.test(document.body.textContent)))) fails.push(`${tag}: a failed link load lost its message`);
+      await dctx.close();
+    }
     if (route.startsWith("#/yontem")) {
       const bad = await page.evaluate((r) => {
         const ids = ["veri", "olay", "dil", "anlati", "yz", "yzicerik", "turkiye", "kavramlar", "sinir", "kaynak"];

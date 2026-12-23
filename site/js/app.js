@@ -329,8 +329,19 @@ var ADMIN = { p: "/yonetim", label: "Yönetim", fn: pgAdmin, tabs: [
 function secFor(path) {
   if (path === ADMIN.p) return ADMIN;
   if (DETAIL[path]) path = DETAIL[path].of;
-  return SECTIONS.filter(function (s) { return s.p === path; })[0] || SECTIONS[0];
+  return SECTIONS.filter(function (s) { return s.p === path; })[0] || null;
 }
+/* An address with no page, or a story link whose id is not in the data: a normal page that says so, with no nav item lit. */
+function missingSec(title, text, links) {
+  return { p: null, label: title, fn: function () {
+    return '<div class="wrap page"><div class="phead"><h1>' + title + '</h1><p class="lede">' + text + "</p></div>" +
+      '<form role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false">' +
+      '<input type="search" name="q" class="xsearch" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
+      '<p style="margin-top:16px">' + links.map(function (l) { return '<a class="chip" href="' + l[0] + '">' + l[1] + "</a>"; }).join(" ") + "</p></div>";
+  } };
+}
+var NO_PAGE = missingSec("Sayfa bulunamadı", "Bu adreste bir sayfa yok.", [["#/", "Ana sayfaya dön"]]);
+var NO_STORY = missingSec("Haber bulunamadı", "Bu bağlantıdaki haber sitedeki veride yok.", [["#/ara", "Haber ara"], ["#/", "Ana sayfaya dön"]]);
 function go(h) { location.hash = h; }
 
 
@@ -5104,20 +5115,21 @@ function route() {
     });
   }
   /* a placeholder opened directly (middle-click, new tab, copied link): wait for the URLs, then go to the story */
-  if (path === "/git") {
+  if (path === "/git" && Object.prototype.hasOwnProperty.call(ART, params.a)) {
     var gone = function () {
       document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">Haber bağlantısı açılamadı</h1>' +
         '<p class="lede">Bağlantılar şu anda yüklenemiyor. Sayfayı yenileyip yeniden deneyin ya da <a class="lnk" href="#/">ana sayfaya dönün</a>.</p></section>';
     };
     var known = ART[params.a];
-    if (known && known.u) { location.replace(known.u); return; }
+    if (known.u) { location.replace(known.u); return; }
     window.cmUrls().then(function () { var a = ART[params.a]; if (a && a.u) location.replace(a.u); else gone(); }, gone);
     return;
   }
   var rd = redirectRoute(path, params);
   if (rd) { location.replace("#" + rd); return; }
   var det = DETAIL[path];
-  var sec = secFor(path);
+  /* a name without a slash (#view, #bu-hafta) is an anchor inside a page, not an address: it keeps showing the home page */
+  var sec = secFor(path) || (path === "/git" ? NO_STORY : path.charAt(0) === "/" ? NO_PAGE : SECTIONS[0]);
   var fn = det ? det.fn : sec.fn;
   var tab = det ? null : tabOf(sec, params);
   var home = false;
@@ -5603,6 +5615,10 @@ try {
   }
 } catch (err) {}
 addEventListener("hashchange", route);
+/* "İçeriğe atla" moves focus without touching the address, which would draw the home page over the current one */
+document.addEventListener("click", function (ev) {
+  if (ev.target.closest && ev.target.closest("a.skip")) { ev.preventDefault(); $("#view").focus(); }
+});
 addEventListener("resize", function () { clearTimeout(window._lt); window._lt = setTimeout(layoutPills, 120); });
 route();
 })();
