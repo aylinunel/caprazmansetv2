@@ -6,13 +6,13 @@ import json
 import sys
 from pathlib import Path
 
-UNFINISHED = ("partial", "timeout", "error")  # the statuses that make backfill.py exit 3
+from news import REFUSED, UNFINISHED
 
 
 def summary(status: dict) -> str:
     sources = status["sources"]
     bad = sorted((s for s in sources if s["status"] in UNFINISHED), key=lambda s: (UNFINISHED.index(s["status"]), s["name"]))
-    refused = sorted(s["name"] for s in sources if s["status"] == "refused")  # blocks: a rerun cannot finish them
+    refused = sorted(s["name"] for s in sources if s["status"] == REFUSED)  # blocks: a rerun cannot finish them
     note = f"\n{len(refused)} refused robots.txt (HTTP 403), so they were not collected: {', '.join(refused)}.\n" if refused else ""
     # "ok" only means the publisher's lists were read; older status files have no days_empty.
     thin = sorted((s for s in sources if s["status"] == "ok" and s.get("days_empty")), key=lambda s: (-s["days_empty"], s["name"]))

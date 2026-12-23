@@ -284,7 +284,7 @@ class Backfill(news.Collector):
     async def collect(self, session, source):
         started = time.monotonic()
         status = {"source": source["slug"], "name": source["name"], "url": source["url"],
-                  "checked_at": news.now(), "status": "no_articles", "window": [str(self.start), str(self.end)],
+                  "checked_at": news.now(), "status": news.NO_ARTICLES, "window": [str(self.start), str(self.end)],
                   "sitemaps": 0, "candidates": 0, "found": 0, "new": 0, "requests": 0, "skipped_robots": 0,
                   "out_of_window": 0, "unparsed": 0, "section_skipped": 0, "sitemaps_pruned": 0,
                   "feeds": 0, "listing_pages": 0, "listing_candidates": 0, "wayback_candidates": 0,
@@ -666,12 +666,12 @@ class Backfill(news.Collector):
                 have = {parse_day(row[0]) for row in self.db.execute("SELECT published_at FROM articles WHERE source=?", (source["slug"],))}
                 status["days_empty"] = sum(d not in have for d in days)  # "ok" only means the publisher's own lists were read
                 if status["found"]:
-                    status["status"] = "ok"
+                    status["status"] = news.OK
                 incomplete |= map_failed and not status["found"]
                 if incomplete and not (per_day and all(counts[d] >= per_day for d in days)):
-                    status["status"] = "refused" if refused and not status["found"] else "partial"
+                    status["status"] = news.REFUSED if refused and not status["found"] else news.PARTIAL
         except TimeoutError:
-            status["status"] = "partial" if status["found"] else "timeout"
+            status["status"] = news.PARTIAL if status["found"] else news.TIMEOUT
             status["errors"].append({"error": "Publisher time budget exceeded; rerun to resume"})
         status["seconds"] = round(time.monotonic() - started, 1)
         LOG.info("%-18s %-11s sitemaps=%d candidates=%d found=%d new=%d days_empty=%s", source["slug"], status["status"],
