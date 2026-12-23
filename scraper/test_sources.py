@@ -5,7 +5,7 @@ from pathlib import Path
 # Every key an outlet may carry in sources.json and its JSON type, so a typo in a setting fails CI
 # instead of being silently ignored.
 KEYS = {"name": str, "slug": str, "url": str, "feeds": list, "sitemaps": list, "recent_pages": list,
-        "skip_sitemaps": list, "closed": str, "feed_gmt_is_local": bool}
+        "skip_sitemaps": list, "story_path": str, "closed": str, "feed_gmt_is_local": bool}
 LISTS_OF_STRINGS = {k for k, t in KEYS.items() if t is list}
 
 
