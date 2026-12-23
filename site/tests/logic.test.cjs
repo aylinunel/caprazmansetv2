@@ -220,6 +220,12 @@ const OUT = [["sondakika", "Son Dakika", "right"], ["hurriyet", "Hürriyet", "mi
 const DIFF1 = "hurriyet, aksam, trthaber, tgrt, ntv, aa, birgun ve ahaber 41 tutuklamayı; sondakika, yenisafak, star, haberturk, mynet ve karar 72 gözaltıyı öne çıkarıyor; haberler, yenisafak, mynet ve cumhuriyet İçişleri Bakanlığı duyurusunu anıyor; sabah 'sözde yardım kuruluşlarına finans' gerekçesini, ahaber 'ağır darbe' ifadesini ekliyor.";
 const DIFF2 = "Gözaltı sayısı kurumlara göre değişiyor (trthaber, diken, tele1, dirilis 36; takvim 41; sabah 53 gözaltı kararı; star 53 şüpheli); habertürk ve dirilis operasyonu Bakan Gürlek'in adıyla duyuruyor; ntv kadınların fotoğraftan seçildiği ayrıntıyı, ahaber aldatılan eşin CİMER ihbarını, takvim 2 milyon euroluk ağı öne çıkarıyor.";
 
+test("pStack: far dots stay on the line, near ones stack above, below, then further", () => {
+  assert.deepEqual(L.pStack([10, 50, 90], 10, 200), [0, 0, 0]);
+  assert.deepEqual(L.pStack([50, 50, 52, 50], 10, 200), [0, -10, 10, -20]);
+  assert.deepEqual(L.pStack([50, 55], 10, 200), [0, 0]); /* exactly one gap apart */
+  assert.deepEqual(L.pStack([], 10, 200), []);
+});
 test("pSplitPoints: w10-s5316 gives 4 panels with blocs", () => {
   const p = L.pSplitPoints(DIFF1, OUT);
   assert.deepEqual(p.map((x) => x.bloc), ["right", "right", "right", "right"]);

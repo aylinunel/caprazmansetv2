@@ -32,7 +32,7 @@ function olayKisaca(e) {
     var inner = pGlass(6) +
       (q.happened ? '<div class="p-ne">' + pHead("Kısaca", "Ne oldu") + pLead(q.happened) + pTickets(pNums(q.happened)) + "</div>" : "") +
       (q.agree ? pHead("Kısaca", "Ortak nokta") + pCommon(side("left"), q.agree, side("right")) : "") +
-      (q.differ ? pHead("Kısaca", "Ayrışan nokta") + pSplits(pSplitPoints(q.differ, outs)) : "");
+      (q.differ ? pHead("Kısaca", "Ayrışan nokta") + pSplits(pSplitPoints(q.differ, outs), e.s) : "");
     return '<section class="sec v7-kisaca">' + (n.status === "agent_coded" ? '<div class="yz">' + yzBadge() + inner + "</div>" : inner) + "</section>";
   }
   var pair = SPLITPAIR[e.i] || defaultPair(e), a = pair && artOf(e, pair[0]), b = pair && artOf(e, pair[1]);

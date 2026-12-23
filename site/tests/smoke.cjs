@@ -325,7 +325,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const q = await page.evaluate(() => {
         const ps = [...document.querySelectorAll(".ym-panel")], vis = ps.filter((p) => !p.hidden && p.offsetParent !== null);
         const nums = [...document.querySelectorAll(".ym-panel>h2.ym-h:not(.ym-ch0)")];
-        return { m: document.querySelectorAll("#view [data-m]").length, bad: document.querySelectorAll("#view .p-cap,#view .p-splits,#view .p-glass,#view .panel.xwalk-s").length,
+        return { m: document.querySelectorAll("#view [data-m]").length, bad: document.querySelectorAll("#view .p-cap,#view .ayn,#view .p-glass,#view .panel.xwalk-s").length,
           panels: ps.length, vis: vis.length, chap: vis[0] && vis[0].dataset.ch, toc: document.querySelectorAll(".ym-toc a").length,
           on: [...document.querySelectorAll(".ym-toc a.on")].map((a) => a.getAttribute("href")),
           h2: nums.length === 12 && nums.every((h, i) => h.textContent.startsWith((i + 1) + ".")),
@@ -578,13 +578,20 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         .filter((s) => s !== "none none auto")); };
       const k = await page.evaluate(() => ({
         lead: document.querySelectorAll(".v7-kisaca [data-m=lead]").length,
-        panels: document.querySelectorAll("[data-m=splits] .panel").length,
+        panels: document.querySelectorAll("[data-m=splits] .ayn-c").length,
         hs: document.documentElement.scrollWidth > innerWidth }));
       k.tf = await tfProbe();
       if (k.lead !== 1) fails.push(`kisaca ${w}: ${k.lead} [data-m=lead] in .v7-kisaca`);
-      if (k.panels < 2) fails.push(`kisaca ${w}: ${k.panels} split panels`);
+      if (k.panels < 2) fails.push(`kisaca ${w}: ${k.panels} Ayrışan nokta cards`);
       if (k.tf.length) fails.push(`kisaca ${w}: transformed ancestor ${k.tf.join(" | ")}`);
       if (k.hs) fails.push(`kisaca ${w}: horizontal scroll`);
+      /* Ayrışan nokta: wide, the last card fills the stage and the height stays; phone, only the sentences show until a fold opens */
+      const ay = () => page.evaluate(() => { const vis = (q) => [...document.querySelectorAll(q)].filter((x) => x.offsetWidth && getComputedStyle(x).visibility === "visible").length;
+        return { h: document.querySelector(".ayn").offsetHeight, on: [...document.querySelectorAll(".ayn-c")].findIndex((x) => x.classList.contains("on")), stages: vis(".ayn-o"), names: vis(".ayn-nm"), pressed: vis('.ayn-k[aria-pressed="true"]') }; });
+      const a0 = await ay();
+      await page.locator(w === 390 ? ".ayn-fold" : ".ayn-k").last().click(); await sleep(500);
+      const a1 = await ay();
+      if (w === 390 ? a0.stages !== k.panels || a0.names !== 0 || a1.names !== 1 : a1.on !== k.panels - 1 || a1.stages !== 1 || a1.pressed !== 1 || a1.h !== a0.h) fails.push(`kisaca ${w}: Ayrışan nokta ${JSON.stringify([a0, a1])}`);
       await page.evaluate(() => { location.hash = "#/olay?e=s5316"; }); await sleep(1500);
       const t = await page.evaluate(() => document.querySelectorAll("[data-m=tickets] .tix").length);
       if (t !== 3) fails.push(`kisaca ${w}: s5316 has ${t} tickets, want 3`);

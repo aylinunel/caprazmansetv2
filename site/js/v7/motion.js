@@ -119,13 +119,8 @@ MOTION_K.common = function (el, first) {
   tl.from(el.querySelector(".pc-band"), { opacity: 0, scale: .94, duration: 1, ease: "power2.out" }, .4);
 };
 MOTION_K.splits = function (el, first) {
-  var ps = [].slice.call(el.querySelectorAll(".panel")), on = function (p) {
-    if (p.classList.contains("on") || innerWidth < 901) return;
-    ps.forEach(function (x) { x.classList.toggle("on", x === p); });
-    gsap.fromTo(p.querySelector(".p-body"), { y: 16, filter: "blur(10px)" }, { y: 0, filter: "blur(0px)", duration: .8, delay: .2, ease: "power3.out", clearProps: "transform,filter" });
-  };
-  ps.forEach(function (p) { ["mouseenter", "focusin", "click"].forEach(function (t) { p.addEventListener(t, function () { on(p); }); }); });
-  if (!(first && motionInView(el))) gsap.from(ps, { yPercent: 14, opacity: 0, duration: 1, stagger: .09, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 85%" } });
+  if (first && motionInView(el)) return;
+  gsap.from(el, { y: 24, opacity: 0, duration: .7, ease: "power3.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 88%" } });
 };
 MOTION_K.glass = function (el) {
   [].forEach.call(el.children, function (g, i) {
