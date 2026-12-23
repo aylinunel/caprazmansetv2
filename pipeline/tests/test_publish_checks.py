@@ -1,3 +1,5 @@
+import contextlib
+import io
 import gzip
 import json
 import tempfile
@@ -77,6 +79,14 @@ class PublishChecksTest(unittest.TestCase):
         self.assertEqual(pc.run(out, self.tmp / "prev", out, TODAY, skip_volume=True), [])
         write_build(out, days, self.members, title=f"TC {VALID}")
         self.assertTrue(pc.run(out, self.tmp / "prev", out, TODAY, skip_volume=True)[0].startswith("privacy"))
+
+    def test_skip_volume_flag_reaches_the_check(self):
+        self.check(per_day([100] * 8 + [150, 10]))
+        out = str(self.tmp / "out")
+        args = [out, "--prev", str(self.tmp / "prev"), "--site", out, "--today", TODAY.isoformat()]
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(pc.main(args), 1)
+            self.assertEqual(pc.main(args + ["--skip-volume"]), 0)
 
     def test_stale_collection_fails(self):
         days = {(TODAY - timedelta(days=i)).isoformat(): 100 for i in range(2, 12)}
