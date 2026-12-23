@@ -40,15 +40,15 @@ Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/ola
 ## Rules that are easy to miss
 - Work on a branch and open a PR; merge only when the owner asks. GitHub access is REST via `gh api`
   (GraphQL is blocked); merge with `merge_method=merge` and a `sha` guard.
-- GitHub Actions is blocked by a billing problem (Dec 2026): workflow changes are verified locally only
-  (actionlint, `tests_repo`, scripts against a bare repo). The session proxy also blocks Actions API paths and
-  repository-settings writes.
+- GitHub Actions runs again since 22 Dec 2026 (billing fixed); the Actions API is readable and dispatchable.
+  Recovering from an outage: `docs/runbooks/outage-recovery.md`.
 - Every workflow `uses:` is pinned to a 40-char SHA; a job that installs packages never holds a write token
   (`tests_repo/test_ci.py` enforces both). Python installs for pushing jobs use the hash locks.
 - Never print national ID numbers; report counts only. Masking lives in `pipeline/capraz_pipeline/privacy.py`.
 - Scraping: robots-aware, honest user agent, no block evasion, no live network in tests.
 - The Final CM claude.ai artifact (slug `ceeaed71-b2d6-40b9-9501-f8f02b7666cd`) is public: every publish sets
-  `shared_live="public"` and `artifact_title="Final CM"`. Run `scripts/freshness.sh` before refreshing it.
+  `shared_live="public"` and `artifact_title="Final CM"`. Run `scripts/freshness.sh` before refreshing it,
+  then build with `scripts/final_cm.py` (steps in the runbook).
 - CDN fallback scripts carry SRI hashes in `site/js/v7/core.js` (`CDN_SRI`); a new CDN URL needs a hash
   (`tests_repo/test_cdn_sri.py`).
 
