@@ -984,11 +984,16 @@ function shareRoute(name) {
   for (var i = 0; i < t.length; i += 2) q.push(encodeURIComponent(t[i]) + "=" + encodeURIComponent(t[i + 1]));
   return "/" + path + (q.length ? "?" + q.join("&") : "");
 }
+/* Olay page: the outlet one step before (-1) or after (+1) cur, in list order, wrapping round and passing over the other side's outlet. */
+function stepOutlet(list, cur, other, dir) {
+  var l = list.filter(function (s) { return s !== other; });
+  return l[(l.indexOf(cur) + dir + l.length) % l.length];
+}
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
-    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute,
+    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };
 }

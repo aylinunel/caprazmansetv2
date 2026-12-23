@@ -3888,8 +3888,9 @@ function introPair(e, n) {
     return [f.a.s, f.b.s].sort(function (x, y) { return ln(x) - ln(y); });
   return e ? defaultPair(e) : null;
 }
-/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one. */
-function vsBlock(e, pair, n) {
+/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one.
+   step: each side gets previous/next buttons (v2cAfter wires them); narrow screens then always stack the sides, so the buttons fit and stay put. */
+function vsBlock(e, pair, n, step) {
   if (n === undefined) n = narrOf(e);
   var a = vsArt(e, n, pair[0]), b = vsArt(e, n, pair[1]); if (!a || !b) return "";
   var f = n && farPair(n), is = function (p) { return p && p.slice().sort().join() === pair.slice().sort().join(); };
@@ -3898,10 +3899,14 @@ function vsBlock(e, pair, n) {
   /* a coded answer describes one headline; it is shown only beside that headline */
   var row = function (x) { return n && n.rows.filter(function (w) { return w.s === x.s && w.hl === x.t; })[0]; }, ra = row(a), rb = row(b);
   var lean = function (s) { var sd = bloc(s); return sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)"; };
-  var head = function (x, marks) {
+  var nav = function (k) {
+    var b = function (d, w, g) { return '<button type="button" data-step="' + d + '" aria-label="' + k + ". kurum: " + w + '" aria-keyshortcuts="' + (d < 0 ? "ArrowLeft" : "ArrowRight") + '">' + g + "</button>"; };
+    return step ? '<span class="xvs-nav">' + b(-1, "önceki", "‹") + b(1, "sonraki", "›") + "</span>" : "";
+  };
+  var head = function (x, marks, k) {
     var l = SRC[x.s] && SRC[x.s].lean, t = markText(x.t, marks);
     return '<div class="xvs-p" style="--lean:' + lean(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
-      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + '</p><p class="xvs-t">' +
+      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + "</p>" + nav(k) + '<p class="xvs-t">' +
       (x.i != null ? '<a href="' + esc(artUrl(x)) + '" target="_blank" rel="noopener">' + t + "</a>" : t) + "</p></div>";
   };
   var rows = !ra && !rb ? "" : v7Dims(n).map(function (d) {
@@ -3915,9 +3920,25 @@ function vsBlock(e, pair, n) {
   return '<div class="xsec-h"><h2>' + (far ? "En uzak iki anlatı" : ends ? "En soldaki ve en sağdaki kurum" : "Seçtiğiniz iki başlık") + "</h2>" +
     (rows && n.status === "agent_coded" ? yzBadge() : "") + "</div>" +
     (far ? '<p class="xvs-n">' + f.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" : "") +
-    '<div class="xvs' + (Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
-    '<div class="xvs-h">' + head(a, cmp.markA) + head(b, cmp.markB) + "</div>" +
+    '<div class="xvs' + (step || Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
+    '<div class="xvs-h">' + head(a, cmp.markA, 1) + head(b, cmp.markB, 2) + "</div>" +
     '<p class="xvs-c"><span>ORTAK OLAN</span> <b>' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</b></p>" + rows + "</div>";
+}
+/* Redraw the panel around the step buttons: their nodes stay, so focus stays on the one in use. */
+function vsSwap(box, html) {
+  var t = document.createElement("div"); t.innerHTML = html;
+  var o = box.querySelector(".xvs"), n = t.querySelector(".xvs");
+  if (!n || !o || !o.querySelector(".xvs-nav")) { box.innerHTML = html; return; }
+  var np = n.querySelectorAll(".xvs-p");
+  o.style.cssText = n.style.cssText;
+  o.querySelectorAll(".xvs-p").forEach(function (p, i) {
+    p.style.cssText = np[i].style.cssText;
+    [".xvs-o", ".xvs-t"].forEach(function (c) { p.querySelector(c).replaceWith(np[i].querySelector(c)); });
+  });
+  while (o.children[1]) o.children[1].remove();
+  while (n.children[1]) o.appendChild(n.children[1]);
+  [].slice.call(box.children).forEach(function (c) { if (c !== o) c.remove(); });
+  while (t.firstChild !== n) box.insertBefore(t.firstChild, o);
 }
 function splitBlock(e) {
   var pair = SPLITPAIR[e.i] || introPair(e);
@@ -3928,7 +3949,7 @@ function splitBlock(e) {
       return '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(srcName(s)) + " · " + SIDE[bloc(s)] + "</option>"; }).join("") + "</select>";
   };
   var flagged = (lsGet("cm2-markflags", []) || []).some(function (f) { return f.e === e.i; });
-  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair) + "</div>" +
+  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair, undefined, opts.length > 2) + '</div><p class="visually-hidden" id="spsay" role="status"></p>' +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
     '<label class="xsmall">1. kurum ' + sel("spA", pair[0]) + '</label><label class="xsmall">2. kurum ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
     '<div class="xsp-leg"><span>Altı çizili kelimeler ötekinin başlığında yok; her başlıkta en çok iki kelime işaretlenir. Başlıklar kısaltılmaz.</span>' +
@@ -4408,12 +4429,43 @@ function v2cAfter(path, tab, params) {
     var e = EV[params.e];
     var draw = function () {
       var a = $("#spA"), b = $("#spB"), box = $("#spcard"); if (!a || !b || !box) return;
-      SPLITPAIR[e.i] = [a.value, b.value];
-      box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, SPLITPAIR[e.i]);
+      var was = SPLITPAIR[e.i] || introPair(e), pair = SPLITPAIR[e.i] = [a.value, b.value], same = pair[0] === pair[1];
+      vsSwap(box, same ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, pair, undefined, a.options.length > 2));
+      $("#spsay").textContent = same ? "İki farklı kurum seçin." : pair.filter(function (s, i) { return s !== was[i]; }).map(function (s) {
+        return srcName(s) + ", " + SIDE[bloc(s)] + ": " + vsArt(e, narrOf(e), s).t; }).join(". ");
+      var old = $("#spwrap .xshare input"); if (old) { old.remove(); $("#spwrap .xshare [role=status]").textContent = ""; }   /* it holds the previous pair's link */
       setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;
+    /* Step one side to its previous or next outlet: buttons, arrow keys while focus is in that side, or a sideways swipe on it. */
+    var card = $("#spcard"), from = null;
+    var step = function (p, dir) {
+      var s = p.previousElementSibling ? b : a, top = p.getBoundingClientRect().top, onLink = p.querySelector(".xvs-t").contains(document.activeElement);
+      s.value = stepOutlet([].map.call(s.options, function (o) { return o.value; }), s.value, (s === a ? b : a).value, dir);
+      s.dispatchEvent(new Event("change"));
+      p.querySelector(".xvs-t").classList.add("in");
+      if (onLink) (p.querySelector(".xvs-t a") || p.querySelector("button")).focus({ preventScroll: true });
+      /* The title and note above can change height; the buttons stay under the pointer. A gap rather than a scroll when they shrink: the page may be at its top. */
+      var moved = p.getBoundingClientRect().top - top;
+      if (moved < 0) p.closest(".xvs").previousElementSibling.style.paddingBottom = -moved + "px"; else scrollBy({ top: moved, behavior: "instant" });
+    };
+    var side = function (ev) { var p = ev.target.closest(".xvs-p"); return p && p.querySelector(".xvs-nav") ? p : null; };
+    if (card) {
+      card.onclick = function (ev) { var k = ev.target.closest("[data-step]"); if (k) step(side(ev), +k.getAttribute("data-step")); };
+      card.onkeydown = function (ev) {
+        var dir = { ArrowLeft: -1, ArrowRight: 1 }[ev.key], p = side(ev);
+        if (!dir || !p || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || String(getSelection())) return;
+        ev.preventDefault(); step(p, dir);
+      };
+      card.onpointerdown = function (ev) { from = ev.pointerType === "touch" && ev.isPrimary && side(ev) ? { p: side(ev), x: ev.clientX, y: ev.clientY } : null; };
+      card.onpointercancel = function () { from = null; };   /* the browser took the touch to scroll or zoom */
+      card.onpointerup = function (ev) {
+        var f = from, dx = f && ev.clientX - f.x; from = null;
+        if (!f || Math.abs(dx) < 40 || Math.abs(dx) < 2 * Math.abs(ev.clientY - f.y) || String(getSelection())) return;
+        step(f.p, dx < 0 ? 1 : -1);
+      };
+    }
     var mf = $("#markflag");
     if (mf) mf.onclick = function () {
       var l = lsGet("cm2-markflags", []) || [];
