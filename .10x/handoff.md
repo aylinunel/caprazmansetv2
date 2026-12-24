@@ -1,5 +1,13 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
+Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
+`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798133125-8d9a`. The owner made it
+public, so every publish needs `shared_live="public"` and `artifact_title="CM_Final_v2"`; it declares `downloads`, as Final CM does. Build it with
+`python scripts/final_cm.py <data> <out> --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ`
+(`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with PR 68's review files put into `core.bin`;
+PR 67's small pipeline changes reach the data at the next daily run.
+
 ## Current handoff — senior engineer → next session (2026-12-24, Düz çizgi)
 Read `.10x/decisions/senior-engineer/anlati-duz-cizgi.md` before changing `site/js/v7/cizgi.js`. Still to try: a real phone and a
 screen reader. Final CM has not been refreshed with this change.
@@ -8,6 +16,11 @@ screen reader. Final CM has not been refreshed with this change.
 Read `.10x/decisions/senior-engineer/staged-loading.md` before adding anything that scans every headline. `final_cm.py` now takes a run's
 `data` artifact; the first run after the merge is the first to upload one. On the first publish keep the live-only files
 (`core.bin.txt`, `a-`, `l-`, `u-`): republishing the old page over them is the rollback. Remove them at the publish after that.
+**Correction (24 Dec 2026):** that cannot be done. One version may hold 256 MiB; the new files are 151 MiB and the old ones 149 MiB. Only batch 1
+(four `r` files, unused by the live page) is up, as version `1798130636-c421`; readers still get the old page. To finish: publish the
+other packs while they fit, then put the rest, `index.html` and `start.bin.txt` in one call that also lists the 13 old files in `remove`.
+Rolling back then means publishing the old files again (run 51293562144's `site` artifact, kept until 30 Dec 2026).
+The owner has to agree to removing the old files first.
 
 ## Current handoff — senior engineer → next session (2026-12-23, UX fixes 2)
 Read `.10x/decisions/senior-engineer/ux-fixes-2.md` before changing cards, chips, search or the comparison panel. What is left is in

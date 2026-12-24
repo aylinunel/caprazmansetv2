@@ -5,8 +5,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 STEPS = {13, 14, 16, 18, 20}
-# deliberate display type: hero split card (fog.js), split-card headline and band, panel word, ticket number, drop cap
-DISPLAY = re.compile(r"\.(fh-h|fh-bw|fh-long|xsp-h|xsp-bw|p-giant|tix-n|p-cap)\b|\.fh h1")
+# deliberate display type: home masthead and sentence (home.js), split-card headline and band, panel word, ticket number, drop cap
+DISPLAY = re.compile(r"\.(hm-sent|xsp-h|xsp-bw|p-giant|tix-n|p-cap)\b|\.hm-mast h1")
 # text that collides or runs off at 13px: outlet names in the "Kim önce veriyor" scatter, the significance line of the AI scatter
 CROWDED = {".or-dot span", ".ai-ps"}
 # SVG labels in user units that collide at 13; wide charts are enlarged on desktop, so all but the diagram titles show at 13px or more:
@@ -22,7 +22,6 @@ def css_offenders(css):
             continue
         for prop, value in re.findall(r"(?<![\w-])(font-size|font)\s*:\s*([^;]+)", body):
             size = re.sub(r"var\(--fs-\w+\)", "", value)
-            size = re.sub(r"max\(,\s*calc\([\d.]+\*var\(--u\)\)\)", "", size)  # hero text: grows with the hero, never under a step
             for n, unit in re.findall(r"(\d*\.?\d+)(rem|em|px|pt|vw|vh|%)", size):
                 if unit not in ("rem", "px") or "(" in size.split("var(")[0] or float(n) * (16 if unit == "rem" else 1) not in STEPS:
                     bad.append(f"{sel.strip()} {{{prop}:{value}}}")

@@ -331,15 +331,67 @@ function recentSplits(events, s, opt) {
   return out;
 }
 
-/* Homepage feed: events first reported in the 7 days ending lastDay, covered by a left- and a right-placed outlet. */
-function weeklySplits(events, lastDay, opt) {
-  opt = opt || {};
-  var cov = opt.cov || function (e) { return e.cov || [0, 0, 0]; }, ex = opt.exclude || [];
-  var end = Date.parse(lastDay + "T00:00:00Z"), from = new Date(end - 6 * 864e5).toISOString().slice(0, 10);
-  return events.filter(function (e) {
-    var d = e.f ? e.f.slice(0, 10) : "", c = cov(e);
-    return d && d >= from && d <= lastDay && c[0] >= 1 && c[2] >= 1 && e.s.length >= 6 && ex.indexOf(e.i) < 0;
-  }).sort(function (a, b) { return b.p - a.p || b.s.length - a.s.length; });
+var HOME_HOURS = 12; /* headlines written further apart are not compared */
+/* A headline's words without case, punctuation at the edges or suffix marks, for comparing two whole sentences. */
+function headWords(t) {
+  return String(t || "").toLocaleLowerCase("tr").replace(/’/g, "'").split(/\s+/).map(function (w) { return w.replace(/^[^0-9a-zçğıöşüâîû]+|[^0-9a-zçğıöşüâîû]+$/g, ""); }).filter(Boolean);
+}
+/* Longest common word sequence of two headlines: its length, and the positions of the other words in each. */
+function headDiff(a, b) {
+  var A = headWords(a), B = headWords(b), L = A.map(function () { return []; }), i, j, at = function (x, y) { return x < A.length && y < B.length ? L[x][y] : 0; };
+  for (i = A.length - 1; i >= 0; i--) for (j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? 1 + at(i + 1, j + 1) : Math.max(at(i + 1, j), at(i, j + 1));
+  var only = [[], []]; i = j = 0;
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i] === B[j]) { i++; j++; }
+    else if (j >= B.length || i < A.length && at(i + 1, j) >= at(i, j + 1)) only[0].push(i++);
+    else only[1].push(j++);
+  }
+  return { same: at(0, 0), a: only[0], b: only[1], share: A.length + B.length ? 2 * at(0, 0) / (A.length + B.length) : 0 };
+}
+/* What the home page shows of the 7 days ending lastDay. firsts(e): each outlet's first headline {i,s,t,d,v}; bloc(s): "left"|"mid"|"right"|"none".
+   twin   the pair that says almost the same sentence with the largest score gap (one word apart first); without one, the closest sentences. twins: how many such pairs
+   say    the event told in the most ways: its headlines grouped by their last two words (Turkish puts the verb last)
+   top    the ten most covered events, each with its left-right pair of the largest score gap, or null
+   gap    the event outside those with the largest score gap */
+function homeStories(events, lastDay, firsts, bloc) {
+  var from = new Date(Date.parse(lastDay + "T00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+  var week = events.filter(function (e) { var d = (e.f || "").slice(0, 10); return d >= from && d <= lastDay; });
+  var rows = week.filter(function (e) { return e.s.length >= 6; }).sort(function (a, b) { return b.s.length - a.s.length || (a.i < b.i ? -1 : 1); })
+    .map(function (e) { return { e: e, h: firsts(e) }; }).filter(function (r) { return r.h.length >= 6; });
+  var near = function (a, b) { return Math.abs(Date.parse(a.d.slice(0, 16) + "Z") - Date.parse(b.d.slice(0, 16) + "Z")) <= HOME_HOURS * 36e5; };
+  var twins = [], close = null, gaps = {};
+  rows.forEach(function (r) {
+    var L = r.h.filter(function (x) { return bloc(x.s) === "left"; }), R = r.h.filter(function (x) { return bloc(x.s) === "right"; }), best = null, twin = null;
+    L.forEach(function (a) { R.forEach(function (b) {
+      if (!near(a, b)) return;
+      var g = Math.abs(a.v - b.v), p = { e: r.e.i, a: a.i, b: b.i, gap: g };
+      if (!best || g > best.gap) best = p;
+      if (g < 20) return;
+      var d = headDiff(a.t, b.t); p.share = d.share;
+      if (!close || d.share > close.share) close = p;
+      if (d.same < 5 || d.share < .7) return;
+      p.one = d.a.length + d.b.length === 1 ? 1 : 0;
+      if (!twin || p.one > twin.one || p.one === twin.one && g > twin.gap) twin = p;
+    }); });
+    if (best) gaps[r.e.i] = best;
+    if (twin) twins.push(twin);
+  });
+  twins.sort(function (x, y) { return y.one - x.one || y.gap - x.gap; });
+  var twin = twins[0] || close, say = null;
+  rows.forEach(function (r) {
+    if (r.h.length < 12 || twin && r.e.i === twin.e) return;
+    var by = {}, out = [], rest = [];
+    r.h.forEach(function (x) { var w = headWords(x.t).slice(-2).join(" "); (by[w] = by[w] || []).push(x.i); });
+    Object.keys(by).forEach(function (w) { if (by[w].length > 1) out.push([w, by[w]]); else rest.push(by[w][0]); });
+    out.sort(function (x, y) { return y[1].length - x[1].length; });
+    if (out.length < 3) return;
+    var big = out.filter(function (o) { return o[1].length >= 3; }), score = big.length * 100 + r.h.length - rest.length; /* the most endings shared by three or more outlets, then the most outlets sharing one */
+    if (!say || score > say.score) say = { e: r.e.i, groups: out, rest: rest, score: score };
+  });
+  var top = rows.slice(0, 10).map(function (r) { return [r.e.i, gaps[r.e.i] || null]; }), skip = {};
+  top.forEach(function (t) { skip[t[0]] = 1; }); if (twin) skip[twin.e] = 1;
+  var gap = Object.keys(gaps).filter(function (i) { return !skip[i]; }).map(function (i) { return gaps[i]; }).sort(function (x, y) { return y.gap - x.gap; })[0] || null;
+  return { from: from, n: week.length, twin: twin, twins: twins.length, say: say, top: top, gap: gap };
 }
 function blameDiffers(narr) {
   var seen = {};
@@ -1026,7 +1078,7 @@ function stepOutlet(list, cur, other, dir) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
-    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
+    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
     feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };

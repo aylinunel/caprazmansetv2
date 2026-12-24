@@ -3353,7 +3353,7 @@ function v2bAfter(path, tab, params) {
   if (path === "/" || path === "/anlati" || path === "/olay") wireAnlati(document.getElementById("view"));
   if (path === "/olay") olayFitBar();
   g6Mount(document.getElementById("view"));
-  dmHeads(document.getElementById("view")); dmMount(document.getElementById("view")); fogMount(document.getElementById("view")); foilMount(document.getElementById("view")); dmFeedWatch(document.getElementById("view"));
+  dmHeads(document.getElementById("view")); dmMount(document.getElementById("view")); homeMount(document.getElementById("view")); dmFeedWatch(document.getElementById("view"));
   if (path === "/oruntu") wireOruntu(params.q || "genel", params.f);
   if (path === "/olaylar" && tab === "ilan") wireIlan();
   /* Every page header names its section and says what the section is for (after dmHeads, which reads the old eyebrow). */

@@ -115,17 +115,31 @@ test("yontemAnchor maps old numeric anchors, passes new ids through", () => {
   assert.equal(L.yontemAnchor("constructor"), "constructor");
 });
 
-test("weeklySplits: window, both sides, >=6 outlets, exclude, order, empty", () => {
-  const six = ["a", "b", "c", "d", "e", "f"];
-  const ev = (i, f, p, s) => ({ i, f, p, s: s || six });
-  const evs = [ev(1, "2026-11-05T09:00", 30), ev(2, "2026-11-04T09:00", 50), ev(3, "2026-10-29T23:59", 90), ev(4, "2026-11-01T09:00", 50, six.concat("g")),
-    ev(5, "2026-11-02T09:00", 40, ["a", "b"]), ev(6, "2026-11-03T09:00", 99), ev(7, null, 99), ev(8, "2026-11-06T00:00", 99), ev(9, "2026-10-30T00:00", 10)];
-  const cov = (e) => (e.i === 6 ? [0, 3, 3] : e.i === 4 || e.i === 1 || e.i === 2 || e.i === 9 || e.i === 5 ? [1, 2, 1] : [1, 0, 1]);
-  const ids = (o) => L.weeklySplits(evs, "2026-11-05", Object.assign({ cov }, o)).map((e) => e.i);
-  assert.deepEqual(ids(), [4, 2, 1, 9]);
-  assert.deepEqual(ids({ exclude: [2] }), [4, 1, 9]);
-  assert.deepEqual(L.weeklySplits([], "2026-11-05", { cov }), []);
-  assert.deepEqual(L.weeklySplits(evs, "2026-11-05", { cov: () => [0, 1, 1] }), []);
+test("headDiff: one word apart, punctuation and case ignored, empty", () => {
+  const d = L.headDiff("İsrail'in ordusu vurdu", "Katil İsrail’in ordusu vurdu!");
+  assert.deepEqual([d.same, d.a, d.b], [3, [], [0]]);
+  assert.deepEqual(L.headDiff("a b c", "a x c").a, [1]);
+  assert.equal(L.headDiff("", "").share, 0);
+});
+
+test("homeStories: window, 12 hours, near-twin first, endings, unplaced outlets, empty week", () => {
+  const side = { l1: "left", l2: "left", r1: "right", r2: "right", m1: "mid", m2: "mid" }, bloc = (s) => side[s] || "none";
+  const six = ["l1", "l2", "r1", "r2", "m1", "m2"], ev = (i, f, s) => ({ i, f, s: s || six });
+  const H = {}, add = (e, s, t, d, v) => { (H[e] = H[e] || []).push({ i: e + s, s, t, d, v }); };
+  six.forEach((s, k) => add("twin", s, s === "r1" ? "Katil ordu dün kenti yine vurdu" : s === "l1" ? "Ordu dün kenti yine vurdu" : "Kentte saldırı " + k, "2026-12-20T10:0" + k, s === "r1" ? 80 : 5));
+  six.forEach((s, k) => add("far", s, s + " bambaşka", s === "r1" ? "2026-12-21T23:30" : "2026-12-21T01:0" + k, s === "r1" ? 100 : 5)); /* the 95-point pair is over 12 hours apart */
+  const many = Array.from({ length: 12 }, (_, k) => "o" + k);
+  many.forEach((s, k) => add("say", s, "Oyuncu " + (k < 5 ? "hayatını kaybetti" : k < 8 ? "yaşamını yitirdi!" : k < 11 ? "vefat etti" : "bizden ayrıldı"), "2026-12-22T09:00", 5));
+  const evs = [ev("twin", "2026-12-20T10:00"), ev("far", "2026-12-21T01:00"), ev("say", "2026-12-22T09:00", many), ev("old", "2026-12-17T23:59"), ev("small", "2026-12-23T00:00", ["l1"])];
+  const h = L.homeStories(evs, "2026-12-24", (e) => H[e.i] || [], bloc);
+  assert.deepEqual([h.from, h.n], ["2026-12-18", 4]);
+  assert.deepEqual([h.twin.e, h.twin.a, h.twin.b, h.twin.one, h.twin.gap, h.twins], ["twin", "twinl1", "twinr1", 1, 75, 1]);
+  assert.deepEqual([h.say.e, h.say.groups.map((g) => [g[0], g[1].length]), h.say.rest], ["say", [["hayatını kaybetti", 5], ["yaşamını yitirdi", 3], ["vefat etti", 3]], ["sayo11"]]);
+  assert.deepEqual(h.top.map((t) => t[0]), ["say", "far", "twin"]);
+  assert.equal(h.top[0][1], null); /* no placed outlet, no pair */
+  assert.equal(h.top[1][1].gap, 0);
+  const none = L.homeStories([], "2026-12-24", () => [], bloc);
+  assert.deepEqual([none.n, none.twin, none.say, none.top, none.gap], [0, null, null, [], null]);
 });
 
 test("blameDiffers: two named parties, one, none", () => {

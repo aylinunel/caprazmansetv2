@@ -474,11 +474,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       }
     }
     /* Broadsheet components each page must carry (spec §5), by route prefix */
-    const KINDS = { "#/": "head cascade tickets", "#/kurum?s=": "head lead tickets scene cascade", "#/oruntu?q=": "head scene", "#/ilan": "head tickets scene cascade" };
+    const KINDS = { "#/kurum?s=": "head lead tickets scene cascade", "#/oruntu?q=": "head scene", "#/ilan": "head tickets scene cascade" };
     const want = Object.keys(KINDS).find((p) => p.endsWith("=") ? route.startsWith(p) : route === p);
     if (want) {
       const miss = await page.evaluate((ks) => ks.split(" ").filter((k) => !document.querySelector(`#view [data-m=${k}]`)), KINDS[want]);
-      if (route === "#/" && !(await page.evaluate(() => { const f = document.querySelector("#view .v7-foil"); return f && f.style.getPropertyValue("--foil-shift"); }))) fails.push(`${tag}: home foil not mounted`);
       if (miss.length) fails.push(`${tag}: missing [data-m] ${miss.join(",")}`);
     }
     if (route.startsWith("#/yontem")) {
@@ -510,86 +509,40 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (await page.$(".xtick")) fails.push(`${tag}: .xtick present`);
     if (route === "#/") {
-      const g = await page.evaluate(() => { const b = [...document.querySelectorAll(".fh [role=group] button")]; return [b.length, b.filter((x) => x.getAttribute("aria-pressed") === "true").length, (document.querySelector(".fh-cta") || {}).textContent, document.querySelector(".fh-cta") && document.querySelector(".fh-cta").getAttribute("href"), !!document.getElementById("bu-hafta")]; });
-      if (g[0] !== 2) fails.push(`${tag}: .fh toggle has ${g[0]} buttons`);
-      const go = await page.$$eval(".fh-set", (x) => x.map((s) => { const a = s.querySelectorAll("a[href^='#/olay?e=']"), r = s.getBoundingClientRect(); return a.length === 1 && document.elementFromPoint(r.left + 20, r.top + r.height / 2) === a[0]; }).join());
-      if (go !== "true,true") fails.push(`${tag}: each hero card must be one link to the event: ${go}`);
-      /* Hero: both headlines visible, neutral at load (none pressed, --k .5), a click tints toward the clicked outlet's bloc
-         (Sol 0, Sağ 1 — by bloc, not position), the other label swaps, clicking the pressed one returns to neutral; the card ends above the dock. */
-      const hero = async (lbl) => {
-        const st = () => page.evaluate(() => {
-          const sets = [...document.querySelectorAll(".fh-set")], bs = [...document.querySelectorAll(".fh [role=group] button")], box = (q) => document.querySelector(q).getBoundingClientRect();
-          return { vis: sets.map((x) => { const r = x.getBoundingClientRect(), c = getComputedStyle(x); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && c.visibility === "visible" && +c.opacity >= .5; }),
-            on: sets.map((x) => x.classList.contains("is-on")), pressed: bs.map((b) => b.getAttribute("aria-pressed")),
-            side: bs.map((b) => /· Sol/.test(b.textContent) ? 0 : /· Sağ/.test(b.textContent) ? 1 : .5),
-            k: +getComputedStyle(document.querySelector(".fh")).getPropertyValue("--k"), card: box(".fh-card").bottom, dock: box(".fh-dock").top };
-        });
-        const check = (s, want, what) => {
-          if (s.vis.length !== 2 || !s.vis.every(Boolean)) fails.push(`${lbl} ${what}: both .fh-set not visible in the hero: ${s.vis}`);
-          if (!(s.card <= s.dock)) fails.push(`${lbl} ${what}: .fh-card bottom ${s.card} below .fh-dock top ${s.dock}`);
-          const k = want < 0 ? .5 : s.side[want];
-          if (s.pressed.join() !== [0, 1].map((i) => i === want ? "true" : "false").join() || s.on.join() !== [0, 1].map((i) => i === want).join() || Math.abs(s.k - k) > .01)
-            fails.push(`${lbl} ${what}: pressed ${s.pressed} is-on ${s.on} --k ${s.k}, want button ${want} and --k ${k}`);
-          return s;
-        };
-        const click = async (n, want) => { await page.click(`.fh [role=group] button:nth-child(${n})`);
-          return settle(st, (s) => s.card <= s.dock && Math.abs(s.k - (want < 0 ? .5 : s.side[want])) <= .01); };
-        const s0 = check(await st(), -1, "load");
-        check(await click(1, 0), 0, "click 1"); check(await click(2, 1), 1, "click 2"); check(await click(2, -1), -1, "click 2 again");
-        return s0;
-      };
-      if (g[0] === 2) await hero(tag);
-      if (g[2] !== "Bu haftanın ayrışmalarını gör ↓" || g[3] !== "#bu-hafta" || !g[4]) fails.push(`${tag}: .fh-cta / #bu-hafta wrong: ${g}`);
-      const fd = await page.evaluate(() => [document.querySelectorAll("#bu-hafta .v7-fc").length, !!document.querySelector("#bu-hafta h2"), document.querySelectorAll(".v7-how .v7-hsteps > li").length === 3, document.querySelectorAll(".v7-hgrid .v7-hc").length, document.documentElement.scrollWidth > innerWidth]);
-      if (fd[0] > 6 || !fd[1] || !fd[2] || fd[3] !== 5) fails.push(`${tag}: homepage feed/steps/links wrong: ${fd}`);
-      const od = await page.evaluate(() => [document.querySelector(".fh").nextElementSibling.id, document.querySelectorAll(".v7-yn-band").length, [...document.querySelectorAll(".v7-yn-band a")].map((x) => x.getAttribute("href")).join()]);
-      if (od.join("|") !== "bu-hafta|1|#/yeni82,#/oruntu?q=yz,#/yenilikler") fails.push(`${tag}: feed is not right after the hero, or the news band lost a link: ${od.join("|")}`);
-      if (w === 390 && fd[4]) fails.push(`${tag}: home horizontal scroll`);
-      const bt = await page.evaluate(() => document.body.innerText);
-      if (/orTap\(\)/.test(bt) || bt.indexOf('" + ') >= 0) fails.push(`${tag}: homepage text shows leaked code`);
-      const hid = await page.evaluate(() => { const E = {}; CM.data.R7.forEach((e) => { E[e.i] = e; }); const fh = document.querySelector(".fh"), h = fh && E[fh.getAttribute("data-e")], cards = [...document.querySelectorAll("#bu-hafta .v7-fc")].map((c) => E[c.getAttribute("href").split("e=")[1]]);
-        return [h ? h.i : null, cards.some((c) => c && h && c.i === h.i), cards[0] && h ? h.p >= cards[0].p : true, h ? h.s.length >= 6 : false]; });
-      if (!hid[0] || hid[1] || !hid[2] || !hid[3]) fails.push(`${tag}: hero event is not the week's biggest split (repeated in feed ${hid[1]}, p >= first card ${hid[2]}, >=6 outlets ${hid[3]}): ${hid[0]}`);
+      const q = (f, a) => page.evaluate(f, a);
+      /* the masthead runs from edge to edge without spilling; four steps in order, each with its rung on the ladder */
+      const m = await q(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector(".hm-mast h1")); const b = r.getBoundingClientRect();
+        return { l: b.left, r: innerWidth - b.right, h1: document.querySelector(".hm-mast h1").textContent, over: document.documentElement.scrollWidth > innerWidth,
+          steps: [...document.querySelectorAll("[data-hm-go]")].map((a) => a.dataset.hmGo).join(), there: [...document.querySelectorAll("[data-hm-go]")].every((a) => document.getElementById(a.dataset.hmGo)),
+          fields: [...document.querySelectorAll(".hm-field")].map((c) => c.width > 0 && c.clientHeight > 20).join(), top: document.querySelectorAll(".hm-lead,.hm-rest li").length,
+          news: [...document.querySelectorAll(".hm-news a")].map((a) => a.getAttribute("href")).join(), text: document.querySelector(".hm").innerText }; });
+      if (m.l < 0 || m.r < 0 || w > 860 && m.l + m.r > w * .08) fails.push(`${tag}: masthead does not fill the window: left ${m.l}, right ${m.r}`);
+      if (m.h1 !== "Aynı olay, farklı manşet.") fails.push(`${tag}: masthead reads "${m.h1}"`);
+      if (m.over) fails.push(`${tag}: home horizontal scroll`);
+      if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.fields !== "true,true" || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
+      if (m.news !== "#/yeni82,#/oruntu?q=yz,#/yenilikler") fails.push(`${tag}: news links wrong: ${m.news}`);
+      if (/NaN|undefined|\[object|" \+ /.test(m.text)) fails.push(`${tag}: homepage text shows leaked code`);
+      /* the two sentences: one shown at a time, the button names it, nothing moves */
+      const st = () => q(() => ({ on: [...document.querySelectorAll(".hm-s")].map((x) => getComputedStyle(x).visibility === "visible").join(), press: [...document.querySelectorAll("[data-hm-read]")].map((b) => b.getAttribute("aria-pressed")).join(),
+        y: document.querySelector(".hm-score").getBoundingClientRect().top + scrollY, marks: document.querySelectorAll(".hm-word mark.mw").length }));
+      for (const k of [0, 1]) { const y = (await st()).y; await page.click(`[data-hm-read="${k}"]`); const s = await st(), want = k ? "false,true" : "true,false";
+        if (s.on !== want || s.press !== want || s.y !== y || !s.marks) fails.push(`${tag}: sentence ${k}: ${JSON.stringify(s)}, was at ${y}`); }
+      /* a chip puts its own headline in the panel */
+      const say = await q(() => { const b = [...document.querySelectorAll("[data-hm-say]")].pop(); b.click(); const a = CM.data.ART[b.dataset.hmSay]; return [document.querySelector("#hm-say .hm-phl").textContent === a.t, b.getAttribute("aria-pressed"), document.querySelectorAll('[data-hm-say][aria-pressed="true"]').length].join(); });
+      if (say !== "true,true,1") fails.push(`${tag}: outlet chip: ${say}`);
+      /* every compared pair is at most 12 hours apart */
+      const far = await q(() => { const H = CM.data.T.home, A = CM.data.ART; return [H.twin, H.gap].concat(H.top.map((t) => t[1])).filter(Boolean).filter((p) => Math.abs(Date.parse(A[p.a].d) - Date.parse(A[p.b].d)) > 432e5).length; });
+      if (far) fails.push(`${tag}: ${far} pairs more than 12 hours apart`);
       if (w === 1280 && theme === "light") {
-        for (let i = 0; i < 10; i++) { await page.evaluate(() => { location.hash = "#/olaylar"; }); await sleep(250); await page.evaluate(() => { location.hash = "#/"; }); await sleep(350); }
-        const nc = await page.evaluate(() => document.querySelectorAll(".fh canvas").length);
-        if (nc !== 1) fails.push(`${tag}: ${nc} .fh canvas after 10 revisits`);
+        await page.click('[data-hm-go="bu-hafta"]'); await sleep(2200);
+        const go = await q(() => [Math.round(document.getElementById("bu-hafta").getBoundingClientRect().top), location.hash, document.documentElement.classList.contains("lenis")]);
+        if (Math.abs(go[0]) > 90 || go[1] !== "#/" || !go[2]) fails.push(`${tag}: ladder did not glide to the week with Lenis (top, hash, lenis): ${go}`);
       }
-      if (fd[0] && w >= 1280) {
-        await page.hover("#bu-hafta .v7-fc"); await sleep(250);
-        if (!await page.$("#bu-hafta .v7-fc canvas.dm-word")) fails.push(`${tag}: hover adds no canvas.dm-word`);
-        await sleep(1300);
-        if (await page.$("canvas.dm-word")) fails.push(`${tag}: canvas.dm-word left after effect`);
-      }
-      if (fd[0]) {
-        await page.evaluate(() => { for (let i = 0; i < 400 && !document.getElementById("feed-more").hidden; i++) document.getElementById("feed-more").click(); });
-        if (await page.isVisible("#feed-more")) fails.push(`${tag}: #feed-more still visible after all cards shown`);
-      }
-      await page.evaluate(() => { window.__R = CM.data.R7; CM.data.R7 = []; location.hash = "#/olaylar"; });
-      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await until(page, () => document.querySelector("#bu-hafta .v7-fc-none"));
-      const zero = await page.evaluate(() => { CM.data.R7 = window.__R; return [document.querySelectorAll("#bu-hafta .v7-fc").length, (document.querySelector("#bu-hafta .v7-fc-none") || {}).textContent, (document.querySelector("#bu-hafta .lnk") || {}).textContent, !document.querySelector("#feed-more") || document.querySelector("#feed-more").hidden]; });
-      if (zero[0] !== 0 || zero[1] !== "Bu hafta iki taraftan da verilen olay yok" || zero[2] !== "Tüm olaylar →" || !zero[3]) fails.push(`${tag}: zero-event feed wrong: ${zero}`);
-      /* Longest headline pair among hero-eligible events (s3522, 288 chars, found over CM.data on 2026-11-06), staged as the week's lead. */
-      const LONG = "s3522";
-      await page.evaluate(async ([L0, h]) => { await CM.loadAll(); const E = CM.data.E, L = E.find((e) => e.i === L0), H = E.find((e) => e.i === h); window.__L = [L.f, L.p]; L.f = H.f; L.p = H.p + 1; CM.data.R7 = [L]; location.hash = "#/olaylar"; }, [LONG, hid[0]]);
-      await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);   /* fixed on purpose: the hero animates in, and the checks below measure its visible state */
-      const staged = await page.evaluate(() => (document.querySelector(".fh") || {}).getAttribute && document.querySelector(".fh").getAttribute("data-e"));
-      if (staged !== LONG) fails.push(`${tag}: could not stage ${LONG} as the hero (got ${staged})`);
-      else { await hero(`${tag} ${LONG}`); await page.screenshot({ path: path.join(outDir, `hero-long-${w}-${theme}.png`) }); }
-      await page.evaluate(([L0]) => { const L = CM.data.E.find((e) => e.i === L0); [L.f, L.p] = window.__L; CM.data.R7 = window.__R; }, [LONG]);
-      if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll after hero clicks`);
-      if (w === 1280 && theme === "light") {
-        /* The reader's pair on the event page, swapped so the right-bloc outlet comes first: the tint still follows the bloc. */
-        await page.evaluate((h) => { location.hash = "#/olay?e=" + h; }, hid[0]); await sleep(1500);
-        await page.evaluate(() => { const a = document.getElementById("spA"), b = document.getElementById("spB"), v = a.value; a.value = b.value; b.value = v; a.dispatchEvent(new Event("change")); });
-        await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);
-        const s0 = await hero(`${tag} swapped pair`);
-        if (s0.side.join() !== "1,0") fails.push(`${tag} swapped pair: hero buttons are not right bloc first: ${s0.side}`);
-        /* The CTA glides to #bu-hafta (Lenis when loaded) without touching the #/ route. */
-        await page.click(".fh-cta"); await sleep(2200);
-        const cta = await page.evaluate(() => [Math.round(document.getElementById("bu-hafta").getBoundingClientRect().top), location.hash, document.documentElement.classList.contains("lenis")]);
-        if (Math.abs(cta[0]) > 80 || cta[1] !== "#/" || !cta[2]) fails.push(`${tag}: .fh-cta did not glide to #bu-hafta with Lenis (top, hash, lenis): ${cta}`);
-      }
+      /* a week with no stories still draws */
+      await q(() => { window.__H = CM.data.T.home; CM.data.T.home = { ...window.__H, n: 0, twin: null, twins: 0, say: null, top: [], gap: null }; location.hash = "#/yontem"; });
+      await sleep(600); await q(() => { location.hash = "#/"; }); await until(page, () => document.querySelector(".hm-mast"));
+      const zero = await q(() => { CM.data.T.home = window.__H; return [document.querySelectorAll("[data-hm-go]").length, document.querySelectorAll(".hm-lead,.hm-word,#hm-olay").length, document.querySelector("#bu-hafta .hm-note").textContent].join("|"); });
+      if (zero !== "2|0|Bu hafta en az 6 kurumun verdiği olay yok.") fails.push(`${tag}: empty week wrong: ${zero}`);
     }
     for (const [er, js] of evals) if (er === route && !(await page.evaluate(js))) fails.push(`${tag}: eval false: ${js}`);
     if (route.startsWith("#/kurumlar?t=partiler")) { /* Partiler: five findings, a table twin for every chart, heatmap scrolls inside its own box */
@@ -786,12 +739,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await sleep(2200);
     const i1 = await introState();
     if (i1.cls || i1.tf.length) fails.push(`intro: after 2.2 s class ${i1.cls}, transform/filter ${i1.tf.join(" | ")}`);
-    const h1Lines = () => page.evaluate(() => new Set([...document.querySelectorAll(".fh h1 .iw")].map((e) => Math.round(e.getBoundingClientRect().top))).size);
-    const l1 = await h1Lines(); if (l1 !== 2) fails.push(`intro: h1 renders on ${l1} lines after the intro, want 2`);
+    const h1Lines = () => page.evaluate(() => new Set([...document.querySelectorAll(".hm-mast h1 .iw")].map((e) => Math.round(e.getBoundingClientRect().top))).size);
+    const l1 = await h1Lines(); if (l1 !== 1) fails.push(`intro: h1 renders on ${l1} lines after the intro, want 1`);
     await page.reload(); await sleep(300);
     if ((await introState()).cls) fails.push("intro: second load in the same session got the intro");
     await sleep(2000);
-    const l2 = await h1Lines(); if (l2 !== 2) fails.push(`intro: h1 renders on ${l2} lines on a same-session reload, want 2`);
+    const l2 = await h1Lines(); if (l2 !== 1) fails.push(`intro: h1 renders on ${l2} lines on a same-session reload, want 1`);
     await page.evaluate(() => { location.hash = "#/olay?e=s5316"; });
     // a slow runner can take longer than a fixed wait to mount the page: poll up to 20 s, then judge
     await page.waitForFunction(() => document.querySelector("[data-m=tickets]") && getComputedStyle(document.getElementById("view")).transform === "none",
@@ -879,9 +832,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     const open = async (hash, setup) => { const c = await browser.newContext(), p = await c.newPage(), got = []; p.on("pageerror", (e) => bad(`${hash}: pageerror ${e.message}`));
       p.on("request", (r) => { const m = r.url().match(/\/data\/(.+?)\.bin/); if (m) got.push(m[1]); }); if (setup) await setup(p); await p.goto(url(hash)); return [p, got, c]; };
     await Promise.all([async () => {
-      const [p, got, c] = await open("#/", (x) => x.route(/\/data\/index/, (r) => r.abort())); await until(p, () => document.querySelector(".fh"), null, 20000);
+      const [p, got, c] = await open("#/", (x) => x.route(/\/data\/index/, (r) => r.abort())); await until(p, () => document.querySelector(".hm"), null, 20000);
       if (!(await p.evaluate(waiting)) || got.join() !== "start") bad(`home did not open on start.bin alone: ${got}`);
-      await sleep(4000); if (got.join() !== "start,index" || !(await p.evaluate(() => !!document.querySelector(".fh")))) bad(`home after its background load: ${got}`); await c.close();
+      await sleep(4000); if (got.join() !== "start,index" || !(await p.evaluate(() => !!document.querySelector(".hm")))) bad(`home after its background load: ${got}`); await c.close();
     }, async () => {
       let n = 0; const [p, , c] = await open("#/oruntu", (x) => x.route(/\/data\/w-/, (r) => n++ ? r.continue() : r.abort()));
       await until(p, () => document.querySelector("[data-retry]"), null, 20000);
