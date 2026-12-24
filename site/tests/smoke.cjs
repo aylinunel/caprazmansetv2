@@ -161,6 +161,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
     if (route === "#/olaylar" && w === 1280 && theme === "light") {
+      /* the bare address opens on the last 7 days behind a removable chip; one tap shows the whole period */
+      const def = () => page.evaluate(() => [location.hash, +document.querySelector("#fcount").textContent.replace(/\D/g, ""), document.querySelectorAll("#fchips .xfchip").length, (document.querySelector('#fchips [data-fx=""]') || {}).textContent || ""]);
+      const d0 = await def(); await page.click('#fchips [data-fx=""]'); const d1 = await def();
+      if (d0[0] !== "#/olaylar" || d0[2] !== 1 || d0[3] !== "Bütün dönem" || d1[0] !== "#/olaylar?t=liste" || d1[2] !== 0 || !(d1[1] > d0[1])) fails.push(`${tag}: default week: ${d0} then ${d1}`);
+      await page.evaluate(() => { location.hash = "#/yontem"; }); await until(page, () => !document.querySelector("#fcount"));
+      await page.evaluate(() => { location.hash = "#/olaylar"; }); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
       /* filters live in the address: they survive a reload, and the plain #name a shared link carries restores the same view */
       const view = () => page.evaluate(() => [location.hash, document.querySelector("#fcount").textContent, document.querySelector("#fq").value, document.querySelector("#fmin").value, document.querySelector('[data-fv2="table"]').getAttribute("aria-pressed")].join("|"));
       const n0 = await page.evaluate(() => history.length);

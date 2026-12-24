@@ -86,7 +86,7 @@ function lensBody(k, sl) {
   if (!o.feed.complete) h += '<p class="sub lens-miss-none">Bu kurumun derlemesi eksik olabildiği için atlanan olaylar ölçülmedi.</p>';
   else {
     var ms = (o.missed || []).filter(function (id) { return EV[id]; });
-    h += ms.length ? '<ul class="lens-miss">' + ms.map(function (id) { return '<li><a href="#/olay?e=' + encodeURIComponent(id) + '">' + esc(storyLabel(EV[id], 110)) + "</a></li>"; }).join("") + "</ul>"
+    h += ms.length ? '<ul class="lens-miss">' + ms.map(function (id) { return '<li><a href="#/olay?e=' + encodeURIComponent(id) + '">' + esc(storyLabel(EV[id])) + "</a></li>"; }).join("") + "</ul>"
       : '<p class="sub">Bu kurum, büyük olayların hiçbirini atlamamış görünüyor.</p>';
   }
   h += "<h3>Aynı haberleri nasıl anlattı</h3>";

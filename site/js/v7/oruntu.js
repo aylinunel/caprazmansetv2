@@ -46,7 +46,7 @@ function orMini(e) {
   }).join("") + "</span>";
 }
 function orEvRow(e, extra) {
-  return '<li class="or-li" data-go="#/olay?e=' + e.i + '"><a class="lnk" href="#/olay?e=' + e.i + '">' + esc(storyLabel(e, 84)) + "</a>" +
+  return '<li class="or-li" data-go="#/olay?e=' + e.i + '"><a class="lnk" href="#/olay?e=' + e.i + '">' + esc(storyLabel(e)) + "</a>" +
     '<span class="or-meta">' + (extra ? extra + " · " : "") + e.s.length + " kurum " + orMini(e) + "</span></li>";
 }
 function orEvList(list, extra) {
@@ -130,7 +130,7 @@ function orFindBlind() {
     viz: '<div class="or-two">' + col("Solun az verdiği olaylar", L, "left") + col("Sağın az verdiği olaylar", R, "right") + "</div>",
     read: "Her sütunda o tarafın az verdiği, en çok kurumun haber yaptığı dört olay; satıra " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ", olay açılır.",
     example: (L.concat(R).sort(function (a, b) { return b.s.length - a.s.length; })[0] || {}).i || null,
-    table: vzTable(["Az veren taraf", "Olay", "Veren kurum"], L.map(function (e) { return ["Sol", storyLabel(e, 90), e.s.length]; }).concat(R.map(function (e) { return ["Sağ", storyLabel(e, 90), e.s.length]; }))),
+    table: vzTable(["Az veren taraf", "Olay", "Veren kurum"], L.map(function (e) { return ["Sol", storyLabel(e), e.s.length]; }).concat(R.map(function (e) { return ["Sağ", storyLabel(e), e.s.length]; }))),
     means: "Düzeltmesiz sayımda (bir tarafın hiç vermediği olaylar) " + orN(raw) + " olay çıkıyor; düzeltilmiş sayı " + bs.length + ". Aradaki " + orN(Math.max(0, raw - bs.length)) +
       " olay, tarafların kurum sayısının eşit olmamasından geliyor: etkin kurumların " + (act.left || 0) + " tanesi solda, " + (act.right || 0) + " tanesi sağda. " +
       "Kör nokta bir suçlama değildir; bir olayın bir tarafta az görünmesi editoryal tercihten, akış eksikliğinden ya da olayın yerel olmasından doğabilir.",
@@ -379,15 +379,15 @@ function orFindTop20() {
 function orFindWords() {
   var list = ORD.widest || [];
   var viz = list.map(function (e) {
-    return '<div class="or-sp"><p class="eyebrow"><a class="lnk" href="#/olay?e=' + e.i + '">' + esc(storyLabel(e, 90)) + "</a> · " + e.s.length + " kurum · aralık " + e.p + " puan</p>" + splitCard(e) + "</div>";
+    return '<div class="or-sp"><p class="eyebrow"><a class="lnk" href="#/olay?e=' + e.i + '">' + esc(storyLabel(e)) + "</a> · " + e.s.length + " kurum · aralık " + e.p + " puan</p>" + splitCard(e) + "</div>";
   }).join("");
   var e0 = list[0];
   return { id: "dil-sozcuk",
-    claim: e0 ? "Sekiz ya da daha çok kurumun verdiği olaylar içinde başlıkların tonu en çok “" + esc(storyLabel(e0, 80)) + "” olayında ayrıştı (" + e0.s.length + " kurum)." : "Karşılaştırılacak olay yok.",
+    claim: e0 ? "Sekiz ya da daha çok kurumun verdiği olaylar içinde başlıkların tonu en çok “" + esc(storyLabel(e0)) + "” olayında ayrıştı (" + e0.s.length + " kurum)." : "Karşılaştırılacak olay yok.",
     viz: viz || '<p class="or-hint">Bu ölçütte olay yok.</p>',
     read: "Her kartta yelpazenin en solundaki ve en sağındaki kurumun başlığı; sarı sözcükler ikisinde farklı olanlar.",
     example: e0 ? e0.i : null,
-    table: list.length ? vzTable(["Olay", "Kurum", "Puan aralığı"], list.map(function (e) { return [storyLabel(e, 90), e.s.length, e.p]; })) : "",
+    table: list.length ? vzTable(["Olay", "Kurum", "Puan aralığı"], list.map(function (e) { return [storyLabel(e), e.s.length, e.p]; })) : "",
     means: "Sarı işaretli sözcükler, iki uçtaki başlığın birbirinden ayrışan kısmıdır; ortak sözcükler işaretsiz kalır. " +
       "Yelpazenin en solundaki ve en sağındaki kurumun başlığı yan yana konur; bu ikisi diğer kurumları temsil etmez ve fark çoğu zaman tek bir sıfat ya da fiilden gelir. " +
       "Olayın bütün başlıklarını görmek için olay sayfasına gidin.",

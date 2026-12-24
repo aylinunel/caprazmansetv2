@@ -3,7 +3,7 @@
 function olayHead(e) {
   var c = covOf(e), side = e.bs === "left" ? "Sol" : "Sağ";
   var bs = e.bs ? '<span class="xbs ' + e.bs + '">' + side + " kurumların çoğu bu olayı vermedi</span>" : "";
-  return '<nav class="xcrumb" aria-label="Konum"><a href="#' + feedNow() + '">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(storyLabel(e, 40)) + "</span></nav>" +
+  return '<nav class="xcrumb" aria-label="Konum"><a href="#' + feedNow() + '">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">Bu olay</span></nav>' +
     '<h1 class="xh1">' + esc(e.t) + "</h1>" +
     '<div class="xmeta" style="margin-top:8px">' + tpChips(e, 4) + "</div>" +
     '<div class="xmeta" style="margin-top:10px"><span>' + e.s.length + " kurum verdi · " + c[0] + " sol, " + c[1] + " merkez, " + c[2] + " sağ" + (e.s.length > c[0] + c[1] + c[2] ? ", " + (e.s.length - c[0] - c[1] - c[2]) + " yerleşimsiz" : "") + " · " +

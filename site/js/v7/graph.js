@@ -220,7 +220,7 @@ G6K.spread = function (arg, t) {
     used.push([x, y]);
     return { id: a.s, style: { x: x, y: y }, data: { label: srcName(a.s), c: g6Bloc(t, a.s), size: i ? 16 : 26, ring: i ? null : t.ink, bold: !i, go: "#/kurum?s=" + a.s, order: i,
       lp: x > W * .8 ? "left" : "bottom",
-      tip: "<span class='k'>" + esc(srcName(a.s)) + "</span>" + (i ? dur5(Math.round(lag(a))) + " sonra" : "İlk başlık") + " · " + fmtDT(a.d) + "<br>“" + esc(clip(a.t, 110)) + "”<br>Yüklü dil " + a.v } };
+      tip: "<span class='k'>" + esc(srcName(a.s)) + "</span>" + (i ? dur5(Math.round(lag(a))) + " sonra" : "İlk başlık") + " · " + fmtDT(a.d) + "<br>“" + esc(a.t) + "”<br>Yüklü dil " + a.v } };
   });
   var edges = nodes.slice(1).map(function (n) { return { source: f[0].s, target: n.id, data: { c: t.line2, op: .5, dash: true } }; });
   var ticks = [0, 15, 60, 180, 360, 720, 1440, 2880].filter(function (m) { return m <= mlag; });
@@ -250,7 +250,7 @@ G6K.narr = function (key, t) {
   var dims = v7Dims(n), col = v7Colors(n.rows, dims), nodes = [], edges = [], val = {};
   n.rows.forEach(function (r) {
     nodes.push({ id: "o:" + r.s, data: { label: srcName(r.s), c: g6Bloc(t, r.s), size: 18, go: "#/kurum?s=" + r.s,
-      tip: "<span class='k'>" + esc(srcName(r.s)) + "</span>" + (r.hl ? "“" + esc(clip(r.hl, 120)) + "”<br>" : "") +
+      tip: "<span class='k'>" + esc(srcName(r.s)) + "</span>" + (r.hl ? "“" + esc(r.hl) + "”<br>" : "") +
         dims.map(function (d) { var v = String(r[d] || "").trim(); return esc(NDL[d]) + ": " + (UNSET(v) || !v ? "—" : esc(v)); }).join("<br>") } });
     dims.forEach(function (d) {
       var v = String(r[d] || "").trim(); if (!v || UNSET(v)) return;

@@ -153,12 +153,12 @@ function pgAnlatiOlay(q) {
   }
   var key = q.n && wk.keys.indexOf(q.n) >= 0 ? q.n : wk.keys[0], n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
   V7VIEW = tab ? "tablo" : net ? "ag" : "";
-  var title = narrName(key, 140), ai = n.status === "agent_coded";
+  var title = narrName(key), ai = n.status === "agent_coded";
   var h = '<div class="wrap page v7-an">' + purpose +
     '<section class="an-sec an-evs" id="an-event">' + pHead("Olay olay", "Bir olay seçin, kurumları yan yana okuyun") + '<h2 class="v7-evt">' + esc(title) + "</h2>";
   h += v7WeekBar(weeks, wk.k);
   h += '<div class="v7-events" role="group" aria-label="Olay">' + wk.keys.map(function (k) {
-    return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k, 44)) + "</button>";
+    return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k)) + "</button>";
   }).join("") + "</div>";
   var pair = introPair(e, n);
   if (pair) h += '<section class="an-vs">' + vsBlock(e, pair, n) + (e ? '<p><a class="lnk" href="#/olay?e=' + e.i + '">Olayın bütün başlıkları →</a></p>' : "") + "</section>";
@@ -174,7 +174,7 @@ function pgAnlatiOlay(q) {
   var top = latest.keys.map(function (k) { return EV[D.N[k].ev]; }).filter(Boolean)
     .sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 3);
   h += '<section class="v7-weekstrip"><h2>Bu hafta <span class="v7-cnt">' + esc(latest.l) + "</span></h2><div class=\"v7-wk\">" + top.map(function (x) {
-    return '<a class="v7-wc" href="#/olay?e=' + x.i + '"><b>' + esc(storyLabel(x, 90)) + "</b><span>" + x.s.length + " kurum</span></a>";
+    return '<a class="v7-wc" href="#/olay?e=' + x.i + '"><b>' + esc(storyLabel(x)) + "</b><span>" + x.s.length + " kurum</span></a>";
   }).join("") + "</div></section>";
   return h + "</div>";
 }

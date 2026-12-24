@@ -785,10 +785,31 @@ test("markText marks whole words only (app.js source, sliced)", () => {
 test("feedFrom/feedRoute keep Olaylar filters in the address and refuse unknown values", () => {
   const parse = (r) => Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""));
   assert.equal(L.feedRoute(L.feedFrom({})), "/olaylar");
-  assert.equal(L.feedRoute(L.feedFrom({ t: "liste", f: "konu" })), "/olaylar");
-  const F = { ...L.feedFrom({}), q: "Şişli & 50% = <b>", topic: "yargi_x", sort: "l", from: "2026-12-01", min: 8, vmin: 10, side: "bs", src: "takvim", view: "table" };
+  assert.equal(L.feedRoute(L.feedFrom({ t: "liste", f: "konu" })), "/olaylar?t=liste");
+  const F = { ...L.feedFrom({ t: "liste" }), q: "Şişli & 50% = <b>", topic: "yargi_x", sort: "l", from: "2026-12-01", min: 8, vmin: 10, side: "bs", src: "takvim", view: "table" };
   assert.deepEqual(L.feedFrom(parse(L.feedRoute(F))), F);
-  assert.deepEqual(L.feedFrom({ sort: "constructor", from: '"><img>', to: "2026-13", min: "7", vmin: "-1", side: "x", src: 'a"b', view: "cards2", q: "a".repeat(201), nope: "1" }), L.feedFrom({}));
+  assert.deepEqual(L.feedFrom({ sort: "constructor", from: '"><img>', to: "2026-13", min: "7", vmin: "-1", side: "x", src: 'a"b', view: "cards2", q: "a".repeat(201), nope: "1" }), L.feedFrom({ t: "liste" }));
+});
+test("the bare Olaylar address opens on the last 7 days and stays bare", () => {
+  assert.equal(L.feedWeek(["2026-11-01", "2026-12-18"], "2026-12-24"), "2026-12-18");
+  assert.equal(L.feedWeek(["2026-12-17"], "2026-12-24"), "", "an empty week falls back to the whole period");
+  const week = L.feedFrom({}, "2026-12-18");
+  assert.equal(week.from, "2026-12-18");
+  assert.equal(L.feedRoute(week), "/olaylar");
+  assert.equal(L.feedRoute(L.feedFrom()), "/olaylar", "an event page opened directly links back to the bare address");
+  assert.equal(L.feedFrom({ t: "liste" }, "2026-12-18").from, "", "an address with parameters keeps its meaning");
+  assert.equal(L.feedRoute(L.feedFrom({ t: "liste" }, "2026-12-18")), "/olaylar?t=liste");
+  assert.equal(L.feedRoute({ ...week, sort: "l" }), "/olaylar?t=liste&sort=l&from=2026-12-18");
+  for (const typed of [{ q: "enflasyon" }, { topic: "ekonomi" }]) {
+    const F = L.feedKeepWeek({ ...week, ...typed }, week);
+    assert.equal(F.from, "");
+    assert.equal(F.week, false);
+  }
+  assert.equal(L.feedKeepWeek({ ...week, sort: "l" }, week).from, "2026-12-18");
+  assert.equal(L.feedKeepWeek({ ...week, q: "a", src: "takvim" }, week).from, "2026-12-18", "not the only filter");
+  const chosen = L.feedKeepWeek({ ...week, from: "2026-12-01" }, week);
+  assert.equal(chosen.week, false);
+  assert.equal(L.feedKeepWeek({ ...chosen, q: "a" }, chosen).from, "2026-12-01", "a date the reader chose stays");
 });
 test("shareName/shareRoute round-trip through a plain #name", () => {
   const same = (a, b) => { const p = (r) => [r.split("?")[0], Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""))]; assert.deepEqual(p(a), p(b)); };

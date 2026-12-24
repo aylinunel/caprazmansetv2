@@ -1029,22 +1029,41 @@ function sideWords(rows, max) {
 }
 /* ---------- Views in the address ----------
    Olaylar filters <-> route parameters. Only values that differ from the default are written. feedFrom takes nothing it does not
-   know; topic, section, framing, outlet and review keys are checked again by the page's own <select> options. */
+   know; topic, section, framing, outlet and review keys are checked again by the page's own <select> options.
+   The bare address opens on the last 7 days (F.week: the reader did not choose this date, so it is not written while nothing else
+   differs); the whole period with no other filter is ?t=liste. */
 var FEED_DEF = { q: "", topic: "", sort: "s", from: "", to: "", sec: "", key: "", min: 5, side: "", src: "", vmin: 0, bg: "", view: "cards" };
 var FEED_OK = { q: /^[^]{1,200}$/, topic: /^[\w.:-]{1,60}$/, sort: /^[lonpm]$/, from: /^\d{4}-\d\d-\d\d$/, to: /^\d{4}-\d\d-\d\d$/, sec: /^[\w.:-]{1,60}$/,
   key: /^[\w.:-]{1,60}$/, min: /^(8|10|14)$/, side: /^(left|mid|right|bs)$/, src: /^[\w.:-]{1,60}$/, vmin: /^(10|15|25)$/, bg: /^[\w.:-]{1,60}$/, view: /^(spectrum|table)$/ };
-function feedFrom(q) {
-  var F = {};
+/* weekFrom: first day of the default period, "" when it holds no event */
+function feedFrom(q, weekFrom) {
+  var F = {}, bare = !Object.keys(q || {}).length;
   Object.keys(FEED_DEF).forEach(function (k) {
     var v = q && q[k], d = FEED_DEF[k];
     F[k] = typeof v === "string" && FEED_OK[k].test(v) ? (typeof d === "number" ? +v : v) : d;
   });
+  F.week = bare;
+  if (bare) F.from = weekFrom || "";
+  return F;
+}
+function feedWeek(ends, lastDay) {
+  var from = new Date(Date.parse(lastDay + "T00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+  return ends.some(function (d) { return d >= from; }) ? from : "";
+}
+/* The controls were read into F; prev is the state before. A date the reader changes is theirs. A search or a topic typed while
+   the default period is the only filter searches the whole period. */
+function feedKeepWeek(F, prev) {
+  F.week = !!prev.week && F.from === prev.from && F.to === prev.to;
+  if (F.week && (F.q.trim() || F.topic) && ["sec", "key", "min", "side", "src", "vmin", "bg"].every(function (k) { return F[k] === FEED_DEF[k]; })) {
+    F.from = ""; F.week = false;
+  }
   return F;
 }
 function feedRoute(F) {
   var p = Object.keys(FEED_DEF).filter(function (k) { return F[k] != null && String(F[k]).trim() !== String(FEED_DEF[k]); })
     .map(function (k) { return k + "=" + encodeURIComponent(String(F[k]).trim()); });
-  return "/olaylar" + (p.length ? "?t=liste&" + p.join("&") : "");
+  if (F.week && p.every(function (x) { return x.indexOf("from=") === 0; })) return "/olaylar";
+  return "/olaylar?t=liste" + (p.length ? "&" + p.join("&") : "");
 }
 /* The claude.ai frame passes only a plain #name (ASCII letters, digits, hyphens) between its address and ours, so shared links use one:
    /olay?e=s4374&a=x&b=y <-> olay-s4374-a-x-b-y. Parts are joined with "-"; any other byte, and Z itself, becomes Z + two hex digits.
@@ -1080,6 +1099,6 @@ if (typeof module !== "undefined" && module.exports) {
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
-    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
+    feedFrom: feedFrom, feedRoute: feedRoute, feedWeek: feedWeek, feedKeepWeek: feedKeepWeek, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };
 }
