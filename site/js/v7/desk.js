@@ -78,7 +78,7 @@ function deskWork(it, rev) {
   var F = DESK.form, narr = it.card === "anlati", f = it.f || {}, e = EV[it.event], h = "";
   h += '<header class="desk-wh"><div><span class="eyebrow">' + esc(DESK_GROUPS.filter(function (g) { return g[0] === DESK.g; })[0][1]) + "</span>" +
     "<h2>" + esc(it.name) + (f.name && f.name !== it.name ? ' <span class="desk-en">' + esc(f.name) + "</span>" : "") + "</h2>" +
-    '<p class="desk-ev">' + esc(e ? storyLabel(e, 120) : it.event || "") + (it.size ? " · " + it.size + " kurum" : "") +
+    '<p class="desk-ev">' + esc(e ? storyLabel(e) : it.event || "") + (it.size ? " · " + it.size + " kurum" : "") +
     (e ? ' · <a class="lnk" href="#/olay?e=' + esc(it.event) + '" target="_blank" rel="noopener">olay sayfası</a>' : "") + "</p></div>" +
     '<span class="desk-state s-' + (rev ? rev.status : "todo") + '">' + deskStatusWord(rev) + "</span></header>";
   if (narr) {
@@ -138,7 +138,7 @@ function deskTabs() {
   return '<nav class="desk-tabs" aria-label="Kuyruklar">' + DESK_GROUPS.map(function (g) {
     /* In blind mode no count derived from the AI queues is shown. */
     var blind = DESK.g === "kor", n = g[0] === "kor" ? blindPackets().length : blind ? 1 : deskItems(g[0]).length; if (!n) return "";
-    return '<button class="subtab' + (g[0] === DESK.g ? " on" : "") + '" data-desk="group" data-v="' + g[0] + '">' + esc(g[1]) + (blind ? "" : ' <span class="mono">' + n + "</span>") + "</button>";
+    return '<button class="subtab' + (g[0] === DESK.g ? " on" : "") + '" data-desk="group" data-v="' + g[0] + '">' + esc(g[1]) + (blind ? "" : '&nbsp;<span class="mono">' + orN(n) + "</span>") + "</button>";
   }).join("") + "</nav>";
 }
 function pgDesk(q) {
@@ -168,7 +168,7 @@ function pgDesk(q) {
     '<p class="desk-sub">' + queue.length + " öğe · aynı kavram art arda</p><ol class=\"desk-list\">" + queue.slice(0, 80).map(function (i) {
       var e = EV[i.event];
       return '<li><button data-desk="pick" data-v="' + esc(i.key) + '"' + (cur && i.key === cur.key ? ' aria-current="true"' : "") + '><span class="desk-dot s-' + (rev[i.key] ? rev[i.key].status : "todo") + '"></span>' +
-        "<b>" + esc(i.name) + "</b><span>" + esc(e ? storyLabel(e, 60) : i.event || "") + "</span></button></li>";
+        "<b>" + esc(i.name) + "</b><span>" + esc(e ? storyLabel(e) : i.event || "") + "</span></button></li>";
     }).join("") + "</ol>" + (queue.length > 80 ? '<p class="desk-sub">İlk 80 gösteriliyor; filtreyle daraltın.</p>' : "") + "</aside>" +
     '<main class="desk-w" id="desk-w">' + deskWork(cur, cur && rev[cur.key]) + "</main></div>" +
     (DESK.undo ? '<div class="desk-toast" role="status">' + esc(DESK.undo.text) + ' <button class="chip" data-desk="undo">Geri al</button></div>' : "") + "</div>";

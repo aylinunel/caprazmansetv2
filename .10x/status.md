@@ -1,5 +1,11 @@
 # Status
 
+## audit-round-1 (2026-12-24)
+Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/decisions/senior-engineer/audit-round-1.md`)
+- [x] A2 + S3, A5, B2, A3, B5 and the polish list of the 24 Dec audit
+- [ ] Merge, then update CM_Final_v2: both wait for the owner
+- [ ] Rest of the audit's first step (S1, S2, A4, B7, B9, empty word rows): not approved
+
 ## headline-choices (2026-12-24)
 Phase: **Built on `claude/nice-noether-khtexa`, PR 72; not merged, not published**
 - [x] Ideas 13, 15, 9, 11 and 5 from the owner's list: `validation/turkishlab/choices.py` and `edits.py`, `reference/headline-choices.json`

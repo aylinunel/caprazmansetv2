@@ -93,7 +93,7 @@ function ptClose(d) {
         tip: "<span class='k'>" + esc(o.n) + " · " + esc(p.n) + "</span>Mesafe " + dec(v, 1) + (nr.p.s === p.s ? "<br>Bu kurumun en yakın partisi" : "") };
     } });
   var viz = '<div class="pt-sub">En yakın parti · kurumlar sol–sağ sırasıyla</div>' + vzKey([{ c: "var(--ink)", t: "kurum (kayıt defterindeki sol–sağ yerleşim)" }, { c: "var(--ink)", kind: "o", t: "en yakın parti (kendi sol–sağ yerleşimi)" }]) +
-    vzRows(rows, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: function (v) { return v; }, lw: 150, vw: 150, axis: "Yatay eksen 0 (sol) – 100 (sağ). En yakın parti altı eksendeki toplam mesafeyle bulunur; bu yüzden sol–sağ çizgide uzak görünebilir." }) +
+    vzRows(rows, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: orN, lw: 150, vw: 150, axis: "Yatay eksen 0 (sol) – 100 (sağ). En yakın parti altı eksendeki toplam mesafeyle bulunur; bu yüzden sol–sağ çizgide uzak görünebilir." }) +
     '<div class="pt-sub">Kurum × parti mesafesi · hücredeki sayı altı eksendeki Öklid mesafesi</div>' + heat +
     '<div class="fig-legend"><span class="lb">Ölçek</span>' + scaleHTML("uzak " + dec(hi, 0), "yakın " + dec(lo, 0), "mesafe") + '<span class="k"><em style="background:none;box-shadow:inset 0 0 0 2px var(--ink)"></em>çerçeveli: en yakın parti</span></div>';
   var tbl = vzTable(["Kurum", "Yerleşim", "En yakın parti", "Mesafe", "2. yakın", "3. yakın"], d.outs.map(function (o) {
@@ -211,7 +211,7 @@ function ptOwn(d) {
     });
   });
   var viz = vzKey([{ c: "var(--ink)", t: "kurum (sol–sağ yerleşim)" }, { c: "var(--ink)", kind: "o", t: "en yakın parti" }]) +
-    vzRows(rows, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: function (v) { return v; }, lw: 230, vw: 130, axis: "Satırlar sahiplik grubuna göre gruplanır; yatay eksen 0 (sol) – 100 (sağ). Sağdaki ad, altı eksende en yakın partidir." }) +
+    vzRows(rows, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: orN, lw: 230, vw: 130, axis: "Satırlar sahiplik grubuna göre gruplanır; yatay eksen 0 (sol) – 100 (sağ). Sağdaki ad, altı eksende en yakın partidir." }) +
     '<div class="note pt-note"><b>Doğrulanmış bir sahip–parti bağı yoktur.</b> Veride bir kurumun sahibinin bir partiyle ilişkisine dair doğrulanmış bir kayıt bulunmuyor; sahiplik bilgisi sağlanan kayıt defterinden olduğu gibi aktarılır. Bu bölüm yalnızca yan yana koyar, bir bağ iddia etmez.</div>';
   return findingBlock({ id: "parti-sahip",
     claim: "Kayıt defterinde " + names.length + " sahiplik etiketi var; birden çok kurumu olan " + multi.length + " grubun " + same.length + " tanesinde bütün kurumların en yakın partisi aynı. Bu yan yana koymadır: verilerde doğrulanmış bir sahip–parti bağı yok.",

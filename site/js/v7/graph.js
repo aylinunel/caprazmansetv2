@@ -20,21 +20,26 @@ function g6Load(cb) {
 
 function g6Tok() {
   var cs = getComputedStyle(document.getElementById("view") || document.body), t = {};
-  ["left", "right", "mid", "ink", "ink2", "muted", "line", "line2", "surface", "paper", "hot", "hl"].forEach(function (k) {
+  ["left", "right", "mid", "none", "ink", "ink2", "muted", "line", "line2", "surface", "paper", "hot", "hl"].forEach(function (k) {
     t[k] = cs.getPropertyValue("--" + k).trim() || "#888";
   });
   t.font = cs.getPropertyValue("--ff-b").trim() || "sans-serif";
   t.dark = document.documentElement.getAttribute("data-theme") === "dark";
   return t;
 }
-function g6Bloc(t, s) { var b = bloc(s); return b === "left" ? t.left : b === "right" ? t.right : b === "none" ? t.line2 : t.mid; }
+function g6Bloc(t, s) { var b = bloc(s); return b === "left" ? t.left : b === "right" ? t.right : b === "none" ? t.none : t.mid; }
 
 /* Build every unmounted box under root; drop graphs whose box left the page. */
 function g6Mount(root) {
   G6S = G6S.filter(function (g) { if (document.body.contains(g.el)) return true; try { g.graph.destroy(); } catch (e) {} return false; });
   var boxes = [].filter.call((root || document).querySelectorAll(".g6-box"), function (b) { return !b._g6 && G6K[b.getAttribute("data-g6")]; });
   if (!boxes.length) return;
-  boxes.forEach(function (b) { b._g6 = 1; });
+  boxes.forEach(function (b) {
+    b._g6 = 1;
+    /* G6 gives every canvas tabindex=1, which puts the charts before the skip link: undo it in the same tick, not after the drawing */
+    new MutationObserver(function () { [].forEach.call(b.querySelectorAll("canvas"), function (c) { if (c.tabIndex > 0) c.tabIndex = -1; }); })
+      .observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ["tabindex"] });
+  });
   g6Load(function () { boxes.forEach(g6Build); });
 }
 function g6Build(el) {
@@ -59,7 +64,6 @@ function g6Build(el) {
   graph.on("edge:pointerleave", tipOff);
   graph.on("node:click", function (e) { var d = graph.getNodeData(e.target.id); tipOff(); if (d && d.data.go) location.hash = d.data.go.replace(/^#/, ""); });
   graph.render().then(function () {
-    [].forEach.call(el.querySelectorAll("canvas"), function (c) { c.tabIndex = -1; }); /* G6 sets tabindex=1, which put the charts before the skip link */
     if (spec.after) spec.after(graph, el); else if (graph.getOptions().autoFit) graph.fitView(); }).catch(function () {});
   G6S.push({ el: el, graph: graph });
 }
@@ -74,9 +78,10 @@ function g6NodeStyle(t, o) {
     type: function (d) { return d.data.shape || "circle"; },
     style: {
       size: function (d) { return d.data.size || 18; },
-      fill: function (d) { return d.data.c || t.mid; },
-      stroke: function (d) { return d.data.ring || t.surface; },
-      lineWidth: function (d) { return d.data.ring ? 2.5 : 1.5; },
+      /* an outlet without a placement is a hollow disc */
+      fill: function (d) { return d.data.c === t.none ? t.surface : d.data.c || t.mid; },
+      stroke: function (d) { return d.data.ring || (d.data.c === t.none ? t.none : t.surface); },
+      lineWidth: function (d) { return d.data.ring || d.data.c === t.none ? 2.5 : 1.5; },
       radius: 6,
       labelText: function (d) { return d.data.label || ""; },
       labelFill: function (d) { return d.data.labelFill || t.ink; },
@@ -220,7 +225,7 @@ G6K.spread = function (arg, t) {
     used.push([x, y]);
     return { id: a.s, style: { x: x, y: y }, data: { label: srcName(a.s), c: g6Bloc(t, a.s), size: i ? 16 : 26, ring: i ? null : t.ink, bold: !i, go: "#/kurum?s=" + a.s, order: i,
       lp: x > W * .8 ? "left" : "bottom",
-      tip: "<span class='k'>" + esc(srcName(a.s)) + "</span>" + (i ? dur5(Math.round(lag(a))) + " sonra" : "İlk başlık") + " · " + fmtDT(a.d) + "<br>“" + esc(clip(a.t, 110)) + "”<br>Yüklü dil " + a.v } };
+      tip: "<span class='k'>" + esc(srcName(a.s)) + "</span>" + (i ? dur5(Math.round(lag(a))) + " sonra" : "İlk başlık") + " · " + fmtDT(a.d) + "<br>“" + esc(a.t) + "”<br>Yüklü dil " + a.v } };
   });
   var edges = nodes.slice(1).map(function (n) { return { source: f[0].s, target: n.id, data: { c: t.line2, op: .5, dash: true } }; });
   var ticks = [0, 15, 60, 180, 360, 720, 1440, 2880].filter(function (m) { return m <= mlag; });
@@ -250,7 +255,7 @@ G6K.narr = function (key, t) {
   var dims = v7Dims(n), col = v7Colors(n.rows, dims), nodes = [], edges = [], val = {};
   n.rows.forEach(function (r) {
     nodes.push({ id: "o:" + r.s, data: { label: srcName(r.s), c: g6Bloc(t, r.s), size: 18, go: "#/kurum?s=" + r.s,
-      tip: "<span class='k'>" + esc(srcName(r.s)) + "</span>" + (r.hl ? "“" + esc(clip(r.hl, 120)) + "”<br>" : "") +
+      tip: "<span class='k'>" + esc(srcName(r.s)) + "</span>" + (r.hl ? "“" + esc(r.hl) + "”<br>" : "") +
         dims.map(function (d) { var v = String(r[d] || "").trim(); return esc(NDL[d]) + ": " + (UNSET(v) || !v ? "—" : esc(v)); }).join("<br>") } });
     dims.forEach(function (d) {
       var v = String(r[d] || "").trim(); if (!v || UNSET(v)) return;

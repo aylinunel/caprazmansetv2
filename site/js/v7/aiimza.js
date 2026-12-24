@@ -56,7 +56,7 @@ function aiCard(it, media, withEvent) {
   }).join("");
   return '<article class="ai-card">' +
     '<header class="ai-card-h"><span class="ai-kind">' + esc(aiConceptName(f, media)) + "</span>" + yzBadge() + "</header>" +
-    (withEvent ? '<h4 class="ai-ev"><a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(e ? storyLabel(e, 110) : x.title) + "</a></h4>" : "") +
+    (withEvent ? '<h2 class="ai-ev"><a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(e ? storyLabel(e) : x.title) + "</a></h2>" : "") +
     '<dl class="ai-dl">' +
     (t.noticed ? "<dt>" + (t.editor ? "Editör notu" : "Ne fark etti") + "</dt><dd>" + esc(t.noticed) + "</dd>" : "") +
     (qs ? "<dt>Başlıklarda</dt><dd><ul class=\"ai-q\">" + qs + "</ul></dd>" : "") +
@@ -83,7 +83,7 @@ function aiTok() {
   ["left", "right", "mid", "ink", "ink2", "muted", "line", "line2", "hot", "np", "surface", "paper"].forEach(function (k) { t[k] = cs.getPropertyValue("--" + k).trim(); });
   return t;
 }
-function aiBox(kind, label) { return '<div class="ai-d3" data-ai="' + kind + '" role="img" aria-label="' + esc(label) + '"><p class="ai-wait">Grafik çiziliyor…</p></div>'; }
+function aiBox(kind, label) { return '<div class="ai-d3" data-ai="' + kind + '" role="' + (kind === "matrix" ? "group" : "img") + '" aria-label="' + esc(label) + '"><p class="ai-wait">Grafik çiziliyor…</p></div>'; }
 /* Draws every chart placeholder under root; safe to call on any page (no placeholders = no work). */
 function aiMount(root) {
   var boxes = (root || document).querySelectorAll(".ai-d3:not([data-done])");
@@ -97,8 +97,8 @@ function aiMount(root) {
   });
 }
 /* outlet colour key, shared by the AI scatters (lean colours are claims about outlets) */
-function aiLegend() { return legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { c: "var(--line2)", t: "yerleşimsiz" }], "Kurum"); }
-var aiBlocC = function (T, b) { return b === "left" ? T.left : b === "right" ? T.right : b === "mid" ? T.mid : T.line2; };
+function aiLegend() { return legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { c: "var(--none)", t: "yerleşimsiz" }], "Kurum"); }
+var aiBlocC = function (T, b) { return b === "left" ? T.left : b === "right" ? T.right : b === "mid" ? T.mid : "var(--none)"; };
 function aiLum(c) { return d3.hsl(c).l; }
 
 /* ---- the outlet profile (D.AIX.profile): measure metadata and formatting ---- */
@@ -268,7 +268,7 @@ var AI_DRAW = {
     var cells = [];
     rows.forEach(function (r) { B.forEach(function (b) { cells.push({ r: r, b: b, v: r[b] }); }); });
     var c = svg.append("g").selectAll("g").data(cells).join("g").attr("tabindex", 0)
-      .attr("data-tip", function (d) { return "<span class='k'>" + esc(aiConceptName(d.r, true)) + " · " + SIDE[d.b] + "</span>" + d.v.k + " / " + d.v.n + " kurum-olay · " + orP(d.v.rate) + "<br>%95 aralık " + orP(d.v.lo) + " – " + orP(d.v.hi); });
+      .attr("data-tip", function (d) { return "<span class='k'>" + esc(aiConceptName(d.r, true)) + " · " + SIDE[d.b] + "</span>" + orN(d.v.k) + " / " + orN(d.v.n) + " kurum-olay · " + orP(d.v.rate) + "<br>%95 aralık " + orP(d.v.lo) + " – " + orP(d.v.hi); });
     c.append("rect").attr("x", function (d) { return x(d.b); }).attr("y", function (d) { return y(d.r.id); }).attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("rx", 3)
       .attr("fill", T.np).transition().delay(function (d, i) { return 15 * i; }).duration(450).attr("fill", function (d) { return col(d.v.rate); });
     c.append("text").attr("class", "ai-cell").attr("x", function (d) { return x(d.b) + x.bandwidth() / 2; }).attr("y", function (d) { return y(d.r.id) + y.bandwidth() / 2 + 4; }).attr("text-anchor", "middle")
@@ -377,7 +377,7 @@ function orFindYZConcepts() {
   };
   var mr = rows(mi, true, "medya"), br = rows(bi, false, "davranis"), mx = Math.max(1, (mr[0] || {}).n || 0, (br[0] || {}).n || 0);
   var list = function (rs, title, S) {
-    return '<div class="ai-cgrp"><h3>' + esc(title) + ' <span class="ai-sub">' + S.completed + " / " + S.planned + " olay incelendi</span></h3><ol class=\"ai-clist\">" + rs.map(function (r) {
+    return '<div class="ai-cgrp"><h2>' + esc(title) + ' <span class="ai-sub">' + S.completed + " / " + S.planned + " olay incelendi</span></h2><ol class=\"ai-clist\">" + rs.map(function (r) {
       return '<li><a href="#/oruntu?q=yz&g=' + r.g + "&k=" + encodeURIComponent(r.f.id) + '"><span class="ai-cn">' + esc(aiConceptName(r.f, r.media)) + '</span><span class="ai-cbar"><i style="width:' + (100 * r.n / mx) + '%"></i></span><b>' + r.n + "</b></a>" +
         '<p class="ai-ct">' + esc(aiConceptText(r.f, r.media)) + "</p></li>"; }).join("") + "</ol></div>";
   };
@@ -421,7 +421,7 @@ function orFindYZHeat() {
     read: "Satır bir teknik (yanındaki sayı, bulunduğu olay), sütun bir blok. Hücre, o bloktaki kurumların bu teknik için alıntılandığı kurum-olay payı; koyu renk daha sık. Son satır davranışsal incelemenin tamamı.",
     means: "Kurum başına hesaplandığından, çok kurumlu blok sırf büyüklüğü yüzünden koyu görünmez. En geniş blok farkı " + esc(aiConceptName(widest, true).toLocaleLowerCase("tr")) + " tekniğinde " + dec(100 * spread(widest), 1) + " puan. " +
       "AI, çerçeveleme farkını yelpazenin bir ucuna değil, olayı veren kurumların arasına yerleştiriyor. Yerleşim kayıt defterinden gelir ve doğrulanmamıştır.",
-    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + r[b].k + "/" + r[b].n + ")"; })); })),
+    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + orN(r[b].k) + "/" + orN(r[b].n) + ")"; })); })),
     how: orHow(["Birim: kurum-olay; incelenen olayda olayı veren her kurum bir kez sayılır. Pay = AI’nin o teknik için kurumun başlığını alıntıladığı kurum-olay / bloktaki kurum-olay.", "Yerleşimsiz kurumlar bu tabloda yok."], "yz") };
 }
 function orFindYZBlame() {

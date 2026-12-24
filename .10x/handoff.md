@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-24, UI audit round 1)
+Read `.10x/decisions/senior-engineer/audit-round-1.md` before changing outlet colours, focus after a page change, Olaylar's default period or
+number formats. CM_Final_v2 does not have these changes yet.
+
 ## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
 Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
 `ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798133125-8d9a`. The owner made it
