@@ -301,7 +301,7 @@ function kuDat(name) {
 }
 function outletKisaca(o) {
   var out = [], n = o.total > 0 ? Math.round(100 * o.events / o.total) : 0;
-  out.push(o.name + " bu dönemde " + (!o.events ? "hiçbir olayda yer almadı." : o.events + " olayı verdi (olayların " + (n ? "%" + n + kuPoss(n) : "%1’inden azı") + ")."));
+  out.push(o.name + " bu dönemde " + (!o.events ? "hiçbir olayda yer almadı." : o.events.toLocaleString("tr") + " olayı verdi (olayların " + (n ? "%" + n + kuPoss(n) : "%1’inden azı") + ")."));
   if (o.placed && typeof o.mean === "number" && typeof o.blocMean === "number" && isFinite(o.mean) && isFinite(o.blocMean)) {
     var d = o.mean - o.blocMean;
     out.push(Math.abs(d) <= 1 + 1e-9 ? "Başlıkları kendi bloğunun ortalamasına yakın." :
@@ -772,8 +772,8 @@ function lensSentence(name, key, m) {
   if (m.rr == null && m.none) return name + " · bu " + m.n + " haberin hiçbirinde " + noun + " ne bu kurumda ne diğer kurumlarda var.";
   if (m.rr == null) return name + " · bu " + m.n + " haberde " + noun + " yalnızca bu kurumda var; diğer kurumlarda yok.";
   var ci = m.lo == null || m.hi == null ? "" : "%95 aralık " + lensDec(m.lo) + "–" + lensDec(m.hi) + "; ";
-  if (m.strong) return name + " aynı haberlerde sistematik olarak " + (m.rr < 1 ? "daha seyrek " : "daha sık ") + ms[1] + " (" + lensDec(m.rr) + " kat; " + ci + m.n + " haber).";
-  return name + ", aynı haberlerde " + noun + " bakımından diğer kurumların " + lensDec(m.rr) + " katı (" + ci + m.n + " haber).";
+  if (m.strong) return name + " aynı haberlerde sistematik olarak " + (m.rr < 1 ? "daha seyrek " : "daha sık ") + ms[1] + " (" + lensDec(m.rr) + " kat; " + ci + m.n.toLocaleString("tr") + " haber).";
+  return name + ", aynı haberlerde " + noun + " bakımından diğer kurumların " + lensDec(m.rr) + " katı (" + ci + m.n.toLocaleString("tr") + " haber).";
 }
 function lensDistanceText(d) {
   return d == null ? "Bu dilimde yeterli haber yok." : "Ortalamada diğer kurumlardan " + lensDec(d) + " kat farklı davranıyor.";

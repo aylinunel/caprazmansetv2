@@ -11,7 +11,7 @@ var VZ = {};
 function vzTable(headers, rows) {
   return '<div class="scroller"><table class="v7-dt"><thead><tr>' + headers.map(function (h) { return '<th scope="col">' + glossTerms(esc(h)) + "</th>"; }).join("") +
     "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c, i) {
-      return "<td>" + (c && c.i ? evA(c, 90) : /^(Kurum|Önce veren$|Sonra veren$)/.test(headers[i]) && srcOf(c) ? srcA(srcOf(c)) : esc(String(c))) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+      return "<td>" + (c && c.i ? evA(c, 90) : /^(Kurum|Önce veren$|Sonra veren$)/.test(headers[i]) && srcOf(c) ? srcA(srcOf(c)) : esc(typeof c === "number" ? orN(c) : String(c))) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
 }
 /* 95 % Wilson interval for k of n. */
 function vzWilson(k, n) {

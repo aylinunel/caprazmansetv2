@@ -422,7 +422,7 @@ function orFindYZHeat() {
     read: "Satır bir teknik (yanındaki sayı, bulunduğu olay), sütun bir blok. Hücre, o bloktaki kurumların bu teknik için alıntılandığı kurum-olay payı; koyu renk daha sık. Son satır davranışsal incelemenin tamamı.",
     means: "Kurum başına hesaplandığından, çok kurumlu blok sırf büyüklüğü yüzünden koyu görünmez. En geniş blok farkı " + esc(aiConceptName(widest, true).toLocaleLowerCase("tr")) + " tekniğinde " + dec(100 * spread(widest), 1) + " puan. " +
       "AI, çerçeveleme farkını yelpazenin bir ucuna değil, olayı veren kurumların arasına yerleştiriyor. Yerleşim kayıt defterinden gelir ve doğrulanmamıştır.",
-    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + r[b].k + "/" + r[b].n + ")"; })); })),
+    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + orN(r[b].k) + "/" + orN(r[b].n) + ")"; })); })),
     how: orHow(["Birim: kurum-olay; incelenen olayda olayı veren her kurum bir kez sayılır. Pay = AI’nin o teknik için kurumun başlığını alıntıladığı kurum-olay / bloktaki kurum-olay.", "Yerleşimsiz kurumlar bu tabloda yok."], "yz") };
 }
 function orFindYZBlame() {

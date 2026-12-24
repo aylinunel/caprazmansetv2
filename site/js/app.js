@@ -236,7 +236,7 @@ function dumbbellChart(rows, opt) {
     /* The span, printed. A reader should not have to measure pixels to get the
        number the row exists to report. */
     tx(g, w - padR + 12, y + 4, r.gapLabel != null ? r.gapLabel :
-      (r.b.v - r.a.v > 0 ? "+" : "") + (r.b.v - r.a.v).toFixed(1),
+      (r.b.v - r.a.v > 0 ? "+" : "") + dec(r.b.v - r.a.v, 1),
       { role: "val", fill: r.focal ? "var(--hot)" : "var(--ink2)", weight: r.focal ? 600 : 400 });
     if (r.tip) bindTip(g, r.tip);
   });
@@ -668,7 +668,7 @@ function renderEvents() {
   });
   var box = $("#elist"); if (!box) return;
   var cnt = $("#ecount");
-  if (cnt) cnt.textContent = list.length + " olay";
+  if (cnt) cnt.textContent = orN(list.length) + " olay";
   box.innerHTML = EVVIEW === "table" ? evTable(list) :
     '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px">' +
     list.map(spectrumCard).join("") + "</div>";
@@ -833,8 +833,8 @@ function pgSources(q) {
       REG.map(function (r) {
         var live = STAT[r.s];
         return "<tr><td>" + srcA(r.s) + '</td><td style="color:var(--muted)">' + esc(r.lab || "—") + "</td>" +
-          '<td class="r mono" style="font-size:var(--fs-s)">' + esc(r.v || "—") + "</td>" +
-          '<td class="r num">' + (live ? live.n : '<span style="color:var(--muted)">—</span>') + "</td>" +
+          '<td class="r mono" style="font-size:var(--fs-s)">' + esc((r.v || "—").replace(".", ",")) + "</td>" +
+          '<td class="r num">' + (live ? orN(live.n) : '<span style="color:var(--muted)">—</span>') + "</td>" +
           "<td>" + (live ? '<span class="tag g">veri verdi</span>' :
             '<span class="tag">akışta kayıt yok</span>') + "</td></tr>";
       }).join("") + "</tbody></table></div>";
@@ -889,7 +889,7 @@ function pgSources(q) {
           return "<tr><td><b>" + srcA(p.s) + "</b></td>" +
             '<td class="r num" style="color:var(--left)">' + p.risj.left + "</td>" +
             '<td class="r num" style="color:var(--right)">' + p.risj.right + "</td>" +
-            '<td class="r num">' + (d > 0 ? "+" : "") + d.toFixed(1) + "</td>" +
+            '<td class="r num">' + (d > 0 ? "+" : "") + dec(d, 1) + "</td>" +
             '<td class="r num">' + p.lean + "</td></tr>";
         }).join("") + "</tbody></table></div>" +
         '<div class="note" style="margin-top:12px">Farkın işareti yerleşimle aynı yönde ' +
@@ -926,9 +926,9 @@ function renderSources() {
       '<td style="min-width:120px"><div class="spec">' + (r.lean == null ? "" :
         '<i style="left:calc(' + r.lean + "% - 1px);background:" + lean(r.lean) + '"></i>') + "</div></td>" +
       '<td class="r num">' + (r.lean == null ? "—" : r.lean) + "</td>" +
-      '<td class="r num">' + r.n1 + v3noticeBeside(r.k) + "</td><td class=\"r num\">" + r.days + "</td>" +
+      '<td class="r num">' + orN(r.n1) + v3noticeBeside(r.k) + "</td><td class=\"r num\">" + r.days + "</td>" +
       '<td class="r num" style="color:' + ((r.mean || 0) >= 14 ? "var(--hot)" : "var(--ink2)") + '">' +
-        (r.mean == null ? "—" : r.mean.toFixed(1)) + "</td>" +
+        dec(r.mean, 1) + "</td>" +
       '<td style="color:var(--muted);font-size:var(--fs-s)">' + esc(r.own || "—") + "</td></tr>";
   }).join("");
 }
@@ -1582,7 +1582,7 @@ function paintAtlasSel() {
   if (st2) {
     h += '<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);' +
       'font-size:var(--fs-s);color:var(--ink2)">Bu dönemdeki toplamada <b>' + st2.n +
-      "</b> haber, ortalama yoğunluk <b>" + (st2.mean == null ? "—" : st2.mean.toFixed(1)) +
+      "</b> haber, ortalama yoğunluk <b>" + dec(st2.mean, 1) +
       '</b>. <a class="lnk" href="#/kurum?s=' + e.id + '">Kurum sayfası →</a></div>';
   }
   h += '<div style="margin-top:12px"><button class="chip" id="atClr">Seçimi temizle</button></div></div>';
@@ -1946,7 +1946,7 @@ function topicHeat() {
         stroke: "var(--line)", "stroke-width": .8 });
       bindTip(g, "<span class='k'>" + esc(srcName(k)) + " · " +
         esc(SECT[sec] || sec) + "</span>" + (!c ? "Bu bölümde haber yok" :
-        c.n + " haber · ortalama yoğunluk " + (c.sum / c.n).toFixed(1)));
+        c.n + " haber · ortalama yoğunluk " + dec(c.sum / c.n, 1)));
       s.appendChild(g);
       /* The value is printed whenever there IS one. Hiding it below three
          articles left the palest cells carrying no information a reader could
@@ -2541,8 +2541,8 @@ document.addEventListener("click", function (ev) {
   });
 }, true);
 function srcName(s) { return SRC[s] ? SRC[s].n : (D.SN && D.SN[s]) || s; }
-/* Names as links, for every chart, table and sentence: srcHref is "" for an unknown slug and on the outlet's own page. */
-function srcHref(s) { var h = "#/kurum?s=" + s; return (SRC[s] || D.SN && D.SN[s]) && location.hash.split("&")[0] !== h ? h : ""; }
+/* Names as links, for every chart, table and sentence: srcHref is "" for an outlet with no headlines (it has no page) and on the outlet's own page. */
+function srcHref(s) { var h = "#/kurum?s=" + s; return STAT[s] && location.hash.split("&")[0] !== h ? h : ""; }
 function nameA(h, t) { return h ? '<a class="lnk" href="' + h + '">' + esc(t) + "</a>" : esc(t); }
 function srcA(s) { return nameA(srcHref(s), srcName(s)); }
 function evA(e, max) { return nameA("#/olay?e=" + e.i, storyLabel(e, max)); }
@@ -2621,7 +2621,7 @@ function pgEvents(q) {
       '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.nE.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
       '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
-        .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; }), "Konu") +
+        .map(function (t) { return [t.k, t.n + " (" + orN(t.e.length) + ")"]; }), "Konu") +
       '<button type="button" class="chip" id="fbtn" aria-expanded="false" aria-controls="fpanel">Süzgeçler</button>' +
       '<span class="fctl-b"></span>' +
       fSel("fsort", null, [["s", "En çok kurumun verdiği"], ["l", "En yeni"], ["o", "En eski"], ["n", "En çok haber"],
@@ -2636,7 +2636,7 @@ function pgEvents(q) {
   return h + "</div>";
 }
 function moreBtn(id, total, shown, noun) {
-  return total > shown ? '<button type="button" class="chip xmore" id="' + id + '">' + Math.min(60, total - shown) + " " + noun + " daha göster (" + (total - shown) + " kaldı)</button>" : "";
+  return total > shown ? '<button type="button" class="chip xmore" id="' + id + '">' + Math.min(60, total - shown) + " " + noun + " daha göster (" + orN(total - shown) + " kaldı)</button>" : "";
 }
 function renderFeed() {
   var box = $("#flist"); if (!box) return;
@@ -2790,7 +2790,7 @@ function blindspotPage() {
   var all = D.E.filter(function (e) { return e.bs && !v3isIlanEvent(e); });
   return '<div class="phead"><div class="eyebrow">Kör noktalar</div>' +
     "<h1>Yelpazenin bir tarafının az verdiği olaylar</h1>" +
-    '<p class="lede">' + D.nE + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
+    '<p class="lede">' + orN(D.nE) + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
     "bir olayın bir tarafta az görünmesi editoryal tercihten, akış eksikliğinden ya da olayın bölgesel olmasından doğabilir. " +
     '<a class="lnk" href="#/yontem?s=olay">Kuralın tamamı →</a></p></div>' + findingBlock(orFindBlind());
 }
@@ -2803,7 +2803,7 @@ function topicsIndex() {
       var fake = { cov: x.cov, s: { length: x.cov[0] + x.cov[1] + x.cov[2] } };
       return '<div class="xtopic"><div class="xtopic-h"><a href="#/konu?k=' + x.k + '"><b>' + esc(x.n) +
         "</b></a>" + followBtn("t", x.k) + "</div>" +
-        '<div class="xsmall">' + x.e.length + " olay · " + x.top.slice(0, 3).map(srcName).join(", ") + "</div>" +
+        '<div class="xsmall">' + orN(x.e.length) + " olay · " + x.top.slice(0, 3).map(srcName).join(", ") + "</div>" +
         bbar(fake) + "</div>";
     }).join("") + "</div>";
 }
@@ -2819,7 +2819,7 @@ function pgTopic(q) {
   var srcCount = {}; es.forEach(function (e) { e.s.forEach(function (s) { srcCount[s] = (srcCount[s] || 0) + 1; }); });
   var h = '<div class="wrap page"><div class="phead"><div class="eyebrow">Konu</div>' +
     '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><h1>' + esc(t.n) + "</h1>" + followBtn("t", t.k) + "</div>" +
-    '<p class="lede">' + es.length + " olay, " + es.reduce(function (s, e) { return s + e.n; }, 0) +
+    '<p class="lede">' + orN(es.length) + " olay, " + orN(es.reduce(function (s, e) { return s + e.n; }, 0)) +
     " haber. Bu konudaki kapsamanın yelpazedeki dağılımı: Sol " + Math.round(100 * t.cov[0] / tot) +
     "%, Merkez " + Math.round(100 * t.cov[1] / tot) + "%, Sağ " + Math.round(100 * t.cov[2] / tot) +
     "% (kurum-olay sayısı üzerinden).</p></div>" + bbar(fake, true) +
@@ -2970,7 +2970,7 @@ function pgMine(q) {
       '<p class="lede">Bu sitede açtığınız olaylardan ve tıkladığınız başlıklardan hesaplanır. Veri yalnızca bu ' +
       "tarayıcının yerel deposundadır; silmek için aşağıdaki düğme yeter.</p></div>";
     h += '<div class="grid g3">' + kpi(dc.st, "açılan olay") + kpi(dc.n, "tıklanan başlık") +
-      kpi(dc.load == null ? "—" : dc.load.toFixed(1), "okunan başlıkların ortalama yoğunluğu") + "</div>";
+      kpi(dec(dc.load, 1), "okunan başlıkların ortalama yoğunluğu") + "</div>";
     h += '<section class="sec"><h2>Yelpazedeki dağılım</h2><p class="sub">Tıkladığınız başlıkların kurumlarına göre. ' +
       "Karşılaştırma için: bu dönemde etkin kurumların %" + Math.round(100 * (act.left || 0) / totAct) + "'i solda, %" +
       Math.round(100 * (act.mid || 0) / totAct) + "'i merkezde, %" + Math.round(100 * (act.right || 0) / totAct) +
@@ -3451,7 +3451,7 @@ function advScatter() {
     }
     tx(mkA(s, srcHref(k)), pick[0], pick[1], lab, { size: 11, halo: 3, anchor: pick[2] });
     bindTip(g, "<span class='k'>" + esc(srcName(k)) + "</span>Yerleşim " + (SRC[k] ? SRC[k].lean : "—") +
-      "<br>1. bileşen " + pts[k][0].toFixed(2) + " · 2. bileşen " + pts[k][1].toFixed(2) + "<br>" + P.n[k] + " siyasi başlık");
+      "<br>1. bileşen " + dec(pts[k][0], 2) + " · 2. bileşen " + dec(pts[k][1], 2) + "<br>" + P.n[k] + " siyasi başlık");
   });
   return s;
 }
@@ -3459,7 +3459,7 @@ function advScatter() {
 /* Finding 05's note, computed rather than remembered: the linear fit, the
    curve, and how much of the curve rests on any single outlet. */
 
-function nfmt(x) { var v = x.toFixed(2); return v === "-0.00" ? "0.00" : v; }
+function nfmt(x) { var v = x.toFixed(2); return (v === "-0.00" ? "0.00" : v).replace(".", ","); }
 
 /* ============================================================ 2.0 · yöntem
    One page, written as a methods chapter: numbered sections, equations where a
@@ -3575,11 +3575,11 @@ function methodSecs() {
     "(N olay sayısı; örtüşme katsayısının aksine en çok olay veren kurumu herkese yakın göstermez):</p>" +
     '<div class="eq">φ(A, B) = (|E<sub>A</sub> ∩ E<sub>B</sub>|·N − |E<sub>A</sub>|·|E<sub>B</sub>|) / √(|E<sub>A</sub>|·|E<sub>B</sub>|·(N − |E<sub>A</sub>|)·(N − |E<sub>B</sub>|))</div>' +
     "<p>Uzaklık matrisi (1 − φ) ortalama bağlantılı hiyerarşik kümelemeye girdi olarak verilmiş; gündem uzaklığı ile yerleşim farkı " +
-    "arasındaki ilişki Mantel testiyle (Mantel, 1967; 9.999 permütasyon) sınanmıştır: r = " + (G.mantel_r != null ? G.mantel_r.toFixed(2) : "—") +
-    ", p = " + (G.mantel_p != null ? G.mantel_p.toFixed(2) : "—") + ".</p>" +
+    "arasındaki ilişki Mantel testiyle (Mantel, 1967; 9.999 permütasyon) sınanmıştır: r = " + dec(G.mantel_r, 2) +
+    ", p = " + dec(G.mantel_p, 2) + ".</p>" +
     "<h3>7.2 Yazma biçiminin temel bileşenleri</h3><p>Her kurum için, siyasi başlıklarda her çerçeveleme yapısının görülme oranından oluşan bir " +
     "vektör standartlaştırılmış ve temel bileşenler analizi uygulanmıştır (Jolliffe ve Cadima, 2016). Birinci bileşenin yerleşimle Spearman (1904) " +
-    "ilişkisi ρ = " + (P.rho1 != null ? P.rho1.toFixed(2) : "—") + " (permütasyon p = " + (P.p1 != null ? P.p1.toFixed(3) : "—") + ").</p>" +
+    "ilişkisi ρ = " + dec(P.rho1, 2) + " (permütasyon p = " + dec(P.p1, 3) + ").</p>" +
     "<h3>7.3 Konu modeli</h3><p>Önce Latent Dirichlet Allocation (Blei vd., 2003) denenmiştir. Ortalama sekiz sözcüklük başlıklarda belge başına " +
     "konu karışımı varsayımı işlemediğinden konu tutarlılığı düşük kalmıştır (ortalama NPMI " + (T.lda_npmi != null ? nfmt(T.lda_npmi) : "—") +
     "; Bouma, 2009). Kısa metinler için önerilen Dirichlet çok terimli karışım modeli (GSDMM; Yin ve Wang, 2014) her başlığa tek konu " +
@@ -4036,7 +4036,7 @@ function pgSource(q) {
   var chip = '<span class="xlean ' + (placed ? sd : "none") + '">' + glossTerms(placed ? SIDE[sd] + " · yerleşim " + p.lean + "/100" : "Yerleşimsiz · yerleşim kaydı yok") + "</span>";
   var h = '<div class="wrap page v7-kp"><nav class="v7-bc" aria-label="Konum"><a href="#/kurumlar">Kurumlar</a><span aria-hidden="true">›</span><span aria-current="page">' + name + "</span></nav>" +
     '<div class="phead"><div class="eyebrow">Kurum</div><h1>' + name + "</h1>" + (p.note ? '<p class="lede">' + esc(p.note) + "</p>" : "") +
-    '<div class="xsrc-top">' + chip + (reg ? '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + "</span>" : "") + '<span class="xsmall num">' + v3haberCount(k, st.n) + " haber</span>" + followBtn("s", k) +
+    '<div class="xsrc-top">' + chip + (reg ? '<span class="xsmall">' + esc(o[0]) + " · " + esc(o[1]) + "</span>" : "") + '<span class="xsmall num">' + orN(v3haberCount(k, st.n)) + " haber</span>" + followBtn("s", k) +
     '<a class="xfollow" href="#/kurumlar?t=karsilastir&a=' + encodeURIComponent(k) + '">Karşılaştır</a></div></div>';
   h += lensSection(k);
   var evs = orEvents(), mine = evs.filter(function (e) { return e.s.indexOf(k) >= 0; }), dl = kuDil(k), rr = rank5Rows().filter(function (x) { return x.s === k; })[0];
@@ -4107,7 +4107,7 @@ function cmpBrief(A, B, rows) {
   var sh = orShared(A, B) || rows.length, un = inA + inB - sh, L = [];
   if (!sh) return ["İki kurumun bu dönemde ortak olayı yok."];
   var pa = Math.round(100 * sh / inA), pb = Math.round(100 * sh / inB);
-  L.push("İki kurumun gündemi %" + Math.round(100 * sh / un) + " örtüşüyor; ortak " + sh + " olay, " + nA + " için olayların %" + pa + kuPoss(pa) + ", " + nB + " için %" + pb + kuPoss(pb) + ".");
+  L.push("İki kurumun gündemi %" + Math.round(100 * sh / un) + " örtüşüyor; ortak " + orN(sh) + " olay, " + nA + " için olayların %" + pa + kuPoss(pa) + ", " + nB + " için %" + pb + kuPoss(pb) + ".");
   if (rows.length) {
     var mA = rows.reduce(function (t, r) { return t + r.a.v; }, 0) / rows.length, mB = rows.reduce(function (t, r) { return t + r.b.v; }, 0) / rows.length;
     L.push("Ortak olaylarda ortalama yüklü dil puanı " + nA + " için " + dec(mA, 1) + ", " + nB + " için " + dec(mB, 1) + ".");
@@ -4130,15 +4130,15 @@ function renderCompare() {
   var h = '<section class="sec v7-kisaca"><h2>Kısaca</h2><ul class="v7-brief">' + cmpBrief(A, B, rows).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" + shareBtn("/kurumlar?t=karsilastir&a=" + A + "&b=" + B) + "</section>";
   if (!rows.length) { box.innerHTML = h; return; }
   var mA = rows.reduce(function (t, r) { return t + r.a.v; }, 0) / rows.length, mB = rows.reduce(function (t, r) { return t + r.b.v; }, 0) / rows.length;
-  h += '<div class="xcmp-sum panel">' + compareMark(A, B) + '<div class="xcmp-k"><b class="num">' + rows.length + "</b><span>ortak olay</span></div>" +
-    '<div class="xcmp-k"><b class="num">' + mA.toFixed(1) + " · " + mB.toFixed(1) + "</b><span>ortalama yoğunluk, " + esc(nA) + " · " + esc(nB) + "</span></div>" +
+  h += '<div class="xcmp-sum panel">' + compareMark(A, B) + '<div class="xcmp-k"><b class="num">' + orN(rows.length) + "</b><span>ortak olay</span></div>" +
+    '<div class="xcmp-k"><b class="num">' + dec(mA, 1) + " · " + dec(mB, 1) + "</b><span>ortalama yoğunluk, " + esc(nA) + " · " + esc(nB) + "</span></div>" +
     (SRC[A] || SRC[B] ? '<div class="xcmp-six"><div class="xcmp-leg"><span><i style="background:var(--ink)"></i>' + srcA(A) + '</span><span><i class="o"></i>' + srcA(B) + "</span></div>" +
     sixRows([[A, "var(--ink)"], [B, "var(--muted)"]]) + "</div>" : "") + "</div>";
   h += '<div class="xcmp-list">' + rows.slice(0, 14).map(function (r) {
     return '<section class="xcmp-i"><p class="eyebrow"><a class="lnk" href="#/olay?e=' + r.e.i + '">' + esc(r.e.t) + "</a> · " + r.e.s.length + " kurum</p>" +
       splitCard(r.e, [A, B], { small: 1 }) + "</section>";
   }).join("") + "</div>";
-  if (rows.length > 14) h += '<p class="xsmall">' + (rows.length - 14) + " ortak olay daha var; en çok kurumun verdiği 14 olay gösteriliyor.</p>";
+  if (rows.length > 14) h += '<p class="xsmall">' + orN(rows.length - 14) + " ortak olay daha var; en çok kurumun verdiği 14 olay gösteriliyor.</p>";
   box.innerHTML = h;
   v3decorateSplits(box);
 }
@@ -4597,7 +4597,7 @@ function v3bars(rows, total) {
     return { k: "k" + i, label: (r.sub ? "· " : "") + r.label, span: "zero", val: r.n.toLocaleString("tr"),
       pts: [{ v: 100 * r.n / total, c: r.sub ? "var(--ink2)" : "var(--ink)", hollow: !!r.sub, big: !r.sub }],
       tip: "<span class='k'>" + esc(r.label) + "</span>" + r.n.toLocaleString("tr") + " ilan · " + orP(r.n / total) };
-  }), { min: 0, max: Math.min(100, Math.ceil(110 * Math.max.apply(null, rows.map(function (r) { return r.n; })) / total / 10) * 10), fmt: function (v) { return "%" + v; }, lw: 230, vw: 64, axis: "Bütün ilanlar içindeki pay. Dolu nokta ilan ailesi, içi boş nokta o ailedeki tür." });
+  }), { min: 0, max: Math.min(100, Math.ceil(110 * Math.max.apply(null, rows.map(function (r) { return r.n; })) / total / 10) * 10), fmt: function (v) { return "%" + orN(v); }, lw: 230, vw: 64, axis: "Bütün ilanlar içindeki pay. Dolu nokta ilan ailesi, içi boş nokta o ailedeki tür." });
 }
 /* Resmî ilanlar overview (above the finder): who issues them, and how many per day. */
 function v3ilanOverview() {
@@ -5377,11 +5377,11 @@ function drawRoute() {
     var KM = kuMean(), cmRows = KM.rows;
     vzPut("cmean", vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { kind: "ci", t: "%95 aralık" }, { kind: "al", t: "bütün siyasi haberler" }]) +
       vzRows(cmRows, { min: Math.floor(Math.min.apply(null, cmRows.map(function (r) { return r.pts[0].lo; })) * .9), max: Math.ceil(Math.max.apply(null, cmRows.map(function (r) { return r.pts[0].hi; })) * 1.1 / 5) * 5, refAll: { v: KM.all, label: "tümü " + dec(KM.all, 1) },
-        lw: 140, vw: 48, fmt: function (v) { return v; }, axis: "Aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir; en az 20 siyasi haberi olan kurumlar." }));
+        lw: 140, vw: 48, fmt: orN, axis: "Aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir; en az 20 siyasi haberi olan kurumlar." }));
     var KK = kuKeys(), kRows = KK.rows;
     vzPut("ckeys", vzKey(KK.bks.map(function (b) { return { c: "var(--" + b + ")", t: SIDE[b] + " bloğu" }; })) +
       vzRows(kRows, { log: true, min: .01, max: Math.max(1, Math.pow(10, Math.ceil(Math.log10(Math.max.apply(null, kRows.map(function (r) { return Math.max.apply(null, r.pts.map(function (p) { return p.v; })); })))))),
-        ticks: null, fmt: function (v) { return v < 1 ? dec(v, 2) : v; }, lw: 270, vw: 60,
+        ticks: null, fmt: function (v) { return v < 1 ? dec(v, 2) : orN(v); }, lw: 270, vw: 60,
         axis: "100 siyasi başlıkta görülme sayısı, bloklara göre (logaritmik ölçek: her çizgi bir öncekinin 10 katı). Sağdaki sayı bütün başlıklardaki toplam. Uzun çizgi, yapının bir blokta belirgin biçimde daha sık olduğunu gösterir." }));
     put("cheat", topicHeat());
     put("cspread", spreadChart(D.E.slice().sort(function (x, y) { return y.p - x.p; }).slice(0, 26)));
@@ -5409,11 +5409,11 @@ function drawRoute() {
       return { label: x.n, focal: i === 0,
         a: { v: x.risj.trust, c: "var(--muted)" },
         b: { v: x.risj.trustUsed, c: lean(x.lean) },
-        gapLabel: "+" + (x.risj.trustUsed - x.risj.trust).toFixed(2),
+        gapLabel: "+" + dec(x.risj.trustUsed - x.risj.trust, 2),
         href: srcHref(x.s),
         tip: "<span class='k'>" + esc(x.n) + "</span>Herkesin verdiği güven " +
-          x.risj.trust.toFixed(2) + " · kendi okurunun verdiği " + x.risj.trustUsed.toFixed(2) +
-          "<br>Aradaki fark " + (x.risj.trustUsed - x.risj.trust).toFixed(2) + " puan" };
+          dec(x.risj.trust, 2) + " · kendi okurunun verdiği " + dec(x.risj.trustUsed, 2) +
+          "<br>Aradaki fark " + dec(x.risj.trustUsed - x.risj.trust, 2) + " puan" };
     }), { min: 4, max: 8, ticks: [4, 5, 6, 7, 8], padL: 128, padR: 88,
       axis: "eksen 4–8 arasına kırpıldı — tam ölçek 0–10" }));
   }
@@ -5436,24 +5436,24 @@ function drawRoute() {
       if (dd) vzPut("cdil", vzKey([{ c: lc, t: "bu kurum" }].concat(dd.bl != null ? [{ kind: "t", t: "kendi bloğunun ortalaması" }] : [])) +
         vzRows([{ k: k0, label: srcName(k0), sw: lc, ref: dd.bl, span: dd.bl != null ? "ref" : false, val: dec(dd.row.mean, 1), pts: [{ v: dd.row.mean, c: lc, big: true }],
           tip: "<span class='k'>" + esc(srcName(k0)) + "</span>Ortalama " + dec(dd.row.mean, 1) + (dd.bl != null ? "<br>Kendi bloğu " + dec(dd.bl, 1) : "") }],
-        { min: 0, max: Math.max(20, Math.ceil(Math.max(dd.row.mean, dd.bl || 0) * 1.4 / 5) * 5), lw: 120, vw: 40, fmt: function (v) { return v; },
+        { min: 0, max: Math.max(20, Math.ceil(Math.max(dd.row.mean, dd.bl || 0) * 1.4 / 5) * 5), lw: 120, vw: 40, fmt: orN,
           axis: "Siyasi başlıklarda ortalama yüklü dil puanı (0–100)." }));
       var rr = kuRespect(k0);
       if (rr.length) vzPut("cunvan", vzKey([{ c: lc, t: "bu kurum" }, { kind: "t", t: "kurumların ortancası" }]) +
         vzRows(rr.map(function (r) { return { k: r.name, label: r.name, sw: lc, ref: 100 * r.med, span: "ref", val: orPc(r.v), pts: [{ v: 100 * r.v, c: lc, big: true }],
           tip: "<span class='k'>" + esc(r.name) + "</span>Unvanla " + orPc(r.v) + " (" + orN(r.n) + " başlık)<br>Kurumların ortancası " + orPc(r.med) }; }),
-        { min: 0, max: 100, lw: 120, vw: 40, fmt: function (v) { return "%" + v; }, axis: "Kişiyi anan başlıklarda adın önünde unvan olma payı." }));
+        { min: 0, max: 100, lw: 120, vw: 40, fmt: function (v) { return "%" + orN(v); }, axis: "Kişiyi anan başlıklarda adın önünde unvan olma payı." }));
       var gg = kuGrammar(k0);
       if (gg.length) vzPut("cgram", vzKey([{ c: lc, t: "bu kurum" }, { kind: "t", t: "kurumların ortancası" }]) +
         vzRows(gg.map(function (r) { return { k: r.f, label: r.name, sw: lc, ref: 100 * r.med, span: "ref", val: orPc(r.v), pts: [{ v: 100 * r.v, c: lc, big: true }],
           tip: "<span class='k'>" + esc(r.name) + "</span>" + orPc(r.v) + " (" + orN(r.hit) + " / " + orN(r.n) + " başlık)<br>Kurumların ortancası " + orPc(r.med) }; }),
         { min: 0, max: Math.max(10, Math.ceil(100 * Math.max.apply(null, gg.map(function (r) { return Math.max(r.v, r.med || 0); })) * 1.4 / 5) * 5), lw: 140, vw: 40,
-          fmt: function (v) { return "%" + v; }, axis: "Başlıkların bu kalıbı taşıma payı." }));
+          fmt: function (v) { return "%" + orN(v); }, axis: "Başlıkların bu kalıbı taşıma payı." }));
       var ff = kuFirst(k0);
       if (ff) vzPut("cfirst", vzKey([{ c: lc, t: "bu kurum" }, { kind: "t", t: "kurumların ortancası" }]) +
         vzRows([{ k: k0, label: srcName(k0), sw: lc, ref: 100 * ff.med, span: "ref", val: orPc(ff.v), pts: [{ v: 100 * ff.v, c: lc, big: true }],
           tip: "<span class='k'>" + esc(srcName(k0)) + "</span>İlk veren payı " + orPc(ff.v) + "<br>Kurumların ortancası " + orPc(ff.med) }],
-        { min: 0, max: Math.max(10, Math.ceil(100 * Math.max(ff.v, ff.med) * 1.4 / 5) * 5), lw: 120, vw: 40, fmt: function (v) { return "%" + v; },
+        { min: 0, max: Math.max(10, Math.ceil(100 * Math.max(ff.v, ff.med) * 1.4 / 5) * 5), lw: 120, vw: 40, fmt: function (v) { return "%" + orN(v); },
           axis: "Verdiği olaylarda ilk veren olma payı." }));
       var dv = DAYS.map(function (d) { return st2.days[d] || 0; });
       vzPut("sdays", vzLine("sdays-" + params.s, DAYS.map(function (d) { return fmtD(d + "T00:00"); }), [

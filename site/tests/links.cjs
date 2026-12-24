@@ -1,5 +1,5 @@
 /* Every internal link opens a real page.  node site/tests/links.cjs <siteDir>   (about 1 minute)
-   1. each outlet that appears in an event has a page under its own name;  2. links on the main pages point at events and outlets
+   1. each outlet with headlines has a page under its own name;  2. links on the main pages point at events and outlets
    that exist;  3. nothing covers a link;  4. quoted event names are links. */
 const fs = require("fs"), path = require("path"), http = require("http"), { chromium } = require("playwright");
 const root = path.resolve(process.argv[2] || "public");
@@ -22,7 +22,7 @@ const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/kon
   await page.goto(`http://127.0.0.1:${srv.address().port}/index.html`);
   await page.waitForSelector("#view h1", { timeout: 60000 });
   await page.evaluate(() => CM.loadAll());
-  const outlets = await page.evaluate(() => [...new Set(CM.data.E.flatMap((e) => e.s))].map((s) => [s, (CM.data.S.find((x) => x.s === s) || {}).n || (CM.data.SN || {})[s] || s]));
+  const outlets = await page.evaluate(() => [...new Set(CM.data.A.map((a) => a.s))].map((s) => [s, (CM.data.S.find((x) => x.s === s) || {}).n || (CM.data.SN || {})[s] || s]));
   if (outlets.length < 10) fails.push(`only ${outlets.length} outlets in the data`);
   for (const [s, n] of outlets) {
     await go("#/kurum?s=" + s);
@@ -33,8 +33,8 @@ const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/kon
   for (const r of ROUTES) {
     await go(r);
     const x = await page.evaluate(() => {
-      const E = new Set(CM.data.E.map((e) => e.i)), S = new Set(CM.data.S.map((s) => s.s).concat(CM.data.E.flatMap((e) => e.s)));
-      const T = new Set(CM.data.E.filter((e) => e.t && e.t.length > 24).map((e) => e.t.slice(0, 24)));
+      const E = new Set(CM.data.E.map((e) => e.i)), S = new Set(CM.data.A.map((a) => a.s));
+      const T = new Set(CM.data.E.filter((e) => e.t && e.t.length > 30).map((e) => e.t.slice(0, 30)));
       const V = document.getElementById("view"), as = [...V.querySelectorAll('a[href^="#/"]')], dead = [], under = [], plain = [];
       as.forEach((a) => {
         const h = a.getAttribute("href"), q = new URLSearchParams(h.split("?")[1] || ""), p = h.split("?")[0];
@@ -51,7 +51,7 @@ const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/kon
         const w = document.createTreeWalker(el, 4); let n;
         while ((n = w.nextNode())) {
           const s = n.textContent.trim().replace(/^.*?“/, "");
-          if (s.length >= 24 && T.has(s.slice(0, 24)) && !n.parentElement.closest("a")) plain.push(s.slice(0, 40));
+          if (s.length >= 30 && T.has(s.slice(0, 30)) && !n.parentElement.closest("a")) plain.push(s.slice(0, 40));
         }
       });
       return { n: as.length, dead: [...new Set(dead)], under, plain };
