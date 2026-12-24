@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-24, Düz çizgi)
+Read `.10x/decisions/senior-engineer/anlati-duz-cizgi.md` before changing `site/js/v7/cizgi.js`. Still to try: a real phone and a
+screen reader. Final CM has not been refreshed with this change.
+
 ## Current handoff — senior engineer → next session (2026-12-23, UX fixes 2)
 Read `.10x/decisions/senior-engineer/ux-fixes-2.md` before changing cards, chips, search or the comparison panel. What is left is in
 `.10x/specs/2026-12-22-ux-remaining-fixes.md`. Still to try on a real phone: swiping, the search keyboard, ⌘K inside claude.ai.

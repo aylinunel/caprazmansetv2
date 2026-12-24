@@ -4,3 +4,4 @@
 Principle: every push gets a senior-engineer review + Karpathy check first (user request).
 | [edit-batch-2026-11-07](edit-batch-2026-11-07.md) | Anlatı tab, Partiler page, PCA axes, sober yöntem | Done |
 | [ux-fixes-2](ux-fixes-2.md) | Not-found page, outbound marks, sizes, outlet stepping, quick search, one component set | In review |
+| [anlati-duz-cizgi](anlati-duz-cizgi.md) | Anlatı example and key findings as lines through four stages | Built, waiting for PR |

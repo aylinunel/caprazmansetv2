@@ -1,5 +1,11 @@
 # Status
 
+## anlati-duz-cizgi (2026-12-24)
+Phase: **Built on `claude/festive-ptolemy-fraswi`, waiting for a PR**
+- [x] Worked example and key findings as lines through four stages (`site/js/v7/cizgi.js`)
+- [x] Ponytail audit of the repo; its seven findings fixed (`.10x/reviews/2026-12-24-ponytail-audit.md`)
+- [ ] Try on a real phone and with a screen reader; refresh Final CM
+
 ## ux-fixes (2026-12-22)
 Phase: **Done and published (PRs 36 and 40); the remaining fixes are in `.10x/specs/2026-12-22-ux-remaining-fixes.md`**
 - [x] Part 1: audit C1–C7 (C4 and C5 in part), R3, R6, N4; design-critique quick fixes 1–9 (7 in part)
