@@ -50,7 +50,7 @@ If it fails only on the volume check because the backfilled days are thin, rerun
    It always assembles the page from this checkout, never from the run, so newer page changes are kept. It prints
    only the files that differ from the live version, in batches that each fit one `publish_files` call (64 MiB). Send the batches in order:
    `index.html` and `start.bin.txt` come last, once the files they name are live (ADR 0005). Keep the live-only files.
-4. Run `node site/tests/lint-page.cjs <out>` and `node site/tests/smoke.cjs <out> <smokeDir>` (about 6 minutes).
+4. Run `node site/tests/lint-page.cjs <out>` and `node site/tests/smoke.cjs <out> <smokeDir>` (about 6 minutes), then `node site/tests/links.cjs <out>`.
 5. Publish each batch with `base_version` set to the version `list_files` gave, `shared_live="public"` and
    `artifact_title="Final CM"`. If the answer is a conflict, someone else published: run `list_files` again,
    rerun step 3 against the new answer, and send only what still differs.
