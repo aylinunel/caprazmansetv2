@@ -34,7 +34,12 @@ function g6Mount(root) {
   G6S = G6S.filter(function (g) { if (document.body.contains(g.el)) return true; try { g.graph.destroy(); } catch (e) {} return false; });
   var boxes = [].filter.call((root || document).querySelectorAll(".g6-box"), function (b) { return !b._g6 && G6K[b.getAttribute("data-g6")]; });
   if (!boxes.length) return;
-  boxes.forEach(function (b) { b._g6 = 1; });
+  boxes.forEach(function (b) {
+    b._g6 = 1;
+    /* G6 gives every canvas tabindex=1, which puts the charts before the skip link: undo it in the same tick, not after the drawing */
+    new MutationObserver(function () { [].forEach.call(b.querySelectorAll("canvas"), function (c) { if (c.tabIndex > 0) c.tabIndex = -1; }); })
+      .observe(b, { subtree: true, childList: true, attributes: true, attributeFilter: ["tabindex"] });
+  });
   g6Load(function () { boxes.forEach(g6Build); });
 }
 function g6Build(el) {
@@ -59,7 +64,6 @@ function g6Build(el) {
   graph.on("edge:pointerleave", tipOff);
   graph.on("node:click", function (e) { var d = graph.getNodeData(e.target.id); tipOff(); if (d && d.data.go) location.hash = d.data.go.replace(/^#/, ""); });
   graph.render().then(function () {
-    [].forEach.call(el.querySelectorAll("canvas"), function (c) { c.tabIndex = -1; }); /* G6 sets tabindex=1, which put the charts before the skip link */
     if (spec.after) spec.after(graph, el); else if (graph.getOptions().autoFit) graph.fitView(); }).catch(function () {});
   G6S.push({ el: el, graph: graph });
 }

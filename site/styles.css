@@ -467,7 +467,7 @@ svg{display:block;max-width:100%}
 .tip .k{font-family:var(--ff-m);font-size:var(--fs-s);opacity:.7;display:block}
 .foot{border-top:1px solid var(--line);background:var(--sunk);padding:36px 0 44px;
   font-size:var(--fs-s);color:var(--muted)}
-.foot h4{font-family:var(--ff-b);font-size:var(--fs-s);letter-spacing:.1em;text-transform:uppercase;
+.foot h2{font-family:var(--ff-b);font-size:var(--fs-s);letter-spacing:.1em;text-transform:uppercase;
   color:var(--ink2);font-weight:600;margin-bottom:9px}
 .foot a{color:var(--ink2);text-decoration:none;display:block;padding:2px 0}
 .foot a:hover{color:var(--ink)}
@@ -800,6 +800,7 @@ h2{font-size:var(--fs-h2);line-height:1.12}
 
 body{font-size:var(--fs-b)}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 2px var(--paper)}
+[data-land]:focus{outline:none;box-shadow:none} /* the heading land() moves to after a page change; it is not a control */
 
 /* ---- type: Newsreader headlines in sentence case, Plex for interface, Mono for numbers */
 .phead{border-top:0;padding-top:6px}
@@ -1039,7 +1040,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 /* ---- footer: ink, with the v1 pill as the only bridge */
 .foot.xfoot{border-top:0;padding:44px 0 30px}
 .xfoot-g{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 1fr;gap:36px}
-.xfoot h4{font-family:var(--ff-m);font-size:var(--fs-s);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.xfoot h2{font-family:var(--ff-m);font-size:var(--fs-s);line-height:1.3;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .xfoot a{text-decoration:none;display:block;padding:3px 0}
 .xfoot a:hover{text-decoration:underline}
 .xfoot p{font-size:var(--fs-m);line-height:1.55}
@@ -1250,7 +1251,7 @@ ol.v7-read{margin:0;padding-left:20px;display:grid;gap:6px;font-size:var(--fs-m)
 .or-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .or-bc{min-width:0;border-top:3px solid var(--line2);padding-top:8px}
 .or-bc.left{border-color:var(--left)}.or-bc.right{border-color:var(--right)}
-.or-bc h4{margin:0;font-size:var(--fs-b);font-weight:600}
+.or-bc h2{margin:0;font:600 var(--fs-b)/1.3 var(--ff-b)}
 .or-cnt{font-family:var(--ff-m);font-weight:400;font-size:var(--fs-s);color:var(--muted)}
 .or-bars{display:grid;gap:2px}
 .or-bar{display:grid;grid-template-columns:minmax(84px,150px) minmax(0,1fr) 60px;gap:10px;align-items:center;min-height:30px;font-size:var(--fs-s)}
@@ -1481,7 +1482,7 @@ h4,.card h3,.xcard h3,.spec-card h3,.v7-fc-t,.v7-wc b,.yn-card h2{font:500 var(-
 :root[data-theme="dark"] .xsp-band{background:var(--band)}
 
 .foot.xfoot{background:var(--band);background-image:none;color:var(--band-mute)}
-.xfoot h4,.xfoot a,.xfoot .num,.xfoot-d,.xfoot .xwm,.xfoot .xfixlink{color:var(--band-ink)!important}
+.xfoot h2,.xfoot a,.xfoot .num,.xfoot-d,.xfoot .xwm,.xfoot .xfixlink{color:var(--band-ink)!important}
 .xfoot p{color:var(--band-mute)}
 .xfoot-b{border-top-color:var(--band-line)}
 .xfoot .footlink-adm{color:var(--band-mute);border-bottom-color:var(--mist)}
@@ -2337,7 +2338,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--ff-b)}
 /* concept list (Örüntüler › AI ne buldu) */
 .ai-concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
 @media (max-width:860px){.ai-concepts{grid-template-columns:1fr}}
-.ai-cgrp h3{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.ai-cgrp h2{font-size:var(--fs-h3);line-height:1.3;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .ai-sub{font:500 var(--fs-s) var(--ff-m);letter-spacing:.06em;color:var(--muted);margin-left:6px}
 .ai-clist{list-style:none;margin:0;padding:0}
 .ai-clist li{padding:12px 0;border-bottom:1px solid var(--line)}

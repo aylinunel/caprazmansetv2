@@ -23,8 +23,10 @@ function vzKey(items) {
   return '<div class="vz-key">' + items.map(function (x) { return '<span><i class="' + (x.kind && x.kind !== "dot" ? x.kind : "") + '" style="--c:' + (x.c || "var(--ink)") + '"></i>' + esc(x.t) + "</span>"; }).join("") + "</div>";
 }
 function vzRoll(vals, w) { return vals.map(function (v, i) { var s = 0, n = 0; for (var j = Math.max(0, i - w + 1); j <= i; j++) if (vals[j] != null) { s += vals[j]; n++; } return n ? s / n : null; }); }
-function vzTipAttr(html) {
-  return ' data-vtip="' + esc(html) + '" aria-label="' + esc(html.replace(/<br>/g, ". ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) + '"';
+/* seen: the text visible on the mark. The spoken name starts with it (WCAG 2.5.3) and drops the tooltip's title, which repeats the label. */
+function vzTipAttr(html, seen) {
+  var say = seen ? seen + ". " + html.replace(/<span class='k'>[^]*?<\/span>/, "") : html;
+  return ' data-vtip="' + esc(html) + '" aria-label="' + esc(say.replace(/<br>/g, ". ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()) + '"';
 }
 /* Clean ticks for [lo, hi]. */
 function vzTicks(lo, hi, n) {
@@ -60,9 +62,9 @@ function vzRows(rows, o) {
         return (p.lo != null ? '<i class="vz-ci" style="left:' + pc(p.lo) + ";width:calc(" + pc(p.hi) + " - " + pc(p.lo) + ");--c:" + (p.c || "var(--ink2)") + '"></i>' : "") +
           '<b class="vz-d' + (p.hollow ? " o" : "") + (p.big ? " big" : "") + '" style="left:' + pc(p.v) + ";--x0:" + x0 + ";--c:" + (p.c || "var(--ink)") + '"></b>';
       }).join("");
-    return '<div class="vz-r" data-k="' + esc(r.k || r.label) + '"' + (r.tip ? vzTipAttr(r.tip) : "") + (r.go ? ' data-go="' + r.go + '" role="link"' : "") + ' tabindex="0">' +
-      '<span class="vz-l">' + (r.sw ? '<em style="background:' + r.sw + '"></em>' : "") + esc(r.label) + (r.sub ? ' <small>' + esc(r.sub) + "</small>" : "") + "</span>" +
-      '<span class="vz-t">' + grid + marks + '</span><span class="vz-v">' + (r.val || "") + "</span></div>";
+    return '<div class="vz-r" data-k="' + esc(r.k || r.label) + '"' + (r.tip ? vzTipAttr(r.tip, [esc(r.label), esc(r.sub || ""), r.val].filter(Boolean).join(" ")) : "") + (r.go ? ' data-go="' + r.go + '" role="link"' : "") + ' tabindex="0">' +
+      '<span class="vz-l">' + (r.sw ? '<em style="background:' + r.sw + '"></em>' : "") + esc(r.label) + (r.sub ? ' <small>' + esc(r.sub) + "</small>" : "") + "</span> " +
+      '<span class="vz-t">' + grid + marks + '</span> <span class="vz-v">' + (r.val || "") + "</span></div>";
   }).join("");
   var axis = '<div class="vz-r vz-ax" aria-hidden="true"><span class="vz-l">' + esc(o.axisL || "") + '</span><span class="vz-t">' +
     ticks.map(function (t) { return '<span style="left:' + pc(t) + '">' + fmt(t) + "</span>"; }).join("") +
