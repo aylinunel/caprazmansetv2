@@ -1,7 +1,11 @@
 # Status
 
+## home page proposals (2026-12-24)
+Phase: **four proposals drawn and checked, owner to choose; no site code changed** (`.10x/reviews/2026-12-24-home-proposals/`: open `a.html`
+to `d.html` in a browser; `review.md` is the guideline check, written before the last fixes to b, c and d).
+
 ## staged-loading (2026-12-23)
-Phase: **Release 1 built on `claude/upbeat-fermat-nea4bw`; not merged, not published** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
+Phase: **Release 1 merged (PR #64, d76db3e); publishing paused on 24 Dec 2026, see handoff** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
 - [x] Plan by CTO, PM, Architect, Staff, DBA, EM, Senior, QA, Security, DevOps and SRE roles, in one file
 - [x] Owner approved release 1 and the button for searching all headlines (2026-12-23)
 - [x] Task 0: throwaway test; home page 1.35 MB instead of 39.4, first screen 1.9 s instead of 25.4 at 4× slowdown

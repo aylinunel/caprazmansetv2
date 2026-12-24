@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çapraz Manşet: aynı olay, farklı manşet</title>
+<meta name="description" content="Türk medyasının aynı olayı nasıl farklı anlattığını yan yana koyuyoruz. Hüküm vermiyoruz; farkı ölçüyoruz.">
+<script>
+(function(){var m=matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement;
+function f(){if(!r.dataset.user)r.dataset.theme=m.matches?"dark":"light"}f();m.addEventListener("change",f)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --maxw:1140px;
+  /* Type scale: every font size is one of these (tests_repo/test_type_scale.py lists the display exceptions). 13px is the floor. */
+  --fs-s:0.8125rem; --fs-m:0.875rem; --fs-b:1rem; --fs-l:1.125rem; --fs-h3:1.25rem;
+  --fs-h2:clamp(1.375rem,2.6vw,1.75rem); --fs-t:clamp(1.5rem,2.7vw,2.125rem); --fs-h1:clamp(2rem,4.2vw,3.25rem);
+  /* Shapes (tests_repo/test_shapes.py): cards, callouts, fields and labels --r, boxes inside a card and pop-ups --r-s, buttons and filter chips --pill */
+  --r:14px; --r-s:8px; --pill:999px; --card:16px 18px; --tag:2px 8px; --ctl:40px;
+}
+:root{
+  --cy:#0B9C96; --cy-glow:rgba(11,156,150,.28);
+}
+:root[data-theme="dark"]{
+  --cy:#2EE6C8; --cy-glow:rgba(46,230,200,.22);
+  --grid:rgba(255,255,255,.028);
+  --nm-out:7px 7px 16px rgba(0,0,0,.55),-6px -6px 14px rgba(255,255,255,.028);
+  --nm-sm:3px 3px 7px rgba(0,0,0,.55),-3px -3px 7px rgba(255,255,255,.03);
+  --nm-in:inset 3px 3px 7px rgba(0,0,0,.6),inset -3px -3px 7px rgba(255,255,255,.03);
+}
+:root{ --ok:#15803D;
+  --seq1:#FBE3B8; --seq2:#F3C275; --seq3:#DE9A3C; --seq4:#B45309;
+  --shadow:0 1px 0 rgba(27,24,19,.04);
+  --nm-out:none; --nm-sm:none; --nm-in:none;
+}
+:root[data-theme="dark"]{ --ok:#4ADE80;
+  --seq1:#4A3410; --seq2:#8A6118; --seq3:#C08828; --seq4:#F59E0B;
+  --shadow:none;
+}
+:root{
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --left:#E11D48; --right:#2563EB; --mid:#79839A;
+  --grain:none; --fibre:none; --dots:none; --dots-ink:none; --grid:transparent;
+}
+:root[data-theme="dark"]{
+  --left:#E8556B; --right:#4586EE; --mid:#C9C2B2; --band-line:#2a2a2a;
+  --grain:none; --fibre:none; --dots:none; --dots-ink:none;
+}
+:root{--shadow-pop:0 6px 24px rgba(0,0,0,.14)}
+:root[data-theme="dark"]{--shadow-pop:0 0 0 1px var(--line2),0 6px 24px rgba(0,0,0,.6)}
+:root{
+  --paper:#F5F0E3; --surface:#FBF8F0; --raise:#FFFDF7; --sunk:#EFE8D6;
+  --line:#DDD5C2; --line2:#C9C0AA; --ink:#1B1813; --ink2:#3A352C; --muted:#5E5749; --mist:#BDB4A0;
+  --np:#FBF8F0; --np-line:#DDD5C2; --hl:#F6C453; --hot:#B45309; --hot-fill:#FDE9C8;
+  --band:#1B1813; --band-ink:#F5F0E3; --band-mute:#BDB4A0; --band-card:#24211A; --band-line:#3A352B; --on-hl:#1B1813;
+  --ff-d:"Newsreader",Georgia,"Times New Roman",serif;
+  --ff-b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ff-m:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ff-w:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --ff-g:var(--ff-d);
+  --gap-sec:72px; --gap-blk:40px;
+}
+:root[data-theme="dark"]{
+  --paper:#1B1813; --surface:#24211A; --raise:#2B271F; --sunk:#14120E;
+  --line:#3A352B; --line2:#4E4839; --ink:#F5F0E3; --ink2:#DDD5C2; --muted:#BDB4A0; --mist:#8F8774;
+  --np:#24211A; --np-line:#3A352B; --hot:#F59E0B; --hot-fill:#3A2A0C; --band:#0F0D0A; --band-card:#1B1813;
+}
+:root{--fs-word:clamp(2.25rem,5.3vw,4.75rem); /* the one display size */
+  --move:cubic-bezier(.77,0,.175,1); --in:cubic-bezier(.165,.84,.44,1)}
+*{box-sizing:border-box}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+:root[data-theme="dark"]{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-b)/1.55 var(--ff-b)}
+h1,h2,h3,p,ol,ul,blockquote,dl,dd{margin:0;padding:0}
+ol,ul{list-style:none}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:var(--r-s)}
+.w{max-width:calc(var(--maxw) + 40px);margin:auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:not(:focus){position:absolute;left:-999px}
+.skip{display:inline-block;padding:12px 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:500}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--mid)}
+.dot.sol{background:var(--left)}.dot.sag{background:var(--right)}
+.dot.yok{background:none;border:1.5px solid var(--muted)}
+
+/* header */
+.top .w{display:flex;align-items:center;gap:20px;min-height:68px}
+.logo{display:flex;align-items:center;min-height:44px}
+.logo img{height:30px;width:auto;display:block}
+.logo .d,:root[data-theme="dark"] .logo .l{display:none}
+:root[data-theme="dark"] .logo .d{display:block}
+.menu{display:flex;flex:1;align-items:center;gap:20px;font-size:var(--fs-m)}
+.menu nav{margin:0 auto}
+.menu ul{display:flex;gap:20px}
+.menu a,.ft a{min-width:44px}
+.menu a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.menu input{width:190px;min-height:44px;padding:0 16px;border:1px solid var(--muted);border-radius:var(--pill);background:var(--surface)}
+.menu input::placeholder{color:var(--muted);opacity:1}
+.plain{min-height:44px;min-width:44px;padding:0 4px;border:0;background:none;cursor:pointer;font-size:var(--fs-m)}
+.mb{display:none}
+
+/* opening */
+.op{padding:28px 0 0;overflow-x:clip}
+.op-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px}
+h1{font:500 var(--fs-t)/1.15 var(--ff-d);letter-spacing:-.01em}
+.op-h p{color:var(--muted)}
+.hed{margin:32px 0 34px;font:500 var(--fs-word)/1.1 var(--ff-d);letter-spacing:-.022em;text-wrap:balance;overflow-wrap:break-word}
+.slot{position:relative;display:inline-grid;white-space:nowrap}
+.slot::after{content:"";position:absolute;inset:auto 0 .1em;border-bottom:3px dotted var(--muted);opacity:0}
+.slot>span{grid-area:1/1;position:relative;isolation:isolate;color:var(--on-hl)}
+.slot>span::before{content:"";position:absolute;z-index:-1;inset:-.1em -.09em .04em;background:var(--hl);border-radius:var(--r-s);transform-origin:left}
+.slot i{display:inline-block;font-style:normal}
+.op[data-s="a"] .in-b,.op[data-s="b"] .in-a{visibility:hidden}
+.op[data-s="a"] .in-b i,.op[data-s="b"] .in-a i{opacity:0;transform:translateY(-.32em)}
+.op[data-s="a"] .in-b::before,.op[data-s="b"] .in-a::before{transform:scaleX(0)}
+.op[data-s="a"] .slot.no-a::after,.op[data-s="b"] .slot.no-b::after{opacity:1}
+
+.sc-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;font-size:var(--fs-m);color:var(--muted)}
+.sc-h b{color:var(--ink);font-weight:500}
+.sc{position:relative;height:170px;margin-top:10px}
+.ax{position:absolute;left:0;right:0;top:92px;height:1px;background:var(--muted)}
+.fill{position:absolute;left:calc(var(--a)*1%);width:calc((var(--b) - var(--a))*1%);top:91px;height:3px;background:var(--ink);transform-origin:left}
+.op[data-s="a"] .fill{transform:scaleX(0)}
+.pt{position:absolute;top:85px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;border:3px solid var(--paper);background:var(--c)}
+.mv{position:absolute;left:0;top:10px;width:100%;pointer-events:none;transform:translateX(calc(var(--b)*1%))}
+.op[data-s="a"] .mv{transform:translateX(calc(var(--a)*1%))}
+.mv span{position:absolute;left:0;top:0;transform:translateX(-50%);font:500 var(--fs-word)/68px var(--ff-d);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
+.op[data-s="a"] .mv .nb,.op[data-s="b"] .mv .na{opacity:0}
+.who{position:absolute;top:112px;left:clamp(66px,calc(var(--p)*1%),calc(100% - 66px));width:132px;margin-left:-66px;min-height:56px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid var(--muted);border-radius:var(--pill);background:var(--paper);cursor:pointer;line-height:1.3}
+.who b{font-weight:600}
+.who small{font-size:var(--fs-s);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.who[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.who[aria-pressed="true"] small{color:inherit}
+.op-n{margin-top:22px;font-size:var(--fs-m);color:var(--muted)}
+.op-f{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:18px;padding:16px 0;border-top:1px solid var(--line2)}
+.op-f strong{font-weight:600}
+
+/* the one motion: word, mark, score. First arrival .7s; the reader's own switch .32s; keyboard: none */
+@media (prefers-reduced-motion:no-preference){
+  .op{--t:.32s}.op.first{--t:.7s}
+  .op.go .slot>span{transition:visibility var(--t)}
+  .op.go .slot i{transition:transform var(--t) var(--in),opacity var(--t) var(--in)}
+  .op.go .slot>span::before{transition:transform var(--t) var(--in)}
+  .op.go .mv,.op.go .fill{transition:transform var(--t) var(--move)}
+  .op.go .mv span{transition:opacity calc(var(--t)*.4) ease calc(var(--t)*.3)}
+  .op.go.now *,.op.go.now *::before{transition:none}
+}
+
+/* quiet sections */
+.sec{margin-top:var(--gap-sec)}
+.sec>h2,.sec-h h2{font:500 var(--fs-t)/1.2 var(--ff-d);letter-spacing:-.01em}
+.sec-h p,.sub{margin-top:6px;color:var(--muted);max-width:76ch;text-wrap:pretty}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:20px 0 10px;font-size:var(--fs-s);color:var(--ink2)}
+.lg li{display:flex;align-items:center;gap:7px}
+.st{border-top:1px solid var(--ink)}
+.st>li{border-bottom:1px solid var(--line2)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) 352px 84px 20px;align-items:center;gap:6px 24px;padding:15px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary h3{font:500 var(--fs-h3)/1.3 var(--ff-d)}
+.st>li:first-child h3{font-size:var(--fs-t);line-height:1.15}
+.ds{display:flex;flex-wrap:wrap;gap:3px}
+.n{font-size:var(--fs-m);text-align:right;white-space:nowrap}
+.n b{font:500 var(--fs-h3)/1 var(--ff-d);font-variant-numeric:lining-nums}
+.pm{font:400 var(--fs-h3)/1 var(--ff-m);color:var(--muted);text-align:right}
+.pm::before{content:"+"}[open] .pm::before{content:"−"}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;padding:4px 0 8px}
+.pr blockquote{font:400 var(--fs-l)/1.4 var(--ff-d)}
+.pr mark{background:none;color:inherit;text-decoration:underline;text-decoration-color:var(--hl);text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.by{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;margin-bottom:4px;font-size:var(--fs-s);color:var(--muted)}
+.by b{font-weight:600;color:var(--ink)}
+.pf{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;margin-bottom:12px;font-size:var(--fs-m);color:var(--muted)}
+.pf a{color:var(--ink)}
+
+.fd{max-width:26em;margin-top:12px;font:500 var(--fs-h2)/1.3 var(--ff-d);letter-spacing:-.01em}
+.bs{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin:30px 0 14px}
+.bs .big{font:500 var(--fs-h1)/1 var(--ff-d);font-variant-numeric:lining-nums}
+.bs .bar{height:6px;margin:10px 0 12px;background:var(--c)}
+.bs h3{font:600 var(--fs-b)/1.4 var(--ff-b)}
+.bs p{margin-top:6px;font:400 var(--fs-l)/1.4 var(--ff-d)}
+.bs small{display:block;margin-top:4px;font:400 var(--fs-s)/1.4 var(--ff-b);color:var(--muted)}
+.mo{margin-top:26px;border-top:1px solid var(--line2)}
+.mo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line2)}
+.mo p{max-width:68ch}
+.tag{display:inline-block;padding:var(--tag);border:1px solid var(--muted);border-radius:var(--r-s);font:500 var(--fs-s)/1.4 var(--ff-m);white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:22px}
+.how li{border-top:1px solid var(--ink);padding-top:14px}
+.how b{font:500 var(--fs-h2)/1.1 var(--ff-d);font-variant-numeric:lining-nums}
+.how h3{margin-top:14px;font:500 var(--fs-h3)/1.3 var(--ff-d)}
+.how p{color:var(--ink2);max-width:36ch}
+.nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:var(--gap-sec);padding:28px 0;border-top:1px solid var(--ink)}
+.nx p{font:500 var(--fs-t)/1.2 var(--ff-d)}
+.nx .btn{background:none;color:var(--ink);border:1px solid var(--ink)}
+.ft{background:var(--band);color:var(--band-mute);font-size:var(--fs-m);padding:32px 0}
+.ft p{max-width:64ch}.ft .t{font:500 var(--fs-h3)/1.3 var(--ff-d);color:var(--band-ink);margin-bottom:6px}
+.ft ul{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:10px}
+.ft a{display:flex;align-items:center;min-height:44px;color:var(--band-ink)}
+.ft :focus-visible{outline-color:var(--band-ink)}
+@media (hover:hover) and (pointer:fine){
+  summary:hover h3,.menu a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .who[aria-pressed="false"]:hover{border-color:var(--ink);background:var(--surface)}
+}
+@media (max-width:1080px){.menu ul{gap:14px}.menu,.top .w{gap:14px}.menu input{width:130px}}
+@media (max-width:940px){
+  summary{grid-template-columns:minmax(0,1fr) auto 14px}
+  summary h3{grid-column:1/-1}
+  .mb{display:inline-block;margin-left:auto}.mb+.mb{margin-left:0}
+  .top .w{flex-wrap:wrap;gap:0 14px;min-height:60px}
+  .js .menu:not(.on){display:none}
+  .menu{flex-basis:100%;flex-direction:column;align-items:stretch;gap:8px;padding:0 0 16px;font-size:var(--fs-b)}
+  .menu nav{margin:0}.menu ul{flex-direction:column;gap:0}.menu li{border-bottom:1px solid var(--line2)}
+  .menu input{width:100%}.menu .plain{text-align:left;padding:0;font-size:var(--fs-b)}
+}
+@media (max-width:640px){
+  :root{--gap-sec:56px}
+  .op{padding-top:12px}
+  .hed{margin:20px 0 22px}
+  .op-n{margin-top:14px}.op-f{margin-top:12px}.op-f .btn,.nx .btn{width:100%}
+  .sc{height:154px;margin-top:4px}.mv{top:0}.mv span{line-height:56px}.ax{top:72px}.fill{top:71px}.pt{top:65px}.who{top:92px}
+  .pr,.bs,.how{grid-template-columns:1fr}
+  .mo li{grid-template-columns:1fr}
+  .ds{gap:2px}.ds .dot{width:7px;height:7px}
+  summary{gap:8px 12px}summary h3{grid-area:1/1}summary .n{grid-area:1/2/2/4;align-self:start;line-height:1.6}summary .ds{grid-area:2/1/3/3}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<header class="top"><div class="w">
+  <a class="logo" href="#/" aria-label="Çapraz Manşet ana sayfa"><img class="l" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20690.7%20128%22%20width%3D%22690.7%22%20height%3D%22128%22%20role%3D%22img%22%20aria-label%3D%22%C3%87apraz%20Man%C5%9Fet%20horizontal%20lockup%20on%20newsprint%22%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%231B1813%22%3E%3C/rect%3E%3Cpath%20d%3D%22M66.3%2068%2044.9%2071.8Q44.8%2069.9%2044.8%2068Q44.8%2059.1%2047.1%2051.1Q49.4%2043.2%2054.1%2037.2Q58.8%2031.2%2066.3%2027.8Q73.7%2024.4%2084.1%2024.4Q93.2%2024.4%2099.8%2027Q106.3%2029.6%20110.3%2034.1Q114.3%2038.5%20115.8%2044.3Q117.3%2050.1%20116.5%2056.4L97.8%2058.7Q98%2053.3%2096.4%2049.4Q94.9%2045.5%2091.6%2043.3Q88.4%2041.2%2083.5%2041.2Q79.4%2041.2%2076.1%2042.8Q72.9%2044.5%2070.7%2047.7Q68.5%2051%2067.4%2055.9Q66.3%2060.7%2066.3%2067.1Q66.3%2067.6%2066.3%2068Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3Cpath%20d%3D%22M71.2%20111.1Q66.4%20110.2%2062.4%20108.4Q54.9%20105%2050.1%2099Q45.3%2092.9%2043.1%2085.2Q42%2081.4%2041.5%2077.5L62.6%2073.7Q63.1%2078.4%2064.3%2082.3Q66.3%2088.4%2070.5%2091.7Q74.7%2095.1%2081%2095.1Q86.8%2095.1%2090.1%2092.4Q93.4%2089.8%2094.8%2085.1Q96.2%2080.4%2095.7%2074.6L115%2076.3Q115.6%2083.2%20114%2089.6Q112.5%2095.9%20108.4%20101Q104.3%20106%2097.4%20108.9Q91.6%20111.3%2083.7%20111.7L83.4%20114.2Q87.9%20114.2%2091.2%20115.1Q94.4%20116%2096.3%20117.9Q98.1%20119.9%2098.1%20123.3Q98.1%20128.4%2094.5%20131.3Q90.9%20134.1%2085.3%20135.1Q79.7%20136%2073.8%20135.2Q67.9%20134.4%2063.1%20132.1L66%20121.4Q67.7%20122.5%2070.9%20123.4Q74.2%20124.3%2077.5%20124.7Q80.8%20125%2083.2%20124.4Q85.5%20123.7%2085.5%20121.6Q85.5%20121%2085%20120.3Q84.5%20119.5%2083%20118.9Q81.5%20118.4%2078.4%20118.1Q75.4%20117.9%2070.3%20118.1Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3C/g%3E%3Cpath%20d%3D%22M180.5%20100.2Q174.3%20100.2%20170.2%2097.9Q166.1%2095.6%20163.8%2091.2Q161.5%2086.9%20160.6%2080.6Q159.6%2074.3%20159.6%2066.2Q159.6%2058.8%20160.5%2052.5Q161.3%2046.2%20163.5%2041.6Q165.7%2037%20169.8%2034.5Q173.9%2031.9%20180.3%2031.9Q186.4%2031.9%20190.2%2034.1Q194.1%2036.3%20196%2040Q197.9%2043.7%20198.2%2048.4Q198.5%2053.1%20197.6%2058.1L183.2%2059.7Q183.8%2054.7%20183.6%2051.1Q183.4%2047.5%20182.4%2045.6Q181.4%2043.7%20179.6%2043.7Q178.3%2043.7%20177.5%2044.9Q176.6%2046%20176.1%2048.4Q175.6%2050.9%20175.4%2054.8Q175.1%2058.8%20175.1%2064.4Q175.1%2073.4%20175.6%2078.7Q176.1%2084%20177.2%2086.2Q178.3%2088.5%20180%2088.5Q182.3%2088.5%20183.2%2085.5Q184.2%2082.6%20184.2%2078Q184.3%2073.3%20183.7%2068.3L198.5%2070.2Q199.7%2077.8%20199.1%2083.5Q198.5%2089.1%20196.2%2092.8Q193.8%2096.5%20189.8%2098.3Q185.9%20100.2%20180.5%20100.2ZM167.2%20113.5%20171.1%20106.5Q172.2%20107.4%20173.9%20108Q175.7%20108.6%20177.5%20108.8Q179.3%20109.1%20180.6%20108.7Q181.8%20108.3%20181.8%20107.2Q181.8%20106.7%20181.4%20106.1Q181.1%20105.6%20180.2%20105.1Q179.3%20104.7%20177.7%20104.6Q176.1%20104.5%20173.7%20104.9L174.8%2098.2H181.5L180.9%20101.8Q184%20101.3%20186.4%20102.1Q188.9%20102.8%20190.3%20104.5Q191.8%20106.2%20191.8%20108.8Q191.8%20112%20189.4%20114.1Q187.1%20116.2%20183.4%20116.9Q179.7%20117.7%20175.4%20116.9Q171.1%20116.1%20167.2%20113.5ZM199.2%2099%20210.2%2033H232L242.9%2099H226.9L221.2%2044.7H220.4L215.3%2099ZM209.2%2088V78H232.3V88ZM256.2%2081.6V69.2H261.8Q265.4%2069.2%20267%2066.3Q268.6%2063.4%20268.6%2056.7Q268.6%2051%20267%2048.1Q265.4%2045.3%20262.1%2045.3H256.2V33H264Q267.3%2033%20270.9%2034.4Q274.5%2035.8%20277.7%2038.7Q280.9%2041.6%20282.8%2046.2Q284.8%2050.9%20284.8%2057.4Q284.8%2065.3%20281.8%2070.7Q278.7%2076.1%20273.3%2078.8Q267.9%2081.6%20260.8%2081.6ZM245.1%2099V33H260.5V99ZM287.5%2099V33H305.7Q309.1%2033%20312.2%2033.8Q315.3%2034.5%20317.8%2036.1Q320.4%2037.7%20322.3%2040Q324.2%2042.3%20325.2%2045.4Q326.3%2048.6%20326.3%2052.6Q326.3%2055.9%20325.5%2058.8Q324.7%2061.7%20323%2063.9Q321.2%2066.2%20318.6%2067.8Q316%2069.3%20312.4%2069.9V70.8Q317.7%2071%20320.4%2073Q323.1%2075%20324.2%2078.3Q325.3%2081.7%20325.8%2086.1L327.5%2099H311.5L310.6%2088.4Q310.3%2085%20309.8%2082.2Q309.3%2079.5%20307.9%2077.9Q306.6%2076.3%20303.6%2076.2H302.9V99ZM302.9%2066H304.1Q307.5%2066%20309.1%2063.4Q310.8%2060.8%20310.8%2055Q310.8%2049.7%20309.4%2047.5Q308%2045.3%20304.9%2045.3H302.9ZM329.3%2099%20340.3%2033H362.1L373%2099H357L351.3%2044.7H350.5L345.4%2099ZM339.3%2088V78H362.4V88ZM375.2%2099V86.9L391.6%2045.8V45.5H375.2V33H407.2V45.1L390.7%2086.1V86.5H407.5V99ZM426.1%2099V33H451.4L456.3%2085H456.6L460.9%2033H485.3V99H470.8V47H470.5L463.3%2099H448.1L440.9%2047H440.6V99ZM487.5%2099%20498.5%2033H520.3L531.2%2099H515.2L509.5%2044.7H508.7L503.6%2099ZM497.5%2088V78H520.6V88ZM533.4%2099V33H550.2L562.6%2072.5H562.9V33H577.4V99H560.5L548.3%2059.5H548V99ZM600.2%20100.2Q594.5%20100.2%20590.4%2098.5Q586.3%2096.8%20583.9%2093.6Q581.5%2090.3%20581%2085.8Q580.4%2081.2%20581.9%2075.5L596.1%2073.6Q595.5%2077.4%20595.6%2081Q595.7%2084.5%20596.8%2086.8Q597.9%2089%20600.4%2089Q601.6%2089%20602.5%2088.4Q603.3%2087.8%20603.8%2086.6Q604.2%2085.4%20604.2%2083.5Q604.2%2079.8%20602.7%2077.2Q601.1%2074.5%20598.7%2072.5Q596.3%2070.5%20593.8%2068.8Q591.6%2067.2%20589.3%2065.3Q587%2063.5%20585.1%2061.1Q583.2%2058.8%20582.1%2055.8Q580.9%2052.8%20580.9%2048.9Q580.9%2043.8%20583.1%2039.9Q585.3%2036.1%20589.6%2033.9Q593.8%2031.8%20599.8%2031.8Q606.6%2031.8%20611%2034.5Q615.3%2037.2%20617.2%2042.2Q619%2047.3%20618.2%2054.3L604.3%2056.1Q604.6%2053.7%20604.6%2051.5Q604.5%2049.2%20604%2047.4Q603.5%2045.6%20602.5%2044.5Q601.4%2043.5%20599.8%2043.5Q598.7%2043.5%20597.9%2044.1Q597%2044.7%20596.6%2045.8Q596.1%2046.8%20596.1%2048.3Q596.1%2050.8%20597.3%2052.6Q598.5%2054.5%20600.5%2055.9Q602.4%2057.4%20604.5%2058.8Q607.4%2060.7%20610.1%2062.9Q612.8%2065%20615%2067.7Q617.1%2070.4%20618.4%2073.9Q619.6%2077.4%20619.6%2082Q619.6%2087.2%20617.7%2091.3Q615.7%2095.5%20611.5%2097.8Q607.2%20100.2%20600.2%20100.2ZM588.8%20113.5%20592.7%20106.5Q593.8%20107.4%20595.5%20108Q597.3%20108.6%20599.1%20108.8Q600.9%20109.1%20602.1%20108.7Q603.4%20108.3%20603.4%20107.2Q603.4%20106.7%20603%20106.1Q602.7%20105.6%20601.8%20105.1Q600.9%20104.7%20599.3%20104.6Q597.7%20104.5%20595.3%20104.9L596.4%2098.2H603.1L602.5%20101.8Q605.6%20101.3%20608%20102.1Q610.5%20102.8%20611.9%20104.5Q613.4%20106.2%20613.4%20108.8Q613.4%20112%20611%20114.1Q608.7%20116.2%20605%20116.9Q601.3%20117.7%20597%20116.9Q592.7%20116.1%20588.8%20113.5ZM622.6%2099V33H638.1V99ZM633.6%2099V86.4H651.8V99ZM633.6%2071.2V59.7H649.2V71.2ZM633.6%2045.6V33H651.8V45.6ZM664.3%2099V33H679.7V99ZM653.7%2045.5V33H690.2V45.5Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3C/svg%3E" alt="" width="162" height="30"><img class="d" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20690.7%20128%22%20width%3D%22690.7%22%20height%3D%22128%22%20role%3D%22img%22%20aria-label%3D%22%C3%87apraz%20Man%C5%9Fet%20horizontal%20lockup%20on%20ink%22%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23F5F0E3%22%3E%3C/rect%3E%3Cpath%20d%3D%22M66.3%2068%2044.9%2071.8Q44.8%2069.9%2044.8%2068Q44.8%2059.1%2047.1%2051.1Q49.4%2043.2%2054.1%2037.2Q58.8%2031.2%2066.3%2027.8Q73.7%2024.4%2084.1%2024.4Q93.2%2024.4%2099.8%2027Q106.3%2029.6%20110.3%2034.1Q114.3%2038.5%20115.8%2044.3Q117.3%2050.1%20116.5%2056.4L97.8%2058.7Q98%2053.3%2096.4%2049.4Q94.9%2045.5%2091.6%2043.3Q88.4%2041.2%2083.5%2041.2Q79.4%2041.2%2076.1%2042.8Q72.9%2044.5%2070.7%2047.7Q68.5%2051%2067.4%2055.9Q66.3%2060.7%2066.3%2067.1Q66.3%2067.6%2066.3%2068Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3Cpath%20d%3D%22M71.2%20111.1Q66.4%20110.2%2062.4%20108.4Q54.9%20105%2050.1%2099Q45.3%2092.9%2043.1%2085.2Q42%2081.4%2041.5%2077.5L62.6%2073.7Q63.1%2078.4%2064.3%2082.3Q66.3%2088.4%2070.5%2091.7Q74.7%2095.1%2081%2095.1Q86.8%2095.1%2090.1%2092.4Q93.4%2089.8%2094.8%2085.1Q96.2%2080.4%2095.7%2074.6L115%2076.3Q115.6%2083.2%20114%2089.6Q112.5%2095.9%20108.4%20101Q104.3%20106%2097.4%20108.9Q91.6%20111.3%2083.7%20111.7L83.4%20114.2Q87.9%20114.2%2091.2%20115.1Q94.4%20116%2096.3%20117.9Q98.1%20119.9%2098.1%20123.3Q98.1%20128.4%2094.5%20131.3Q90.9%20134.1%2085.3%20135.1Q79.7%20136%2073.8%20135.2Q67.9%20134.4%2063.1%20132.1L66%20121.4Q67.7%20122.5%2070.9%20123.4Q74.2%20124.3%2077.5%20124.7Q80.8%20125%2083.2%20124.4Q85.5%20123.7%2085.5%20121.6Q85.5%20121%2085%20120.3Q84.5%20119.5%2083%20118.9Q81.5%20118.4%2078.4%20118.1Q75.4%20117.9%2070.3%20118.1Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3C/g%3E%3Cpath%20d%3D%22M180.5%20100.2Q174.3%20100.2%20170.2%2097.9Q166.1%2095.6%20163.8%2091.2Q161.5%2086.9%20160.6%2080.6Q159.6%2074.3%20159.6%2066.2Q159.6%2058.8%20160.5%2052.5Q161.3%2046.2%20163.5%2041.6Q165.7%2037%20169.8%2034.5Q173.9%2031.9%20180.3%2031.9Q186.4%2031.9%20190.2%2034.1Q194.1%2036.3%20196%2040Q197.9%2043.7%20198.2%2048.4Q198.5%2053.1%20197.6%2058.1L183.2%2059.7Q183.8%2054.7%20183.6%2051.1Q183.4%2047.5%20182.4%2045.6Q181.4%2043.7%20179.6%2043.7Q178.3%2043.7%20177.5%2044.9Q176.6%2046%20176.1%2048.4Q175.6%2050.9%20175.4%2054.8Q175.1%2058.8%20175.1%2064.4Q175.1%2073.4%20175.6%2078.7Q176.1%2084%20177.2%2086.2Q178.3%2088.5%20180%2088.5Q182.3%2088.5%20183.2%2085.5Q184.2%2082.6%20184.2%2078Q184.3%2073.3%20183.7%2068.3L198.5%2070.2Q199.7%2077.8%20199.1%2083.5Q198.5%2089.1%20196.2%2092.8Q193.8%2096.5%20189.8%2098.3Q185.9%20100.2%20180.5%20100.2ZM167.2%20113.5%20171.1%20106.5Q172.2%20107.4%20173.9%20108Q175.7%20108.6%20177.5%20108.8Q179.3%20109.1%20180.6%20108.7Q181.8%20108.3%20181.8%20107.2Q181.8%20106.7%20181.4%20106.1Q181.1%20105.6%20180.2%20105.1Q179.3%20104.7%20177.7%20104.6Q176.1%20104.5%20173.7%20104.9L174.8%2098.2H181.5L180.9%20101.8Q184%20101.3%20186.4%20102.1Q188.9%20102.8%20190.3%20104.5Q191.8%20106.2%20191.8%20108.8Q191.8%20112%20189.4%20114.1Q187.1%20116.2%20183.4%20116.9Q179.7%20117.7%20175.4%20116.9Q171.1%20116.1%20167.2%20113.5ZM199.2%2099%20210.2%2033H232L242.9%2099H226.9L221.2%2044.7H220.4L215.3%2099ZM209.2%2088V78H232.3V88ZM256.2%2081.6V69.2H261.8Q265.4%2069.2%20267%2066.3Q268.6%2063.4%20268.6%2056.7Q268.6%2051%20267%2048.1Q265.4%2045.3%20262.1%2045.3H256.2V33H264Q267.3%2033%20270.9%2034.4Q274.5%2035.8%20277.7%2038.7Q280.9%2041.6%20282.8%2046.2Q284.8%2050.9%20284.8%2057.4Q284.8%2065.3%20281.8%2070.7Q278.7%2076.1%20273.3%2078.8Q267.9%2081.6%20260.8%2081.6ZM245.1%2099V33H260.5V99ZM287.5%2099V33H305.7Q309.1%2033%20312.2%2033.8Q315.3%2034.5%20317.8%2036.1Q320.4%2037.7%20322.3%2040Q324.2%2042.3%20325.2%2045.4Q326.3%2048.6%20326.3%2052.6Q326.3%2055.9%20325.5%2058.8Q324.7%2061.7%20323%2063.9Q321.2%2066.2%20318.6%2067.8Q316%2069.3%20312.4%2069.9V70.8Q317.7%2071%20320.4%2073Q323.1%2075%20324.2%2078.3Q325.3%2081.7%20325.8%2086.1L327.5%2099H311.5L310.6%2088.4Q310.3%2085%20309.8%2082.2Q309.3%2079.5%20307.9%2077.9Q306.6%2076.3%20303.6%2076.2H302.9V99ZM302.9%2066H304.1Q307.5%2066%20309.1%2063.4Q310.8%2060.8%20310.8%2055Q310.8%2049.7%20309.4%2047.5Q308%2045.3%20304.9%2045.3H302.9ZM329.3%2099%20340.3%2033H362.1L373%2099H357L351.3%2044.7H350.5L345.4%2099ZM339.3%2088V78H362.4V88ZM375.2%2099V86.9L391.6%2045.8V45.5H375.2V33H407.2V45.1L390.7%2086.1V86.5H407.5V99ZM426.1%2099V33H451.4L456.3%2085H456.6L460.9%2033H485.3V99H470.8V47H470.5L463.3%2099H448.1L440.9%2047H440.6V99ZM487.5%2099%20498.5%2033H520.3L531.2%2099H515.2L509.5%2044.7H508.7L503.6%2099ZM497.5%2088V78H520.6V88ZM533.4%2099V33H550.2L562.6%2072.5H562.9V33H577.4V99H560.5L548.3%2059.5H548V99ZM600.2%20100.2Q594.5%20100.2%20590.4%2098.5Q586.3%2096.8%20583.9%2093.6Q581.5%2090.3%20581%2085.8Q580.4%2081.2%20581.9%2075.5L596.1%2073.6Q595.5%2077.4%20595.6%2081Q595.7%2084.5%20596.8%2086.8Q597.9%2089%20600.4%2089Q601.6%2089%20602.5%2088.4Q603.3%2087.8%20603.8%2086.6Q604.2%2085.4%20604.2%2083.5Q604.2%2079.8%20602.7%2077.2Q601.1%2074.5%20598.7%2072.5Q596.3%2070.5%20593.8%2068.8Q591.6%2067.2%20589.3%2065.3Q587%2063.5%20585.1%2061.1Q583.2%2058.8%20582.1%2055.8Q580.9%2052.8%20580.9%2048.9Q580.9%2043.8%20583.1%2039.9Q585.3%2036.1%20589.6%2033.9Q593.8%2031.8%20599.8%2031.8Q606.6%2031.8%20611%2034.5Q615.3%2037.2%20617.2%2042.2Q619%2047.3%20618.2%2054.3L604.3%2056.1Q604.6%2053.7%20604.6%2051.5Q604.5%2049.2%20604%2047.4Q603.5%2045.6%20602.5%2044.5Q601.4%2043.5%20599.8%2043.5Q598.7%2043.5%20597.9%2044.1Q597%2044.7%20596.6%2045.8Q596.1%2046.8%20596.1%2048.3Q596.1%2050.8%20597.3%2052.6Q598.5%2054.5%20600.5%2055.9Q602.4%2057.4%20604.5%2058.8Q607.4%2060.7%20610.1%2062.9Q612.8%2065%20615%2067.7Q617.1%2070.4%20618.4%2073.9Q619.6%2077.4%20619.6%2082Q619.6%2087.2%20617.7%2091.3Q615.7%2095.5%20611.5%2097.8Q607.2%20100.2%20600.2%20100.2ZM588.8%20113.5%20592.7%20106.5Q593.8%20107.4%20595.5%20108Q597.3%20108.6%20599.1%20108.8Q600.9%20109.1%20602.1%20108.7Q603.4%20108.3%20603.4%20107.2Q603.4%20106.7%20603%20106.1Q602.7%20105.6%20601.8%20105.1Q600.9%20104.7%20599.3%20104.6Q597.7%20104.5%20595.3%20104.9L596.4%2098.2H603.1L602.5%20101.8Q605.6%20101.3%20608%20102.1Q610.5%20102.8%20611.9%20104.5Q613.4%20106.2%20613.4%20108.8Q613.4%20112%20611%20114.1Q608.7%20116.2%20605%20116.9Q601.3%20117.7%20597%20116.9Q592.7%20116.1%20588.8%20113.5ZM622.6%2099V33H638.1V99ZM633.6%2099V86.4H651.8V99ZM633.6%2071.2V59.7H649.2V71.2ZM633.6%2045.6V33H651.8V45.6ZM664.3%2099V33H679.7V99ZM653.7%2045.5V33H690.2V45.5Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3C/svg%3E" alt="" width="162" height="30"></a>
+  <button class="plain mb" id="ara" aria-expanded="false" aria-controls="menu">Ara</button>
+  <button class="plain mb" id="mn" aria-expanded="false" aria-controls="menu">Menü</button>
+  <div class="menu" id="menu">
+    <nav aria-label="Ana menü"><ul><li><a href="#/olaylar">Olaylar</a></li><li><a href="#/anlati">Anlatı haritası</a></li><li><a href="#/oruntu">Örüntüler</a></li><li><a href="#/kurumlar">Kurumlar</a></li><li><a href="#/yontem">Nasıl çalışır</a></li></ul></nav>
+    <form role="search" action="#/olaylar"><input type="search" name="q" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu"></form>
+    <a href="#/benim">Benim</a>
+    <button class="plain" id="tm">Koyu görünüm</button>
+  </div>
+</div></header>
+<main id="icerik">
+<section class="op" id="op" data-s="b" aria-label="Haftanın sözcüğü" style="--a:18;--b:84">
+<script>document.documentElement.classList.add("js");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.getElementById("op").dataset.s="a"</script>
+<div class="w">
+  <div class="op-h"><h1>Aynı olay, farklı manşet.</h1><p>21 Aralık, 4 dakika arayla iki kurum. Fark tek sözcük.</p></div>
+  <blockquote class="hed"><span class="slot no-a"><span class="in-b"><i>Katil</i></span></span> İsrail'in ateşkese rağmen Gazze'ye düzenlediği saldırılarda son 24 saatte 3 Filistinli hayatını kaybetti</blockquote>
+  <div class="sc-h"><span><b>Yüklü dil puanı</b>, 100 üzerinden</span><span>Kurum seçin, manşet değişsin.</span></div>
+  <div class="sc" id="sw" role="group" aria-label="Manşeti gösterilen kurum">
+    <div class="ax"></div><div class="fill"></div>
+    <div class="pt" style="left:18%;--c:var(--left)"></div><div class="pt" style="left:84%;--c:var(--right)"></div>
+    <div class="mv" aria-hidden="true"><span class="na">18</span><span class="nb">84</span></div>
+    <button class="who" data-s="a" style="--p:18" aria-pressed="false" data-say="BirGün manşeti: İsrail&#x27;in ateşkese rağmen Gazze&#x27;ye düzenlediği saldırılarda son 24 saatte 3 Filistinli hayatını kaybetti. Yüklü dil puanı 18."><b>BirGün</b><small>13:49 · 18 puan</small></button><button class="who" data-s="b" style="--p:84" aria-pressed="true" data-say="TRT Haber manşeti: Katil İsrail&#x27;in ateşkese rağmen Gazze&#x27;ye düzenlediği saldırılarda son 24 saatte 3 Filistinli hayatını kaybetti. Yüklü dil puanı 84."><b>TRT Haber</b><small>13:53 · 84 puan</small></button>
+  </div>
+  <script>(function(o){if(o.dataset.s==="a"){o.querySelectorAll(".who").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.s==="a")});o.querySelectorAll(".slot>span").forEach(function(x){x.setAttribute("aria-hidden",!x.classList.contains("in-a"))})}})(document.getElementById("op"))</script>
+  <p class="sr" id="say" aria-live="polite"></p>
+  <p class="op-n">BirGün kayıtta solda, TRT Haber sağda. Cümle ortak bir ajans metninden gelebilir. Hüküm vermiyoruz; farkı ölçüyoruz.</p>
+  <div class="op-f"><p>Bu hafta <strong>1.017 yeni olay</strong> · <strong>56 kurum</strong> · 23 Aralık’ta güncellendi</p><a class="btn" href="#/olay?e=s21753">Bu olayı 8 kurumda karşılaştır</a></div>
+</div></section>
+<div class="w">
+<section class="sec">
+  <div class="sec-h"><h2>Haftanın en çok verilen olayları</h2>
+  <p>17–23 Aralık. Bir olayı açın: soldan ve sağdan, birbirine yakın saatlerde atılmış iki manşet.</p></div>
+  <ul class="lg" aria-label="Her nokta olayı veren bir kurum"><li><span class="dot sol"></span>Sol</li><li><span class="dot"></span>Merkez</li><li><span class="dot sag"></span>Sağ</li><li><span class="dot yok"></span>Yerleşimsiz</li><li>Her nokta, olayı veren bir kurum</li></ul>
+  <ul class="st"><li><details><summary><h3>Cem Küçük ve Tahir Sarıkaya Tahliye Edildi</h3><span class="ds" role="img" aria-label="5 sol, 3 merkez, 11 sağ, 13 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>32</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>BirGün</b> Sol · 22 Aralık 12:24 · 10 puan</p><blockquote>Cem Küçük ve Tahir Sarıkaya tahliye edildi!</blockquote></div><div><p class="by"><span class="dot sag"></span><b>Karar</b> Sağ · 22 Aralık 12:23 · 5 puan</p><blockquote>Cem Küçük ve Tahir Sarıkaya tahliye edildi</blockquote></div></div><p class="pf"><span>Bu iki manşette sözcükler aynı.</span><a class="lnk" href="#/olay?e=s22203">32 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>Clint Eastwood 96 yaşında hayatını kaybetti</h3><span class="ds" role="img" aria-label="4 sol, 3 merkez, 11 sağ, 13 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>31</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Sözcü</b> Sol · 23 Aralık 06:32 · 5 puan</p><blockquote>Hollywood'un efsane <mark>ismi</mark> Clint Eastwood hayatını <mark>kaybetti</mark></blockquote></div><div><p class="by"><span class="dot sag"></span><b>Sabah</b> Sağ · 23 Aralık 07:00 · 15 puan</p><blockquote><mark>Kovboy filmlerinin aranan yüzüydü!</mark> Hollywood'un efsanesi Clint Eastwood hayata <mark>veda etti! 70 yıllık kariyeriyle iz bırakmıştı...</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s22422">31 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>Konya'da 6 katlı bina çöktü: 11 kişi sağ kurtarıldı, 2 kişi hayatını kaybetti</h3><span class="ds" role="img" aria-label="3 sol, 3 merkez, 10 sağ, 12 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>28</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>BirGün</b> Sol · 22 Aralık 00:12 · 5 puan</p><blockquote>Konya'da 6 <mark>katlı bir</mark> bina <mark>kısmen</mark> çöktü: <mark>1 yurttaş yaşamını yitirdi</mark></blockquote></div><div><p class="by"><span class="dot sag"></span><b>Takvim</b> Sağ · 21 Aralık 23:57 · 30 puan</p><blockquote>Konya'da bina <mark>faciası! Güçlendirme sırasında</mark> çöktü: <mark>11 kişi kurtarıldı 2 kişi hayatını kaybetti! Soruşturmada</mark> 6 <mark>şüpheli gözaltında</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s22105">28 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>2027 yılı asgari ücret 36 bin 521 lira oldu</h3><span class="ds" role="img" aria-label="3 sol, 3 merkez, 7 sağ, 15 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>28</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Diken</b> Sol · 22 Aralık 20:42 · 5 puan</p><blockquote>Asgari ücret belli oldu: 36 bin 521 lira</blockquote></div><div><p class="by"><span class="dot sag"></span><b>A Haber</b> Sağ · 22 Aralık 20:50 · 19 puan</p><blockquote><mark>2027 yılı</mark> asgari ücreti belli oldu! <mark>Yüzde 30 zamla net</mark> 36 bin 521 lira</blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s22157">28 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>Van'da 5.7 büyüklüğünde deprem</h3><span class="ds" role="img" aria-label="3 sol, 3 merkez, 9 sağ, 12 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>27</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Diken</b> Sol · 21 Aralık 16:32 · 5 puan</p><blockquote>Van'da 5,4 büyüklüğünde deprem</blockquote></div><div><p class="by"><span class="dot sag"></span><b>Sabah</b> Sağ · 21 Aralık 16:48 · 25 puan</p><blockquote><mark>SON DAKİKA</mark> | Van'da 5.4 büyüklüğünde deprem: <mark>Panik anları kameraya anbean yansıdı!</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s21668">27 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>Hrant Dink cinayetinde yeni soruşturma: İkinci tetikçi şüphesi araştırılacak</h3><span class="ds" role="img" aria-label="4 sol, 3 merkez, 8 sağ, 10 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>25</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Cumhuriyet</b> Sol · 21 Aralık 09:52 · 14 puan</p><blockquote>Hrant Dink cinayetinde yeni soruşturma: <mark>'İkinci</mark> tetikçi' <mark>şüphesi!</mark></blockquote></div><div><p class="by"><span class="dot sag"></span><b>Karar</b> Sağ · 21 Aralık 09:51 · 5 puan</p><blockquote>Hrant Dink cinayetinde <mark>yıllar sonra</mark> yeni soruşturma: <mark>Kamera ve ses kayıtları tek</mark> tetikçi <mark>kabulüyle çelişiyor</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s21943">25 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>Özgür Özel ve üç milletvekilinin dokunulmazlık dosyası Meclis'te</h3><span class="ds" role="img" aria-label="5 sol, 3 merkez, 9 sağ, 7 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>24</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Cumhuriyet</b> Sol · 22 Aralık 17:11 · 5 puan</p><blockquote><mark>Son dakika...</mark> Özgür Özel <mark>ve Mustafa Sarıgül</mark> de aralarında: <mark>4</mark> dokunulmazlık dosyası <mark>TBMM'de</mark></blockquote></div><div><p class="by"><span class="dot sag"></span><b>Star</b> Sağ · 22 Aralık 17:11 · 10 puan</p><blockquote>Dokunulmazlık dosyaları <mark>Meclis'te!</mark> Aralarında Özgür Özel de <mark>var</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s22160">24 kurumun manşetleri</a></p></details></li>
+<li><details><summary><h3>TFF yöneticisi Tahir Ediz Kıray yasa dışı bahis soruşturmasında gözaltına alındı</h3><span class="ds" role="img" aria-label="3 sol, 2 merkez, 9 sağ, 9 yerleşimsiz"><span class="dot sol"></span><span class="dot sol"></span><span class="dot sol"></span><span class="dot "></span><span class="dot "></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot sag"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span><span class="dot yok"></span></span><span class="n"><b>23</b> kurum</span><span class="pm" aria-hidden="true"></span></summary><div class="pr"><div><p class="by"><span class="dot sol"></span><b>Sözcü</b> Sol · 18 Aralık 11:40 · 5 puan</p><blockquote>Tahir Ediz Kıray kimdir, <mark>nereli?</mark> TFF <mark>Yönetim Kurulu Üyesi</mark> Tahir Ediz Kıray neden gözaltına alındı?</blockquote></div><div><p class="by"><span class="dot sag"></span><b>Milli Gazete</b> Sağ · 18 Aralık 13:35 · 14 puan</p><blockquote>Tahir Ediz Kıray kimdir, neden gözaltına alındı? <mark>Beşiktaş ve</mark> TFF <mark>kariyeri, 700 milyon TL iddiası</mark></blockquote></div></div><p class="pf"><span>Sarı çizgi: öteki manşette olmayan sözcükler.</span><a class="lnk" href="#/olay?e=s21612">23 kurumun manşetleri</a></p></details></li></ul>
+  <a class="lnk" href="#/olaylar">Bu haftanın 1.017 yeni olayına bakın</a>
+</section>
+<section class="sec">
+  <h2>Ne bulduk?</h2>
+  <p class="fd">Kimi olayı bir taraf az veriyor: 20.903 olaydan 232’si kör noktada kaldı.</p>
+  <div class="bs">
+    <div style="--c:var(--left)"><div class="big">90</div><div class="bar" style="width:63.4%"></div><h3>Solun az verdiği olay</h3><p>Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı</p><small>Bu gruptaki en çok verilen olay: 27 kurum</small></div>
+    <div style="--c:var(--right)"><div class="big">142</div><div class="bar"></div><h3>Sağın az verdiği olay</h3><p>Özgür Özel’den Emir Sarıgül hakkında suç duyurusu ve tazminat davası</p><small>Bu gruptaki en çok verilen olay: 21 kurum</small></div>
+  </div>
+  <p class="sub">Sayım, her tarafın kurum sayısına göre yapılır. Kör nokta bir suçlama değildir: editoryal tercihten, akış eksikliğinden ya da olayın bölgesel olmasından doğabilir.</p>
+  <a class="lnk" href="#/olaylar?t=kor">232 kör noktayı görün</a>
+  <ul class="mo">
+    <li><p>Haber yaptıkları olaylar en çok A Haber ile Takvim arasında örtüşüyor, en az Haberler.com ile Aydınlık arasında.</p><a class="lnk" href="#/oruntu?q=secim">Gündem ağını açın</a></li>
+    <li><p><span class="tag">AI HİPOTEZİ</span> Kurumları 8 ölçüde karşılaştırdık. Ölçüler arasındaki 28 ilişkiden 5’i şansla açıklanamayacak kadar güçlü.</p><a class="lnk" href="#/oruntu?q=genel">8 ölçüyü inceleyin</a></li>
+  </ul>
+</section>
+<section class="sec">
+  <h2>Nasıl çalışır?</h2>
+  <ol class="how">
+    <li><b>820.411</b> başlık<h3>Karşılaştır</h3><p>Aynı olayın bütün başlıklarını yan yana koyarız.</p></li>
+    <li><b>20.903</b> olay<h3>Fark et</h3><p>Kurumlar arasında ayrışan sözcükleri işaretleriz.</p></li>
+    <li><b>56</b> kurum<h3>Ölç</h3><p>Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.</p></li>
+  </ol>
+</section>
+<div class="nx"><p>Sıradaki farkı siz bulun.</p><a class="btn" href="#/olaylar">Bütün olayları aç</a></div>
+</div>
+</main>
+<footer class="ft"><div class="w">
+  <p class="t">Hüküm vermiyoruz; farkı ölçüyoruz.</p>
+  <p>Hiçbir başlık kısaltılmaz. Veri: 1 Eylül – 23 Aralık 2026. Kurumların yerleşimi sağlanan kayıt defterinden gelir, doğrulanmamıştır.</p>
+  <ul><li><a href="#/yontem">Yöntem</a></li><li><a href="#/yontem?s=kayit">Yerleşim kaydı</a></li><li><a href="#/yontem?s=sozluk">Sözlük</a></li></ul>
+</div></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},root=document.documentElement,op=$("op"),b=[].slice.call(op.querySelectorAll(".who")),timer;
+function set(s,mode){ // mode: "first" the arrival, "tap", "key" (no motion)
+  clearTimeout(timer);
+  op.classList.toggle("first",mode==="first");op.classList.toggle("now",mode==="key");op.classList.add("go");
+  op.dataset.s=s;
+  b.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.s===s)});
+  op.querySelectorAll(".slot>span").forEach(function(x){x.setAttribute("aria-hidden",!x.classList.contains("in-"+s))});
+  if(mode!=="first")$("say").textContent=b.filter(function(x){return x.dataset.s===s})[0].dataset.say;
+}
+b.forEach(function(x){x.addEventListener("click",function(e){set(x.dataset.s,e.detail?"tap":"key")})});
+$("sw").addEventListener("keydown",function(e){
+  var s={ArrowLeft:"a",ArrowRight:"b"}[e.key];if(!s)return;
+  e.preventDefault();set(s,"key");b[s==="a"?0:1].focus()});
+if(op.dataset.s==="a"){ // state a was set before first paint; the reader gets a second with the first headline
+  Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,800)})]).then(function(){
+    if(!op.classList.contains("go"))timer=setTimeout(function(){set("b","first")},1000)});
+}
+function menu(on){$("menu").classList.toggle("on",on);$("mn").setAttribute("aria-expanded",on);$("ara").setAttribute("aria-expanded",on)}
+$("mn").onclick=function(){menu(!$("menu").classList.contains("on"))};
+$("ara").onclick=function(){menu(true);$("menu").querySelector("input").focus()};
+$("menu").addEventListener("keydown",function(e){if(e.key==="Escape"&&this.classList.contains("on")){menu(false);$("mn").focus()}});
+$("menu").addEventListener("click",function(e){if(e.target.closest("a"))menu(false)});
+$("menu").querySelector("form").onsubmit=function(e){e.preventDefault();location.hash="#/olaylar?q="+encodeURIComponent(this.q.value)};
+function lab(){$("tm").textContent=root.dataset.theme==="dark"?"Açık görünüm":"Koyu görünüm"}
+$("tm").onclick=function(){root.dataset.user=1;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";lab()};
+lab();matchMedia("(prefers-color-scheme: dark)").addEventListener("change",lab);
+})();
+</script>
+</body>
+</html>
