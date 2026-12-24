@@ -67,7 +67,8 @@ model in both roles). Each hypothesis carries three short texts composed from th
   so a missing emphasis finding still says little about an outlet. A second check on 24 Dec 2026, by two AI judges that
   saw only the headlines: both judged 54 of the 75 findings real and 13 not real, and split on 8, so about 72–83% hold up
   (`validation/reference/emphasis-second-check.json`). The 13 mostly lead with the same fact and add only a detail or a
-  loaded word. Five cards were retired on 2026-12-10 because no event had a finding both
+  loaded word. The list for reviewing all 75 on the editor desk:
+  [`docs/validation/emphasis-review-2026-12.md`](docs/validation/emphasis-review-2026-12.md). Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
   cards that were correctly not picked on a control case (it counted that as "did not complete"); this is
