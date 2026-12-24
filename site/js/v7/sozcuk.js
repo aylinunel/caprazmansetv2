@@ -63,7 +63,7 @@ function szEconomy() {
   var ten = function (r) { return dec(1e4 * r, 0); };
   var A = [{ t: "Fiyat artışı haberi", m: X.price.blocs }, { t: "Açılış ve temel atma haberi", m: X.opening.blocs }];
   var B = [{ t: "“Zam” diyor", m: X.zam.blocs }, { t: "“Arttı”, “yükseldi” diyor", m: X.rise.blocs }, { t: "“Yeni tarife”, “düzenleme”, “güncelleme” diyor", m: X.soft.blocs }];
-  return { id: "sozcuk-zam",
+  return { id: "sozcuk-zam", nopin: true,
     claim: "Her 10 bin başlıkta fiyat artışı haberi " + szPair(X.price.blocs, ten) + "; açılış ve temel atma haberi " + szPair(X.opening.blocs, ten) + ". Fiyat artışına “zam” diyenlerin payı " + szPair(X.zam.blocs, orPc) + ".",
     viz: '<div class="sz-two"><div>' + szBlocs(A, 1e4, "10 bin başlıkta kaç tane") + "</div><div>" + szBlocs(B, "%", "Fiyat artışı başlıkları içindeki pay") + "</div></div>",
     read: "İlk iki grafik hangi haberin seçildiğini, son üçü fiyat artışının hangi sözcükle verildiğini gösterir. Çizgi %95 aralıktır.",
@@ -94,7 +94,7 @@ function szWomen() {
     return { k: s, label: label, span: "pts", val: orPc(rate(a)) + " / " + orPc(rate(b)), pts: [{ v: 100 * rate(a), c: "var(--ink)" }, { v: 100 * rate(b), c: "var(--ink)", hollow: true }],
       tip: "<span class='k'>" + label + "</span>Adı geçen başlık: " + orN(V[s].named) + ", " + orN(V[s].people) + " kişi<br>Konuşan: " + orP(rate(a)) + "<br>En çok anılan kişi çıkarılınca: " + orP(rate(b)) };
   };
-  return { id: "sozcuk-kadin",
+  return { id: "sozcuk-kadin", nopin: true,
     claim: "Adıyla anılan kadın siyasetçi başlıkların <b>" + orPcS(rate(V.women.all), "de") + "</b> konuşan kişi, erkek siyasetçi <b>" + orPcS(rate(V.men.all), "de") + "</b>. En çok anılan kişiler çıkarılınca oranlar " + orPc(rate(V.women.without_top_person)) + " ve " + orPc(rate(V.men.without_top_person)) + ".",
     viz: '<div class="sz-two"><div><h4 class="sz-h">Adı geçen siyasetçi konuşuyor mu?</h4>' +
       vzRows([row("Kadın", "women"), row("Erkek", "men")], { min: 0, lw: 64, vw: 96, fmt: function (v) { return "%" + v; }, axis: "Adının geçtiği başlıklar içinde konuşan kişi olduğu pay" }) +
@@ -111,7 +111,7 @@ function szEdits() {
   var X = D.HC["5_edits"]; if (!X || !X.compared) return null;
   var sum = function (d) { var k = 0; Object.keys(X[d].blocs).forEach(function (b) { k += X[d].blocs[b].k; }); return k; }, up = sum("harder"), down = sum("softer");
   var ks = Object.keys(SZ_KIND).sort(function (a, b) { return X.kinds[b] - X.kinds[a]; }), outs = szEditRows();
-  return { id: "sozcuk-duzeltme",
+  return { id: "sozcuk-duzeltme", nopin: true,
     claim: "Birden çok başlıkla topladığımız <b>" + orN(X.changed) + "</b> haberin yalnızca <b>" + orN(X.compared) + "</b> tanesinde başlığın sözü gerçekten değişti. Bunların <b>" + orPcS(down / X.compared) + "</b> yumuşadı, <b>" + orPcS(up / X.compared) + "</b> sertleşti; ötekilerin puanı aynı kaldı.",
     viz: '<h4 class="sz-h">Ne değişti?</h4>' + vzRows(ks.map(function (k) { return { k: k, label: SZ_KIND[k], span: "zero", pts: [{ v: X.kinds[k], c: "var(--ink)" }], val: orN(X.kinds[k]), tip: "<span class='k'>" + SZ_KIND[k] + "</span>" + orN(X.kinds[k]) + " haber · " + orP(X.kinds[k] / X.changed) }; }),
       { min: 0, lw: 230, fmt: function (v) { return orN(v); }, axis: "Haber sayısı, ilk ve son toplanan başlık karşılaştırılarak" }) +
@@ -149,4 +149,12 @@ AI_DRAW.edits = function (box, T) {
   g.append("text").attr("class", "ai-lab").attr("x", 0).attr("y", function (r) { return y(r.s) + y.bandwidth() / 2 + 4; }).text(function (r) { return srcName(r.s); });
   box.append(svg.node());
 };
-function orSozcuk() { return orPage("sozcuk", [szParty(), szEconomy(), szExcuse(), szWomen(), szEdits()], []); }
+/* The page ends with how sure these counts are, for all five at once. */
+function szEnd() {
+  var g = D.WG && D.WG.measures, open = g ? Object.keys(SZ_GATE).filter(function (k) { return g[SZ_GATE[k]] && g[SZ_GATE[k]].public; }).length : 0;
+  return '<section class="sec">' + pHead("Okurken", "Bu sayılar ne kadar kesin?") + "<p>Beş ölçünün <b>" + open + "</b> tanesi elle denetimden geçti. Geçmeyenler ham sayımdır: farkın yönünü gösterir, kesin bulgu sayılmaz. " +
+    'Hangi koşulların arandığı <a class="lnk" href="#/yontem?s=sinir">Yöntem › Sınırlılıklar</a> bölümünde, “Yayın kapısı” başlığı altında.</p></section>';
+}
+function orSozcuk() {
+  return orPage("sozcuk", [szParty(), szEconomy(), szExcuse(), szWomen(), szEdits()], []).replace(/<\/div>$/, szEnd() + "</div>");
+}
