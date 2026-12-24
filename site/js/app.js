@@ -5593,7 +5593,7 @@ function bg7finding(f, ev0) {
     return "<li><b>" + (m.role === "advocate" ? "Savunan" : "Sorgulayan") + ":</b> " + esc(m.text) + "</li>"; }).join("");
   return '<details class="cm3-voices"><summary>' + esc(f.name) + " · " + esc(BG7ST[f.status] || f.status) + "</summary><div>" +
     (ev0 ? rev7Note(ev0 + "__" + f.id) : "") +
-    '<p class="xsmall">' + esc(f.definition) + ' <a class="lnk" href="' + esc(f.source_url) + '" target="_blank" rel="noopener">Kaynak</a></p>' +
+    '<p class="xsmall">' + esc(f.definition) + ' <a class="lnk" href="#/yontem?s=kavramlar&k=' + encodeURIComponent(bg7k(f.id)) + '">Yöntem →</a></p>' +
     (ev ? "<p><b>Doğrulanmış alıntılar</b></p><ul>" + ev + "</ul>" : "") + (mech ? "<p><b>Gerekçe</b></p><ul>" + mech + "</ul>" : "") +
     (alt ? "<p><b>Yanlılık dışı açıklama</b></p><ul>" + alt + "</ul>" : "") +
     ((f.missing || []).length ? "<p><b>Eksik bağlam</b></p><ul>" + f.missing.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ul>" : "") +
