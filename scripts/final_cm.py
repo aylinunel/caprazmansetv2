@@ -1,6 +1,6 @@
 """Build the Final CM artifact from a daily-analysis run's `data` artifact, on the checked-out code.
 
-    python scripts/final_cm.py <data_dir> <out_dir> [--live live.json]
+    python scripts/final_cm.py <data_dir> <out_dir> [--live live.json] [--title T --public URL]
 
 data_dir holds core.bin and the month packs. The page and the files it loads are always made from this
 checkout, never taken from the run, because a run built from an older commit would drop newer page changes. live.json is the artifact's list_files answer (or its "files" list); with it the script
@@ -30,18 +30,18 @@ BATCH_MAX = 60 * 2**20  # publish_files takes at most 64 MiB in one call
 LAST = ("index.html", "start.bin.txt")
 
 
-def build(data_dir: Path, out: Path) -> Path:
+def build(data_dir: Path, out: Path, title: str = TITLE, public: str = "") -> Path:
     if not (data_dir / "core.bin").exists():
         raise SystemExit(f"{data_dir} has no core.bin: use the run's `data` artifact, not its `site` artifact")
     if out.exists():
         shutil.rmtree(out)
-    site.assemble(data_dir, out, title=TITLE)
+    site.assemble(data_dir, out, title=title)
     idx = out / "index.html"
     s = idx.read_text(encoding="utf-8")
-    for marker in (f"<title>{TITLE}</title>", LOADER):
+    for marker in (f"<title>{title}</title>", LOADER):
         assert s.count(marker) == 1, f"page lost its marker: {marker}"
-    s = s.replace(f"<title>{TITLE}</title>", f"<title>{TITLE}</title>\n{SEARCH}")
-    s = s.replace(LOADER, '<script>window.CM_PACK_SUFFIX = ".txt";</script>\n' + LOADER)
+    s = s.replace(f"<title>{title}</title>", f"<title>{title}</title>\n{SEARCH}")
+    s = s.replace(LOADER, '<script>window.CM_PACK_SUFFIX = ".txt";' + (f"window.CM_PUBLIC = {json.dumps(public)};" if public else "") + "</script>\n" + LOADER)
     idx.write_text(s, encoding="utf-8")
     for f in sorted((out / "data").glob("*.bin")):  # the artifact serves text files only
         f.with_name(f.name + ".txt").write_text(base64.b64encode(f.read_bytes()).decode())
@@ -73,8 +73,10 @@ def main(argv=None) -> int:
     p.add_argument("data_dir", type=Path)
     p.add_argument("out_dir", type=Path)
     p.add_argument("--live", type=Path, help="the artifact's list_files answer, as JSON")
+    p.add_argument("--title", default=TITLE)
+    p.add_argument("--public", default="", help="address that share links use, for an artifact other than Final CM")
     a = p.parse_args(argv)
-    out = build(a.data_dir, a.out_dir)
+    out = build(a.data_dir, a.out_dir, a.title, a.public)
     print(f"built {out}")
     if a.live:
         live = json.loads(a.live.read_text(encoding="utf-8"))

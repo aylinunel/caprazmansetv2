@@ -211,7 +211,7 @@ flowchart LR
 
 | Section | In plain words |
 |---|---|
-| **Giriş (home)** | The biggest split of the week: two outlets' headlines on the same event, side by side, with the words they share in the middle. Click an outlet label and the scene tints to its side. Below it, in reading order: what Çapraz Manşet is, how it works, who it is for, then this week's most differently told events. |
+| **Giriş (home)** | From one word to the pattern, in four steps: two outlets that wrote almost the same sentence minutes apart, one event as every outlet put it, the week's most covered stories, and the whole archive with what repeats in it. The build picks every story and number; only headlines at most 12 hours apart are compared. |
 | **Olaylar** | Every event with search and filters; the **Anlatı haritası** (how outlets framed one event: which actor, which cause, which solution, as a flow, a network or a table, with a full explainer); events one side barely covered (*kör noktalar*); a finder for official notices (*resmî ilanlar*). |
 | **Event page** | Every headline about the event, a short summary (*Kısaca*), the numbers in it, what all outlets agree on, where they split, who was first. |
 | **Örüntüler** | Four questions, each answered by a few findings. Every finding reads in three layers: a claim, a chart, then *Nasıl ölçtük?* with the statistics and the data table. |
@@ -320,7 +320,7 @@ flowchart LR
 
 | File the page loads | Holds | When it loads |
 |---|---|---|
-| `start.bin` | outlets, parties, season analyses, codings, small totals, the week's events on the home page | at start |
+| `start.bin` | outlets, parties, season analyses, codings, small totals, the events the home page shows | at start |
 | `index.bin` | one light row per event, official notices, the remaining totals | after the first screen |
 | `w-YYYY-Www.bin` | one week's events with their headlines | an event page: its week; outlet and pattern pages: every week |
 | `r-YYYY-MM.bin` | headlines in no event | only when the reader searches all headlines |
@@ -339,7 +339,7 @@ beyond concatenation. The modules in `site/js/v7/` are joined in a fixed order (
 ```mermaid
 flowchart TB
     subgraph L1 ["1 · Pure logic (unit-tested in Node)"]
-        LOG["logic.js<br/>redirects, weekly splits, what differs,<br/>number + split parsers, party matching"]
+        LOG["logic.js<br/>redirects, the home page's stories, what differs,<br/>number + split parsers, party matching"]
     end
     subgraph L2 ["2 · Building blocks"]
         CORE["core.js<br/>nav, finding block, glossary"]
@@ -349,7 +349,6 @@ flowchart TB
         DOTS["dots.js<br/>dotted page headers"]
     end
     subgraph L3 ["3 · Runtimes"]
-        FOG["fog.js<br/>hero + WebGL2 fog"]
         MOT["motion.js<br/>GSAP · ScrollTrigger · Lenis"]
     end
     subgraph L4 ["4 · Pages"]
@@ -362,12 +361,11 @@ flowchart TB
 
 | Module | Responsibility |
 |---|---|
-| `logic.js` | pure, unit-tested functions: redirects, weekly splits, "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
+| `logic.js` | pure, unit-tested functions: redirects, the home page's stories (`homeStories`), "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
 | `core.js` | navigation, the **finding block** (claim → chart → *Nasıl ölçtük?* → table), glossary popovers |
 | `graph.js` | G6 networks: agenda similarity, who follows whom, blame |
 | `viz.js` | dot, interval and dumbbell rows, distributions, line charts and data tables, drawn as LED dots |
 | `dots.js` | dot-matrix engine for the page-header bands and the feed-card effect |
-| `fog.js` | the homepage hero: both headlines, the shared band, click-to-tint, WebGL2 fog |
 | `press.js` | broadsheet components: section head, lead with drop cap, number tickets, shared band, stage and cards for "Ayrışan nokta", glass |
 | `motion.js` | the motion runtime: library loader, smooth scroll, per-page animation lifecycle |
 | `home.js`, `anlati.js`, `olay.js`, `oruntu.js`, `kurum.js`, `parti.js`, `yontem.js`, `ilan.js` | one module per page |
@@ -395,7 +393,7 @@ sequenceDiagram
     R->>R: redirectRoute() - old links to new ones
     R->>V: render page
     V-->>R: HTML string (all text escaped)
-    R->>X: g6Mount, dmMount, fogMount, v3After
+    R->>X: g6Mount, dmMount, homeMount, v3After
     R->>R: ymPlain() - only on Nasıl çalışır
     R->>M: motionMount(view)
     M->>M: load GSAP, ScrollTrigger, Lenis once (local copy, CDN fallback)
@@ -420,24 +418,11 @@ kind in a registry (`MOTION_K`) and runs them inside one context per page.
 | `common` | what all outlets agree on | left and right sides slide in towards a shared band |
 | `splits` | points of difference | accordion of panels coloured by side |
 | `scene` | findings | claim pins while its chart draws |
-| `cascade` | cards (feed, outlets, notices, glossary) | staggered rise and 3D tilt under the pointer |
+| `cascade` | cards (outlets, notices, glossary) | staggered rise and 3D tilt under the pointer |
 | `glass` | atmosphere | frosted squares that flicker |
 | `foot` | footer | three dots merge into the logo and a ring draws round it |
 
-The hero has its own small state machine (`fog.js`):
-
-```mermaid
-stateDiagram-v2
-    [*] --> Neutral: page opens (both headlines equal)
-    Neutral --> Left: click left outlet
-    Neutral --> Right: click right outlet
-    Left --> Neutral: click it again
-    Right --> Neutral: click it again
-    Left --> Right: click the other outlet (slight turn)
-    Right --> Left: click the other outlet (slight turn)
-```
-
-The tint follows the outlet's political side, not its position on screen. The *Nasıl çalışır* page opts out
+The *Nasıl çalışır* page opts out
 of all of this on purpose: it is a quiet methodology page.
 
 ---
@@ -586,7 +571,7 @@ hypothesis that either reviewer rejected is not published. `runs/bg` is the earl
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Logic | `node --test site/tests/logic.test.cjs` | 32 tests: redirects, weekly splits, "what differs", Turkish suffixes, glossary, number and split parsers on real narrative text, party distance, party name matching (including false positives), small-cell suppression |
+| Logic | `node --test site/tests/logic.test.cjs` | 32 tests: redirects, the home page's stories (`homeStories`), "what differs", Turkish suffixes, glossary, number and split parsers on real narrative text, party distance, party name matching (including false positives), small-cell suppression |
 | Smoke | `node site/tests/smoke.cjs public <outDir> [routes…]` | every route at 1280 px and 390 px, light and dark: no console errors, no horizontal scroll, 44 px touch targets, a table for every chart, the hero states, pinned tickets with exact counters, no animation leaks between pages, one smooth-scroll instance, a readable page with the motion libraries blocked, no motion libraries loaded under reduced motion, the Partiler sections and the plain methodology layout |
 | Performance | `node site/tests/perf.cjs public [route]` | scrolls a route top to bottom with the CPU slowed 4×; reports long tasks over 50 ms |
 | Pipeline | `cd pipeline && python -m unittest discover -s tests` | offline pipeline tests (store, cluster, events, topics, analyse, build, site) |

@@ -6,8 +6,8 @@ from pathlib import Path
 
 CSS = Path(__file__).resolve().parent.parent / "site" / "styles.css"
 FREE = re.compile(r"0|50%|inherit|[1-4]px|var\(--(r|r-s|pill)\)")
-# hero, comparison panel, event-page split section and press blocks, Yöntem paper style, intro zoom, Yönetim logo mark, search box, differing words
-OWN = re.compile(r"\.fh|\.xsplit|\.xvs|\.ayn|\.tix|\.pc-band|\.p-glass|\.ym-plain|^from$|\.admtop \.mk|\.xsearch|mark\.mw")
+# comparison panel, event-page split section and press blocks, Yöntem paper style, intro zoom, Yönetim logo mark, search box, differing words
+OWN = re.compile(r"\.xsplit|\.xvs|\.ayn|\.tix|\.pc-band|\.p-glass|\.ym-plain|^from$|\.admtop \.mk|\.xsearch|mark\.mw")
 
 
 def offenders(css):

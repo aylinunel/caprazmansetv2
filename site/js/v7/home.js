@@ -1,99 +1,151 @@
-/* Homepage: what the site does, one live card per function. Each card states the function in one line
-   and shows one number computed from this build's data. */
-function feedCard(e) {
-  var nk = NBYEV[e.i], narr = nk && narrOk(nk) ? D.N[nk] : null, pair = SPLITPAIR[e.i] || defaultPair(e), sc = splitCard(e, pair, { small: true, link: false });
-  if (!sc) return "";
-  return '<a class="v7-fc" href="#' + olayRoute(e, pair) + '"><h3 class="v7-fc-t">' + esc(storyLabel(e, 90)) + "</h3>" + sc +
-    '<p class="v7-fc-d">' + esc(blameDiffers(narr) ? "Sorumlu tutulan farklı" : toneLine(artOf(e, pair[0]), artOf(e, pair[1]))) + '</p><p class="v7-fc-n num">' + e.s.length + " kurum verdi</p></a>";
+/* Home page: from one word to the pattern. Four steps, each wider than the last: one sentence in two outlets, one event in every outlet, one week,
+   the whole archive. The stories and counts are chosen by the build (logic.js homeStories, stage.js stageBuild), so the page opens on start.bin alone. */
+function hmSq(b) { return '<i class="hm-sq ' + b + '" aria-hidden="true"></i>'; }
+function hmSide(s) { return SIDE[bloc(s)] + (SRC[s] && SRC[s].lean != null ? " " + SRC[s].lean : ""); }
+function hmDay(iso) { return +iso.slice(8, 10) + " " + V3MONTH[iso.slice(5, 7) - 1]; }
+function hmTime(a) { return hmDay(a.d) + " " + a.d.slice(11, 16); }
+function hmApart(a, b) {
+  var m = Math.round(Math.abs(Date.parse(a.d.slice(0, 16) + "Z") - Date.parse(b.d.slice(0, 16) + "Z")) / 6e4);
+  return m ? (m < 60 ? m + " dakika" : Math.round(m / 60) + " saat") + " arayla" : "aynı dakikada";
 }
-var FEED = { list: [], shown: 0 };
-function feedMore() {
-  var g = document.getElementById("feed-grid"), b = document.getElementById("feed-more");
-  if (!g) return;
-  /* new cards go in their own cascade (display:contents keeps them in the grid) so the mounted one is left alone */
-  g.insertAdjacentHTML("beforeend", '<div class="v7-fgx" data-m="cascade">' + FEED.list.slice(FEED.shown, FEED.shown + 6).map(feedCard).join("") + "</div>");
-  motionAdd(g.lastElementChild);
-  FEED.shown = Math.min(FEED.list.length, FEED.shown + 6);
-  if (b) b.hidden = FEED.shown >= FEED.list.length;
-  dmFeedWatch(g);
+/* The headline with the words at these positions (headWords order) marked. */
+function hmMark(t, at) {
+  var n = -1;
+  return String(t).split(/(\s+)/).map(function (w) { return headWords(w).length && at.indexOf(++n) >= 0 ? '<mark class="mw">' + esc(w) + "</mark>" : esc(w); }).join("");
 }
-document.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("#feed-more")) feedMore(); });
-function feedHTML(lead) {
-  FEED.list = weeklySplits(D.R7, DAYS[DAYS.length - 1], { exclude: [lead.i], cov: covOf }).filter(function (e) { return defaultPair(e); });
-  FEED.shown = Math.min(6, FEED.list.length);
-  var all = '<a class="lnk" href="#/olaylar">Tüm olaylar →</a>';
-  return '<div class="wrap">' + pHead("Olaylar", "Bu hafta en farklı anlatılan olaylar") + (FEED.list.length ?
-    '<div class="v7-fg" id="feed-grid" data-m="cascade">' + FEED.list.slice(0, 6).map(feedCard).join("") + "</div>" :
-    '<p class="v7-fc-none">Bu hafta iki taraftan da verilen olay yok</p>') +
-    '<div class="v7-fm"><button type="button" class="xbtn" id="feed-more"' + (FEED.shown >= FEED.list.length ? " hidden" : "") + ">Daha fazla göster</button>" + all + "</div></div>";
+function hmPair(e, p) {
+  var a = ART[p.a], b = ART[p.b], cmp = compareHeads(a, b), one = function (x, marks) {
+    return '<div class="hm-ph ' + bloc(x.s) + '"><p class="hm-meta">' + esc(srcName(x.s)) + " · " + hmSide(x.s) + " · " + hmTime(x) + '</p><p class="hm-hl">' + markText(x.t, marks) + '</p><p class="hm-meta">Yüklü dil puanı <b>' + x.v + "</b></p></div>";
+  };
+  return '<div class="hm-pair">' + one(a, cmp.markA) + one(b, cmp.markB) + "</div>";
 }
-/* Iridescent foil behind the home how-it-works strip: the IridescentFoil component's layers (foil, film, pearl, shine, glare) and
-   custom properties, in plain JS. Scroll and pointer move the colour and the glare, batched in one requestAnimationFrame.
-   Red and blue are the left and right bloc colours; yellow stays out, it marks differing words. The layers sit beside the
-   content, never around it: a filter or containment on an ancestor would repaint the text on every move. */
-var FOIL_LAYERS = '<div class="v7-foil" aria-hidden="true"><i class="foil"></i><i class="film"></i><i class="pearl"></i><i class="shine"></i><i class="glare"></i></div>';
-function foilMount(root) {
-  var el = (root || document).querySelector(".v7-foil");
-  if (!el || el._on) return;
-  el._on = 1;
-  var px = .5, py = .5, raf = 0, vis = true, io = null;
-  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
-  var pct = function (v) { return (v * 100).toFixed(2) + "%"; };
-  var apply = function () {
-    raf = 0;
-    var r = el.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1), s = el.style;
-    s.setProperty("--foil-shift", pct(p * .82 + (px - .5) * .18));
-    s.setProperty("--foil-y-shift", pct(p * .28 + (py - .5) * .12));
-    s.setProperty("--glare-x", pct(px)); s.setProperty("--glare-y", pct(py));
-    s.setProperty("--shine-angle", (105 + p * 80 + (px - .5) * 28).toFixed(2) + "deg");
-    s.setProperty("--shine-opacity", (.56 + Math.abs(px - .5) * .24 + p * .12).toFixed(3));
-  };
-  var down = function () {
-    removeEventListener("pointermove", move); removeEventListener("scroll", go); removeEventListener("resize", go);
-    if (raf) cancelAnimationFrame(raf);
-    if (io) io.disconnect();
-  };
-  var go = function () {
-    if (!document.body.contains(el)) return down(); /* the route changed: stop listening */
-    if (!raf && vis) raf = requestAnimationFrame(apply);
-  };
-  var move = function (e) {
-    var r = el.getBoundingClientRect();
-    if (r.width) px = clamp((e.clientX - r.left) / r.width, .08, .92);
-    if (r.height) py = clamp((e.clientY - r.top) / r.height, .08, .92);
-    go();
-  };
-  apply();
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; /* a still foil */
-  if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) go(); }); io.observe(el); }
-  addEventListener("pointermove", move, { passive: true }); addEventListener("scroll", go, { passive: true }); addEventListener("resize", go, { passive: true });
+function hmLink(e, p, t) { return '<a class="lnk hm-more" href="#' + olayRoute(e, p && [ART[p.a].s, ART[p.b].s]) + '">' + (t || "Bu olayı aç") + "</a>"; }
+/* one square per outlet, left to right, the unplaced last */
+function hmUnits(e) {
+  var c = { left: 0, mid: 0, right: 0, none: 0 }; e.s.forEach(function (s) { c[bloc(s)]++; });
+  return '<span class="hm-units" role="img" aria-label="' + Object.keys(c).filter(function (b) { return c[b]; }).map(function (b) { return SIDE[b] + " " + c[b]; }).join(", ") + '">' +
+    Object.keys(c).map(function (b) { return hmSq(b).repeat(c[b]); }).join("") + "</span>";
+}
+function hmLegend() { return '<p class="hm-legend">' + [["left", "sola yerleşik"], ["mid", "merkez"], ["right", "sağa yerleşik"], ["none", "yerleşimsiz"]].map(function (x) { return "<span>" + hmSq(x[0]) + x[1] + "</span>"; }).join("") + "</p>"; }
+
+function hmWord(H) {
+  var p = H.twin; if (!p) return "";
+  var e = EV[p.e], a = ART[p.a], b = ART[p.b], d = headDiff(a.t, b.t), hi = b.v >= a.v ? 1 : 0, same = p.share >= .7;
+  var sent = function (x, at, i) { return '<div class="hm-s" data-s="' + i + '"' + (i === hi ? "" : ' aria-hidden="true"') + '><p class="hm-meta">' + esc(srcName(x.s)) + " · " + hmSide(x.s) + " · " + hmTime(x) + '</p><p class="hm-sent">' + hmMark(x.t, at) + "</p></div>"; };
+  var btn = function (x, i) { return '<button type="button" class="hm-read" data-hm-read="' + i + '" aria-pressed="' + (i === hi) + '"><span class="hm-meta">' + hmSq(bloc(x.s)) + esc(srcName(x.s)) + ' · <span class="hm-nw">' + hmSide(x.s) + '</span></span><span class="hm-n">' + x.v + '</span><span class="hm-cta">Bu başlığı oku</span></button>'; };
+  var pt = function (x) { return '<i class="hm-pt ' + bloc(x.s) + '" style="left:' + x.v + '%"></i>'; };
+  return '<div class="wrap hm-word play" id="hm-kelime"><h2 class="visually-hidden">Bir kelime</h2><div class="hm-stack" aria-live="polite">' + sent(a, d.a, 0) + sent(b, d.b, 1) + "</div>" +
+    '<div class="hm-score">' + btn(a, 0) + '<div class="hm-scale"><p>Yüklü dil puanı</p><div class="hm-track" role="img" aria-label="' + esc("0 ile 100 arası ölçekte " + srcName(a.s) + " " + a.v + ", " + srcName(b.s) + " " + b.v) +
+    '"><i class="hm-gap" style="left:' + Math.min(a.v, b.v) + "%;width:" + p.gap + '%"></i>' + pt(a) + pt(b) + '</div><p class="hm-ends"><span>0</span><span>100</span></p></div>' + btn(b, 1) + "</div>" +
+    '<div class="hm-lede"><p>İki kurum, ' + hmApart(a, b) + ", " + (p.one ? "aynı cümle. Kelimelerdeki tek fark işaretli." : same ? "neredeyse aynı cümle. Ayrışan kelimeler işaretli." : "aynı olay. Ayrışan kelimeler işaretli.") +
+    (same && H.twins > 1 ? " Bu hafta " + H.twins + " olayda böyle bir çift bulduk: neredeyse aynı cümle, en az 20 puan fark." : "") +
+    ' <span class="hm-muted">' + (same ? "Cümle ortak bir ajans metninden gelmiş olabilir. " : "") + "Puan kural tabanlıdır.</span></p>" + hmLink(e, p) + "</div></div>";
+}
+function hmLadder(H) {
+  var s = H.say && EV[H.say.e];
+  return '<nav class="hm-ladder" aria-label="Kelimeden örüntüye"><div class="wrap">' + [H.twin && ["hm-kelime", "1", H.twin.one ? "kelime" : "cümle"], s && ["hm-olay", hmHeads(H.say).length, "kurum, bir olay"], ["bu-hafta", orN(H.n), "yeni olay, bu hafta"],
+    ["hm-donem", orN(D.meta.counts.articles), "başlık, " + hmDay(DAYS[0]) + hmFrom(DAYS[0]) + " beri"]].filter(Boolean).map(function (x) { return '<a href="#' + x[0] + '" data-hm-go="' + x[0] + '"><b>' + x[1] + "</b><span>" + x[2] + "</span></a>"; }).join("") + "</div></nav>";
+}
+/* "1 Eylül’den": the ablative after a month name */
+function hmFrom(iso) { return ["’tan", "’tan", "’tan", "’dan", "’tan", "’dan", "’dan", "’tan", "’den", "’den", "’dan", "’tan"][iso.slice(5, 7) - 1]; }
+function hmHeads(say) { return [].concat.apply(say.rest, say.groups.map(function (g) { return g[1]; })).map(function (i) { return ART[i]; }); }
+/* the last two words of a headline as written, without the closing punctuation */
+function hmEnd(t) { return String(t).split(/\s+/).filter(function (w) { return headWords(w).length; }).slice(-2).join(" ").replace(/[^0-9A-Za-zÇĞİÖŞÜçğıöşüÂâÎîÛû]+$/, ""); }
+function hmPanel(i, first) { /* first: the most common ending, which needs no mark */
+  var a = ART[i], w = headWords(a.t), end = w.slice(-2).join(" ") === first ? [] : [w.length - 2, w.length - 1];
+  return '<p class="hm-meta">' + hmSq(bloc(a.s)) + esc(srcName(a.s)) + " · " + hmSide(a.s) + " · " + hmTime(a) + '</p><p class="hm-phl">' + hmMark(a.t, end) + '</p><p class="hm-meta">Yüklü dil puanı <b>' + a.v + "</b></p>";
+}
+function hmEvent(H) {
+  var S = H.say; if (!S) return "";
+  var e = EV[S.e], all = hmHeads(S).sort(function (a, b) { return a.d < b.d ? -1 : 1; }), on = S.groups[1][1][0], first = S.groups[0][0], key = function (i) { var s = ART[i].s; return bloc(s) === "none" ? 999 : SRC[s].lean; };
+  var chips = function (ids) { return '<div class="hm-chips">' + ids.slice().sort(function (a, b) { return key(a) - key(b); }).map(function (i) { return '<button type="button" class="chip" data-hm-say="' + i + '" aria-pressed="' + (i === on) + '">' + hmSq(bloc(ART[i].s)) + esc(srcName(ART[i].s)) + "</button>"; }).join("") + "</div>"; };
+  var a0 = all[0], a1 = all[all.length - 1];
+  return '<section class="wrap hm-step" id="hm-olay"><div class="hm-sh"><h2>Bir olay: ' + all.length + " kurum, " + S.groups.length + " ortak söyleyiş</h2><p>" + esc(storyLabel(e)) +
+    ". Başlıkları son iki kelimelerine göre grupladık; Türkçede cümlenin yükü sonda toplanır. Bir kuruma " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ', başlığını okuyun.</p></div><div class="hm-ev"><div class="hm-panel"><div class="hm-pin" id="hm-say" aria-live="polite" data-first="' + esc(first) + '">' + hmPanel(on, first) +
+    '</div></div><div class="hm-says">' + S.groups.map(function (g) { return '<div class="hm-say"><h3>… ' + esc(hmEnd(ART[g[1][0]].t)) + ' <span class="hm-meta">' + g[1].length + " kurum</span></h3>" + chips(g[1]) + "</div>"; }).join("") +
+    (S.rest.length ? '<div class="hm-say"><h3>Kendi söyleyişiyle <span class="hm-meta">' + S.rest.length + " kurum</span></h3>" + chips(S.rest) + "</div>" : "") + hmLegend() + "</div></div>" +
+    '<details class="hm-all"><summary>' + all.length + " başlığın tamamını alt alta oku</summary><ul>" + all.map(function (a) { return '<li><span class="hm-meta">' + hmSq(bloc(a.s)) + esc(srcName(a.s)) + " · " + hmTime(a) + '</span><span class="hm-hl">' + esc(a.t) + "</span></li>"; }).join("") + "</ul></details>" +
+    '<p class="hm-note">Her kurumun ilk başlığı: ' + hmTime(a0) + " ile " + hmTime(a1) + " arasında. Olay ilerledikçe söyleyiş de değişebilir. Sarı, en yaygın söyleyişten ayrılan son iki kelimeyi gösterir. " + hmLink(e) + "</p></section>";
+}
+function hmWeek(H) {
+  var day = DAYS[DAYS.length - 1], same = H.from.slice(5, 7) === day.slice(5, 7);
+  var row = function (t) { var e = EV[t[0]], p = t[1]; return '<li><details><summary><span class="hm-cnt">' + e.s.length + '</span><span class="hm-st"><span class="hm-hl">' + esc(storyLabel(e)) + "</span>" + hmUnits(e) + '</span><i class="hm-pm" aria-hidden="true"></i></summary>' +
+    (p ? hmPair(e, p) : '<p class="hm-note">Sol ve sağ bloktan birbirine yakın saatte yazılmış iki başlık yok.</p>') + hmLink(e, p) + "</details></li>"; };
+  var top = H.top[0], lead = top && EV[top[0]], g = H.gap, ge = g && EV[g.e];
+  return '<section class="wrap hm-step" id="bu-hafta"><div class="hm-sh"><h2>Bir hafta: ' + orN(H.n) + " yeni olay</h2><p>" + (same ? +H.from.slice(8, 10) + "–" : hmDay(H.from) + " – ") + hmDay(day) + ". Her kare bir olay. " + ([H.twin, H.say].filter(Boolean).length > 1 ? "Belirgin iki kare, yukarıda okuduğunuz iki olay; yerleri temsilî." : "") +
+    '</p></div><canvas class="hm-field" data-n="' + H.n + '" data-k="week" role="img" aria-label="' + orN(H.n) + ' kare, her biri bir olay"></canvas>' +
+    (lead ? '<h3 class="hm-sub">En çok kurumun haber yaptığı ' + H.top.length + " olay</h3>" + hmLegend() + '<div class="hm-week"><div class="hm-lead"><p class="hm-big">' + lead.s.length + " <span>kurum</span></p>" + hmUnits(lead) + "<h4><a href=\"#" + olayRoute(lead) + '">' + esc(storyLabel(lead)) + "</a></h4>" + (top[1] ? hmPair(lead, top[1]) : "") + hmLink(lead, top[1]) + "</div>" +
+      (ge ? '<div class="hm-gapst"><p class="hm-meta">Yukarıdakiler dışında en büyük puan farkı</p><p class="hm-big">' + g.gap + " <span>puan</span></p>" + hmPair(ge, g) + hmLink(ge, g) + "</div>" : "") +
+      (H.top.length > 1 ? '<ol class="hm-rest" start="2">' + H.top.slice(1).map(row).join("") + "</ol>" : "") + "</div>" : '<p class="hm-note">Bu hafta en az 6 kurumun verdiği olay yok.</p>') +
+    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Bütün olayları aç</a></p></section>';
+}
+function hmSeason(H) {
+  var c = D.meta.counts, T = ADV && ADV.topics, P = D.AIX && D.AIX.profile, h = "";
+  if (T) {
+    var B = orTopicBlocs(), i = T.themes.map(function (t, j) { return j; }).sort(function (x, y) { return Math.abs(B.share.right[y] - B.share.left[y]) - Math.abs(B.share.right[x] - B.share.left[x]); })[0];
+    var L = Math.round(100 * B.share.left[i]), R = Math.round(100 * B.share.right[i]), grid = function (n, b) { return '<div class="hm-g100" aria-hidden="true">' + ('<i class="' + b + '"></i>').repeat(n) + "<i></i>".repeat(100 - n) + "</div>"; };
+    h += '<div class="hm-find"><div><h3>Sol ve sağ en çok “' + esc(T.themes[i].l) + "” konusunda ayrışıyor.</h3><p>Sol blok başlıklarının " + orPcS(B.share.left[i]) + ", sağ blok başlıklarının " + orPcS(B.share.right[i]) + ' bu konuda. Tek bir başlıkta görünmeyen fark, sayınca örüntüye dönüşüyor.</p><a class="lnk hm-more" href="#/oruntu?q=secim&f=secim-konu">Kim neyi haber yapıyor?</a></div>' +
+      "<figure><div><p><b>%" + L + "</b> Sol blok, " + B.n.left + " kurum</p>" + grid(L, "left") + "</div><div><p><b>%" + R + "</b> Sağ blok, " + B.n.right + " kurum</p>" + grid(R, "right") + "</div><figcaption>Her 100 başlıktan “" + esc(T.themes[i].l) + "” konulu olanlar</figcaption></figure></div>";
+  }
+  var bl = H.blind, two = "<div><h3>" + orN(bl[0] + bl[1]) + ' olay bir tarafın kör noktasında kaldı.</h3><div class="hm-blind" aria-hidden="true">' + hmSq("left").repeat(bl[0]) + hmSq("right").repeat(bl[1]) + "</div><p>" + orNS(bl[0], "i") + " sol, " + orNS(bl[1], "i") + ' sağ kurumlar kendi sayılarına göre belirgin biçimde az verdi. Kör nokta bir suçlama değildir.</p><a class="lnk hm-more" href="#/olaylar?t=kor">Kör noktaları gör</a></div>';
+  if (P) {
+    var tested = P.matrix.filter(function (x) { return x.rho != null; }), sig = tested.filter(proSig), k = proKey()[0];
+    if (k) two += "<div><h3>Kurum ölçüleri arasındaki " + tested.length + " ilişkiden " + sig.length + ' tanesi şansla açıklanamayacak kadar güçlü.</h3><div class="hm-rel" aria-hidden="true">' + '<i class="on"></i>'.repeat(sig.length) + "<i></i>".repeat(tested.length - sig.length) + "</div><p>Kurumları " + P.measures.length + " ölçüde karşılaştırdık. En güçlüsü: " + esc(proPlain(k)) + ". " + yzBadge() + '</p><a class="lnk hm-more" href="#/oruntu">Örüntülere bak</a></div>';
+  }
+  return '<section class="wrap hm-step" id="hm-donem"><div class="hm-sh"><h2><span class="hm-nw">' + hmDay(DAYS[0]) + " – " + hmDay(DAYS[DAYS.length - 1]) + ":</span> " + orN(c.articles) + " başlık</h2><p>" + D.meta.sources.length + " kurum, " + orN(D.nE) + ' olay. <span class="hm-wide">Her nokta bir olay;</span><span class="hm-slim">Bu kez her kare yaklaşık on olay;</span> en alttaki belirgin şerit, bu hafta eklenenler.</p></div>' +
+    '<canvas class="hm-field" data-n="' + D.nE + '" data-w="' + H.n + '" role="img" aria-label="' + orN(D.nE) + " olay; bu hafta eklenen " + orN(H.n) + ' tanesi belirgin"></canvas>' + h + '<div class="hm-find2">' + two + "</div></section>";
 }
 function pgHome7() {
-  var top = weeklySplits(D.R7, DAYS[DAYS.length - 1], { cov: covOf }).filter(function (e) { return defaultPair(e); });
-  var lead = top[0] || leadEvent();
-  var step = function (n, t, l) { return '<li><span class="hs-n">0' + n + '</span><b class="hs-t">' + esc(t) + '</b><p class="hs-x">' + esc(l) + "</p></li>"; }, m = D.meta.counts;
-  var deep = ["/olaylar", "/anlati", "/oruntu", "/kurumlar", "/yontem"].map(function (r) {
-    var nv = NAV.filter(function (n) { return n[0] === r; })[0];
-    return nv ? '<a class="v7-hc" href="#' + r + '"><b>' + esc(nv[1]) + "</b><span>" + esc(NAV_SUB[r]) + "</span></a>" : "";
-  }).join("");
-  /* Reading order: hero, this week's events, how it works in one strip, what is new, then the deeper pages. */
-  var h = fogHero(lead) + '<section id="bu-hafta" class="v7-feed">' + feedHTML(lead) + '</section><div class="v7-band">' + FOIL_LAYERS + '<div class="wrap page v7-home v7-intro">';
-  h += '<section class="v7-how">' + pHead("Yöntem", "Nasıl çalışır?") +
-    pTickets([{ n: m.articles, label: "başlık" }, { n: D.nE, label: "olay" }, { n: D.meta.sources.length, label: "kurum" }]) +
-    '<ol class="v7-hsteps">' +
-    step(1, "Karşılaştır", "Aynı olayın bütün başlıklarını yan yana koyarız.") +
-    step(2, "Fark et", "Kurumlar arasında ayrışan sözcükleri işaretleriz.") +
-    step(3, "Ölç", "Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.") + "</ol>" +
-    '<p class="v7-who">Haberi bütün kurumların gözünden görmek isteyen okurlar, başlığını diğerleriyle karşılaştıran gazeteciler ve medya dilini inceleyen araştırmacılar için.</p></section>';
-  h += '</div></div><div class="wrap page v7-home">';
-  var news = function (r, t, l) { return '<a class="v7-hc" href="#' + r + '"><b>' + t + "</b><span>" + esc(l) + "</span></a>"; }, y81 = D.W81 && yn81Counts();
-  var yn = (D.W82 ? news("/yeni82", "8.2’de yeni", D.W82.band) +
-      news("/oruntu?q=yz", "AI ne buldu", "En çok kurumun verdiği olaylarda AI’nin fark ettiği medya teknikleri ve yanlılıklar, ne anlama geldikleriyle.") : "") +
-    (y81 ? news("/yenilikler", "8.1’de yeni", y81.articles + " başlık, " + y81.outlets + " kurum, 13 Kasım’a kadar: eklenen veri hangi bulguları değiştirdi?") : "");
-  if (yn) h += '<section class="v7-yn-band" aria-label="Yenilikler">' + yn + "</section>";
-  h += "<section>" + pHead("Çapraz Manşet", "Daha derine in") + '<div class="v7-hgrid">' + deep + "</div></section>";
-  if (ADV && ADV.agenda) h += '<section class="v7-hnet"><div class="v7-hnet-t"><p class="eyebrow">Gündem ağı · ' + ADV.agenda.order.length + ' kurum</p><h2 class="v7-hh">Kim kiminle aynı haberleri seçiyor?</h2>' +
-    '<p class="lede">Birlikte çok olay haber yapan kurumlar birbirine çekilir. Renk kayıt defterindeki yerleşim, büyüklük verilen olay sayısı. Bir kuruma ' + orTap() + ', komşuları öne çıksın.</p>' +
-    '<a class="lnk" href="#/oruntu?q=secim&f=secim-gundem">Bulgunun tamamı →</a></div>' + g6Box("agenda", "", "Kurumların gündem benzerliği ağı") + "</section>";
-  return h + "</div>";
+  var H = D.T.home, day = DAYS[DAYS.length - 1], w = new Date(day + "T00:00Z").toLocaleDateString("tr", { weekday: "long", timeZone: "UTC" });
+  var news = [D.W82 && ["/yeni82", "8.2’de yeni"], D.W82 && ["/oruntu?q=yz", "AI ne buldu"], D.W81 && ["/yenilikler", "8.1’de yeni"]].filter(Boolean);
+  return '<div class="hm"><header class="hm-mast"><p class="wrap hm-date"><span><b>' + hmDay(day) + " " + day.slice(0, 4) + " " + w + "</b> günü güncellendi</span><span>Bu hafta <b>" + orN(H.n) + "</b> yeni olay</span><span><b>" + D.meta.sources.length + "</b> kurum</span><span>Hüküm vermiyoruz; farkı ölçüyoruz.</span></p>" +
+    '<h1><span class="l1"><span class="iw">Aynı</span> <span class="iw">olay,</span></span> <span class="y"><span class="iw">farklı</span> <span class="iw">manşet.</span></span></h1></header>' +
+    hmWord(H) + hmLadder(H) + hmEvent(H) + hmWeek(H) + hmSeason(H) +
+    '<section class="wrap hm-step hm-end"><h2>Bir kelimeyle başladık. Sıradaki olayı siz seçin.</h2><p>Aynı olayın başlıklarını yan yana koyuyoruz, ayrışan kelimeleri işaretliyoruz, farkın haftalar boyunca tekrar edip etmediğini sayıyoruz.</p>' +
+    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a></p>' +
+    (news.length ? '<nav class="hm-act hm-news" aria-label="Yenilikler"><span class="hm-meta">Yenilikler</span>' + news.map(function (n) { return '<a class="lnk hm-more" href="#' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" : "") + "</section></div>";
 }
+
+/* One square per event. On a phone the archive draws one square per ten, so the marks stay visible. */
+function hmDraw(c) {
+  var w = c.clientWidth; if (!w) return;
+  var sm = innerWidth < 861, n = +c.dataset.n, week = c.dataset.k, on = +c.dataset.w || 0, r = Math.max(2, devicePixelRatio || 1);
+  if (!week && sm) { n = Math.round(n / 10); on = Math.round(on / 10); }
+  var pitch = week ? (sm ? 7 : 13) : sm ? 6 : 4, gap = week ? (sm ? 1.6 : 3) : sm ? 1.5 : 1.3, cols = Math.floor((w + gap) / pitch), p = (w + gap) / cols, h = Math.ceil(n / cols) * p, g = c.getContext("2d"), css = getComputedStyle(c);
+  c.style.height = h + "px"; c.width = w * r; c.height = h * r; g.scale(r, r);
+  for (var i = 0; i < n; i++) {
+    g.fillStyle = css.getPropertyValue((week ? i === cols * 2 + 4 || i === cols * 4 + 9 : i >= n - on) ? "--ink" : "--mist");
+    g.fillRect(i % cols * p, Math.floor(i / cols) * p, p - gap, p - gap);
+  }
+}
+var HM = null; /* what the mounted home page listens with */
+function homeMount(root) {
+  if (HM) { HM.forEach(function (o) { o.disconnect(); }); HM = null; }
+  var el = root.querySelector(".hm"); if (!el) return;
+  var cs = [].slice.call(el.querySelectorAll(".hm-field")), W = 0, all = function () { cs.forEach(hmDraw); };
+  var ro = new ResizeObserver(function () { if (el.clientWidth !== W) { W = el.clientWidth; all(); } }), mo = new MutationObserver(all);
+  var links = [].slice.call(el.querySelectorAll("[data-hm-go]")), io = new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { if (a.dataset.hmGo === x.target.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); }); });
+  }, { rootMargin: "-30% 0px -65% 0px" });
+  ro.observe(el); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  links.forEach(function (a) { io.observe(document.getElementById(a.dataset.hmGo)); });
+  HM = [ro, mo, io];
+}
+document.addEventListener("click", function (ev) {
+  var t = ev.target.closest && ev.target.closest("[data-hm-go],[data-hm-read],[data-hm-say]"); if (!t) return;
+  if (t.dataset.hmGo) { /* the address stays "#/": a plain anchor would leave the page */
+    ev.preventDefault();
+    var to = document.getElementById(t.dataset.hmGo);
+    if (MOTION.lenis) MOTION.lenis.scrollTo(to, { offset: -parseFloat(getComputedStyle(to).scrollMarginTop) });
+    else to.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  } else if (t.dataset.hmRead) {
+    var box = t.closest(".hm-word");
+    box.classList.remove("play"); void box.offsetWidth; box.classList.add("play"); /* plays the arrival again */
+    [].forEach.call(box.querySelectorAll("[data-hm-read]"), function (b) { b.setAttribute("aria-pressed", b === t); });
+    [].forEach.call(box.querySelectorAll(".hm-s"), function (s) { if (s.dataset.s === t.dataset.hmRead) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true"); });
+  } else {
+    var pin = document.getElementById("hm-say");
+    pin.innerHTML = hmPanel(t.dataset.hmSay, pin.dataset.first);
+    [].forEach.call(document.querySelectorAll("[data-hm-say]"), function (b) { b.setAttribute("aria-pressed", b === t); });
+  }
+});

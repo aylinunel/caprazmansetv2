@@ -16,7 +16,7 @@ from .config import REPO, SCORER
 
 SITE = REPO / "site"
 VENDOR = SITE / "vendor"
-V7_ORDER = ["logic", "core", "graph", "viz", "dots", "fog", "press", "motion", "home", "anlati", "anlativ", "olay", "oruntu", "kurum", "parti", "yontem", "ilan", "yenilikler", "aiimza", "lens", "desk"]
+V7_ORDER = ["logic", "core", "graph", "viz", "dots", "press", "motion", "home", "anlati", "anlativ", "olay", "oruntu", "kurum", "parti", "yontem", "ilan", "yenilikler", "aiimza", "lens", "desk"]
 
 
 def split(data_dir: Path, app: str, out: Path) -> None:
