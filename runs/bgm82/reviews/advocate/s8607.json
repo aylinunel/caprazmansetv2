@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Suçlamalar vahim! Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
+     "quote": "[sondakika · 13:07] Suçlamalar vahim! Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül soruşturmasında yetkisizlik kararı: Dosya Ankara'ya gönderildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Sarıgül hakkındaki 'cinsel istismar' dosyası Ankara'ya gönderildi",
+     "quote": "[sol · 13:54] Mustafa Sarıgül soruşturmasında yetkisizlik kararı: Dosya Ankara'ya gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -27,20 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bazı başlıklar usul (yetkisizlik), bazıları suçlamaların ağırlığını öne çıkarıyor; ancak suçlama adlarını vermek ek ayrıntı da sayılabilir.",
-   "alternative_explanation": "Suçlama listesi savcılık açıklamasında yer aldığı için başlığa taşınmış olabilir.",
+   "mechanism": "sondakika 'gönderildi' fiiliyle suçlamaların vahametini öne alıyor; sol aynı 'gönderildi' fiiliyle yetkisizlik kararını, yani usul boyutunu öne çıkarıyor.",
+   "alternative_explanation": "Başsavcılık açıklamasındaki farklı unsurlar seçilmiş olabilir.",
    "missing_context": [
-    "Savcılık açıklamasının tam metni"
+    "Başsavcılık açıklamasının tam metni"
    ]
   },
   {

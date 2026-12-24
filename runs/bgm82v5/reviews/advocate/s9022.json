@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan'dan COP31'de yoğun diplomasi trafiği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Liderlerle art arda görüşmeler gerçekleştirdi: Erdoğan'dan COP31’de yoğun diplomasi trafiği",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da Erdoğan'ın COP31'deki 'yoğun diplomasi trafiği' ni veriyor; 'liderlerle art arda görüşmeler' ayrıntı.",
+   "alternative_explanation": "Başlıkların çoğu ajans metnine dayanıyor.",
+   "missing_context": [
+    "Görüşülen liderlerin listesi"
+   ]
+  }
+ ]
+}

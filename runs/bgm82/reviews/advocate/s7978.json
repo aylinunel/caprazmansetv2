@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu",
+     "quote": "Özgür Özel’den Emir Sarıgül hakkında suç duyurusu ve tazminat davası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Özgür Özel'den Emir Sarıgül'e suç duyurusu ve 1 milyon TL'lik dava",
+     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu ve 1 milyon lira tazminat talebi",
      "kind": "behavioral"
     }
    ],
@@ -28,15 +28,14 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "T24 davanın nedeni olan iddiayı, diğerleri davanın kendisini başlıkta öne çıkarıyor.",
-   "alternative_explanation": "İddia bilgisi arka plan olarak eklenmiş olabilir; başlığın noktası aynı dava.",
+   "mechanism": "sol 'suç duyurusu ve tazminat davası', t24 '600 bin dolar iddiası: ... suç duyurusu ve ... tazminat talebi' diyor; aynı hamle. t24 davaya yol açan iddiayı öne alıyor; bunun ayrı boyut mu arka plan ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "İddianın anılması, davanın nedenini açıklayan arka plan bilgisi olabilir.",
    "missing_context": [
-    "İddianın içeriği"
+    "Sarıgül'ün 600 bin dolar iddiasının bağlamı",
+    "Dilekçenin içeriği"
    ]
   },
   {

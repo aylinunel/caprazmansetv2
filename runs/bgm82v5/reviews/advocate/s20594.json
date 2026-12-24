@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:58] Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 10:01] Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:01] Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Türkiye Gazetesi 'hayatını kaybetti' fiiliyle ölümü veriyor; Sözcü ve Takvim aynı fiili koruyup biyografi ayrıntısı ekliyor; Takvim'in öne çıkardığı söz tırnak içinde aktarılmış. Tüm başlıkların ana iddiası aynı.",
+   "alternative_explanation": "Eklenen bilgiler biyografik arka plandır; vurgu farkı oluşturmaz.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

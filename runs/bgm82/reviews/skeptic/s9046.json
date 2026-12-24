@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 19:40] Silivri Cumhuriyet Başsavcılığı Kozinoğlu raporuna itiraz etti",
+     "quote": "Başsavcılıktan Kaşif Kozinoğlu’nun ölümüne ilişkin Adli Tıp raporuna itiraz",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 19:57] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık Adli Tıp’ın ‘zehirlenmedi’ raporuna itiraz etti",
+     "quote": "Kaşif Kozinoğlu’nun ölümüne ilişkin rapora itiraz! Silivri Başsavcılığı dilekçesini sundu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık Adli Tıp’ın ‘zehirlenmedi’ raporuna itiraz etti",
      "kind": "behavioral"
     }
    ],
@@ -22,7 +27,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -30,15 +36,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı itirazı veriyor; raporun içeriğini anmak ek ayrıntı.",
-   "alternative_explanation": "Ayrıntı farkı; vurgu aynı.",
+   "mechanism": "karar 'itiraz', takvim 'itiraz/sundu', akit 'itiraz etti': aynı ana iddia; akit'in farkı tırnak içindeki rapor ifadesi (kurumun kendi sözü değil), takvim'inki ayrıntı.",
+   "alternative_explanation": "Haberler aynı resmi açıklamaya dayanıyor.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "İtirazın gerekçesi"
    ]
   },
   {

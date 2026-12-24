@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 19:45] Süleymancılar soruşturması... Arif Ahmet Denizolgun'un Adli Tıp raporu çıktı: Ölüm nedeni belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 20:43] Şüphe bulutları dağıldı, Adli Tıp son sözü söyledi: Arif Ahmet Denizolgun'un ölüm sebebi kesinleşti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "cumhuriyet 'rapor çıktı' haberini Süleymancılar soruşturmasına bağlıyor; star aynı raporu 'Şüphe bulutları dağıldı' diyerek şüphelerin giderilmesi boyutuyla veriyor.",
+   "alternative_explanation": "Kurumlar olayın farklı arka planlarını öne almış olabilir.",
+   "missing_context": [
+    "Raporun tam içeriği",
+    "Ek rapor talebinin ayrıntısı"
+   ]
+  }
+ ]
+}

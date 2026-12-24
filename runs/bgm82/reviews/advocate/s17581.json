@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
+     "quote": "[aa · 08:55] Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "A Milli Takım'ın EURO 2028 Elemeleri'ndeki rakipleri belli oldu",
+     "quote": "[posta · 20:52] A Milli Takım'ın EURO 2028 Elemeleri'nde rakipleri belli oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 20:57] Türkiye'nin EURO 2028 Elemeleri'ndeki rakipleri belli oldu! İşte A Milli Takım'ın oynayacağı maçlar",
      "kind": "behavioral"
     }
    ],
@@ -22,7 +27,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -30,13 +36,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Kura sonrası başlıklar aynı sonucu aynı odakla veriyor; önceki başlıklar farklı aşamaya ait.",
-   "alternative_explanation": "Farklar haberin zamanlamasından kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "'Belli oldu' başlıkları (AA, Posta, TGRT) aynı fiili ve aynı iddiayı veriyor; 'belli oluyor' başlıkları kura öncesine ait farklı aşamadır.",
+   "alternative_explanation": "Farklar aşama ve yazım farkıdır.",
+   "missing_context": [
+    "Kura sonuçlarının ayrıntısı"
+   ]
   },
   {
    "card_id": "loaded-language",

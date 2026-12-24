@@ -91,22 +91,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 00:06] SPK Başkanlığına Muhsin Atcı atandı",
+     "quote": "SPK Başkanlığına Muhsin Atcı atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 00:11] SPK Başkanlığına Muhsin Atcı atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sondakika · 21:06] SPK Başkanlığına Vergi Denetim Kurulu Başkanı Muhsin Atcı atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 00:33] Merakla bekleniyordu! SPK Başkanlığına Muhsin Atcı atandı",
+     "quote": "SPK Başkanlığına Vergi Denetim Kurulu Başkanı Muhsin Atcı atandı",
      "kind": "behavioral"
     }
    ],
@@ -123,14 +113,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı atamayı veriyor; önceki görev ya da 'merakla bekleniyordu' gibi ifadeler ek ayrıntı.",
-   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; başlıkların ana noktası atama.",
-   "missing_context": []
+   "mechanism": "haberturk 'atandı', sondakika 'atandı': aynı atama. sondakika yalnızca önceki unvanı ekliyor.",
+   "alternative_explanation": "Unvan eklemesi kimlik ayrıntısıdır.",
+   "missing_context": [
+    "Atamanın gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da silahlı suç örgütüne operasyon: 22 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Silahlı suç örgütüne operasyon: 22 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da '22 gözaltı' ile aynı operasyonu veriyor; aynı ana iddia.",
+   "alternative_explanation": "Sayı farkları (22, 23, 25) farklı operasyonlara veya bilgi güncellemelerine ait olabilir.",
+   "missing_context": [
+    "Emniyet açıklaması"
+   ]
+  }
+ ]
+}

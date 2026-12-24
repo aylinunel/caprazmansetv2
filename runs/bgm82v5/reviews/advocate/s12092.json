@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 08:45] 2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 07:40] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlık da kelimenin açıklandığını ('belli oldu' / 'açıkladı') bildiriyor; mynet 'yapay zeka çağı' bağlamını öne alıyor; bu açıklayıcı ek mi ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Bağlam Cambridge'in kendi duyurusundan alınmış olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

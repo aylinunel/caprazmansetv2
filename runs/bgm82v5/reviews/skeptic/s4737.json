@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye, Feridun Sinirlioğlu'nu BM Genel Sekreterliği için aday gösterdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'aday gösterdi'. evrensel kararı Erdoğan'a, aa ise Türkiye'ye bağlıyor; özne farkının ayrı bir boyut mu yoksa kimlik ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Özne seçimi resmî başvuru mektubunun kimin adına sunulduğuna dayanabilir.",
+   "missing_context": [
+    "Başvuru mektubunu kimin imzaladığı"
+   ]
+  }
+ ]
+}

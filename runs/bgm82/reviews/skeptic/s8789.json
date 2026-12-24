@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ensonhaber · 16:57] Fatih Terim, Devlet Bahçeli'yi ziyaret etti",
+     "quote": "MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 05:28] MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
+     "quote": "Fatih Terim, Devlet Bahçeli'yi ziyaret etti",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ziyareti ziyaret eden ya da kabul eden açısından veriyor; bu cümle yapısı farkı, farklı boyut değil; Kurtulmuş başlıkları ayrı olay.",
-   "alternative_explanation": "Protokol dili farkı; ziyaretin anlamı değişmiyor.",
+   "mechanism": "aa 'kabul etti', ensonhaber 'ziyaret etti': aynı görüşme. Fark yalnızca cümlenin öznesi (ev sahibi ya da ziyaretçi); ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "'Kabul etti' kalıbı protokol dilidir; ajans üslubu farkı olabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Görüşmenin içeriği",
+    "Kurtulmuş ziyaretinin ayrı bir olay olması"
    ]
   },
   {

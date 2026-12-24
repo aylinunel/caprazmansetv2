@@ -50,12 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 01:33] Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
+     "quote": "Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 01:33] Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
+     "quote": "Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -71,15 +71,17 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "A Haber aynı ölümleri önceden verilen uyarıyla birlikte veriyor; bu, sorumluluk boyutu mu yoksa yalnızca arka plan ifadesi mi, başlıktan anlaşılmıyor.",
-   "alternative_explanation": "Uyarı bilgisi meteorolojik arka plan olarak eklenmiş olabilir; gözaltı başlığı sonraki gelişme.",
+   "mechanism": "ahaber 'hayatını kaybetti', sozcu 'hayatını kaybetti': aynı olay. ahaber önceden verilen uyarıyı öne koyuyor; bu ayrı bir boyut mu, arka plan cümlesi mi belirsiz.",
+   "alternative_explanation": "Meteoroloji uyarısı olayın doğal arka planı olabilir.",
    "missing_context": [
-    "Uyarının şantiyeye iletilip iletilmediği",
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Uyarının içeriği ve zamanı",
+    "Şantiyedeki önlemler"
    ]
   },
   {

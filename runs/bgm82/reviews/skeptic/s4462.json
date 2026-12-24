@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Ballon d'Or ödülünü kim kazandı?",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
@@ -17,32 +12,34 @@
     },
     {
      "source": "text",
-     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
+     "quote": "Ballon d'Or 2026 kazananı Harry Kane oldu, Mbappe ikinci",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar tören öncesi ve sonrası farklı aşamalara ait; sonrasındakiler aynı noktayı ek ayrıntıyla veriyor.",
-   "alternative_explanation": "Arama odaklı başlıklar ve ayrıntı farkı.",
-   "missing_context": []
+   "mechanism": "aksam 'sahibi Harry Kane' (kazandı) ve dirilis 'kazananı Harry Kane oldu' aynı ödülü veriyor; aksam 25 yıl sonraki ilk İngiliz kazananı (bağlam), dirilis Mbappe'nin ikinciliğini (kaybeden) öne alıyor.",
+   "alternative_explanation": "Mbappe bilgisi sıralama ayrıntısı, 25 yıl bilgisi tarih ayrıntısı olarak da okunabilir.",
+   "missing_context": [
+    "Tam sıralama",
+    "Tören ayrıntıları"
+   ]
   },
   {
    "card_id": "word-choice",

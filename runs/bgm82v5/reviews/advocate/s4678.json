@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de derbi mağlubiyetinin ardından teknik direktör İsmail Kartal gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "yenisafak 'yollar ayrıldı', takvim 'gönderildi' diyor; aynı ayrılık. yenisafak başlığı halef adayını öne çıkarıyor, takvim derbi yenilgisini neden olarak öne koyuyor.",
+   "alternative_explanation": "Farklı vurgu, yayın saatinde elde olan bilgiye (aday haberi, maç sonrası) bağlı olabilir.",
+   "missing_context": [
+    "Kulübün resmi açıklamasının tam metni",
+    "Haberlerin güncellenme zamanları"
+   ]
+  }
+ ]
+}

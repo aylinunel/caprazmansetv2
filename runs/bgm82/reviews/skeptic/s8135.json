@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 18:42] Mısır'da tren kazası: 7 ölü 112 yaralı",
+     "quote": "Mısır'da tren kazası: 7 ölü, 112 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 17:46] Mısır'da tren kazası: 4 ölü, 88 yaralı",
+     "quote": "Mısır'da tren kazası: 64 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mısır'da iki tren çarpıştı! Çok sayıda ölü ve yaralı var",
      "kind": "behavioral"
     }
    ],
@@ -30,15 +35,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar kazayı ve bilançoyu veriyor; rakam farkları farklı saatlerdeki bilançolar.",
-   "alternative_explanation": "Bilanço zamanla güncellendi.",
+   "mechanism": "trthaber 'tren kazası', mynet 'tren kazası', akit 'çarpıştı': aynı olay; farklar gelişen haberdeki sayılar ve kaza biçimi ayrıntısı.",
+   "alternative_explanation": "Sayı farkları farklı saatlerde alınan bilgiden kaynaklanıyor.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Kesin kayıp sayısı"
    ]
   },
   {

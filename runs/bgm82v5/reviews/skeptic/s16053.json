@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 09:32] Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 09:33] Kırklareli'de fabrikada patlama! Yaralılar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'patlama: 7 işçi yaralandı', sozcu 'patlama! Yaralılar var' diyor; fark yalnızca sayı ayrıntısı.",
+   "alternative_explanation": "Tüm başlıklar aynı patlama ve yaralı iddiasını taşıyor; sayı bilgisinin o anda netleşmemiş olması fark yaratıyor.",
+   "missing_context": [
+    "Patlamanın nedeni"
+   ]
+  }
+ ]
+}

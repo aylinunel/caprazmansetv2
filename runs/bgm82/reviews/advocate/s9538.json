@@ -122,12 +122,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
+     "quote": "İstanbul'da bazı vapur seferleri lodos nedeniyle iptal edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da fırtına nedeniyle yeşil alanlar kapatıldı, vapur seferleri iptal edildi",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
      "kind": "behavioral"
     }
    ],
@@ -136,7 +136,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     },
     {
@@ -148,9 +149,11 @@
      ]
     }
    ],
-   "mechanism": "Başlık farkları farklı günlerdeki iptallerden ve ek olgulardan kaynaklanıyor.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
-   "missing_context": []
+   "mechanism": "evrensel 'bazı vapur seferleri lodos nedeniyle iptal edildi', trthaber 'lodos etkili: Bazı vapur seferleri iptal edildi' diyor; aynı ana iddia. Metro, park ve ertesi gün başlıkları ayrı olgular ya da aşamalar.",
+   "alternative_explanation": "Hava durumuna bağlı hizmet haberi.",
+   "missing_context": [
+    "İptal edilen seferlerin listesi"
+   ]
   },
   {
    "card_id": "word-choice",

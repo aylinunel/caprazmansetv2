@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emine Erdoğan, COP31 Liderler Zirvesi'ne katılan liderler ve eşleriyle yakından ilgilendi",
+     "quote": "[star · 15:53] Antalya'da iklim zirvesi! Emine Erdoğan'dan COP31 paylaşımı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "COP31 Liderler Zirvesi’nde akredite basına sınırlı erişim",
+     "quote": "[sabah · 15:57] Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
      "kind": "behavioral"
     }
    ],
@@ -32,15 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar zirvenin farklı yönlerine (ağırlama, paylaşım, basın erişimi) odaklanıyor; ancak bunlar aynı olgunun boyutları değil, ayrı olgular gibi görünüyor.",
-   "alternative_explanation": "Kurumlar zirvenin farklı anlarını ve farklı gelişmelerini haberleştirmiş olabilir.",
+   "mechanism": "star ve sabah aynı 'paylaşım' haberini veriyor; sabah'ın eki 'Küresel iş birliği vurgusu' paylaşımın içeriğidir, yani konuşmacıya ait ayrıntı. Diğer başlıklar farklı olayları (trafik, karşılama, zirve açılışı) veriyor.",
+   "alternative_explanation": "Başlıklar zirvenin farklı anlarını haberleştiriyor.",
    "missing_context": [
-    "Paylaşım ile karşılamanın aynı an olup olmadığı",
-    "Basın erişimi haberinin içeriği"
+    "Paylaşımın tam metni"
    ]
   },
   {

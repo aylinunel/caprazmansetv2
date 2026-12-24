@@ -135,24 +135,24 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 6 şüpheli adliyeye sevk edildi!",
+     "quote": "Fon soruşturmasında yeni gelişme: Eski SPK Başkan Vekili Enver Usca dahil 4 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski SPK Başkan Vekili Enver Usca tutuklandı",
+     "quote": "Fon soruşturmasında 4 tutuklama! Aralarında Enver Usca da bulunuyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında eski SPK yöneticileri tutuklandı",
+     "quote": "Fon soruşturmasında eski SPK yöneticisi dahil 6 şüpheli adliyeye sevk edildi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -162,14 +162,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Sevk ve tutuklama farklı aşamalar; tutuklama başlıkları aynı noktayı taşıyor.",
-   "alternative_explanation": "Hikâyenin aşamalı ilerlemesi.",
-   "missing_context": []
+   "mechanism": "hurriyet 'tutuklandı' ve ahaber 'tutuklama' aynı kararı veriyor; fark isim ve sayı ayrıntısı. sondakika 'sevk edildi' önceki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; sevk ve tutuklama farklı aşamalar.",
+   "missing_context": [
+    "Diğer tutuklananların kimliği"
+   ]
   },
   {
    "card_id": "thematic-framing",

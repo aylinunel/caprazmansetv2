@@ -5,3 +5,5 @@ Principle: every push gets a senior-engineer review + Karpathy check first (user
 | [edit-batch-2026-11-07](edit-batch-2026-11-07.md) | Anlatı tab, Partiler page, PCA axes, sober yöntem | Done |
 | [ux-fixes-2](ux-fixes-2.md) | Not-found page, outbound marks, sizes, outlet stepping, quick search, one component set | In review |
 | [staged-loading](staged-loading.md) | Data in stages: first screen, event list, weeks, everything | Release 1 built, not merged |
+| [anlati-duz-cizgi](anlati-duz-cizgi.md) | Anlatı example and key findings as lines through four stages | Merged (PR 67) |
+| [home-kelimeden-oruntuye](home-kelimeden-oruntuye.md) | Home page in four steps from one word to the archive | Built, no PR yet |

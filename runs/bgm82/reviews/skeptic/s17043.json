@@ -62,21 +62,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Cafer Mahiroğlu soruşturmasında yeni gelişme: Gözde Şeker ve Ebru Baki ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -86,25 +81,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ifade çağrısını farklı soruşturma adları ve arka plan nitelemeleriyle (\"kayyım atanan\", \"fonlama operasyonu\") veriyor.",
-   "alternative_explanation": "Farklı adlar soruşturmanın resmi ya da yaygın adlarını veya arka plan bilgisini yansıtıyor olabilir; başlıkların asıl noktası aynı: iki spikerin ifadeye çağrılması.",
+   "mechanism": "tgrt 'ifadeye çağrıldı' der ve olayı Cafer Mahiroğlu soruşturmasına bağlar; anka da 'ifadeye çağrıldı' der ama başa kanala kayyım atandığını koyar. Aynı adım, farklı bağlam öne çıkıyor.",
+   "alternative_explanation": "Soruşturmanın resmi adı ve kayyım bilgisi ikisi de olgusaldır; seçim başlık uzunluğuna veya kaynak metne bağlı olabilir.",
    "missing_context": [
-    "Soruşturmanın resmi adı",
-    "Haber gövdelerinde kayyım ve fonlama iddiasının nasıl anlatıldığı"
+    "Savcılık açıklamasının soruşturmayı nasıl adlandırdığı",
+    "Haberlerin tam metinleri"
    ]
   },
   {

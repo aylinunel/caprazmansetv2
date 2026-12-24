@@ -7,29 +7,20 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "quote": "[t24 · 17:19] Beşiktaş'ın UEFA Avrupa Ligi'nde rakibi İsrail ekibi Hapoel Beer-Sheva",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[tgrt · 10:13] Arda Güler gündem oldu: Beşiktaş-Hapoel Beer-Sheva maçı sonrası olay hareket!",
+     "quote": "[10haber · 13:24] Beşiktaş Hapoel Beer-Sheva’yı ağırlayacak, ama Batum’da",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
@@ -37,11 +28,11 @@
      "evidence_indices": []
     }
    ],
-   "mechanism": "Maç sonrası bir başlık skoru, bir diğeri Filistin desteğini, bir diğeri Arda Güler'in hareketini öne çıkarıyor.",
-   "alternative_explanation": "Bunlar maç sonrası ayrı gelişmeler veya ek ayrıntılar olabilir.",
+   "mechanism": "t24 'rakibi İsrail ekibi', 10haber 'ağırlayacak, ama Batum’da' der; ana fiiller ve aşamalar tam örtüşmediği için aynı olgu olup olmadığı belirsiz.",
+   "alternative_explanation": "Maçın yeri ve rakibin kimliği okur için olgusal bilgidir.",
    "missing_context": [
-    "Maç sonrası olayların sırası",
-    "Haberlerin tam metni"
+    "Başlıkların aynı haber anına ait olup olmadığı",
+    "Ledelerin tamamı"
    ]
   },
   {

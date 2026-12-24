@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 00:23] MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 00:48] Şırnak'ta silah kazasında yaralanan astsubay şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da 'şehit oldu' diyor; farklar isim, rütbe ve yer ayrıntısı.",
+   "alternative_explanation": "Başlıklar MSB açıklamasından türetilmiş.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

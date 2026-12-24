@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SPK Başkanlığına Muhsin Atcı atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SPK Başkanlığına Vergi Denetim Kurulu Başkanı Muhsin Atcı atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan SPK Başkanlığına Muhsin Atcı'yı atadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "haberturk 'atandı', sondakika 'atandı', evrensel 'atadı': aynı atama; önceki unvan ve atayanın adı kimliği tanıtan ayrıntı.",
+   "alternative_explanation": "Unvan eklemek rutin haber dilidir.",
+   "missing_context": [
+    "Atamanın gerekçesi"
+   ]
+  }
+ ]
+}

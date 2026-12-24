@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ahaber 'hayatını kaybetti', sozcu 'hayatını kaybetti': aynı olay. ahaber önceden verilen uyarıyı öne koyuyor; bu ayrı bir boyut mu, arka plan cümlesi mi belirsiz.",
+   "alternative_explanation": "Meteoroloji uyarısı olayın doğal arka planı olabilir.",
+   "missing_context": [
+    "Uyarının içeriği ve zamanı",
+    "Şantiyedeki önlemler"
+   ]
+  }
+ ]
+}

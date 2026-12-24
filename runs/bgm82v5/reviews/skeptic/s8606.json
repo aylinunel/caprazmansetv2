@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası: 5 teğmene 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "evrensel ve yenisafak 'hapis istemi' ifadesini kullanıyor; yenisafak 'mesnetsiz iddialarına iftira davası' ifadesini ekliyor.",
+   "alternative_explanation": "yenisafak'ın eki iddianamedeki suç adını aktarıyor olabilir; bu ayrıntı mı ayrı boyut mu belirsiz.",
+   "missing_context": [
+    "İddianamenin tam metni",
+    "'mesnetsiz' nitelemesinin kaynağı"
+   ]
+  }
+ ]
+}

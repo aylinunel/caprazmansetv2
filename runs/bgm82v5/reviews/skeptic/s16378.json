@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini seçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "turkiyegz 'açıkladı', aksam 'seçti' der; turkiyegz kelimenin anlamını değerlendiren bir açıklama ekler. Bu açıklayıcı ek mi yoksa ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Kelimenin anlamı zaten yapay zekâ propagandasıdır; ek bir açıklayıcı olabilir.",
+   "missing_context": [
+    "Oxford duyurusunun metni"
+   ]
+  }
+ ]
+}

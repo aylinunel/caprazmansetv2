@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih Terim'den Devlet Bahçeli'ye sürpriz ziyaret",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'kabul etti', sondakika 'ziyaret': aynı görüşme. aa Bahçeli'yi özne yaparak ev sahibini, sondakika Terim'i özne yaparak ziyaretçiyi ve sürprizi öne alıyor.",
+   "alternative_explanation": "Özne farkı ajans kalıbından kaynaklanabilir.",
+   "missing_context": [
+    "Görüşmenin içeriği"
+   ]
+  }
+ ]
+}

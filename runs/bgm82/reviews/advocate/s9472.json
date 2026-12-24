@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 14:22] Manifest’in kurucusu Tolga Akış'a tahliye",
+     "quote": "Manifest'in kurucusu Tolga Akış tahliye edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 14:34] Manifest’in kurucusu Tolga Akış tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[agos · 14:25] Manifest menajeri Tolga Akış ilk duruşmada tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 15:26] Manifest grubunun yapımcısı Tolga Akış'a tahliye: Yurt dışına çıkışı yasak... \"+18\" savunması",
+     "quote": "Manifest’in menajeri Tolga Akış tahliye oldu",
      "kind": "behavioral"
     }
    ],
@@ -39,14 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı tahliyeyi veriyor; ilk duruşma ya da yurt dışı yasağı ek ayrıntı; savunma ifadeleri Akış'a ait alıntılar.",
-   "alternative_explanation": "Farklar ayrıntı düzeyinden ve 'kurucu'/'menajer' unvan seçiminden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "ensonhaber 'tahliye edildi', sabah 'tahliye oldu': aynı tahliye. Farklar kurucu/menajer unvanı gibi ayrıntılar.",
+   "alternative_explanation": "Unvan farkı kimlik ayrıntısıdır.",
+   "missing_context": [
+    "Davanın konusu"
+   ]
   },
   {
    "card_id": "word-choice",

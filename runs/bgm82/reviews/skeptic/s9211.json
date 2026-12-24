@@ -3,18 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[haberturk · 10:45] TCMB enflasyon tahminlerini yükseltti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 11:13] TCMB enflasyon tahminlerini 18. kez yükseltti",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[dwturkce · 13:45] İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
@@ -32,26 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı revizyonu veriyor; bazıları sayı, neden ya da maaş etkisi ekliyor.",
-   "alternative_explanation": "Bu eklemeler başlığın asıl noktası 'tahmin yükseltildi' iken eklenen arka plan ve açıklayıcı olabilir.",
+   "mechanism": "dwturkce 'yükseltti', karar 'yükseltti'. Aynı tahmin artışı; dwturkce nedeni (İran savaşı) öne alıyor, karar emekli ve memur zammına etkisini öne alıyor.",
+   "alternative_explanation": "Kurumlar farklı okur ilgisine (ekonomi analizi, maaş hesabı) hizmet ediyor olabilir.",
    "missing_context": [
-    "Karahan'ın sunumunun tam metni",
-    "karar haberinin ayrı bir hizmet haberi olup olmadığı"
+    "Enflasyon Raporu'nda belirtilen gerekçeler"
    ]
   },
   {

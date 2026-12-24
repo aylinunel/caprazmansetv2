@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe-Liverpool maçının hakemi belli oldu",
+     "quote": "Fenerbahçe - Liverpool maçının hakemi belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Fenerbahçe-Liverpool maçına Fransız hakem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fenerbahçe Liverpool maçının hazırlıklarına başladı",
      "kind": "behavioral"
     }
    ],
@@ -33,15 +28,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Hakem haberleri aynı noktayı veriyor; hazırlık haberleri ayrı bir olgu.",
-   "alternative_explanation": "Farklılık hakemin uyruğu gibi ek ayrıntı ve ayrı haberlerin kümelenmesinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "cumhuriyet 'hakemi belli oldu', star 'Fransız hakem' diyor; fark hakemin uyruğu ayrıntısı.",
+   "alternative_explanation": "Hazırlık başlıkları farklı bir gelişmeyi anlatıyor.",
+   "missing_context": [
+    "UEFA atama duyurusu"
+   ]
   },
   {
    "card_id": "word-choice",

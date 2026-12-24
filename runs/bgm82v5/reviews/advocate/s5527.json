@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yasa dışı bahse geçit yok! Batman'da 3.9 milyar TL'lik vurgun deşifre edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'deşifre edildi', cumhuriyet 'operasyon: 32 gözaltı' diyor. star vurgun tutarını, cumhuriyet gözaltı sayısını öne çıkarıyor; ama iki başlığın aynı eylemi bildirdiği başlıktan kesin anlaşılmıyor.",
+   "alternative_explanation": "Tutar, operasyonun bir ayrıntısı olarak öne alınmış olabilir.",
+   "missing_context": [
+    "Operasyonun resmi açıklaması",
+    "star haberinin özeti"
+   ]
+  }
+ ]
+}

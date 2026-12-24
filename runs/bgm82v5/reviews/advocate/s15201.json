@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 14:37] Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı mahkeme kararı: bianet 'beraat' ve 'hapis cezası' ile fotoğraf paylaşımı bağlamını öne alıyor, sabah yalnızca 'tahliye edildi' diyor.",
+   "alternative_explanation": "Kararın birden çok unsuru olduğundan kurumlar farklı unsurları seçmiş olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

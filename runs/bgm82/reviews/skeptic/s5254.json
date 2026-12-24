@@ -51,12 +51,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Kimi Antonelli, Formula 1 tarihinin en genç şampiyonu oldu",
+     "quote": "Kimi Antonelli 2026 Formula 1 dünya şampiyonu oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kimi Antonelli şampiyon! 20 yaşında tarih yazdı",
+     "quote": "Kimi Antonelli Formula 1 tarihinin en genç dünya şampiyonu oldu!",
      "kind": "behavioral"
     }
    ],
@@ -78,9 +78,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı rekoru aynı boyutla veriyor; yaş bilgisi ayrıntı.",
-   "alternative_explanation": "Ayrıntı düzeyi farkı.",
-   "missing_context": []
+   "mechanism": "aa 'oldu' ve dirilis 'oldu' aynı şampiyonluğu veriyor; dirilis yalnızca 'en genç' rekorunu ekliyor.",
+   "alternative_explanation": "Rekor bilgisi ayrıntı; başlıklar aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Sezon sonu puan durumu"
+   ]
   },
   {
    "card_id": "loaded-language",

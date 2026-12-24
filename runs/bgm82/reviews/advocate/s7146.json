@@ -3,28 +3,23 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti! İşte güncel fiyatı",
+     "quote": "Sevk yazısı ortaya çıktı: Fon tasfiyesinden 1 gün önce dikkat çeken satış",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fatma Betül Sayan Kaya tutuklandı! Sevk yazısı ortaya çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Eski Bakan Kaya'nın tutuklanmasının ardından Akın Gürlek'ten dikkat çeken paylaşım",
+     "quote": "Fatma Betül Sayan Kaya hakkında suç duyurusunu SPK yapmış: Tutuklama sevk yazısında ortaya çıktı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -32,17 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı adliye sürecinde bazı başlıklar gözlüğün fiyatını, bazıları sevk yazısını, bazıları bakanın paylaşımını konu ediyor.",
-   "alternative_explanation": "Bu başlıklar aynı olgunun farklı boyutları değil, birbirinden ayrı olgular (gözlük, sevk yazısı, paylaşım) olabilir.",
+   "mechanism": "A Haber ve Karar 'ortaya çıktı' fiiliyle aynı sevk yazısının ortaya çıkışını verir. A Haber yazıdaki tasfiyeden bir gün önceki satışı, Karar suç duyurusunu SPK'nın yaptığını öne çıkarır; yazının farklı bulgularını öne alırlar.",
+   "alternative_explanation": "Kurumlar uzun bir belgeden farklı paragrafları alıntılamış olabilir.",
    "missing_context": [
-    "Başlıkların aynı gelişmeye mi ayrı olgulara mı dayandığı"
+    "Sevk yazısının tamamı yok."
    ]
   },
   {

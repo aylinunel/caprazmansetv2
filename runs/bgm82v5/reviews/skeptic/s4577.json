@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediyesi'nde imar vurgunu: 27 kişi gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "diken 'gözaltında' ve aksam 'gözaltında' aynı operasyonu veriyor; diken başkanın YENİ Parti bağını, aksam olayı 'imar vurgunu' olarak öne alıyor ve başkanı anmıyor.",
+   "alternative_explanation": "'İmar vurgunu' suçlama sözcüğü ayrıntısı, parti adı kimlik ayrıntısı olarak da okunabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi suçlama adı",
+    "Savcılık açıklaması"
+   ]
+  }
+ ]
+}

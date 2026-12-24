@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
+     "quote": "[takvim · 13:03] Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Galatasaray'da Metin Öztürk istifa etti",
+     "quote": "[turkiyegz · 13:09] Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
      "kind": "behavioral"
     }
    ],
@@ -70,20 +65,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık istifanın nedenini (toplantı olayları), bir diğeri kulüp yönetimindeki krizi öne çıkarıyor; neden vurgularının çoğu Öztürk'e atfedilen sözlere dayanıyor.",
-   "alternative_explanation": "Neden bilgisi Öztürk'ün kendi açıklamasından geliyor; kurumun tekniği olmayabilir.",
+   "mechanism": "takvim 'istifa etti' fiiliyle toplantıdaki olayları neden olarak öne alıyor; turkiyegz 'istifa kararı' ile yönetimdeki krizi öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı olayın neden ve sonuç yüzlerini veriyor olabilir.",
    "missing_context": [
-    "Öztürk'ün istifa açıklamasının tamamı"
+    "Toplantıda ne olduğu"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. dwturkce yalnızca tutuklu sayısını (118) ekliyor; ana iddia aynı.",
+   "alternative_explanation": "Sayı eklemesi bağlam ayrıntısıdır.",
+   "missing_context": [
+    "Diğer tutuklamalarla ilişki"
+   ]
+  }
+ ]
+}

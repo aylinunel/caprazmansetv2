@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile Antalya'da görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan COP31 zirvesinde BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ANKA ve Haber7 'görüştü' ile aynı görüşmeyi verir; fark yer ve zirve ayrıntısında. Diğer başlıklar ayrı olaylardır.",
+   "alternative_explanation": "Yer bilgisi ayrıntıdır.",
+   "missing_context": [
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
+   ]
+  }
+ ]
+}

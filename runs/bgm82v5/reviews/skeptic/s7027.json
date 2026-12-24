@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 10:05] Son dakika... KYK burs ve öğrenim kredisi başvuru sonuçları açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:06] 2026-2027 KYK burs sonuçları açıklandı! Burs ve kredi kazanan öğrenciler için taahhütname süreci başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'açıklandı', takvim 'açıklandı'. takvim taahhütname sürecini ek ayrıntı olarak veriyor; aynı ana iddia.",
+   "alternative_explanation": "Hizmet haberi; ekler okura yol gösterme amaçlı.",
+   "missing_context": []
+  }
+ ]
+}

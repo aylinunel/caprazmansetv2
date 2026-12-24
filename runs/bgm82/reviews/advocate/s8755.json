@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
+     "quote": "[dwturkce · 10:46] ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "ABD Temsilciler Meclisi, Savunma Bakanı Hegseth'e yönelik azil girişimini engelledi",
+     "quote": "[ahaber · 07:36] ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı oylamayı bir başlık Hegseth'in kurtuluşu, bir başlık engelleyen partinin eylemi, diğerleri kurumun kararı olarak öne çıkarıyor.",
-   "alternative_explanation": "Başlık öznesi seçimi alan darlığı veya ajans metninden kaynaklanabilir.",
+   "mechanism": "dwturkce 'engelledi' fiiliyle girişimi Cumhuriyetçilerin engellediğini, yani parti boyutunu öne alıyor; ahaber 'kurtuldu' fiiliyle Hegseth'in kazancını öne çıkarıyor.",
+   "alternative_explanation": "Aynı oylama sonucunun doğal iki yüzü olabilir.",
    "missing_context": [
-    "Oylamanın parti dağılımı",
-    "Komisyona sevkin anlamı"
+    "Oylamanın parti dağılımı"
    ]
   },
   {

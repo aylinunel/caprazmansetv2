@@ -74,16 +74,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de İsmail Kartal istifa etti",
+     "quote": "Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "teknik direktör İsmail Kartal gönderildi",
+     "quote": "Fenerbahçe'de derbi mağlubiyetinin ardından teknik direktör İsmail Kartal gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -98,15 +98,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı ayrılığı bir başlık Kartal'ın istifası, diğeri kulübün onu göndermesi olarak sunuyor; ancak bu fark boyuttan çok olgunun nitelenmesi olabilir.",
-   "alternative_explanation": "Başlıklar farklı bilgi kaynaklarına ya da ayrılığın nasıl gerçekleştiğine dair farklı aktarımlara dayanıyor olabilir.",
+   "mechanism": "yenisafak 'yollar ayrıldı', takvim 'gönderildi' diyor; aynı ayrılık. yenisafak başlığı halef adayını öne çıkarıyor, takvim derbi yenilgisini neden olarak öne koyuyor.",
+   "alternative_explanation": "Farklı vurgu, yayın saatinde elde olan bilgiye (aday haberi, maç sonrası) bağlı olabilir.",
    "missing_context": [
     "Kulübün resmi açıklamasının tam metni",
-    "Haberlerin gövde metinleri"
+    "Haberlerin güncellenme zamanları"
    ]
   },
   {

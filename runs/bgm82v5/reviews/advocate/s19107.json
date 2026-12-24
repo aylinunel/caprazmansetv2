@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milliyet · 09:50] İhanet itirafının simgesiydi! Prenses Diana'nın 'intikam elbisesi' açık artırmada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 07:38] Prenses Diana'nın \"intikam elbisesi\" açık artırmayla satılacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlık da elbisenin açık artırmaya çıktığını ('açık artırmada' / 'satılacak') bildiriyor; milliyet 'İhanet itirafının simgesiydi' bağlamını öne alıyor; bu arka plan cümlesi de sayılabilir.",
+   "alternative_explanation": "Elbisenin tarihçesi haberin standart arka planıdır.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

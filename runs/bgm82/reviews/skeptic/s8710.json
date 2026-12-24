@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "A Milli Takım, Belçika maçı için İzmir'de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "A Milli Futbol Takımı, Belçika maçı için İzmir'de",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "A Milli Futbol Takımı, Belçika maçı hazırlıklarını tamamladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "A Milli Futbol Takımı, UEFA Uluslar A Ligi’nde Belçika’ya 2-1 yenildi",
      "kind": "behavioral"
     }
    ],
@@ -26,21 +21,21 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar hazırlık, şehre varış ve maç sonucu gibi farklı aşamaları veriyor.",
-   "alternative_explanation": "Farklılık olayın farklı anlarına ait haberlerden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "t24 ve star 'Belçika maçı için İzmir'de' diyor; başlıklar aynı.",
+   "alternative_explanation": "Diğer başlıklar hazırlık, antrenman ve maç sonucu gibi farklı aşamalar.",
+   "missing_context": [
+    "Takımın günlük programı"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -126,16 +126,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "quote": "[aa · 10:21] Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:23] Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
      "kind": "behavioral"
     }
    ],
@@ -145,23 +150,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı seçim haberinde sol başlığı İnce'nin mahkemeye giriş yolunu, AA başlığı ise seçim sonucunu haberin konusu yapıyor.",
-   "alternative_explanation": "sol haberi bir 'kimdir' profil yazısı olabilir; geçmiş bilgisi ekleme amacı taşıyabilir.",
+   "mechanism": "Sol 'başına geçti' fiiliyle İnce'nin Sayıştay kontenjanıyla geldiğini öne koyuyor; AA 'seçildi' fiiliyle yalnızca seçimi veriyor; Takvim 'Seçim ilk turda bitti' diyor. Sol'un eklediği bir arka plan bilgisi mi yoksa ayrı bir boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Sayıştay kontenjanı bilgisi biyografik arka plan/açıklayıcı olarak eklenmiş olabilir.",
    "missing_context": [
-    "İnce'nin atanma sürecine dair resmi bilgiler",
-    "sol haberinin türü (profil mi haber mi)"
+    "Sol haberinin tam metni",
+    "Diğer kurumların biyografi haberleri"
    ]
   },
   {

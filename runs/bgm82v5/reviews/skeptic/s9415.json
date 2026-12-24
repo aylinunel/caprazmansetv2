@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 21:32] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 05:30] Rusya'nın ABD Büyükelçisi Darçiyev hayatını kaybetti! Rusya'dan ölüm nedenine ilişkin açıklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sozcu 'hayatını kaybetti', ahaber 'hayatını kaybetti'. sozcu ölüm nedeninin açıklanmadığını, ahaber Rusya'nın açıklamasını ekliyor; bu fark ayrı boyut değil, farklı zamanlardaki bilgi olabilir.",
+   "alternative_explanation": "Moskova açıklaması sonradan geldiği için başlıklar farklı anları yansıtıyor.",
+   "missing_context": [
+    "Moskova açıklamasının saati"
+   ]
+  }
+ ]
+}

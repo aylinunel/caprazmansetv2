@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Emir Sarıgül “ev hapsi” şartıyla tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İtirafçı olan Emir Sarıgül ev hapsi şartıyla serbest bırakıldı",
+     "quote": "Emir Sarıgül ev hapsi kararıyla tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar tahliyenin etkin pişmanlık/itirafçılık yönünü, bazıları ev hapsi koşulunu öne çıkarıyor.",
-   "alternative_explanation": "Etkin pişmanlık, aynı tahliyenin gerekçesine ilişkin ek bir ayrıntı olabilir; başlığın asıl konusu her yerde tahliye.",
+   "mechanism": "İki başlığın ana fiili 'tahliye edildi'. sondakika tahliyenin dayanağı olan etkin pişmanlığı, yenisafak ise tahliyenin koşulu olan ev hapsini öne alıyor.",
+   "alternative_explanation": "Etkin pişmanlık ve ev hapsi aynı kararın iki bileşeni; başlık kısalığı nedeniyle biri seçilmiş olabilir.",
    "missing_context": [
-    "Mahkeme kararındaki tahliye gerekçesi",
-    "Etkin pişmanlık bilgisinin kaynağı"
+    "Mahkeme kararının tam metni"
    ]
   },
   {

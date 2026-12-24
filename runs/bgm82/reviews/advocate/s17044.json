@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -14,11 +14,6 @@
      "source": "text",
      "quote": "[ahaber · 15:04] Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[hurriyet · 13:55] Bulgaristan'da 3.9 büyüklüğünde deprem",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Çorum depremi başlıkları aynı noktayı veriyor; farklar hissedilen iller gibi ek ayrıntılar. Bulgaristan ve Hatay ayrı depremler.",
-   "alternative_explanation": "Ek ayrıntılar başlığın noktasını değiştirmiyor; farklı depremler farklı olgular.",
+   "mechanism": "ensonhaber ve ahaber 'deprem' bildirir; ahaber hissedilen illeri ve 'eğitime 1 gün ara' sonucunu ekler; bunun ayrı boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Eğitim arası resmi bir duyuru olarak eklenmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Ledelerin tamamı",
+    "Eğitim kararının duyuru saati"
    ]
   },
   {

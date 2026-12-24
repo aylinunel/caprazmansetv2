@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 4 isim daha gözaltına alındı",
+     "quote": "Fon soruşturmasında 4 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "BDDK Başkan Yardımcısı dahil 4 kişi sermaye piyasası soruşturmasında gözaltına alındı",
+     "quote": "Sermaye piyasası soruşturmasında BDDK Başkan Yardımcısı dahil 4 kişi gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -29,14 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı gözaltıyı veriyor; birinin unvanı öne alması ayrıntı ekleme. Tutuklama başlıkları ise farklı bir olguya ait.",
-   "alternative_explanation": "Farklılıklar aynı soruşturmanın farklı adımlarının haberleştirilmesinden kaynaklanıyor.",
+   "mechanism": "İki başlık da 'gözaltına alındı' diyor; sondakika yalnızca BDDK Başkan Yardımcısı unvanını ekliyor, bu ayrıntı.",
+   "alternative_explanation": "Unvan, kimin gözaltına alındığını belirtmek için eklenmiş olabilir.",
    "missing_context": [
-    "Gözaltı ve tutuklama adımlarının tarihleri"
+    "Savcılık açıklaması",
+    "Tutuklama ve gözaltı aşamalarının sırası"
    ]
   },
   {

@@ -277,32 +277,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 22:33] İsrail'de hükümet kurma yetkisi Eisenkot'a verildi",
+     "quote": "Soykırımcı Netanyahu için yolun sonu! İsrail'de hükümeti kurma görevi Eisenkot'a verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[hurriyet · 22:49] İsrail'de yeni hükümeti kurma görevi Eisenkot’a verildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sondakika · 19:40] Netanyahu’ya soğuk duş! İsrail'de hükümet kurma yetkisi Eisenkot'a verildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aksam · 00:12] Netanyahu'ya kötü haber! İsrail'de hükümet kurma görevi Eisenkot'a verildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 09:55] Netanyahu'ya ağır darbe! Hükümet kurma görevi Eisenkot'a",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 22:34] İsrail Cumhurbaşkanı Herzog, hükümeti kurma görevini Gadi Eisenkot'a verdi",
+     "quote": "İsrail Cumhurbaşkanı Herzog hükümeti kurma görevini Eisenkot'a verdi",
      "kind": "behavioral"
     }
    ],
@@ -319,18 +299,16 @@
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      2,
-      3,
-      4,
-      5
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevlendirme bazı başlıklarda Netanyahu'nun kaybı (soğuk duş, kötü haber, ağır darbe) olarak, bazılarında ise Herzog'un usule ilişkin kararı olarak sunuluyor: kaybeden ile işlem boyutu.",
-   "alternative_explanation": "Netanyahu'nun konumu haberin doğal arka planı; kaybeden vurgusu okur ilgisine yönelik başlık alışkanlığı olabilir.",
+   "mechanism": "ahaber 'verildi', tgrt 'verdi': aynı görevlendirme. ahaber başlığı Netanyahu'nun kaybını ('yolun sonu') öne çıkarıyor, tgrt Herzog'un kararını aktarıyor.",
+   "alternative_explanation": "Netanyahu vurgusu olayın siyasi sonucunu okura açıklama amacı taşıyabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Netanyahu cephesinin açıklamaları"
+    "Haberlerin tam metni",
+    "Hükümet kurma sürecinin aşamaları"
    ]
   }
  ]

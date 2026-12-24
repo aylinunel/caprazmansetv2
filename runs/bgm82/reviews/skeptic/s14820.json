@@ -77,7 +77,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -86,12 +86,7 @@
     },
     {
      "source": "text",
-     "quote": "[sol · 10:20] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
      "kind": "behavioral"
     }
    ],
@@ -101,26 +96,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık fezlekenin Meclis'e ulaşmasını yalın veriyor; bir başlık vekilin iddia edilen davranışlarını ahlaki bir yargıyla öne koyuyor.",
-   "alternative_explanation": "Bu ek ayrı bir boyuttan çok yüklü bir arka plan cümlesi olabilir; asıl nokta yine fezlekenin Meclis'te olması. Suçlama sayısı eklenmiş bir ayrıntı.",
+   "mechanism": "akit ve sol ikisi de dosyanın Meclis'te olduğunu ('Meclis'te') bildirir; akit başa kendi sözleriyle Sarıgül'e yönelik skandal nitelemesini koyar, olguyu ikinci sıraya iter.",
+   "alternative_explanation": "akit'in nitelemesi daha önceki haberlere gönderme olabilir; yine de başlığın kendi sözüdür.",
    "missing_context": [
-    "Fezlekedeki suçlamaların içeriği",
-    "Sarıgül'ün yanıtı",
-    "İlgili haberin gövdesi"
+    "Fezlekedeki suçlamaların içeriği"
    ]
   },
   {

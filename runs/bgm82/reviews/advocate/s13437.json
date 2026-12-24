@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 11:27] Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberler · 11:05] Antalya'da Kepez Belediyesi'ne operasyon! Emekli emniyet mensupları dahil 20 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 08:05] Antalya'da Kepez Belediyesi'ne operasyon! Emekli emniyet mensupları dahil 20 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -27,21 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar gözaltılar arasında farklı kişileri (eski belediye başkanı, emekli emniyet mensupları) ya da belediyenin partisini öne çıkarıyor.",
-   "alternative_explanation": "Bunlar aynı haberin ek ayrıntıları olabilir; başlığın asıl noktası operasyon ve 20 gözaltı.",
+   "mechanism": "turkiyegz 'CHP'li ... operasyonu: 20 gözaltı' ile partiyi, sondakika 'operasyon! Emekli emniyet mensupları dahil 20 gözaltı' ile gözaltındakileri öne çıkarır; biri diğerinin noktasını vermez.",
+   "alternative_explanation": "Parti bilgisi kimliği belirten bir ayrıntı olarak da okunabilir.",
    "missing_context": [
-    "Gözaltı listesinin tamamı",
-    "Haberlerin tam metni"
+    "Belediyenin parti bağlantısının diğer kurumlarda geçip geçmediği"
    ]
   },
   {

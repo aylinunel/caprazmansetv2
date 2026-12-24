@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 19:26] Trump: Türkiye'ye F-35 vereceğiz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 19:30] Washington'dan savunma gündemine damga vuran F-35 açıklaması! Trump son noktayı koydu, Türkiye'ye F-35'leri vereceğiz!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 19:44] Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Haber7 Trump'ın 'vereceğiz' sözünü aktarıyor; Akit aynı sözü 'savunma gündemine damga vuran' diye niteleyerek veriyor; Evrensel'in öne koyduğu S-400 bilgisi Trump'a atfedilmiş. Atfedilmiş sözler sayılmadığından tek fark Akit'in kendi nitelemesi; bunun ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Tüm başlıklar aynı açıklamayı aktarıyor; farklar alıntı seçimidir.",
+   "missing_context": [
+    "Trump'ın açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -58,13 +58,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[sondakika · 17:32] Gürcistan’ın Ankara Büyükelçisi, Dışişleri Bakanlığı’na çağrıldı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
@@ -72,7 +67,7 @@
     },
     {
      "source": "text",
-     "quote": "[haberler · 17:31] Gürcistan'ın Ankara Büyükelçisi, Beşiktaş olayları nedeniyle Dışişleri'ne çağrıldı",
+     "quote": "[hurriyet · 17:36] Gürcistan'ın Ankara Büyükelçisi Kalandia Dışişleri Bakanlığı'na çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -82,24 +77,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıkların noktası büyükelçinin çağrılması; Batum olayları neden olarak arka plan cümlesinde.",
-   "alternative_explanation": "Arka plan cümlesi çağrının nedenini açıklıyor; aynı nokta.",
+   "mechanism": "aksam 'Batum'daki polis şiddeti: ... çağrıldı', hurriyet 'Kalandia Dışişleri Bakanlığı'na çağrıldı' diyor.",
+   "alternative_explanation": "Polis şiddeti ifadesi çağrının nedenini açıklayan bir arka plan cümlesi olabilir; ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
    "missing_context": [
-    "Batum olaylarının ayrıntıları."
+    "Dışişleri açıklamasının tam metni",
+    "Batum olaylarının resmi kaydı"
    ]
   },
   {

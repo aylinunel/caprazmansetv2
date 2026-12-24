@@ -126,12 +126,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: 11 kişi yaralandı",
+     "quote": "[karar · 15:50] Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var, ulaşım durdu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fatih'te tramvay, otobüsle çarpıştı: 15 yaralı",
+     "quote": "[birgun · 15:28] Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -153,9 +153,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı veriyor; fark yaralı sayısında.",
-   "alternative_explanation": "Sayı farkı güncellemeden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'çarpıştı' diyor; karar'ın 'ulaşım durdu' eki ana iddiaya eklenen ayrıntı.",
+   "alternative_explanation": "Yaralı sayısı farkları güncellemelerden kaynaklanabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "episodic-framing",

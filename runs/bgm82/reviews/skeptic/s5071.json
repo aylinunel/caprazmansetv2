@@ -91,7 +91,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -100,12 +100,7 @@
     },
     {
      "source": "text",
-     "quote": "Erdoğan 8 yıl sonra Güney Kore'ye gidiyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Güney Kore'ye gidiyor",
+     "quote": "Seul'den davet: Başkan Erdoğan, Güney Kore'ye gidecek",
      "kind": "behavioral"
     }
    ],
@@ -115,24 +110,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ziyareti duyuruyor; gündem maddeleri ve '8 yıl sonra' ek ayrıntı.",
-   "alternative_explanation": "Ayrıntı ekleme farkı; başlıkların konusu aynı ziyaret.",
+   "mechanism": "İki başlığın ana fiili 'gidiyor/gidecek'. haberturk ziyaretin gündemini (nükleer santral, savunma) öne alıyor; aksam ise ziyaretin davet üzerine yapıldığını öne çıkarıyor.",
+   "alternative_explanation": "Ziyaret duyurusunun farklı bölümleri başlığa taşınmış olabilir.",
    "missing_context": [
-    "Ziyaretin resmi programı"
+    "Resmî duyurunun tam metni"
    ]
   },
   {

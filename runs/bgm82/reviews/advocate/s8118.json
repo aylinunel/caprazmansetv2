@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
+     "quote": "[takvim · 12:23] Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da eğitim uçağı iniş sırasında kaza kırıma uğradı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
+     "quote": "[sozcu · 12:26] İstanbul'da eğitim uçağı pistten çıktı! Pilot hastaneye sevk edildi",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -40,11 +34,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı kazayı bir başlık pilotun müdahalesi üzerinden, diğeri uçağın kaza kırıma uğraması üzerinden anlatıyor.",
-   "alternative_explanation": "Pilot vurgusu olayın yaralanmasız bitmesinden doğan doğal bir ayrıntı olabilir.",
+   "mechanism": "takvim 'pistten çıktı' fiiliyle pilotun manevrasını öne alıyor; sozcu aynı 'pistten çıktı' fiiliyle pilotun hastaneye sevkini öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar farklı tanık veya resmi açıklamalara dayanmış olabilir.",
    "missing_context": [
-    "Kaza raporu",
-    "Pilotun müdahalesine dair resmi bilgi"
+    "Pilotun sağlık durumu",
+    "Kazanın nedeni"
    ]
   },
   {

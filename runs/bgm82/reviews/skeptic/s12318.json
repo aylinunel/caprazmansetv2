@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tutuklu gazeteciler Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemiyle iddianame düzenlendi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında iddianame: Para karşılığı yayın ve dezenformasyon suçlaması",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
      "kind": "behavioral"
     }
    ],
@@ -32,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      3
+      1
      ]
     },
     {
@@ -41,17 +30,14 @@
      "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı iddianameyi bir kısmı istenen ceza miktarıyla, bir kısmı suçlamanın içeriğiyle (gizli tanık, para karşılığı yayın) öne çıkarıyor.",
-   "alternative_explanation": "Ceza istemi ve suçlama içeriği aynı iddianamenin iki ayrıntısı olabilir; gizli tanık sözü tanığa atfedilmiş.",
+   "mechanism": "t24 ve hurriyet ikisi de hapis istemini bildirir; t24 suçlamanın değiştiğini ekler. Suçlama bilgisi kural gereği ayrıntı sayılabilir; gizli tanık vurgusu tırnaklı ve atıflıdır.",
+   "alternative_explanation": "Suçlama değişikliği iddianamenin olgusal bir ayrıntısıdır.",
    "missing_context": [
-    "İddianamenin tam metni",
-    "Sanıkların savunması"
+    "İddianamedeki suçlamaların tam listesi"
    ]
   },
   {

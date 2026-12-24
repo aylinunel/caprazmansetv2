@@ -12,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "A Milli Futbol Takımı, Belçika maçı hazırlıklarını tamamladı",
+     "quote": "Türkiye, Belçika maçı için İzmir'e geldi",
      "kind": "behavioral"
     }
    ],
@@ -21,7 +21,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     },
     {
@@ -33,9 +34,11 @@
      ]
     }
    ],
-   "mechanism": "Başlık farkları hazırlık sürecinin farklı günlerinden kaynaklanıyor.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
-   "missing_context": []
+   "mechanism": "aa 'Belçika maçı için İzmir'de', tgrt 'İzmir'e geldi' diyor; aynı varış ve aynı ana iddia. Hazırlık ve maç sonucu başlıkları farklı aşamalar.",
+   "alternative_explanation": "Rutin kafile haberi.",
+   "missing_context": [
+    "Kafilenin programı"
+   ]
   },
   {
    "card_id": "word-choice",

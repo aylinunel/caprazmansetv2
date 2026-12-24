@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mısır'da tren kazası: 7 kişi öldü, 112 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mısır'da tren kazası: 7 ölü 112 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'öldü', haber7 'tren kazası': aynı kaza. Başlıklar aynı kaza ve sayı iddiasını taşıyor.",
+   "alternative_explanation": "Sayı farkları zamanla güncellenen verilerden kaynaklanıyor.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
+  }
+ ]
+}

@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Son dakika... Fon krizini haberleştirmişlerdi: Gazeteciler Şaban Sevinç ve Mustafa Balcı hakkında tahliye kararı",
+     "quote": "[bianet · 14:37] Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -32,9 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -42,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "cumhuriyet tahliyeyi ve gazetecilerin haber yapmasını, sondakika ve bianet hapis cezasını, takvim istenen cezayı başlığın konusu yapıyor.",
-   "alternative_explanation": "Kararın hem tahliye hem ceza içermesi farklı seçimleri haber değeriyle açıklayabilir.",
+   "mechanism": "Aynı mahkeme kararı: bianet 'beraat' ve 'hapis cezası' ile fotoğraf paylaşımı bağlamını öne alıyor, sabah yalnızca 'tahliye edildi' diyor.",
+   "alternative_explanation": "Kararın birden çok unsuru olduğundan kurumlar farklı unsurları seçmiş olabilir.",
    "missing_context": [
-    "Mahkeme kararının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

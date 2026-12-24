@@ -126,48 +126,42 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Protestolar kontrolden çıktı! Fransa'da sokağa çıkma yasağı ilan edildi",
+     "quote": "Fransa'da protestolar durdurulamıyor! Hükümetten sokağa çıkma yasağı talimatı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fransa'da bazı kentlerde sokağa çıkma yasağı ilan edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Paris ve Lyon'da kısmi sokağa çıkma yasağı 1 gün uzatıldı",
+     "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar protestoların kontrolden çıkmasını, bazıları idari önlemi öne çıkarıyor; ancak protesto bilgisi arka plan olabilir ve haberler farklı aşamalarda (talimat, ilan, uzatma).",
-   "alternative_explanation": "Protesto vurgusu önlemin gerekçesini veren arka plan bilgisi olabilir.",
+   "mechanism": "turkiyegz 'talimat' ve sozcu 'talimat' aynı hükümet kararını veriyor; turkiyegz durdurulamayan protestoları (neden), sozcu OHAL ihtimalini (sonuç) öne çıkarıyor.",
+   "alternative_explanation": "OHAL ve protesto vurgusu farklı ajans metinlerinden ya da güncelleme saatinden kaynaklanabilir.",
    "missing_context": [
-    "Başlıkların aynı karar anına ait olup olmadığı",
-    "Protestoların o saatteki gerçek durumu"
+    "Haber metinlerinin tamamı",
+    "OHAL bilgisinin kaynağı"
    ]
   },
   {

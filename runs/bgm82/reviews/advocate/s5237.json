@@ -210,12 +210,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast planı!",
+     "quote": "Son Dakika... Fenerbahçe tribün lideri Cem Gölbaşı'na silahlı eylem hazırlığı: 5 kişi yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe tribün liderine saldırı hazırlığı. Daltonlar çetesi üyesi 5 şüpheli yakalandı",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast planı! 5 şüpheli yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -237,10 +237,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı saldırı hazırlığını aynı boyutla veriyor; fark kelime seçiminde.",
-   "alternative_explanation": "'Suikast' ile 'saldırı' aynı boyutun farklı ifadeleri.",
+   "mechanism": "cumhuriyet 'silahlı eylem hazırlığı: 5 kişi yakalandı', takvim 'suikast planı! 5 şüpheli yakalandı' diyor; aynı yakalama ve aynı ana iddia, fark suçlama ifadesinde.",
+   "alternative_explanation": "Suçlama ifadesindeki fark emniyet açıklamasının farklı aktarımı.",
    "missing_context": [
-    "Emniyet açıklamasının dili"
+    "Emniyet açıklamasının metni",
+    "Şüpheli sayısındaki farkın nedeni"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, 1 kişi öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da 'vuruldu' diyor ve aynı ana iddiayı veriyor; farklar yalnızca sayı ve ölü bilgisi gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları, gelişen bir olayda farklı saatlerdeki bilgi düzeyinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Resmi yetkililerin kesin sayıları"
+   ]
+  }
+ ]
+}

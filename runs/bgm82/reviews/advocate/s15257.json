@@ -57,16 +57,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
+     "quote": "[haber7 · 19:24] Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
+     "quote": "[aa · 10:56] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile İstanbul'da görüşecek",
      "kind": "behavioral"
     }
    ],
@@ -81,17 +81,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Görüşme sonrası başlıklar aynı görüşmeyi veriyor; mesaj ayrıntısı ek bilgi.",
-   "alternative_explanation": "Farklılıklar görüşme öncesi ve sonrası aşamalardan kaynaklanıyor.",
+   "mechanism": "İki başlık da 'görüşecek' fiilini kullanıyor; haber7 Tasulas'ı özne yapıp 'kritik ziyaret' diyor, aa Erdoğan'ı özne yapıyor; ana iddia aynı kalıyor.",
+   "alternative_explanation": "Özne seçimi ajans metninden kaynaklanabilir.",
    "missing_context": [
-    "Görüşmenin resmi açıklaması"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

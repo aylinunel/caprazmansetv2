@@ -1,0 +1,38 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 17:23] İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "turkiyegz 'üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi', star 'AK Parti'nin ... üyeleri belli oldu! 9 milletvekili görevlendirildi' diyor.",
+   "alternative_explanation": "turkiyegz genel komisyon bileşimini, star yalnızca AK Parti listesini veriyor olabilir; bunlar farklı olgular olabilir. DEM Parti listesi ayrı olay.",
+   "missing_context": [
+    "Tüm partilerin listelerinin aynı anda açıklanıp açıklanmadığı"
+   ]
+  }
+ ]
+}

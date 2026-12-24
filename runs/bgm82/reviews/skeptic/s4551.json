@@ -148,7 +148,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -157,17 +157,7 @@
     },
     {
      "source": "text",
-     "quote": "'Daltonlar' suç örgütüne 30 ilde eş zamanlı operasyon: 85 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Sosyal medyadan tetikçi ağı kuran suç örgütüne operasyon: 85 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "30 ilde Daltonlar'a operasyon. 30'u çocuk 85 şüpheli gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -182,17 +172,14 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Tüm başlıklar aynı operasyonu ve gözaltı sayısını öne çıkarıyor; çocuk sayısı ya da tetikçi ağı ek ayrıntı.",
-   "alternative_explanation": "Farklılık operasyon açıklamasından seçilen ayrıntılardan kaynaklanıyor.",
+   "mechanism": "sol ve trthaber 'operasyon: 85 gözaltı' diyor; trthaber örgütü 'Sosyal medyadan tetikçi ağı kuran' diye tanımlıyor.",
+   "alternative_explanation": "trthaber'in tanımı örgütü tanıtan bir ayrıntı olabilir; ayrı bir boyut olduğu net değil.",
    "missing_context": [
-    "Emniyet açıklamasının tam metni"
+    "Emniyet açıklamasında örgütün nasıl tanımlandığı"
    ]
   },
   {

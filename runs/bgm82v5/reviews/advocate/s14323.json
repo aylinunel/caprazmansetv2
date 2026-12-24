@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 20:08] AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 20:04] SON DAKİKA! Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 16:02] Oğlunun adı fon vurgununa karışmıştı: Hayati Yazıcı AKP'deki görevlerinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "BirGün 'istifa etti' haberini 'AKP'de fon vurgunu krizi' ile skandal bağlamında açıyor; En Son Haber aynı fiille yalnızca 'tüm görevlerinden istifa'yı veriyor; Sol 'Oğlunun adı fon vurgununa karışmıştı' diyerek nedeni açıklayan bağlamı öne koyuyor.",
+   "alternative_explanation": "Fon soruşturmasıyla bağ, önceki haberlerin bilgisinin aktarılması olabilir; istifa açıklamasında neden belirtilmemiş olabilir.",
+   "missing_context": [
+    "Yazıcı'nın istifa açıklamasının tam metni"
+   ]
+  }
+ ]
+}

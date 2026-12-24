@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[kisadalga · 12:01] Danıştay, Ekrem İmamoğlu’nun diploma iptali kararını onadı: Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 11:18] Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "kisadalga 'onadı: ... kesinleşti', aksam 'yüklendi! ... kesinleşti', bianet 'oy birliğiyle onadı' diyor; AYM, UYAP ve oy birliği ayrıntı.",
+   "alternative_explanation": "Tüm başlıklar Danıştay'ın iptali onadığı aynı ana iddiayı taşıyor; eklenenler süreç ayrıntısı.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
+  }
+ ]
+}

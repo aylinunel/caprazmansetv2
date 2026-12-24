@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı 1170 personel alacak: KPSS puan şartı en az 60 ve üzeri",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'alımı yapacak', diken 'alacak' der; diken yalnızca KPSS şartını ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Başlıklar hizmet haberidir; eklenen şart ayrıntıdır.",
+   "missing_context": [
+    "Başvuru tarihleri"
+   ]
+  }
+ ]
+}

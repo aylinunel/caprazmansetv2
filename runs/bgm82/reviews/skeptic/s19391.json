@@ -233,26 +233,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme: Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İBB soruşturmasının firarisi Yunanistan'da! Türkiye Murat Gülibrahimoğlu için harekete geçti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
      "kind": "behavioral"
     }
    ],
@@ -262,23 +257,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kırmızı bülten talebini veriyor; konum veya kripto para iddiası gibi ögeler ek ayrıntı olarak ekleniyor.",
-   "alternative_explanation": "Şüphelinin Yunanistan'da olduğu bilgisi başka ledelerde de yer alıyor; bu ayrıntı farklı bir boyut değildir. Takvim'in kendi dosyası ise ayrı bir içeriktir.",
+   "mechanism": "Ana fiil üç başlıkta da 'kırmızı bülten talebi'; aynı adım. takvim başlığı Gülibrahimoğlu'nu kendi sözleriyle 'İmamoğlu'nun Londra kasası' olarak İmamoğlu'na bağlıyor; t24 ise kripto para iddiasını öne alıyor ve İmamoğlu bağını başlığa koymuyor. Her biri diğerinin başlıkta vermediği noktayla açılıyor.",
+   "alternative_explanation": "takvim'in nitelemesi soruşturma dosyasındaki iddiaların özetlenmesi olabilir; takvim başlığı ayrıca kendi dosya haberini birleştirdiği için fark kısmen ayrı bir içerikten kaynaklanabilir.",
    "missing_context": [
-    "Başsavcılık açıklaması",
-    "Haberlerin tam metinleri"
+    "Savcılık açıklamasında İmamoğlu bağlantısının nasıl ifade edildiği",
+    "takvim'in 'narko-fuhuş dosyası' haberinin ayrı bir haber olup olmadığı"
    ]
   }
  ]

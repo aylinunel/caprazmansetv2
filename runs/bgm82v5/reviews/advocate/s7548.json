@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:23] Sarıgül soruşturmasında Şişli MYO'ya kayyım atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 06:17] Sarıgül soruşturmasında 11 yeni gözaltı! Şişli Meslek Yüksek Okulu’na kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol ve sondakika 'kayyum atandı' diyor; sondakika yalnızca 11 gözaltı sayısını ekliyor, aynı ana iddia sürüyor.",
+   "alternative_explanation": "Gözaltı sayısı ayrıntı olarak eklenmiş.",
+   "missing_context": [
+    "Kayyum kararının gerekçesi"
+   ]
+  }
+ ]
+}

@@ -194,12 +194,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
+     "quote": "[ensonhaber · 11:14] Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışı çıkış yasağı",
+     "quote": "[dwturkce · 11:31] TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 12:27] Soruşturma izni istenmişti: Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
      "kind": "behavioral"
     }
    ],
@@ -209,7 +214,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -217,13 +223,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı yasağı aynı biçimde veriyor; farklı boyut yok.",
-   "alternative_explanation": "Ek unvan ve geçmiş bilgileri yalnızca ayrıntı.",
-   "missing_context": []
+   "mechanism": "En Son Haber 'yurt dışı çıkış yasağı getirildi' veriyor; DW Türkçe ve Takvim aynı yasağı unvan ve arka plan ('Soruşturma izni istenmişti', 'TCMB ve BDDK'nın başındaydı') ekleyerek veriyor. Ana iddia aynı.",
+   "alternative_explanation": "Eklenenler kişiyi tanıtan unvan ve arka plandır.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
   },
   {
    "card_id": "false-dilemma",

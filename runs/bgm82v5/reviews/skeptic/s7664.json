@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hakan Bahçetepe’ye 6 yıl 3 ay hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hakan Bahçetepe’ye ev hapsiyle tahliye",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sabah 'hapis cezası', hurriyet 'tahliye': aynı mahkeme kararı. sabah kararın ceza kısmını, hurriyet tahliye kısmını öne koyuyor; her biri diğerinin noktasını dışarıda bırakıyor.",
+   "alternative_explanation": "Kararın iki bileşeni de haber değeri taşıyor; başlık uzunluğu seçimi zorlamış olabilir.",
+   "missing_context": [
+    "Kararın tam metni",
+    "Diğer sanıklar"
+   ]
+  }
+ ]
+}

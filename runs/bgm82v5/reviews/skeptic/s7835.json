@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ntv · 08:37] Kırmızı bültenle aranan uyuşturucu baronu Mersin'de yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 08:45] Tarım alanlarında çalışarak gizlenmeye çalıştı! Kırmızı bültenle aranan Odil Fakhridinovich Khudayberdiev Mersin'de yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ntv 'yakalandı', takvim 'yakalandı'. takvim gizlenme biçimi ve isim ayrıntısını ekliyor; aynı ana iddia.",
+   "alternative_explanation": "Ek ayrıntılar emniyet bilgisinden alınmış olabilir.",
+   "missing_context": []
+  }
+ ]
+}

@@ -151,12 +151,12 @@
     },
     {
      "source": "text",
-     "quote": "[karar · 10:33] Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
+     "quote": "[takvim · 22:28] 17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 22:28] 17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "quote": "[karar · 10:33] Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -166,6 +166,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
+      1,
       2
      ]
     },
@@ -174,13 +175,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
+      1,
       2
      ]
     }
    ],
-   "mechanism": "Başlıkların noktası iade; \"ediliyor/edildi\" ve Samsun'a getirilme farklı aşamalar, yakalama emri sayısı ayrıntı.",
-   "alternative_explanation": "Farklar aşama ve ayrıntı farkı.",
-   "missing_context": []
+   "mechanism": "dha 'iade edildi', takvim 'iade ediliyor' diyor; '17 yakalama emri' ayrıntı. karar 'Samsun'a gönderildi' ile sonraki aşamayı veriyor.",
+   "alternative_explanation": "İade ediliyor, edildi ve getirildi farklı aşamalar; aynı aşamadaki başlıklar aynı iddiayı taşıyor.",
+   "missing_context": [
+    "İadenin tam tarihi"
+   ]
   },
   {
    "card_id": "thematic-framing",

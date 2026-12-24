@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Esenyurt'ta metrobüs kazası: Yolcu alan araca arkadan çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Esenyurt'ta 2 metrobüs çarpıştı: 6 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dirilis 'çarptı' ve birgun 'çarpıştı' aynı kazayı veriyor; dirilis çarpışma biçimini ekliyor.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Kaza nedeni"
+   ]
+  }
+ ]
+}

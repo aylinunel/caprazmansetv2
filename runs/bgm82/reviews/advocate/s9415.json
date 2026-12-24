@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -27,14 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık yalnızca ölümü, diğeri ölüm nedeninin açıklanmamasını öne çıkarıyor; bu ayrı bir boyut da olabilir, ek ayrıntı da.",
-   "alternative_explanation": "İlk açıklamada neden yer almadığı için bu bilgi başlığa eklenmiş olabilir; sonraki başlıklar Zaharova açıklamasına ait.",
+   "mechanism": "İki başlık da büyükelçinin hayatını kaybettiğini veriyor; sozcu ölüm nedeninin açıklanmadığını ekliyor, bu ayrıntı.",
+   "alternative_explanation": "Moskova açıklamasına dair başlıklar sonraki bir aşamaya ait.",
    "missing_context": [
-    "Rusya Dışişleri Bakanlığı açıklamalarının saatleri"
+    "Rusya'nın resmi açıklaması"
    ]
   },
   {

@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Süper Lig'de 11. haftanın hakemleri belli oldu",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Süper Lig'de 11. haftanın hakemleri açıklandı",
@@ -17,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Süper Lig'de 11. hafta heyecanı! İşte maç takvimi",
+     "quote": "Süper Lig'de haftanın hakemleri açıklandı! Zorlu maça sürpriz atama",
      "kind": "behavioral"
     }
    ],
@@ -32,16 +27,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Hakem başlıkları aynı noktayı veriyor; maç takvimi haberleri ayrı bir olgu.",
-   "alternative_explanation": "Farklılık ayrı haberlerin kümelenmesinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "sozcu ve takvim 'hakemleri açıklandı' diyor; takvim 'Zorlu maça sürpriz atama' ekliyor.",
+   "alternative_explanation": "takvim'in eki tek bir atamaya dair ayrıntı olabilir; ayrı boyut olduğu belirsiz.",
+   "missing_context": [
+    "Hangi atamanın sürpriz sayıldığı"
+   ]
   },
   {
    "card_id": "word-choice",

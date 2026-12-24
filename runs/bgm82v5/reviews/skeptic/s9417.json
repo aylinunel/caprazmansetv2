@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 16:18] Başkan Erdoğan Katar Emiri Al Sani'yi kabul etti: İki ülke arasında 5 kritik anlaşma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 16:24] Dolmabahçe'de kritik zirve: Cumhurbaşkanı Erdoğan Katar Emiri Al-Sani ile bir araya geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sabah 'kabul etti', yenisafak 'bir araya geldi'. sabah 5 anlaşmayı ekliyor; yenisafak yalnızca yeri ekliyor. Anlaşma sayısının ayrı bir boyut mu yoksa ek ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Anlaşmalar görüşmeden sonra imzalandığı için bazı başlıklar yayın saatine göre bunu henüz içermiyor olabilir.",
+   "missing_context": [
+    "Anlaşmaların imzalanma saati",
+    "Başlıkların yayınlandığı anda mevcut bilgi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi'de rüşvet soruşturması! Başkan ve eşi dahil beş kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "anka 'tutuklandı' ve aksam 'tutuklandı' aynı kararı veriyor; anka başkanın YENİ Parti bağını, aksam 'rüşvet soruşturması'nı ve eşini öne alıyor.",
+   "alternative_explanation": "Suçlama adı ve parti adı yalnızca tanımlayıcı ayrıntı olarak da okunabilir.",
+   "missing_context": [
+    "Resmi suçlama",
+    "Tutuklananların tam listesi"
+   ]
+  }
+ ]
+}

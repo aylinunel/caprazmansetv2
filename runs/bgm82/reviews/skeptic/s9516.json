@@ -138,17 +138,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[evrensel · 17:08] Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, 1 kişi öldü",
+     "quote": "[sol · 15:22] Beyaz Saray yakınında silahlı saldırı: Beş kişi vuruldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 17:11] Beyaz Saray yakınlarında silahlı saldırı paniği: 4 kişi vuruldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 18:50] Beyaz Saray yakınlarında silahlı saldırı: Ölü ve yaralılar var",
+     "quote": "[takvim · 17:07] Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, saldırgan kendini öldürdü",
      "kind": "behavioral"
     }
    ],
@@ -158,7 +153,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
@@ -166,15 +161,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı saldırıyı farklı sayı ve ayrıntılarla veriyor.",
-   "alternative_explanation": "Farklar gelişen olayda bilginin farklı anlarda alınmasından ve ayrıntı eklemesinden kaynaklanıyor.",
+   "mechanism": "sol 'silahlı saldırı: vuruldu', takvim 'silahlı saldırı: vuruldu'. Başlıklar aynı ana iddiayı taşıyor; farklar kayıp sayısı ve saldırganın intiharı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları gelişen olayda bilginin güncellenmesinden kaynaklanıyor.",
    "missing_context": [
-    "Resmi kayıp sayısının zaman çizelgesi"
+    "Resmi kayıp sayısının açıklandığı saat"
    ]
   },
   {

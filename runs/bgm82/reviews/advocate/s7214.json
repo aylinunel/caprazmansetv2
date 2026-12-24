@@ -45,12 +45,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "quote": "[milligazete · 14:21] Cristiano Ronaldo veda etti: O olay sonu getirdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bir devrin sonu: Ronaldo milli takımı bıraktı",
+     "quote": "[onedio · 14:52] Cristiano Ronaldo Portekiz Milli Takımı'nı Resmen Bıraktı: 23 Yılda 234 Maç, 146 Gol",
      "kind": "behavioral"
     }
    ],
@@ -66,14 +66,16 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık ayrılığın nedenine (bir olay), diğeri kariyerin tarihsel kapanışına odaklanıyor; neden iddiası metinde açık değil.",
-   "alternative_explanation": "'O olay' teknik direktörle yaşanan krize dair haberlere dayanıyor olabilir; çoğu başlık yalnızca vedayı veriyor.",
+   "mechanism": "milligazete 'veda etti' fiiliyle belirsiz bir nedeni ('O olay') öne alıyor; onedio 'bıraktı' fiiliyle maç ve gol sayılarını veriyor. Nedenin ne olduğu başlıktan anlaşılmadığı için boyut adlandırılamıyor.",
+   "alternative_explanation": "'O olay' tıklama başlığı olabilir; sayılar ayrıntıdır.",
    "missing_context": [
-    "'O olay'ın ne olduğu",
-    "Ronaldo'nun açıklamasının tamamı"
+    "milligazete'nin kastettiği olay"
    ]
   },
   {

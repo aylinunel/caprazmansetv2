@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg'a yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor Freiburg'a kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'Freiburg'a yenildi', trthaber 'Freiburg'a kaybetti' diyor; aynı ana iddia. Diğer başlıklar maç öncesi farklı aşamalar.",
+   "alternative_explanation": "Maç sonucu haberleri standart biçimde yazılmış.",
+   "missing_context": [
+    "Maçın ayrıntıları"
+   ]
+  }
+ ]
+}

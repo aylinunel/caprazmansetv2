@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -13,11 +13,6 @@
     {
      "source": "text",
      "quote": "Türkiye, Feridun Sinirlioğlu'nu BM Genel Sekreterliği için aday gösterdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Feridun Sinirlioğlu'nun BM Genel Sekreterliği adaylığı! Azerbaycan: Memnuniyete karşılıyoruz",
      "kind": "behavioral"
     }
    ],
@@ -32,18 +27,14 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı adaylığı veriyor; özne Erdoğan ya da Türkiye, Azerbaycan tepkisi ayrı bir olgu.",
-   "alternative_explanation": "Özne farkı ayrıntı düzeyinde; Azerbaycan'ın tepkisi sonraki bir gelişme.",
+   "mechanism": "İki başlığın ana fiili 'aday gösterdi'. evrensel kararı Erdoğan'a, aa ise Türkiye'ye bağlıyor; özne farkının ayrı bir boyut mu yoksa kimlik ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Özne seçimi resmî başvuru mektubunun kimin adına sunulduğuna dayanabilir.",
    "missing_context": [
-    "Adaylık mektubunu kimin imzaladığı"
+    "Başvuru mektubunu kimin imzaladığı"
    ]
   },
   {

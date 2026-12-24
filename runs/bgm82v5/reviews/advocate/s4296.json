@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Azerbaycan istemişti: Erdoğan, başdanışmanı Oktay Saral'ı görevden aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti! Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'görevden aldı', milligazete 'görevden alındı' diyor; aynı aşama. sol Azerbaycan'ın talebini öne çıkarıyor, milligazete Saral'ın başörtüsü yasağına karşı çıkışını öne koyuyor.",
+   "alternative_explanation": "İki başlık aynı gerginliğin farklı halkalarını aktarıyor olabilir; sonraki 'istifa' başlıkları farklı aşama.",
+   "missing_context": [
+    "Saral'ın kendi açıklaması",
+    "Cumhurbaşkanlığı açıklaması"
+   ]
+  }
+ ]
+}

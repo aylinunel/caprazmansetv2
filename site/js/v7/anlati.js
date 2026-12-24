@@ -190,6 +190,7 @@ function v7ViewBar(w, key, tab) {
 function wireAnlati(root) {
   if (!root) return;
   anWire(root);
+  czMount(root);
   var fl = root.querySelector("#v7-flow");
   if (fl && !fl.firstChild) {
     var nf = D.N[fl.getAttribute("data-key")], keep = NFOC;

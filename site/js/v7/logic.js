@@ -153,13 +153,53 @@ function narrFindings(habits, minN) {
     if (h.n < minN) return;
     ["rep", "skip"].forEach(function (kind) {
       var best = null;
-      Object.keys(h[kind]).forEach(function (d) { var o = h[kind][d]; if (!best || Math.abs(o.z) > Math.abs(best.o.z)) best = { d: d, o: o }; });
-      if (!best || Math.abs(best.o.z) < 2 || Math.abs(best.o.k - best.o.e) / h.n < .08) return;
-      var k = kind === "rep" ? (best.o.z > 0 ? "rep" : null) : best.o.z > 0 ? "skip" : "fill";
-      if (k) out.push({ s: h.s, kind: k, d: best.d, val: best.o.val || "", n: h.n, k: best.o.k, e: best.o.e, z: best.o.z });
+      Object.keys(h[kind]).forEach(function (d) { var o = h[kind][d]; if (!best || (kind === "rep" ? o.z > best.o.z : Math.abs(o.z) > Math.abs(best.o.z))) best = { d: d, o: o }; });
+      if (!best || (kind === "rep" ? best.o.z : Math.abs(best.o.z)) < 2 || Math.abs(best.o.k - best.o.e) / h.n < .08) return;
+      var k = kind === "rep" ? "rep" : best.o.z > 0 ? "skip" : "fill";
+      out.push({ s: h.s, kind: k, d: best.d, val: best.o.val || "", n: h.n, k: best.o.k, e: best.o.e, z: best.o.z });
     });
   });
   return out.sort(function (a, b) { return Math.abs(b.z) - Math.abs(a.z) || trCmp(a.s, b.s); });
+}
+
+/* Behind one finding: does this row count towards it, how often per week, and which headlines show it. */
+function narrHit(f, r) { var v = anVal(r, f.d); return f.kind === "rep" ? v === f.val : f.kind === "fill" ? !!v : !v; }
+/* -> [[week label, events where the finding holds, events the outlet covered]]; the totals equal the finding's own counts. */
+function findingWeeks(N, weeks, f) {
+  return weeks.map(function (w) {
+    var k = 0, n = 0;
+    w.keys.forEach(function (key) {
+      var rows = (N[key] && N[key].rows) || [];
+      if (rows.length > 1) rows.forEach(function (r) { if (r.s === f.s) { n++; if (narrHit(f, r)) k++; } });
+    });
+    return [w.l, k, n];
+  });
+}
+/* Examples put one headline beside a named outlet, so events about accusations, arrests or somebody's health are never picked as one. */
+var AN_SENSITIVE = /gözalt|tutuk|soruştur|şüpheli|adliye|adli kontrol|kayy[uı]m|savcı|iddianame|mahkeme|yargılan|hapis|cezaevi|cinayet|öldürül|katil|taciz|istismar|tecavüz|intihar|operasyon|casus|suçla|terör|propaganda|uyuşturucu|dolandır|rüşvet|yolsuz|kara para|entübe|hastaneye kaldır/;
+function anLow(s) { return String(s || "").toLocaleLowerCase("tr"); }
+/* "Van'da …" beside "Kütahya'da …": the headline belongs to another event. */
+function anPlaces(s) { return (anLow(s).match(/[a-zçğıöşüâîû]+(?=['’]n?[dt][ae](?![a-zçğıöşü]))/g) || []); }
+function anSamePlace(a, b) { var x = anPlaces(a), y = anPlaces(b); return !x.length || !y.length || x.some(function (p) { return y.indexOf(p) >= 0; }); }
+/* Up to `max` examples of a finding, least shared choice first: the outlet's headline and another outlet's headline from the same event
+   that does not fit the finding (over 130 characters it is a search-engine list, not a headline). title(key) = the event's name, "" when it has none. */
+function findingEvidence(N, weeks, f, title, max) {
+  var out = [];
+  weeks.forEach(function (w) {
+    w.keys.forEach(function (key) {
+      var n = N[key] || {}, rows = n.rows || [], t = title(key);
+      var ok = function (hl) { return hl && hl.length <= 130 && !AN_SENSITIVE.test(anLow(hl)) && anSamePlace(hl, t); };
+      if (rows.length < 2 || !t || AN_SENSITIVE.test(anLow(t))) return;
+      var r = rows.filter(function (x) { return x.s === f.s && narrHit(f, x) && ok(x.hl); })[0]; if (!r) return;
+      var oth = rows.filter(function (x) { return x !== r; }), c = {};
+      var vs = oth.filter(function (x) { return x.s !== f.s && !narrHit(f, x) && ok(x.hl) && anLow(x.hl) !== anLow(r.hl); })[0]; if (!vs) return;
+      oth.forEach(function (x) { var v = anVal(x, f.d); c[v] = (c[v] || 0) + 1; });
+      out.push({ key: key, week: w.l, ai: n.status === "agent_coded", hl: r.hl, val: anVal(r, f.d), vs: { s: vs.s, hl: vs.hl, val: anVal(vs, f.d) }, others: oth.length,
+        same: oth.filter(function (x) { return narrHit(f, x); }).length / oth.length,
+        top: Object.keys(c).sort(function (a, b) { return c[b] - c[a] || trCmp(a, b); }).map(function (v) { return [v, c[v]]; }) });
+    });
+  });
+  return out.sort(function (a, b) { return a.same - b.same || b.others - a.others || trCmp(a.key, b.key); }).slice(0, max || 3);
 }
 
 /* Week x side counts for one dimension: the `top` most-used values over all weeks (plus "" for empty when withEmpty).
@@ -291,15 +331,67 @@ function recentSplits(events, s, opt) {
   return out;
 }
 
-/* Homepage feed: events first reported in the 7 days ending lastDay, covered by a left- and a right-placed outlet. */
-function weeklySplits(events, lastDay, opt) {
-  opt = opt || {};
-  var cov = opt.cov || function (e) { return e.cov || [0, 0, 0]; }, ex = opt.exclude || [];
-  var end = Date.parse(lastDay + "T00:00:00Z"), from = new Date(end - 6 * 864e5).toISOString().slice(0, 10);
-  return events.filter(function (e) {
-    var d = e.f ? e.f.slice(0, 10) : "", c = cov(e);
-    return d && d >= from && d <= lastDay && c[0] >= 1 && c[2] >= 1 && e.s.length >= 6 && ex.indexOf(e.i) < 0;
-  }).sort(function (a, b) { return b.p - a.p || b.s.length - a.s.length; });
+var HOME_HOURS = 12; /* headlines written further apart are not compared */
+/* A headline's words without case, punctuation at the edges or suffix marks, for comparing two whole sentences. */
+function headWords(t) {
+  return String(t || "").toLocaleLowerCase("tr").replace(/’/g, "'").split(/\s+/).map(function (w) { return w.replace(/^[^0-9a-zçğıöşüâîû]+|[^0-9a-zçğıöşüâîû]+$/g, ""); }).filter(Boolean);
+}
+/* Longest common word sequence of two headlines: its length, and the positions of the other words in each. */
+function headDiff(a, b) {
+  var A = headWords(a), B = headWords(b), L = A.map(function () { return []; }), i, j, at = function (x, y) { return x < A.length && y < B.length ? L[x][y] : 0; };
+  for (i = A.length - 1; i >= 0; i--) for (j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? 1 + at(i + 1, j + 1) : Math.max(at(i + 1, j), at(i, j + 1));
+  var only = [[], []]; i = j = 0;
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i] === B[j]) { i++; j++; }
+    else if (j >= B.length || i < A.length && at(i + 1, j) >= at(i, j + 1)) only[0].push(i++);
+    else only[1].push(j++);
+  }
+  return { same: at(0, 0), a: only[0], b: only[1], share: A.length + B.length ? 2 * at(0, 0) / (A.length + B.length) : 0 };
+}
+/* What the home page shows of the 7 days ending lastDay. firsts(e): each outlet's first headline {i,s,t,d,v}; bloc(s): "left"|"mid"|"right"|"none".
+   twin   the pair that says almost the same sentence with the largest score gap (one word apart first); without one, the closest sentences. twins: how many such pairs
+   say    the event told in the most ways: its headlines grouped by their last two words (Turkish puts the verb last)
+   top    the ten most covered events, each with its left-right pair of the largest score gap, or null
+   gap    the event outside those with the largest score gap */
+function homeStories(events, lastDay, firsts, bloc) {
+  var from = new Date(Date.parse(lastDay + "T00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+  var week = events.filter(function (e) { var d = (e.f || "").slice(0, 10); return d >= from && d <= lastDay; });
+  var rows = week.filter(function (e) { return e.s.length >= 6; }).sort(function (a, b) { return b.s.length - a.s.length || (a.i < b.i ? -1 : 1); })
+    .map(function (e) { return { e: e, h: firsts(e) }; }).filter(function (r) { return r.h.length >= 6; });
+  var near = function (a, b) { return Math.abs(Date.parse(a.d.slice(0, 16) + "Z") - Date.parse(b.d.slice(0, 16) + "Z")) <= HOME_HOURS * 36e5; };
+  var twins = [], close = null, gaps = {};
+  rows.forEach(function (r) {
+    var L = r.h.filter(function (x) { return bloc(x.s) === "left"; }), R = r.h.filter(function (x) { return bloc(x.s) === "right"; }), best = null, twin = null;
+    L.forEach(function (a) { R.forEach(function (b) {
+      if (!near(a, b)) return;
+      var g = Math.abs(a.v - b.v), p = { e: r.e.i, a: a.i, b: b.i, gap: g };
+      if (!best || g > best.gap) best = p;
+      if (g < 20) return;
+      var d = headDiff(a.t, b.t); p.share = d.share;
+      if (!close || d.share > close.share) close = p;
+      if (d.same < 5 || d.share < .7) return;
+      p.one = d.a.length + d.b.length === 1 ? 1 : 0;
+      if (!twin || p.one > twin.one || p.one === twin.one && g > twin.gap) twin = p;
+    }); });
+    if (best) gaps[r.e.i] = best;
+    if (twin) twins.push(twin);
+  });
+  twins.sort(function (x, y) { return y.one - x.one || y.gap - x.gap; });
+  var twin = twins[0] || close, say = null;
+  rows.forEach(function (r) {
+    if (r.h.length < 12 || twin && r.e.i === twin.e) return;
+    var by = {}, out = [], rest = [];
+    r.h.forEach(function (x) { var w = headWords(x.t).slice(-2).join(" "); (by[w] = by[w] || []).push(x.i); });
+    Object.keys(by).forEach(function (w) { if (by[w].length > 1) out.push([w, by[w]]); else rest.push(by[w][0]); });
+    out.sort(function (x, y) { return y[1].length - x[1].length; });
+    if (out.length < 3) return;
+    var big = out.filter(function (o) { return o[1].length >= 3; }), score = big.length * 100 + r.h.length - rest.length; /* the most endings shared by three or more outlets, then the most outlets sharing one */
+    if (!say || score > say.score) say = { e: r.e.i, groups: out, rest: rest, score: score };
+  });
+  var top = rows.slice(0, 10).map(function (r) { return [r.e.i, gaps[r.e.i] || null]; }), skip = {};
+  top.forEach(function (t) { skip[t[0]] = 1; }); if (twin) skip[twin.e] = 1;
+  var gap = Object.keys(gaps).filter(function (i) { return !skip[i]; }).map(function (i) { return gaps[i]; }).sort(function (x, y) { return y.gap - x.gap; })[0] || null;
+  return { from: from, n: week.length, twin: twin, twins: twins.length, say: say, top: top, gap: gap };
 }
 function blameDiffers(narr) {
   var seen = {};
@@ -430,7 +522,6 @@ function partyRank(outlet, parties, ax) {
     /* a party flagged minor (A Parti: small, axes set at the centre) never outranks a major one as "nearest" */
     .sort(function (x, y) { return (x.p.minor ? 1 : 0) - (y.p.minor ? 1 : 0) || x.d - y.d || (x.p.s < y.p.s ? -1 : 1); });
 }
-function nearestParty(outlet, parties, ax) { var r = partyRank(outlet, parties, ax); return r.length ? r[0] : null; }
 
 /* Party aliases. Folded phrases need word boundaries; every phrase may take a short Turkish suffix (partisi, CHPli);
    "cs" (case-sensitive, original text) is for short names that are also ordinary words (DEM = "dem", TİP = "tip", DEVA = "deva").
@@ -550,11 +641,6 @@ function reviewState(finding, review, packVersion, textHash) {
   return { state: state, label: REVIEW_LABEL[state], tip: REVIEW_TIP[state] };
 }
 function reviewOrder(state) { return ["dogrulandi", "duzeltildi", "ai_onayli", "insan_bekliyor", "reddedildi"].indexOf(state); }
-function reviewCountsLine(counts) {
-  return [["dogrulandi", "insan doğruladı"], ["duzeltildi", "insan düzeltti"], ["ai_onayli", "hipotez"], ["insan_bekliyor", "insan kontrolü bekliyor"]]
-    .filter(function (x) { return counts[x[0]]; })
-    .map(function (x) { return counts[x[0]] + " bulgu " + x[1]; }).join(" · ");
-}
 function reviewsExport(reviews, packVersion) {
   return { pack: packVersion, exported_at: new Date().toISOString(), reviews: Object.keys(reviews).sort().map(function (key) {
     var r = reviews[key];
@@ -991,9 +1077,9 @@ function stepOutlet(list, cur, other, dir) {
 }
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
-    deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
-    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
-    axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
+    deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
+    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
+    axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
     feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };
 }

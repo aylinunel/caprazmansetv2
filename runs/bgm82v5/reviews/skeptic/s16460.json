@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "haberturk ve birgun ikisi de 'belli oldu' der; aynı iddia. İzleme Komisyonu başlıkları farklı bir olguyu bildirir.",
+   "alternative_explanation": "Metin iki ayrı komisyonun haberini karıştırıyor; vurgu farkı farklı olgulardan gelir.",
+   "missing_context": [
+    "Asgari ücret toplantısının kesin tarihi"
+   ]
+  }
+ ]
+}

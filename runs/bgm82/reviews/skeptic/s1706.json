@@ -96,22 +96,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Sarıgül soruşturmasında Emir Sarıgül adliyeye sevk edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Emir Sarıgül adliyeye sevk edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Emir Sarıgül tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
+     "quote": "Kara para soruşturması: Emir Sarıgül tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -127,15 +117,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar sevk ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadaki başlıklar aynı noktada.",
-   "alternative_explanation": "Farklılık olayın farklı anlarından ve akrabalık bilgisi gibi ek ayrıntıdan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "diken ve star 'tutuklandı' diyor; star yalnızca 'Kara para soruşturması' suçlama ayrıntısını ekliyor.",
+   "alternative_explanation": "Sevk başlıkları daha erken aşamaya ait; aile bağı ifadesi kimliği belirten ayrıntı.",
+   "missing_context": [
+    "Tutuklama gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

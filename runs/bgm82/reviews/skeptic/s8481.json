@@ -7,28 +7,27 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Krakow'da silahlı saldırı: BM Genel Sekreteri Guterres olayı kınadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emine Erdoğan'dan BM Genel Sekreteri Guterres ile görüşmelerine ilişkin paylaşım",
+     "quote": "Erdoğan COP31 zirvesinde BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile zeytin fidanı dikti",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,14 +35,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıkların çoğu ayrı olguları veriyor; görüşmeyi verenler aynı noktayı taşıyor.",
-   "alternative_explanation": "Gruplamaya farklı haberlerin karışması.",
-   "missing_context": []
+   "mechanism": "aa 'görüştü' ve haber7 'görüştü' aynı görüşmeyi veriyor; fark yer/zirve ayrıntısı. ntv 'fidanı dikti' farklı eylem.",
+   "alternative_explanation": "Görüşmeyi veren başlıklar aynı ana iddiayı taşıyor; diğerleri farklı olgular veya alıntılar.",
+   "missing_context": [
+    "Görüşmenin gündemi"
+   ]
   },
   {
    "card_id": "word-choice",

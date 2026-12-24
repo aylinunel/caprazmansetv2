@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Afyonkarahisar'da silahla 8 kişiyi öldüren şahıs yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da saldırganın yakalandığını bildiriyor; 'silahla' gibi eklemeler ayrıntı.",
+   "alternative_explanation": "Başlıklar arasındaki farklar olayın farklı aşamalarına (ifade, tutuklama) ait.",
+   "missing_context": [
+    "Valilik açıklaması",
+    "Soruşturma ayrıntıları"
+   ]
+  }
+ ]
+}

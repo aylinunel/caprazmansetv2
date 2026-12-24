@@ -156,22 +156,7 @@
     },
     {
      "source": "text",
-     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -181,8 +166,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2,
-      3
+      1
      ]
     },
     {
@@ -190,18 +174,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı erişim engeli kararını bir grup başlık basına sansür olarak, diğer grup başsavcılığın harekete geçmesi ve soruşturma başlatması olarak öne çıkarıyor: tedbirin eleştirisi ile tedbiri uygulayan kurum.",
-   "alternative_explanation": "Sansür vurgusu kurumun basın özgürlüğünü izleme çizgisinden, savcılık vurgusu resmi açıklamanın kaynak olmasından gelebilir; iki grup da aynı karar hakkında doğru bilgi veriyor.",
+   "mechanism": "sol 'erişim engeli kararı' bildirir ve başa basın sansürünü koyar; star 'erişim engeli' bildirir ve başa Başsavcılığın harekete geçmesini koyar. Biri basın özgürlüğü, öteki kurum eylemi boyutunu öne çıkarır.",
+   "alternative_explanation": "Her iki ifade de aynı kararı tanımlar; fark yayın türü veya başlık alışkanlığından gelebilir.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni",
-    "Kararı hangi mahkemenin verdiği ve gerekçesi",
-    "Onlar TV'nin yanıtı"
+    "Erişim engelinin resmi gerekçesi",
+    "Soruşturmanın konusu"
    ]
   },
   {

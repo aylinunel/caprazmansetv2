@@ -63,17 +63,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 17:58] Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberturk · 17:38] Gürcistan Büyükelçisi, Dışişleri Bakanlığı'na çağrıldı",
+     "quote": "[anka · 17:40] Gürcistan'ın Ankara Büyükelçisi Dışişleri Bakanlığı'na çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 17:33] Beşiktaş maçındaki olaylar nedeniyle Gürcistan Büyükelçisi Dışişleri Bakanlığına çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -93,10 +93,10 @@
      "evidence_indices": []
     }
    ],
-   "mechanism": "Bazı başlıklar nedeni 'Türk taraftarlara saldırı' veya 'polis şiddeti' olarak, bazıları yalnızca çağırmayı veriyor.",
-   "alternative_explanation": "Neden cümlesi arka plan bilgisi olabilir; başlığın asıl noktası her yerde büyükelçinin çağrılması.",
+   "mechanism": "anka 'Dışişleri Bakanlığı'na çağrıldı', aksam 'Batum'daki polis şiddeti: ... çağrıldı', karar 'olaylar nedeniyle ... çağrıldı' der; eklenen nedenin ayrı boyut mu arka plan cümlesi mi olduğu belirsiz.",
+   "alternative_explanation": "Çağrının nedenini belirtmek olağan arka plan bilgisidir.",
    "missing_context": [
-    "Dışişleri açıklamasının tam metni"
+    "Dışişleri açıklamasının tamamı"
    ]
   },
   {

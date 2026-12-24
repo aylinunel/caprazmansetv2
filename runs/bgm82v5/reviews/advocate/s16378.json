@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 09:41] Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 08:14] Yılın Oxford kelimesi belli oldu: Slopaganda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlık da kelimenin açıklandığını ('açıkladı' / 'belli oldu') bildiriyor; turkiyegz 'Yapay zekâ çağının karanlık yüzü' bağlamını öne alıyor; bu açıklayıcı ek olabilir.",
+   "alternative_explanation": "Kelimenin anlamı zaten bu bağlamı içeriyor.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

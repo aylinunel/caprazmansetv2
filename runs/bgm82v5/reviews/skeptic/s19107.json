@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa ve sozcu ikisi de 'satıldı' der; fark yalnızca fiyattır (alıcı primi dahil/haric). Sayı ayrıntıdır.",
+   "alternative_explanation": "Fiyat farkı primli ve primsiz rakamlardan gelir.",
+   "missing_context": [
+    "Fiyatın primi içerip içermediği"
+   ]
+  }
+ ]
+}

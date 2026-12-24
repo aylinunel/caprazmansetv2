@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 09:05] Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 09:00] Maliye Bakanı Şimşek, eski BDDK Başkanı Kavcıoğlu hakkında soruşturma izni verdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 09:00] Fon soruşturmasında yeni gelişme: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karar 'soruşturma izni' haberini 'Fon soruşturması bürokrasinin tepesine uzandı' diyerek soruşturmanın ulaştığı düzeyle açıyor; Haberler aynı izni 'verdi' fiiliyle Bakan Şimşek'in kararı olarak öne çıkarıyor; BirGün 'yeni gelişme' diyerek fon soruşturması bağlamını öne koyuyor. Fiiller aynı: soruşturma izni verildi/verdi.",
+   "alternative_explanation": "Farklı vurgu, başlık uzunluğu, okur kitlesi veya fon soruşturmasının önceki haberlerle sürekliliği gibi editoryal tercihlerden kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metni ve sayfa yerleşimi",
+    "Kurumların bu soruşturmaya dair önceki başlıkları"
+   ]
+  }
+ ]
+}

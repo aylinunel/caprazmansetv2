@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 07:43] Kamuda 1170 kişilik istihdam fırsatı! İçişleri Bakanlığı personel alımı yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 07:47] İçişleri Bakanlığı 1170 personel alacak: Başvuru şartları ve tarihleri açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da 'personel alımı yapacak/alacak' diyor; farklar başvuru şartı gibi ayrıntılar. Sağlık ve Jandarma başlıkları ayrı olaylar.",
+   "alternative_explanation": "Hizmet haberi kalıpları başlık farkını açıklar.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

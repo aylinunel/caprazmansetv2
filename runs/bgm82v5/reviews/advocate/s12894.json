@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 22:30] SON DAKİKA | Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 22:19] Nokta operasyon! Kara para aklama ve SPK muhalefetinden aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 22:32] Fon vurguncusuna yurt dışında kıskıvrak yakalama! Serdar Altınbaş Çekya'da enselendi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sabah, Takvim ve Akit aynı yakalamayı ('yakalandı', 'enselendi') veriyor; Takvim suçlama ifadesini, Akit nitelemeyi ekliyor. Ana iddia aynı.",
+   "alternative_explanation": "Eklenenler suçlama ifadesi ve ayrıntıdır.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -135,19 +135,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Yasa dışı bahis çetesini AVCI yakaladı!",
+     "quote": "Yasa dışı bahse geçit yok! Batman'da 3.9 milyar TL'lik vurgun deşifre edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "39 ilde yasa dışı bahis operasyonu: 151 şüpheli yakalandı",
+     "quote": "Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
@@ -156,13 +156,17 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı operasyonda bir başlık yapay zeka destekli AVCI aracını cümlenin öznesi yaparken diğeri yakalanan sayısını veriyor; bu yöntem ayrıntısı da olabilir.",
-   "alternative_explanation": "AVCI bilgisi İçişleri Bakanlığı açıklamasında yer aldığı için başlıklara taşınmış olabilir.",
+   "mechanism": "star 'deşifre edildi', cumhuriyet 'operasyon: 32 gözaltı' diyor. star vurgun tutarını, cumhuriyet gözaltı sayısını öne çıkarıyor; ama iki başlığın aynı eylemi bildirdiği başlıktan kesin anlaşılmıyor.",
+   "alternative_explanation": "Tutar, operasyonun bir ayrıntısı olarak öne alınmış olabilir.",
    "missing_context": [
-    "İçişleri Bakanlığı açıklamasının tam metni"
+    "Operasyonun resmi açıklaması",
+    "star haberinin özeti"
    ]
   },
   {

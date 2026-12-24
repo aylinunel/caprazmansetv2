@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kasım ayı kira zam oranı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TÜİK eylül ayı enflasyon verilerini açıkladı: Kasım ayı kira artış oranı belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "karar ve cumhuriyet 'kira artış/zam oranı belli oldu' diyor; cumhuriyet yalnızca TÜİK açıklaması arka planını ekliyor.",
+   "alternative_explanation": "Soru başlıkları açıklama öncesi aşamaya ait; diğer farklar hizmet ayrıntısı.",
+   "missing_context": [
+    "Açıklanan oranın kendisi"
+   ]
+  }
+ ]
+}

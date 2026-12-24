@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 06:12] Ünlü birçok film ve dizinin yapımcısıydı! Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu ve turkiyegz 'hayatını kaybetti' der; 'kurucu ortağı' ve 'yapımcısıydı' kişiyi tanıtan unvan ayrıntısıdır.",
+   "alternative_explanation": "Kişiyi tanıtmak için farklı unvanlar seçilmiştir.",
+   "missing_context": [
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

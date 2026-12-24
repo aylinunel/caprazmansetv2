@@ -87,13 +87,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Pendik'te 2 araca çarpan otomobil devrildi: CHP İlçe Başkanı Abidin Ekren ağır yaralandı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "CHP Pendik İlçe Başkanı Abidin Ekren trafik kazasında ağır yaralandı",
@@ -101,7 +96,7 @@
     },
     {
      "source": "text",
-     "quote": "CHP Pendik İlçe Başkanı Abidin Ekren trafik kazası geçirdi! İşte son sağlık durumu",
+     "quote": "Pendik'te 2 araca çarpan otomobil devrildi: CHP İlçe Başkanı Abidin Ekren ağır yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -111,23 +106,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazada bir başlık kazanın oluşunu, diğeri yaralanan kişiyi, bir diğeri sağlık durumunu öne çıkarıyor.",
-   "alternative_explanation": "Kaza oluşu ve sağlık durumu aynı haberin ek ayrıntıları olabilir; başlığın noktası aynı.",
+   "mechanism": "sondakika ve DHA 'ağır yaralandı' ile aynı olayı verir; DHA kazanın nasıl olduğunu ekler.",
+   "alternative_explanation": "Kaza ayrıntısı eklemek standart haberciliktir.",
    "missing_context": [
-    "Kazanın nedeni hakkında resmi bilgi"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

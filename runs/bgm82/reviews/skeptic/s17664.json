@@ -92,12 +92,7 @@
     },
     {
      "source": "text",
-     "quote": "İstanbul'da okullar için kar tatili olacak mı? Vali Gül'den açıklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "quote": "İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -119,11 +114,10 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı soruyu (okullar tatil mi) ve valinin açıklamasını aynı noktadan veriyor; farklar soru biçimi, tarih ve \"kar alarmı\" gibi eklerde.",
-   "alternative_explanation": "Bu bir hizmet ve merak haberi; arama odaklı başlık kalıpları ayrı bir boyut değil. Başlıkların bir kısmı karar öncesi, bir kısmı sonrası atılmış.",
+   "mechanism": "ntv 'açıklaması' ile valinin açıklamasını, cnnturk 'açıkladı' ile aynı açıklamayı bildirir; cnnturk yalnızca kar uyarısını ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Başlıklar arama odaklı hizmet haberleridir; kar uyarısı arka plan bilgisidir.",
    "missing_context": [
-    "Valinin açıklamasının içeriği",
-    "Hangi başlıkların karar öncesi, hangilerinin sonrası olduğu"
+    "Valiliğin kesin kararı ve saati"
    ]
   },
   {

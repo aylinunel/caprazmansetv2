@@ -58,21 +58,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "quote": "[anka · 09:50] Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "quote": "[tgrt · 09:38] Cafer Mahiroğlu soruşturmasında yeni gelişme: Gözde Şeker ve Ebru Baki ifadeye çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -82,24 +77,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "anka 'kayyım atanan' spikerleri, sabah 'fonlama operasyonu' adını başlığa taşıyor; diğerleri yalnızca ifadeye çağrılmayı veriyor.",
-   "alternative_explanation": "Kayyım ifadesi ve operasyon adı ayrı bir boyut değil, arka plan bilgisi olabilir.",
+   "mechanism": "anka ve tgrt aynı eylemi ('ifadeye çağrıldı') bildiriyor; anka başlığı 'Kayyım atanan Halk TV' bağlamını öne çıkarırken tgrt olayı 'Cafer Mahiroğlu soruşturması'na bağlıyor.",
+   "alternative_explanation": "Kurumlar soruşturmanın resmi adını farklı kaynaklardan almış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Operasyon adının kaynağı"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

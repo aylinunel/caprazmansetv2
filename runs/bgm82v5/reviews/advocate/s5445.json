@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 19:53] Devlet Bahçeli'nin kız kardeşi Serpil Bahçeli hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 19:52] MHP Genel Başkanı Devlet Bahçeli'nin acı günü! Kız kardeşi Serpil Bahçeli hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu ve sabah 'hayatını kaybetti' diyor; sabah yalnızca 'MHP Genel Başkanı' unvanını ve 'acı günü' ifadesini ekliyor. Taziye ve cenaze başlıkları sonraki aşamalar.",
+   "alternative_explanation": "Unvan, kim olduğunu tanıtan ayrıntıdır.",
+   "missing_context": [
+    "Haber metinlerinin tamamı"
+   ]
+  }
+ ]
+}

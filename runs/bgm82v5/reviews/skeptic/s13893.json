@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ahaber 'tutuklandı', cnnturk 'tutuklama talebi' der: talep ve tutuklama farklı aşamalardır; aynı aşamadaki başlıklar aynı iddiayı taşır.",
+   "alternative_explanation": "Farklar haberin gelişen aşamalarından gelir.",
+   "missing_context": [
+    "Tutuklananların kimliği"
+   ]
+  }
+ ]
+}

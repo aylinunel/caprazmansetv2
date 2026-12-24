@@ -31,7 +31,7 @@ function olayRoute(e, pair) {
   return "/olay?e=" + e.i + (p && p[0] !== p[1] && p.join() !== d.join() ? "&a=" + p[0] + "&b=" + p[1] : "");
 }
 /* The only place that knows about the claude.ai frame: that build sets CM_PACK_SUFFIX, and there our own location is not the reader's address. */
-var CM_PUBLIC = "https://claude.ai/artifact/SYxpvVVEu1xAq3PPcE8m2U";
+var CM_PUBLIC = window.CM_PUBLIC || "https://claude.ai/artifact/SYxpvVVEu1xAq3PPcE8m2U";
 function shareLink(route) {
   if (window.CM_PACK_SUFFIX) { var n = shareName(route); return CM_PUBLIC + (n ? "#" + n : ""); }
   return location.href.replace(/#[^]*$/, "") + "#" + route;

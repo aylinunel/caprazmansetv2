@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "evrensel 'belli oldu', karar 'ortaya çıktı' der; aynı raporda evrensel tiroid kanserini, karar kalp damar hastalığını öne çıkarır. Raporun farklı bulgusu seçiliyor.",
+   "alternative_explanation": "Rapor birden çok bulgu içerebilir; seçim başlık uzunluğu veya kaynak sırasından gelebilir.",
+   "missing_context": [
+    "Otopsi raporunun tam sonucu"
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 // Splits a build (core.bin + month packs) into the files the page loads in stages (ADR 0005).
 //   node stage.cjs <turkish-layer.js> <app.js, assembled> <data_dir> <out_dir>
-// start.bin      everything but the events, plus the events the home page shows (last 7 days, both sides) with their headlines
+// start.bin      everything but the events, plus the events the home page shows with their headlines
 // index.bin      one light row per event, official notices, and every total that needs all headlines
 // w-YYYY-Www     events that began in one ISO week: members and headlines   (wu- their URLs, wl- their spots)
 // r-YYYY-MM      one month's headlines that are in no event                 (ru- URLs, rl- spots)

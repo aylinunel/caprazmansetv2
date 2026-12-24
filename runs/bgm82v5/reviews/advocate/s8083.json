@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 16:48] SON DAKİKA... Özgür Özel'in işaret ettiği Enver Çevik tekrar gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 14:56] Fon vurgunu: Lydia Holding Yönetim Kurulu Başkanı Enver Çevik gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'gözaltına alındı' fiiliyle Çevik'i Özgür Özel'in işaret ettiği kişi olarak siyasi bağlama oturtuyor; sol aynı 'gözaltına alındı' fiiliyle fon vurgunu boyutunu öne alıyor.",
+   "alternative_explanation": "Özel'in önceki açıklamaları sozcu okuru için bilinen bir arka plan olabilir.",
+   "missing_context": [
+    "Özel'in açıklamasının içeriği"
+   ]
+  }
+ ]
+}

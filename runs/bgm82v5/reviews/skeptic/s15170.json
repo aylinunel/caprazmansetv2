@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:36] Gürcistan'ın Ankara Büyükelçisi Kalandia Dışişleri Bakanlığı'na çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "aksam 'Batum'daki polis şiddeti: ... çağrıldı', hurriyet 'Kalandia Dışişleri Bakanlığı'na çağrıldı' diyor.",
+   "alternative_explanation": "Polis şiddeti ifadesi çağrının nedenini açıklayan bir arka plan cümlesi olabilir; ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
+   "missing_context": [
+    "Dışişleri açıklamasının tam metni",
+    "Batum olaylarının resmi kaydı"
+   ]
+  }
+ ]
+}

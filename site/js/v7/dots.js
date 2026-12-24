@@ -1,7 +1,7 @@
 /* v7 dot matrix: LED-halftone canvases redrawn every frame (no image, no video). Text is drawn small into an offscreen
    "field" (one pixel per dot), read back and turned into rows of quantised dots.
    dmMake: the page-header band, the section name in ink, drifting quietly beside the text of each .phead.
-   (The homepage hero is the fog split card in fog.js.) */
+   */
 var DM_LIVE = [];
 
 function dmHash(a, b) { var s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); }

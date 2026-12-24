@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile İstanbul'da görüşecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa ve haber7 ikisi de 'görüşecek' der; aa öznesi Erdoğan, haber7 öznesi Tasulas ve 'kritik ziyaret'. Özne değişimi ve sıfat ayrı bir boyut mu yoksa ayrıntı mı belirsiz; görüşme sonrası başlıklar farklı aşamadadır.",
+   "alternative_explanation": "Ziyaret eden tarafı özne yapmak sıradan bir yazım tercihi olabilir.",
+   "missing_context": [
+    "Görüşmenin gündemi",
+    "Resmi açıklamanın dili"
+   ]
+  }
+ ]
+}

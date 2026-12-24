@@ -135,22 +135,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 15:32] Adana'da 4.6 büyüklüğünde deprem",
+     "quote": "Adana'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberler · 15:40] Adana'da 4.6 büyüklüğünde deprem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[karar · 15:35] Adana'da korkutan deprem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 15:38] Adana'nın Kozan ilçesinde 4,6 büyüklüğünde deprem! AFAD sarsıntının derinliğini açıkladı",
+     "quote": "Son dakika: Adana'da korkutan deprem!",
      "kind": "behavioral"
     }
    ],
@@ -167,14 +157,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı depremi büyüklük ve yer bilgisiyle veriyor; 'korkutan' ya da derinlik bilgisi ek nitelendirme ve ayrıntı.",
-   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; metinde farklı depremlere ait başlıklar da var.",
-   "missing_context": []
+   "mechanism": "aa 'deprem', sozcu 'deprem': aynı deprem. Farklar büyüklük veya 'korkutan' gibi ayrıntılar.",
+   "alternative_explanation": "Ayrıntı farkları aynı AFAD verisinden kaynaklanıyor.",
+   "missing_context": [
+    "Hasar bilgisi"
+   ]
   },
   {
    "card_id": "thematic-framing",

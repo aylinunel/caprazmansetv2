@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de deprem! Belediye Başkanı Yüceer istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tekirdağ Büyükşehir Başkanı Yüceer, delege krizi nedeniyle Yeni Parti'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam 'istifa etti', sondakika 'istifa etti': aynı istifa. aksam partideki sarsıntıyı ('deprem') öne çıkarıyor, sondakika istifanın nedenini (delege krizi) veriyor.",
+   "alternative_explanation": "Farklı vurgular haber değerine ilişkin editoryal tercih olabilir.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -55,16 +55,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'ya 247 kilometrelik akıllı ulaşım koridoru kuruluyor",
+     "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Uraloğlu, Ankara'da 247 kilometrelik AUS koridoru çalışmalarının sürdüğünü söyledi",
+     "quote": "İstanbul'dan sonra sıra Ankara'da: 247 kilometrelik, 5G destekli akıllı ulaşım koridoru kurulacak",
      "kind": "behavioral"
     }
    ],
@@ -79,16 +79,19 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı projeyi aynı boyutla veriyor; bir kısmı bakana atfediyor.",
-   "alternative_explanation": "Bakan açıklamasının atıfla ya da doğrudan aktarılması.",
-   "missing_context": []
+   "mechanism": "aksam 'akıllı rota' (yeni adım) ve turkiyegz 'kurulacak' aynı proje duyurusunu veriyor; aksam otonom sürüşe katkısını, turkiyegz İstanbul'dan sonraki sırayı (bağlam) öne alıyor.",
+   "alternative_explanation": "Farklar aynı bakanlık açıklamasının farklı cümlelerinden alınmış olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni",
+    "Projenin takvimi"
+   ]
   },
   {
    "card_id": "word-choice",

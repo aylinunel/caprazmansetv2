@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Manifest'in kurucusu Tolga Akış tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Manifest’in menajeri Tolga Akış tahliye oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ensonhaber 'tahliye edildi', sabah 'tahliye oldu': aynı tahliye. Farklar kurucu/menajer unvanı gibi ayrıntılar.",
+   "alternative_explanation": "Unvan farkı kimlik ayrıntısıdır.",
+   "missing_context": [
+    "Davanın konusu"
+   ]
+  }
+ ]
+}

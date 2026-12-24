@@ -2,7 +2,7 @@ import unittest
 
 from collections import Counter
 
-from capraz_pipeline.events import binom_cdf, blind_spot, keywords, near_duplicates, stable_ids
+from capraz_pipeline.events import binom_cdf, blind_spot, build_events, keywords, near_duplicates, stable_ids
 
 
 class EventsTest(unittest.TestCase):
@@ -27,6 +27,12 @@ class EventsTest(unittest.TestCase):
     def test_near_duplicates_map_to_earliest(self):
         rep = near_duplicates(["Deprem korkuttu: 5,1", "Deprem korkuttu: 5,1!", "Faiz kararı açıklandı"], [0, 1, 2])
         self.assertEqual(rep, {1: 0})
+
+    def test_hand_event_outside_the_window_is_left_out(self):
+        hand = [{"refId": "gone", "members": ["x"]}, {"refId": "kept", "members": ["a", "b"]}]
+        arts = {i: {"i": i, "s": i, "t": "Bartın'da maden ocağında patlama " + i, "d": "2026-12-05T10:00", "v": 5} for i in "ab"}
+        out = build_events(arts, [], hand, {}, {}, {}, set(), Counter(), 2)
+        self.assertEqual([e["i"] for e in out], ["kept"])
 
     def test_keywords_prefer_frequent_rare_words(self):
         df = Counter({"deprem": 10, "panama": 2, "büyüklüğünde": 50})

@@ -47,22 +47,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 20:19] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun gözaltına alındı",
+     "quote": "Fon soruşturması Borsa İstanbul'a uzandı: Genel Müdür Korkmaz Enes Ergun gözaltında",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 20:41] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[karar · 20:24] Fon soruşturması Borsa İstanbul'a uzandı: Genel Müdür Korkmaz Enes Ergun gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sondakika · 17:17] Borsa İstanbul Genel Müdürü Ergun rüşvet ve örgüt üyeliği iddiasıyla gözaltına alındı",
+     "quote": "Borsa İstanbul Genel Müdürü Ergun rüşvet ve örgüt üyeliği iddiasıyla gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -78,16 +68,13 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "karar başlığı soruşturmanın Borsa İstanbul'a uzanmasını, sondakika suçlama türlerini öne alıyor; diğerleri yalnızca gözaltıyı veriyor.",
-   "alternative_explanation": "Her iki öğe de ana noktası gözaltı olan başlığa eklenmiş ayrıntı olabilir.",
+   "mechanism": "karar 'gözaltında', sondakika 'gözaltına alındı': aynı gözaltı. karar soruşturmanın Borsa İstanbul'a uzanmasını, sondakika suçlamaları öne alıyor; bunlar kurum/suçlama ayrıntısı olabilir.",
+   "alternative_explanation": "Eklemeler suçlama ve kurum ayrıntısıdır.",
    "missing_context": [
-    "Gözaltının gerekçesine dair resmi açıklama"
+    "Soruşturmanın kapsamı"
    ]
   },
   {

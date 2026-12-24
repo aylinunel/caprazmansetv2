@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 12:21] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 13:51] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 11:39] Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "cumhuriyet ve star 'maçına İngiliz hakem' ile aynı atamayı, t24 'kadrosunda 2 eksik' ile kadroyu veriyor; aynı aşamadaki başlıklar aynı iddia.",
+   "alternative_explanation": "Hakem, kadro, U19 maçı ve ilk 11 farklı olgular; aynı olguyu veren başlıklar birebir aynı.",
+   "missing_context": [
+    "Tam metinler"
+   ]
+  }
+ ]
+}

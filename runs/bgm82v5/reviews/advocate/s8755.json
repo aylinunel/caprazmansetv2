@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[dwturkce · 10:46] ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 07:36] ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dwturkce 'engelledi' fiiliyle girişimi Cumhuriyetçilerin engellediğini, yani parti boyutunu öne alıyor; ahaber 'kurtuldu' fiiliyle Hegseth'in kazancını öne çıkarıyor.",
+   "alternative_explanation": "Aynı oylama sonucunun doğal iki yüzü olabilir.",
+   "missing_context": [
+    "Oylamanın parti dağılımı"
+   ]
+  }
+ ]
+}

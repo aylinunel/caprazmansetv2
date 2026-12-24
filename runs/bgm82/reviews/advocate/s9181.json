@@ -184,22 +184,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 10:51] BDDK Başkanı Şahap Kavcıoğlu istifa etti",
+     "quote": "AKP'deki fon savaşı kelle aldı: Şahap Kavcıoğlu istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 10:55] BDDK Başkanı Şahap Kavcıoğlu istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 08:10] AKP'deki fon savaşı kelle aldı: Şahap Kavcıoğlu istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 10:57] Bankacılık sektöründe tepe değişimi: BDDK Başkanı Şahap Kavcıoğlu görevinden ayrıldı: \"Kurum daha fazla yıpranmasın\"",
+     "quote": "Bankacılık sektöründe tepe değişimi: BDDK Başkanı Şahap Kavcıoğlu görevinden ayrıldı: \"Kurum daha fazla yıpranmasın\"",
      "kind": "behavioral"
     }
    ],
@@ -216,16 +206,16 @@
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifa haberinde sol başlığı istifayı parti içi fon çatışmasının sonucu olarak, takvim ise bankacılık sektöründe olağan bir üst yönetim değişimi olarak kuruyor.",
-   "alternative_explanation": "takvim başlığının sonundaki ifade Kavcıoğlu'nun açıklamasından alıntı; çerçeve farkı kurumların farklı arka plan bilgisi vermesinden de kaynaklanabilir.",
+   "mechanism": "sol 'istifa etti', takvim 'görevinden ayrıldı': aynı ayrılış. sol başlığı olayı AKP içindeki fon savaşına bağlıyor, takvim bankacılık sektöründe tepe değişimi olarak sunuyor.",
+   "alternative_explanation": "Farklı başlıklar haber değeri üzerine editoryal tercihlerden kaynaklanabilir.",
    "missing_context": [
-    "İstifanın nedenine ilişkin resmi açıklamanın tam metni",
-    "Başlıkların seçilme süreçleri"
+    "Ayrılığın resmi gerekçesi",
+    "Haber metinlerinin tamamı"
    ]
   },
   {

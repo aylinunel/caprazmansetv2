@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "t24 ve hurriyet ikisi de hapis istemini bildirir; t24 suçlamanın değiştiğini ekler. Suçlama bilgisi kural gereği ayrıntı sayılabilir; gizli tanık vurgusu tırnaklı ve atıflıdır.",
+   "alternative_explanation": "Suçlama değişikliği iddianamenin olgusal bir ayrıntısıdır.",
+   "missing_context": [
+    "İddianamedeki suçlamaların tam listesi"
+   ]
+  }
+ ]
+}

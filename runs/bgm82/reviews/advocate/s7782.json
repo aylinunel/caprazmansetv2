@@ -51,19 +51,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Erzurum'da Karabağ Zaferi'nin 6. yılı kutlandı",
+     "quote": "Cumhurbaşkanı Erdoğan, Karabağ Zaferi'nin 6. yılını kutladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emine Erdoğan, Karabağ Zaferi'nin 6'ncı yılını kutladı",
+     "quote": "Cumhurbaşkanı Erdoğan Karabağ Zaferi'nin 6. yıl dönümünü kutladı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -71,14 +71,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar aynı yıl dönümüne dair farklı kişilerin ve yerlerin ayrı kutlamalarını veriyor.",
-   "alternative_explanation": "Farklı başlıklar farklı olaylara ait.",
+   "mechanism": "star 'Erdoğan ... 6. yılını kutladı', ntv 'Erdoğan ... yıl dönümünü kutladı' diyor; aynı ana iddia. Diğer başlıklar farklı kişilerin kutlamaları ya da farklı aşamalar.",
+   "alternative_explanation": "Başlıklar farklı kişilerin ayrı mesajlarını aktarıyor.",
    "missing_context": [
-    "Olayın tek bir olgu olarak tanımı"
+    "Erdoğan'ın mesajının metni"
    ]
   },
   {

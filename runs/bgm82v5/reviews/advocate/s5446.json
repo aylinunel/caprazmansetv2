@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Borsa İstanbul Genel Müdürü Ergun'a tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "karar 'tutuklama talebi', trthaber 'tutuklama talebi': aynı aşama. karar soruşturmanın Borsa İstanbul yönetimine uzanmasını öne alıyor; bu ayrı bir boyut mu yoksa kurum ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Kurum adı kişinin kimliğini tanıtan bir unvan olabilir.",
+   "missing_context": [
+    "Soruşturmanın kapsamı"
+   ]
+  }
+ ]
+}

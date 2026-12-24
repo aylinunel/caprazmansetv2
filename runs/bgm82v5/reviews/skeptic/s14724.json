@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 09:14] Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 10:16] Kepez Belediyesi'ne yolsuzluk operasyonunda 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 09:12] Kepez Belediyesi operasyonu: 21 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "tgrt 'Eski başkan dahil 21 tutuklama', ntv 'yolsuzluk operasyonunda 21 tutuklama', sol '21 kişi tutuklandı' diyor; eski başkan ve suç ifadesi ayrıntı.",
+   "alternative_explanation": "Adliyeye sevk önceki aşama; tutuklama başlıkları aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Tutuklananların listesi"
+   ]
+  }
+ ]
+}

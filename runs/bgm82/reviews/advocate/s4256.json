@@ -58,17 +58,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "İstanbul Baro seçimlerinde Cumhuriyetçi Güç Birliği adayı Ümit Kocasakal kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "İstanbul Barosu’nun yeni başkanı Ümit Kocasakal oldu! Kaboğlu dönemi resmen bitti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul Barosu Başkanı Ümit Kocasakal oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul Barosu seçimleri: Kazanan Cumhuriyetçi Güç Birliği Grubu adayı Ümit Kocasakal oldu",
      "kind": "behavioral"
     }
    ],
@@ -78,8 +73,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -91,10 +85,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunda bir başlık kaybeden tarafın döneminin bitişini öne çıkarırken diğerleri yalnızca kazananı konu ediyor.",
-   "alternative_explanation": "Kaboğlu'nun önceki başkan olması nedeniyle görev değişimini belirtmek bilgilendirici bir ayrıntı olabilir.",
+   "mechanism": "Evrensel 'kazandı', Sabah 'oldu' ile aynı seçim sonucunu verir. Evrensel kazananın bağlı olduğu grubu, Sabah önceki Kaboğlu döneminin bittiğini (kaybeden taraf) öne çıkarır.",
+   "alternative_explanation": "Grup adı ve önceki dönem, okura bağlam vermek için seçilmiş ayrıntı olabilir.",
    "missing_context": [
-    "Kurumların önceki baro seçimlerini nasıl başlıklandırdığı"
+    "Oy dağılımı ve diğer adaylar hakkında bilgi sınırlı."
    ]
   },
   {

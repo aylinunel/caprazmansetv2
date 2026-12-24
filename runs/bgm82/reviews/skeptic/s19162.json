@@ -138,8 +138,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
@@ -147,17 +152,7 @@
     },
     {
      "source": "text",
-     "quote": "Microsoft yazılımında dev tehlike alarmı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Siber Güvenlik Başkanlığından kritik ASP.NET güvenlik açığı uyarısı",
+     "quote": "Siber Güvenlik Başkanlığından Microsoft yazılımındaki kritik güvenlik açığına ilişkin uyarı",
      "kind": "behavioral"
     }
    ],
@@ -167,23 +162,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıkların tamamı aynı uyarıyı ve açığı konu ediyor; farklar açığın teknik etkisi veya tarama ayrıntısı gibi eklerle sınırlı.",
-   "alternative_explanation": "Açığın ne yapabileceğini ya da taramayı belirtmek ek ayrıntıdır; ana nokta aynı uyarıdır.",
+   "mechanism": "Ana fiil 'uyarı' ve aynı başkanlık açıklaması. onedio başlığı açığın sonucunu (web sitelerini şifresiz ele geçirtebilmesi) öne alıyor; sozcu ise ulusal ölçekte taramanın başlatıldığını öne alıyor ve sonucu söylemiyor; onedio da taramayı başlıkta vermiyor. Her biri diğerinin vermediği noktayla açılıyor.",
+   "alternative_explanation": "Tarama ve açığın etkisi aynı açıklamanın iki parçası; fark kurumların okur kitlesine göre teknik ya da kamusal yönü seçmesinden kaynaklanabilir.",
    "missing_context": [
-    "Uyarının resmi metni",
-    "Etkilenen sistemlerin kapsamı"
+    "Siber Güvenlik Başkanlığı açıklamasının tam metni",
+    "Taramanın uyarıyla aynı anda mı duyurulduğu"
    ]
   },
   {

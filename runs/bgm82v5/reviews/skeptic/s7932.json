@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 3 tutuklama daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması: Üç kişi daha tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: 2 kişi daha tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'tutuklama' ve diken 'tutuklandı' aynı üç tutuklamayı veriyor; yenisafak 'tutuklandı' farklı bir tutuklama dalgasını (2 kişi).",
+   "alternative_explanation": "Aynı dalgayı veren başlıklar aynı ana iddiayı taşıyor; sayı farkları farklı günler.",
+   "missing_context": [
+    "Tutuklananların kimliği"
+   ]
+  }
+ ]
+}

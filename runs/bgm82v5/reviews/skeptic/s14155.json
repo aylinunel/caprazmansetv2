@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter kazası: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'düştü / kaza kırıma uğradı' ve '5 şehit / hayatını kaybetti'. Farklar kelime seçimi ve MSB atfı; ayrı bir boyut yok. Enkaz ve arama başlıkları farklı aşama.",
+   "alternative_explanation": "'Şehit' ile 'hayatını kaybetti' arasındaki fark çerçeve değil sözcük tercihi.",
+   "missing_context": []
+  }
+ ]
+}

@@ -183,7 +183,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -194,16 +194,6 @@
      "source": "text",
      "quote": "Parti Yeni vurgun eski: Merkezefendi Belediye Başkanı Şeniz Doğan uzaklaştırıldı... Rüşvet ve ihaleye fesattan tutuklanmıştı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Merkezefendi'de rüşvet soruşturması: Belediye Başkanı Doğan görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Son dakika... YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -212,25 +202,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Bir başlık görevden uzaklaştırmayı yalın verirken diğerleri rüşvet suçlamasını ya da parti değişikliğini öne alıyor.",
-   "alternative_explanation": "Rüşvet ve parti bilgisi görevden almanın gerekçesi/arka planı olarak eklenmiş olabilir; ana nokta yine görevden uzaklaştırma.",
+   "mechanism": "birgun 'görevden uzaklaştırıldı' diyerek yalnızca kararı veriyor; takvim aynı 'uzaklaştırıldı' kararını 'Parti Yeni vurgun eski' ile partiye ve rüşvet suçlamasına bağlayarak başa koyuyor.",
+   "alternative_explanation": "Tutuklamanın ve partinin bilinmesi haber değeri açısından olağan bir bağlam olabilir.",
    "missing_context": [
-    "Tutuklama gerekçesinin resmi metni",
-    "Doğan'ın parti geçmişi"
+    "Başkanın tutuklanma gerekçesinin resmi metni",
+    "İçişleri Bakanlığı açıklaması"
    ]
   },
   {

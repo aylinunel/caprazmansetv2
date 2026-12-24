@@ -38,8 +38,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
@@ -47,17 +52,7 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 21 şirkete kayyum! 2 ismin de mal varlıklarına el konuldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturması kapsamında 4 şirkete kayyum atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında Altınbaş Holding dahil 9 şirkete kayyum atandı",
+     "quote": "Fon soruşturmasında dört şirkete daha kayyım atandı",
      "kind": "behavioral"
     }
    ],
@@ -72,18 +67,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Gece başlıkları aynı 21 şirket kararını veriyor, mal varlığına el koyma ek ayrıntı; ertesi gün 4 ve 9 şirket başlıkları ayrı bir gelişmeye ait.",
-   "alternative_explanation": "Şirket sayılarındaki farklar farklı kararların ve anların haberleştirilmesinden kaynaklanıyor; aynı aşamada farklı bir boyut öne çıkmıyor.",
+   "mechanism": "Ana fiil sozcu'da 'kayyum atandı', cumhuriyet'te 'el konuldu' ve 'kayyım atandı'. cumhuriyet mal varlıklarına el konulmasını öne alıp kayyum atamasını ikinci sıraya koyuyor; sozcu yalnızca kayyumu veriyor. El koymanın aynı kararın bir parçası mı, yoksa ayrı bir işlem mi olduğu metinden anlaşılmıyor. sol'un 'dört şirkete daha' başlığı ayrı ve sonraki bir adım.",
+   "alternative_explanation": "El koyma ayrı bir tedbirse fark farklı olguları aktarmaktan kaynaklanır; aynı kararsa bir bölümün seçilmesidir. Saat sırası da birden fazla dalga olduğunu gösteriyor.",
    "missing_context": [
-    "Kayyum kararlarının resmi metinleri",
-    "9 şirketin listesi"
+    "Mahkeme kararının tam kapsamı",
+    "El koyma ile kayyum atamasının aynı kararda olup olmadığı"
    ]
   },
   {

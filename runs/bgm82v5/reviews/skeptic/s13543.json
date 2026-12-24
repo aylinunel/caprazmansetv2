@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 22:39] Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "posta 'mağlup etti', diken 'geçti', anka 'mağlup ederek ... sürdürdü' fiilleriyle aynı sonucu veriyor; farklar yer, skor ve seri bilgisi gibi ayrıntı.",
+   "alternative_explanation": "Maç sonucu tek bir olgu; başlıklar skor ve bağlam ayrıntısı ekliyor, ayrı bir boyutu öne çıkarmıyor. Diğer başlıklar maç öncesi farklı aşamalar.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Maç öncesi ve sonrası başlıkların ayrı olay olarak ele alınıp alınmadığı"
+   ]
+  }
+ ]
+}

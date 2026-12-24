@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'hayatını kaybetti' / 'vefat etti'. Fark yalnızca kişiyi tanıtan unvan (TBMM Başkanı ya da CHP Genel Başkanı); kart bunu ayrıntı sayıyor.",
+   "alternative_explanation": "Çetin'in birden fazla üst görevi olduğundan unvan seçimi olağan.",
+   "missing_context": []
+  }
+ ]
+}

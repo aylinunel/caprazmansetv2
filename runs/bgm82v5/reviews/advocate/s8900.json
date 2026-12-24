@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Dirk Kuyt ile yollar ayrıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'den beklenen açıklama geldi: Dirk Kuyt düğümü çözüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdığını duyurdu: Hollandalı antrenöre veda mesajı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "haberturk 'yollar ayrıldı', turkiyegz 'açıklama geldi / düğümü çözüldü', ahaber 'yollarını ayırdığını duyurdu' diyor; aynı ayrılık. turkiyegz bekleyişin sona ermesini, ahaber veda mesajını öne alıyor; bunların ayrı boyut mu ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Farklılıklar kulüp açıklamasının içeriğinden kaynaklanan ayrıntı olabilir; ana iddia her başlıkta ayrılık.",
+   "missing_context": [
+    "Kulübün resmi açıklamasının tam metni",
+    "Ayrılık öncesi kamuoyu tartışmasının kapsamı"
+   ]
+  }
+ ]
+}

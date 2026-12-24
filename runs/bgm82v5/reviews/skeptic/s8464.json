@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Azerbaycan Cumhurbaşkanı Aliyev COP31 için Antalya'da",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "haberturk 'Antalya'ya geldi', hurriyet 'Antalya'da' diyor; aynı iddia, ek boyut yok.",
+   "alternative_explanation": "Sözcü'nün 'geliyor' başlığı daha erken aşamayı, Özel görüşmesi ayrı bir olayı anlatıyor.",
+   "missing_context": [
+    "Ziyaretin programı"
+   ]
+  }
+ ]
+}

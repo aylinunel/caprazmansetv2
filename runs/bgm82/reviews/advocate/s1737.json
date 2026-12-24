@@ -56,12 +56,7 @@
     },
     {
      "source": "text",
-     "quote": "Çukurova Belediyesine operasyon: Aralarında Başkan Emrah Kozay'ın olduğu 34 kişi tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Çukurova Belediye Başkanı Emrah Kozay tutuklandı",
+     "quote": "Çukurova Belediyesi'ne operasyon! Belediye Başkanı Emrah Kozay dahil 34 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -71,8 +66,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -84,10 +78,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamada bir başlık başkanın partisini, biri toplam tutuklu sayısını, biri yalnızca başkanı öne çıkarıyor.",
-   "alternative_explanation": "Parti ve sayı bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir.",
+   "mechanism": "sol ve A Haber 'tutuklandı' ile aynı kararı verir. sol partiyi, A Haber operasyonun kapsamını (34 şüpheli) öne alır; bunlar ayrı boyut da kimlik/sayı ayrıntısı da olabilir.",
+   "alternative_explanation": "Parti adı ve sayı ayrıntıdır; görevden uzaklaştırma başlıkları sonraki aşamadır.",
    "missing_context": [
-    "Kurumların diğer belediye operasyonlarında parti bilgisini verip vermediği"
+    "Soruşturma içeriği yok."
    ]
   },
   {

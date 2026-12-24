@@ -143,7 +143,9 @@ function isoWeek(day) { /* "2026-W51" */
 }
 function stageBuild() {
   v3scrub();
-  var week = {}; weeklySplits(D.E, DAYS[DAYS.length - 1], { cov: covOf }).forEach(function (e) { week[e.i] = 1; }); /* what the home page shows */
+  var home = D.T.home = homeStories(D.E, DAYS[DAYS.length - 1], function (e) { return v3isIlanEvent(e) ? [] : e.s.map(function (s) { return artOf(e, s); }).filter(Boolean); }, bloc);
+  home.blind = ["left", "right"].map(function (s) { return orEvents().filter(function (e) { return e.bs === s; }).length; });
+  var week = {}; home.top.map(function (t) { return t[0]; }).concat([home.twin, home.say, home.gap].map(function (x) { return x && x.e; })).forEach(function (i) { week[i] = 1; }); /* what the home page shows */
   var X = D.E.map(function (e) { /* what lists and cards say about an event without its headlines */
     var v = evx(e);
     return { w: isoWeek(e.f), sd: storyDay(e), il: v3isIlanEvent(e) ? 1 : 0, sec: v.sec, keys: Object.keys(v.keys), df: diffOf(e) };
@@ -152,7 +154,7 @@ function stageBuild() {
   [keyCounts, fpCounts, topicCells, deviceStats, respectTot, grammarTot, batchTot, corpusExamples, loadedTop, latestNews].forEach(function (f) { f(); });
   var T = D.T, start = {}, index = {}, ids = {}, n = v3N(), add = function (i) { ids[i] = 1; };
   delete n.events; /* read from the rows above */
-  Object.keys(T).forEach(function (k) { if (!/^(index|clusters|storedView)$/.test(k)) (/^(STAT|examples|shared|panel:)/.test(k) ? start : index)[k] = T[k]; });
+  Object.keys(T).forEach(function (k) { if (!/^(index|clusters|storedView)$/.test(k)) (/^(STAT|examples|shared|panel:|home)/.test(k) ? start : index)[k] = T[k]; });
   Object.keys(n.byArt).forEach(add);
   [T.loadedTop, T.latestNews].forEach(function (o) { Object.keys(o).forEach(function (s) { o[s].forEach(add); }); });
   (((D.V5 || {}).gap || {}).top || []).forEach(function (g) { if (ART[g.i]) add(g.i); });
@@ -164,11 +166,11 @@ if (window.CM_STAGE) {
   D.T = {}; STAGE.got.index = 1;
   D.A = [].concat.apply([], D.packs.map(function (p) { return stageArts(p); }));
   D.E.forEach(function (e) { EV[e.i] = e; });
-  D.nE = D.E.length; D.R7 = D.E;
+  D.nE = D.E.length;
 } else {
   var ST = D.ST; STAGE.files = ST.files; D.T = ST.T; D.nE = ST.nE;
   stageLock("A", function () { return ["index"].concat(stageAll()); });
   ["E"].concat(ST.later).forEach(function (k) { stageLock(k, function () { return ["index"]; }); });
-  D.R7 = stageRows(ST.R); stageMembers(ST.M); stageArts(ST.P);  /* the home page's week */
+  stageRows(ST.R); stageMembers(ST.M); stageArts(ST.P);  /* the home page's events */
 }
 D.ART = ART; D.EV = EV;

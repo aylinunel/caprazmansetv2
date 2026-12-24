@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sabah · 12:15] Galatasaray - Aston Villa maçına Alman hakem!",
+     "quote": "[diken · 22:39] Galatasaray Aston Villa'yı tek golle geçti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 12:17] Galatasaray-Aston Villa maçına Alman hakem",
+     "quote": "[bbcturkce · 22:59] Galatasaray, Aston Villa'yı 1-0 yendi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
+     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Hakem haberi veren başlıklar aynı unsuru öne çıkarıyor; diğer başlıklar maçın farklı aşamalarını (hazırlık, yayın, sonuç) veriyor.",
-   "alternative_explanation": "Farklı başlıklar farklı anlarda yayımlandı; aynı aşamada ayrışan bir boyut yok.",
+   "mechanism": "diken 'geçti', bbcturkce 'yendi', anka 'mağlup ederek ... sürdürdü' aynı maç sonucunu verir; anka ayrıca seriyi öne çıkarır, bunun ayrı boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Seri bilgisi sonucun doğal bir bağlam eki olabilir.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Ledelerin tamamı",
+    "Seri bilgisinin diğer kurumlarda geçip geçmediği"
    ]
   },
   {

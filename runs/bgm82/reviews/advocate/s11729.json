@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "SON DAKİKA I Rusya'da askeri nakliye uçağı düştü: 19 kişi hayatını kaybetti!",
+     "quote": "[aa · 06:34] Rusya'nın Kemerovo bölgesinde düşen askeri nakliye uçağında 19 kişi öldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rusya'da askeri nakliye uçağı düştü. 19 ölü",
+     "quote": "[ahaber · 18:31] Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
      "kind": "behavioral"
     }
    ],
@@ -34,9 +34,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı ve can kaybını veriyor.",
-   "alternative_explanation": "Sayı farkları güncellemelerden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da uçağın düştüğünü ('düşen' / 'düştü') bildiriyor; farklar ölü sayısı ve görüntü gibi ayrıntılar.",
+   "alternative_explanation": "Ölü sayısı farkı farklı resmi açıklama saatlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "loaded-language",

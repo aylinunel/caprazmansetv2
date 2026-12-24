@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray-Stuttgart maçını Chris Kavanagh yönetecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray-Stuttgart maçını İngiliz hakem Kavanagh yönetecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "birgun ve aa 'Kavanagh yönetecek' diyor; aa yalnızca 'İngiliz hakem' ayrıntısını ekliyor.",
+   "alternative_explanation": "Başlıklar aynı UEFA atamasını aktarıyor.",
+   "missing_context": [
+    "UEFA duyurusu"
+   ]
+  }
+ ]
+}

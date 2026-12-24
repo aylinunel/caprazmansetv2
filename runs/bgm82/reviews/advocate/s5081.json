@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Genel müdürü fon soruşturmasında gözaltına alındı: Borsa İstanbul'un başına 'vekaleten' Atila Türeli getirildi",
+     "quote": "[cumhuriyet · 18:03] Genel müdürü fon soruşturmasında gözaltına alındı: Borsa İstanbul'un başına 'vekaleten' Atila Türeli getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Borsa İstanbul Genel Müdürü Atila Türeli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Borsa İstanbul'da yönetim değişikliği! Atila Türeli görevi vekaleten üstlendi",
+     "quote": "[sozcu · 17:44] Borsa İstanbul'da Enes Ergun'un yerine Atila Türeli geldi",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atamayı bir başlık selefin fon soruşturmasında gözaltısının sonucu, diğerleri sıradan bir yönetim değişikliği olarak öne çıkarıyor.",
-   "alternative_explanation": "Gözaltı bilgisi bağlam olarak eklenmiş olabilir; diğer kurumlar kısa duyuru başlığını kullanmış olabilir.",
+   "mechanism": "cumhuriyet 'getirildi' fiiliyle atamayı genel müdürün fon soruşturmasında gözaltına alınmasına bağlıyor; sozcu 'geldi' fiiliyle Enes Ergun'un yerine geçişi öne alıyor.",
+   "alternative_explanation": "Gözaltı bilgisi bir arka plan cümlesi olarak da okunabilir.",
    "missing_context": [
-    "Borsa İstanbul açıklamasının tam metni"
+    "Atamanın resmi gerekçesi"
    ]
   },
   {

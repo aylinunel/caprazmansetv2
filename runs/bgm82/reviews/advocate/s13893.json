@@ -169,12 +169,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
+     "quote": "[ahaber · 08:46] Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sermaye piyasası soruşturmasında 4 şüpheli tutuklandı",
+     "quote": "[dha · 08:58] Sermaye piyasası soruşturmasında 4 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -196,9 +196,12 @@
      ]
     }
    ],
-   "mechanism": "Tutuklama başlıkları aynı gelişmeyi veriyor.",
-   "alternative_explanation": "Farklılıklar sevk, talep ve tutuklama aşamalarından kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'tutuklandı' diyor; ana iddia aynı. Sevk ve talep başlıkları farklı aşamalar.",
+   "alternative_explanation": "Soruşturmanın adı ('fon' / 'sermaye piyasası') ajans tercihine bağlı.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "thematic-framing",

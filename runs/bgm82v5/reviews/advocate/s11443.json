@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 07:13] Kara para soruşturmasında 9 tutuklama daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 05:33] Sarıgül soruşturmasında 9 tutuklama daha",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sabah ve 10haber 'tutuklama daha' fiiliyle aynı gelişmeyi verir; soruşturmanın adı (kara para / Sarıgül) yalnızca kimin ilgili olduğunu belirten ayrıntıdır, ana iddia aynıdır.",
+   "alternative_explanation": "Kurumlar soruşturmayı farklı resmi adlarla anıyor olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı",
+    "9 ve 7 kişilik tutuklamaların aynı dalga olup olmadığı"
+   ]
+  }
+ ]
+}

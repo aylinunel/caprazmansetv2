@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Çapraz Manşet · Aynı olay, farklı manşet.</title>
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --maxw:1140px;
+  /* Type scale: every font size is one of these (tests_repo/test_type_scale.py lists the display exceptions). 13px is the floor. */
+  --fs-s:0.8125rem; --fs-m:0.875rem; --fs-b:1rem; --fs-l:1.125rem; --fs-h3:1.25rem;
+  --fs-h2:clamp(1.375rem,2.6vw,1.75rem); --fs-t:clamp(1.5rem,2.7vw,2.125rem); --fs-h1:clamp(2rem,4.2vw,3.25rem);
+  /* Shapes (tests_repo/test_shapes.py): cards, callouts, fields and labels --r, boxes inside a card and pop-ups --r-s, buttons and filter chips --pill */
+  --r:14px; --r-s:8px; --pill:999px; --card:16px 18px; --tag:2px 8px; --ctl:40px;
+}
+:root{
+  --cy:#0B9C96; --cy-glow:rgba(11,156,150,.28);
+}
+:root[data-theme="dark"]{
+  --cy:#2EE6C8; --cy-glow:rgba(46,230,200,.22);
+  --grid:rgba(255,255,255,.028);
+  --nm-out:7px 7px 16px rgba(0,0,0,.55),-6px -6px 14px rgba(255,255,255,.028);
+  --nm-sm:3px 3px 7px rgba(0,0,0,.55),-3px -3px 7px rgba(255,255,255,.03);
+  --nm-in:inset 3px 3px 7px rgba(0,0,0,.6),inset -3px -3px 7px rgba(255,255,255,.03);
+}
+:root{ --ok:#15803D;
+  --seq1:#FBE3B8; --seq2:#F3C275; --seq3:#DE9A3C; --seq4:#B45309;
+  --shadow:0 1px 0 rgba(27,24,19,.04);
+  --nm-out:none; --nm-sm:none; --nm-in:none;
+}
+:root[data-theme="dark"]{ --ok:#4ADE80;
+  --seq1:#4A3410; --seq2:#8A6118; --seq3:#C08828; --seq4:#F59E0B;
+  --shadow:none;
+}
+:root{
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --left:#E11D48; --right:#2563EB; --mid:#79839A;
+  --grain:none; --fibre:none; --dots:none; --dots-ink:none; --grid:transparent;
+}
+:root[data-theme="dark"]{
+  --left:#E8556B; --right:#4586EE; --mid:#C9C2B2; --band-line:#2a2a2a;
+  --grain:none; --fibre:none; --dots:none; --dots-ink:none;
+}
+:root{--shadow-pop:0 6px 24px rgba(0,0,0,.14)}
+:root[data-theme="dark"]{--shadow-pop:0 0 0 1px var(--line2),0 6px 24px rgba(0,0,0,.6)}
+:root{
+  --paper:#F5F0E3; --surface:#FBF8F0; --raise:#FFFDF7; --sunk:#EFE8D6;
+  --line:#DDD5C2; --line2:#C9C0AA; --ink:#1B1813; --ink2:#3A352C; --muted:#5E5749; --mist:#BDB4A0;
+  --np:#FBF8F0; --np-line:#DDD5C2; --hl:#F6C453; --hot:#B45309; --hot-fill:#FDE9C8;
+  --band:#1B1813; --band-ink:#F5F0E3; --band-mute:#BDB4A0; --band-card:#24211A; --band-line:#3A352B; --on-hl:#1B1813;
+  --ff-d:"Newsreader",Georgia,"Times New Roman",serif;
+  --ff-b:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ff-m:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --ff-w:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --ff-g:var(--ff-d);
+  --gap-sec:72px; --gap-blk:40px;
+}
+:root[data-theme="dark"]{
+  --paper:#1B1813; --surface:#24211A; --raise:#2B271F; --sunk:#14120E;
+  --line:#3A352B; --line2:#4E4839; --ink:#F5F0E3; --ink2:#DDD5C2; --muted:#BDB4A0; --mist:#8F8774;
+  --np:#24211A; --np-line:#3A352B; --hot:#F59E0B; --hot-fill:#3A2A0C; --band:#0F0D0A; --band-card:#1B1813;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-b)/1.55 var(--ff-b);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}button{font:inherit;color:inherit}
+a,button,summary,input{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+mark{background:var(--hl);color:var(--on-hl);border-radius:3px;padding:0 .12em;margin:0 -.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.w{max-width:calc(var(--maxw) + 48px);margin:auto;padding-inline:24px}
+.mono{font:500 var(--fs-s)/1.45 var(--ff-m);color:var(--muted);font-variant-numeric:tabular-nums}
+.ser{font-family:var(--ff-d)}
+.sk{position:absolute;left:-999px}.sk:focus{left:12px;top:8px;z-index:3;background:var(--raise);padding:10px 14px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:var(--pill);background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px}
+/* the key: a filled square for a known side, a hollow one for an unplaced outlet */
+.k{display:inline-block;flex:none;width:10px;height:10px;border-radius:2px;background:var(--c)}
+.sol{--c:var(--left)}.merkez{--c:var(--mid)}.sag{--c:var(--right)}
+.yok .k,.k.yok{background:none;border:1.5px solid var(--muted)}
+
+/* header */
+.nav{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;gap:20px;min-height:64px;max-width:1408px}
+.brand{display:flex;align-items:center;min-height:44px}.brand img{height:30px;width:auto;display:block}
+[data-theme=dark] .ll,html:not([data-theme=dark]) .ld{display:none}
+.nav ul{display:flex}.nav li a{display:flex;align-items:center;min-height:44px;padding:0 13px;font-size:var(--fs-m);text-decoration:none}
+.nav nav{margin-inline:auto}
+.tool{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--pill);background:none;font-size:var(--fs-m);text-decoration:none;cursor:pointer;white-space:nowrap}
+.tools{display:flex;gap:8px}.srch svg{display:none}.ico{padding:0}.menu{display:none}
+
+/* opening */
+.open{max-width:1408px;margin:auto;padding:16px 24px 0}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:0 56px}
+h1{font:500 var(--fs-h1)/1.04 var(--ff-d);letter-spacing:-.02em;margin:10px 0 12px}
+h1 span{display:block}
+.lede{max-width:46ch}.fact b{font-weight:600}.under .fact{display:none}
+.read{border-left:1px solid var(--line2);padding-left:32px;display:flex;flex-direction:column;justify-content:flex-end}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-weight:600}
+.who .mono{font-weight:500}
+.hl{font:500 var(--fs-t)/1.2 var(--ff-d);letter-spacing:-.01em;margin:8px 0 10px;text-wrap:pretty}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px;min-height:44px}
+.sc{display:flex;align-items:center;gap:12px;font-size:var(--fs-m)}
+.sc b{font:600 var(--fs-h3)/1 var(--ff-m);min-width:2ch;text-align:right}
+.ax{position:relative;height:1px;background:var(--line2);width:132px}
+.ax i{position:absolute;top:-5px;width:11px;height:11px;margin-left:-5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px var(--paper)}
+
+/* every headline, standing on the line */
+.rack{--slot:44px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:14px;scroll-snap-type:x proximity}
+.rack::-webkit-scrollbar{display:none}
+.strip{display:flex;align-items:flex-end;width:max-content;margin-inline:auto;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.grp+.grp.yok{margin-left:var(--slot)}
+.grp ul{display:flex;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.grp.yok ul{border-bottom:2px dashed var(--muted)}
+.sp{width:var(--slot);padding:0 1px;scroll-snap-align:center}
+.sp div{border-radius:var(--r-s) var(--r-s) 0 0;background:var(--raise);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-top:12px;animation:rise .42s cubic-bezier(.23,1,.32,1) backwards;animation-delay:calc(var(--i)*14ms)}
+.sp p{writing-mode:vertical-rl;text-orientation:sideways;transform:rotate(180deg);font:400 var(--fs-s)/1.16 var(--ff-d);max-height:388px;text-wrap:balance;margin-bottom:10px}
+.sp b{font:600 var(--fs-s)/1.16 var(--ff-b)}
+.sp mark{padding:.12em 0;margin:0}
+.sp i{display:block;width:100%;height:10px;background:var(--c)}
+.yok .sp i{background:none;border:1.5px solid var(--muted);border-bottom:0}
+.sp.on div{background:var(--ink);color:var(--paper);box-shadow:none}
+@media(hover:hover) and (pointer:fine){.sp:not(.on):hover div{background:var(--sunk)}}
+@keyframes rise{from{transform:translateY(56px);opacity:0}}
+.num{display:flex;min-height:24px}.num span{width:var(--slot);text-align:center;font:500 var(--fs-s)/24px var(--ff-m);color:var(--muted)}
+.cap{position:sticky;left:0;display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-s);font-weight:600;white-space:nowrap;line-height:22px}
+.cap em{font-style:normal;font-weight:400;color:var(--muted)}
+.grp.merkez .cap{gap:5px}
+/* native slider: one step per outlet */
+.sl{position:relative;margin-inline:auto;height:44px}
+.sl input{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:44px;margin:0;background:none;cursor:ew-resize;border-radius:var(--pill)}
+.sl::before{content:"";position:absolute;left:0;right:0;top:21.5px;height:1px;background:var(--line2)}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--th);height:12px;border-radius:var(--pill);background:var(--ink);border:0}
+.sl input::-moz-range-thumb{box-sizing:border-box;width:var(--th);height:12px;border-radius:var(--pill);background:var(--ink);border:0}
+.mini{display:none}
+.under{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 48px;align-items:center;padding:6px 0 0}
+.say{font-size:var(--fs-b);max-width:84ch}.say a{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;text-underline-offset:4px;white-space:nowrap}.say b{font-weight:600}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:var(--pill);border:1px solid var(--line2);background:none;cursor:pointer;text-align:left;font-size:var(--fs-m);line-height:1.35}
+.tabs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+
+/* sections */
+section.s{padding-top:var(--gap-sec)}
+.s h2{font:500 var(--fs-h1)/1.08 var(--ff-d);letter-spacing:-.02em;border-top:1px solid var(--ink);padding-top:18px}
+.s .in{color:var(--ink2);max-width:62ch;margin:10px 0 28px}
+/* stories: the same line, one dot per outlet */
+.tb{--p:14px;--d:10px}
+.zones,.row summary{display:grid;grid-template-columns:minmax(0,1fr) auto 20px;gap:0 32px;align-items:center}
+.zones{padding:6px 0;border-bottom:1px solid var(--ink)}
+.dots{display:grid;grid-template-columns:repeat(4,auto);gap:0 18px}
+.dots>*{display:flex;align-items:center;width:calc(var(--p)*var(--n));border-bottom:1px solid var(--line2);height:22px}
+.dots>.yok{border-bottom-style:dashed}
+.dots i{flex:none;width:var(--d);height:var(--d);margin-right:calc(var(--p) - var(--d));border-radius:50%;background:var(--c)}
+.dots .yok i{background:none;border:1.5px solid var(--muted)}
+.zones .dots>*{border:0;font-size:var(--fs-s);font-weight:600;gap:6px;overflow:visible;white-space:nowrap}
+.row{border-bottom:1px solid var(--line)}
+.row summary{cursor:pointer;padding:16px 0;min-height:44px;list-style:none}
+.row summary::-webkit-details-marker{display:none}
+.row h3{font:500 var(--fs-h3)/1.28 var(--ff-d)}
+.row summary .mono{display:block;margin-top:3px}
+.row svg{width:20px;height:20px}.row[open] svg{transform:rotate(180deg)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.row .pair{padding:4px 52px 26px 0}
+.q{border-top:2px solid var(--c);padding-top:10px}
+.q .ser{font-size:var(--fs-l);line-height:1.38;margin:6px 0 8px}
+.q .who{font-size:var(--fs-m)}
+@media(hover:hover){.row summary:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}}
+/* findings */
+.f h3{font:500 var(--fs-t)/1.16 var(--ff-d);letter-spacing:-.01em;max-width:26ch}
+.f>p,.f .note{color:var(--ink2);max-width:62ch;margin-top:8px}
+.tw{margin-top:30px}
+.tw .axis{position:relative;height:74px;margin:0 22px}
+.tw .axis::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--line2)}
+.tw .axis u{position:absolute;bottom:9.5px;height:2px;background:var(--ink);text-decoration:none}
+.tw .axis span{position:absolute;bottom:0;transform:translateX(-50%);display:grid;justify-items:center;gap:6px;font:600 var(--fs-h1)/1 var(--ff-m);letter-spacing:-.04em}
+.tw .axis span i{width:20px;height:20px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--paper)}
+.ends{display:flex;justify-content:space-between;margin:2px 0 18px}
+.tw .q .ser{font-size:var(--fs-h2);line-height:1.28}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:56px}
+.two .f{border-top:1px solid var(--line2);padding-top:20px}
+.two h3{font-size:var(--fs-h2)}
+.tick{margin-top:22px}.tick p{display:flex;gap:8px;align-items:center;font-size:var(--fs-m);flex-wrap:wrap}
+.tick p b{font:600 var(--fs-h3)/1 var(--ff-m)}
+.tick svg{display:block;width:100%;height:26px;margin:6px 0 6px;overflow:visible}
+.tick .ser{display:block;font-size:var(--fs-b);line-height:1.4;margin-bottom:18px}
+.th{position:relative;margin:92px 22px 0;height:1px;background:var(--line2)}
+.th i{position:absolute;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--paper)}
+.th span{position:absolute;bottom:18px;transform:translateX(-50%);text-align:center;font-size:var(--fs-m);line-height:1.3;white-space:nowrap}
+.th span b{display:block;font:600 var(--fs-h3)/1.2 var(--ff-m)}
+.ai{margin-top:40px;padding:var(--card);border:1px solid var(--line2);border-radius:var(--r);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.ai p{flex:1 1 480px}
+.tag{display:inline-block;font:500 var(--fs-s)/1.5 var(--ff-m);border:1px solid var(--ink2);border-radius:var(--r-s);padding:var(--tag);white-space:nowrap;margin-right:8px}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px}
+.how li{border-top:2px solid var(--ink);position:relative;padding:22px 28px 0 0}
+.how li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--paper)}
+.how h3{font:500 var(--fs-h2)/1.2 var(--ff-d)}.how p{color:var(--ink2);margin:4px 0 12px;max-width:34ch}
+.how strong{font:600 var(--fs-h2)/1 var(--ff-m);letter-spacing:-.03em}
+.end{padding:var(--gap-sec) 0;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.end p{font:500 var(--fs-t)/1.2 var(--ff-d);max-width:24ch}
+footer{background:var(--band);color:var(--band-ink);padding:36px 0}
+footer .w{display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between}
+footer p{font-size:var(--fs-m);color:var(--band-mute);max-width:56ch}footer .ser{font-size:var(--fs-l);color:var(--band-ink)}
+footer :focus-visible{outline-color:var(--band-ink)}
+
+@media(max-width:1180px){
+  .nav nav{display:none}.tools{margin-left:auto}.menu{display:block}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+  .under{grid-template-columns:1fr}
+  .menu ul{position:absolute;left:0;right:0;top:100%;display:block;background:var(--raise);border-block:1px solid var(--line);padding:8px 24px}
+  .menu li a{min-height:48px;padding:0;font-size:var(--fs-b)}
+}
+/* the line is wider than the screen: it scrolls under the thumb, the slider shows all of it */
+.wide .rack{margin-inline:-24px;padding-inline:calc(50vw - var(--slot)/2)}
+.wide .cap{left:16px}.wide .sp p,.wide .sp b{line-height:1.1}
+.wide .mini{display:flex;position:absolute;inset:0 22px;justify-content:space-between;align-items:center;margin-inline:-4px}
+.wide .mini i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--paper)}
+.wide .mini i.yok{background:var(--paper);border:1.5px solid var(--muted)}.wide .mini i.gap{visibility:hidden}
+.wide .sl input::-webkit-slider-thumb{background:none;border:2px solid var(--ink);height:32px;padding:0}
+.wide .sl input::-moz-range-thumb{background:none;border:2px solid var(--ink);height:32px}
+@media(max-width:760px){
+  :root{--gap-sec:56px}
+  .w,.open{padding-inline:16px}.wide .rack{margin-inline:-16px}
+  .nav .w{min-height:56px;gap:8px}.brand img{height:25px}.srch span{display:none}.srch svg{display:block}.srch{padding:0}.tools{gap:6px}.theme{display:none}.menu .theme{display:flex}
+  .menu ul{padding-inline:16px}
+  .open{padding-top:14px}
+  .top{display:block}h1{margin:6px 0 4px}.lede{display:none}.under .fact{display:inline}
+  .read{border:0;padding:12px 0 0}.hl{margin:4px 0}
+  .meta{justify-content:space-between;gap:0 10px;flex-wrap:nowrap}.meta .sc{gap:8px;font-size:var(--fs-s)}.meta .ax{width:64px}.meta .mono{white-space:nowrap}
+  .rack{margin-top:8px}.sp p{max-height:318px}
+  .under{grid-template-columns:1fr;gap:16px;padding-top:14px}
+  .zones,.row summary{grid-template-columns:minmax(0,1fr) 20px;gap:12px}
+  .dots{grid-column:1/-1;grid-row:2;gap:0 8px}.tb{--p:min(9px,calc((100vw - 56px)/40));--d:6.5px}
+  .zones{position:static}.zones>span:first-child,.zones>span:last-child{display:none}.zones .dots{grid-row:1}
+  .zones .dots>*{gap:4px}.zones .merkez .k{display:inline-block}.dots .merkez{--n:7!important}.zones .dots>*{letter-spacing:-.01em}
+  .row .pair{padding:0 0 22px}.pair,.two,.how{grid-template-columns:1fr}.pair{gap:20px}.two{gap:44px;margin-top:44px}
+  .how{border-left:2px solid var(--ink);margin-left:6px;gap:28px}.how li{border:0;padding:0 0 0 22px}.how li::before{left:-7px;top:9px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="sk" href="#icerik">İçeriğe geç</a>
+<header class="nav"><div class="w">
+  <a class="brand" href="#/" aria-label="Çapraz Manşet, giriş"><img class="ll" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20690.7%20128%22%20width%3D%22690.7%22%20height%3D%22128%22%20role%3D%22img%22%20aria-label%3D%22%C3%87apraz%20Man%C5%9Fet%20horizontal%20lockup%20on%20newsprint%22%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%231B1813%22%3E%3C/rect%3E%3Cpath%20d%3D%22M66.3%2068%2044.9%2071.8Q44.8%2069.9%2044.8%2068Q44.8%2059.1%2047.1%2051.1Q49.4%2043.2%2054.1%2037.2Q58.8%2031.2%2066.3%2027.8Q73.7%2024.4%2084.1%2024.4Q93.2%2024.4%2099.8%2027Q106.3%2029.6%20110.3%2034.1Q114.3%2038.5%20115.8%2044.3Q117.3%2050.1%20116.5%2056.4L97.8%2058.7Q98%2053.3%2096.4%2049.4Q94.9%2045.5%2091.6%2043.3Q88.4%2041.2%2083.5%2041.2Q79.4%2041.2%2076.1%2042.8Q72.9%2044.5%2070.7%2047.7Q68.5%2051%2067.4%2055.9Q66.3%2060.7%2066.3%2067.1Q66.3%2067.6%2066.3%2068Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3Cpath%20d%3D%22M71.2%20111.1Q66.4%20110.2%2062.4%20108.4Q54.9%20105%2050.1%2099Q45.3%2092.9%2043.1%2085.2Q42%2081.4%2041.5%2077.5L62.6%2073.7Q63.1%2078.4%2064.3%2082.3Q66.3%2088.4%2070.5%2091.7Q74.7%2095.1%2081%2095.1Q86.8%2095.1%2090.1%2092.4Q93.4%2089.8%2094.8%2085.1Q96.2%2080.4%2095.7%2074.6L115%2076.3Q115.6%2083.2%20114%2089.6Q112.5%2095.9%20108.4%20101Q104.3%20106%2097.4%20108.9Q91.6%20111.3%2083.7%20111.7L83.4%20114.2Q87.9%20114.2%2091.2%20115.1Q94.4%20116%2096.3%20117.9Q98.1%20119.9%2098.1%20123.3Q98.1%20128.4%2094.5%20131.3Q90.9%20134.1%2085.3%20135.1Q79.7%20136%2073.8%20135.2Q67.9%20134.4%2063.1%20132.1L66%20121.4Q67.7%20122.5%2070.9%20123.4Q74.2%20124.3%2077.5%20124.7Q80.8%20125%2083.2%20124.4Q85.5%20123.7%2085.5%20121.6Q85.5%20121%2085%20120.3Q84.5%20119.5%2083%20118.9Q81.5%20118.4%2078.4%20118.1Q75.4%20117.9%2070.3%20118.1Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3C/g%3E%3Cpath%20d%3D%22M180.5%20100.2Q174.3%20100.2%20170.2%2097.9Q166.1%2095.6%20163.8%2091.2Q161.5%2086.9%20160.6%2080.6Q159.6%2074.3%20159.6%2066.2Q159.6%2058.8%20160.5%2052.5Q161.3%2046.2%20163.5%2041.6Q165.7%2037%20169.8%2034.5Q173.9%2031.9%20180.3%2031.9Q186.4%2031.9%20190.2%2034.1Q194.1%2036.3%20196%2040Q197.9%2043.7%20198.2%2048.4Q198.5%2053.1%20197.6%2058.1L183.2%2059.7Q183.8%2054.7%20183.6%2051.1Q183.4%2047.5%20182.4%2045.6Q181.4%2043.7%20179.6%2043.7Q178.3%2043.7%20177.5%2044.9Q176.6%2046%20176.1%2048.4Q175.6%2050.9%20175.4%2054.8Q175.1%2058.8%20175.1%2064.4Q175.1%2073.4%20175.6%2078.7Q176.1%2084%20177.2%2086.2Q178.3%2088.5%20180%2088.5Q182.3%2088.5%20183.2%2085.5Q184.2%2082.6%20184.2%2078Q184.3%2073.3%20183.7%2068.3L198.5%2070.2Q199.7%2077.8%20199.1%2083.5Q198.5%2089.1%20196.2%2092.8Q193.8%2096.5%20189.8%2098.3Q185.9%20100.2%20180.5%20100.2ZM167.2%20113.5%20171.1%20106.5Q172.2%20107.4%20173.9%20108Q175.7%20108.6%20177.5%20108.8Q179.3%20109.1%20180.6%20108.7Q181.8%20108.3%20181.8%20107.2Q181.8%20106.7%20181.4%20106.1Q181.1%20105.6%20180.2%20105.1Q179.3%20104.7%20177.7%20104.6Q176.1%20104.5%20173.7%20104.9L174.8%2098.2H181.5L180.9%20101.8Q184%20101.3%20186.4%20102.1Q188.9%20102.8%20190.3%20104.5Q191.8%20106.2%20191.8%20108.8Q191.8%20112%20189.4%20114.1Q187.1%20116.2%20183.4%20116.9Q179.7%20117.7%20175.4%20116.9Q171.1%20116.1%20167.2%20113.5ZM199.2%2099%20210.2%2033H232L242.9%2099H226.9L221.2%2044.7H220.4L215.3%2099ZM209.2%2088V78H232.3V88ZM256.2%2081.6V69.2H261.8Q265.4%2069.2%20267%2066.3Q268.6%2063.4%20268.6%2056.7Q268.6%2051%20267%2048.1Q265.4%2045.3%20262.1%2045.3H256.2V33H264Q267.3%2033%20270.9%2034.4Q274.5%2035.8%20277.7%2038.7Q280.9%2041.6%20282.8%2046.2Q284.8%2050.9%20284.8%2057.4Q284.8%2065.3%20281.8%2070.7Q278.7%2076.1%20273.3%2078.8Q267.9%2081.6%20260.8%2081.6ZM245.1%2099V33H260.5V99ZM287.5%2099V33H305.7Q309.1%2033%20312.2%2033.8Q315.3%2034.5%20317.8%2036.1Q320.4%2037.7%20322.3%2040Q324.2%2042.3%20325.2%2045.4Q326.3%2048.6%20326.3%2052.6Q326.3%2055.9%20325.5%2058.8Q324.7%2061.7%20323%2063.9Q321.2%2066.2%20318.6%2067.8Q316%2069.3%20312.4%2069.9V70.8Q317.7%2071%20320.4%2073Q323.1%2075%20324.2%2078.3Q325.3%2081.7%20325.8%2086.1L327.5%2099H311.5L310.6%2088.4Q310.3%2085%20309.8%2082.2Q309.3%2079.5%20307.9%2077.9Q306.6%2076.3%20303.6%2076.2H302.9V99ZM302.9%2066H304.1Q307.5%2066%20309.1%2063.4Q310.8%2060.8%20310.8%2055Q310.8%2049.7%20309.4%2047.5Q308%2045.3%20304.9%2045.3H302.9ZM329.3%2099%20340.3%2033H362.1L373%2099H357L351.3%2044.7H350.5L345.4%2099ZM339.3%2088V78H362.4V88ZM375.2%2099V86.9L391.6%2045.8V45.5H375.2V33H407.2V45.1L390.7%2086.1V86.5H407.5V99ZM426.1%2099V33H451.4L456.3%2085H456.6L460.9%2033H485.3V99H470.8V47H470.5L463.3%2099H448.1L440.9%2047H440.6V99ZM487.5%2099%20498.5%2033H520.3L531.2%2099H515.2L509.5%2044.7H508.7L503.6%2099ZM497.5%2088V78H520.6V88ZM533.4%2099V33H550.2L562.6%2072.5H562.9V33H577.4V99H560.5L548.3%2059.5H548V99ZM600.2%20100.2Q594.5%20100.2%20590.4%2098.5Q586.3%2096.8%20583.9%2093.6Q581.5%2090.3%20581%2085.8Q580.4%2081.2%20581.9%2075.5L596.1%2073.6Q595.5%2077.4%20595.6%2081Q595.7%2084.5%20596.8%2086.8Q597.9%2089%20600.4%2089Q601.6%2089%20602.5%2088.4Q603.3%2087.8%20603.8%2086.6Q604.2%2085.4%20604.2%2083.5Q604.2%2079.8%20602.7%2077.2Q601.1%2074.5%20598.7%2072.5Q596.3%2070.5%20593.8%2068.8Q591.6%2067.2%20589.3%2065.3Q587%2063.5%20585.1%2061.1Q583.2%2058.8%20582.1%2055.8Q580.9%2052.8%20580.9%2048.9Q580.9%2043.8%20583.1%2039.9Q585.3%2036.1%20589.6%2033.9Q593.8%2031.8%20599.8%2031.8Q606.6%2031.8%20611%2034.5Q615.3%2037.2%20617.2%2042.2Q619%2047.3%20618.2%2054.3L604.3%2056.1Q604.6%2053.7%20604.6%2051.5Q604.5%2049.2%20604%2047.4Q603.5%2045.6%20602.5%2044.5Q601.4%2043.5%20599.8%2043.5Q598.7%2043.5%20597.9%2044.1Q597%2044.7%20596.6%2045.8Q596.1%2046.8%20596.1%2048.3Q596.1%2050.8%20597.3%2052.6Q598.5%2054.5%20600.5%2055.9Q602.4%2057.4%20604.5%2058.8Q607.4%2060.7%20610.1%2062.9Q612.8%2065%20615%2067.7Q617.1%2070.4%20618.4%2073.9Q619.6%2077.4%20619.6%2082Q619.6%2087.2%20617.7%2091.3Q615.7%2095.5%20611.5%2097.8Q607.2%20100.2%20600.2%20100.2ZM588.8%20113.5%20592.7%20106.5Q593.8%20107.4%20595.5%20108Q597.3%20108.6%20599.1%20108.8Q600.9%20109.1%20602.1%20108.7Q603.4%20108.3%20603.4%20107.2Q603.4%20106.7%20603%20106.1Q602.7%20105.6%20601.8%20105.1Q600.9%20104.7%20599.3%20104.6Q597.7%20104.5%20595.3%20104.9L596.4%2098.2H603.1L602.5%20101.8Q605.6%20101.3%20608%20102.1Q610.5%20102.8%20611.9%20104.5Q613.4%20106.2%20613.4%20108.8Q613.4%20112%20611%20114.1Q608.7%20116.2%20605%20116.9Q601.3%20117.7%20597%20116.9Q592.7%20116.1%20588.8%20113.5ZM622.6%2099V33H638.1V99ZM633.6%2099V86.4H651.8V99ZM633.6%2071.2V59.7H649.2V71.2ZM633.6%2045.6V33H651.8V45.6ZM664.3%2099V33H679.7V99ZM653.7%2045.5V33H690.2V45.5Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3C/svg%3E" alt=""><img class="ld" src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20690.7%20128%22%20width%3D%22690.7%22%20height%3D%22128%22%20role%3D%22img%22%20aria-label%3D%22%C3%87apraz%20Man%C5%9Fet%20horizontal%20lockup%20on%20ink%22%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20rx%3D%2218%22%20fill%3D%22%23F5F0E3%22%3E%3C/rect%3E%3Cpath%20d%3D%22M66.3%2068%2044.9%2071.8Q44.8%2069.9%2044.8%2068Q44.8%2059.1%2047.1%2051.1Q49.4%2043.2%2054.1%2037.2Q58.8%2031.2%2066.3%2027.8Q73.7%2024.4%2084.1%2024.4Q93.2%2024.4%2099.8%2027Q106.3%2029.6%20110.3%2034.1Q114.3%2038.5%20115.8%2044.3Q117.3%2050.1%20116.5%2056.4L97.8%2058.7Q98%2053.3%2096.4%2049.4Q94.9%2045.5%2091.6%2043.3Q88.4%2041.2%2083.5%2041.2Q79.4%2041.2%2076.1%2042.8Q72.9%2044.5%2070.7%2047.7Q68.5%2051%2067.4%2055.9Q66.3%2060.7%2066.3%2067.1Q66.3%2067.6%2066.3%2068Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3Cpath%20d%3D%22M71.2%20111.1Q66.4%20110.2%2062.4%20108.4Q54.9%20105%2050.1%2099Q45.3%2092.9%2043.1%2085.2Q42%2081.4%2041.5%2077.5L62.6%2073.7Q63.1%2078.4%2064.3%2082.3Q66.3%2088.4%2070.5%2091.7Q74.7%2095.1%2081%2095.1Q86.8%2095.1%2090.1%2092.4Q93.4%2089.8%2094.8%2085.1Q96.2%2080.4%2095.7%2074.6L115%2076.3Q115.6%2083.2%20114%2089.6Q112.5%2095.9%20108.4%20101Q104.3%20106%2097.4%20108.9Q91.6%20111.3%2083.7%20111.7L83.4%20114.2Q87.9%20114.2%2091.2%20115.1Q94.4%20116%2096.3%20117.9Q98.1%20119.9%2098.1%20123.3Q98.1%20128.4%2094.5%20131.3Q90.9%20134.1%2085.3%20135.1Q79.7%20136%2073.8%20135.2Q67.9%20134.4%2063.1%20132.1L66%20121.4Q67.7%20122.5%2070.9%20123.4Q74.2%20124.3%2077.5%20124.7Q80.8%20125%2083.2%20124.4Q85.5%20123.7%2085.5%20121.6Q85.5%20121%2085%20120.3Q84.5%20119.5%2083%20118.9Q81.5%20118.4%2078.4%20118.1Q75.4%20117.9%2070.3%20118.1Z%22%20fill%3D%22%231B1813%22%3E%3C/path%3E%3C/g%3E%3Cpath%20d%3D%22M180.5%20100.2Q174.3%20100.2%20170.2%2097.9Q166.1%2095.6%20163.8%2091.2Q161.5%2086.9%20160.6%2080.6Q159.6%2074.3%20159.6%2066.2Q159.6%2058.8%20160.5%2052.5Q161.3%2046.2%20163.5%2041.6Q165.7%2037%20169.8%2034.5Q173.9%2031.9%20180.3%2031.9Q186.4%2031.9%20190.2%2034.1Q194.1%2036.3%20196%2040Q197.9%2043.7%20198.2%2048.4Q198.5%2053.1%20197.6%2058.1L183.2%2059.7Q183.8%2054.7%20183.6%2051.1Q183.4%2047.5%20182.4%2045.6Q181.4%2043.7%20179.6%2043.7Q178.3%2043.7%20177.5%2044.9Q176.6%2046%20176.1%2048.4Q175.6%2050.9%20175.4%2054.8Q175.1%2058.8%20175.1%2064.4Q175.1%2073.4%20175.6%2078.7Q176.1%2084%20177.2%2086.2Q178.3%2088.5%20180%2088.5Q182.3%2088.5%20183.2%2085.5Q184.2%2082.6%20184.2%2078Q184.3%2073.3%20183.7%2068.3L198.5%2070.2Q199.7%2077.8%20199.1%2083.5Q198.5%2089.1%20196.2%2092.8Q193.8%2096.5%20189.8%2098.3Q185.9%20100.2%20180.5%20100.2ZM167.2%20113.5%20171.1%20106.5Q172.2%20107.4%20173.9%20108Q175.7%20108.6%20177.5%20108.8Q179.3%20109.1%20180.6%20108.7Q181.8%20108.3%20181.8%20107.2Q181.8%20106.7%20181.4%20106.1Q181.1%20105.6%20180.2%20105.1Q179.3%20104.7%20177.7%20104.6Q176.1%20104.5%20173.7%20104.9L174.8%2098.2H181.5L180.9%20101.8Q184%20101.3%20186.4%20102.1Q188.9%20102.8%20190.3%20104.5Q191.8%20106.2%20191.8%20108.8Q191.8%20112%20189.4%20114.1Q187.1%20116.2%20183.4%20116.9Q179.7%20117.7%20175.4%20116.9Q171.1%20116.1%20167.2%20113.5ZM199.2%2099%20210.2%2033H232L242.9%2099H226.9L221.2%2044.7H220.4L215.3%2099ZM209.2%2088V78H232.3V88ZM256.2%2081.6V69.2H261.8Q265.4%2069.2%20267%2066.3Q268.6%2063.4%20268.6%2056.7Q268.6%2051%20267%2048.1Q265.4%2045.3%20262.1%2045.3H256.2V33H264Q267.3%2033%20270.9%2034.4Q274.5%2035.8%20277.7%2038.7Q280.9%2041.6%20282.8%2046.2Q284.8%2050.9%20284.8%2057.4Q284.8%2065.3%20281.8%2070.7Q278.7%2076.1%20273.3%2078.8Q267.9%2081.6%20260.8%2081.6ZM245.1%2099V33H260.5V99ZM287.5%2099V33H305.7Q309.1%2033%20312.2%2033.8Q315.3%2034.5%20317.8%2036.1Q320.4%2037.7%20322.3%2040Q324.2%2042.3%20325.2%2045.4Q326.3%2048.6%20326.3%2052.6Q326.3%2055.9%20325.5%2058.8Q324.7%2061.7%20323%2063.9Q321.2%2066.2%20318.6%2067.8Q316%2069.3%20312.4%2069.9V70.8Q317.7%2071%20320.4%2073Q323.1%2075%20324.2%2078.3Q325.3%2081.7%20325.8%2086.1L327.5%2099H311.5L310.6%2088.4Q310.3%2085%20309.8%2082.2Q309.3%2079.5%20307.9%2077.9Q306.6%2076.3%20303.6%2076.2H302.9V99ZM302.9%2066H304.1Q307.5%2066%20309.1%2063.4Q310.8%2060.8%20310.8%2055Q310.8%2049.7%20309.4%2047.5Q308%2045.3%20304.9%2045.3H302.9ZM329.3%2099%20340.3%2033H362.1L373%2099H357L351.3%2044.7H350.5L345.4%2099ZM339.3%2088V78H362.4V88ZM375.2%2099V86.9L391.6%2045.8V45.5H375.2V33H407.2V45.1L390.7%2086.1V86.5H407.5V99ZM426.1%2099V33H451.4L456.3%2085H456.6L460.9%2033H485.3V99H470.8V47H470.5L463.3%2099H448.1L440.9%2047H440.6V99ZM487.5%2099%20498.5%2033H520.3L531.2%2099H515.2L509.5%2044.7H508.7L503.6%2099ZM497.5%2088V78H520.6V88ZM533.4%2099V33H550.2L562.6%2072.5H562.9V33H577.4V99H560.5L548.3%2059.5H548V99ZM600.2%20100.2Q594.5%20100.2%20590.4%2098.5Q586.3%2096.8%20583.9%2093.6Q581.5%2090.3%20581%2085.8Q580.4%2081.2%20581.9%2075.5L596.1%2073.6Q595.5%2077.4%20595.6%2081Q595.7%2084.5%20596.8%2086.8Q597.9%2089%20600.4%2089Q601.6%2089%20602.5%2088.4Q603.3%2087.8%20603.8%2086.6Q604.2%2085.4%20604.2%2083.5Q604.2%2079.8%20602.7%2077.2Q601.1%2074.5%20598.7%2072.5Q596.3%2070.5%20593.8%2068.8Q591.6%2067.2%20589.3%2065.3Q587%2063.5%20585.1%2061.1Q583.2%2058.8%20582.1%2055.8Q580.9%2052.8%20580.9%2048.9Q580.9%2043.8%20583.1%2039.9Q585.3%2036.1%20589.6%2033.9Q593.8%2031.8%20599.8%2031.8Q606.6%2031.8%20611%2034.5Q615.3%2037.2%20617.2%2042.2Q619%2047.3%20618.2%2054.3L604.3%2056.1Q604.6%2053.7%20604.6%2051.5Q604.5%2049.2%20604%2047.4Q603.5%2045.6%20602.5%2044.5Q601.4%2043.5%20599.8%2043.5Q598.7%2043.5%20597.9%2044.1Q597%2044.7%20596.6%2045.8Q596.1%2046.8%20596.1%2048.3Q596.1%2050.8%20597.3%2052.6Q598.5%2054.5%20600.5%2055.9Q602.4%2057.4%20604.5%2058.8Q607.4%2060.7%20610.1%2062.9Q612.8%2065%20615%2067.7Q617.1%2070.4%20618.4%2073.9Q619.6%2077.4%20619.6%2082Q619.6%2087.2%20617.7%2091.3Q615.7%2095.5%20611.5%2097.8Q607.2%20100.2%20600.2%20100.2ZM588.8%20113.5%20592.7%20106.5Q593.8%20107.4%20595.5%20108Q597.3%20108.6%20599.1%20108.8Q600.9%20109.1%20602.1%20108.7Q603.4%20108.3%20603.4%20107.2Q603.4%20106.7%20603%20106.1Q602.7%20105.6%20601.8%20105.1Q600.9%20104.7%20599.3%20104.6Q597.7%20104.5%20595.3%20104.9L596.4%2098.2H603.1L602.5%20101.8Q605.6%20101.3%20608%20102.1Q610.5%20102.8%20611.9%20104.5Q613.4%20106.2%20613.4%20108.8Q613.4%20112%20611%20114.1Q608.7%20116.2%20605%20116.9Q601.3%20117.7%20597%20116.9Q592.7%20116.1%20588.8%20113.5ZM622.6%2099V33H638.1V99ZM633.6%2099V86.4H651.8V99ZM633.6%2071.2V59.7H649.2V71.2ZM633.6%2045.6V33H651.8V45.6ZM664.3%2099V33H679.7V99ZM653.7%2045.5V33H690.2V45.5Z%22%20fill%3D%22%23F5F0E3%22%3E%3C/path%3E%3C/svg%3E" alt=""></a>
+  <nav aria-label="Ana gezinme"><ul><li><a href="#/olaylar">Olaylar</a></li><li><a href="#/anlati">Anlatı haritası</a></li><li><a href="#/oruntu">Örüntüler</a></li><li><a href="#/kurumlar">Kurumlar</a></li><li><a href="#/yontem">Nasıl çalışır</a></li></ul></nav>
+  <div class="tools">
+    <a class="tool srch" href="#/ara" aria-label="Olay, kurum, konu ara"><span>Olay, kurum, konu ara</span><svg class="ph" width="17" height="17" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>
+    <a class="tool" href="#/benim">Benim</a>
+    <button class="tool ico theme" type="button" aria-label="Açık/koyu tema"><svg width="17" height="17" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7.5 1.6a5.9 5.9 0 1 0 5.9 5.9 4.6 4.6 0 0 1-5.9-5.9Z"/></svg></button>
+    <details class="menu"><summary class="tool ico" aria-label="Menü"><svg width="17" height="17" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 4.5h11M2 10.5h11"/></svg></summary><ul><li><a href="#/olaylar">Olaylar</a></li><li><a href="#/anlati">Anlatı haritası</a></li><li><a href="#/oruntu">Örüntüler</a></li><li><a href="#/kurumlar">Kurumlar</a></li><li><a href="#/yontem">Nasıl çalışır</a></li><li><a class="theme" href="#tema" role="button">Açık / koyu tema</a></li></ul></details>
+  </div>
+</div></header>
+
+<main id="icerik">
+<div class="open" id="open">
+  <div class="top">
+    <div>
+      <p class="mono">Bu hafta 1.017 yeni olay · 56 kurum<br>23 Aralık 2026’da güncellendi</p>
+      <h1><span>Aynı olay,</span> <span>farklı manşet.</span></h1>
+      <p class="lede"><span class="fact"></span><br>Hüküm vermiyoruz; farkı ölçüyoruz.</p>
+    </div>
+    <div class="read" id="read"></div>
+  </div>
+  <div class="rack" id="rack" tabindex="-1"><div class="strip" id="strip"></div></div>
+  <div class="sl" id="sl"><div class="mini" id="mini" aria-hidden="true"></div><input type="range" id="rng" min="0" step="1" aria-label="Çizgide kurum seçin"></div>
+  <div class="under"><p class="say" id="say"></p><div class="tabs" id="tabs" role="group" aria-label="Çizgideki olay"></div></div>
+</div>
+
+<div class="w">
+<section class="s" aria-labelledby="h-o">
+  <h2 id="h-o">Haftanın öteki büyük olayları</h2>
+  <p class="in">Her nokta, olayı haber yapan bir kurum. Bir satırı açın: soldan ve sağdan, birbirine yakın saatlerde atılmış iki başlık yan yana gelir. İki başlığın ayrıldığı sözcükler sarı.</p>
+  <div class="tb"><div class="zones" id="zones"></div><div id="rows"></div></div>
+  <p style="margin-top:12px"><a class="lnk" href="#/olaylar">Bütün olaylar →</a></p>
+</section>
+
+<section class="s" aria-labelledby="h-b">
+  <h2 id="h-b">Ne bulduk?</h2>
+  <div class="f" style="margin-top:26px">
+    <h3>Bir sözcük farkla yüklü dil puanı 18’den 84’e çıkıyor.</h3>
+    <p>Bu hafta neredeyse aynı cümleyi kullanan 5 başlık çifti var; ikisi burada. İlkinin tek farkı bir sözcük; ikincisinde bir sözcük ve bir ünlem işareti. Çizgi bu kez yüklü dil puanını gösteriyor: 0 en düşük, 100 en yüksek.</p>
+    <div id="twins"></div>
+    <p class="note">Cümle ortak bir ajans metninden gelmiş olabilir. Puan yalnızca başlığın dilini ölçer; haberin doğruluğunu ölçmez.</p>
+  </div>
+  <div class="two">
+    <div class="f">
+      <h3>232 olay bir tarafın kör noktasında kaldı.</h3>
+      <p>Her çentik bir olay. 1 Eylül’den bu yana 20.903 olayın 232’sini bir taraf, kendi sayısına göre belirgin biçimde az verdi. Kör nokta bir suçlama değildir.</p>
+      <div class="tick sol"><p><i class="k"></i><b>90</b> olayı sol kurumlar az verdi</p><svg viewBox="0 0 142 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0V10M1.5 0V10M2.5 0V10M3.5 0V10M4.5 0V10M5.5 0V10M6.5 0V10M7.5 0V10M8.5 0V10M9.5 0V10M10.5 0V10M11.5 0V10M12.5 0V10M13.5 0V10M14.5 0V10M15.5 0V10M16.5 0V10M17.5 0V10M18.5 0V10M19.5 0V10M20.5 0V10M21.5 0V10M22.5 0V10M23.5 0V10M24.5 0V10M25.5 0V10M26.5 0V10M27.5 0V10M28.5 0V10M29.5 0V10M30.5 0V10M31.5 0V10M32.5 0V10M33.5 0V10M34.5 0V10M35.5 0V10M36.5 0V10M37.5 0V10M38.5 0V10M39.5 0V10M40.5 0V10M41.5 0V10M42.5 0V10M43.5 0V10M44.5 0V10M45.5 0V10M46.5 0V10M47.5 0V10M48.5 0V10M49.5 0V10M50.5 0V10M51.5 0V10M52.5 0V10M53.5 0V10M54.5 0V10M55.5 0V10M56.5 0V10M57.5 0V10M58.5 0V10M59.5 0V10M60.5 0V10M61.5 0V10M62.5 0V10M63.5 0V10M64.5 0V10M65.5 0V10M66.5 0V10M67.5 0V10M68.5 0V10M69.5 0V10M70.5 0V10M71.5 0V10M72.5 0V10M73.5 0V10M74.5 0V10M75.5 0V10M76.5 0V10M77.5 0V10M78.5 0V10M79.5 0V10M80.5 0V10M81.5 0V10M82.5 0V10M83.5 0V10M84.5 0V10M85.5 0V10M86.5 0V10M87.5 0V10M88.5 0V10M89.5 0V10" stroke="var(--c)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><p class="mono">Bu olayların en yaygını · 27 kurum</p><span class="ser">Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı</span></div>
+      <div class="tick sag"><p><i class="k"></i><b>142</b> olayı sağ kurumlar az verdi</p><svg viewBox="0 0 142 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 0V10M1.5 0V10M2.5 0V10M3.5 0V10M4.5 0V10M5.5 0V10M6.5 0V10M7.5 0V10M8.5 0V10M9.5 0V10M10.5 0V10M11.5 0V10M12.5 0V10M13.5 0V10M14.5 0V10M15.5 0V10M16.5 0V10M17.5 0V10M18.5 0V10M19.5 0V10M20.5 0V10M21.5 0V10M22.5 0V10M23.5 0V10M24.5 0V10M25.5 0V10M26.5 0V10M27.5 0V10M28.5 0V10M29.5 0V10M30.5 0V10M31.5 0V10M32.5 0V10M33.5 0V10M34.5 0V10M35.5 0V10M36.5 0V10M37.5 0V10M38.5 0V10M39.5 0V10M40.5 0V10M41.5 0V10M42.5 0V10M43.5 0V10M44.5 0V10M45.5 0V10M46.5 0V10M47.5 0V10M48.5 0V10M49.5 0V10M50.5 0V10M51.5 0V10M52.5 0V10M53.5 0V10M54.5 0V10M55.5 0V10M56.5 0V10M57.5 0V10M58.5 0V10M59.5 0V10M60.5 0V10M61.5 0V10M62.5 0V10M63.5 0V10M64.5 0V10M65.5 0V10M66.5 0V10M67.5 0V10M68.5 0V10M69.5 0V10M70.5 0V10M71.5 0V10M72.5 0V10M73.5 0V10M74.5 0V10M75.5 0V10M76.5 0V10M77.5 0V10M78.5 0V10M79.5 0V10M80.5 0V10M81.5 0V10M82.5 0V10M83.5 0V10M84.5 0V10M85.5 0V10M86.5 0V10M87.5 0V10M88.5 0V10M89.5 0V10M90.5 0V10M91.5 0V10M92.5 0V10M93.5 0V10M94.5 0V10M95.5 0V10M96.5 0V10M97.5 0V10M98.5 0V10M99.5 0V10M100.5 0V10M101.5 0V10M102.5 0V10M103.5 0V10M104.5 0V10M105.5 0V10M106.5 0V10M107.5 0V10M108.5 0V10M109.5 0V10M110.5 0V10M111.5 0V10M112.5 0V10M113.5 0V10M114.5 0V10M115.5 0V10M116.5 0V10M117.5 0V10M118.5 0V10M119.5 0V10M120.5 0V10M121.5 0V10M122.5 0V10M123.5 0V10M124.5 0V10M125.5 0V10M126.5 0V10M127.5 0V10M128.5 0V10M129.5 0V10M130.5 0V10M131.5 0V10M132.5 0V10M133.5 0V10M134.5 0V10M135.5 0V10M136.5 0V10M137.5 0V10M138.5 0V10M139.5 0V10M140.5 0V10M141.5 0V10" stroke="var(--c)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><p class="mono">Bu olayların en yaygını · 21 kurum</p><span class="ser">Özgür Özel’den Emir Sarıgül hakkında suç duyurusu ve tazminat davası</span></div>
+      <a class="lnk" href="#/olaylar?t=kor">Kör noktaları aç →</a>
+    </div>
+    <div class="f">
+      <h3>Sol ve sağ en çok iç siyasette ayrışıyor.</h3>
+      <p>Sol bloğun başlıklarının %25’i, sağ bloğunkilerin %15’i bu konuda. Bu, neyin haber yapıldığındaki fark; nasıl yazıldığındaki değil.</p>
+      <div class="th" role="img" aria-label="İç siyasetin başlıklar içindeki payı: sağ blok yüzde 15, sol blok yüzde 25"><span class="sag" style="left:50%"><b>%15</b>Sağ bloğu<br>15 kurum</span><i class="sag" style="left:50%"></i><span class="sol" style="left:83.33%"><b>%25</b>Sol bloğu<br>6 kurum</span><i class="sol" style="left:83.33%"></i></div>
+      <p class="ends mono" style="margin-top:14px"><span>%0</span><span>İç siyasetin payı</span><span>%30</span></p>
+      <a class="lnk" href="#/oruntu?q=secim">Kim neyi haber yapıyor →</a>
+    </div>
+  </div>
+  <div class="ai"><p><span class="tag">AI HİPOTEZİ</span>Sitenin 8 ölçüsü arasındaki 28 ilişkiden 5’i şansla açıklanamayacak kadar güçlü. Ölçülerin ikisi yapay zekâ incelemesine dayanıyor.</p><a class="lnk" href="#/oruntu">Örüntüleri aç →</a></div>
+</section>
+
+<section class="s" aria-labelledby="h-n">
+  <h2 id="h-n">Nasıl çalışır?</h2>
+  <ol class="how">
+    <li><h3>Karşılaştır</h3><p>Aynı olayın bütün başlıklarını yan yana koyarız.</p><strong>820.411</strong> <span class="mono">başlık</span></li>
+    <li><h3>Fark et</h3><p>Kurumlar arasında ayrışan sözcükleri işaretleriz.</p><strong>20.903</strong> <span class="mono">olay</span></li>
+    <li><h3>Ölç</h3><p>Bu farkların haftalar boyunca tekrar edip etmediğini sayarız.</p><strong>56</strong> <span class="mono">kurum</span></li>
+  </ol>
+  <p style="margin-top:20px"><a class="lnk" href="#/yontem">Yöntem, sözlük ve sınırlar →</a></p>
+</section>
+<div class="end"><p>Merak ettiğiniz olayı seçin, bütün başlıklarını okuyun.</p><a class="btn" href="#/olaylar">20.903 olaya göz atın</a></div>
+</div>
+</main>
+<footer><div class="w"><div><p class="ser">Aynı olay, farklı manşet.</p><p>Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p><p>Hüküm vermiyoruz; farkı ölçüyoruz.</p></div><p>1 Eylül – 23 Aralık 2026. Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p></div></footer>
+
+<script type="application/json" id="data">{"stories":[{"id":"s22203","title":"Cem Küçük ve Tahir Sarıkaya Tahliye Edildi","list":[{"outlet":"BirGün","lean":16,"time":"2026-12-22T12:24","score":10,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi!"},{"outlet":"Cumhuriyet","lean":30,"time":"2026-12-22T12:23","score":5,"headline":"Son Dakika... Savcı tutukluluk istedi, Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Diken","lean":34,"time":"2026-12-22T12:26","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı"},{"outlet":"T24","lean":38,"time":"2026-12-22T12:21","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Sözcü","lean":42,"time":"2026-12-22T12:19","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Haberler.com","lean":50,"time":"2026-12-22T12:16","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Mynet","lean":50,"time":"2026-12-22T12:17","score":10,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi! Suçlamalar nelerdi?"},{"outlet":"Habertürk","lean":55,"time":"2026-12-22T12:21","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"NTV","lean":58,"time":"2026-12-22T12:32","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya'ya tahliye"},{"outlet":"Karar","lean":60,"time":"2026-12-22T12:23","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Hürriyet","lean":62,"time":"2026-12-22T12:09","score":5,"headline":"Gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Milli Gazete","lean":72,"time":"2026-12-22T12:29","score":10,"headline":"Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı çıktı!"},{"outlet":"Türkiye Gazetesi","lean":76,"time":"2026-12-22T13:18","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı"},{"outlet":"Sabah","lean":80,"time":"2026-12-22T12:25","score":5,"headline":"Son dakika | Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı"},{"outlet":"Star","lean":80,"time":"2026-12-22T14:51","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Yeni Şafak","lean":82,"time":"2026-12-22T12:19","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Takvim","lean":84,"time":"2026-12-22T12:43","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya davasında ilk duruşma: Savcı tutukluluklarının devamını istedi, mahkeme tahliye kararı verdi"},{"outlet":"A Haber","lean":85,"time":"2026-12-22T12:19","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Yeni Akit","lean":92,"time":"2026-12-22T12:22","score":5,"headline":"4,5 aylık tutukluluk ilk celsede sona erdi: Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı"},{"outlet":"10Haber","lean":null,"time":"2026-12-22T13:21","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Akşam","lean":null,"time":"2026-12-22T13:11","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"ANKA Haber Ajansı","lean":null,"time":"2026-12-22T12:41","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya’nın tahliyesine karar verildi"},{"outlet":"BBC News Türkçe","lean":null,"time":"2026-12-22T12:32","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya serbest bırakıldı"},{"outlet":"Diriliş Postası","lean":null,"time":"2026-12-22T12:27","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Evrensel","lean":null,"time":"2026-12-22T12:25","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya hakkında tahliye kararı"},{"outlet":"Kısa Dalga","lean":null,"time":"2026-12-22T12:53","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Onedio","lean":null,"time":"2026-12-22T12:10","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya Tahliye Edildi"},{"outlet":"Posta","lean":null,"time":"2026-12-22T13:16","score":5,"headline":"Gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"soL Haber","lean":null,"time":"2026-12-22T10:03","score":17,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi: Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları..."},{"outlet":"TELE1","lean":null,"time":"2026-12-22T13:27","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"TGRT Haber","lean":null,"time":"2026-12-22T13:03","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"},{"outlet":"Yeni Asya","lean":null,"time":"2026-12-22T17:00","score":5,"headline":"Cem Küçük ve Tahir Sarıkaya tahliye edildi"}]},{"id":"s22422","title":"Clint Eastwood 96 yaşında hayatını kaybetti","list":[{"outlet":"BirGün","lean":16,"time":"2026-12-23T05:13","score":5,"headline":"Hollywood'da bir devir kapandı: Oyuncu ve yönetmen Clint Eastwood 96 yaşında yaşamını yitirdi"},{"outlet":"Cumhuriyet","lean":30,"time":"2026-12-23T08:44","score":5,"headline":"Hollywood'un efsanesi Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"Diken","lean":34,"time":"2026-12-23T08:16","score":5,"headline":"Clint Eastwood hayatını kaybetti"},{"outlet":"Sözcü","lean":42,"time":"2026-12-23T06:32","score":5,"headline":"Hollywood'un efsane ismi Clint Eastwood hayatını kaybetti"},{"outlet":"Haberler.com","lean":50,"time":"2026-12-23T05:20","score":10,"headline":"Clint Eastwood 96 yaşında hayatını kaybetti! 70 yıllık kariyerine 4 Oscar sığdırdı"},{"outlet":"Mynet","lean":50,"time":"2026-12-23T07:51","score":5,"headline":"Clint Eastwood kimdir, kaç yaşındaydı? Clint Eastwood neden öldü?"},{"outlet":"Habertürk","lean":55,"time":"2026-12-23T06:09","score":5,"headline":"Clint Eastwood hayatını kaybetti"},{"outlet":"CNN Türk","lean":56,"time":"2026-12-23T07:23","score":5,"headline":"Hollywood efsanesi Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"NTV","lean":58,"time":"2026-12-23T05:23","score":5,"headline":"Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"Karar","lean":60,"time":"2026-12-23T07:16","score":5,"headline":"Usta oyuncu ve yönetmen Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"TRT Haber","lean":70,"time":"2026-12-23T06:48","score":5,"headline":"Usta oyuncu ve yönetmen Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"Milli Gazete","lean":72,"time":"2026-12-23T09:00","score":10,"headline":"Hollywood'un efsane ismi Clint Eastwood hayatını kaybetti! Ölüm nedeni açıklandı"},{"outlet":"Türkiye Gazetesi","lean":76,"time":"2026-12-23T05:48","score":5,"headline":"ABD'li oyuncu ve yönetmen Clint Eastwood hayatını kaybetti"},{"outlet":"Haber7","lean":78,"time":"2026-12-23T07:00","score":5,"headline":"Efsane sanatçı Clint Eastwood hayatını kaybetti"},{"outlet":"Sabah","lean":80,"time":"2026-12-23T07:00","score":15,"headline":"Kovboy filmlerinin aranan yüzüydü! Hollywood'un efsanesi Clint Eastwood hayata veda etti! 70 yıllık kariyeriyle iz bırakmıştı..."},{"outlet":"Star","lean":80,"time":"2026-12-23T08:40","score":5,"headline":"Oscarlı oyuncu Clint Eastwood hayatını kaybetti"},{"outlet":"Takvim","lean":84,"time":"2026-12-23T08:52","score":5,"headline":"Western filmlerinin unutulmaz kovboyu Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"A Haber","lean":85,"time":"2026-12-23T08:41","score":10,"headline":"Western filmlerinin unutulmaz kovboyu Clint Eastwood hayatını kaybetti!"},{"outlet":"10Haber","lean":null,"time":"2026-12-23T07:04","score":5,"headline":"Dünya sineması büyük bir oyuncusunu ama daha da büyük bir yönetmenini kaybetti, Clint Eastwood 96 yaşında aramızdan ayrıldı"},{"outlet":"Akşam","lean":null,"time":"2026-12-23T08:43","score":5,"headline":"Hollywood'un efsanesi Clint Eastwood hayatını kaybetti"},{"outlet":"Anadolu Ajansı","lean":null,"time":"2026-12-23T08:35","score":5,"headline":"Oscarlı oyuncu ve yönetmen Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"BBC News Türkçe","lean":null,"time":"2026-12-23T05:19","score":5,"headline":"Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"bianet","lean":null,"time":"2026-12-23T06:53","score":5,"headline":"Clint Eastwood 96 yaşında aramızdan ayrıldı"},{"outlet":"Diriliş Postası","lean":null,"time":"2026-12-23T09:04","score":5,"headline":"Clint Eastwood hayatını kaybetti"},{"outlet":"DW Türkçe","lean":null,"time":"2026-12-23T08:29","score":5,"headline":"Oscar sahibi Clint Eastwood 96 yaşında hayatını kaybetti"},{"outlet":"Evrensel","lean":null,"time":"2026-12-23T06:16","score":5,"headline":"Western filmlerinin efsanesi Clint Eastwood hayatını kaybetti"},{"outlet":"Onedio","lean":null,"time":"2026-12-23T07:25","score":5,"headline":"Hollywood Efsanesi Clint Eastwood'dan Acı Haber Geldi: 96 Yaşındaki Oyuncunun Ölüm Nedenini Ailesi Açıkladı"},{"outlet":"Posta","lean":null,"time":"2026-12-23T08:29","score":10,"headline":"Hollywood'un efsane ismi Clint Eastwood 96 yaşında hayatını kaybetti!"},{"outlet":"soL Haber","lean":null,"time":"2026-12-23T05:35","score":5,"headline":"ABD’li oyuncu Clint Eastwood yaşamını yitirdi"},{"outlet":"Sondakika.com","lean":null,"time":"2026-12-23T05:21","score":10,"headline":"Hollywood'un usta ismi Clint Eastwood öldü! Acı haberi temsilcisi duyurdu"},{"outlet":"TGRT Haber","lean":null,"time":"2026-12-23T05:03","score":5,"headline":"Sinemanın usta ismi Clint Eastwood hayatını kaybetti"}]}],"rows":[{"id":"s22105","title":"Konya'da 6 katlı bina çöktü: 11 kişi sağ kurtarıldı, 2 kişi hayatını kaybetti","topic":"afet","outlets":28,"headlines":44,"by":{"sag":10,"sol":3,"merkez":3,"yok":12},"left":{"outlet":"BirGün","lean":16,"time":"2026-12-22T00:12","score":5,"headline":"Konya'da 6 katlı bir bina kısmen çöktü: 1 yurttaş yaşamını yitirdi"},"right":{"outlet":"Takvim","lean":84,"time":"2026-12-21T23:57","score":30,"headline":"Konya'da bina faciası! Güçlendirme sırasında çöktü: 11 kişi kurtarıldı 2 kişi hayatını kaybetti! Soruşturmada 6 şüpheli gözaltında"}},{"id":"s22157","title":"2027 yılı asgari ücret 36 bin 521 lira oldu","topic":"toplum","outlets":28,"headlines":43,"by":{"sag":7,"sol":3,"merkez":3,"yok":15},"left":{"outlet":"Diken","lean":34,"time":"2026-12-22T20:42","score":5,"headline":"Asgari ücret belli oldu: 36 bin 521 lira"},"right":{"outlet":"A Haber","lean":85,"time":"2026-12-22T20:50","score":19,"headline":"2027 yılı asgari ücreti belli oldu! Yüzde 30 zamla net 36 bin 521 lira"}},{"id":"s21668","title":"Van'da 5.7 büyüklüğünde deprem","topic":"afet","outlets":27,"headlines":68,"by":{"sag":9,"sol":3,"merkez":3,"yok":12},"left":{"outlet":"Diken","lean":34,"time":"2026-12-21T16:32","score":5,"headline":"Van'da 5,4 büyüklüğünde deprem"},"right":{"outlet":"Sabah","lean":80,"time":"2026-12-21T16:48","score":25,"headline":"SON DAKİKA | Van'da 5.4 büyüklüğünde deprem: Panik anları kameraya anbean yansıdı!"}},{"id":"s21943","title":"Hrant Dink cinayetinde yeni soruşturma: İkinci tetikçi şüphesi araştırılacak","topic":"toplum","outlets":25,"headlines":26,"by":{"sag":8,"sol":4,"merkez":3,"yok":10},"left":{"outlet":"Cumhuriyet","lean":30,"time":"2026-12-21T09:52","score":14,"headline":"Hrant Dink cinayetinde yeni soruşturma: 'İkinci tetikçi' şüphesi!"},"right":{"outlet":"Karar","lean":60,"time":"2026-12-21T09:51","score":5,"headline":"Hrant Dink cinayetinde yıllar sonra yeni soruşturma: Kamera ve ses kayıtları tek tetikçi kabulüyle çelişiyor"}},{"id":"s22160","title":"Özgür Özel ve üç milletvekilinin dokunulmazlık dosyası Meclis'te","topic":"toplum","outlets":24,"headlines":25,"by":{"sag":9,"sol":5,"merkez":3,"yok":7},"left":{"outlet":"Cumhuriyet","lean":30,"time":"2026-12-22T17:11","score":5,"headline":"Son dakika... Özgür Özel ve Mustafa Sarıgül de aralarında: 4 dokunulmazlık dosyası TBMM'de"},"right":{"outlet":"Star","lean":80,"time":"2026-12-22T17:11","score":10,"headline":"Dokunulmazlık dosyaları Meclis'te! Aralarında Özgür Özel de var"}},{"id":"s21612","title":"TFF yöneticisi Tahir Ediz Kıray yasa dışı bahis soruşturmasında gözaltına alındı","topic":"yargi","outlets":23,"headlines":28,"by":{"sag":9,"sol":3,"merkez":2,"yok":9},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-18T11:40","score":5,"headline":"Tahir Ediz Kıray kimdir, nereli? TFF Yönetim Kurulu Üyesi Tahir Ediz Kıray neden gözaltına alındı?"},"right":{"outlet":"Milli Gazete","lean":72,"time":"2026-12-18T13:35","score":14,"headline":"Tahir Ediz Kıray kimdir, neden gözaltına alındı? Beşiktaş ve TFF kariyeri, 700 milyon TL iddiası"}},{"id":"s22330","title":"Cumhurbaşkanı Erdoğan Ankara'da bir kafede vatandaşlarla sohbet etti","topic":"siyaset","outlets":22,"headlines":28,"by":{"sag":13,"merkez":3,"sol":1,"yok":5},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-23T01:05","score":5,"headline":"Cumhurbaşkanı Erdoğan, kafede vatandaşlarla bir araya geldi"},"right":{"outlet":"Haber7","lean":78,"time":"2026-12-22T22:47","score":15,"headline":"Başkan Erdoğan vatandaşlarla bir araya geldi! Sürpriz ziyaret samimi sohbet!"}},{"id":"s21694","title":"2027 yılı Bütçe Kanunu TBMM Genel Kurulu'nda kabul edildi","topic":"siyaset","outlets":21,"headlines":27,"by":{"sag":9,"sol":2,"merkez":2,"yok":8},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-21T00:32","score":5,"headline":"2027 yılı Bütçe Kanunu TBMM Genel Kurulu'nda kabul edildi"},"right":{"outlet":"Türkiye Gazetesi","lean":76,"time":"2026-12-21T00:32","score":5,"headline":"2027 yılı bütçesi TBMM'de kabul edildi"}},{"id":"s21877","title":"Van'da 5,7'lik deprem sonrası eğitime ara: Muradiye'de okullar 2 gün tatil edildi","topic":"afet","outlets":21,"headlines":26,"by":{"sag":10,"sol":2,"merkez":3,"yok":6},"left":{"outlet":"Cumhuriyet","lean":30,"time":"2026-12-21T18:04","score":5,"headline":"Peş peşe depremlerin ardından: Muradiye'de okullar hafta sonuna kadar tatil edildi"},"right":{"outlet":"Milli Gazete","lean":72,"time":"2026-12-21T18:10","score":14,"headline":"Van'da peş peşe depremler olmuştu! Muradiye'de okullar tatil edildi"}},{"id":"s22377","title":"Cumhurbaşkanı Erdoğan'dan Reşat Sözen için taziye mesajı","topic":"siyaset","outlets":21,"headlines":24,"by":{"sag":10,"merkez":4,"sol":1,"yok":6},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-23T08:11","score":9,"headline":"AK Parti’nin acı kaybı: Erdoğan’ın yol arkadaşı Reşat Sözen hayatını kaybetti"},"right":{"outlet":"TRT Haber","lean":70,"time":"2026-12-23T08:11","score":5,"headline":"Cumhurbaşkanı Erdoğan'dan taziye mesajı"}},{"id":"s22347","title":"Resmi Gazete'de yayımlandı: YÖK üyeliklerine 4 yeni isim seçildi","topic":"toplum","outlets":21,"headlines":22,"by":{"sag":8,"sol":4,"merkez":2,"yok":7},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-23T00:28","score":5,"headline":"YÖK üyeliklerine 4 yeni isim seçildi"},"right":{"outlet":"Haber7","lean":78,"time":"2026-12-23T00:47","score":10,"headline":"YÖK üyeliklerine 4 yeni isim seçildi! Resmi Gazete'de yayımlandı"}},{"id":"s21727","title":"Kırmızı bültenle aranan suç örgütü lideri Camgöz, Arjantin'den Türkiye'ye getirildi","topic":"toplum","outlets":20,"headlines":34,"by":{"sag":8,"sol":3,"merkez":2,"yok":7},"left":{"outlet":"Sözcü","lean":42,"time":"2026-12-19T11:00","score":5,"headline":"Kırmızı bültenle aranıyordu... Suç örgütü yöneticisi Lider Camgöz Türkiye'ye getiriliyor"},"right":{"outlet":"Star","lean":80,"time":"2026-12-19T11:01","score":19,"headline":"Lider Camgöz 13 bin km uzakta yakalandı! Türkiye'ye getiriliyor"}}],"twins":[{"id":"s21753","outlets":8,"left":{"outlet":"BirGün","lean":16,"time":"2026-12-21T13:49","score":18,"headline":"İsrail'in ateşkese rağmen Gazze'ye düzenlediği saldırılarda son 24 saatte 3 Filistinli hayatını kaybetti"},"right":{"outlet":"TRT Haber","lean":70,"time":"2026-12-21T13:53","score":84,"headline":"Katil İsrail'in ateşkese rağmen Gazze'ye düzenlediği saldırılarda son 24 saatte 3 Filistinli hayatını kaybetti"}},{"id":"s21792","outlets":8,"left":{"outlet":"BirGün","lean":16,"time":"2026-12-21T15:12","score":9,"headline":"İsrail'in yardım girişini kısıtladığı Gazze'de bir bebek daha soğuktan hayatını kaybetti"},"right":{"outlet":"Sabah","lean":80,"time":"2026-12-21T15:31","score":80,"headline":"Soykırımcı İsrail'in yardım girişini kısıtladığı Gazze'de bir bebek daha soğuktan hayatını kaybetti!"}}],"openRow":"s22157"}</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("data").textContent),$=function(i){return document.getElementById(i)},root=document.documentElement;
+var esc=function(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var SIDE={sol:"Sol",merkez:"Merkez",sag:"Sağ",yok:"Yerleşimsiz"};
+var side=function(l){return l==null?"yok":l<45?"sol":l>55?"sag":"merkez"};
+var clock=function(t){return +t.slice(8,10)+" Aralık "+t.slice(11)};
+var place=function(o){return SIDE[side(o.lean)]+(o.lean==null?"":" "+o.lean)};
+/* a word without case, punctuation or the suffix after an apostrophe */
+var bare=function(w){return w.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}'’.,]/gu,"").replace(/^['’.,]+|['’.,]+$/g,"")};
+var key=function(w){return bare(w).split(/['’]/)[0]};
+var keys=function(h){return new Set(h.split(/\s+/).map(key).filter(Boolean))};
+/* yellow on each run of words outside `common` */
+function marked(h,common){var out="",run=[];var flush=function(){if(run.length){out+=(out?" ":"")+"<mark>"+esc(run.join(" "))+"</mark>";run=[]}};
+  h.split(/\s+/).forEach(function(w){var k=key(w);if(k&&!common.has(k))run.push(w);else{flush();out+=(out?" ":"")+esc(w)}});flush();return out}
+function who(o){return '<p class="who '+side(o.lean)+'"><i class="k"></i>'+esc(o.outlet)+' <span class="mono">'+place(o)+"</span></p>"}
+
+/* ---- opening */
+var st,cur,items,rack=$("rack"),strip=$("strip"),rng=$("rng");
+function prep(s){
+  if(s.common)return;
+  var n={},u={};s.list.forEach(function(o){keys(o.headline).forEach(function(k){n[k]=(n[k]||0)+1});var t=o.headline.split(/\s+/).map(bare).filter(Boolean).join(" ");u[t]=(u[t]||0)+1});
+  s.common=new Set(Object.keys(n).filter(function(k){return n[k]*2>=s.list.length}));
+  s.distinct=Object.keys(u).length;s.same=Math.max.apply(0,Object.values(u));
+  s.placed=s.list.filter(function(o){return o.lean!=null}).length;
+  s.start=0;var best=-1;s.list.forEach(function(o,i){var d=0;keys(o.headline).forEach(function(k){if(!s.common.has(k))d++});if(d>best){best=d;s.start=i}});
+}
+function span(L){var t=L.map(function(o){return o.time}).sort(),a=t[0],b=t[t.length-1];return "Başlıklar "+clock(a)+" ile "+(a.slice(0,10)===b.slice(0,10)?b.slice(11):clock(b))+" arasında."}
+function reader(o){return who(o)+'<p class="hl">'+marked(o.headline,st.common)+'</p><div class="meta"><span class="mono">'+clock(o.time)+'</span><span class="sc">Yüklü dil puanı <b>'+o.score+'</b><span class="ax" aria-hidden="true"><i style="left:'+o.score+'%"></i></span></span></div>'}
+function select(i,from){
+  if(i===cur)return;if(cur!=null&&items[cur])items[cur].classList.remove("on");cur=i;items[i].classList.add("on");
+  var o=st.list[i];$("read").innerHTML=reader(o);
+  if(from!=="range")rng.value=i<st.placed?i:i+1;
+  rng.setAttribute("aria-valuetext",o.outlet+", "+place(o)+", "+(i+1)+"/"+st.list.length+": "+o.headline+" Yüklü dil puanı "+o.score);
+  if(from!=="scroll"&&root.classList.contains("wide"))centre();
+}
+function centre(){var e=items[cur];rack.scrollLeft+=e.getBoundingClientRect().left+e.offsetWidth/2-rack.getBoundingClientRect().left-rack.clientWidth/2}
+function near(x){var b=0,d=1e9;items.forEach(function(e,i){var r=e.getBoundingClientRect(),q=Math.abs(r.left+r.width/2-x);if(q<d){d=q;b=i}});return b}
+function fit(){
+  var n=st.list.length+1,room=document.documentElement.clientWidth,pad=room<=760?32:48,coarse=matchMedia("(pointer:coarse)").matches;
+  var slot=Math.min(44,Math.floor((Math.min(room,1408)-pad)/n)),wide=slot<(coarse?44:36);if(wide)slot=48;
+  root.classList.toggle("wide",wide);rack.style.setProperty("--slot",slot+"px");
+  $("sl").style.width=wide?"":slot*n+"px";$("sl").style.setProperty("--th",(wide?44:slot)+"px");
+  /* a headline too long for the column gets a taller one; a wrapped one takes only the height of its longest line */
+  strip.querySelectorAll(".sp p").forEach(function(p){p.style.height=p.style.maxHeight="";for(var h=400;p.offsetWidth>slot-2&&h<900;h+=10)p.style.maxHeight=h+"px";var g=document.createRange();g.selectNodeContents(p);p.style.height=Math.ceil(g.getBoundingClientRect().height)+1+"px"});
+  /* keep the place of the longest headline, so nothing jumps while reading */
+  var r=$("read"),keep=r.innerHTML,m=0;r.style.minHeight="";st.list.forEach(function(o){r.innerHTML=reader(o);m=Math.max(m,r.scrollHeight)});r.innerHTML=keep;r.style.minHeight=m+"px";
+  if(wide)centre();
+}
+function show(k){
+  st=D.stories[k];prep(st);cur=null;var h="",i=0;
+  ["sol","merkez","sag","yok"].forEach(function(g){
+    var L=st.list.filter(function(o){return side(o.lean)===g});if(!L.length)return;
+    h+='<div class="grp '+g+'"><ul>'+L.map(function(o){return '<li class="sp" style="--i:'+i+++'"><div><p><b>'+esc(o.outlet)+"</b>&ensp;"+marked(o.headline,st.common)+"</p><i></i></div></li>"}).join("")+
+      '</ul><div class="num" aria-hidden="true">'+L.map(function(o){return "<span>"+(o.lean==null?"":o.lean)+"</span>"}).join("")+'</div><p class="cap"><i class="k"></i>'+SIDE[g]+" "+L.length+(g==="yok"?" <em>sol–sağ kaydında yeri yok, alfabe sırasıyla</em>":"")+"</p></div>"});
+  strip.innerHTML=h;items=[].slice.call(strip.querySelectorAll(".sp"));
+  rng.max=st.list.length;
+  $("mini").innerHTML=st.list.map(function(o,j){return (j===st.placed?'<i class="gap"></i>':"")+'<i class="'+side(o.lean)+'"></i>'}).join("");
+  var fact="<b>"+st.list.length+" kurum, "+st.distinct+" ayrı başlık.</b>"+(st.same>4?" "+st.same+" kurumun başlığı, noktalama dışında, sözcüğü sözcüğüne aynı.":"");
+  document.querySelector(".lede .fact").innerHTML=fact;
+  $("say").innerHTML='<span class="fact">'+fact+"</span> Sarı: kurumların yarısından azının kullandığı sözcükler. "+span(st.list)+' <a href="#/olay?e='+st.id+'">Olayın sayfası →</a>';
+  [].forEach.call($("tabs").children,function(b,j){b.setAttribute("aria-pressed",j===k)});
+  select(st.start);fit();
+}
+$("tabs").innerHTML=D.stories.map(function(s){return '<button type="button">'+esc(s.title)+" · "+s.list.length+"&nbsp;kurum</button>"}).join("");
+[].forEach.call($("tabs").children,function(b,j){b.onclick=function(){if(D.stories[j]!==st)show(j)}});
+var last=null;
+rng.oninput=function(){var v=+rng.value,p=st.placed,hasGap=p<st.list.length;if(hasGap&&v===p){v=last!=null&&last>p?p-1:p+1;rng.value=v}last=v;select(v>p?v-1:v,"range")};
+/* mouse: press and slide along the line; touch: the line scrolls natively */
+var drag=false;
+strip.addEventListener("pointerdown",function(e){if(e.pointerType==="mouse"&&e.button===0){drag=true;select(near(e.clientX))}});
+addEventListener("pointermove",function(e){if(drag&&!root.classList.contains("wide"))select(near(e.clientX))});
+addEventListener("pointerup",function(){drag=false});
+strip.addEventListener("click",function(e){select(near(e.clientX))});
+var tick=false;rack.addEventListener("scroll",function(){if(tick||!root.classList.contains("wide"))return;tick=true;requestAnimationFrame(function(){tick=false;select(near(innerWidth/2),"scroll")})},{passive:true});
+show(0);
+var rw=innerWidth;addEventListener("resize",function(){if(innerWidth!==rw){rw=innerWidth;fit()}});
+document.fonts.ready.then(fit);
+
+/* ---- other stories */
+var Z=["sol","merkez","sag","yok"],N={};Z.forEach(function(z){N[z]=Math.max.apply(0,D.rows.map(function(r){return r.by[z]||0}))});
+var zone=function(f){return Z.map(function(z){return '<span class="'+z+'" style="--n:'+N[z]+'">'+f(z)+"</span>"}).join("")};
+$("zones").innerHTML='<span class="mono">Olay</span><div class="dots">'+zone(function(z){return '<b class="k"></b>'+SIDE[z]})+"</div><span></span>";
+function half(o,other){return '<div class="q '+side(o.lean)+'">'+who(o)+'<p class="ser">'+marked(o.headline,keys(other.headline))+'</p><p class="mono">'+clock(o.time)+" · yüklü dil puanı "+o.score+"</p></div>"}
+var TOP={yargi:"Yargı",kultur:"Kültür",afet:"Afet",toplum:"Toplum",siyaset:"Siyaset"};
+$("rows").innerHTML=D.rows.map(function(r,i){
+  var lab=Z.map(function(z){return SIDE[z]+" "+(r.by[z]||0)}).join(", ");
+  return '<details class="row"'+(r.id===D.openRow?" open":"")+'><summary><div><h3>'+esc(r.title)+'</h3><span class="mono">'+TOP[r.topic]+" · "+r.outlets+" kurum · "+r.headlines+' başlık</span></div><div class="dots" role="img" aria-label="'+lab+'">'+
+    zone(function(z){return new Array((r.by[z]||0)+1).join("<i></i>")})+'</div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary><div class="pair">'+half(r.left,r.right)+half(r.right,r.left)+"</div></details>"}).join("");
+
+/* ---- near twins on the score line */
+$("twins").innerHTML=D.twins.map(function(t){var a=t.left,b=t.right,m=(Date.parse(b.time)-Date.parse(a.time))/6e4;
+  return '<div class="tw"><div class="axis" role="img" aria-label="Yüklü dil puanı: '+a.outlet+" "+a.score+", "+b.outlet+" "+b.score+'"><u style="left:'+a.score+"%;width:"+(b.score-a.score)+'%"></u><span class="'+side(a.lean)+'" style="left:'+a.score+'%">'+a.score+'<i></i></span><span class="'+side(b.lean)+'" style="left:'+b.score+'%">'+b.score+'<i></i></span></div><p class="ends mono"><span>0</span><span>yüklü dil puanı · '+m+' dakika arayla</span><span>100</span></p><div class="pair">'+half(a,b)+half(b,a)+"</div></div>"}).join("");
+
+/* ---- theme (follows the system until the reader chooses), menu */
+var chosen=false;matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){if(!chosen)root.dataset.theme=e.matches?"dark":"light"});
+[].forEach.call(document.querySelectorAll(".theme"),function(b){b.onclick=function(e){e.preventDefault();chosen=true;root.dataset.theme=root.dataset.theme==="dark"?"light":"dark"}});
+addEventListener("keydown",function(e){if(e.key==="Escape"){var m=document.querySelector(".menu[open]");if(m){m.open=false;m.firstChild.focus()}}});
+})();
+</script>
+</body></html>

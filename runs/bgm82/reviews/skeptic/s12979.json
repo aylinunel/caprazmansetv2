@@ -7,17 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dirilis · 15:50] Mustafa Sarıgül hakkında fezleke: Ağır suçlamalar yer aldı",
+     "quote": "[ahaber · 16:33] Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
      "kind": "behavioral"
     }
    ],
@@ -41,9 +41,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıkların noktası fezlekenin hazırlanması; bazıları suçlamaların listesini ayrıntı olarak ekliyor.",
-   "alternative_explanation": "Suç listesi resmî fezleke içeriğinden gelen ek ayrıntı.",
-   "missing_context": []
+   "mechanism": "takvim 'fezleke! ... istendi', ahaber 'fezleke: ... gönderildi', haberturk 'fezleke hazırlandı' diyor; suç adları ve süreç sorusu aynı iddiaya eklenen ayrıntı.",
+   "alternative_explanation": "Fezlekedeki suçlama başlıkları suç ifadesi ayrıntısıdır; tüm başlıklar aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Fezlekenin tam içeriği",
+    "Hazırlandı ve gönderildi aşamalarının aynı an olup olmadığı"
+   ]
   },
   {
    "card_id": "loaded-language",

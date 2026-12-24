@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[evrensel · 09:27] Kırklareli'nde mama fabrikasında patlama: 7 işçi yaralandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[birgun · 09:32] Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 09:33] Kırklareli'de fabrikada patlama! Yaralılar var",
+     "quote": "[haberler · 09:38] Kırklareli'de mama fabrikasında patlama, yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Tüm başlıklar patlamayı ve yaralıları veriyor; farklar yaralı sayısını verip vermemekten ibaret.",
-   "alternative_explanation": "Sayının eklenmesi ek ayrıntıdır.",
+   "mechanism": "birgun 'patlama: 7 işçi yaralandı', haberler 'patlama, yaralılar var' der; fark yalnızca sayı ve yer ayrıntısıdır.",
+   "alternative_explanation": "Erken saatte yaralı sayısı bilinmiyor olabilir.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Resmi yaralı sayısı"
    ]
   },
   {

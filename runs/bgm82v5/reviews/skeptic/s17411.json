@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tunç Soyer'e tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tunç Soyer'e 17 ay sonra tahliye! Gaziemir Kooperatifi davasında tüm tutuklu sanıklar serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'tahliye (kararı)'. Farklar süre, sanık sayısı ve dava adı; ana iddiayı taşıyan ayrıntılar.",
+   "alternative_explanation": "Süre ve sanık sayısı aynı kararın ayrıntıları; duruşma başlıkları farklı aşama.",
+   "missing_context": []
+  }
+ ]
+}

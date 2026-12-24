@@ -42,17 +42,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "quote": "[cumhuriyet · 00:07] Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aksam · 00:29] Fon soruşturmasında 21 şirkete kayyum atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "\"Fon\" soruşturmasında dev operasyon: 21 şirkete TMSF kayyım atandı",
+     "quote": "[sozcu · 00:04] Fon soruşturmasında 21 şirkete kayyum atandı",
      "kind": "behavioral"
     }
    ],
@@ -62,8 +57,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -72,10 +66,10 @@
      "evidence_indices": []
     }
    ],
-   "mechanism": "Cumhuriyet mal varlığına el konulmasını öne alıyor, akşam yalnızca kayyum atamasını veriyor; bu, aynı noktaya ek ayrıntı olabilir.",
-   "alternative_explanation": "El koyma ve kayyum aynı açıklamada iki ayrı karar; kurumlar hangisini öne alacağını haber değeri üzerinden seçmiş olabilir.",
+   "mechanism": "Ana fiiller: cumhuriyet 'el konuldu ... atandı', sozcu 'atandı'. cumhuriyet malvarlığına el konulmasını başa alıyor; bunun aynı kararın farklı kısmı mı yoksa ayrı bir adım mı olduğu belirsiz.",
+   "alternative_explanation": "El koyma kararı ayrı bir işlem olarak duyurulmuşsa fark farklı olguyu haber vermekten kaynaklanır.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni"
+    "El koyma ve kayyum kararlarının aynı karar olup olmadığı"
    ]
   },
   {

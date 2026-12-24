@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ntv · 08:07] Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aa · 09:33] TCMB, iki ödeme kuruluşunun faaliyet iznini iptal etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[sozcu · 08:16] Geçen sene kayyım atanmıştı… Merkez Bankası o kuruluşun faaliyet iznini iptal etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 08:07] Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
      "kind": "behavioral"
     }
    ],
@@ -32,17 +27,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı iptali veriyor; sozcu kayyım geçmişini ekliyor.",
-   "alternative_explanation": "Kayyım bilgisi eklenen bir arka plan cümlesi; başlığın amacı aynı.",
-   "missing_context": []
+   "mechanism": "sozcu 'iptal etti', ntv 'iptal etti'. sozcu kayyım geçmişini öne alıyor, ntv iki kuruluşu; kayyım ifadesi ana iddiaya eklenen arka plan cümlesi olabilir.",
+   "alternative_explanation": "Kayyım bilgisi okuru bilgilendirmek için eklenmiş bir arka plan olabilir.",
+   "missing_context": [
+    "Kayyım atamasının iptal kararıyla ilişkisi"
+   ]
   },
   {
    "card_id": "thematic-framing",

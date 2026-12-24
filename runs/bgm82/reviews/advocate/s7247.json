@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Şüphe bulutları dağıldı, Adli Tıp son sözü söyledi: Arif Ahmet Denizolgun'un ölüm sebebi kesinleşti",
+     "quote": "[cumhuriyet · 19:45] Süleymancılar soruşturması... Arif Ahmet Denizolgun'un Adli Tıp raporu çıktı: Ölüm nedeni belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başsavcılık, 'Süleymancılar'ın eski lideri Arif Ahmet Denizolgun'un ölümüne ilişkin ek rapor talep edecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Süleymancılar soruşturması... Arif Ahmet Denizolgun'un Adli Tıp raporu çıktı: Ölüm nedeni belli oldu",
+     "quote": "[star · 20:43] Şüphe bulutları dağıldı, Adli Tıp son sözü söyledi: Arif Ahmet Denizolgun'un ölüm sebebi kesinleşti",
      "kind": "behavioral"
     }
    ],
@@ -27,19 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık raporu meselenin kapanışı, bir diğeri savcılığın ek rapor talebiyle açık kalan soru olarak sunuyor; ancak ek rapor talebi ayrı bir gelişme olabilir.",
-   "alternative_explanation": "Ek rapor talebi aynı günün sonraki bir gelişmesi; farklı olgular farklı vurgu üretebilir.",
+   "mechanism": "cumhuriyet 'rapor çıktı' haberini Süleymancılar soruşturmasına bağlıyor; star aynı raporu 'Şüphe bulutları dağıldı' diyerek şüphelerin giderilmesi boyutuyla veriyor.",
+   "alternative_explanation": "Kurumlar olayın farklı arka planlarını öne almış olabilir.",
    "missing_context": [
-    "Ek rapor talebinin saati ve gerekçesi"
+    "Raporun tam içeriği",
+    "Ek rapor talebinin ayrıntısı"
    ]
   },
   {

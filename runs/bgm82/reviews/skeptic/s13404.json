@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: Yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dha · 08:16] Küçükçekmece'de 5 katlı binada yangın; yaralılar var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 08:20] Küçükçekmece'de 5 katlı binada yangın. Ölü ve yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı yangını veriyor; farklar ölü ve yaralı bilgisinin ne kadar kesin verildiğinde.",
-   "alternative_explanation": "Farklar bilginin geliş zamanından kaynaklanıyor; ayrı bir boyut yok.",
+   "mechanism": "trthaber ve cumhuriyet aynı yangını bildirir; fark can kaybı bilgisidir, yani güncellenen sayı. Ana iddia aynıdır.",
+   "alternative_explanation": "Fark bilginin zamanla netleşmesinden gelir.",
    "missing_context": [
-    "Kesin ölü ve yaralı sayısı",
-    "Yangının nedeni"
+    "Kesin can kaybı ve yaralı sayısı"
    ]
   },
   {

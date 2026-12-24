@@ -164,12 +164,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
+     "quote": "[diken · 18:36] Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Meteoroloji'den İstanbul dahil 11 kente sarı kodlu yağış uyarısı",
+     "quote": "[memurlar · 17:55] İstanbul dahil 11 il için sarı kodlu uyarı: Sağanak yağış geliyor",
      "kind": "behavioral"
     }
    ],
@@ -185,13 +185,16 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı uyarıda bir başlık fırtınayı, diğeri yağışı öne çıkarıyor; bunlar uyarının farklı içerikleri mi ayrı güncellemeler mi belirsiz.",
-   "alternative_explanation": "Uyarı hem yağışı hem rüzgârı kapsıyor; kurumlar farklı bültenleri kullanmış olabilir.",
+   "mechanism": "diken 'sarı kodlu uyarı' haberini 'Fırtına' ile, memurlar aynı uyarıyı 'Sağanak yağış geliyor' ile veriyor. Bunun farklı boyut mu uyarının ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Uyarı hem fırtına hem yağışı kapsıyor olabilir.",
    "missing_context": [
-    "Meteoroloji bülteninin tam metni"
+    "Meteoroloji uyarısının tam metni"
    ]
   },
   {

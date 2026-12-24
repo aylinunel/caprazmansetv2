@@ -50,22 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ünlülere uyuşturucu operasyonu: Özcan Deniz, Deniz Çakır ve TÜSİAD yöneticisi İzzet Özilhan dahil 35 kişiye gözaltı kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz, Deniz Çakır ve Burcu Özberk gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ünlülere yönelik uyuşturucu operasyonu: Özcan Deniz ve Deniz Çakır dahil 20 isim gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Ünlülere uyuşturucu operasyonunda gizli tanık detayı: 35 kişiye gözaltı kararı! Özcan Deniz de var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu soruşturmasında yeni operasyon! Özcan Deniz ve Deniz Çakır dahil 35 gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -75,8 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -84,18 +73,15 @@
      "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık ünlü oyuncuları öne çıkarırken iki başlık bir iş insanının adını ve kurumsal unvanını öne koyuyor; bir başlık gizli tanık ayrıntısını vurguluyor.",
-   "alternative_explanation": "İş insanının adı ya da gizli tanık bilgisi, asıl nokta (operasyon ve gözaltılar) aynı kalırken eklenmiş bir isim veya ayrıntı olabilir; sayı farkları haberin farklı anlarını yansıtıyor.",
+   "mechanism": "takvim ve ahaber ikisi de '35 gözaltı kararı' bildirir; takvim başa gizli tanık ayrıntısını koyar. Ancak ahaber'in takvim'de olmayan kendine ait bir noktası yok; ek bir ayrıntı mı yoksa ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Gizli tanık bilgisi aynı dosyanın bir ayrıntısı olabilir; isim ve sayı farkları ayrıntıdır.",
    "missing_context": [
-    "Gözaltı listesinin tamamı",
-    "İzzet Özilhan'ın soruşturmadaki konumu",
-    "Sayıların hangi saatte neyi ifade ettiği"
+    "Gizli tanık beyanının içeriği",
+    "Kesin gözaltı sayısı"
    ]
   },
   {

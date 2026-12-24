@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 22:04] Kozinoğlu'nun Adli Tıp raporu savcılıkta: Ölüm nedeni kalp hastalığı",
+     "quote": "Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[evrensel · 22:33] Kaşif Kozinoğlu'nun Adli Tıp raporu çıktı: Ölüm nedeni kalp hastalığı olarak tespit edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 22:07] Adli Tıp'tan Kaşif Kozinoğlu raporu: Başsavcılık iki değerlendirmeye itiraz edecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[tgrt · 22:11] Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
+     "quote": "Kozinoğlu'nun Adli Tıp raporu savcılıkta: Ölüm nedeni kalp hastalığı",
      "kind": "behavioral"
     }
    ],
@@ -40,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı raporda birgun ölüm nedenini (kalp hastalığı), yenisafak Başsavcılığın rapora itirazını, tgrt zehirlenme şüphesinin giderilmesini başlığın noktası yapıyor: bulgu ile ona yapılan itiraz.",
-   "alternative_explanation": "Başsavcılık itirazı raporla aynı anda duyurulmuş ayrı bir olgu olabilir; ayrı bir olay olarak da izleniyor.",
+   "mechanism": "tgrt 'belli oldu', birgun 'savcılıkta': aynı rapor. tgrt zehirlenme şüphesinin aydınlatılmasını, birgun ölüm nedeninin kalp hastalığı olmasını öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı bulgunun iki yüzü olabilir.",
    "missing_context": [
-    "İtirazın raporla aynı açıklamada mı duyurulduğu",
-    "Raporun tam metni"
+    "Raporun tam içeriği",
+    "Savcılığın itirazının kapsamı"
    ]
   },
   {

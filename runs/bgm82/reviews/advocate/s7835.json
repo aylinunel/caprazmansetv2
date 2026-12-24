@@ -150,7 +150,7 @@
     },
     {
      "source": "text",
-     "quote": "Seraların arasında gizleniyordu",
+     "quote": "Mersin'de kırmızı bültenle aranan uyuşturucu baronu yakalandı! Seraların arasında gizleniyordu",
      "kind": "behavioral"
     }
    ],
@@ -167,13 +167,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı yakalanmayı veriyor; saklanma yeri ayrıntısı aynı noktaya eklenmiş.",
-   "alternative_explanation": "Saklanma bilgisi emniyet açıklamasından alınmış bir ayrıntı.",
-   "missing_context": []
+   "mechanism": "İki başlık da baronun Mersin'de yakalandığını veriyor; turkiyegz'in sera ayrıntısı ek bilgi.",
+   "alternative_explanation": "Başlıklar emniyet bültenine dayanıyor.",
+   "missing_context": [
+    "Emniyet açıklaması"
+   ]
   },
   {
    "card_id": "thematic-framing",

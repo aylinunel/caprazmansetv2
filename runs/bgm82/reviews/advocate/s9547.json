@@ -103,26 +103,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 19:09] Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
+     "quote": "Malatya'da askeri helikopter düştü: 4 asker şehit",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 19:13] Malatya'da askeri helikopter düştü: 4 asker şehit",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milliyet · 21:40] Malatya'da askeri helikopter düştü! Uzman isim CNN Türk'te açıkladı: İşte 4 askerin şehit olduğu kazaya neden olan ihtimaller..",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 19:41] Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
+     "quote": "Son dakika haberi: Malatya'da helikopter düştü: 4 asker şehit oldu",
      "kind": "behavioral"
     }
    ],
@@ -137,18 +127,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık can kaybını, milliyet ise kazanın olası nedenlerini öne çıkarıyor.",
-   "alternative_explanation": "Neden tartışması bir uzmanın değerlendirmesine dayanıyor ve haberin sonraki aşamasına ait; 'şehit'/'yaşamını yitirdi' farkı boyut değil sözcük seçimi.",
+   "mechanism": "sozcu 'düştü', haberturk 'düştü': aynı kaza. Başlıkların hepsi düşüş ve 4 şehit ana iddiasını taşıyor; farklar yer, tip veya kaynak gibi ayrıntılar.",
+   "alternative_explanation": "Kurumlar aynı resmi açıklamayı aktarıyor.",
    "missing_context": [
-    "Kaza nedenine ilişkin resmi bilgi",
-    "Neden haberlerinin aynı aşamaya ait olup olmadığı"
+    "Kaza nedenine ilişkin resmi bilgi"
    ]
   },
   {

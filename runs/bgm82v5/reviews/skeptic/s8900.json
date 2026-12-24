@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe Dirk Kuyt ile yollarını ayırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdığını duyurdu: Hollandalı antrenöre veda mesajı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "birgun 'yollarını ayırdı', ahaber 'yollarını ayırdığını duyurdu' fiilini kullanıyor; ahaber yalnızca veda mesajı ayrıntısını ekliyor.",
+   "alternative_explanation": "Başlıklar aynı resmi açıklamayı aktarıyor; ek unsurlar kulübün açıklamasından gelen ayrıntı.",
+   "missing_context": [
+    "Kulübün açıklamasının tam metni",
+    "Soru başlıklarının ayrı bir gelişmeye mi işaret ettiği"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan devreye girdi: Gürcistan'da gözaltına alınan 16 taraftar serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'serbest', akit 'serbest bırakıldı' der; sol başa gözaltının nedenini, akit Erdoğan'ın müdahalesini, yani bırakılmayı kime bağladığını koyar.",
+   "alternative_explanation": "Her iki bilgi de olayla ilgili olgusal ayrıntılar olabilir; diplomatik girişim resmi açıklamada yer almış olabilir.",
+   "missing_context": [
+    "Gözaltının resmi gerekçesi",
+    "Serbest bırakılmada diplomatik girişimin rolü"
+   ]
+  }
+ ]
+}

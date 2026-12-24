@@ -54,22 +54,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -78,26 +68,23 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Anadolu Otoyolu kazasında başlıklar araç ya da yaralı sayısını veriyor; biri duygusal bir ifade ekliyor ama başlığın noktası aynı.",
-   "alternative_explanation": "Metin üç ayrı kazayı (TEM, TAG, Anadolu Otoyolu) içeriyor; farklar ayrı olaylardan ve sayı ayrıntılarından geliyor.",
+   "mechanism": "birgun ve aksam ikisi de 'birbirine girdi' der; aksam yalnızca dramatik bir ifade ekler. Ana iddia aynıdır; metinde ayrıca farklı kazalar (TEM, TAG) var.",
+   "alternative_explanation": "Farklı vurgu farklı kazalardan geliyor; aynı kaza içinde fark yalnızca ton ve sayıdır.",
    "missing_context": [
-    "Her kazanın kesin yaralı sayısı",
-    "Kazanın nedeni"
+    "Kesin yaralı sayısı"
    ]
   },
   {

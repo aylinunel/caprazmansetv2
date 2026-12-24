@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kara para iddiasına yeni operasyon: Sarıgül soruşturmasında 19 gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili operasyon ve 'gözaltı kararı'. cnnturk aynı ana iddiayı taşıyıp yalnızca suçlama ifadesi ve farklı sayı ekliyor.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki resmî bilgilere dayanıyor olabilir.",
+   "missing_context": [
+    "Resmî gözaltı sayısı"
+   ]
+  }
+ ]
+}

@@ -154,12 +154,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "quote": "[karar · 09:05] Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Maliye Bakanı Şimşek, eski BDDK Başkanı Kavcıoğlu hakkında soruşturma izni verdi",
+     "quote": "[haberler · 09:00] Maliye Bakanı Şimşek, eski BDDK Başkanı Kavcıoğlu hakkında soruşturma izni verdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 09:00] Fon soruşturmasında yeni gelişme: Şahap Kavcıoğlu hakkında soruşturma izni",
      "kind": "behavioral"
     }
    ],
@@ -169,7 +174,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -177,15 +183,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı soruşturma izni haberinde Karar başlığı soruşturmanın bürokrasinin üst kademesine ulaşmasını, haberler başlığı ise izni veren bakanı öne çıkarıyor.",
-   "alternative_explanation": "Karar başlığı yalnızca dosyanın kapsamına dair bağlam ekliyor olabilir; asıl olgu her iki başlıkta da aynı.",
+   "mechanism": "Karar 'soruşturma izni' haberini 'Fon soruşturması bürokrasinin tepesine uzandı' diyerek soruşturmanın ulaştığı düzeyle açıyor; Haberler aynı izni 'verdi' fiiliyle Bakan Şimşek'in kararı olarak öne çıkarıyor; BirGün 'yeni gelişme' diyerek fon soruşturması bağlamını öne koyuyor. Fiiller aynı: soruşturma izni verildi/verdi.",
+   "alternative_explanation": "Farklı vurgu, başlık uzunluğu, okur kitlesi veya fon soruşturmasının önceki haberlerle sürekliliği gibi editoryal tercihlerden kaynaklanabilir.",
    "missing_context": [
-    "Haber metinlerinin tamamı",
-    "Başlıkların hangi editoryal ölçütle seçildiği"
+    "Haberlerin tam metni ve sayfa yerleşimi",
+    "Kurumların bu soruşturmaya dair önceki başlıkları"
    ]
   },
   {

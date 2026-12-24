@@ -45,52 +45,48 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İran ordusu: Hürmüz'de petrol tankeri mayına çarparak alev aldı",
+     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "quote": "Hürmüz Boğazı’nda mayına çarpan petrol tankeri alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Hürmüz Boğazı'nda iki tanker mayına çarptı",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar İran'ın duyurduğu tanker olaylarını veriyor; tanker sayısındaki farklar farklı günlerdeki farklı olaylardan geliyor, 'gerilim tırmanıyor' ise ek bir niteleme.",
-   "alternative_explanation": "Gerilim ifadesi bağlam ekler ama başlığın ana noktası yine tankerin mayına çarpmasıdır; sayı farkları farklı olguları yansıtır.",
+   "mechanism": "Metinde birden fazla tanker olayı var (1., 2., 3. tanker; sol 'bir petrol tankeri daha'). Saatler tarihsiz olduğu için takvim 'mayına çarptı! Gemi alev aldı' ile dirilis 'alev aldı' başlıklarının aynı olayı mı aktardığı doğrulanamıyor. takvim 'Körfez'de gerilim tırmanıyor' bağlamını öne alıyor; bunun ayrı bir boyut mu yoksa arka plan cümlesi mi olduğu da belirsiz.",
+   "alternative_explanation": "Fark, aynı türden ayrı olayların (ikinci, üçüncü tanker) farklı başlıklarla verilmesinden kaynaklanabilir; çoğu başlık İran ordusuna atfediliyor.",
    "missing_context": [
-    "Bağımsız doğrulama",
-    "Tankerlerin kimliği ve bayrakları"
+    "Başlıkların yayım tarihleri",
+    "Hangi başlığın hangi tanker olayına ait olduğu"
    ]
   },
   {

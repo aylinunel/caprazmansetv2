@@ -61,12 +61,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
+     "quote": "[tgrt · 01:22] Marmara'da fırtına alarmı: BUDO 8 seferini iptal etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Marmara'da fırtına alarmı: BUDO 8 seferini iptal etti",
+     "quote": "[karar · 01:07] BUDO'da 8 sefer iptal edildi",
      "kind": "behavioral"
     }
    ],
@@ -88,10 +88,10 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı iptali aynı biçimde veriyor; 8 ve 10 sefer farkı farklı günlere ait.",
-   "alternative_explanation": "Fırtına sözcüğü hava koşulunun adlandırılması, ayrı bir boyut değil.",
+   "mechanism": "tgrt ve karar '8 sefer iptal' diyor; tgrt yalnızca 'Marmara'da fırtına alarmı' arka planını ekliyor. 10 sefer başlıkları ayrı bir günün iptali.",
+   "alternative_explanation": "Hava nedeni ayrıntıdır.",
    "missing_context": [
-    "BUDO duyurularının tarihleri"
+    "Haber metinlerinin tamamı"
    ]
   },
   {

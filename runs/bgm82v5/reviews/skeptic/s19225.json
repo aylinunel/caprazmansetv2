@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'erişim engeli kararı' bildirir ve başa basın sansürünü koyar; star 'erişim engeli' bildirir ve başa Başsavcılığın harekete geçmesini koyar. Biri basın özgürlüğü, öteki kurum eylemi boyutunu öne çıkarır.",
+   "alternative_explanation": "Her iki ifade de aynı kararı tanımlar; fark yayın türü veya başlık alışkanlığından gelebilir.",
+   "missing_context": [
+    "Erişim engelinin resmi gerekçesi",
+    "Soruşturmanın konusu"
+   ]
+  }
+ ]
+}

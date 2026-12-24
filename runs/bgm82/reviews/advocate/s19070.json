@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "quote": "[aksam · 23:07] Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fed yılın son faiz kararını açıkladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
+     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "akşam Fed kararını 'Trump'ın istediği olmadı' diye kimin kaybettiği üzerinden veriyor; habertürk yalnızca kararı veriyor.",
-   "alternative_explanation": "Trump bağlamı ek bir arka plan olabilir; olay TCMB kararı, Fed ayrı bir gelişme.",
+   "mechanism": "İki başlık da Fed kararını 'açıkladı' fiiliyle bildiriyor; aksam kendi sözleriyle 'Trump'ın istediği olmadı' diyerek kimin kaybettiğini öne alıyor, haberturk yalnızca kararı veriyor.",
+   "alternative_explanation": "Aksam karar metnindeki siyasi bağlamı okuyucu ilgisi için öne çıkarmış olabilir.",
    "missing_context": [
-    "TCMB kararına dair başlıkların karşılaştırması",
-    "Akşam haberinin tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

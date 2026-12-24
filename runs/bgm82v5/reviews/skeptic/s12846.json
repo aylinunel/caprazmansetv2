@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "yenisafak ve cumhuriyet aynı depremi bildirir; fark hasar bilgisidir ve zamanla güncellenmiştir. Ana iddia aynıdır; diğer depremler ayrı olgulardır.",
+   "alternative_explanation": "Fark ilk ve sonraki resmi bilgilerden gelir.",
+   "missing_context": [
+    "Kesin hasar bilgisi"
+   ]
+  }
+ ]
+}

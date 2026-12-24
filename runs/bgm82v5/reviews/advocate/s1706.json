@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emir Sarıgül tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "evrensel 'tutuklandı', sol 'Mustafa Sarıgül'ün oğlu Emir Sarıgül tutuklandı' diyor; aynı ana iddia, sol yalnızca kişiyi tanımlayan bilgiyi ekliyor. Adliyeye sevk başlıkları farklı aşama.",
+   "alternative_explanation": "Akrabalık bilgisi kimliği tanıtan ayrıntı.",
+   "missing_context": [
+    "Suçlamaların içeriği"
+   ]
+  }
+ ]
+}

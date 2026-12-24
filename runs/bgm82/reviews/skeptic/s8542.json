@@ -149,28 +149,27 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
+     "quote": "Fon vurgununda 3 tutuklama daha: Eski Takasbank Genel Müdürü Yunus Arıncı cezaevine gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski Takasbank Genel Müdürü dahil 3 kişiye tutuklama talebi",
+     "quote": "Fon soruşturması. Eski Takasbank Genel Müdürü Yunus Arıncı dahil üç kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında eski Takasbank Genel Müdürü de tutuklandı",
+     "quote": "Fon vurgunu soruşturması: Eski Takasbank Genel Müdürü'nün de aralarında olduğu 3 kişiye tutuklama talebi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -178,14 +177,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar istifa, tutuklama talebi ve tutuklama gibi farklı aşamaları veriyor.",
-   "alternative_explanation": "Hikâyenin aşamalı ilerlemesi.",
-   "missing_context": []
+   "mechanism": "karar 'cezaevine gönderildi' ve ntv 'tutuklandı' aynı kararı veriyor; fark 'vurgun' sözcüğü. evrensel 'tutuklama talebi' önceki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; istifa haberleri ayrı olgu.",
+   "missing_context": [
+    "Tutuklama gerekçesi"
+   ]
   },
   {
    "card_id": "selective-statistics",

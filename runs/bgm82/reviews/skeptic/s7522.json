@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -14,11 +14,6 @@
      "source": "text",
      "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sergen Yalçın, A Milli Takım'ın aday kadrosunu açıkladı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar kadroya girenleri, bazıları dışarıda kalanları öne çıkarıyor.",
-   "alternative_explanation": "Kadro haberlerinde bir isim seçmek ek ayrıntı vermektir; başlıkların asıl konusu kadronun açıklanması.",
+   "mechanism": "İki başlığın ana fiili 'açıkladı'. takvim kadroya geri dönen oyuncuyu, milligazete kadro dışı kalan Fenerbahçeli oyuncuları öne alıyor.",
+   "alternative_explanation": "Kadronun farklı bölümleri okuyucu ilgisine göre seçilmiş olabilir.",
    "missing_context": [
-    "Kadronun tam listesi",
-    "Dışarıda kalanların gerekçesi"
+    "Tam kadro listesi"
    ]
   },
   {

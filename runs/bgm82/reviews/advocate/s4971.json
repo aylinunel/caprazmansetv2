@@ -130,19 +130,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray, Stuttgart maçı hazırlıklarını tamamladı",
+     "quote": "Galatasaray, Stuttgart maçı hazırlıklarına başladı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray-Stuttgart maçı hangi kanalda? İşte 11'ler",
+     "quote": "Galatasaray, Stuttgart maçının hazırlıklarına başladı!",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -152,13 +152,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar maç öncesinin farklı anlarına (hazırlık, yayın bilgisi, kadro) ait; aynı olgunun farklı boyutları değil.",
-   "alternative_explanation": "Maç önü hizmet haberleri farklı okur sorularına yanıt veriyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da hazırlıklara 'başladı' diyor; aynı iddia. Diğer başlıklar yayın saati veya kadro gibi farklı konulara ait.",
+   "alternative_explanation": "Maç öncesi haberler farklı günlerin rutin gelişmelerini veriyor.",
+   "missing_context": [
+    "Kulübün resmi açıklaması"
+   ]
   },
   {
    "card_id": "causal-overclaim",

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şişli Meslek Yüksek Okulu’na kayyım atandı! Sarıgüllere yönelik soruşturmada büyük gözaltı dalgası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 kişi daha gözaltına alındı: Şişli Meslek Yüksekokulu'na kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiilleri 'kayyım atandı' ve 'gözaltına alındı'. akit kayyım atamasını öne alıp gözaltıyı ikinci sıraya koyuyor; sozcu gözaltıları öne alıp kayyımı ikinci sıraya koyuyor.",
+   "alternative_explanation": "Aynı açıklamadaki iki gelişmenin sıralaması editoryal haber değeri tercihinden kaynaklanabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının sıralaması"
+   ]
+  }
+ ]
+}

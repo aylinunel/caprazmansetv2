@@ -44,23 +44,27 @@ and no accuracy has been measured yet. Two AI reviewers read each event: an advo
 model in both roles). Each hypothesis carries three short texts composed from the reviewers' own fields
 (`biasguard/explain_rules.py`): Ne fark etti, Ne anlama geliyor, Neden kesin değil.
 
-| Group | Cards | Raised on the 150 widest events | Published |
+| Group | Cards | Raised on the 250 reviewed events | Published |
 |---|---|---|---|
-| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 387 hypotheses, 0 confirmed by both reviewers | **75** on 61 events |
-| **Medyanın oyunları** (media techniques) | 12 (1 live), 5 retired | 18 from the live card, 604 from the 11 held back | **18** on 18 events |
+| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 590 hypotheses, 0 confirmed by both reviewers | **80** on 65 events |
+| **Medyanın oyunları** (media techniques) | 12 live, 5 retired | 860 findings, 353 confirmed by both reviewers | **353** on 187 events |
 
 - **Behavioural biases.** The cards ask about a person's reasoning, which a headline cannot show, so their
   later conditions stay "unknown" and no hypothesis reaches "supported". This is a limit of the cards, not a
-  bug. A hypothesis that either reviewer rejected is no longer published: 312 of the 387 were held back
-  (`hiddenRejected` in the run summary). The 75 shown were rejected by neither reviewer.
+  bug. A hypothesis that either reviewer rejected is no longer published: 510 of the 590 were held back
+  (`hiddenRejected` in the run summary). The 80 shown were rejected by neither reviewer.
 - **Media techniques.** These describe what the text does, and the reviewers support them far more often.
   12 cards are live: `episodic-framing` since 2026-11-16, and 11 more since lab run media-1223 (2026-12-23:
   every case completed, 83 of 91 positive cases found, no finding on a control). `emphasis-framing` was first
   supported in 177 of 250 real events, and in a sample of 40 only 15 were real emphasis framing (the rest: one
   outlet adding a detail, or different moments of a story). Its card was tightened (same stage of the story;
   extra detail is not a dimension), passed lab run media-1223b and was re-reviewed on the 250 events
-  (`runs/bgm82e`): now 25 events. In the same sample it supports 0 of 17 detail-only cases but only 6 of the
-  15 real ones, so it misses most real cases: a missing emphasis finding says nothing about an outlet. Five cards were retired on 2026-12-10 because no event had a finding both
+  (`runs/bgm82e`): 25 events, but it missed most real cases. Version 5 of the card (2026-12-24) names the
+  headlines' main verbs, says what counts as a different dimension and what counts as detail, and excludes quoted
+  speakers; it passed lab run media-1224 (16 of 16 positive cases, 0 of 32 controls) and was re-reviewed on the
+  250 events (`runs/bgm82v5`): now 75 events. On a held-out sample of 40 events labelled by an AI judge it found
+  9 of 12 real cases (the previous card: 4), with 9 of its 10 findings correct; no person has checked these labels,
+  so a missing emphasis finding still says little about an outlet. Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
   cards that were correctly not picked on a control case (it counted that as "did not complete"); this is
@@ -88,8 +92,8 @@ Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamin
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
 (`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
 cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
-retired). With them the 250 reviewed events have 303 supported media findings in 174 events (2026-12-24 re-apply
-of `runs/bgm82`, with the emphasis-framing reviews of `runs/bgm82e`; the other card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
+retired). With them the 250 reviewed events have 353 supported media findings in 187 events (2026-12-24 re-apply
+of `runs/bgm82`, with the emphasis-framing reviews of `runs/bgm82v5`; the other card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
 rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth Genel bakış measure) and
 AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
@@ -207,7 +211,7 @@ flowchart LR
 
 | Section | In plain words |
 |---|---|
-| **Giriş (home)** | The biggest split of the week: two outlets' headlines on the same event, side by side, with the words they share in the middle. Click an outlet label and the scene tints to its side. Below it, in reading order: what Çapraz Manşet is, how it works, who it is for, then this week's most differently told events. |
+| **Giriş (home)** | From one word to the pattern, in four steps: two outlets that wrote almost the same sentence minutes apart, one event as every outlet put it, the week's most covered stories, and the whole archive with what repeats in it. The build picks every story and number; only headlines at most 12 hours apart are compared. |
 | **Olaylar** | Every event with search and filters; the **Anlatı haritası** (how outlets framed one event: which actor, which cause, which solution, as a flow, a network or a table, with a full explainer); events one side barely covered (*kör noktalar*); a finder for official notices (*resmî ilanlar*). |
 | **Event page** | Every headline about the event, a short summary (*Kısaca*), the numbers in it, what all outlets agree on, where they split, who was first. |
 | **Örüntüler** | Four questions, each answered by a few findings. Every finding reads in three layers: a claim, a chart, then *Nasıl ölçtük?* with the statistics and the data table. |
@@ -316,7 +320,7 @@ flowchart LR
 
 | File the page loads | Holds | When it loads |
 |---|---|---|
-| `start.bin` | outlets, parties, season analyses, codings, small totals, the week's events on the home page | at start |
+| `start.bin` | outlets, parties, season analyses, codings, small totals, the events the home page shows | at start |
 | `index.bin` | one light row per event, official notices, the remaining totals | after the first screen |
 | `w-YYYY-Www.bin` | one week's events with their headlines | an event page: its week; outlet and pattern pages: every week |
 | `r-YYYY-MM.bin` | headlines in no event | only when the reader searches all headlines |
@@ -335,7 +339,7 @@ beyond concatenation. The modules in `site/js/v7/` are joined in a fixed order (
 ```mermaid
 flowchart TB
     subgraph L1 ["1 · Pure logic (unit-tested in Node)"]
-        LOG["logic.js<br/>redirects, weekly splits, what differs,<br/>number + split parsers, party matching"]
+        LOG["logic.js<br/>redirects, the home page's stories, what differs,<br/>number + split parsers, party matching"]
     end
     subgraph L2 ["2 · Building blocks"]
         CORE["core.js<br/>nav, finding block, glossary"]
@@ -345,7 +349,6 @@ flowchart TB
         DOTS["dots.js<br/>dotted page headers"]
     end
     subgraph L3 ["3 · Runtimes"]
-        FOG["fog.js<br/>hero + WebGL2 fog"]
         MOT["motion.js<br/>GSAP · ScrollTrigger · Lenis"]
     end
     subgraph L4 ["4 · Pages"]
@@ -358,12 +361,11 @@ flowchart TB
 
 | Module | Responsibility |
 |---|---|
-| `logic.js` | pure, unit-tested functions: redirects, weekly splits, "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
+| `logic.js` | pure, unit-tested functions: redirects, the home page's stories (`homeStories`), "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
 | `core.js` | navigation, the **finding block** (claim → chart → *Nasıl ölçtük?* → table), glossary popovers |
 | `graph.js` | G6 networks: agenda similarity, who follows whom, blame |
 | `viz.js` | dot, interval and dumbbell rows, distributions, line charts and data tables, drawn as LED dots |
 | `dots.js` | dot-matrix engine for the page-header bands and the feed-card effect |
-| `fog.js` | the homepage hero: both headlines, the shared band, click-to-tint, WebGL2 fog |
 | `press.js` | broadsheet components: section head, lead with drop cap, number tickets, shared band, stage and cards for "Ayrışan nokta", glass |
 | `motion.js` | the motion runtime: library loader, smooth scroll, per-page animation lifecycle |
 | `home.js`, `anlati.js`, `olay.js`, `oruntu.js`, `kurum.js`, `parti.js`, `yontem.js`, `ilan.js` | one module per page |
@@ -391,7 +393,7 @@ sequenceDiagram
     R->>R: redirectRoute() - old links to new ones
     R->>V: render page
     V-->>R: HTML string (all text escaped)
-    R->>X: g6Mount, dmMount, fogMount, v3After
+    R->>X: g6Mount, dmMount, homeMount, v3After
     R->>R: ymPlain() - only on Nasıl çalışır
     R->>M: motionMount(view)
     M->>M: load GSAP, ScrollTrigger, Lenis once (local copy, CDN fallback)
@@ -416,24 +418,11 @@ kind in a registry (`MOTION_K`) and runs them inside one context per page.
 | `common` | what all outlets agree on | left and right sides slide in towards a shared band |
 | `splits` | points of difference | accordion of panels coloured by side |
 | `scene` | findings | claim pins while its chart draws |
-| `cascade` | cards (feed, outlets, notices, glossary) | staggered rise and 3D tilt under the pointer |
+| `cascade` | cards (outlets, notices, glossary) | staggered rise and 3D tilt under the pointer |
 | `glass` | atmosphere | frosted squares that flicker |
 | `foot` | footer | three dots merge into the logo and a ring draws round it |
 
-The hero has its own small state machine (`fog.js`):
-
-```mermaid
-stateDiagram-v2
-    [*] --> Neutral: page opens (both headlines equal)
-    Neutral --> Left: click left outlet
-    Neutral --> Right: click right outlet
-    Left --> Neutral: click it again
-    Right --> Neutral: click it again
-    Left --> Right: click the other outlet (slight turn)
-    Right --> Left: click the other outlet (slight turn)
-```
-
-The tint follows the outlet's political side, not its position on screen. The *Nasıl çalışır* page opts out
+The *Nasıl çalışır* page opts out
 of all of this on purpose: it is a quiet methodology page.
 
 ---
@@ -582,7 +571,7 @@ hypothesis that either reviewer rejected is not published. `runs/bg` is the earl
 
 | Suite | Command | What it covers |
 |---|---|---|
-| Logic | `node --test site/tests/logic.test.cjs` | 32 tests: redirects, weekly splits, "what differs", Turkish suffixes, glossary, number and split parsers on real narrative text, party distance, party name matching (including false positives), small-cell suppression |
+| Logic | `node --test site/tests/logic.test.cjs` | 32 tests: redirects, the home page's stories (`homeStories`), "what differs", Turkish suffixes, glossary, number and split parsers on real narrative text, party distance, party name matching (including false positives), small-cell suppression |
 | Smoke | `node site/tests/smoke.cjs public <outDir> [routes…]` | every route at 1280 px and 390 px, light and dark: no console errors, no horizontal scroll, 44 px touch targets, a table for every chart, the hero states, pinned tickets with exact counters, no animation leaks between pages, one smooth-scroll instance, a readable page with the motion libraries blocked, no motion libraries loaded under reduced motion, the Partiler sections and the plain methodology layout |
 | Performance | `node site/tests/perf.cjs public [route]` | scrolls a route top to bottom with the CPU slowed 4×; reports long tasks over 50 ms |
 | Pipeline | `cd pipeline && python -m unittest discover -s tests` | offline pipeline tests (store, cluster, events, topics, analyse, build, site) |
