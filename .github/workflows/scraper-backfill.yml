@@ -263,6 +263,7 @@ jobs:
           PARTS: ${{ runner.temp }}/parts
           DEST: data/run-${{ github.run_id }}/parts
         shell: bash
+        working-directory: .  # no checkout here, so the default scraper/ does not exist
         run: |
           shopt -s nullglob
           parts=("$PARTS"/export-*)
