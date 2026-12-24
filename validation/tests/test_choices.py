@@ -93,6 +93,33 @@ class RunTest(unittest.TestCase):
         self.assertFalse([n for n in C.WOMEN | C.MEN if n in text])
         self.assertLess(max(map(len, json.loads(text)["5_edits"]["outlets"])), 20)
 
+    def test_committed_numbers_still_support_the_sentences_on_the_page(self):
+        """site/js/v7/sozcuk.js writes these directions as fixed text; a refresh that breaks one must fail here."""
+        d = json.loads(C.OUT.read_text(encoding="utf-8"))
+
+        def rate(b, side):
+            return b["blocs"][side]["rate"]
+
+        def pooled(blocs):
+            return sum(b["k"] for b in blocs.values()) / sum(b["n"] for b in blocs.values())
+
+        party, eco, excuse, women, edits = (d[k] for k in ("13_party", "15_economy", "9_excuse", "11_women", "5_edits"))
+        self.assertGreater(rate(party["ak"], "left"), 0.2)  # "solda sık"
+        self.assertLess(rate(party["ak"], "right"), 0.05)  # "sağda neredeyse hiç"
+        self.assertLess(max(rate(party["opposition"], s) for s in ("left", "right")), 0.05)  # "iki tarafta da seyrek"
+        for m in ("price", "zam"):  # "solda daha sık", "daha çok zam"
+            self.assertGreater(rate(eco[m], "left"), rate(eco[m], "right"), m)
+        self.assertGreater(pooled(excuse["stated"]["blocs"]), pooled(excuse["excuse"]["blocs"]) / 2)  # "çoğu kimseye dayandırmıyor"
+        self.assertLess(abs(rate(excuse["excuse"], "left") - rate(excuse["excuse"], "right")), 0.03)  # "ikisinin oranı neredeyse aynı"
+        lo, hi = excuse["excuse"]["within_event"]["ci95"]
+        self.assertTrue(lo <= 0 <= hi)  # "ortak olayda da fark saptanmadı"
+        for cut in ("all", "without_top_person"):  # "erkekten daha seyrek"
+            v = women["speaks_when_named"]
+            self.assertLess(pooled(v["women"][cut]), pooled(v["men"][cut]), cut)
+        self.assertLess(edits["compared"] / edits["stories"], 0.05)  # "sözü değişen az"
+        self.assertLess(abs(pooled(edits["harder"]["blocs"]) - pooled(edits["softer"]["blocs"])), 0.05)  # "neredeyse aynı sayıda"
+        self.assertLess(edits["mean_change_ci95"][1], 0)  # "çok küçük bir yumuşama"
+
 
 if __name__ == "__main__":
     unittest.main()

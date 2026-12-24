@@ -803,3 +803,11 @@ test("shareName/shareRoute round-trip through a plain #name", () => {
   for (const bad of ["", "view", "bu-hafta", "constructor-a", "comment-12", "settings", "/olay?e=s1", "olay-", "olay--s1", "olay-Zzz", "olay-ZFF", "olay-a_b", "olaylar-q", "olay-s1-a-b-c-d-", null]) assert.equal(L.shareRoute(bad), null, String(bad));
   assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
 });
+test("dotsOf: a rare headline keeps its dot, a near-total one keeps its gap", () => {
+  assert.deepEqual([[11, 29], [0, 30], [1, 725], [724, 725], [30, 30], [0, 0]].map((x) => L.dotsOf(...x)), [38, 0, 1, 99, 100, 0]);
+});
+test("sameStory: only an interval clear of zero holds", () => {
+  const w = (lo, hi, events = 5) => ({ events, ci95: [lo, hi] });
+  assert.deepEqual([w(-0.4, -0.25), w(0.02, 0.1), w(-0.26, 0.07), w(0, 0.1), w(-0.1, 0)].map(L.sameStory), ["yes", "yes", "open", "open", "open"]);
+  assert.deepEqual([undefined, {}, w(null, null), w(0.1, 0.2, 0)].map(L.sameStory), ["none", "none", "none", "none"]);
+});
