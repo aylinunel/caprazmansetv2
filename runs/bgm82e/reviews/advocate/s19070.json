@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "akşam Fed kararını 'Trump'ın istediği olmadı' diye kimin kaybettiği üzerinden veriyor; habertürk yalnızca kararı veriyor.",
+   "alternative_explanation": "Trump bağlamı ek bir arka plan olabilir; olay TCMB kararı, Fed ayrı bir gelişme.",
+   "missing_context": [
+    "TCMB kararına dair başlıkların karşılaştırması",
+    "Akşam haberinin tam metni"
+   ]
+  }
+ ]
+}

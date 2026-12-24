@@ -74,21 +74,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[turkiyegz · 19:26] İstifasını sundu! Fenerbahçe'de İsmail Kartal dönemi sona erdi",
+     "quote": "Fenerbahçe'de İsmail Kartal istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 22:09] Fenerbahçe'de derbi mağlubiyetinin ardından teknik direktör İsmail Kartal gönderildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
+     "quote": "teknik direktör İsmail Kartal gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -98,24 +93,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ayrılık bir başlıkta Kartal'ın istifası, birinde derbi yenilgisi ve kulübün göndermesi, bir diğerinde halef adayı üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar haberin farklı aşamalarında farklı yeni bilgileri öne çıkarmış olabilir.",
+   "mechanism": "Aynı ayrılığı bir başlık Kartal'ın istifası, diğeri kulübün onu göndermesi olarak sunuyor; ancak bu fark boyuttan çok olgunun nitelenmesi olabilir.",
+   "alternative_explanation": "Başlıklar farklı bilgi kaynaklarına ya da ayrılığın nasıl gerçekleştiğine dair farklı aktarımlara dayanıyor olabilir.",
    "missing_context": [
-    "Haberlerin güncelleme geçmişi"
+    "Kulübün resmi açıklamasının tam metni",
+    "Haberlerin gövde metinleri"
    ]
   },
   {

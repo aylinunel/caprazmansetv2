@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,7 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "Emir Sarıgül “ev hapsi” şartıyla tahliye edildi",
+     "quote": "Emir Sarıgül ev hapsi kararıyla tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül davasında yeni gelişme: Mustafa Sarıgül'ün oğlu tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +32,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı tahliyede bir başlık etkin pişmanlığı, diğeri ev hapsi şartını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Bir grup başlık tahliyenin etkin pişmanlık gerekçesini, diğeri ev hapsi koşulunu öne çıkarıyor; bunun farklı boyut mu ek ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Etkin pişmanlık bilgisinin kurumlara farklı saatlerde ulaşmış olması mümkün.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Mahkeme kararının gerekçesi",
+    "Etkin pişmanlık bilgisinin kaynağı"
    ]
   },
   {

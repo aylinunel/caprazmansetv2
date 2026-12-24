@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -17,7 +17,7 @@
     },
     {
      "source": "text",
-     "quote": "İddianame: Fenerbahçe'nin otobüsüne saldırı planlı",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesinin detayları ortaya çıktı",
      "kind": "behavioral"
     }
    ],
@@ -27,13 +27,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +40,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı iddianameyi bir kurum aradan geçen 11 yıl, bir başkası ceza istemi, bir diğeri saldırının planlı olduğu tespiti üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar iddianamenin farklı olgusal öğelerini seçiyor; ayrıntıların bir kısmı sonraki gün ortaya çıkmış.",
+   "mechanism": "Başlıklar aynı iddianameyi veriyor; '11 yıl sonra' ve ceza istemi ek ayrıntı, detay haberleri sonraki aşama.",
+   "alternative_explanation": "Farklılık ayrıntı eklemekten ve haberin farklı anlarından kaynaklanıyor; başlıkların konusu aynı.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamenin tam içeriği",
+    "Detay haberlerinin yayımlandığı zaman"
    ]
   },
   {

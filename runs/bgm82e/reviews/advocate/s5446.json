@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[mynet · 08:07] Eski Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun tutuklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[kisadalga · 08:41] Eski Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 23:57] Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 09:36] Fon soruşturmasında eski Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun \"rüşvet\"ten tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "karar başlığı soruşturmanın Borsa İstanbul yönetimine uzanmasını, anka suçlamanın türünü (rüşvet) öne çıkarıyor.",
+   "alternative_explanation": "Her ikisi de aynı noktaya eklenmiş ayrıntı olabilir; başlıklar sevk, talep ve tutuklama gibi farklı aşamalara ait.",
+   "missing_context": [
+    "Aynı aşamadaki başlıkların tam karşılaştırması"
+   ]
+  }
+ ]
+}

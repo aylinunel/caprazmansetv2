@@ -48,16 +48,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beşiktaş, Bayer Leverkusen maçına hazır",
+     "quote": "[akit · 09:59] Bayer Leverkusen-Beşiktaş maçı ne zaman, saat kaçta, hangi kanalda?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beşiktaş, Bayer Leverkusen deplasmanına üç eksikle çıkacak",
+     "quote": "[takvim · 08:10] Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 14:07] Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
      "kind": "behavioral"
     }
    ],
@@ -66,21 +71,21 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Maç öncesi haberlerde biri hazırlığın tamamlanmasını, diğeri eksik oyuncuları öne çıkarıyor.",
-   "alternative_explanation": "Bunlar aynı olgunun boyutları değil, farklı olgular (antrenman ve sakatlık) olabilir.",
+   "mechanism": "Maç sonucunu veren başlıklar aynı noktayı (4-0 mağlubiyet) veriyor; diğerleri maç öncesi aşamaya ait.",
+   "alternative_explanation": "Farklar hikâyenin farklı aşamalarından geliyor.",
    "missing_context": []
   },
   {

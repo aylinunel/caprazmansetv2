@@ -54,13 +54,23 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: Yaralılar var",
-     "kind": "statement"
+     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
-     "kind": "statement"
+     "quote": "Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -68,20 +78,26 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2,
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
     }
    ],
-   "mechanism": "Başlıklar aynı olguyu aktarıyor; farklar (yaralı sayısının verilip verilmemesi, araç sayısı) farklı boyutların öne çıkarılmasından çok bilginin hangi anda mevcut olduğundan kaynaklanıyor.",
-   "alternative_explanation": "Gelişen bir kaza haberinde ilk başlıklar sayıyı bilmeden \"yaralılar var\" der; bu vurgu tercihi değildir.",
+   "mechanism": "Aynı Anadolu Otoyolu kazasında başlıklar araç ya da yaralı sayısını veriyor; biri duygusal bir ifade ekliyor ama başlığın noktası aynı.",
+   "alternative_explanation": "Metin üç ayrı kazayı (TEM, TAG, Anadolu Otoyolu) içeriyor; farklar ayrı olaylardan ve sayı ayrıntılarından geliyor.",
    "missing_context": [
-    "Başlıkların yayımlandığı anda yaralı sayısının açıklanıp açıklanmadığı"
+    "Her kazanın kesin yaralı sayısı",
+    "Kazanın nedeni"
    ]
   },
   {

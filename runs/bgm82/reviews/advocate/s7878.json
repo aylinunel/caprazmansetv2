@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
+     "quote": "Cumhurbaşkanı Erdoğan ABD Başkanı Trump ile görüştü: Barış için çabalarımız sürecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başkan Erdoğan, Trump ile telefonda görüştü: Bölgesel ve küresel gelişmeler ele alındı",
+     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı görüşmede bir başlık İran ve Ukrayna’yı, diğeri genel ifadeli gündemi öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Bir başlık Erdoğan'ın barış mesajını, diğeri gündem başlıklarını öne çıkarıyor; ilki konuşmacıya atfedilen söz olduğundan boyut farkı belirsiz.",
+   "alternative_explanation": "Başlıklar İletişim Başkanlığı açıklamasının farklı cümlelerini seçmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "İletişim Başkanlığı açıklamasının tam metni"
    ]
   },
   {

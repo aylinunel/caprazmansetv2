@@ -110,21 +110,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Apple Yönetim Kurulu Başkanı Tim Cook Bağdat Caddesi'nde",
+     "quote": "Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Anıtkabir'i ziyaret eden Cook, Fenerbahçe Kadın Voleybol Takımı kaptanı Eda Erdem'le de bir araya geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Basına kapalı gerçekleştirilen görüşmeden fotoğraf paylaşıldı",
+     "quote": "Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti: Apple'ın eski CEO'su Ankara'da",
      "kind": "behavioral"
     }
    ],
@@ -134,25 +129,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Cook'un Türkiye ziyareti bir kurumda mağaza ziyareti, bir kurumda Anıtkabir ve sporcu buluşması, bir kurumda görüşmenin basına kapalı olması üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar ziyaretin farklı günlerdeki farklı ayaklarını haberleştirmiş olabilir.",
-   "missing_context": [
-    "Haberlerin tam metinleri"
-   ]
+   "mechanism": "Başlıklar aynı kabulü veriyor; unvan farkı ayrıntı düzeyinde.",
+   "alternative_explanation": "Unvan farkı Cook'un görev değişikliğine dair farklı bilgilerden kaynaklanabilir.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

@@ -127,7 +127,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -136,12 +136,7 @@
     },
     {
      "source": "text",
-     "quote": "Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İnce, kritik bireysel başvurularda verdiği karşı oylarla da dikkat çekiyor.",
+     "quote": "Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
      "kind": "behavioral"
     }
    ],
@@ -151,23 +146,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçimi sol İnce'nin mahkemeye giriş yolu, takvim seçimin ilk turda bitmesi, dwturkce ise İnce'nin karşı oyları üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı okur ilgilerine göre kişinin farklı yönlerini öne çıkarmış olabilir.",
-   "missing_context": []
+   "mechanism": "Bir başlık İnce'nin göreve geliş yolunu, diğeri seçim sonucunu öne çıkarıyor.",
+   "alternative_explanation": "'Kimdir' haberleri açıklayıcı türdedir; geçmiş bilgisi eklemek kartın istisnasına girebilir.",
+   "missing_context": [
+    "Yazının haber mi yorum mu olduğu",
+    "Seçim sürecinin ayrıntıları"
+   ]
   },
   {
    "card_id": "spin",

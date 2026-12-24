@@ -1,0 +1,54 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da bazı vapur seferleri lodos nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da fırtına: 74 ihbar, 12 park ve koru kapatıldı, vapur seferleri iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Megakenti lodos vurdu! Vapur seferleri iptal, metroda aksama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı sefer iptallerini veriyor; park kapanışı ve metro aksaması ek ayrıntı.",
+   "alternative_explanation": "Farklılık farklı günlere ve ek ayrıntılara ait haberlerden kaynaklanıyor.",
+   "missing_context": [
+    "Hangi başlığın hangi güne ait olduğu"
+   ]
+  }
+ ]
+}

@@ -47,21 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kurtlar Vadisi'nin Memati'si Gürkan Uygun babasını kaybetti!",
+     "quote": "Gürkan Uygun'un acı günü! Babasını son yolculuğuna uğurladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Oyuncular Gürkan ve Volkan Uygun'un babası Kocaeli'de toprağa verildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bahattin Uygun kimdir, neden öldü, kaç yaşındaydı?",
+     "quote": "Oyuncu Gürkan Uygun'un babası Kocaeli'de toprağa verildi",
      "kind": "behavioral"
     }
    ],
@@ -71,25 +66,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı vefatı bir başlık oyuncunun dizi karakteriyle, bir başlık iki kardeş ve cenaze yeriyle, bir başka başlık ölen kişinin kimliği ve ölüm nedeniyle öne çıkarıyor.",
-   "alternative_explanation": "Ünlü yakınının vefatında okurun tanıdığı kişiyi öne çıkarmak haber değerinin olağan bir ifadesidir.",
-   "missing_context": [
-    "Haberlerin kaynağı"
-   ]
+   "mechanism": "Başlıklar aynı cenazeyi aynı boyutla veriyor; dizi karakteri ya da yaş ek ayrıntı.",
+   "alternative_explanation": "Ünlü oyuncuyu öne çıkarmak haberin doğal konusu.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

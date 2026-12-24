@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Google'a yapay zeka kıskacı! Rekabet Kurumu duyurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tedbir kararında bir başlık Google'a getirilen kısıtlamayı, diğeri kararın haber sitelerine sağlayacağı korumayı (kaybeden ve kazanan taraf) haberin konusu yapıyor.",
+   "alternative_explanation": "Kurumun duyurusu her iki yönü de içeriyor olabilir; başlıklar duyurunun farklı cümlelerini özetlemiş olabilir.",
+   "missing_context": [
+    "Rekabet Kurumu duyurusunun tam metni"
+   ]
+  }
+ ]
+}

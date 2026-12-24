@@ -1,0 +1,59 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tele1 · 09:52] Sırbistan'da seçimi 'Öğrenci Listesi' kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 23:56] Sırbistan erken genel seçim: Vucic yenilgiyi kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bloomberght · 06:44] Sırbistan'da Vucic seçim yenilgisini kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milliyet · 07:01] Sırbistan’da seçimi öğrenciler kazandı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim sonucunda bazı başlıklar kazananı (Öğrenci Listesi), bazıları kaybedeni (Vucic) cümlenin öznesi yapıyor.",
+   "alternative_explanation": "Vucic'in yenilgiyi kabulü ayrı bir haber değeri taşıyan açıklama; kaybedeni öne almak bu açıklamayı izlemekten kaynaklanabilir.",
+   "missing_context": [
+    "Resmi seçim sonuçlarının açıklanma saati",
+    "Vucic açıklamasının saati"
+   ]
+  }
+ ]
+}

@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül hakkındaki 'cinsel istismar' dosyası Ankara'ya gönderildi",
+     "quote": "Suçlamalar vahim! Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gerekçe 'yetkisizlik'; Mustafa Sarıgül hakkındaki",
+     "quote": "Mustafa Sarıgül soruşturmasında yetkisizlik kararı: Dosya Ankara'ya gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül hakkındaki 'cinsel istismar' dosyası Ankara'ya gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -22,23 +27,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı dosya gönderiminde bir başlık tek bir suçlamayı, diğeri usul gerekçesini öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Bazı başlıklar usul (yetkisizlik), bazıları suçlamaların ağırlığını öne çıkarıyor; ancak suçlama adlarını vermek ek ayrıntı da sayılabilir.",
+   "alternative_explanation": "Suçlama listesi savcılık açıklamasında yer aldığı için başlığa taşınmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Savcılık açıklamasının tam metni"
    ]
   },
   {

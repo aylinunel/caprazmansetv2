@@ -125,6 +125,29 @@ class PublishChecksTest(unittest.TestCase):
         self.assertIn("privacy: 1", self.check(per_day([100] * 9 + [10]), lede=f"Kimlik No {VALID}")[0])
         self.assertIn("privacy: 1", self.check(per_day([100] * 9 + [10]), title=f"TC {VALID}")[0])
 
+    def test_national_id_in_any_file_the_page_loads_fails(self):
+        days = per_day([100] * 9 + [10])
+        pack, rows = {"P": {"t": ["Haber"]}}, {"k": ["i", "t", "sum"], "c": [["s1"], ["Olay"], [None]]}
+        dirty = {"P": {"t": [f"TC {VALID}"]}}
+        site = self.tmp / "site"
+        (site / "data").mkdir(parents=True)
+        write_build(self.tmp / "out", days, self.members)
+        for name, clean, bad in [("start", {"ST": {**pack, "R": rows}}, {"ST": {**pack, "R": {**rows, "c": [["s1"], ["Olay"], [f"TC {VALID}"]]}}}),
+                                 ("index", {**pack, "R": rows}, {**dirty, "R": rows}), ("w-2026-W50", pack, dirty), ("r-2026-12", pack, dirty),
+                                 ("wl-2026-W50", {"l": ["Spot"]}, {"l": [f"TC {VALID}"]}), ("rl-2026-12", {"l": ["Spot"]}, {"l": [f"TC {VALID}"]}),
+                                 ("wu-2026-W50", {"u": [f"haber-{VALID}"]}, None)]:
+            f = site / "data" / f"{name}.bin"
+            if bad:
+                f.write_bytes(gzip.compress(json.dumps(bad).encode()))
+                self.assertEqual(pc.run(self.tmp / "out", None, site, TODAY), ["privacy: 1 national ID numbers in the site's files"], name)
+            f.write_bytes(gzip.compress(json.dumps(clean).encode()))
+            self.assertEqual(pc.run(self.tmp / "out", None, site, TODAY), [], name)
+
+    def test_a_first_file_over_its_budget_fails(self):
+        (self.tmp / "data").mkdir()
+        (self.tmp / "data" / "start.bin").write_bytes(b"x" * 1_500_001)
+        self.assertIn("size: start.bin", pc.sizes(self.tmp)[0])
+
     def test_oversized_file_fails(self):
         out = self.tmp / "out"
         write_build(out, per_day([100] * 9 + [10]), self.members)

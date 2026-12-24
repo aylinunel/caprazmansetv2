@@ -139,18 +139,18 @@ function orFindBlind() {
       "Etkin kurum: dönemin en az " + WIN.half + " gününü kapsayan kurum."], "olay") };
 }
 
-function orShared(a, b) {
-  if (!ORD.shared) {
+function sharedCounts() {
+  return wholeTotal("shared", function () {
     var ord = ADV.agenda.order, idx = {}, m = {};
     ord.forEach(function (s, i) { idx[s] = i; m[s] = {}; ord.forEach(function (t) { m[s][t] = 0; }); });
     D.E.forEach(function (e) {
       var in_ = e.s.filter(function (s) { return idx[s] != null; });
       in_.forEach(function (s) { in_.forEach(function (t) { if (s !== t) m[s][t]++; }); });
     });
-    ORD.shared = m;
-  }
-  return ORD.shared[a] ? ORD.shared[a][b] : 0;
+    return m;
+  });
 }
+function orShared(a, b) { var m = sharedCounts(); return m[a] ? m[a][b] : 0; }
 function orFindAgenda() {
   var A = ADV.agenda, ord = A.order, pairs = [];
   ord.forEach(function (a, i) { ord.forEach(function (b, j) { if (j > i) pairs.push([a, b, A.phi[a][b]]); }); });
@@ -277,9 +277,8 @@ function orFindRange() {
 function orLangRows(metric) {
   var out = [];
   ACT5.forEach(function (s) {
-    var p = polOf(s); if (p.length < 20 || !SRC[s]) return;
-    var sum = 0, hot = 0; p.forEach(function (a) { sum += a.v; if (a.v >= 25) hot++; });
-    out.push({ s: s, n: p.length, mean: sum / p.length, share: hot / p.length, lean: SRC[s].lean == null ? 50 : SRC[s].lean, sum: sum, hot: hot });
+    var p = STAT[s]; if (!p || p.pol < 20 || !SRC[s]) return;
+    out.push({ s: s, n: p.pol, mean: p.mean, share: p.hot / p.pol, lean: SRC[s].lean == null ? 50 : SRC[s].lean, sum: p.sum, hot: p.hot });
   });
   return out;
 }
@@ -344,7 +343,7 @@ function orTop20Rows(f) {
   var st = deviceStats(), rules = Object.keys(st).filter(function (k) { return st[k].n; }).sort(function (a, b) { return st[b].n - st[a].n; });
   var S = bg7Stats(), ai = Object.keys(S).filter(function (k) { return S[k].unc + S[k].sup; })
     .sort(function (a, b) { return (S[b].unc + S[b].sup) - (S[a].unc + S[a].sup); }).slice(0, Math.max(0, 20 - rules.length));
-  var top = function (k) { var c = {}; D.A.forEach(function (a) { if (a.k.indexOf(k) >= 0) c[a.s] = (c[a.s] || 0) + 1; });
+  var top = function (k) { var c = st[k].by;
     var s0 = Object.keys(c).sort(function (a, b) { return c[b] - c[a]; })[0]; return s0 ? srcName(s0) : "—"; };
   var cnt = {};
   (bg7() ? bg7().events : []).forEach(function (x) { if (x.status !== "review_complete") return;

@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da yarın bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı yol kapanışını duyuruyor; fark duyuru öncesi ve uygulama anı arasında.",
+   "alternative_explanation": "Farklılık zaman aşamasından ve alternatif güzergah gibi okur hizmeti eklerinden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -165,12 +165,22 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Sermaye piyasası soruşturmasında 4 şüpheliye tutuklama talebi",
+     "quote": "Fon soruşturmasında 6 şüpheli adliyede",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası soruşturmasında 4 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -179,8 +189,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      2,
+      3
      ]
     },
     {
@@ -188,13 +198,17 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Başlıklar adli sürecin farklı aşamalarını (sevk, tutuklama talebi, tutuklama) veriyor; aynı olgunun farklı boyutlarını değil, zaman içindeki ilerlemeyi yansıtıyor.",
-   "alternative_explanation": "Farklar yayın saatindeki bilgi düzeyinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; diğer farklar haberin sevk, talep ve tutuklama aşamalarından geliyor.",
+   "alternative_explanation": "\"Fon\" ve \"sermaye piyasası\" adlandırması aynı soruşturmanın iki adı olabilir; ayrı bir boyut yok.",
+   "missing_context": [
+    "Şüphelilere yöneltilen suçlamalar"
+   ]
   },
   {
    "card_id": "thematic-framing",

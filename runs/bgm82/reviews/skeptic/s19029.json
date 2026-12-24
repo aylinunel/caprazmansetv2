@@ -94,21 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
+     "quote": "Bekir Bozdağ paylaşımlarına soruşturma; 69 hesaba erişim engeli",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bekir Bozdağ paylaşımlarına soruşturma başlatıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakırköy Başsavcılığı, Bozdağ'ın vefatı sonrası 69 hesaba erişim engeli kararı verdi",
+     "quote": "Bekir Bozdağ’ın vefatı sonrası çirkin saldırı! Başsavcılık harekete geçti: 69 hesaba erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -118,24 +113,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı işlemde ahaber paylaşımların merhuma yönelik 'saldırı' oluşunu, haberler savcılığın kararını, karar ise soruşturmanın kendisini öne çıkarıyor; mağdur ile devlet işlemi boyutları farklı vurgulanıyor.",
-   "alternative_explanation": "Başlık farkları kısmen ajans metinlerinden ve başlık uzunluğu sınırlarından kaynaklanabilir.",
+   "mechanism": "Bazı başlıklar paylaşımları 'çirkin saldırı' olarak nitelerken diğerleri soruşturma ve erişim engelini öne çıkarıyor; ancak nitelemeli başlıklar da aynı tedbiri veriyor.",
+   "alternative_explanation": "Nitelemeli sözcük farklı bir boyuttan çok değer yüklü dil olabilir; başlıkların tamamının ana noktası soruşturma ve erişim engelidir. Nitelemenin savcılık açıklamasından gelip gelmediği belirsiz.",
    "missing_context": [
-    "Kurumların kullandığı kaynak metinler."
+    "Başsavcılık açıklamasının tam metni",
+    "Engellenen paylaşımların içeriği"
    ]
   },
   {

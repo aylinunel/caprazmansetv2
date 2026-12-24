@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Akşam iddianamedeki bulguları, çoğu kurum iddianamenin kabulünü başlığa taşıyor.",
+   "alternative_explanation": "Bulgular iddianameden eklenen ayrıntı olabilir; başlığın noktası aynı.",
+   "missing_context": [
+    "İddianamenin içeriği"
+   ]
+  }
+ ]
+}

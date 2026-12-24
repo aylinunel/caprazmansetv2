@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK Başkanlığına Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununun ardından BDDK’da yeni dönem: Şahap Kavcıoğlu’nun yerine Yusuf Kenan Bağır atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı atamayı veriyor; fon soruşturmasına gönderme arka plan cümlesi olarak ekleniyor.",
+   "alternative_explanation": "Selefin soruşturması atamanın bağlamıdır; ana nokta değişmiyor.",
+   "missing_context": [
+    "Atamanın gerekçesi"
+   ]
+  }
+ ]
+}

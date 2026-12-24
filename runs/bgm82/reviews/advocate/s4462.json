@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
+     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "2026 Ballon d’Or sahibini buldu: Harry Kane kariyerinde bir ilki yaşadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ballon d'Or 2026 kazananı Harry Kane oldu, Mbappe ikinci",
+     "quote": "2026 Ballon d'Or'un sahibi Harry Kane oldu",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ödülü bir başlık oyuncunun uyruğu ve tarihsel ilkiyle, bir başlık oyuncunun kişisel kariyeriyle, bir başka başlık sıralamadaki rakibiyle öne çıkarıyor.",
-   "alternative_explanation": "Her başlık olayın farklı ama olgusal bir yönünü vurguluyor olabilir.",
-   "missing_context": [
-    "Tören sonuçlarının tamamı"
-   ]
+   "mechanism": "Sonuç sonrası başlıklar aynı boyutu (kazanan) veriyor; '25 yıl sonra ilk İngiliz' gibi ifadeler ek ayrıntı.",
+   "alternative_explanation": "Önceki başlıklar sonuç öncesi aşamaya ait.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

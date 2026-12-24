@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Duruşma 20 saat sürdü! Dorukhan Büyükışık davasında yeni gelişme",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dorukhan Büyükışık davasında 12 sanığa tahliye",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar duruşma süresini, çoğu tahliye kararını öne çıkarıyor; süre bilgisi ayrıntı da olabilir.",
+   "alternative_explanation": "Süre bilgisi dikkat çekici bir ek ayrıntı olabilir; sayılarda 12 ve 13 farkı var.",
+   "missing_context": [
+    "Kesin tahliye sayısı",
+    "Haber gövdeleri"
+   ]
+  }
+ ]
+}

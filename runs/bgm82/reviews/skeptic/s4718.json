@@ -51,12 +51,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul Maratonu nedeniyle kapatılacak yollar ve alternatif rotalar belli oldu!",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 00:28] İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
+     "quote": "İstanbul'da yarın bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
      "kind": "behavioral"
     }
    ],
@@ -73,16 +78,14 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıkların neredeyse tamamı aynı boyutu (yol kapanışları ve alternatif güzergâhlar) öne çıkarıyor; katılımcı sayısı gibi farklı boyutlar yalnız spotlarda kalıyor.",
-   "alternative_explanation": "Hizmet haberinde ortak odak doğal.",
-   "missing_context": [
-    "Maratonun spor boyutunu başlığa taşıyan bir haber"
-   ]
+   "mechanism": "Başlıklar aynı yol kapanışını duyuruyor; fark duyuru öncesi ve uygulama anı arasında.",
+   "alternative_explanation": "Farklılık zaman aşamasından ve alternatif güzergah gibi okur hizmeti eklerinden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

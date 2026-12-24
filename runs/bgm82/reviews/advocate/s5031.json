@@ -87,11 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[evrensel · 09:31] Cumhurbaşkanı Erdoğan SPK Başkanlığına Muhsin Atcı'yı atadı",
+     "quote": "[haberturk · 00:06] SPK Başkanlığına Muhsin Atcı atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 00:11] SPK Başkanlığına Muhsin Atcı atandı",
      "kind": "behavioral"
     },
     {
@@ -101,7 +106,7 @@
     },
     {
      "source": "text",
-     "quote": "[milligazete · 00:44] Yeni SPK Başkanı Muhsin Atcı kim, nereli? Eğitimi, eşi, çocukları, kariyeri ve önceki görevleri",
+     "quote": "[akit · 00:33] Merakla bekleniyordu! SPK Başkanlığına Muhsin Atcı atandı",
      "kind": "behavioral"
     }
    ],
@@ -111,25 +116,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı atamayı veren başlıklardan biri atamayı yapanı, biri atananın önceki görevini, biri atananın özel yaşamını öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı okur sorularına (kim atadı, kim atandı) yanıt verecek biçimde kurulmuş olabilir.",
-   "missing_context": [
-    "Kuruluşların atamayla ilgili yayımladığı diğer haberler"
-   ]
+   "mechanism": "Başlıklar aynı atamayı veriyor; önceki görev ya da 'merakla bekleniyordu' gibi ifadeler ek ayrıntı.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; başlıkların ana noktası atama.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

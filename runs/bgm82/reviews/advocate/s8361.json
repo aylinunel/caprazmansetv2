@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Avukat Abdurrahman Karabulut: Rojin Kabaiş'in amcası, İstanbul'da yüzleri maskeli 4 kişinin saldırısına uğradı",
+     "quote": "Rojin Kabaiş'in amcasına saldırı: “Rojin davasını bırakın!”",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rojin Kabaiş'in amcasına saldırı: 'Sıra Nizamettin'e de gelecek\"",
+     "quote": "Rojin Kabaiş'in amcasına saldırı! \"Davayı bırakın\" tehdidi",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı saldırıda bir başlık bilgi kaynağını, diğeri babaya yönelik tehdidi öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Başlıklar aynı saldırıyı ve aynı tehdidi öne çıkarıyor; farklılıklar avukat ya da babaya atfedilen sözlerden geliyor.",
+   "alternative_explanation": "Alıntı farkları konuşmacılara aittir, kurumun tekniği sayılmaz.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Polis veya savcılık açıklaması"
    ]
   },
   {

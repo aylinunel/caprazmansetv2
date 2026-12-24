@@ -12,17 +12,18 @@ var pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
 
 /* ---------------------------------------------------------------- index */
 var SRC = {}; D.S.forEach(function (s) { SRC[s.s] = s; });
-var ART = {}; D.A.forEach(function (a) { ART[a.i] = a; });
-window.CM_ART = ART;  /* loader.js cmUrls fills a.u through this map */
+/*@@STAGE@@*/
+window.CM_ART = ART;
 var BIA = {}; D.B.forEach(function (b) { BIA[b.k] = b; });
 var FRM = {}; D.F.forEach(function (f) { FRM[f.k] = f; });
 var REG = D.R.map(function (r) { return { s: r[0], n: r[1], u: r[2], v: r[3], lab: r[4] }; });
 
-var POL = D.A.filter(function (a) { return a.p; });
-/* Political headlines grouped by outlet once: per-outlet filters over 139k headlines inside
-   per-outlet loops were the slowest part of Bulgular. */
-var POLBY = {}; POL.forEach(function (a) { (POLBY[a.s] = POLBY[a.s] || []).push(a); });
-function polOf(s) { return POLBY[s] || []; }
+/* Political headlines grouped by outlet once: per-outlet filters inside per-outlet loops were the slowest part of Bulgular. */
+var POLBY = null;
+function polOf(s) {
+  if (!POLBY) { POLBY = {}; D.A.forEach(function (a) { if (a.p) (POLBY[a.s] = POLBY[a.s] || []).push(a); }); }
+  return POLBY[s] || [];
+}
 var DAYS = Object.keys(D.meta.perDay).sort();
 var WIN = (function () {
   var M = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -31,13 +32,20 @@ var WIN = (function () {
   return { range: f(a) + " – " + f(b) + " " + b.slice(0, 4), days: DAYS.length, half: Math.ceil(DAYS.length / 2),
     stored: st ? " (" + f(a) + " – " + f(st) + " verisi)" : "" };
 })();
-var STAT = {};
-D.A.forEach(function (a) {
-  var s = STAT[a.s] || (STAT[a.s] = { n: 0, pol: 0, sum: 0, days: {} }), d = a.d.slice(0, 10);
-  s.n++; s.days[d] = (s.days[d] || 0) + 1;
-  if (a.p) { s.pol++; s.sum += a.v; }
+/* Per outlet: headlines (all, per day) and its political headlines' load (sum, mean, standard deviation, how many at 25 or more). */
+var STAT = wholeTotal("STAT", function () {
+  var o = {};
+  D.A.forEach(function (a) {
+    var s = o[a.s] || (o[a.s] = { n: 0, pol: 0, sum: 0, hot: 0, days: {} }), d = a.d.slice(0, 10);
+    s.n++; s.days[d] = (s.days[d] || 0) + 1;
+    if (a.p) { s.pol++; s.sum += a.v; if (a.v >= 25) s.hot++; }
+  });
+  Object.keys(o).forEach(function (k) {
+    var s = o[k], m = s.pol ? s.sum / s.pol : 0; s.mean = s.pol ? m : null;
+    s.sd = Math.sqrt(polOf(k).reduce(function (t, a) { return t + (a.v - m) * (a.v - m); }, 0) / Math.max(1, s.pol - 1));
+  });
+  return o;
 });
-Object.keys(STAT).forEach(function (k) { var s = STAT[k]; s.mean = s.pol ? s.sum / s.pol : null; });
 var LIVE = Object.keys(STAT).sort();
 
 /* BANDS, bandOf and the headline rules: shared/analysis/rules.cjs, inlined here at build time
@@ -673,20 +681,25 @@ function renderEvents() {
 function kuMean() {
   /* Mean load with its 95 % interval: a mean bar hid how sure each number is (small outlets swing). */
   var rows = LIVE.filter(function (k) { return STAT[k].pol >= 20; }).map(function (k) {
-    var xs = polOf(k).map(function (a) { return a.v; }), n = xs.length || STAT[k].pol, m = STAT[k].mean || 0;
-    var sd = Math.sqrt(xs.reduce(function (t, v) { return t + (v - m) * (v - m); }, 0) / Math.max(1, xs.length - 1)), se = xs.length > 1 ? 1.96 * sd / Math.sqrt(xs.length) : 0;
+    var n = STAT[k].pol, m = STAT[k].mean || 0, se = n > 1 ? 1.96 * STAT[k].sd / Math.sqrt(n) : 0;
     return { k: k, n: n, label: srcName(k), sw: lean(SRC[k] ? SRC[k].lean : null), go: "#/kurum?s=" + k, val: dec(m, 1),
       pts: [{ v: m, lo: Math.max(0, m - se), hi: m + se, c: lean(SRC[k] ? SRC[k].lean : null), big: true }],
       tip: "<span class='k'>" + esc(srcName(k)) + "</span>Ortalama " + dec(m, 1) + " · %95 aralık " + dec(Math.max(0, m - se), 1) + "–" + dec(m + se, 1) + "<br>" + orN(n) + " siyasi haber<br>Tıklayın: kurum sayfası" };
   }).sort(function (x, y) { return y.pts[0].v - x.pts[0].v; });
-  var all = 0, n = 0; D.A.forEach(function (a) { if (a.p) { all += a.v; n++; } });
+  var all = 0, n = 0; LIVE.forEach(function (k) { all += STAT[k].sum; n += STAT[k].pol; });
   return { rows: rows, all: all / (n || 1) };
+}
+function keyCounts() {
+  return wholeTotal("keys", function () {
+    var kk = {}, kb = { left: {}, mid: {}, right: {} }, nb = { left: 0, mid: 0, right: 0 };
+    D.A.forEach(function (x) { var b = bloc(x.s); if (x.p && nb[b] != null) nb[b]++;
+      x.k.forEach(function (k) { kk[k] = (kk[k] || 0) + 1; if (x.p && kb[b]) kb[b][k] = (kb[b][k] || 0) + 1; }); });
+    return { kk: kk, kb: kb, nb: nb };
+  });
 }
 function kuKeys() {
   /* Each framing structure by bloc: rate per 100 political headlines, so the larger bloc does not win by volume. */
-  var kk = {}, kb = { left: {}, mid: {}, right: {} }, nb = { left: 0, mid: 0, right: 0 };
-  D.A.forEach(function (x) { var b = bloc(x.s); if (x.p && nb[b] != null) nb[b]++;
-    x.k.forEach(function (k) { kk[k] = (kk[k] || 0) + 1; if (x.p && kb[b]) kb[b][k] = (kb[b][k] || 0) + 1; }); });
+  var C = keyCounts(), kk = C.kk, kb = C.kb, nb = C.nb;
   var bks = ["left", "mid", "right"].filter(function (b) { return nb[b]; }), rate = function (b, k) { return 100 * (kb[b][k] || 0) / nb[b]; };
   var rows = Object.keys(kk).sort(function (x, y) { return kk[y] - kk[x]; }).map(function (k) {
     return { k: k, n: kk[k], label: BIA[k] ? BIA[k].en : k, sub: BIA[k] ? BIA[k].tr : "", span: "pts", val: orN(kk[k]),
@@ -981,7 +994,7 @@ function pgAdminV1(q) {
     h += '<div class="grid g3">' + kpi(D.FD.length, "kayıtlı akış") +
       kpi(D.FD.filter(function (f) { return f.ok && f.w > 0; }).length, "canlı akış") +
       kpi(stale.length, "terk edilmiş") + kpi(bad.length, "yanıt vermeyen") +
-      kpi(D.E.length, "aday küme") + kpi(m.clustersRejected || 0, "elenen küme") +
+      kpi(D.nE, "aday küme") + kpi(m.clustersRejected || 0, "elenen küme") +
       kpi(m.articles.toLocaleString("tr"), "haber derlemesi") +
       kpi(Object.keys(qLoad()).length, "incelenmiş kayıt") + "</div>";
     h += '<section class="sec"><h2>Bu dönem ne değişti</h2>' +
@@ -989,7 +1002,7 @@ function pgAdminV1(q) {
       " kayıt toplandı, " + m.duplicates + " yinelenen ve " + m.outOfWindow.toLocaleString("tr") +
       " pencere dışı kayıt elendi, " + m.articles.toLocaleString("tr") + " haber kaldı. " +
       "Tarihsiz kayıt yok: tarih taşımayan kayıt tahmin edilmez, düşürülür.</div>" +
-      '<div class="note" style="margin-top:10px"><b>Kümeleme.</b> ' + D.E.length +
+      '<div class="note" style="margin-top:10px"><b>Kümeleme.</b> ' + D.nE +
       " aday küme kuruldu, " + (m.clustersRejected || 0) + " aday sıkılık testinde elendi. " +
       "Test, kümedeki başlıkların başlıkların birbiriyle ne kadar kelime paylaştığına bakar: yalnızca kalıp " +
       "bir deyimi paylaşan başlıklar ayıklanır.</div>";
@@ -1678,31 +1691,15 @@ function narrBox(key) {
    with the triggering words marked. The 127-concept library is still there,
    but as a reference behind the working view rather than as the front door. */
 
+/* {structure: {n: headlines, by: {outlet: headlines}}} */
 function deviceStats() {
-  var pol = D.A.filter(function (a) { return a.p; });
-  var out = {};
-  D.A.forEach(function (a) {
-    a.k.forEach(function (k) {
-      var r = (out[k] = out[k] || { k: k, n: 0, arts: [], byOutlet: {}, byBloc: { left: 0, mid: 0, right: 0 } });
-      r.n++; r.arts.push(a);
-      r.byOutlet[a.s] = (r.byOutlet[a.s] || 0) + 1;
-      r.byBloc[bloc(a.s)]++;
+  return wholeTotal("devices", function () {
+    var out = {};
+    D.A.forEach(function (a) {
+      a.k.forEach(function (k) { var r = out[k] = out[k] || { n: 0, by: {} }; r.n++; r.by[a.s] = (r.by[a.s] || 0) + 1; });
     });
+    return out;
   });
-  /* Rate per outlet against the corpus rate, so a big publisher does not top
-     every list simply by publishing more. */
-  var corpusPol = pol.length;
-  Object.keys(out).forEach(function (k) {
-    var r = out[k];
-    r.rate = r.n / D.A.length;
-    r.top = Object.keys(r.byOutlet).map(function (sl) {
-      var mine = STAT[sl] ? STAT[sl].n : 0;
-      return { s: sl, n: r.byOutlet[sl], rate: r.byOutlet[sl] / Math.max(1, mine),
-        ratio: (r.byOutlet[sl] / Math.max(1, mine)) / Math.max(1e-9, r.rate) };
-    }).filter(function (x) { return x.n >= 2; })
-      .sort(function (a, b) { return b.ratio - a.ratio; });
-  });
-  return out;
 }
 
 
@@ -1911,18 +1908,25 @@ function blameChart() {
 /* ================================================ topic x outlet heatmap ==
    Where each outlet gets loud. An outlet can be sober on the economy and
    inflammatory on foreign news; a single average hides that completely. */
+var HEATSEC = ["gundem", "dunya", "ekonomi", "siyaset", "yorum", "egitim", "teknoloji"];
+function topicCells() {
+  return wholeTotal("cells", function () {
+    var cell = {};
+    D.A.forEach(function (a) {
+      if (!a.p || HEATSEC.indexOf(a.c) < 0) return;
+      var k = a.s + "|" + a.c;
+      (cell[k] = cell[k] || { n: 0, sum: 0 }).n++; cell[k].sum += a.v;
+    });
+    return cell;
+  });
+}
 function topicHeat() {
-  var SEC = ["gundem", "dunya", "ekonomi", "siyaset", "yorum", "egitim", "teknoloji"];
+  var SEC = HEATSEC;
   var live = LIVE.slice().sort(function (a, b) { return (STAT[b].mean || 0) - (STAT[a].mean || 0); });
   var cw = 78, ch = 21, padL = 128, padT = 40;
   var w = padL + SEC.length * cw + 16, h = padT + live.length * ch + 16;
   var s = svg(w, h);
-  var cell = {};
-  D.A.forEach(function (a) {
-    if (!a.p || SEC.indexOf(a.c) < 0) return;
-    var k = a.s + "|" + a.c;
-    (cell[k] = cell[k] || { n: 0, sum: 0 }).n++; cell[k].sum += a.v;
-  });
+  var cell = topicCells();
   SEC.forEach(function (sec, j) {
     var t = mk("text", { x: padL + j * cw + cw / 2, y: padT - 12, "text-anchor": "middle",
       fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)",
@@ -2321,17 +2325,21 @@ function strengthBlock(level, why) {
       .join(" · ") + "</span></div>";
 }
 
-function corpusExample(key) {
-  var best = null;
-  for (var i = 0; i < D.A.length; i++) {
-    var a = D.A[i];
-    if (a.k.indexOf(key) < 0) continue;
-    var lvl = (a.e.filter(function (x) { return x[0] === key; })[0] || [])[2];
-    var rank = (lvl === "güçlü" ? 200 : lvl === "orta" ? 100 : 0) + a.v;
-    if (!best || rank > best.rank) best = { a: a, rank: rank, lvl: lvl };
-  }
-  return best;
+/* The strongest headline for each structure: {key: {i, lvl}} */
+function corpusExamples() {
+  return wholeTotal("examples", function () {
+    var best = {}, top = {};
+    D.A.forEach(function (a) {
+      a.k.forEach(function (key) {
+        var lvl = (a.e.filter(function (x) { return x[0] === key; })[0] || [])[2];
+        var rank = (lvl === "güçlü" ? 200 : lvl === "orta" ? 100 : 0) + a.v;
+        if (!best[key] || rank > top[key]) { best[key] = { i: a.i, lvl: lvl }; top[key] = rank; }
+      });
+    });
+    return best;
+  });
 }
+function corpusExample(key) { var x = corpusExamples()[key]; return x ? { a: ART[x.i], lvl: x.lvl } : null; }
 
 var MODAL = null;
 function ensureModal() {
@@ -2490,7 +2498,6 @@ function manifestation(key, terms) {
    this browser's localStorage, by design.
    ===================================================================== */
 
-var EV = {}; D.E.forEach(function (e) { EV[e.i] = e; });
 var TPX = {}; (D.TP || []).forEach(function (t) { TPX[t.k] = t; });
 var V2 = D.meta.v2 || {};
 
@@ -2509,30 +2516,26 @@ function logStory(id) {
   var r = readLog(); if (r.st.indexOf(id) < 0) { r.st.push(id); lsSet("cm2-read", r); }
 }
 function logArticle(id) {
-  var r = readLog(); if (r.a.indexOf(id) < 0) { r.a.push(id); lsSet("cm2-read", r); }
+  var r = readLog(), a = ART[id];
+  if (r.a.indexOf(id) >= 0) return;
+  r.a.push(id); if (a) (r.m = r.m || {})[id] = [a.s, a.v]; /* what "Haber dengem" counts, so it needs no headline file */
+  lsSet("cm2-read", r);
 }
 
 /* ---------- shared bits ---------- */
 var SIDE = { left: "Sol", mid: "Merkez", right: "Sağ", none: "Yerleşimsiz" };
 function sideOf(slug) { return bloc(slug); }
-/* An article's link. URLs load after the first screen (loader.js window.cmUrls); until then the link is a
-   placeholder that the click handler below resolves, so an early click still opens the original story. */
-function artUrl(a) { return a.u != null ? a.u : "#/git?a=" + encodeURIComponent(a.i); }
-function artUrlId(href) { return new URLSearchParams(String(href).split("?")[1] || "").get("a"); }
-/* once the URLs arrive, links already on the page become real links (hover, copy link, middle-click) */
-window.CM_URLS_READY = function () {
-  [].forEach.call(document.querySelectorAll('a[href^="#/git?a="]'), function (l) {
-    var a = ART[artUrlId(l.getAttribute("href"))]; if (a && a.u) l.setAttribute("href", a.u);
-  });
-};
+/* An article's link. URLs load after the page is drawn (stagePrefetch); until then the link is a placeholder that the
+   click handler below resolves, so an early click still opens the original story. b: the file that holds its URL. */
+function artUrl(a) { return a.u != null ? a.u : "#/git?a=" + encodeURIComponent(a.i) + (a.q ? "&b=" + a.q : ""); }
+function artUrlId(href, k) { return new URLSearchParams(String(href).split("?")[1] || "").get(k || "a"); }
 document.addEventListener("click", function (ev) {
   var l = ev.target.closest && ev.target.closest('a[href^="#/git?a="]'); if (!l) return;
   ev.preventDefault(); ev.stopPropagation();
   var id = artUrlId(l.getAttribute("href")), w = window.open("", "_blank");
   if (l.hasAttribute("data-a")) logArticle(l.getAttribute("data-a"));  /* stopPropagation above skips the per-link reading log */
-  window.cmUrls().then(function () {
-    var a = ART[id];
-    if (a && a.u) { if (w) { w.opener = null; w.location = a.u; } else location.href = a.u; } else if (w) w.close();
+  stageUrlOf(id, artUrlId(l.getAttribute("href"), "b")).then(function (u) {
+    if (u) { if (w) { w.opener = null; w.location = u; } else location.href = u; } else if (w) w.close();
   }, function (err) {  /* the URL packs did not load: close the empty tab and say so, never leave it blank */
     if (w) w.close();
     console.error("Çapraz Manşet: haber bağlantıları yüklenemedi", err);
@@ -2574,6 +2577,7 @@ function tpChips(e, n) {
   }).join("");
 }
 function storyDay(e) {
+  if (e.x) return e.x.sd;
   var c = {}; e.a.forEach(function (i) { var d = ART[i].d.slice(0, 10); c[d] = (c[d] || 0) + 1; });
   return Object.keys(c).sort(function (x, y) { return c[y] - c[x] || y.localeCompare(x); })[0];
 }
@@ -2606,7 +2610,7 @@ function pgEvents(q) {
   if (tab === "liste") {
     FEEDF = feedFrom(q); FEEDVIEW = FEEDF.view; if (!bg7()) FEEDF.bg = "";
     h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
-      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
+      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.nE.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
       '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
         .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; }), "Konu") +
@@ -2663,12 +2667,14 @@ function renderFeed() {
       '</b>.</p><button type="button" class="chip" data-fx>Süzgeçleri temizle</button>' : '<p class="xempty">Gösterilecek olay yok.</p>';
     return;
   }
-  box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
-    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
-    list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
-  box.innerHTML += moreBtn("fmore", list.length, FEEDN, "olay");
-  var fm = $("#fmore"); if (fm) fm.onclick = function () { FEEDN += 60; renderFeed(); };
-  wireGo(box);
+  stageDo(box, function () { /* the table and the strips read headlines, the cards do not */
+    box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
+      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
+      list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
+    box.innerHTML += moreBtn("fmore", list.length, FEEDN, "olay");
+    var fm = $("#fmore"); if (fm) fm.onclick = function () { FEEDN += 60; renderFeed(); };
+    wireGo(box);
+  });
 }
 
 /* ---------- Olaylar süzgeçleri ----------
@@ -2684,7 +2690,8 @@ var EVX = {};
 function evx(e) {
   if (EVX[e.i]) return EVX[e.i];
   var sec = {}, keys = {};
-  e.a.forEach(function (i) { var a = ART[i]; if (!a) return; sec[a.c] = (sec[a.c] || 0) + 1;
+  if (e.x) { sec[e.x.sec] = 1; e.x.keys.forEach(function (k) { keys[k] = 1; }); }
+  else e.a.forEach(function (i) { var a = ART[i]; if (!a) return; sec[a.c] = (sec[a.c] || 0) + 1;
     a.k.forEach(function (k) { keys[k] = (keys[k] || 0) + 1; }); });
   var top = Object.keys(sec).sort(function (x, y) { return sec[y] - sec[x]; })[0] || "";
   var ns = e.ns ? e.ns[0] : null;
@@ -2775,7 +2782,7 @@ function blindspotPage() {
   var all = D.E.filter(function (e) { return e.bs && !v3isIlanEvent(e); });
   return '<div class="phead"><div class="eyebrow">Kör noktalar</div>' +
     "<h1>Yelpazenin bir tarafının az verdiği olaylar</h1>" +
-    '<p class="lede">' + D.E.length + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
+    '<p class="lede">' + D.nE + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
     "bir olayın bir tarafta az görünmesi editoryal tercihten, akış eksikliğinden ya da olayın bölgesel olmasından doğabilir. " +
     '<a class="lnk" href="#/yontem?s=olay">Kuralın tamamı →</a></p></div>' + findingBlock(orFindBlind());
 }
@@ -2850,17 +2857,18 @@ function mixBar(counts, colors) {
 var OWNCOL = ["var(--ink2)", "var(--muted)", "var(--line2)", "#9a8f7a", "#7f8fa6", "#b7a99a", "#a3b1a1", "#c9c2d6"];
 
 var ARTSIDE = "all", ARTSORT = "lean";
-/* Ledes are loaded on demand (window.cmLedes, see loader.js) and then shown under each headline. */
-var LEDES5 = null;
-function ledeButton5() {
-  var size = window.cmSize ? window.cmSize("l") : "";
-  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster' + (size && " · " + size) + "</button>";
+/* Ledes load on demand (one week's for an event page, all of them for the search page) and then show under each headline. */
+var LEDES5 = new Map();
+function ledeFiles(week) { return stageNames(week ? new RegExp("^wl-" + week + "$") : /^[wr]l-/); }
+function ledeButton5(week, label) {
+  var left = stageLeft(ledeFiles(week)), size = stageSize(left);
+  return left.length ? '<button class="chip" type="button" data-ledes5="' + (week || "") + '" style="margin:6px 0 10px">' + label + (size && " · " + size) + "</button>" : "";
 }
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-ledes5]");
-  if (!b || !window.cmLedes) return;
+  if (!b) return;
   b.disabled = true; b.textContent = "Spotlar yükleniyor…";
-  window.cmLedes().then(function (m) { LEDES5 = m; route(); },
+  stageLoad(ledeFiles(b.getAttribute("data-ledes5"))).then(function () { if (document.body.contains(b)) route(); },
     function () { b.disabled = false; b.textContent = "Spotlar yüklenemedi, yeniden deneyin"; });
 });
 function artRows(e) {
@@ -2884,7 +2892,7 @@ function artRows(e) {
       '<span class="xsmall">' + esc(o[1]) + "</span>" +
       '<span class="xsmall mono" style="margin-left:auto">' + fmtDT(a.d) + "</span></div>" +
       '<a class="xart-t" href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener" data-a="' + a.i + '">' + esc(a.t) + "</a>" +
-      (LEDES5 && LEDES5.get(a.i) ? '<p class="xsmall" style="margin:4px 0 0">' + esc(LEDES5.get(a.i)) + "</p>" : "") +
+      (LEDES5.get(a.i) ? '<p class="xsmall" style="margin:4px 0 0">' + esc(LEDES5.get(a.i)) + "</p>" : "") +
       '<div class="xart-f"><span class="tag' + (a.v >= 45 ? " b" : "") + '">' + esc(bandOf(a.v).tr) + " · " + a.v + "</span>" +
       (a.lv != null ? '<span class="tag" title="Aynı kurallarla spotun puanı">spot · ' + a.lv + "</span>" : "") +
       (rep ? '<span class="tag">' + esc(srcName(ART[rep].s)) + " başlığının neredeyse aynısı</span>" : "") + v3noticeTag(a) +
@@ -2911,7 +2919,12 @@ function forYou() {
 }
 function dietCounts(r) {
   var c = { left: 0, mid: 0, right: 0, none: 0 }, src = {}, own = {}, bs = 0, load = [];
-  var arts = r.a.map(function (i) { return ART[i]; }).filter(Boolean);
+  /* outlet and score of each clicked headline: from the log; older logs hold ids only, so those are looked up once and saved */
+  var m = r.m = r.m || {}, old = r.a.filter(function (i) { return !(i in m); });
+  if (old.some(function (i) { return !ART[i]; })) [/^w-/, /^r-/].forEach(function (re) { var left = stageLeft(stageNames(re)); if (left.length) throw new StageMiss(left); });
+  old.forEach(function (i) { m[i] = ART[i] ? [ART[i].s, ART[i].v] : 0; });
+  if (old.length) lsSet("cm2-read", r);
+  var arts = r.a.filter(function (i) { return m[i]; }).map(function (i) { return { s: m[i][0], v: m[i][1] }; });
   arts.forEach(function (a) {
     var sd = sideOf(a.s); c[sd]++; src[a.s] = (src[a.s] || 0) + 1;
     var o = ownOf(a.s)[0]; own[o] = (own[o] || 0) + 1; load.push(a.v);
@@ -2996,15 +3009,15 @@ document.addEventListener("click", function (ev) {
 function pgSearch(q) {
   return '<div class="wrap page"><div class="phead"><div class="eyebrow">Arama</div><h1>Olay, kurum, konu, başlık</h1></div>' +
     '<input type="search" id="sq" class="xsearch" placeholder="Örn. Girne, Sözcü, enflasyon…" value="' + esc(q.q || "") + '" autofocus>' +
-    '<p class="xsmall" style="margin-top:8px">' + (LEDES5 ? "Başlıklarda ve spotlarda aranıyor." : "Yalnızca başlıklarda aranıyor. " + ledeButton5().replace("Spotları göster", "Spotlarda da ara")) +
+    '<p class="xsmall" style="margin-top:8px">' + (ledeButton5("", "Spotlarda da ara") || "Başlıklarda ve spotlarda aranıyor.").replace(/^<button/, "Yalnızca başlıklarda aranıyor. $&") +
     '</p><div id="sres"></div></div>';
 }
 /* Folded headlines, kept between keystrokes. Filled only as far as the newest-first scan reaches, so a common word stays
    fast; a rare word folds all 744k once. */
-var FOLD5 = [], SQ = "", SEN = 60, SAN = 40;
+var FOLD5 = [], SQ = "", SEN = 60, SAN = 40, SALL = 0; /* SALL: the reader asked for the search of all headlines */
 function fold5(j) {
-  if (FOLD5.ledes !== LEDES5) { FOLD5 = []; FOLD5.ledes = LEDES5; } /* spots arrived: fold again with them */
-  return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5 && LEDES5.get(D.A[j].i) || "")));
+  if (FOLD5.ledes !== LEDES5.size) { FOLD5 = []; FOLD5.ledes = LEDES5.size; } /* spots arrived: fold again with them */
+  return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5.get(D.A[j].i) || "")));
 }
 /* Events newest first, folded once and kept. searchIndex(n) folds n more (the dialog warms it in small steps); without n, all. */
 var SIDX = null, SIDX_N = 0;
@@ -3029,8 +3042,8 @@ function renderSearch() {
   if (q.length < 2) { box.innerHTML = '<p class="xsmall" style="margin-top:14px">En az iki harf yazın.</p>'; return; }
   if (q !== SQ) { SQ = q; SEN = 60; SAN = 40; }
   var hit = matchWords(q), H = searchHits(q), es = H.es, ts = H.ts, ss = H.ss;
-  var as = [];
-  for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
+  var as = [], rest = stageLeft(stageAll());
+  if (!rest.length) for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
     if (hit(fold5(j))) as.push(D.A[j]);
   var more = as.length > SAN; if (more) as.pop();
   var h = "";
@@ -3040,7 +3053,9 @@ function renderSearch() {
   var tip = /\s/.test(q) ? " Daha az sözcükle deneyin." : "";
   h += '<section class="sec"><h2>Olaylar <span class="num xsmall">' + es.length + "</span></h2>" +
     (es.length ? '<div class="xcards">' + cards(es.slice(0, SEN)) + "</div>" + moreBtn("semore", es.length, SEN, "olay") : '<p class="xempty">Eşleşen olay yok.' + tip + "</p>") + "</section>";
-  h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
+  if (rest.length) h += '<section class="sec"><h2>Başlıklar</h2><div id="sall"><p class="xsmall">Tek tek haber başlıkları istendiğinde yüklenir.</p><button type="button" class="chip" id="sallb">Tüm başlıklarda ara' +
+    (stageSize(rest) && " (" + stageSize(rest) + ")") + "</button></div></section>";
+  else h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
     (as.length ? as.map(function (a) {
       return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) +
         '</a><span class="xlean ' + sideOf(a.s) + '">' + SIDE[sideOf(a.s)] + '</span><span class="xsmall mono" style="margin-left:auto">' +
@@ -3050,6 +3065,7 @@ function renderSearch() {
   box.innerHTML = h; wireGo(box);
   var em = $("#semore"), am = $("#samore");
   if (em) em.onclick = function () { SEN += 60; renderSearch(); };
+  if (rest.length) { $("#sallb").onclick = function () { SALL = 1; renderSearch(); }; if (SALL) stageDo($("#sall"), function () { if (stageLeft(rest).length) throw new StageMiss(rest); renderSearch(); }); }
   if (am) am.onclick = function () { SAN += 40; renderSearch(); };
 }
 
@@ -3080,6 +3096,10 @@ function openQuick(opener) {
     if (location.hash === href) DLG_CLOSE(); else location.hash = href;
   }
   function draw() {
+    if (stageLeft(["index"]).length) {
+      say.textContent = "Olaylar yükleniyor…"; say.classList.remove("visually-hidden");
+      return stageLoad(["index"]).then(function () { if (d.isConnected) { draw(); warm(); } }, function () { say.textContent = "Olaylar şu anda yüklenemiyor. Yeniden denemek için yazmayı sürdürün."; });
+    }
     var q = f.q.value.trim(), n = 0, h = "", num = function (x) { return x.toLocaleString("tr"); };
     var group = function (id, label, list, max, row) {
       if (!list.length) return;
@@ -3127,7 +3147,8 @@ function openQuick(opener) {
   });
   var sq = $("#sq"); if (sq) f.q.value = sq.value;
   f.q.focus(); f.q.select(); draw(); /* focus inside the tap, or phones keep the keyboard closed */
-  (function warm() { if (d.isConnected && searchIndex(1000)) setTimeout(warm, 0); })();
+  function warm() { if (d.isConnected && searchIndex(1000)) setTimeout(warm, 0); }
+  if (STAGE.got.index) warm();
 }
 document.addEventListener("click", function (ev) {
   var a = ev.target.closest && ev.target.closest("a[data-qs]");
@@ -3449,7 +3470,7 @@ function methodSecs() {
   var h = "";
   h += '<div class="abs"><p><b>Özet.</b> Bu çalışma, ' + WIN.range + ' döneminde ' + D.meta.sources.length + " Türk haber kuruluşunun " +
     "yayımladığı " + fmt(m.articles) + " başlığı inceler. Başlıklar site haritaları üzerinden geriye dönük olarak derlenmiş, sözcük ve karakter " +
-    "n-gram benzerliğine dayalı bir kümeleme ile " + fmt(D.E.length) + " olaya ayrılmış, kural tabanlı bir sözlükçeyle yüklü dil " +
+    "n-gram benzerliğine dayalı bir kümeleme ile " + fmt(D.nE) + " olaya ayrılmış, kural tabanlı bir sözlükçeyle yüklü dil " +
     "yoğunluğu bakımından puanlanmıştır. Kapsama asimetrisi, Ground News kör nokta kuralının taraf büyüklüğüne göre normalleştirilmiş ve " +
     "binom testiyle sınanmış bir uyarlamasıyla ölçülmüş (" + bs.length + " kör nokta); anlatı çerçeveleri dokuz boyutlu bir kodlama şemasıyla " +
     shown + " olayda incelenmiştir. Gözetimsiz yöntemler (hiyerarşik kümeleme, temel bileşenler analizi, Dirichlet çok terimli karışım) " +
@@ -3494,7 +3515,7 @@ function methodSecs() {
     '<div class="eq">sim(a, b) = (v<sub>a</sub> · v<sub>b</sub>) / (‖v<sub>a</sub>‖ ‖v<sub>b</sub>‖),   |t<sub>a</sub> − t<sub>b</sub>| ≤ 48 sa</div>' +
     "<p>Kümeler en güçlü bağlardan başlanarak birleştirilmiş; zincirlenmeyi önlemek için iki küme ancak aralarındaki olası çiftlerin en az " +
     "%40’ı bağlıysa birleştirilmiş ve küme büyüklüğü 120 başlıkla sınırlandırılmıştır. En az beş farklı kurumun yer aldığı " +
-    fmt(D.E.length) + " küme “olay” olarak kabul edilmiştir. En az on kurumun verdiği " + (V2.hand || 0) + " olayın başlığı ve tarafsız " +
+    fmt(D.nE) + " küme “olay” olarak kabul edilmiştir. En az on kurumun verdiği " + (V2.hand || 0) + " olayın başlığı ve tarafsız " +
     "özeti, yalnızca o olaydaki başlıklardan elle yazılmıştır. Kümeleme denetimsizdir; aynı olayın parçalara bölünmesi ya da iki olayın " +
     "birleşmesi mümkündür ve kümeler editoryal olarak doğrulanmamıştır.</p>";
 
@@ -3681,7 +3702,7 @@ function diaPipeline() {
   var px = 10 + 3 * (bw + g) + bw / 2;
   s += '<path d="M' + px + " 78 L" + px + " 104 L" + (10 + bw / 2) + " 104 L" + (10 + bw / 2) + ' 176" stroke="var(--ink2)" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>';
   s += dBox(10, 180, bw, bh, "Kümeleme", "TF-IDF · 48 sa") + dArrow(10 + bw + 4, 207, 10 + bw + g - 4, 207) +
-    dBox(10 + bw + g, 180, bw, bh, "Olaylar", f(D.E.length) + " · ≥5 kurum", { hi: 1 });
+    dBox(10 + bw + g, 180, bw, bh, "Olaylar", f(D.nE) + " · ≥5 kurum", { hi: 1 });
   var outs = [["Kör nokta", D.E.filter(function (e) { return e.bs; }).length + " olay", 120],
     ["Anlatı", NW.filter(function (w) { return w.k !== "v1"; }).reduce(function (t, w) { return t + w.keys.length; }, 0) + " olay", 190],
     ["İleri analiz", "kümeleme · PCA · konu", 260]];
@@ -3694,7 +3715,7 @@ function diaPipeline() {
 }
 function diaBlind(raw, fin, finL) {
   var W = 760, s = '<svg class="xdia" viewBox="0 0 ' + W + ' 300" role="img" aria-label="Kör nokta karar akışı">' + DDEFS;
-  s += dBox(10, 20, 190, 54, "Olay", "≥4 kurum · " + D.E.length.toLocaleString("tr"));
+  s += dBox(10, 20, 190, 54, "Olay", "≥4 kurum · " + D.nE.toLocaleString("tr"));
   s += dArrow(204, 47, 246, 47) + dBox(250, 20, 230, 54, "Taraf oranları normalleştir", "p̂ = k / n etkin");
   s += dArrow(484, 47, 526, 47) + dBox(530, 20, 220, 54, "GN koşulları 1–3", "az kaynak · pay eşiği");
   s += dArrow(640, 78, 640, 124) + dBox(530, 128, 220, 54, "Binom testi", "P(X ≤ k) < 0,10");
@@ -4127,13 +4148,24 @@ document.addEventListener("click", function (ev) {
   if (!b || !b.form) return;
   ev.preventDefault(); formSubmit(b.form);
 }, true);
+/* Per outlet, the ids of its 12 most loaded headlines, and of its 12 newest that are not notices. */
+function topIds(key, by, keep) {
+  return wholeTotal(key, function () {
+    var o = {}, out = {};
+    D.A.forEach(function (a) { if (!keep || keep(a)) (o[a.s] = o[a.s] || []).push(a); });
+    Object.keys(o).forEach(function (s) { out[s] = o[s].sort(by).slice(0, 12).map(function (a) { return a.i; }); });
+    return out;
+  });
+}
+function loadedTop() { return topIds("loadedTop", function (x, y) { return y.v - x.v; }); }
+function latestNews() { return topIds("latestNews", function (x, y) { return CM3.cmp(y.d, x.d); }, function (a) { return !v3N().byArt[a.i]; }); }
 /* Collapsed rows on the outlet page fill on first open: 12 most loaded headlines (marked words explained), 6 events with most outlets. */
 document.addEventListener("toggle", function (ev) {
   var d = ev.target; if (!d.matches || !d.matches("details[data-lazy]") || !d.open) return;
   var box = d.querySelector(".v7-lz"), k = d.getAttribute("data-k"); if (!box || box.firstChild) return;
   if (d.getAttribute("data-lazy") === "arts") {
     box.innerHTML = '<p class="sub">İşaretli kelimeler kuralı tetikleyen kelimelerdir. Üzerlerine gelin ya da yapı adına tıklayın.</p><div class="panel" style="padding:4px 18px 14px">' +
-      D.A.filter(function (a) { return a.s === k; }).sort(function (x, y) { return y.v - x.v; }).slice(0, 12).map(function (a) { return artRow(a, { noSrc: 1 }); }).join("") + "</div>";
+      (loadedTop()[k] || []).map(function (i) { return artRow(ART[i], { noSrc: 1 }); }).join("") + "</div>";
     wireDevices(box);
   } else {
     box.innerHTML = '<div class="xcards">' + cards(D.E.filter(function (e) { return e.s.indexOf(k) >= 0; }).sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 6)) + "</div>";
@@ -4415,7 +4447,7 @@ function footer2() {
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
     '<div><h4>Site</h4><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı Haritası</a><a href="#/kurumlar">Kurumlar</a>' +
     '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/bulgular">Bulgular</a><a href="#/yanlilik">Çerçeveleme</a><a href="#/yontem">Yöntem</a></div>' +
-    '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.E.length.toLocaleString("tr") +
+    '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
     '</span> olay · <span class="num">' + D.meta.sources.length + "</span> kurum<br>" + WIN.range + "</p>" +
     "<p>Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p>" +
     fixLink("genel", "site", "") + "</div></div>" +
@@ -4521,8 +4553,8 @@ function v3readShadow() {
 function v3on(name) { var f = CM3.FLAGS[name]; return f === true || (V3.shadow && f !== true); }
 
 /* ------------------------------------------------- F4 · notice split */
-function v3N() { return CM3.notices(D); }
-function v3isIlanEvent(e) { return v3on("noticeSplit") && v3N().events[e.i].isIlan; }
+function v3N() { if (!STAGE.got.index) throw new StageMiss(["index"]); return CM3.notices(D); }
+function v3isIlanEvent(e) { return v3on("noticeSplit") && !!(e.x ? e.x.il : v3N().events[e.i].isIlan); }
 function v3isIlanArt(a) { return v3on("noticeSplit") && !!v3N().byArt[a.i]; }
 function v3haberCount(s, n) { var o = v3on("noticeSplit") && v3N().byOutlet[s]; return o ? o.haber : n; }
 function v3noticeBeside(s) {
@@ -4545,7 +4577,7 @@ V3.nl = { fam: "all", outlet: "", q: "", shown: 60 };
 function v3noticeRows() {
   if (V3.nlRows) return V3.nlRows;
   var n = v3N();
-  V3.nlRows = D.A.filter(function (a) { return n.byArt[a.i]; }).map(function (a) {
+  V3.nlRows = Object.keys(n.byArt).map(function (i) { return ART[i]; }).map(function (a) {
     var k = CM3.noticeKind(a.t);
     return { a: a, kind: k.kind, fam: k.family, place: CM3.noticePlace(a.t) };
   }).sort(function (x, y) { return CM3.cmp(y.a.d, x.a.d) || CM3.cmp(x.a.t, y.a.t); });
@@ -4602,7 +4634,7 @@ function v3ilanOverview() {
    Done once per page load; switching the flag off (preview) restores the originals. */
 function v3scrub() {
   var on = v3on("noticeSplit");
-  if (V3.scrubbed === on) return;
+  if (V3.scrubbed === on || !STAGE.got.index) return;
   V3.scrubbed = on;
   var n = v3N();
   if (!V3.topicOrig) { V3.topicOrig = {}; Object.keys(TPX).forEach(function (k) { V3.topicOrig[k] = TPX[k]; }); V3.secOrig = {}; }
@@ -4610,11 +4642,11 @@ function v3scrub() {
     var t = V3.topicOrig[k];
     if (!on) { TPX[k] = t; return; }
     var c = {}; Object.keys(t).forEach(function (f) { c[f] = t[f]; });
-    c.e = t.e.filter(function (i) { return !(n.events[i] && n.events[i].isIlan); });
+    c.e = t.e.filter(function (i) { return !v3isIlanEvent(EV[i]); });
     TPX[k] = c;
   });
-  D.A.forEach(function (a) {
-    if (!n.byArt[a.i]) return;
+  Object.keys(n.byArt).forEach(function (i) {
+    var a = ART[i];
     if (!(a.i in V3.secOrig)) V3.secOrig[a.i] = a.c;
     a.c = on ? "ilan" : V3.secOrig[a.i];
   });
@@ -4622,12 +4654,11 @@ function v3scrub() {
 function v3topicList() { return (D.TP || []).map(function (x) { return TPX[x.k] || x; }); }
 function v3outletNoticeTabs(k) {
   var n = v3N(), o = n.byOutlet[k]; if (!o) return "";
-  var mine = D.A.filter(function (a) { return a.s === k; }).sort(function (x, y) { return CM3.cmp(y.d, x.d); });
   function row(a) {
     return '<li><a href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener">' + esc(a.t) + '</a><span class="mono">' + v3time(a) + "</span></li>";
   }
-  var news = mine.filter(function (a) { return !n.byArt[a.i]; }).slice(0, 12);
-  var ilan = mine.filter(function (a) { return n.byArt[a.i]; });
+  var get = function (i) { return ART[i]; }, news = (latestNews()[k] || []).map(get);
+  var ilan = Object.keys(n.byArt).map(get).filter(function (a) { return a.s === k; }).sort(function (x, y) { return CM3.cmp(y.d, x.d); });
   return '<section class="sec cm3-nt" data-cm3 id="cm3nt"><div class="xtabs" role="tablist" aria-label="' + esc(t3("news") + " / " + t3("notice")) + '">' +
     '<button class="xtab on" role="tab" aria-selected="true" aria-controls="cm3nt-h" id="cm3nt-th" data-nt="h">' + esc(t3("news")) + ' <span class="num">' + o.haber + "</span></button>" +
     '<button class="xtab" role="tab" aria-selected="false" aria-controls="cm3nt-i" id="cm3nt-ti" data-nt="i">' + esc(t3("notice")) + ' <span class="num">' + o.ilan + "</span></button>" +
@@ -4708,7 +4739,7 @@ function v3time(a) {
   return CM3.timeQuality(a.d) === "real" ? fmtDT(a.d) : fmtD(a.d.slice(0, 10) + "T00:00") + " · " + esc(t3("noTime"));
 }
 function v3echo(e) {
-  var cl = CM3.clusters(D).byEvent[e.i] || [];
+  var cl = CM3.eventClusters(D, e);
   if (!cl.length) return "";
   return '<section class="cm3-echo" data-cm3><h2>' + esc(t3("similar")) + "</h2>" + cl.map(function (c) {
     var first = c.order[0];
@@ -5117,15 +5148,19 @@ function v3coverage() {
 /* ------------------------------------------- attention: home hero */
 
 /* ------------------------------------------- attention: differing words on event cards */
+/* The words that differ between an event's default pair: [outlet, words, outlet, words], or 0. */
+function diffOf(e) {
+  var pair = defaultPair(e); if (!pair) return 0;
+  var c = compareHeads(artOf(e, pair[0]), artOf(e, pair[1]));
+  return c.markA.length || c.markB.length ? [pair[0], c.markA, pair[1], c.markB] : 0;
+}
 function v3diffLine(e) {
   if (!v3on("attention")) return "";
-  var pair = defaultPair(e); if (!pair) return "";
-  var a = artOf(e, pair[0]), b = artOf(e, pair[1]); if (!a || !b) return "";
-  var c = compareHeads(a, b); if (!c.markA.length && !c.markB.length) return "";
-  var side = function (art, marks) {
-    return '<span class="cm3-diff-s"><b>' + esc(srcName(art.s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
+  var d = e.x ? e.x.df : diffOf(e); if (!d) return "";
+  var side = function (s, marks) {
+    return '<span class="cm3-diff-s"><b>' + esc(srcName(s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
   };
-  return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(a, c.markA) + side(b, c.markB) + "</p>";
+  return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(d[0], d[1]) + side(d[2], d[3]) + "</p>";
 }
 
 /* ------------------------------------------------- after each render */
@@ -5248,7 +5283,7 @@ function v3After(path, tab, params) {
 var SCROLL_T = 0;
 addEventListener("scroll", function () {
   clearTimeout(SCROLL_T);
-  SCROLL_T = setTimeout(function () { try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} }, 150);
+  SCROLL_T = setTimeout(function () { if (document.querySelector("#view > [data-cm-wait]")) return; /* still loading: keep the place to return to */ try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} }, 150);
 }, { passive: true });
 /* While the phone menu or the quick search is open the page behind it must not scroll (smooth scroll paused, document locked). */
 function menuLock(on) {
@@ -5256,6 +5291,10 @@ function menuLock(on) {
   if (MOTION.lenis) { if (on) MOTION.lenis.stop(); else MOTION.lenis.start(); }
 }
 function route() {
+  var turn = ++STAGE.turn;
+  stageDo(function () { return $("#view") || $("#app"); }, drawRoute, function () { return turn === STAGE.turn; });
+}
+function drawRoute() {
   menuLock(false);
   var backY = history.state && typeof history.state.y === "number" ? history.state.y : 0;
   motionUnmount();
@@ -5272,14 +5311,13 @@ function route() {
     });
   }
   /* a placeholder opened directly (middle-click, new tab, copied link): wait for the URLs, then go to the story */
-  if (path === "/git" && Object.prototype.hasOwnProperty.call(ART, params.a)) {
+  if (path === "/git" && /^[a-z][0-9a-f]+$/.test(params.a) && STAGE.lost !== params.a) {
     var gone = function () {
       document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">Haber bağlantısı açılamadı</h1>' +
         '<p class="lede">Bağlantılar şu anda yüklenemiyor. Sayfayı yenileyip yeniden deneyin ya da <a class="lnk" href="#/">ana sayfaya dönün</a>.</p></section>';
     };
-    var known = ART[params.a];
-    if (known.u) { location.replace(known.u); return; }
-    window.cmUrls().then(function () { var a = ART[params.a]; if (a && a.u) location.replace(a.u); else gone(); }, gone);
+    document.getElementById("app").innerHTML = '<section class="wrap page" data-cm-wait style="padding:48px 0"><p class="lede" role="status">Haber bağlantısı açılıyor…</p></section>';
+    stageUrlOf(params.a, params.b).then(function (u) { if (u) location.replace(u); else { STAGE.lost = params.a; route(); } }, gone);
     return;
   }
   var rd = redirectRoute(path, params);
@@ -5295,12 +5333,20 @@ function route() {
   document.title = pageTitle(path, sec, tab, params);
 
   var skip = '<a class="skip visually-hidden focusable" href="#view">İçeriğe atla</a>';
-  document.getElementById("app").innerHTML = skip + (admin
-    ? adminShell(tab) + '<main id="view" tabindex="-1">' + fn(params) + "</main>" + adminFoot()
-    : navHTML(path, home, tab || (path === "/oruntu" ? params.q || "genel" : path === "/anlati" ? anPage(params) : null)) + '<main id="view" tabindex="-1">' + fn(params) + "</main>" + footer2());
-  closeModal();
-  if (MOTION.lenis) MOTION.lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
-  if (!admin) layoutPills();
+  var frame = function (main) {
+    document.getElementById("app").innerHTML = skip + (admin
+      ? adminShell(tab) + '<main id="view" tabindex="-1">' + main + "</main>" + adminFoot()
+      : navHTML(path, home, tab || (path === "/oruntu" ? params.q || "genel" : path === "/anlati" ? anPage(params) : null)) + '<main id="view" tabindex="-1">' + main + "</main>" + footer2());
+    closeModal(); wireHeader();
+    if (MOTION.lenis) MOTION.lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
+    if (!admin) layoutPills();
+  };
+  var main;
+  try {
+    var need = stageLeft(stageFor(path, tab, params)); if (need.length) throw new StageMiss(need);
+    main = fn(params);
+  } catch (err) { if (err instanceof StageMiss) frame(""); throw err; } /* the header works while route() loads the data */
+  frame(main);
   var onTab = document.querySelector(".subrow .subtab.on"); if (onTab && onTab.scrollIntoView) onTab.scrollIntoView({ inline: "center", block: "nearest" });
 
   var put = function (id, node) { var t = document.getElementById(id); if (t && node) t.appendChild(node); };
@@ -5457,6 +5503,9 @@ function route() {
   motionMount(document.getElementById("view"));
   if (backY > 0) { var goBack = function () { if (MOTION.lenis) MOTION.lenis.scrollTo(backY, { immediate: true, force: true }); else scrollTo(0, backY); };
     goBack(); setTimeout(goBack, 400); }
+  stagePrefetch();
+}
+function wireHeader() {
   var b3 = document.getElementById("burger"), mm = document.getElementById("mobmenu");
   if (b3) b3.onclick = function () {
     var open = mm.classList.toggle("open");
@@ -5748,6 +5797,7 @@ function bg7Rates() {
 }
 function wk7(d) { var t0 = Date.parse(DAYS[0] + "T00:00Z"); return Math.floor((Date.parse(d.slice(0, 10) + "T00:00Z") - t0) / 864e5 / 7); }
 /*@@V7@@*/
+if (window.CM_STAGE) { window.CM_STAGE(stageBuild()); return; }
 rev7Init();
 /* The measures are exposed for inspection. This is a research tool: anyone
    who wants to check a published number should be able to recompute it in the
@@ -5756,7 +5806,8 @@ window.CM = { data: D, actorMatrix: actorMatrix, actorsOf: actorsOf,
   valueProfile: valueProfile, valueHits: valueHits, VALUES: VALUES,
   yanatmaTest: yanatmaTest, deviationProfile: deviationProfile,
   timingProfile: timingProfile, registerCheck: registerCheck,
-  blameStats: blameStats, runRules: runRules };
+  blameStats: blameStats, runRules: runRules,
+  loadAll: function () { return stageLoad(["index"].concat(stageAll())); } }; /* the measures above read every headline: await CM.loadAll() first */
 
 /* Intro zoom: once per session, pure CSS from first paint; the class sits on #app so fragment (artifact) mode needs no <body> hook. */
 try {

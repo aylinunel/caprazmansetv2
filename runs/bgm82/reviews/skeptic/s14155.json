@@ -135,13 +135,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Eskişehir'den havalanan askeri helikopter kaza kırıma uğradı: Enkazına ulaşıldı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
@@ -149,7 +144,7 @@
     },
     {
      "source": "text",
-     "quote": "Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -159,23 +154,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazayı bir kurum enkaza ulaşılmasıyla, çoğu kurum ölümlerle, bir başkası ailelerin yası ve askerlerin görüntüleriyle başlığa taşıyor.",
-   "alternative_explanation": "Farklar büyük ölçüde yayın saatine ve o anda bilinen bilgilere bağlı olabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı kazayı aynı noktadan veriyor; fark sözcük seçimiyle sınırlı.",
+   "alternative_explanation": "'Şehit' ve 'hayatını kaybetti' aynı olguyu farklı sözcükle anlatıyor; boyut farkı değil.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
   },
   {
    "card_id": "false-dilemma",

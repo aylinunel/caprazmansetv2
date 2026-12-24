@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 18:01] Mustafa Sarıgül için fezleke: Ankara Başsavcılığından dokunulmazlık hamlesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar fezlekedeki suçlamaları, bazıları usul adımını (bakanlığa gönderim, savcılık hamlesi) öne çıkarıyor.",
+   "alternative_explanation": "Suçlama listesi aynı haberin ek ayrıntısı olabilir; başlığın asıl noktası her yerde fezlekenin hazırlanması.",
+   "missing_context": [
+    "Fezlekenin içeriği",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

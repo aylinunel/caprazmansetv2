@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Krakow'da silahlı saldırı: BM Genel Sekreteri Guterres olayı kınadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emine Erdoğan'dan BM Genel Sekreteri Guterres ile görüşmelerine ilişkin paylaşım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların çoğu ayrı olguları veriyor; görüşmeyi verenler aynı noktayı taşıyor.",
+   "alternative_explanation": "Gruplamaya farklı haberlerin karışması.",
+   "missing_context": []
+  }
+ ]
+}

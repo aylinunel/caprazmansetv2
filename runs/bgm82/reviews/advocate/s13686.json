@@ -100,21 +100,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 03:10] Bodrum açıklarında 4.2 büyüklüğünde deprem",
+     "quote": "Muğla'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 03:04] AFAD büyüklüğünü açıkladı! Muğla'da deprem meydana geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[trthaber · 03:09] Ege Denizi'nde 4,2 büyüklüğünde deprem",
+     "quote": "Muğla-Milas'ta 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -124,22 +119,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı depremi bir başlık yakın turistik ilçe, biri resmi kurumun açıklaması, biri denizdeki merkez üssü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Başlık farkları yerel okur ilgisi ya da kaynak gösterme tercihleriyle açıklanabilir.",
+   "mechanism": "Muğla 4,6 depremi başlıkları aynı bilgiyi veriyor; farklı boyut yok.",
+   "alternative_explanation": "Kümede başka depremler de var; ilgili başlıklar birbirine denk.",
    "missing_context": []
   },
   {

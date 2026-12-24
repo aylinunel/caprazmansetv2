@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: 4 isim için yeniden gözaltı kararı",
+     "quote": "Fon soruşturmasında 4 isim daha gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sermaye piyasası soruşturmasında BDDK Başkan Yardımcısı dahil 4 kişi gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA | Fon soruşturmasında yeni dalga! 4 yeni gözaltı",
+     "quote": "BDDK Başkan Yardımcısı dahil 4 kişi sermaye piyasası soruşturmasında gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı dört gözaltı bir başlıkta iki ismin yeniden gözaltısı, birinde bir kamu görevlisinin unvanı, bir diğerinde soruşturmanın genişlemesi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı ayrıntıları habere değer bulmuş olabilir.",
+   "mechanism": "Başlıklar aynı gözaltıyı veriyor; birinin unvanı öne alması ayrıntı ekleme. Tutuklama başlıkları ise farklı bir olguya ait.",
+   "alternative_explanation": "Farklılıklar aynı soruşturmanın farklı adımlarının haberleştirilmesinden kaynaklanıyor.",
    "missing_context": [
-    "Savcılık açıklamasının metni"
+    "Gözaltı ve tutuklama adımlarının tarihleri"
    ]
   },
   {

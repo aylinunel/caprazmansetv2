@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıllık sır cinayet! Çağla Tuğaltay dosyası açıldı: 5 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar adli inceleme rakamlarını, dosyanın 26 yıllık sırrını ya da açıklamayı yapan bakanı öne alıyor; ancak hepsinin konusu aynı gözaltı.",
+   "alternative_explanation": "Farklar, aynı olgu için ek ayrıntı veya kaynak belirtme düzeyinde kalıyor olabilir.",
+   "missing_context": [
+    "Gözaltı sayısının 5'ten 7'ye çıktığı anın zamanı",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

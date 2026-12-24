@@ -1,0 +1,54 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Azerbaycan Cumhurbaşkanı Aliyev COP31 için Antalya'da",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel, Azerbaycan Cumhurbaşkanı İlham Aliyev ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gerilim sona erdi: Aliyev COP31 için Antalya'ya geliyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Varışı veren başlıklar aynı boyutu öne çıkarıyor; farklı görünen başlıklar başka bir olay ya da önceki bir aşama.",
+   "alternative_explanation": "Farklılık ayrı haberler (Özel görüşmesi) ve varış öncesi aşamadan kaynaklanıyor.",
+   "missing_context": [
+    "'Gerilim' ifadesinin neye dayandığı"
+   ]
+  }
+ ]
+}

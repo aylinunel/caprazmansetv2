@@ -142,16 +142,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İzni Mehmet Şimşek verdi: Eski BDDK Başkanı Şahap Kavcıoğlu hakkında soruşturma başlatılıyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ön inceleme tamamlandı: Kavcıoğlu hakkında soruşturma izni",
+     "quote": "Mehmet Şimşek onayladı: BDDK Başkanlığından istifa eden Şahap Kavcıoğlu için soruşturma izni verildi",
      "kind": "behavioral"
     },
     {
@@ -166,24 +161,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı izin haberinde bir başlık izni veren bakanı, biri usul aşamasını, biri soruşturmanın üst bürokrasiye ulaşmasını öne çıkarıyor.",
-   "alternative_explanation": "Farklılıklar kısmen başlık uzunluğu ve haber ajansı metinlerinin kısaltılmasından kaynaklanabilir; ancak öne çıkarılan boyutlar gözlenir biçimde farklı.",
+   "mechanism": "Aynı izin kararını bir başlık bakan onayı üzerinden, diğeri soruşturmanın kapsamı üzerinden veriyor.",
+   "alternative_explanation": "'Bürokrasinin tepesi' Kavcıoğlu'nun eski görevini yeniden anlatıyor olabilir; başlıkların ana noktası aynı izin kararı.",
    "missing_context": [
-    "Haberlerin gövdelerinde dengeleyici bilgi olup olmadığı bilinmiyor."
+    "Haberlerin tam metni",
+    "Başlıkların güncellenme geçmişi"
    ]
   },
   {

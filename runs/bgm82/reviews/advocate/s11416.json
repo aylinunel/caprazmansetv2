@@ -80,21 +80,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "quote": "KPSS ortaöğretim sonuçları açıklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[milligazete · 21:57] 2026 KPSS ortaöğretim sonuçları açıklandı mı? KPSS lise puanı kaç yıl geçerli olacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[mynet · 06:49] KPSS Ortaöğretim sonuçları açıklandı! Tıkla, öğren... — İki milyondan fazla aday için sonuç heyecanı!",
+     "quote": "2026-KPSS Ortaöğretim sonuçları açıklandı",
      "kind": "behavioral"
     }
    ],
@@ -104,22 +99,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı sonuç duyurusunu Sondakika sorgulama yöntemiyle, Milli Gazete puanın geçerlilik süresiyle, Mynet aday sayısıyla öne çıkarıyor; başlıklar olgunun farklı boyutlarını öne alıyor.",
-   "alternative_explanation": "Kurumlar okurların farklı bilgi ihtiyaçlarına yanıt veriyor; tümü hizmet bilgisi.",
+   "mechanism": "Açıklama sonrası başlıklar aynı bilgiyi veriyor; önceki başlıklar farklı aşamaya ait.",
+   "alternative_explanation": "Farklar zamanlamadan kaynaklanıyor.",
    "missing_context": []
   },
   {

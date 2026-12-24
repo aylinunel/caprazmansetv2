@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 08:28] Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi, 3 kişinin durumu ağır",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın. Ölü ve yaralılar var",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 08:22] Küçükçekmece'de 5 katlı binada yangın: Yaralılar var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 08:52] İstanbul Küçükçekmece'de 5 katlı binada yangın paniği! Yaralılar var",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: Ölü ve yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı yangını veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri can kaybını, biri yalnızca yaralıları, biri paniği.",
-   "alternative_explanation": "Can kaybı bilgisi farklı saatlerde doğrulanmış olabilir; bazı kurumlar başlıklarını güncellememiş olabilir.",
-   "missing_context": [
-    "Can kaybının resmi olarak açıklandığı saat"
-   ]
+   "mechanism": "Başlıklar aynı yangını aynı biçimde veriyor.",
+   "alternative_explanation": "Farklılıklar güncelleme düzeyinde.",
+   "missing_context": []
   },
   {
    "card_id": "selective-statistics",

@@ -118,21 +118,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 10:22] İstanbul'da fırtına nedeniyle yeşil alanlar kapatıldı, vapur seferleri iptal edildi",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[bianet · 13:19] İstanbul'da fırtına: 74 ihbar, 12 park ve koru kapatıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 16:55] İstanbul'da lodos alarmı: Metro seferleri aksadı",
+     "quote": "İstanbul'da fırtına nedeniyle yeşil alanlar kapatıldı, vapur seferleri iptal edildi",
      "kind": "behavioral"
     }
    ],
@@ -141,23 +136,20 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
-      2
+      0
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı fırtına olgusu bir başlıkta yeşil alan kapanmaları, bir diğerinde ihbar sayısı, bir başkasında metro aksaması öne çıkarılarak veriliyor; başlıklar sayı ile hizmet etkisi boyutlarını farklı biçimde ön plana alıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı resmi duyurulara ulaşmış olabilir.",
+   "mechanism": "Başlık farkları farklı günlerdeki iptallerden ve ek olgulardan kaynaklanıyor.",
+   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
    "missing_context": []
   },
   {

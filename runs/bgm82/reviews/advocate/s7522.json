@@ -7,17 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sergen Yalçın, ilk milli takım kadrosunu duyurdu! En çok hangi takımdan oyuncu çağırdı?",
+     "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sergen Yalçın milli takım aday kadrosunu duyurdu: Kerem Aktürkoğlu yok",
      "kind": "behavioral"
     }
    ],
@@ -41,11 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı kadroda bir kurum çağrılmayanları, biri geri dönen oyuncuyu, biri ise kulüp dağılımını öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Aynı kadro açıklamasında bir başlık geri dönen oyuncuyu, diğerleri kadro dışı kalanları öne çıkarıyor (kazanan ve kaybeden).",
+   "alternative_explanation": "Kurumlar okurlarının ilgilendiği oyuncuları öne çıkarmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Kadronun tam listesi"
    ]
   },
   {

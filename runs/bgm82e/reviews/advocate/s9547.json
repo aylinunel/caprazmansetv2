@@ -1,0 +1,55 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 19:09] Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 19:13] Malatya'da askeri helikopter düştü: 4 asker şehit",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milliyet · 21:40] Malatya'da askeri helikopter düştü! Uzman isim CNN Türk'te açıkladı: İşte 4 askerin şehit olduğu kazaya neden olan ihtimaller..",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:41] Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Çoğu başlık can kaybını, milliyet ise kazanın olası nedenlerini öne çıkarıyor.",
+   "alternative_explanation": "Neden tartışması bir uzmanın değerlendirmesine dayanıyor ve haberin sonraki aşamasına ait; 'şehit'/'yaşamını yitirdi' farkı boyut değil sözcük seçimi.",
+   "missing_context": [
+    "Kaza nedenine ilişkin resmi bilgi",
+    "Neden haberlerinin aynı aşamaya ait olup olmadığı"
+   ]
+  }
+ ]
+}

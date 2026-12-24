@@ -123,21 +123,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de flaş gelişme: Emre Belözoğlu ile anlaşma sağlandı! Conceiçao olmadı",
+     "quote": "[tgrt · 23:31] Fenerbahçe'de Emre Belözoğlu dönemi!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kasımpaşa'da Emre Belözoğlu dönemi resmen sona erdi!",
+     "quote": "[cumhuriyet · 23:31] Resmen açıklandı: Fenerbahçe'de Emre Belözoğlu dönemi!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi başladı! Aziz Yıldırım görüştü, anlaşma sağlandı",
+     "quote": "[t24 · 18:46] Emre Belözoğlu, Fenerbahçe'deki ilk idmanına çıktı",
      "kind": "behavioral"
     }
    ],
@@ -147,13 +147,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -161,8 +160,8 @@
      ]
     }
    ],
-   "mechanism": "Aynı transfer bir başlıkta sonuçsuz kalan alternatif aday, başka birinde ayrılınan kulüp, bir diğerinde kulüp başkanının rolü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Her boyut olgusaldır; kurumların farklı okur kitlelerine göre giriş noktası seçmesi olağandır.",
+   "mechanism": "Resmi açıklama başlıkları aynı noktayı veriyor; diğerleri görüşme ve antrenman aşamaları.",
+   "alternative_explanation": "Farklar hikâyenin farklı anlarından geliyor.",
    "missing_context": []
   },
   {

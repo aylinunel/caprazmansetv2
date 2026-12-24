@@ -50,16 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sarıgül soruşturmasında yeni operasyon! 9 kişi gözaltına alındı, 2 kişi aranıyor",
+     "quote": "Sarıgül soruşturmasında yeni operasyon: 9 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "quote": "[sol · 07:33] Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
      "kind": "behavioral"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -88,10 +88,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: yakalanan sayısı ve aranan kişiler, gözaltı kararı sayısı, toplam gözaltı.",
-   "alternative_explanation": "Farklar aynı açıklamadaki farklı rakamların seçilmesinden kaynaklanıyor; değerlendirici yük düşük.",
+   "mechanism": "Başlıklar aynı operasyonu veriyor; farklar gözaltı kararı ile gözaltına alınanların sayısında.",
+   "alternative_explanation": "Sayı farkı karar sayısı ile yakalanan sayısının ayrımından gelebilir; ayrı bir boyut yok.",
    "missing_context": [
-    "13 rakamının kaynağı netleşmiyor."
+    "Resmi gözaltı kararı ve yakalanan sayısı"
    ]
   },
   {

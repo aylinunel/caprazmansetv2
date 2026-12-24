@@ -96,21 +96,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
+     "quote": "SPK, Tera ve Pusula'nın faaliyetlerini geçici olarak durdurdu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tera ve Pusula Portföy'ün faaliyetleri geçici olarak durduruldu",
+     "quote": "SPK'dan Tera ve Pusula Portföy kararı: Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
      "kind": "behavioral"
     }
    ],
@@ -120,25 +115,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı SPK kararı bir başlıkta ceza soruşturmasıyla, bir başlıkta fonların tasfiyesiyle, bir başlıkta yalnızca geçici durdurma olarak öne çıkarılıyor.",
-   "alternative_explanation": "Farklı başlıklar kararın farklı ama eşit derecede ilgili sonuçlarını özetliyor olabilir.",
-   "missing_context": [
-    "Haberlerin tam metinleri"
-   ]
+   "mechanism": "Başlıklar aynı SPK kararını veriyor; tasfiye bilgisini eklemek aynı noktaya ayrıntı.",
+   "alternative_explanation": "SPK bülteni tek bir kararı duyuruyor; başlıklar bunu farklı uzunlukta özetliyor.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

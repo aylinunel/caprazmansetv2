@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 18:03] Genel müdürü fon soruşturmasında gözaltına alındı: Borsa İstanbul'un başına 'vekaleten' Atila Türeli getirildi",
+     "quote": "Genel müdürü fon soruşturmasında gözaltına alındı: Borsa İstanbul'un başına 'vekaleten' Atila Türeli getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 06:09] Borsa İstanbul AŞ Genel Müdürlüğü görevine vekaleten Atila Türeli getirildi",
+     "quote": "Borsa İstanbul Genel Müdürlüğü'ne vekaleten Atila Türeli getirildi",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı atamada Cumhuriyet önceki genel müdürün gözaltısını, AA yalnızca atamayı öne çıkarıyor.",
-   "alternative_explanation": "Gözaltı atamanın doğrudan nedeni olduğundan anılması bilgilendirici olabilir.",
+   "mechanism": "Başlıklar aynı atamayı veriyor; bir başlık görevin neden boşaldığını arka plan olarak ekliyor.",
+   "alternative_explanation": "Önceki genel müdürün gözaltısı atamanın bağlamını açıklayan bir arka plan bilgisi; başlığın konusu yine atama.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Atama kararının resmi gerekçesi"
    ]
   },
   {

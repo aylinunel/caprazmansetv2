@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
@@ -17,7 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "Otopsi raporunda tiroid kanseri detayı",
+     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı otopsi raporunu Karar ölüm nedeniyle, Takvim kanser bulgusu ve beyin bulgusuyla, Evrensel tiroid kanseri ayrıntısıyla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar rapordaki farklı bulguları haber değeri açısından farklı tartmış olabilir.",
+   "mechanism": "takvim ve evrensel kanser bulgusunu, diken ise kalp damar hastalığını başlığa taşıyor.",
+   "alternative_explanation": "Aynı raporun farklı ayrıntıları seçilmiş olabilir; konu aynı ölüm nedeni.",
    "missing_context": [
-    "Otopsi raporunun tam içeriği"
+    "Otopsi raporunun tam metni"
    ]
   },
   {

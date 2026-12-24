@@ -3,26 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emekli emniyet mensupları dahil 20 gözaltı",
+     "quote": "[birgun · 11:27] Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski belediye başkanı dahil 20 kişi gözaltına alındı",
+     "quote": "[haberler · 11:05] Antalya'da Kepez Belediyesi'ne operasyon! Emekli emniyet mensupları dahil 20 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Müdüründen özel kalemine çok sayıda gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -33,24 +28,20 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı operasyon ve 20 gözaltı olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri emekli emniyet mensuplarını, biri eski belediye başkanını, biri müdür ve özel kalem düzeyini, diğeri yalnızca sayıyı.",
-   "alternative_explanation": "Farklı vurgular, kurumların farklı saatlerde farklı bilgi kırıntılarına ulaşmasından kaynaklanıyor olabilir.",
+   "mechanism": "Başlıklar gözaltılar arasında farklı kişileri (eski belediye başkanı, emekli emniyet mensupları) ya da belediyenin partisini öne çıkarıyor.",
+   "alternative_explanation": "Bunlar aynı haberin ek ayrıntıları olabilir; başlığın asıl noktası operasyon ve 20 gözaltı.",
    "missing_context": [
-    "Kurumların haber yazım saatinde hangi bilgilere sahip olduğu bilinmiyor."
+    "Gözaltı listesinin tamamı",
+    "Haberlerin tam metni"
    ]
   },
   {

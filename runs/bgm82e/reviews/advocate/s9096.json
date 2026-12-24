@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ozan Elektronik Para'nın sahibi Ozan Özerk kimdir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çoğu başlık iptal kararını verirken biri şirket sahibinin kimliğini öne çıkarıyor; bu bir arka plan açıklaması da sayılabilir.",
+   "alternative_explanation": "Kimdir başlıkları arama trafiğine dönük açıklayıcı içerik kalıbı olabilir; kayyım bilgisi arka plan cümlesi.",
+   "missing_context": [
+    "Haberlerin gövde metinleri"
+   ]
+  }
+ ]
+}

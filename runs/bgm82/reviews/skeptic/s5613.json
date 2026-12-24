@@ -183,21 +183,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Parti Yeni vurgun eski: Merkezefendi Belediye Başkanı Şeniz Doğan uzaklaştırıldı... Rüşvet ve ihaleye fesattan tutuklanmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi'de rüşvet soruşturması: Belediye Başkanı Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Son dakika... YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rüşvetten tutuklanmıştı! Denizli Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -213,18 +218,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırma için sozcu Doğan'ın partisini, ahaber suçlamayı, tgrt ise işlemi yapan bakanlığı başlığa taşıyor; siyasi kimlik, suçlama ve idari süreç boyutları ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular haberin hangi kaynaktan derlendiğine ve önceki habere bağlanmasına bağlı olabilir.",
+   "mechanism": "Bir başlık görevden uzaklaştırmayı yalın verirken diğerleri rüşvet suçlamasını ya da parti değişikliğini öne alıyor.",
+   "alternative_explanation": "Rüşvet ve parti bilgisi görevden almanın gerekçesi/arka planı olarak eklenmiş olabilir; ana nokta yine görevden uzaklaştırma.",
    "missing_context": [
-    "Kurumların önceki tutuklama haberlerindeki vurgular"
+    "Tutuklama gerekçesinin resmi metni",
+    "Doğan'ın parti geçmişi"
    ]
   },
   {

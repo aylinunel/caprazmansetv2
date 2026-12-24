@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlığının kaldırılması için fezleke hazırlandı: Örgüt kurma, haksız mal varlığı, çocuk istismarı iddiası dahil 5 ayrı suçlama!",
+     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dirilis · 15:50] Mustafa Sarıgül hakkında fezleke: Ağır suçlamalar yer aldı",
      "kind": "behavioral"
     }
    ],
@@ -22,20 +27,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı fezleke haberinin başlıkları farklı boyutları öne çıkarıyor: biri suçlamaların içeriğini, diğeri usul sürecini.",
-   "alternative_explanation": "Kurumlar savcılık açıklamasının farklı kısımlarını seçmiş olabilir.",
+   "mechanism": "Başlıkların noktası fezlekenin hazırlanması; bazıları suçlamaların listesini ayrıntı olarak ekliyor.",
+   "alternative_explanation": "Suç listesi resmî fezleke içeriğinden gelen ek ayrıntı.",
    "missing_context": []
   },
   {

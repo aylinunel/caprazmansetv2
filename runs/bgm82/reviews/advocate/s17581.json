@@ -3,17 +3,17 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "A Milli Takım ikinci torbada! EURO 2028 Elemeleri'nde Türkiye'nin muhtemel rakipleri",
-     "kind": "statement"
+     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu — A Milli Futbol Takımı, 2028 Avrupa Şampiyonası (EURO 2028) elemeleri I Grubu'nda",
-     "kind": "statement"
+     "quote": "A Milli Takım'ın EURO 2028 Elemeleri'ndeki rakipleri belli oldu",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,18 +27,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bazı kurumlar torba konumunu ya da olası rakipleri, bazıları kesinleşen grubu öne çıkarıyor.",
-   "alternative_explanation": "Başlık farkları büyük ölçüde haberlerin kura öncesi ve sonrası farklı anlarda yazılmasından kaynaklanıyor.",
-   "missing_context": [
-    "Aynı anda yayımlanan başlıkların karşılaştırılabileceği yeterli örnek yok."
-   ]
+   "mechanism": "Kura sonrası başlıklar aynı sonucu aynı odakla veriyor; önceki başlıklar farklı aşamaya ait.",
+   "alternative_explanation": "Farklar haberin zamanlamasından kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

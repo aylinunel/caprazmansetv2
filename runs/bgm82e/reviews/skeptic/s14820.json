@@ -1,0 +1,53 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 10:20] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Çoğu başlık fezlekenin Meclis'e ulaşmasını yalın veriyor; bir başlık vekilin iddia edilen davranışlarını ahlaki bir yargıyla öne koyuyor.",
+   "alternative_explanation": "Bu ek ayrı bir boyuttan çok yüklü bir arka plan cümlesi olabilir; asıl nokta yine fezlekenin Meclis'te olması. Suçlama sayısı eklenmiş bir ayrıntı.",
+   "missing_context": [
+    "Fezlekedeki suçlamaların içeriği",
+    "Sarıgül'ün yanıtı",
+    "İlgili haberin gövdesi"
+   ]
+  }
+ ]
+}

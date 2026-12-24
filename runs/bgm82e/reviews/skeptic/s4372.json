@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 21:33] SPK, Tera ve Pusula'nın faaliyetlerini geçici olarak durdurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 22:28] Tera Portföy ve Pusula Portföy'ün sermaye piyasası faaliyetleri geçici olarak durduruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 22:14] SPK'dan Tera ve Pusula Portföy kararı: Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı SPK kararını veriyor; karar tasfiye ayrıntısını ekliyor.",
+   "alternative_explanation": "Tasfiye bilgisi eklenen bir ayrıntı; başlığın noktası aynı.",
+   "missing_context": []
+  }
+ ]
+}

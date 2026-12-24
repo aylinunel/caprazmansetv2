@@ -50,16 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
+     "quote": "Bayraklı Belediyesi'ne operasyon: 45 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne 'yolsuzluk' operasyonu! 19 kişi hakkında gözaltı kararı",
+     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
      "kind": "behavioral"
     },
     {
@@ -71,7 +71,7 @@
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -80,19 +80,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonda star başkan yardımcısını, turkiyegz gözaltı kararı sayısını, ntv tutuklama sonucunu öne çıkarıyor.",
-   "alternative_explanation": "Fark farklı saatlerde güncellenen gelişmelerden (gözaltı, tutuklama) kaynaklanabilir.",
-   "missing_context": [
-    "Başlıkların güncellenme zamanları"
-   ]
+   "mechanism": "Gruptaki başlıklar farklı belediyeler ve aşamalara ait; Esenyurt başlıkları aynı noktayı taşıyor.",
+   "alternative_explanation": "Farklı operasyonların aynı gruba girmesi.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",

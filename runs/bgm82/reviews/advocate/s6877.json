@@ -30,7 +30,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -39,7 +39,12 @@
     },
     {
      "source": "text",
-     "quote": "İspanya'da 69 kişinin öldüğü tren kazasının ardından bakan istifa etti",
+     "quote": "İspanya Ulaştırma Bakanı Puente, 69 kişinin öldüğü kazanın ardından istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya'da 74 kişinin hayatına mal olan hızlı tren kazasının ardından Ulaştırma Bakanı Oscar Puente istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -54,17 +59,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1
+      0
      ]
     }
    ],
-   "mechanism": "Aynı istifayı Evrensel istifanın gecikmesi (altı gün sonra), Sözcü ise ölü sayısı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Zamanlama ve ölü sayısı haberin iki temel olgusu; seçim yer kısıtından kaynaklanabilir.",
+   "mechanism": "Aynı istifa haberinde bir başlık istifanın zamanlamasını (altı gün sonra), diğerleri ölü sayısını öne çıkarıyor.",
+   "alternative_explanation": "Zamanlama bilgisi başlığın noktasını değiştirmeyen ek bir ayrıntı olabilir.",
    "missing_context": [
-    "İstifanın zamanlamasına ilişkin bakanın açıklaması"
+    "İstifanın gecikmeli sayılıp sayılmadığına dair tartışma"
    ]
   },
   {

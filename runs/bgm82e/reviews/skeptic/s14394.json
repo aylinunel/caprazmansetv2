@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "41 ilin valisi değişti: Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "41 ilin valisi değişti, 14 vali merkeze çekildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararnamede bir başlık skandalla anılan tek bir valiyi, diğeri değişikliğin sayısal ölçeğini öne çıkarıyor.",
+   "alternative_explanation": "Muğla valisine ilişkin vurgu, okur ilgisine göre seçilmiş bir ayrıntı olabilir.",
+   "missing_context": [
+    "Diğer merkeze alınan valilerin durumu",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

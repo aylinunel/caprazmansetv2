@@ -130,17 +130,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 10:23] Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dwturkce · 10:57] AYM Başkanı seçilen Muhterem İnce kimdir?",
+     "quote": "Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
      "kind": "behavioral"
     }
    ],
@@ -150,8 +145,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -163,9 +157,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı seçimi bir başlık kişinin mahkemeye giriş yolu, diğeri seçimin ilk turda bitmesi ve yeni dönem üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar olayın farklı ama gerçek boyutlarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı seçim haberinde sol başlığı İnce'nin mahkemeye giriş yolunu, AA başlığı ise seçim sonucunu haberin konusu yapıyor.",
+   "alternative_explanation": "sol haberi bir 'kimdir' profil yazısı olabilir; geçmiş bilgisi ekleme amacı taşıyabilir.",
+   "missing_context": [
+    "İnce'nin atanma sürecine dair resmi bilgiler",
+    "sol haberinin türü (profil mi haber mi)"
+   ]
   },
   {
    "card_id": "spin",

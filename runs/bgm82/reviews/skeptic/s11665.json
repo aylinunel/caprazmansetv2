@@ -38,21 +38,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 21 şirkete TMSF kayyumu atandı, Ballı çiftinin malına el konuldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında 9 şirkete kayyum: Adil Katılım Bankası ve Altınbaş Holding de listede",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum! 2 ismin de mal varlıklarına el konuldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında 4 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Altınbaş Holding dahil 9 şirkete kayyum atandı",
      "kind": "behavioral"
     }
    ],
@@ -62,23 +67,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı kayyum kararlarında aksam yalnızca şirket sayısını, sondakika kişilere el konulmasını, takvim adı geçen şirketleri başlığa taşıyor; sayı ile kişi ve kurum boyutları farklı öne çıkarılıyor.",
-   "alternative_explanation": "Farklı vurgular haberlerin farklı aşamalarda (ilk karar, sonraki kararlar) yayımlanmasından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Gece başlıkları aynı 21 şirket kararını veriyor, mal varlığına el koyma ek ayrıntı; ertesi gün 4 ve 9 şirket başlıkları ayrı bir gelişmeye ait.",
+   "alternative_explanation": "Şirket sayılarındaki farklar farklı kararların ve anların haberleştirilmesinden kaynaklanıyor; aynı aşamada farklı bir boyut öne çıkmıyor.",
+   "missing_context": [
+    "Kayyum kararlarının resmi metinleri",
+    "9 şirketin listesi"
+   ]
   },
   {
    "card_id": "causal-overclaim",

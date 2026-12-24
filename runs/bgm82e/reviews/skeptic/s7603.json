@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 6 şüpheli adliyeye sevk edildi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski SPK Başkan Vekili Enver Usca tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında eski SPK yöneticileri tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sevk ve tutuklama farklı aşamalar; tutuklama başlıkları aynı noktayı taşıyor.",
+   "alternative_explanation": "Hikâyenin aşamalı ilerlemesi.",
+   "missing_context": []
+  }
+ ]
+}

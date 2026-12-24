@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "KPSS Lisans branş sıralamaları adayların erişimine açıldı, yerleştirmeye etkisi yok",
+     "quote": "KPSS Lisans'ın branş bazında sıralamaları yayımlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "KPSS Lisans branş bazı sıralamalar açıklandı! ÖSYM branş bazı sıralama sorgulama ekranı ve merkezi atama tarihleri",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "KPSS branş sıralaması 2026! KPSS branş sıralaması ile tercih yapılır mı?",
+     "quote": "2026 KPSS branş sıralamaları erişime açıldı",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı duyuruyu bir başlık sıralamanın yerleştirmeye etkisi olmadığıyla, bir başlık sorgulama ekranı ve atama tarihleriyle, bir başka başlık tercih sorusuyla öne çıkarıyor.",
-   "alternative_explanation": "Hizmet haberlerinde farklı okur sorularına yanıt verilmesi olağandır.",
-   "missing_context": [
-    "ÖSYM duyurusunun tam metni"
-   ]
+   "mechanism": "Açıklama sonrası başlıklar aynı boyutu (sıralamaların yayımlanması) veriyor; önceki başlıklar farklı aşamaya ait.",
+   "alternative_explanation": "Sorgulama rehberi ya da yerleştirmeye etkisi gibi farklar ek bilgi.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

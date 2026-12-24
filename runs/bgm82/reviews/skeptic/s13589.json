@@ -7,19 +7,24 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "quote": "[cumhuriyet · 12:21] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
+     "quote": "[star · 13:51] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 10:04] Shakhtar Donetsk-Fenerbahçe maçı ne zaman, saat kaçta ve hangi kanalda? (UEFA Şampiyonlar Ligi)",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -27,15 +32,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar aynı olguyu değil farklı olguları (hakem, kadro, stat, yayın saati) ve farklı anları veriyor.",
-   "alternative_explanation": "Maç öncesi farklı gelişmelerin ayrı haberleri; vurgu farkı değil konu farkı.",
-   "missing_context": [
-    "Aynı olgu için farklı boyutların öne çıktığı başlıklar"
-   ]
+   "mechanism": "Aynı aşamayı veren başlıklar aynı noktayı veriyor; diğerleri farklı maç öncesi aşamalara ait.",
+   "alternative_explanation": "Farklar hikâyenin aşamalarından geliyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

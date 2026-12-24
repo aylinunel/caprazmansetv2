@@ -106,11 +106,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "quote": "İlk toplantı tarihi belli oldu: Terörsüz Türkiye'de yeni safha",
      "kind": "behavioral"
     },
     {
@@ -120,7 +120,12 @@
     },
     {
      "source": "text",
-     "quote": "Doğrudan 8 milyona yakın çalışanı, dolaylı olarak ise toplumun genelini ilgilendiren",
+     "quote": "Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 10:23] Asgari ücrette ilk toplantı tarihi belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -129,25 +134,26 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
       1,
-      2
+      2,
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı toplantı tarihini veren kurumlardan TGRT mevcut ücret tutarını ve zammı, Ensonhaber yalnızca tarihi, TRT Haber etkilenen çalışan sayısını öne çıkarıyor.",
-   "alternative_explanation": "Ek bilgiler okura bağlam sağlayan standart arka plan olabilir; olgunun kendisi değişmiyor.",
+   "mechanism": "Asgari ücret başlıkları aynı noktayı (ilk toplantı tarihi) veriyor; İzleme Komisyonu ve \"Terörsüz Türkiye\" başlıkları ayrı bir olguya ait.",
+   "alternative_explanation": "Farklar ayrı olgulardan ve tarih ayrıntısından geliyor; ayrı bir boyut yok.",
    "missing_context": [
-    "Komisyonun gündemine ilişkin resmi açıklama"
+    "Toplantıya katılacak taraflar"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit başlıkta kişiyi ve belediyeyi değil partiyi özne yapıyor; diğerleri kişiyi ve belediyeyi veriyor.",
+   "alternative_explanation": "Parti bilgisi kısa başlıkta tanımlayıcı olarak kullanılmış olabilir.",
+   "missing_context": [
+    "Akit haberinin tam metni"
+   ]
+  }
+ ]
+}

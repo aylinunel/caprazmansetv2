@@ -76,16 +76,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası TBMM'de Karma Komisyona iletildi",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
      "kind": "behavioral"
     },
     {
@@ -105,19 +105,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı fezlekenin Meclis'e ulaşmasını Sabah suçlama sayısıyla, Sondakika komisyona sevk adımıyla, A Haber ise 'yeni bir dönem' sorusuyla başlığa taşıyor; başlıklar aynı olgunun farklı boyutlarını öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutlar, haberin farklı saatlerde ve farklı ajans metinlerine dayanarak yazılmasından kaynaklanabilir.",
+   "mechanism": "akit başlığa iddia edilen ahlaki suçlamaları koyuyor; sol yalnızca dosyanın Meclis'e gelişini veriyor.",
+   "alternative_explanation": "Fark ayrı bir boyuttan çok değerlendirici dil olabilir.",
    "missing_context": [
-    "Kurumların kullandığı ajans metinleri",
-    "Haberlerin tam metinleri"
+    "Fezlekedeki suçlamaların içeriği"
    ]
   },
   {

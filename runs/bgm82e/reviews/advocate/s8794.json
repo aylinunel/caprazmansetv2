@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 09:04] Cafer Mahiroğlu soruşturmasında 2. dalga operasyon: 7 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 09:29] Cafer Mahiroğlu soruşturmasında ikinci dalga operasyon: 7 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 10:00] Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha: Şüphelilerin isimleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 09:33] Kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturmada 8 kişi hakkında gözaltı kararı verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "ahaber başlığı rüşvet iddiasını, anka ise Halk TV'ye kayyum atanmasını öne alıyor; ikisi de aynı gözaltıyı veriyor.",
+   "alternative_explanation": "Her iki öğe de ana noktası gözaltı olan başlığa eklenmiş arka plan bilgisi olabilir; 7/8 sayı farkı gözaltı kararı ile gözaltı sayısı farkından kaynaklanıyor.",
+   "missing_context": [
+    "Ek bilgilerin başlığın ana noktasını değiştirip değiştirmediği"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 19:50] Bartın'da maden ocağında patlama! Göçük altında kalan 14 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aydinlik · 19:51] Bartın’da maden ocağında patlama! 14 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 19:59] Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı 14 işçi bir başlıkta 'kurtarıldı', diğerinde 'yaralandı' olarak veriliyor: kurtarma ile kayıp boyutu öne çıkıyor.",
+   "alternative_explanation": "İlk saatlerde bilgiler değişiyordu; işçiler hem yaralanmış hem kurtarılmış olabilir, başlıklar resmi açıklamaların farklı kısımlarını aktarmış olabilir.",
+   "missing_context": [
+    "Resmi açıklamanın tam metni",
+    "Olay saatindeki kesin bilgi akışı"
+   ]
+  }
+ ]
+}

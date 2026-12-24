@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediyesi'ne operasyon: Çok sayıda şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediyesi'ne operasyon: Belediye Başkanı Şeniz Doğan ve eşi gözaltında!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediyesi'nde imar vurgunu: 27 kişi gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar gözaltı sayısını, çoğu belediye başkanını özne yapıyor; başkanın adının yazılmaması bir ayrıntı eksikliği de olabilir.",
+   "alternative_explanation": "Erken saatte isimlerin doğrulanmamış olması ya da kısa başlık tercihi.",
+   "missing_context": [
+    "Başkanın gözaltısının o saatte doğrulanıp doğrulanmadığı",
+    "Sabah haberinin gövdesi"
+   ]
+  }
+ ]
+}

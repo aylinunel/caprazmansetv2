@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması. Ertan Aydın ve Gürol Sami Özer tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Ertan Aydın ve Gürol Sami Özer tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soygunu: Eski AK Parti milletvekili Ertan Aydın ve Gürol Sami Özer tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutuklama başlıklarında soruşturmanın adı 'fon soruşturması', 'fon vurgunu' ve 'fon soygunu' olarak farklı etiketleniyor; haberin konusu ise aynı.",
+   "alternative_explanation": "Etiket farkı kurumların süregelen dosya için kullandığı yerleşik adlandırma olabilir; başlığın noktası değişmiyor.",
+   "missing_context": [
+    "Kurumların bu soruşturmayı önceki haberlerde nasıl adlandırdığı"
+   ]
+  }
+ ]
+}

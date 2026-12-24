@@ -118,21 +118,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
+     "quote": "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[star · 21:54] İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı — İstanbul Valisi Davut Gül, kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi.",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aydinlik · 21:23] İstanbul'da yarın okullar tatil olacak mı? Vali Davut Gül yanıtladı — İstanbul Valisi Davut Gül, meteorolojik verilerin incelenmesinin ardından yarın kentteki 39 ilçede okulların açık olacağını duyurdu.",
+     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -142,24 +137,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı akşam aynı vali açıklaması üç kurumda farklı boyutla öne çıkarılıyor: cnnturk tehdidi ('kar alarmı'), star eğitimin süreceğini, aydinlik okulların açık kalacağı ilçe sayısını başlık/girişin merkezine koyuyor.",
-   "alternative_explanation": "Fark yayın saatindeki bilgi düzeyinden ve kurumların okur kitlesinin pratik sorusuna yanıt verme tercihinden doğmuş olabilir.",
+   "mechanism": "Başlıklar aynı soruyu ve valinin açıklamasını veriyor; farklı bir boyut öne çıkmıyor.",
+   "alternative_explanation": "Farklılıklar saat ve aşama farkından kaynaklanıyor.",
    "missing_context": [
-    "cnnturk haberinin gövdesinde valinin kararının yer alıp almadığı"
+    "Valiliğin kararının kesin zamanı"
    ]
   },
   {

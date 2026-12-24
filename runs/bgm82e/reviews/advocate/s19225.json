@@ -1,0 +1,57 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "sol ve diken kararı basın sansürü olarak başlığın konusu yapıyor; sabah ve star ise Başsavcılığın harekete geçmesini öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar aynı kararın farklı yönlerini editoryal hat yerine haber değerine göre seçmiş olabilir.",
+   "missing_context": [
+    "Kararın gerekçe metni",
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

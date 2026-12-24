@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 16:57] Fatih Terim, Devlet Bahçeli'yi ziyaret etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 17:27] Fatih Terim, Devlet Bahçeli'yi ziyaret etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 14:15] Fatih Terim'den Devlet Bahçeli'ye sürpriz ziyaret",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:40] MHP Lideri Bahçeli, Fatih Terim'i kabul etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar ziyaret edeni (Terim), bazıları kabul edeni (Bahçeli) cümlenin öznesi yapıyor.",
+   "alternative_explanation": "Özne farkı aynı olgunun sözdizimsel bir varyantı; ayrı bir boyut göstermeyebilir.",
+   "missing_context": [
+    "Ziyaretin içeriğine ilişkin açıklama"
+   ]
+  }
+ ]
+}

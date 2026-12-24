@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[milligazete · 14:23] Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "quote": "Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 14:00] Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
+     "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sergen Yalçın, A Milli Takım'ın aday kadrosunu açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -22,22 +27,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı kadro açıklamasında Milli Gazete kadro dışı kalanları, Takvim kadroya geri dönen oyuncuyu öne çıkarıyor.",
-   "alternative_explanation": "Her iki ayrıntı da haber değeri taşıyor; seçim okur ilgisine göre yapılmış olabilir.",
+   "mechanism": "Bazı başlıklar kadroya girenleri, bazıları dışarıda kalanları öne çıkarıyor.",
+   "alternative_explanation": "Kadro haberlerinde bir isim seçmek ek ayrıntı vermektir; başlıkların asıl konusu kadronun açıklanması.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Kadronun tam listesi",
+    "Dışarıda kalanların gerekçesi"
    ]
   },
   {

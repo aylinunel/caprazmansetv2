@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasının firarisi Yunanistan'da! Türkiye Murat Gülibrahimoğlu için harekete geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kırmızı bülten talebini veriyor; konum veya kripto para iddiası gibi ögeler ek ayrıntı olarak ekleniyor.",
+   "alternative_explanation": "Şüphelinin Yunanistan'da olduğu bilgisi başka ledelerde de yer alıyor; bu ayrıntı farklı bir boyut değildir. Takvim'in kendi dosyası ise ayrı bir içeriktir.",
+   "missing_context": [
+    "Başsavcılık açıklaması",
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

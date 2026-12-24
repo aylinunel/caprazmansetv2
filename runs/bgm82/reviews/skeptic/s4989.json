@@ -90,12 +90,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Akdeniz'de 5,1 büyüklüğünde deprem",
+     "quote": "[haberturk · 20:04] Muğla açıklarında 5,1 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "AFAD duyurdu: Datça açıklarında 5,1 büyüklüğünde deprem",
+     "quote": "[diken · 20:07] Muğla açıklarında 5,1 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 20:18] AFAD büyüklüğünü duyurdu: Muğla açıklarında korkutan deprem",
      "kind": "behavioral"
     }
    ],
@@ -113,12 +118,13 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıkların hemen hepsi büyüklük ve konumu öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar aynı AFAD verisini aynı boyutla aktarıyor; farklı bir boyut öne alınmıyor.",
+   "mechanism": "Başlıklar aynı depremi aynı biçimde veriyor.",
+   "alternative_explanation": "aksam'daki sıfat bir ton farkı, ayrı boyut değil; diğer satırlar başka depremler.",
    "missing_context": []
   },
   {

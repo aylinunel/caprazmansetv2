@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bahçelievler'de inşaatta toprak kayması! 1 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bahçelievler'de toprak kayması! 1 kişi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bahçelievler'de inşaatta toprak kayması: 1 işçinin cansız bedenine ulaşıldı, 1 işçi sağ kurtarıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar kurtarma ve ölüm bilgisini haberin farklı anlarında veriyor; iki olgu birlikte de aktarılıyor.",
+   "alternative_explanation": "Farklılık gelişen olayın farklı anlarından kaynaklanıyor.",
+   "missing_context": [
+    "Kurtarma ve ölüm bilgisinin açıklandığı saatler"
+   ]
+  }
+ ]
+}

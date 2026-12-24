@@ -160,21 +160,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Meteoroloji'den İstanbul dahil 11 il için sarı kodlu uyarı! Fırtınanın hızı 90 kilometreye çıkabilir",
+     "quote": "Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Hava sıcaklığının da iç ve batı kesimlerinde 3 ila 5 derece artacağı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul Valiliği ulaşımda aksamalar",
+     "quote": "Meteoroloji'den İstanbul dahil 11 kente sarı kodlu yağış uyarısı",
      "kind": "behavioral"
     }
    ],
@@ -184,25 +179,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı uyarıyı bir kurum rüzgâr hızı, biri sıcaklık değişimi, biri ise ulaşım etkisi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Aynı uyarıda bir başlık fırtınayı, diğeri yağışı öne çıkarıyor; bunlar uyarının farklı içerikleri mi ayrı güncellemeler mi belirsiz.",
+   "alternative_explanation": "Uyarı hem yağışı hem rüzgârı kapsıyor; kurumlar farklı bültenleri kullanmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Meteoroloji bülteninin tam metni"
    ]
   },
   {

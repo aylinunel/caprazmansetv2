@@ -87,7 +87,7 @@ function turkiyeBlocks() {
       verdict(cq).replace(/ \(.*$/, "") + ", konuşmacıya atıf vakası " + verdict(cs).replace(/ \(.*$/, "") + "."));
 
   /* 6 · official notices */
-  var nIl = Object.keys(N.events).filter(function (i) { return N.events[i].isIlan; }).length, kw = NP.noticeRules.keywords;
+  var nIl = D.E.filter(function (e) { return e.x.il; }).length, kw = NP.noticeRules.keywords;
   out.push(trBlock("ilan", "Resmî ilanlar ve haber",
     "Türk gazeteleri mahkeme, icra ve ihale ilanlarını haber sayfalarıyla aynı site haritasında, çoğunlukla büyük harfli başlıklarla yayımlar. Olay kümelemesine girerlerse aynı ilanı veren kurumlar “aynı olayı haber yapmış” görünür.",
     "Bir başlık iki kuraldan biriyle ilan sayılır: adresinde ilan yolu (<span class=\"mono\">/resmi-ilan/</span>, <span class=\"mono\">/ilan/</span>) bulunur ya da büyük harfle yazılmıştır ve " + kw.length + " kurum sözcüğünden birini içerir (" + kw.slice(0, 3).map(trQ).join(", ") + "…). " +
@@ -120,7 +120,7 @@ function turkiyeBlocks() {
     "Aynı konu haftalarca gündemde kalabilir (faiz kararı, deprem, seçim). Zaman sınırı olmazsa benzer başlıklar farklı günlerin farklı olaylarını tek kümede zincirler. Site haritaları yayın saatini verdiği için sınır RSS’e ihtiyaç duymadan uygulanabilir.",
     "Yalnızca birbirinden en çok " + P.cluster_window_hours + " saat arayla yayımlanmış başlıklar arasında bağ kurulur (kosinüs ≥ " + dec(P.cluster_threshold, 2) + "). İki küme ancak olası çiftlerin %" + Math.round(100 * P.cluster_merge_link_share) + "’i bağlıysa birleşir, küme " + P.cluster_max_size +
     " başlığı geçmez, olay için en az " + P.event_min_outlets + " kurum gerekir. Gün sınırları Türkiye saatine (UTC+3) göredir. Hız ölçüsü (kim önce veriyor) her kurumun olaydaki ilk başlığını, ne kadar geç gelirse gelsin, sayar; ilk başlıktan " + P.leadlag_horizon_hours + " saatten sonra gelenler ve olayı birden çok başlıkla veren kurumlar Kim önce veriyor bulgusunda ve olay sayfalarında ayrıca gösterilir.",
-    P.cluster_window_hours + " saat bir çift sınırıdır, olayın toplam süresi değil: " + trN(D.E.length) + " olayın " + trN(over) + " tanesinde ilk ve son başlık arası " + P.cluster_window_hours + " saati aşıyor (en uzunu " + mx +
+    P.cluster_window_hours + " saat bir çift sınırıdır, olayın toplam süresi değil: " + trN(D.nE) + " olayın " + trN(over) + " tanesinde ilk ve son başlık arası " + P.cluster_window_hours + " saati aşıyor (en uzunu " + mx +
     " saat). Yavaş gelişen bir haber birkaç olaya bölünebilir ya da zincirlenebilir; kümeler editoryal olarak doğrulanmamıştır."));
 
   /* 10 · AI review on Turkish input */

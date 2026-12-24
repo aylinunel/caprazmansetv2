@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de Eisenkot hükümeti güvenoyu aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu Dönemi Sona Erdi: Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı güvenoyunda bir başlık kazanan tarafı, diğeri kaybeden tarafın başarısız çabalarını öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı olgunun iki yüzü; çoğu başlık her ikisini birlikte veriyor.",
+   "missing_context": [
+    "Oylamanın ayrıntıları"
+   ]
+  }
+ ]
+}

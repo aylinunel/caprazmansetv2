@@ -78,7 +78,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -87,13 +87,23 @@
     },
     {
      "source": "text",
-     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
+     "quote": "Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beyoğlu Belediye Başkanvekili Sefer Karaahmetoğlu CHP'den istifa etti",
+     "quote": "CHP'de istifa depremi Sefer Karaahmetoğlu partiden ayrıldı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 17:03] Beyoğlu Belediye Başkan Vekili Sefer Karaahmetoğlu CHP'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "parti içi kavgaların yerel yönetim çalışmalarına zarar verdiğini belirterek",
+     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -103,23 +113,25 @@
      "evidence_indices": [
       0,
       1,
-      2
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      4
      ]
     }
    ],
-   "mechanism": "Aynı istifayı veren kurumlardan Sondakika başlığında gerekçeyi (iç kavgalar), Sözcü ulaşılamama ve olası AKP'ye geçişi öne çıkarıyor; BirGün yalnızca istifayı veriyor.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı bilgi kaynaklarına (açıklama metni, gazeteci kulisleri) erişiminden kaynaklanabilir.",
+   "mechanism": "Aynı istifayı bazı başlıklar gerekçesiyle (parti içi kavga), bazıları olası yeni partisiyle (AKP), biri CHP için bir \"deprem\" olarak öne çıkarıyor.",
+   "alternative_explanation": "Gerekçe istifa edenin kendi açıklaması, AKP bilgisi bir gazeteciye atfedilen iddia; bunlar aynı noktaya eklenmiş ayrıntılar olabilir.",
    "missing_context": [
-    "Olası parti geçişine ilişkin doğrulanmış bilgi"
+    "İstifa açıklamasının tam metni",
+    "AKP'ye katılımın doğrulanıp doğrulanmadığı"
    ]
   },
   {

@@ -28,23 +28,15 @@ class V7Inline(unittest.TestCase):
             self.assertLess(html.index("/*C*/"), html.index("</script>", app_start))
 
 
-class PackSizes(unittest.TestCase):
-    def page(self, packs):
+class StartSize(unittest.TestCase):
+    def test_page_says_how_large_the_first_file_is(self):
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
             (t / "data").mkdir()
-            for name, n in packs.items():
-                (t / "data" / (name + ".bin")).write_bytes(b"x" * n)
-            return site.assemble(t / "data", t / "out", fragment=True).read_text(encoding="utf-8")
-
-    def test_page_carries_real_file_sizes(self):
-        packs = {"core": 5, "a-2026-11": 10, "a-2026-12": 20, "l-2026-11": 100, "l-2026-12": 200, "u-2026-12": 7}
-        self.assertIn('window.CM_SIZES = {"first": 35, "l": 300};', self.page(packs))
-
-    def test_a_missing_pack_means_no_number(self):
-        self.assertNotIn("window.CM_SIZES =", self.page({}))
-        html = self.page({"core": 5, "a-2026-11": 10, "a-2026-12": 20, "l-2026-12": 200})
-        self.assertIn('window.CM_SIZES = {"first": 35};', html)
+            self.assertNotIn("window.CM_START =", site.assemble(t / "data", t / "out").read_text(encoding="utf-8"))
+            (t / "data" / "core.bin").write_bytes(b"")
+            with mock.patch.object(site, "split", lambda data, app, out: (out / "start.bin").write_bytes(b"x" * 35)):
+                self.assertIn("window.CM_START = 35;", site.assemble(t / "data", t / "out").read_text(encoding="utf-8"))
 
 
 class VendorCopied(unittest.TestCase):

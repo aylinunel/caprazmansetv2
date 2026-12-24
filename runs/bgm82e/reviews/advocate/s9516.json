@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beyaz Saray yakınlarında silah sesleri: 5 kişi vuruldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyaz Saray yakınlarında silah sesleri: Ölü ve yaralılar var, saldırgan intihar etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir grup başlık vurulan kişi sayısını, diğerleri saldırganın akıbetini öne çıkarıyor; bu bir boyut farkı da olabilir, yalnızca ek ayrıntı da.",
+   "alternative_explanation": "Saldırganın intiharı haberin ilerleyen aşamasında öğrenilmiş ve başlığa eklenmiş olabilir.",
+   "missing_context": [
+    "Bilgilerin hangi saatte doğrulandığı",
+    "Resmi polis açıklaması"
+   ]
+  }
+ ]
+}

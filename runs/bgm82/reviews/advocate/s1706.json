@@ -94,21 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 11:57] Emir Sarıgül tutuklandı, işte 16 kişilik tutuklu listesi!",
+     "quote": "Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sol · 19:32] Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[star · 21:15] Kara para soruşturması: Emir Sarıgül tutuklandı",
+     "quote": "İstanbul'da kara para soruşturmasında Sarıgül tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -118,23 +113,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama bir başlıkta tutuklu sayısı, diğerinde siyasetçi babayla akrabalık, bir başkasında suç türü öne çıkarılarak veriliyor.",
-   "alternative_explanation": "Kurumlar okurun tanıdığı bağlamı öne çıkarmış olabilir.",
-   "missing_context": []
+   "mechanism": "Sol tutuklananın siyasetçi babasını, TRT Haber soruşturmanın konusunu başlıkta öne çıkarıyor.",
+   "alternative_explanation": "Baba bilgisi kişiyi tanıtan bir ayrıntı olabilir; başlığın noktası aynı tutuklama.",
+   "missing_context": [
+    "Soruşturmanın siyasi bağlantıları"
+   ]
   },
   {
    "card_id": "word-choice",

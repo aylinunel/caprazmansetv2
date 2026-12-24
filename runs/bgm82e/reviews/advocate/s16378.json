@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yılın Oxford kelimesi belli oldu: Slopaganda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini seçti: Slopaganda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kelime seçimini veriyor; kullanım artışı ek ayrıntı.",
+   "alternative_explanation": "Farklılıklar ek ayrıntı düzeyinde.",
+   "missing_context": []
+  }
+ ]
+}

@@ -57,11 +57,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 23:30] 2 sağlık çalışanını darp etmekten tutuklanmıştı",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
@@ -71,12 +71,7 @@
     },
     {
      "source": "text",
-     "quote": "[takvim · 23:34] Kasten yaralama suçundan tutuklanmıştı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 23:37] Kırıkkale'de hastanede sağlık çalışanlarını yaralayan Belediye Başkanı görevden uzaklaştırıldı",
+     "quote": "[cumhuriyet · 23:33] İçişleri Bakanlığı duyurdu: AKP'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -87,25 +82,19 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırmayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: sağlık çalışanlarının darp edilmesi, Bakanlık duyurusu ya da suçun hukuki adı.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı kaynak metinleri kullanmasından kaynaklanabilir.",
+   "mechanism": "Bazı başlıklar başkanın partisini ve sağlıkçıları darp etmesini, bazıları bakanlık duyurusunu öne çıkarıyor.",
+   "alternative_explanation": "Darp olayı ve parti bilgisi arka plan cümlesi olabilir; başlığın asıl noktası görevden uzaklaştırma.",
    "missing_context": [
-    "Kurumların kaynak aldığı metinler bilinmiyor."
+    "Haberlerin tam metni"
    ]
   },
   {

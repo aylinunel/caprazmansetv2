@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı gözaltıda itirafçı beyanını, Ekrem İmamoğlu ile akrabalığı ya da ruhsat iddiasını öne alıyor.",
+   "alternative_explanation": "Bunlar aynı olguya dair ayrıntı farkları olabilir; itirafçı bilgisi sonraki bir aşamaya ait olabilir.",
+   "missing_context": [
+    "İtirafçı beyanının zamanı",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

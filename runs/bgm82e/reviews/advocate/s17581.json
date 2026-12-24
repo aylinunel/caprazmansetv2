@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Takım'ın EURO 2028 Elemeleri'ndeki rakipleri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kura sonrası başlıklar aynı sonucu aynı odakla veriyor; önceki başlıklar farklı aşamaya ait.",
+   "alternative_explanation": "Farklar haberin zamanlamasından kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

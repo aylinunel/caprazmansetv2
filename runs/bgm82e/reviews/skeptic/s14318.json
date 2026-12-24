@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 16:38] UEFA'dan Beşiktaş-Hapoel Beer Sheva maçına soruşturma",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Maç sonucunu veren başlıklar aynı noktayı veriyor; diğerleri maç öncesi ya da sonraki gelişmelere ait.",
+   "alternative_explanation": "Farklar farklı olgulardan ve aşamalardan geliyor.",
+   "missing_context": []
+  }
+ ]
+}

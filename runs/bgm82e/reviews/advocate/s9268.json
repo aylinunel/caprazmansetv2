@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ntv · 22:34] Merkez Bankası kredi büyüme sınırlarını yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 23:06] Merkez Bankası kredi büyüme sınırlarını yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 22:34] Son dakika...Merkez Bankası'ndan kredi hamlesi: İhtiyaç, taşıt ve ticari kredilerde yeni dönem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar kararı Merkez Bankası'nın teknik önlemi olarak, bazıları kredi kullanıcıları için 'yeni dönem' ya da 'kredi freninde gevşeme' olarak sunuyor.",
+   "alternative_explanation": "Bu farklar aynı noktanın farklı sözcüklerle anlatımı olabilir; onedio oran ayrıntısı ekliyor.",
+   "missing_context": [
+    "Kararın etkilerine ilişkin eleştiri ya da destek içeren başlık olup olmadığı"
+   ]
+  }
+ ]
+}

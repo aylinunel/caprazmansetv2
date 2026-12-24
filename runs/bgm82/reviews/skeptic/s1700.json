@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Merkez Bankası 9 ay sonra ilk kez faiz indirdi: Politika faizinde 100 baz puanlık indirim",
+     "quote": "Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Merkez Bankası faiz kararını açıkladı — Türkiye Cumhuriyet Merkez Bankası, politika faizini yüzde 36 olarak belirledi.",
+     "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
      "kind": "behavioral"
     },
     {
@@ -24,28 +24,24 @@
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
       1,
       2
      ]
     }
    ],
-   "mechanism": "evrensel indirimin tarihsel ilkliğini, ntv yalnızca yeni seviyeyi, sozcu kararın yılın kaçıncısı olduğunu öne çıkarıyor.",
-   "alternative_explanation": "ntv ve sozcu başlıkları karar anında son dakika formatında yayımlanmış olabilir; ayrıntı sonradan eklenmiş olabilir.",
-   "missing_context": [
-    "Başlıkların güncellenme geçmişi"
-   ]
+   "mechanism": "Başlıklar karar öncesi ve sonrası farklı aşamalara ait; karar sonrası başlıklar aynı noktayı ayrıntı farkıyla veriyor.",
+   "alternative_explanation": "Zamanlama ve ayrıntı farkı.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

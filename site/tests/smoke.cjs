@@ -117,6 +117,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     page.on("console", (m) => { if (m.type() === "error") fails.push(`${tag}: console ${m.text()}`); if (/Too many active WebGL contexts/.test(m.text())) fails.push(`${tag}: WebGL context leak: ${m.text()}`); });
     await page.goto(`http://127.0.0.1:${port}/index.html${route}`);
     await sleep(started++ < POOL ? 9000 : 2500); /* the first wave loads cold */
+    await until(page, () => !document.querySelector("[data-cm-wait]"), null, 30000);
     await page.waitForFunction(() => !document.getElementById("app").classList.contains("intro"), null, { timeout: 6000 }).catch(() => {}); /* measure after the intro zoom */
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
@@ -337,7 +338,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (route === "#/yok" && w === 1280 && theme === "light") {
       /* valid, old and shared addresses and in-page anchor names never reach the not-found page */
       const open = async (h) => {
-        await page.evaluate((x) => { location.hash = x; }, h); await sleep(700);
+        await page.evaluate((x) => { location.hash = x; }, h); await sleep(700); await until(page, () => !document.querySelector("[data-cm-wait]"), null, 20000);
         return page.evaluate(() => (document.querySelector("#view h1, #view h2") || {}).textContent || "");
       };
       for (const h of ["", "#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/benim?t=denge", "#/anlati", "#/kurumlar?t=partiler", "#/yontem", "#/oruntu?q=hiz",
@@ -357,8 +358,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (after !== `#/olaylar|${before}|view`) fails.push(`${tag}: skip link gave ${after}`);
       /* a known story whose links cannot load keeps the loading message */
       const dctx = await browser.newContext(), dp = await dctx.newPage();
-      await dp.route(/\/data\/u-[\d-]+\.bin/, (r) => r.abort());
-      const id = await page.evaluate(() => window.DATA.A[0].i);
+      await dp.route(/\/data\/[wr]u-/, (r) => r.abort());
+      const id = await page.evaluate(() => Object.keys(window.CM_ART)[0]);
       await dp.goto(`http://127.0.0.1:${port}/index.html#/git?a=${encodeURIComponent(id)}`);
       await until(dp, () => /açılamadı/.test(document.body.textContent), null, 30000);
       if (!(await dp.evaluate(() => /Haber bağlantısı açılamadı/.test(document.body.textContent)))) fails.push(`${tag}: a failed link load lost its message`);
@@ -546,7 +547,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (w === 390 && fd[4]) fails.push(`${tag}: home horizontal scroll`);
       const bt = await page.evaluate(() => document.body.innerText);
       if (/orTap\(\)/.test(bt) || bt.indexOf('" + ') >= 0) fails.push(`${tag}: homepage text shows leaked code`);
-      const hid = await page.evaluate(() => { const E = {}; CM.data.E.forEach((e) => { E[e.i] = e; }); const fh = document.querySelector(".fh"), h = fh && E[fh.getAttribute("data-e")], cards = [...document.querySelectorAll("#bu-hafta .v7-fc")].map((c) => E[c.getAttribute("href").split("e=")[1]]);
+      const hid = await page.evaluate(() => { const E = {}; CM.data.R7.forEach((e) => { E[e.i] = e; }); const fh = document.querySelector(".fh"), h = fh && E[fh.getAttribute("data-e")], cards = [...document.querySelectorAll("#bu-hafta .v7-fc")].map((c) => E[c.getAttribute("href").split("e=")[1]]);
         return [h ? h.i : null, cards.some((c) => c && h && c.i === h.i), cards[0] && h ? h.p >= cards[0].p : true, h ? h.s.length >= 6 : false]; });
       if (!hid[0] || hid[1] || !hid[2] || !hid[3]) fails.push(`${tag}: hero event is not the week's biggest split (repeated in feed ${hid[1]}, p >= first card ${hid[2]}, >=6 outlets ${hid[3]}): ${hid[0]}`);
       if (w === 1280 && theme === "light") {
@@ -564,18 +565,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         await page.evaluate(() => { for (let i = 0; i < 400 && !document.getElementById("feed-more").hidden; i++) document.getElementById("feed-more").click(); });
         if (await page.isVisible("#feed-more")) fails.push(`${tag}: #feed-more still visible after all cards shown`);
       }
-      await page.evaluate(() => { window.__E = CM.data.E; CM.data.E = window.__E.slice(0, 1); location.hash = "#/olaylar"; });
+      await page.evaluate(() => { window.__R = CM.data.R7; CM.data.R7 = []; location.hash = "#/olaylar"; });
       await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await until(page, () => document.querySelector("#bu-hafta .v7-fc-none"));
-      const zero = await page.evaluate(() => { CM.data.E = window.__E; return [document.querySelectorAll("#bu-hafta .v7-fc").length, (document.querySelector("#bu-hafta .v7-fc-none") || {}).textContent, (document.querySelector("#bu-hafta .lnk") || {}).textContent, !document.querySelector("#feed-more") || document.querySelector("#feed-more").hidden]; });
+      const zero = await page.evaluate(() => { CM.data.R7 = window.__R; return [document.querySelectorAll("#bu-hafta .v7-fc").length, (document.querySelector("#bu-hafta .v7-fc-none") || {}).textContent, (document.querySelector("#bu-hafta .lnk") || {}).textContent, !document.querySelector("#feed-more") || document.querySelector("#feed-more").hidden]; });
       if (zero[0] !== 0 || zero[1] !== "Bu hafta iki taraftan da verilen olay yok" || zero[2] !== "Tüm olaylar →" || !zero[3]) fails.push(`${tag}: zero-event feed wrong: ${zero}`);
       /* Longest headline pair among hero-eligible events (s3522, 288 chars, found over CM.data on 2026-11-06), staged as the week's lead. */
       const LONG = "s3522";
-      await page.evaluate(([L0, h]) => { const E = window.__E, L = E.find((e) => e.i === L0), H = E.find((e) => e.i === h); window.__L = [L.f, L.p]; L.f = H.f; L.p = H.p + 1; CM.data.E = [L]; location.hash = "#/olaylar"; }, [LONG, hid[0]]);
+      await page.evaluate(async ([L0, h]) => { await CM.loadAll(); const E = CM.data.E, L = E.find((e) => e.i === L0), H = E.find((e) => e.i === h); window.__L = [L.f, L.p]; L.f = H.f; L.p = H.p + 1; CM.data.R7 = [L]; location.hash = "#/olaylar"; }, [LONG, hid[0]]);
       await sleep(600); await page.evaluate(() => { location.hash = "#/"; }); await sleep(1500);   /* fixed on purpose: the hero animates in, and the checks below measure its visible state */
       const staged = await page.evaluate(() => (document.querySelector(".fh") || {}).getAttribute && document.querySelector(".fh").getAttribute("data-e"));
       if (staged !== LONG) fails.push(`${tag}: could not stage ${LONG} as the hero (got ${staged})`);
       else { await hero(`${tag} ${LONG}`); await page.screenshot({ path: path.join(outDir, `hero-long-${w}-${theme}.png`) }); }
-      await page.evaluate(([L0]) => { const L = window.__E.find((e) => e.i === L0); [L.f, L.p] = window.__L; CM.data.E = window.__E; }, [LONG]);
+      await page.evaluate(([L0]) => { const L = CM.data.E.find((e) => e.i === L0); [L.f, L.p] = window.__L; CM.data.R7 = window.__R; }, [LONG]);
       if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll after hero clicks`);
       if (w === 1280 && theme === "light") {
         /* The reader's pair on the event page, swapped so the right-bloc outlet comes first: the tint still follows the bloc. */
@@ -842,15 +843,15 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (!(st > 0) || y1 !== y0) fails.push(`motion d: wheel in .xfix-f scrolled box ${st}, page ${y0}->${y1}`);
     }
     await ctx.close();
-    /* (e) URLs load after the first screen (u-*.bin, loader.js cmUrls): a headline clicked before they arrive opens
+    /* (e) URLs load after the page is drawn (wu-*, ru-*; stage.js stagePrefetch): a headline clicked before they arrive opens
        its own story; links on the page become real links once they arrive; a placeholder opened directly resolves too */
     {
       const uctx = await browser.newContext(), up = await uctx.newPage(), asked = [];
       uctx.on("request", (r) => { if (!r.url().startsWith("http://127.0.0.1")) asked.push(r.url()); });
       await uctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, (r) => r.abort());   /* outlet sites: record the request, never fetch */
-      await up.route(/\/data\/u-[\d-]+\.bin/, async (r) => { await sleep(4000); r.continue(); });
+      await up.route(/\/data\/[wr]u-/, async (r) => { await sleep(4000); r.continue(); });
       up.on("pageerror", (e) => fails.push(`urls: pageerror ${e.message}`));
-      await up.goto(url("#/ara?q=deprem")); await up.waitForSelector("#view"); await sleep(800);
+      await up.goto(url("#/olay?e=s4374")); await up.waitForSelector('a[href^="#/git?a="]', { timeout: 20000 }).catch(() => {});
       const ph = await up.$eval('a[href^="#/git?a="]', (a) => a.getAttribute("href")).catch(() => null);
       if (!ph) fails.push("urls: no placeholder link before the URL packs arrived");
       else {
@@ -870,6 +871,38 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       }
       await uctx.close();
     }
+  }
+  /* Staged loading (ADR 0005): home needs start.bin alone and opens without the index, which comes later; a file that fails can be asked for again; a page left while it loads
+     does not draw over the next one; all headlines are searched only on request; a file of another build is refused. */
+  {
+    const url = (r) => `http://127.0.0.1:${port}/index.html${r}`, bad = (m) => fails.push(`staged loading: ${m}`), waiting = () => !document.querySelector("[data-cm-wait]") && !!document.querySelector("#view h1");
+    const open = async (hash, setup) => { const c = await browser.newContext(), p = await c.newPage(), got = []; p.on("pageerror", (e) => bad(`${hash}: pageerror ${e.message}`));
+      p.on("request", (r) => { const m = r.url().match(/\/data\/(.+?)\.bin/); if (m) got.push(m[1]); }); if (setup) await setup(p); await p.goto(url(hash)); return [p, got, c]; };
+    await Promise.all([async () => {
+      const [p, got, c] = await open("#/", (x) => x.route(/\/data\/index/, (r) => r.abort())); await until(p, () => document.querySelector(".fh"), null, 20000);
+      if (!(await p.evaluate(waiting)) || got.join() !== "start") bad(`home did not open on start.bin alone: ${got}`);
+      await sleep(4000); if (got.join() !== "start,index" || !(await p.evaluate(() => !!document.querySelector(".fh")))) bad(`home after its background load: ${got}`); await c.close();
+    }, async () => {
+      let n = 0; const [p, , c] = await open("#/oruntu", (x) => x.route(/\/data\/w-/, (r) => n++ ? r.continue() : r.abort()));
+      await until(p, () => document.querySelector("[data-retry]"), null, 20000);
+      if (!(await p.evaluate(() => /erişilemiyor/.test(document.getElementById("view").textContent)))) bad("no message for a file that failed");
+      else { await p.click("[data-retry]"); await until(p, waiting, null, 30000); if (!(await p.evaluate(waiting))) bad("the retry did not draw the page"); }
+      await c.close();
+    }, async () => {
+      const [p, , c] = await open("#/kurum?s=takvim", (x) => x.route(/\/data\/w-/, async (r) => { await sleep(2500); r.continue().catch(() => {}); }));
+      await until(p, () => document.querySelector("[data-tick]"), null, 20000); await p.evaluate(() => { location.hash = "#/yok"; }); await sleep(400);
+      const read = () => p.evaluate(() => document.getElementById("view").textContent), a = await read(); await sleep(5000);
+      if (!/bulunamadı|yok/i.test(a) || (await read()) !== a) bad("a page left while it loaded changed the next page"); await c.close();
+    }, async () => {
+      const [p, got, c] = await open("#/ara?q=deprem"); await until(p, () => document.querySelector("#sallb"), null, 20000);
+      if (got.some((n) => /^[wr]-/.test(n))) bad(`search loaded ${got} before it was asked to`);
+      await p.click("#sallb").catch(() => {}); await until(p, () => !document.querySelector("#sall"), null, 60000);
+      if (!(await p.evaluate(() => document.querySelectorAll("#view .xart-t[data-a], #view a[data-a]").length))) bad("searching all headlines shows none"); await c.close();
+    }, async () => {
+      const [p, , c] = await open("#/olaylar", (x) => x.route(/\/data\/index/, (r) => r.fulfill({ body: require("zlib").gzipSync('{"stamp":"other"}') })));
+      await until(p, () => document.querySelector("[data-retry]"), null, 20000);
+      if (!(await p.evaluate(() => /Site bu arada yenilendi/.test(document.getElementById("view").textContent)))) bad("a file of another build was not refused"); await c.close();
+    }].map((f) => f()));
   }
   /* Compare page (R4) and dialogs (R7): picking an outlet folds its picker and shows the result; dialogs close on Escape and Back,
      keep Tab inside, return focus and keep typed text until it is saved. */

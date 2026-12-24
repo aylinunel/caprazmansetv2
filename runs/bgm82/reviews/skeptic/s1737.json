@@ -55,23 +55,23 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yeni Partili Çukurova Belediye Başkanı Emrah Kozay ‘yolsuzluk’ soruşturmasında tutuklandı",
+     "quote": "Çukurova Belediye Başkanı Emrah Kozay tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Çukurova Belediyesi'ne operasyon! Belediye Başkanı Emrah Kozay dahil 34 şüpheli tutuklandı",
+     "quote": "Çukurova Belediye Başkanı Emrah Kozay görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
@@ -79,18 +79,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "sol başkanın parti üyeliğini, ahaber tutuklanan kişi sayısını öne çıkarıyor.",
-   "alternative_explanation": "Parti bilgisi siyasi önemi olan olgusal bir unsurdur; vurgu farkı okur kitlesinin ilgisiyle açıklanabilir.",
-   "missing_context": [
-    "Kurumların diğer belediye haberlerinde parti bilgisini verip vermediği"
-   ]
+   "mechanism": "Tutuklama ve görevden uzaklaştırma ayrı gelişmeler.",
+   "alternative_explanation": "Hikâyenin aşamalı ilerlemesi.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

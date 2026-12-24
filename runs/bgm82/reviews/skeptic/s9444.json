@@ -93,16 +93,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İdris Kalyoncu (71), Abdurrahman Kalyoncu (60) ve Fikri Lurci (70), hayatını kaybetti",
-     "kind": "statement"
+     "quote": "Rize'de kamyonet dereye yuvarlandı; 3 ölü",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rize'de kamyonet dereye devrildi: 3 ölü",
+     "quote": "Rize'de feci kaza! Dereye uçan kamyonette 3 can kaybı",
      "kind": "behavioral"
     }
    ],
@@ -117,15 +117,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bazı kurumlar lede'de kişileri adlarıyla veriyor; ancak başlıkların tamamı ölü sayısını öne çıkarıyor.",
-   "alternative_explanation": "Kart başlıkların farklı boyutları öne çıkarmasını arıyor; burada başlıklar aynı boyutta, fark yalnızca lede ayrıntısında.",
-   "missing_context": [
-    "Haber gövdeleri"
-   ]
+   "mechanism": "Başlıklar aynı kazayı aynı boyutla veriyor; farklar üslupta.",
+   "alternative_explanation": "Ajans metninin farklı üslupla aktarılması.",
+   "missing_context": []
   },
   {
    "card_id": "episodic-framing",

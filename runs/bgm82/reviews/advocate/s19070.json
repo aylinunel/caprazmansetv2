@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aksam · 23:07] Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "quote": "Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ntv · 02:53] Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
+     "quote": "Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
      "kind": "behavioral"
     }
    ],
@@ -33,17 +33,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Fed artırımında aksam kararı Trump'ın kaybı olarak, ntv Trump'ın indirim çağrısıyla birlikte, haberturk ise beklentilerle uyum boyutuyla başlığa/girişe taşıyor. Başlıklar siyasi aktör boyutunu ve piyasa beklentisi boyutunu farklı ölçüde öne çıkarıyor.",
-   "alternative_explanation": "Trump'ın açıklamaları haber değeri taşıdığından bazı kurumların bu boyutu öne çıkarması olağan bir seçim olabilir.",
-   "missing_context": []
+   "mechanism": "akşam Fed kararını 'Trump'ın istediği olmadı' diye kimin kaybettiği üzerinden veriyor; habertürk yalnızca kararı veriyor.",
+   "alternative_explanation": "Trump bağlamı ek bir arka plan olabilir; olay TCMB kararı, Fed ayrı bir gelişme.",
+   "missing_context": [
+    "TCMB kararına dair başlıkların karşılaştırması",
+    "Akşam haberinin tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

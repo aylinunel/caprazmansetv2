@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maliye Bakanı Şimşek, eski BDDK Başkanı Kavcıoğlu hakkında soruşturma izni verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma izni haberinde Karar başlığı soruşturmanın bürokrasinin üst kademesine ulaşmasını, haberler başlığı ise izni veren bakanı öne çıkarıyor.",
+   "alternative_explanation": "Karar başlığı yalnızca dosyanın kapsamına dair bağlam ekliyor olabilir; asıl olgu her iki başlıkta da aynı.",
+   "missing_context": [
+    "Haber metinlerinin tamamı",
+    "Başlıkların hangi editoryal ölçütle seçildiği"
+   ]
+  }
+ ]
+}

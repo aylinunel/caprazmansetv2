@@ -3,16 +3,26 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Gerilim sona erdi: Aliyev COP31 için Antalya'ya geliyor",
+     "quote": "İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 18:45] İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
+     "quote": "Azerbaycan Cumhurbaşkanı Aliyev COP31 için Antalya'da",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel, Azerbaycan Cumhurbaşkanı İlham Aliyev ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gerilim sona erdi: Aliyev COP31 için Antalya'ya geliyor",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +37,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı ziyaret için sozcu başlığa ilişkilerde 'gerilimin sona ermesini', dha ise yalnızca zirveye katılımı taşıyor; ikili ilişki boyutu ile protokol boyutu ayrışıyor.",
-   "alternative_explanation": "sozcu'nun başlığı önceki günlerdeki görüşmelere dair kendi haber geçmişine dayanıyor olabilir.",
+   "mechanism": "Varışı veren başlıklar aynı boyutu öne çıkarıyor; farklı görünen başlıklar başka bir olay ya da önceki bir aşama.",
+   "alternative_explanation": "Farklılık ayrı haberler (Özel görüşmesi) ve varış öncesi aşamadan kaynaklanıyor.",
    "missing_context": [
-    "Metinde adı geçen 'gerilimin' ne olduğuna dair bilgi"
+    "'Gerilim' ifadesinin neye dayandığı"
    ]
   },
   {

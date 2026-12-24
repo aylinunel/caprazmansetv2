@@ -2,12 +2,18 @@
 function kuLink(q, id, text) { return '<a class="lnk" href="#/oruntu?q=' + q + "&f=" + id + '">' + text + "</a>"; }
 function kuName(k) { var b = BIA[k]; return b ? b.tr + " (" + b.en + ")" : k; }
 /* Fingerprint rows: how often the outlet's political headlines trigger each structure, against all outlets (ratio 1 = average). */
-function kuFp(k) {
-  var st = STAT[k], corpusPol = 0, corpusRate = {}, mine = {};
-  D.A.forEach(function (x) {
-    if (!x.p) return; corpusPol++;
-    x.k.forEach(function (c) { corpusRate[c] = (corpusRate[c] || 0) + 1; if (x.s === k) mine[c] = (mine[c] || 0) + 1; });
+function fpCounts() {
+  return wholeTotal("fp", function () {
+    var o = { pol: 0, all: {}, by: {} };
+    D.A.forEach(function (x) {
+      if (!x.p) return; o.pol++;
+      x.k.forEach(function (c) { var m = o.by[x.s] = o.by[x.s] || {}; o.all[c] = (o.all[c] || 0) + 1; m[c] = (m[c] || 0) + 1; });
+    });
+    return o;
   });
+}
+function kuFp(k) {
+  var F = fpCounts(), st = STAT[k], corpusPol = F.pol, corpusRate = F.all, mine = F.by[k] || {};
   return Object.keys(mine).map(function (c) {
     var mr = mine[c] / Math.max(1, st.pol), ar = corpusRate[c] / Math.max(1, corpusPol), v = ar ? mr / ar : 0;
     return { k: c, n: mine[c], value: +v.toFixed(2), display: dec(v, 1) + "×", label: BIA[c] ? BIA[c].en : c,
@@ -26,21 +32,19 @@ function kuFirst(k) {
   return { v: ll.firstShare, med: median5(xs) };
 }
 /* Titles before power holders' names: this outlet's share per person it names in 20+ headlines, and the outlets' median. */
-var KURESP = null, KURESP_N = -1;  /* rebuilt when more months of headlines have loaded */
+function respectTot() { return wholeTotal("respect", function () { return respectCounts(D.A); }); }
 function kuRespect(k) {
-  if (KURESP_N !== D.A.length) { KURESP = respectCounts(D.A); KURESP_N = D.A.length; }
-  var R = KURESP, mine = R[k] || {}, ok = function (s, a) { return R[s][a] && R[s][a][1] >= 20; };
+  var R = respectTot(), mine = R[k] || {}, ok = function (s, a) { return R[s][a] && R[s][a][1] >= 20; };
   return RESPECT_ACTORS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
     return { name: x[1], n: mine[x[0]][1], v: mine[x[0]][0] / mine[x[0]][1],
       med: median5(Object.keys(R).filter(function (s) { return ok(s, x[0]); }).map(function (s) { return R[s][x[0]][0] / R[s][x[0]][1]; })) };
   }).sort(function (a, b) { return b.n - a.n; });
 }
 /* Wording marks (lab measures 1-3, 5): this outlet's share of its headlines with each mark, and the median of outlets with 30+ relevant headlines. */
-var KUGRAM = null, KUGRAM_N = -1;  /* rebuilt when more months of headlines have loaded */
+function grammarTot() { return wholeTotal("grammar", function () { return grammarCounts(D.A); }); }
 var KUGRAM_ROWS = [["agentless", "fail belirsiz ölüm"], ["evidential", "duyuma dayalı"], ["own", "kendi tırnağı"], ["reported", "aktarılan tırnak"], ["attributed", "kaynak belirtilmiş"]];
 function kuGrammar(k) {
-  if (KUGRAM_N !== D.A.length) { KUGRAM = grammarCounts(D.A); KUGRAM_N = D.A.length; }
-  var G = KUGRAM, mine = G[k], ok = function (s, f) { return G[s][f][1] >= 30; };
+  var G = grammarTot(), mine = G[k], ok = function (s, f) { return G[s][f][1] >= 30; };
   if (!mine) return [];
   return KUGRAM_ROWS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
     return { f: x[0], name: x[1], n: mine[x[0]][1], hit: mine[x[0]][0], v: mine[x[0]][0] / mine[x[0]][1],

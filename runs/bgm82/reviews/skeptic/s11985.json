@@ -56,12 +56,7 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında Mustafa Yazıcı'ya adli kontrol kararı... 6 saat ifade verdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Yazıcı'nın ifade işlemi başladı",
+     "quote": "Mustafa Yazıcı ifadeye çağırıldı!",
      "kind": "behavioral"
     }
    ],
@@ -71,8 +66,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -80,14 +74,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ifade sürecini karar soruşturmanın iktidar partisi yönetimine uzanması, takvim ifadenin süresi ve sonucu, ahaber ise yalnızca usul adımı üzerinden veriyor.",
-   "alternative_explanation": "Haberlerin yayın saatleri farklı olduğundan bazı kurumlar sürecin farklı aşamalarını aktarmış olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı ifade çağrısında bir başlık soruşturmanın parti yönetimine uzanmasını, diğeri yalnızca kişinin çağrılmasını öne çıkarıyor.",
+   "alternative_explanation": "Baba-oğul bağı haber değeri taşıyan bir arka plan olabilir.",
+   "missing_context": [
+    "İfadenin içeriği",
+    "Parti yönetimiyle doğrudan bir bağın olup olmadığı"
+   ]
   },
   {
    "card_id": "word-choice",

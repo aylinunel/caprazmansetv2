@@ -167,8 +167,9 @@ no scraper or package code. `tests_repo/test_ci.py` enforces it.
 | Artifact `state` | restore point | 14 days | older restore points are gone |
 | Artifact `recent` | export and DB between collector jobs | 2 days | — |
 
-Pack sizes in the frozen build: `core.bin` 2.3 MB, monthly headline packs (`a-`) 4–7 MB, lede packs (`l-`)
-6–10 MB, URL packs (`u-`) 3.5–6 MB. The page loads `core.bin` first and the rest on demand.
+The build writes `core.bin` and monthly packs (`a-` headlines, `l-` spots, `u-` URLs); `site.assemble()` splits them into the files
+readers load (ADR 0005). Sizes on 23 December 2026: `start.bin` 0.7 MB for the first screen, `index.bin` 2.6 MB for the event list,
+a week of events (`w-`) 0.2–1.2 MB, a month of headlines in no event (`r-`) 3–11 MB, only for searching all headlines.
 
 ## 6. Failures and recovery
 
@@ -189,10 +190,10 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    IDX["index.html<br/>inline CSS + scripts"] --> LD["loader.js<br/>fetch + gunzip core.bin"]
+    IDX["index.html<br/>inline CSS + scripts"] --> LD["loader.js<br/>fetch + gunzip start.bin"]
     LD --> APP["app.js router<br/>#/ hash routes"]
     APP --> V["v7 views<br/>home, olaylar, olay, oruntu,<br/>kurumlar, yontem, ilan …"]
-    V -->|"on demand"| PK["monthly packs<br/>a-, l-, u-"]
+    V -->|"on demand"| PK["index, weeks, months<br/>w-, r-, URLs, spots"]
     V -->|"first motion page"| VEN["vendor/ GSAP, ScrollTrigger,<br/>Lenis, G6, D3"]
     VEN -.->|"only if local fails"| CDN["pinned CDN copies"]
     SC["rules.cjs scorer"] --> V

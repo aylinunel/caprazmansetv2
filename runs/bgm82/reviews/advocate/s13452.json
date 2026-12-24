@@ -97,21 +97,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 10:12] 60 KPSS puanıyla kamuya girme fırsatı",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sondakika · 04:56] 1170 sözleşmeli personel için İçişleri Bakanlığı sözlü sınav düzenleyecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[diken · 07:50] İçişleri Bakanlığı 1170 personel alacak: KPSS puan şartı en az 60 ve üzeri",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
      "kind": "behavioral"
     }
    ],
@@ -121,22 +116,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ilanı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: fırsat, sözlü sınav yöntemi, KPSS şartı.",
-   "alternative_explanation": "Kurumlar okur kitlelerinin en çok sorduğu soruya göre vurgu seçmiş olabilir.",
+   "mechanism": "Başlıklar aynı alım duyurusunu veriyor.",
+   "alternative_explanation": "Farklılıklar ek ayrıntı düzeyinde.",
    "missing_context": []
   },
   {

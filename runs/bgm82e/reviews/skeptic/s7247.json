@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şüphe bulutları dağıldı, Adli Tıp son sözü söyledi: Arif Ahmet Denizolgun'un ölüm sebebi kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık, 'Süleymancılar'ın eski lideri Arif Ahmet Denizolgun'un ölümüne ilişkin ek rapor talep edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Arif Ahmet Denizolgun'un ölümüne ilişkin Adli Tıp raporu çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık raporu meselenin kapanışı olarak, bir diğeri ek rapor talebiyle sürecin devamı olarak sunuyor.",
+   "alternative_explanation": "Ek rapor talebi ayrı bir gelişme olabilir; bu durumda fark aynı olgunun boyutu değil, farklı olgulardan kaynaklanır.",
+   "missing_context": [
+    "Başsavcılığın ek rapor açıklamasının zamanı",
+    "Raporun tam içeriği"
+   ]
+  }
+ ]
+}

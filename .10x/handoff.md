@@ -4,6 +4,11 @@
 Read `.10x/decisions/senior-engineer/anlati-duz-cizgi.md` before changing `site/js/v7/cizgi.js`. Still to try: a real phone and a
 screen reader. Final CM has not been refreshed with this change.
 
+## Current handoff — senior engineer → next session (2026-12-23, staged loading)
+Read `.10x/decisions/senior-engineer/staged-loading.md` before adding anything that scans every headline. `final_cm.py` now takes a run's
+`data` artifact; the first run after the merge is the first to upload one. On the first publish keep the live-only files
+(`core.bin.txt`, `a-`, `l-`, `u-`): republishing the old page over them is the rollback. Remove them at the publish after that.
+
 ## Current handoff — senior engineer → next session (2026-12-23, UX fixes 2)
 Read `.10x/decisions/senior-engineer/ux-fixes-2.md` before changing cards, chips, search or the comparison panel. What is left is in
 `.10x/specs/2026-12-22-ux-remaining-fixes.md`. Still to try on a real phone: swiping, the search keyboard, ⌘K inside claude.ai.

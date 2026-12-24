@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıyer’de karaya oturan gemideki 10 kişilik mürettebat kurtarılmayı bekliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemideki 10 kişilik mürettebatı tahliye etmek için çalışma başlatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı saatlerde bazı başlıklar mahsur mürettebatın beklemesini, bazıları tahliye çalışmasını öne çıkarıyor; bu fark açıkça ayrı boyutlar sayılamayabilir.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde gelişen olayın farklı anlarını (tahliye başladı, ara verildi, kurtarıldı) yansıtıyor; bekleyiş ve çalışma aynı durumun iki yüzü olabilir.",
+   "missing_context": [
+    "Haberlerin yayın anındaki resmi bilgi",
+    "Mürettebatın sağlık durumu"
+   ]
+  }
+ ]
+}
