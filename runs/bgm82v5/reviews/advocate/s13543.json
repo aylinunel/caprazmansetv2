@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 22:39] Galatasaray Aston Villa'yı tek golle geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bbcturkce · 22:59] Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "diken 'geçti', bbcturkce 'yendi', anka 'mağlup ederek ... sürdürdü' aynı maç sonucunu verir; anka ayrıca seriyi öne çıkarır, bunun ayrı boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Seri bilgisi sonucun doğal bir bağlam eki olabilir.",
+   "missing_context": [
+    "Ledelerin tamamı",
+    "Seri bilgisinin diğer kurumlarda geçip geçmediği"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da İSKİ'nin çalışmasında iş cinayeti: Toprak altında kalan işçi yaşamını yitirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da yol çöktü: Göçük altında kalan işçi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'yaşamını yitirdi' ve sozcu 'hayatını kaybetti' aynı ölümü veriyor; sol İSKİ çalışmasını ve 'iş cinayeti' nitelemesini (sorumlu kurum), sozcu yolun çökmesini öne alıyor.",
+   "alternative_explanation": "İSKİ bilgisi yer/kurum ayrıntısı olabilir; 'iş cinayeti' yayın çizgisinin standart terimi olabilir.",
+   "missing_context": [
+    "Çalışmayı yürüten yüklenici",
+    "Resmi açıklama"
+   ]
+  }
+ ]
+}

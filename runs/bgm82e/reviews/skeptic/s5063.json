@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti: 'Fiili saldırıya dönüşmüş eylemi kabullenemem'",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray İkinci Başkanı Metin Öztürk İstifa Etti: \"Ölmüş Anneme Hakareti Kabul Edemem\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı istifayı veriyor; tırnaklı gerekçeler Öztürk'e atfedilmiş sözler.",
+   "alternative_explanation": "Gerekçe vurgusu konuşmacının kendi ifadesi; kurumun tekniği değil, ek ayrıntı.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  }
+ ]
+}

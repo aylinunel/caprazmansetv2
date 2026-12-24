@@ -87,11 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Uzman isim CNN Türk'te açıkladı: İşte 4 askerin şehit olduğu kazaya neden olan ihtimaller",
+     "quote": "Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Malatya'da askeri helikopter düştü: 4 asker yaşamını yitirdi",
      "kind": "behavioral"
     },
     {
@@ -111,17 +116,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı kazada bir kurum olası nedenleri, diğeri çıkan yangını başlığa taşıyor.",
-   "alternative_explanation": "Haberin farklı saatlerde güncellenmesi farklı vurguya yol açmış olabilir.",
+   "mechanism": "tgrt 'düştü/şehit oldu', birgun 'düştü/yaşamını yitirdi', t24 'düştü/şehit oldu': hepsi aynı ana iddiayı veriyor; farklar sözcük seçimi veya yangın gibi ayrıntı.",
+   "alternative_explanation": "Son dakika haberinde ajans bilgisinin benzer biçimde aktarılması.",
    "missing_context": [
-    "Kurumların yayın saatindeki bilgi durumu"
+    "Kaza nedenine ilişkin resmi açıklama"
    ]
   },
   {

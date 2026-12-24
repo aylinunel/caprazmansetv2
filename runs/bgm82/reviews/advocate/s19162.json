@@ -152,17 +152,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "quote": "[onedio · 21:48] Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "quote": "[sozcu · 22:19] Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
      "kind": "behavioral"
     }
    ],
@@ -172,8 +167,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -181,14 +175,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı uyarıyı bir başlık saldırganın ne yapabileceğiyle (zarar), bir başkası devletin başlattığı taramayla (önlem), bir diğeri açığın kendisiyle öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar okurlarının teknik düzeyine göre farklı açıklama düzeyleri seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: onedio 'uyarı', sozcu 'uyarı: tarama başlatıldı'. onedio açığın yol açabileceği sonucu (sitelerin ele geçirilmesi) öne çıkarıyor; sozcu ise başkanlığın başlattığı ulusal taramayı.",
+   "alternative_explanation": "Aynı duyuru hem açığın etkisini hem taramayı içeriyor; kurumlar okur ilgisine göre farklı kısmı seçmiş olabilir.",
+   "missing_context": [
+    "Başkanlık duyurusunun tam metni"
+   ]
   },
   {
    "card_id": "labeling",

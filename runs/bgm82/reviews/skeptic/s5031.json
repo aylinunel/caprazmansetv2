@@ -79,11 +79,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan SPK Başkanlığına Muhsin Atcı'yı atadı",
+     "quote": "SPK Başkanlığına Muhsin Atcı atandı",
      "kind": "behavioral"
     },
     {
@@ -93,7 +93,7 @@
     },
     {
      "source": "text",
-     "quote": "Yeni SPK Başkanı Muhsin Atcı kim, nereli?",
+     "quote": "Cumhurbaşkanı Erdoğan SPK Başkanlığına Muhsin Atcı'yı atadı",
      "kind": "behavioral"
     }
    ],
@@ -103,12 +103,13 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -116,11 +117,10 @@
      ]
     }
    ],
-   "mechanism": "Evrensel atayan makamı özne yapıyor, Sondakika atanan kişinin önceki görevini, Milli Gazete kişisel biyografiyi öne çıkarıyor. Kart, aynı olguyu aktaran kurumların başlıklarda o olgunun farklı boyutlarını öne çıkarmasını arıyor; karşılaştırma başlıklar arasında yapılıyor.",
-   "alternative_explanation": "Başlık farkları farklı yayın saatlerinde elde bulunan bilgiden, ajans metninin farklı paragraflarının seçilmesinden ya da olayın farklı aşamalarının haberleştirilmesinden kaynaklanabilir.",
+   "mechanism": "haberturk 'atandı', sondakika 'atandı', evrensel 'atadı': aynı atama; önceki unvan ve atayanın adı kimliği tanıtan ayrıntı.",
+   "alternative_explanation": "Unvan eklemek rutin haber dilidir.",
    "missing_context": [
-    "Her kurumun haberinin tam metni",
-    "Başlıkların yayımlandığı andaki mevcut bilgi"
+    "Atamanın gerekçesi"
    ]
   },
   {

@@ -49,16 +49,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "“Kalbim sol tarafta, ben de sol taraftayım” diyen Cevad Prekazi hayatını kaybetti",
+     "quote": "Galatasaray efsanesi Cevad Prekazi hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sarı kırmızılı formayla iki lig şampiyonluğu yaşayan Prekazi, 1989 yılında Monaco'ya attığı unutulmaz frikik golüyle hafızalara kazınmıştı.",
+     "quote": "Partizan ve Galatasaray'ın efsane futbolcularından Cevad Prekazi, yaşamını yitirdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "diyen Cevad Prekazi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -73,17 +78,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı ölüm bir kurumda kişinin siyasi görüşü, diğerinde sportif başarısı açısından öne çıkarılıyor.",
-   "alternative_explanation": "Kurumların okur kitlesine göre farklı biyografik yönler seçilmesi.",
+   "mechanism": "ahaber 'hayatını kaybetti', t24 'yaşamını yitirdi', kisadalga 'hayatını kaybetti': aynı ana iddia; farklar kimlik tanımlayıcısı veya tırnak içindeki söz (konuşmacıya ait).",
+   "alternative_explanation": "Vefat haberlerinde kimliği tanıtan ekler olağandır.",
    "missing_context": [
-    "—"
+    "Ölüm nedeni"
    ]
   },
   {

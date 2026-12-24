@@ -7,12 +7,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "2026 Ballon d’Or sahibini buldu: Harry Kane kariyerinde bir ilki yaşadı",
+     "quote": "Ballon d'Or'un sahibi Harry Kane oldu! 25 yıl sonra ödülü kazanan ilk İngiliz",
      "kind": "behavioral"
     },
     {
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ödülü bir başlık oyuncunun uyruğu ve tarihsel ilkiyle, bir başlık oyuncunun kişisel kariyeriyle, bir başka başlık sıralamadaki rakibiyle öne çıkarıyor.",
-   "alternative_explanation": "Her başlık olayın farklı ama olgusal bir yönünü vurguluyor olabilir.",
+   "mechanism": "haberler.com ve Diriliş 'oldu' ile aynı ödül sonucunu verir. haberler.com 25 yıl sonraki ilk İngiliz bağlamını, Diriliş ikinci olan Mbappe'yi öne çıkarır.",
+   "alternative_explanation": "İki ek de sonucun kısa ayrıntıları olabilir.",
    "missing_context": [
-    "Tören sonuçlarının tamamı"
+    "Tam sıralama yok."
    ]
   },
   {

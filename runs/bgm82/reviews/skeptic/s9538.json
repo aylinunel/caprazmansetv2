@@ -132,21 +132,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul'da lodos alarmı: Metro seferleri aksadı, bazı vapur seferleri iptal edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul'da fırtına nedeniyle yeşil alanlar kapatıldı, vapur seferleri iptal edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "İstanbul'da bazı vapur seferleri lodos nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
      "kind": "behavioral"
     }
    ],
@@ -156,24 +151,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı fırtına olgusunu T24 metro aksamasını, AA yeşil alanların kapatılmasını, Evrensel ve Yeni Şafak yalnız vapur iptallerini öne çıkararak veriyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde fırtınanın farklı etkilerini öğrenmiş olabilir; etkiler birbirini tamamlıyor.",
+   "mechanism": "evrensel ve trthaber 'seferleri iptal edildi' diyor; fark yalnızca sıralama.",
+   "alternative_explanation": "Ek metro ve park bilgileri aynı fırtınanın ayrı etkileri, ayrıntı niteliğinde.",
    "missing_context": [
-    "Etkilerin hangi saatlerde ortaya çıktığı"
+    "İptal edilen seferlerin listesi"
    ]
   },
   {

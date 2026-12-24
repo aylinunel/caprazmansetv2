@@ -142,17 +142,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "quote": "Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "quote": "Siber Güvenlik Başkanlığından Microsoft yazılımındaki kritik güvenlik açığına ilişkin uyarı",
      "kind": "behavioral"
     }
    ],
@@ -171,14 +171,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı uyarıda t24 açığın kendisini, ntv devletin tarama işlemini, onedio olası saldırı sonucunu başlığa taşıyor.",
-   "alternative_explanation": "Vurgular okur kitlesine göre açıklayıcılık tercihlerinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiil 'uyarı' ve aynı başkanlık açıklaması. onedio başlığı açığın sonucunu (web sitelerini şifresiz ele geçirtebilmesi) öne alıyor; sozcu ise ulusal ölçekte taramanın başlatıldığını öne alıyor ve sonucu söylemiyor; onedio da taramayı başlıkta vermiyor. Her biri diğerinin vermediği noktayla açılıyor.",
+   "alternative_explanation": "Tarama ve açığın etkisi aynı açıklamanın iki parçası; fark kurumların okur kitlesine göre teknik ya da kamusal yönü seçmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Siber Güvenlik Başkanlığı açıklamasının tam metni",
+    "Taramanın uyarıyla aynı anda mı duyurulduğu"
+   ]
   },
   {
    "card_id": "labeling",

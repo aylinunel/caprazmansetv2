@@ -207,11 +207,6 @@
      "source": "text",
      "quote": "İsrail'de Eisenkot hükümeti güvenoyu aldı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -220,8 +215,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -229,14 +223,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı güven oylamasını kurumların çoğu Netanyahu döneminin sonu olarak, bazıları yeni hükümetin onaylanması olarak, biri de Netanyahu'nun başarısız çabaları olarak başlığa taşıyor.",
-   "alternative_explanation": "Uzun süreli bir liderin görevden ayrılması doğal olarak haberin en tanınır boyutudur; vurgu farkları okur ilgisine göre olabilir.",
-   "missing_context": []
+   "mechanism": "haberturk 'sona erdi', ensonhaber 'güvenoyu aldı' diyor; ikisi de aynı güven oylamasını aktarıyor. haberturk kaybedeni (Netanyahu), ensonhaber kazananı (Eisenkot hükümeti) öne koyuyor ve her biri diğerinin noktasını dışarıda bırakıyor.",
+   "alternative_explanation": "Aynı sonucun iki eşdeğer ifadesi olabilir; 'yarın güvenoyu' başlıkları farklı bir aşama.",
+   "missing_context": [
+    "Oylama sonucu ve tarih ledlerde ayrıntılı değil."
+   ]
   },
   {
    "card_id": "false-dilemma",

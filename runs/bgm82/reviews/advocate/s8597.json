@@ -153,21 +153,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 16:59] İzmir'deki fabrika patlamasında ölen işçilerin sayısı 18'e yükseldi; HABAŞ Yönetim Kurulu Başkanı dahil 11 kişiye gözaltı!",
+     "quote": "HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[posta · 15:22] İzmir'deki faciada can kaybı 18'e yükseldi! İşçilerin hikayeleri yürek burktu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 12:09] İzmir'deki fabrika patlamasında can kaybı 18'e yükseldi: Vefat eden işçilerin kimliği belli oldu",
+     "quote": "HABAŞ'ta kayıp işçinin kimliği belirlendi, can kaybı 18'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -177,24 +172,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı bilançoyu veren başlıklardan biri yönetim kurulu başkanı dahil gözaltıları, biri işçilerin hikayelerini, biri kimlik tespitini öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde ortaya çıkan gelişmeleri yansıtıyor olabilir.",
+   "mechanism": "sol 'yükseldi', haberturk 'yükseldi': aynı sayı. sol olayı 'işçi katliamı' olarak adlandırıyor, haberturk kayıp işçinin kimliğini öne alıyor; ayrı boyut mu ayrıntı mı belirsiz.",
+   "alternative_explanation": "Adlandırma farkı boyut değil üslup farkı olabilir.",
    "missing_context": [
-    "Gözaltı ve kimlik bilgilerinin açıklanma saatleri"
+    "Patlamanın nedeni"
    ]
   },
   {

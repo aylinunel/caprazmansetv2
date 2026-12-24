@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP Kurultay davasında karar: Ekrem İmamoğlu'na hapis cezası verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararda başlıklar hapis cezasını, siyasi yasağı ya da bir sanığın beraatini öne alıyor.",
+   "alternative_explanation": "Bunlar aynı hükmün farklı bileşenleri; seçim yer darlığından kaynaklanabilir.",
+   "missing_context": [
+    "Kararın tam metni",
+    "Hapis ve yasağın hukuki ilişkisi"
+   ]
+  }
+ ]
+}

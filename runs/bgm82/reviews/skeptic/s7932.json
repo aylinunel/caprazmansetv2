@@ -85,16 +85,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 3 tutuklama 4 ev hapsi talebi",
+     "quote": "Fon soruşturmasında 3 tutuklama daha",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Üç kişi tutuklandı",
+     "quote": "Fon soruşturması: Üç kişi daha tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: 2 kişi daha tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -109,17 +114,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "tgrt savcılık talebini, haber7 hakimlik kararını öne çıkarıyor.",
-   "alternative_explanation": "İki başlık farklı aşamaları (talep ve karar) aktarıyor olabilir; aynı olgunun farklı boyutları değil, farklı saatlerdeki gelişmeler.",
+   "mechanism": "sondakika 'tutuklama' ve diken 'tutuklandı' aynı üç tutuklamayı veriyor; yenisafak 'tutuklandı' farklı bir tutuklama dalgasını (2 kişi).",
+   "alternative_explanation": "Aynı dalgayı veren başlıklar aynı ana iddiayı taşıyor; sayı farkları farklı günler.",
    "missing_context": [
-    "Talep ve kararın zaman sırası"
+    "Tutuklananların kimliği"
    ]
   },
   {

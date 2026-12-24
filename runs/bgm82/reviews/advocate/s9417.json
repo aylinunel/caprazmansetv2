@@ -99,7 +99,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -108,12 +108,7 @@
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü: İşbirliğimiz artarak sürecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Görüşme, basına kapalı gerçekleşti.",
+     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
      "kind": "behavioral"
     }
    ],
@@ -123,24 +118,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görüşme bir başlıkta imzalanan anlaşma sayısı, birinde liderin işbirliği vurgusu, bir başkasında törenin ve basına kapalılığın üzerinden veriliyor.",
-   "alternative_explanation": "Farklı vurgular haberlerin yayın saatindeki bilgi düzeyini yansıtabilir.",
+   "mechanism": "sabah 'kabul etti', haberler 'görüştü' diyor; aynı görüşme. sabah 5 anlaşmayı ekliyor; bunun ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Anlaşma sayısı görüşmenin bir ayrıntısı olarak eklenmiş olabilir.",
    "missing_context": [
-    "Anlaşmaların listesi"
+    "İmzalanan anlaşmaların içeriği",
+    "Görüşme sonrası açıklamalar"
    ]
   },
   {

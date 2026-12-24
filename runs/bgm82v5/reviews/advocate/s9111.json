@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Silikon Vadisi'ni sarsan aşk: 'Çin ajanı'yla ilişkisi ortaya çıkan Nvidia CEO'su Jensen Huang, istifa etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "t24 'istifa etti', haber7 'istifa etti': aynı istifa. t24 'Çin ajanı'yla ilişki skandalını, haber7 hisselerin çakılmasını (piyasa maliyeti) öne çıkarıyor.",
+   "alternative_explanation": "Kurumların okur kitlesi (siyaset/finans) farklı ilgi alanlarına yönelmiş olabilir.",
+   "missing_context": [
+    "İstifanın resmi gerekçesi",
+    "Hisse hareketine ilişkin veri"
+   ]
+  }
+ ]
+}

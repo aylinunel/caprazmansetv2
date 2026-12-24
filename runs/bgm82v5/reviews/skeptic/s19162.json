@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından Microsoft yazılımındaki kritik güvenlik açığına ilişkin uyarı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiil 'uyarı' ve aynı başkanlık açıklaması. onedio başlığı açığın sonucunu (web sitelerini şifresiz ele geçirtebilmesi) öne alıyor; sozcu ise ulusal ölçekte taramanın başlatıldığını öne alıyor ve sonucu söylemiyor; onedio da taramayı başlıkta vermiyor. Her biri diğerinin vermediği noktayla açılıyor.",
+   "alternative_explanation": "Tarama ve açığın etkisi aynı açıklamanın iki parçası; fark kurumların okur kitlesine göre teknik ya da kamusal yönü seçmesinden kaynaklanabilir.",
+   "missing_context": [
+    "Siber Güvenlik Başkanlığı açıklamasının tam metni",
+    "Taramanın uyarıyla aynı anda mı duyurulduğu"
+   ]
+  }
+ ]
+}

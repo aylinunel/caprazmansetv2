@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
-     "kind": "statement"
-    },
     {
      "source": "text",
      "quote": "[aa · 07:58] Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
@@ -17,8 +12,13 @@
     },
     {
      "source": "text",
-     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti: Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
-     "kind": "statement"
+     "quote": "[sol · 16:29] Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 17:27] Türk siyasetinin acı günü: Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberinde kurumlar farklı boyutları öne çıkarıyor: kimi TBMM Başkanlığını, kimi CHP Genel Başkanlığını, kimi bir partiden gelen taziyeyi, kimi kişinin yaşam öyküsünü başlığa taşıyor.",
-   "alternative_explanation": "Kişinin birden çok önemli görevi olduğundan unvan seçimi haber pratiğine göre değişebilir.",
+   "mechanism": "AA, Sol ve TGRT aynı fiili ('hayatını kaybetti') kullanıyor; farklar yalnızca kimliği belirleyen unvan (TBMM Başkanı, CHP Genel Başkanı) ya da genel nitelemedir. Ana iddia aynı.",
+   "alternative_explanation": "Unvan seçimi kişinin hangi göreviyle tanındığına dair alışkanlıktır.",
    "missing_context": [
-    "Kurumların unvan seçimindeki yerleşik kuralları bilinmiyor."
+    "Haberlerin tam metinleri"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bianet · 08:34] Rojin Kabaiş'in amcasına saldırı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 10:21] Rojin Kabaiş davasında tehdit! Amcası İstanbul'da saldırıya uğradı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "bianet 'saldırı', milligazete 'saldırıya uğradı' diyor; milligazete'nin 'tehdit' eki saldırganların sözlerine dayanıyor. Öteki farklar tırnak içindeki tehdit sözleri, yani konuşmacılara ait.",
+   "alternative_explanation": "Tehdit sözleri alıntı olduğu için kurumun tekniği değil.",
+   "missing_context": [
+    "Saldırının soruşturma durumu"
+   ]
+  }
+ ]
+}

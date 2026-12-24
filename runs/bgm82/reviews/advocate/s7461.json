@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Paraguay'da bankacılık krizi hükümeti devirdi: Devlet Başkanı istifa etti",
+     "quote": "[star · 22:09] Ueno Bank skandalı Paraguay'ı sarstı: Devlet Başkanı Santiago Pena baskılar üzerine istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Paraguay Devlet Başkanı Pena, partisi destekli azil sürecinin ardından istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "355 milyon dolarlık emeklilik fonu krizi Pena’yı koltuğundan etti",
+     "quote": "[yenisafak · 22:11] Partisi de desteğini çekti: Paraguay Devlet Başkanı istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -35,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifa olgusunda bir başlık bankacılık krizini, diğeri azil sürecini, bir başkası fon tutarını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "star 'istifa etti' fiiliyle Ueno Bank skandalını öne çıkarıyor; yenisafak aynı 'istifa etti' fiiliyle partinin desteğini çekmesini öne alıyor. Aynı istifa, biri skandal biri parti boyutuyla veriliyor.",
+   "alternative_explanation": "Kurumlar farklı haber ajansı metinlerinden veya farklı ayrıntı öncelikleriyle başlık atmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Kurumların kullandığı kaynak metinler",
+    "Başlıkların güncellenme geçmişi"
    ]
   },
   {

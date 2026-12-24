@@ -98,12 +98,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ile Katar Emiri Al Sani bir araya geldi: İki ülke arasında 5 yeni anlaşma imzalandı",
+     "quote": "[sabah · 16:18] Başkan Erdoğan Katar Emiri Al Sani'yi kabul etti: İki ülke arasında 5 kritik anlaşma",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "quote": "[yenisafak · 16:24] Dolmabahçe'de kritik zirve: Cumhurbaşkanı Erdoğan Katar Emiri Al-Sani ile bir araya geldi",
      "kind": "behavioral"
     }
    ],
@@ -119,17 +119,14 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "T24 imzalanan 5 anlaşmayı, AA yalnızca görüşmeyi veriyor; fark rakip boyutlardan çok ayrıntı düzeyine işaret edebilir.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "sabah 'kabul etti', yenisafak 'bir araya geldi'. sabah 5 anlaşmayı ekliyor; yenisafak yalnızca yeri ekliyor. Anlaşma sayısının ayrı bir boyut mu yoksa ek ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Anlaşmalar görüşmeden sonra imzalandığı için bazı başlıklar yayın saatine göre bunu henüz içermiyor olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Anlaşmaların imzalanma saati",
+    "Başlıkların yayınlandığı anda mevcut bilgi"
    ]
   },
   {

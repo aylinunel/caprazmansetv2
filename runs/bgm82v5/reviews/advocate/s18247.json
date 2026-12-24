@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 22:51] Soykırımcı İsrail'de katil Netanyahu dönemi sona eriyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 22:32] Gadi Eisenkot İsrail'de hükümeti kurduğunu duyurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 22:23] İsrail'de Eisenkot hükümeti kurdu! Sıra şimdi Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber 'sona eriyor' fiiliyle Netanyahu döneminin bitişini öne koyuyor ve Eisenkot'u anmıyor; En Son Haber 'kurduğunu duyurdu' fiiliyle Eisenkot'un hükümeti kurmasını öne koyuyor ve Netanyahu'yu anmıyor; Son Dakika 'Sıra şimdi Meclis'te' diyerek sonraki adımı öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı gelişmenin eşdeğer özetleri olabilir; seçim üslup tercihidir.",
+   "missing_context": [
+    "Koalisyon anlaşmasının ayrıntıları",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

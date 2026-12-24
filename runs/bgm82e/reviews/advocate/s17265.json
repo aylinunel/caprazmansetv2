@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 02:25] Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cenaze haberini ahaber merhuma veda üzerinden, aa Cumhurbaşkanı'nın katılımı üzerinden kuruyor; ancak ahaber de katılımı başlıkta veriyor, ayrı bir boyut net değil.",
+   "alternative_explanation": "Fark üslup ve sıralama düzeyinde; diğer başlık farkları vefat ve taziye gibi önceki aşamalara ait.",
+   "missing_context": [
+    "Kurumların tam haber metinleri"
+   ]
+  }
+ ]
+}

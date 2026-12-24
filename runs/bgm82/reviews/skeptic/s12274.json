@@ -164,21 +164,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Soruşturma izni istenmişti: Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şahap Kavcıoğlu kimdir? BDDK eski başkanı Şahap Kavcıoğlu nereli, kaç yaşında, eşi kim?",
      "kind": "behavioral"
     }
    ],
@@ -188,22 +183,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tedbiri bir kurum kişinin önceki görevleriyle, bir başkası önceki soruşturma izni talebiyle, bir diğeri kişinin biyografisiyle başlığa taşıyor.",
-   "alternative_explanation": "Tüm boyutlar olgusaldır; seçim farkları okur ilgisi ve arka plan bilgisi tercihine bağlı olabilir.",
+   "mechanism": "Başlıklarda ana fiil 'yasak getirildi / geldi'. Farklar kişiyi tanıtan unvanlar ve soruşturma arka planı; hepsi aynı ana iddiayı taşıyor.",
+   "alternative_explanation": "Arka plan cümleleri okura kim olduğunu hatırlatıyor.",
    "missing_context": []
   },
   {

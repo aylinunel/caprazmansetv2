@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 09:57] Beşiktaş, Bayer Leverkusen deplasmanına üç eksikle çıkacak",
+     "quote": "[takvim · 08:10] Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 14:37] Beşiktaş'ın Bayer Leverkusen maçı kamp kadrosu belli oldu: Üç yıldız listede yer almadı",
+     "quote": "[ahaber · 14:07] Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
      "kind": "behavioral"
     }
    ],
@@ -71,17 +71,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı kadro eksikliğini birgun sayı (\"üç eksik\"), cumhuriyet oyuncuların statüsü (\"üç yıldız\") üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Fark başlık üslubundan kaynaklanabilir.",
+   "mechanism": "takvim 'yenildi', ahaber 'mağlup oldu' der; takvim yalnızca yer ve 'farklı' nitelemesini ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Skor farkını vurgulamak spor haberciliğinde olağandır.",
    "missing_context": [
-    "Yok"
+    "Ledelerin tamamı"
    ]
   },
   {

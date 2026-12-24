@@ -97,16 +97,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 12:29] 15 Temmuz Şehitler Köprüsü'nde 5 araçlı zincirleme kaza",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü girişinde zincirleme kaza! Trafik kilitlendi",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
      "kind": "behavioral"
     }
    ],
@@ -121,17 +121,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kazayı Cumhuriyet araç sayısıyla, A Haber trafik etkisiyle başlığa taşıyor; başlıklar olgunun farklı boyutlarını öne çıkarıyor.",
-   "alternative_explanation": "Trafik etkisi İstanbul okuru için en pratik bilgi olabilir; iki boyut da olgusal.",
+   "mechanism": "anka 'girişinde kaza', takvim '4 araç birbirine girdi' diyor; takvim 'İstanbul'u kilitleyen' etkisini başa koyuyor.",
+   "alternative_explanation": "Trafiğe etkisi bir kaza haberinde olağan ayrıntı olabilir; ayrı boyut olduğu belirsiz.",
    "missing_context": [
-    "Kazanın can kaybı ya da yaralanma boyutu"
+    "Trafik yoğunluğunun süresi",
+    "Kapanış haberlerinin ayrı olay olduğu"
    ]
   },
   {

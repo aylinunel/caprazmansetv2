@@ -84,8 +84,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesi'ne operasyon: Belediye Başkan Yardımcısı dahil 4 kişi gözaltında",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Bolu Belediyesi'ne operasyon: 4 gözaltı",
@@ -93,7 +98,7 @@
     },
     {
      "source": "text",
-     "quote": "Bolu Belediyesi'ne operasyon! Başkan Yardımcısı Rasim Özdemir dahil 4 kişi gözaltında",
+     "quote": "Bolu Belediyesi soruşturmasında Başkan Yardımcısı Özdemir dahil 3 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -108,17 +113,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar yalnızca sayıyı, bazıları başkan yardımcısının adını öne alıyor.",
-   "alternative_explanation": "Fark başlık uzunluğu ve ilk ajans metnine erişimle açıklanabilir; her iki başlık da aynı boyutu (gözaltı) öne çıkarıyor, maliyet/fayda gibi farklı boyutlar yok.",
+   "mechanism": "birgun 'gözaltında' ve sabah 'gözaltı' aynı operasyonu veriyor; fark unvan ayrıntısı. sondakika 'tutuklandı' sonraki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor.",
    "missing_context": [
-    "Başlıkların aynı olgunun gerçekten farklı boyutlarını seçtiğini gösteren daha belirgin bir ayrım"
+    "Soruşturma konusu"
    ]
   },
   {

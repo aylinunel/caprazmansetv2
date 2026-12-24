@@ -99,21 +99,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 12:39] 90 kurşunlama, 164 tehdit, 1 cinayet...",
+     "quote": "90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 20:11] Gürlek: Kırmızı bültenle aranan Sercan Sayal'ın Yunanistan'dan Türkiye'ye teslimi sağlandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 15:24] Kırmızı bültenle aranan ve 116 suçtan aranma kaydı olan olan Sercan Sayal Türkiye'de; adliyeye sevk edildi",
+     "quote": "Son dakika | İzmir'de terör estiriyordu! Kırmızı bültenle aranan Sercan Sayal Türkiye’ye getirildi",
      "kind": "behavioral"
     }
    ],
@@ -123,24 +118,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı iade için TGRT suç dökümünü, BirGün bakanın açıklamasını, T24 adli süreci öne çıkarıyor.",
-   "alternative_explanation": "T24'ün başlığı sonraki bir aşamaya (adliyeye sevk) ait; vurgu farkının bir kısmı gelişen olaydan kaynaklanıyor olabilir.",
+   "mechanism": "tgrt 'getirildi', mynet 'getirildi': aynı iade. tgrt suç sayılarını, mynet İzmir'de 'terör estirdiğini' öne alıyor; bunlar suçlama ayrıntısı olabilir.",
+   "alternative_explanation": "Eklemeler suç kaydı ayrıntısıdır.",
    "missing_context": [
-    "Başlıkların hangi aşamada yazıldığı."
+    "Resmi suçlamalar"
    ]
   },
   {

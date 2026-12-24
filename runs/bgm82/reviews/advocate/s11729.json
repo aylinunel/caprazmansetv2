@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
+     "quote": "[aa · 06:34] Rusya'nın Kemerovo bölgesinde düşen askeri nakliye uçağında 19 kişi öldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Son dakika: Rusya'da askeri uçak düştü! Çok sayıda ölü var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rusya'da korkunç kaza: Askeri nakliye uçağı düştü, kurtulan olmadı!",
+     "quote": "[ahaber · 18:31] Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı uçak kazasını A Haber düşme anı görüntüsüyle, Haber7 'Çok sayıda ölü' vurgusuyla, Milli Gazete 'kurtulan olmadı' ifadesiyle başlığa taşıyor; aynı olgunun farklı boyutları öne çıkıyor.",
-   "alternative_explanation": "Farklılıklar, kurumların haberi farklı saatlerde ve farklı kaynaklardan derlemesinden kaynaklanabilir.",
+   "mechanism": "İki başlık da uçağın düştüğünü ('düşen' / 'düştü') bildiriyor; farklar ölü sayısı ve görüntü gibi ayrıntılar.",
+   "alternative_explanation": "Ölü sayısı farkı farklı resmi açıklama saatlerinden kaynaklanabilir.",
    "missing_context": [
-    "Kurumların kullandığı kaynaklar ve haber saatleri"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

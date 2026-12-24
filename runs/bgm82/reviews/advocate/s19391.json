@@ -270,17 +270,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İBB soruşturmasının firarisi Yunanistan'da! Türkiye Murat Gülibrahimoğlu için harekete geçti",
+     "quote": "[diken · 13:22] İmamoğlu odaklı 'kara para' soruşturması: Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İmamoğlu odaklı 'kara para' soruşturması: Murat Gülibrahimoğlu için kırmızı bülten talebi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "quote": "[t24 · 12:43] İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme: Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     }
    ],
@@ -290,8 +285,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -299,14 +293,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kırmızı bülten talebini bir başlık kişinin kaçak olması ve konumuyla, bir başkası İmamoğlu bağlantısıyla, bir diğeri kripto para iddiasıyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar soruşturmanın farklı yönlerini okurlarının ilgisine göre seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: diken ve t24 'kırmızı bülten talebi'. diken soruşturmayı kendi sözleriyle 'İmamoğlu odaklı' diye kişiye bağlıyor; t24 ise soruşturmanın kripto para iddiası kısmını öne çıkarıyor.",
+   "alternative_explanation": "İki kurum, soruşturmanın farklı dosyalarını takip ettiği için farklı tanımlayıcılar seçmiş olabilir.",
+   "missing_context": [
+    "Talebin hangi soruşturma dosyasına ait olduğu",
+    "Başsavcılık açıklamasının tam metni"
+   ]
   }
  ]
 }

@@ -107,6 +107,52 @@
    "missing_context": []
   },
   {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 16:07] Van'da 4,3 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 19:08] Van Gölü'nde 4,3 büyüklüğünde deprem! AFAD duyurdu: Gevaş açıklarında peş peşe sarsıntılar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 19:32] AFAD Açıkladı: Van Gölü'nde 4,3 Büyüklüğünde Deprem Oldu, Sarsıntı Çevre İllerden de Hissedildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Van depremi başlıkları aynı fiili ('deprem' oldu/meydana geldi) ve aynı büyüklüğü veriyor; Takvim ve Onedio yalnızca ayrıntı (peş peşe sarsıntılar, çevre illerden hissedilmesi) ekliyor. Metindeki diğer depremler ayrı olaylardır.",
+   "alternative_explanation": "Farklar yer ve ayrıntı farkıdır; ayrı depremler ayrı olaylardır.",
+   "missing_context": [
+    "AFAD açıklamasının tam metni"
+   ]
+  },
+  {
    "card_id": "thematic-framing",
    "verdict": "supported",
    "evidence": [
@@ -158,26 +204,6 @@
     }
    ],
    "mechanism": "Kurumların kendi seslerinde açık bir nedensellik iddiası yok.",
-   "alternative_explanation": "Haberler deprem verisini aktarıyor.",
-   "missing_context": []
-  },
-  {
-   "card_id": "metaphorical-framing",
-   "verdict": "not_supported",
-   "evidence": [],
-   "necessary_conditions": [
-    {
-     "condition_index": 0,
-     "status": "unknown",
-     "evidence_indices": []
-    },
-    {
-     "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
-    }
-   ],
-   "mechanism": "Kurumların kendi seslerinde olay ya da aktörler için bir metafor kullanılmıyor.",
    "alternative_explanation": "Haberler deprem verisini aktarıyor.",
    "missing_context": []
   }

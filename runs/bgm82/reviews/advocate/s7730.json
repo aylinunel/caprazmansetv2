@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: 4 isim için yeniden gözaltı kararı",
+     "quote": "Fon soruşturmasında 4 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Sermaye piyasası soruşturmasında BDDK Başkan Yardımcısı dahil 4 kişi gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA | Fon soruşturmasında yeni dalga! 4 yeni gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı dört gözaltı bir başlıkta iki ismin yeniden gözaltısı, birinde bir kamu görevlisinin unvanı, bir diğerinde soruşturmanın genişlemesi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı ayrıntıları habere değer bulmuş olabilir.",
+   "mechanism": "İki başlık da 'gözaltına alındı' diyor; sondakika yalnızca BDDK Başkan Yardımcısı unvanını ekliyor, bu ayrıntı.",
+   "alternative_explanation": "Unvan, kimin gözaltına alındığını belirtmek için eklenmiş olabilir.",
    "missing_context": [
-    "Savcılık açıklamasının metni"
+    "Savcılık açıklaması",
+    "Tutuklama ve gözaltı aşamalarının sırası"
    ]
   },
   {

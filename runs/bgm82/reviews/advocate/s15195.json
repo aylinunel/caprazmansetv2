@@ -89,21 +89,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milli Park Müdürü görevden alındı, yavruların sağlık durumu açıklandı",
+     "quote": "[sol · 08:51] Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "quote": "[yenisafak · 09:57] Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
      "kind": "behavioral"
     }
    ],
@@ -113,24 +108,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı görevden almayı Mynet yavruların sağlık durumu, Haberler Bakanlığın işlemi, Sol ise öldürülen anne ve yavru boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Bakanlık açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
+   "mechanism": "İki başlık da müdürün 'görevden alındı'ğını bildiriyor; sol ayıların öldürülmesini, yenisafak Bakanlık açıklamasını öne alıyor; ikisi de arka plan/kaynak ayrıntısı olabilir.",
+   "alternative_explanation": "Bakanlık açıklaması haberin kaynağı olduğundan anılmış olabilir.",
    "missing_context": [
-    "Bakanlık açıklamasının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

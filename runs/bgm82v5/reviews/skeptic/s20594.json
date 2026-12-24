@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Giyim sektörünün öncülerindendi! İş insanı Abdullah Kiğılı hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıklarda ana fiil 'hayatını kaybetti' / 'vefat etti'. Farklar unvan, yaş, biyografi ya da cenaze bilgisi; takvim'deki AK Parti sözü tırnak içinde aktarılan bir ifade.",
+   "alternative_explanation": "Ölüm haberinde biyografik bilgi eklemek olağan bir pratiktir; ayrı bir boyut öne çıkmıyor.",
+   "missing_context": []
+  }
+ ]
+}

@@ -166,17 +166,17 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'li belediyede rüşvet operasyonu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tutuklanan Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -200,10 +200,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırma kimi başlıkta parti kimliği, kimisinde kararı açıklayan bakanlık, kimisinde tutuklama öne alınarak veriliyor.",
-   "alternative_explanation": "Kurumlar farklı haber değerlerini öne almış olabilir.",
+   "mechanism": "sozcu 'görevden uzaklaştırıldı', star 'CHP'li belediyede rüşvet operasyonu: ... görevden uzaklaştırıldı', akit 'CHP'li Belediye Başkanı görevinden uzaklaştırıldı' diyor; aynı karar. sozcu yalnızca kararı, star parti ve rüşvet soruşturmasını, akit kişinin partisini kendi sözleriyle öne alıyor.",
+   "alternative_explanation": "Parti bilgisi kişiyi tanımlayan ayrıntı, rüşvet bilgisi tutuklamanın arka planı olarak da okunabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "İçişleri Bakanlığı açıklaması",
+    "Soruşturmanın kapsamı"
    ]
   },
   {

@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ntv · 21:41] Rusya'nın ABD Büyükelçisi Aleksandr Darçiyev hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 21:32] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 02:14] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Moskova'dan komplo teorilerine cevap",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar ölümü veriyor; ekler ölüm nedeni bilgisinin farklı anlarına ait.",
+   "alternative_explanation": "Neden açıklanmadı ve sonraki Zaharova açıklaması farklı gelişmeler.",
+   "missing_context": []
+  }
+ ]
+}

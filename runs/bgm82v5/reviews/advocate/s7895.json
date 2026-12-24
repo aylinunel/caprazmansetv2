@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "evrensel 'Azerbaycan'da/karşıladı', haber7 'Azerbaycan'da/karşıladı': aynı varış. evrensel 'gerilim sonrası' bağlamını ekliyor; bunun arka plan cümlesi mi ayrı boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Gerilim ifadesi arka plan ayrıntısı olabilir.",
+   "missing_context": [
+    "İki ülke arasındaki gerilimin niteliği"
+   ]
+  }
+ ]
+}

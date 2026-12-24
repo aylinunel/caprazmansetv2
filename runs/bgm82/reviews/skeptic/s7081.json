@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bakan Bolat şikayet etmişti: Murat Ağırel ve İsmail Saymaz hakkında 14 yıl hapis cezası talebi",
+     "quote": "Gazeteciler İsmail Saymaz ve Murat Ağırel hakkında 14 yıl 10 ay hapis cezası istendi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bolat ve bakanlara fon iftirasına iddianame!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Murat Ağırel ve İsmail Saymaz hakkında istenen ceza belli oldu: 5 ayrı suç iddianameye girdi",
+     "quote": "Bolat ve bakanlara fon iftirasına iddianame! Ağırel ve Saymaz için 14 yıl 10 ay hapis talebi",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı iddianame için sol şikâyetçi bakanı, akit gazetecilerin açıklamalarının 'iftira' niteliğini, tgrt suçlama sayısını başlığa taşıyor; şikâyetçi, sanık ve suçlama boyutları ayrışıyor.",
-   "alternative_explanation": "Vurgu farkları iddianamenin farklı bölümlerinin öne alınmasından kaynaklanabilir.",
+   "mechanism": "birgun 'hapis cezası istendi', akit 'hapis talebi' ifadesini kullanıyor; akit 'fon iftirası' ile suçlama adını öne alıyor.",
+   "alternative_explanation": "akit'in öne çıkardığı unsur iddianamedeki suçlama ifadesi olabilir; kartta suçlama ifadesi ayrıntı sayılıyor.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamedeki suç tanımları",
+    "Şikayetçinin kim olduğu"
    ]
   },
   {

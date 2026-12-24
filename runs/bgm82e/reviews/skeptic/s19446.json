@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İmamoğlu'nun akrabasına gözaltı! İmamoğlu İnşaat'ın 4 projesine soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık Ekrem İmamoğlu ile akrabalığı, diğeri yalnızca gözaltı kararını öne çıkarıyor.",
+   "alternative_explanation": "Akrabalık bilgisi tanıtıcı bir ayrıntı olabilir; ana nokta aynı gözaltı.",
+   "missing_context": [
+    "Soruşturmanın kapsamı",
+    "Şüphelinin şirketteki rolü"
+   ]
+  }
+ ]
+}

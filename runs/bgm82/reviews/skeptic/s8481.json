@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile zeytin fidanı dikti",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başkan Erdoğan Antalya'da! BM Genel Sekreteri Guterres ile kritik görüşme",
+     "quote": "Erdoğan COP31 zirvesinde BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile zeytin fidanı dikti",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +32,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "ntv fidan dikimini, ahaber görüşmenin önemini öne çıkarıyor.",
-   "alternative_explanation": "Kümedeki başlıkların bir kısmı aynı görüşmenin değil, farklı anların veya ayrı olayların (COP konuşması, Krakow saldırısı) haberidir; aynı olgunun farklı boyutları olduğu kesin değil.",
+   "mechanism": "aa 'görüştü' ve haber7 'görüştü' aynı görüşmeyi veriyor; fark yer/zirve ayrıntısı. ntv 'fidanı dikti' farklı eylem.",
+   "alternative_explanation": "Görüşmeyi veren başlıklar aynı ana iddiayı taşıyor; diğerleri farklı olgular veya alıntılar.",
    "missing_context": [
-    "Fidan dikiminin görüşmeyle aynı etkinlik olup olmadığı"
+    "Görüşmenin gündemi"
    ]
   },
   {

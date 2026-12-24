@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 13:14] Süper Lig'de haftanın hakemleri açıklandı! Zorlu maça sürpriz atama",
+     "quote": "Süper Lig'de 11. haftanın hakemleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 12:12] Süper Lig'de 11. haftanın hakemleri belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 12:29] Süper Lig'de 11. hafta başlıyor! Haftanın maçı İstanbul’da oynanacak",
+     "quote": "Süper Lig'de haftanın hakemleri açıklandı! Zorlu maça sürpriz atama",
      "kind": "behavioral"
     }
    ],
@@ -32,17 +27,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı hakem duyurusu bir başlıkta tek bir maça yapılan atama öne çıkarılarak, diğerinde genel duyuru olarak veriliyor; başka bir başlık ise haftanın maçını öne çıkarıyor.",
-   "alternative_explanation": "Kurum okurlarının ilgisini çeken maçı öne çıkarmış olabilir.",
-   "missing_context": []
+   "mechanism": "cumhuriyet 'hakemleri belli oldu', takvim 'hakemleri açıklandı! Zorlu maça sürpriz atama' diyor; aynı duyuru. takvim bir atamayı kendi sözüyle 'sürpriz' diye öne çıkarıyor; ayrı boyut mu ayrıntı mı belirsiz. Hafta başlıyor başlıkları ayrı konu.",
+   "alternative_explanation": "'Sürpriz' tek bir atamaya dair ayrıntı olabilir.",
+   "missing_context": [
+    "Hangi atamanın sürpriz sayıldığı"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi aniden öldü: Rusya açıklamadı",
+     "quote": "[sozcu · 21:32] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi hayatını kaybetti: Moskova'dan komplo teorilerine cevap",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rusya'nın Washington Büyükelçisi Darçiyev hayatını kaybetti",
+     "quote": "[ahaber · 05:30] Rusya'nın ABD Büyükelçisi Darçiyev hayatını kaybetti! Rusya'dan ölüm nedenine ilişkin açıklama",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ölüm bir başlıkta açıklanmayan neden, başka birinde komplo teorilerine yanıt, çoğunda ise yalnızca ölüm olgusu üzerinden veriliyor.",
-   "alternative_explanation": "Farklar büyük ölçüde zamanlamadan kaynaklanıyor: ilk açıklamada neden yoktu, sonra Zaharova kronik hastalık dedi; kurumlar o anki bilgi düzeyini yansıtıyor olabilir.",
+   "mechanism": "sozcu 'hayatını kaybetti', ahaber 'hayatını kaybetti'. sozcu ölüm nedeninin açıklanmadığını, ahaber Rusya'nın açıklamasını ekliyor; bu fark ayrı boyut değil, farklı zamanlardaki bilgi olabilir.",
+   "alternative_explanation": "Moskova açıklaması sonradan geldiği için başlıklar farklı anları yansıtıyor.",
    "missing_context": [
-    "Her başlığın hangi açıklamadan sonra yayımlandığı"
+    "Moskova açıklamasının saati"
    ]
   },
   {

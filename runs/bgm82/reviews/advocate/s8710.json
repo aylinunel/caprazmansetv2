@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 18:29] A Milli Futbol Takımı, Belçika maçının hazırlıklarına devam etti: Sergen Yalçın'dan farklı antrenman yöntemi",
+     "quote": "A Milli Futbol Takımı, Belçika maçı için İzmir'de",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 18:37] A Milli Futbol Takımı, Belçika maçının hazırlıklarına devam etti",
+     "quote": "Türkiye, Belçika maçı için İzmir'e geldi",
      "kind": "behavioral"
     }
    ],
@@ -27,14 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı antrenman olgusu bir başlıkta teknik direktörün yöntemiyle, diğerinde yalın biçimde veriliyor; ancak fark farklı bir boyuttan çok ek ayrıntı niteliğinde.",
-   "alternative_explanation": "Ek ayrıntı, kurumun daha fazla bilgiye sahip olmasından kaynaklanabilir.",
+   "mechanism": "aa 'Belçika maçı için İzmir'de', tgrt 'İzmir'e geldi' diyor; aynı varış ve aynı ana iddia. Hazırlık ve maç sonucu başlıkları farklı aşamalar.",
+   "alternative_explanation": "Rutin kafile haberi.",
    "missing_context": [
-    "Antrenman yöntemine dair haberin tam metni"
+    "Kafilenin programı"
    ]
   },
   {

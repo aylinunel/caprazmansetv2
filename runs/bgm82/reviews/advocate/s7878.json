@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
+     "quote": "[aa · 08:37] Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile telefonda görüştü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başkan Erdoğan, Trump ile telefonda görüştü: Bölgesel ve küresel gelişmeler ele alındı",
+     "quote": "[sozcu · 20:37] Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı görüşmede bir başlık İran ve Ukrayna’yı, diğeri genel ifadeli gündemi öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "aa ve sozcu 'görüştü' diyor; sozcu yalnızca gündem konularını (İran, Ukrayna) ekliyor. yenisafak ve kisadalga eki Erdoğan'ın sözü.",
+   "alternative_explanation": "Görüşme gündemi ana iddiaya eklenen ayrıntıdır.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Görüşmenin resmi özeti"
    ]
   },
   {

@@ -1,0 +1,53 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 22:11] Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 22:10] Kaşif Kozinoğlu'nun ölüm nedeni açıklanmıştı! Başsavcılık rapordaki o sonuca itiraz edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 23:55] Adli Tıp: Kaşif Kozinoğlu kalp hastalığı nedeniyle öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı raporu bazı başlıklar sonucun kendisi ve şüphenin giderilmesi olarak, bazıları savcılığın itirazı olarak veriyor: ölçü ile ona itiraz boyutu.",
+   "alternative_explanation": "Savcılığın itiraz edeceği bilgisi aynı anda geldiği için bazı kurumlar onu, bazıları raporun sonucunu haber değeri yüksek bulmuş olabilir.",
+   "missing_context": [
+    "Savcılık itirazının resmi duyuru saati",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

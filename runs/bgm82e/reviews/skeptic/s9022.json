@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 21:41] Cumhurbaşkanı Erdoğan'dan COP31'de yoğun diplomasi trafiği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milliyet · 09:48] Erdoğan'dan COP31'de yoğun diplomasi trafiği!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 18:14] Bakan Fidan'dan COP31'de diplomasi trafiği",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Erdoğan başlıkları aynı noktayı taşıyor; bakan başlıkları ayrı olgu.",
+   "alternative_explanation": "Farklar farklı kişilerin görüşmelerinden ve günlerinden geliyor.",
+   "missing_context": []
+  }
+ ]
+}

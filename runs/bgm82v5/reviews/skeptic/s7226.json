@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 16:46] Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 21:14] Afyonkarahisar'da 8 kişiyi öldüren katil Eskişehir'de yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'yakalandı', sabah 'yakalandı'. sabah yalnızca yer (Eskişehir) ve 'katil' nitelemesini ekliyor; aynı ana iddia. Diğer başlıklar ifade ve tutuklama gibi farklı aşamalarda.",
+   "alternative_explanation": "Farklar olayın gelişen aşamalarından kaynaklanıyor.",
+   "missing_context": [
+    "Yakalanma, ifade ve tutuklama zamanları"
+   ]
+  }
+ ]
+}

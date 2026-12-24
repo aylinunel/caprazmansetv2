@@ -1,0 +1,61 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:48] Tekirdağ Büyükşehir Belediye Başkanı Yüceer, Yeni Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 16:52] Tekirdağ Büyükşehir Belediye Başkanı Candan Yüceer, Yeni Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 13:48] Tekirdağ Büyükşehir Başkanı Yüceer, delege krizi nedeniyle Yeni Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 16:52] Yeni Parti'de istifa depremi! Tekirdağ Büyükşehir Belediye Başkanı Candan Yüceer'den zehir zemberek sözlerle rest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 17:06] Eski zihniyetli Yeni Parti’de deprem: Tekirdağ Belediye Başkanı istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada sondakika başlığı istifanın nedenini (delege krizi), ahaber ve akit ise partide yaşanan krizi (istifa depremi) başlığın noktası yapıyor.",
+   "alternative_explanation": "Parti krizi ifadesi istifanın doğal sonucu olarak okunabilir; t24 ve takvim başlıklarındaki sözler Yüceer'e ait alıntılar.",
+   "missing_context": [
+    "Yüceer'in açıklamasının tam metni",
+    "Partideki diğer istifalar"
+   ]
+  }
+ ]
+}

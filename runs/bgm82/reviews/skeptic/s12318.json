@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi — İstanbul Cumhuriyet Başsavcılığı tarafından",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iddianameyi veren kurumlardan Sondakika başlığında gizli tanığın 'para karşılığı yayın' iddiasını, Hürriyet istenen ceza süresini, T24 suçlamanın değiştiğini öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular iddianamenin farklı bölümlerine erişimden ya da haberin farklı saatlerde güncellenmesinden kaynaklanabilir; tümü aynı belgenin içeriğini aktarıyor.",
+   "mechanism": "t24 ve hurriyet ikisi de hapis istemini bildirir; t24 suçlamanın değiştiğini ekler. Suçlama bilgisi kural gereği ayrıntı sayılabilir; gizli tanık vurgusu tırnaklı ve atıflıdır.",
+   "alternative_explanation": "Suçlama değişikliği iddianamenin olgusal bir ayrıntısıdır.",
    "missing_context": [
-    "İddianamenin tam metni",
-    "Kurumların haberi hangi saatte ve hangi kaynaktan aldığı"
+    "İddianamedeki suçlamaların tam listesi"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 12:38] Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 12:43] Maymun Punch öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar 'Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti', diken 'Maymun Punch öldü' der; fark yalnızca tanıtıcı ayrıntıdır.",
+   "alternative_explanation": "Tanıtıcı ifade okurun hayvanı hatırlamasını kolaylaştırır.",
+   "missing_context": [
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

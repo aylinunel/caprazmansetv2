@@ -74,21 +74,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı",
+     "quote": "[mynet · 16:53] Karadeniz'de film gibi kurtarma operasyonu! Kilyos'ta karaya oturan gemideki 10 kişi kurtarıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sarıyer'de karaya oturan gemideki 10 kişinin kurtarılmayı beklediği anlar kamerada!",
+     "quote": "[posta · 08:56] Sarıyer'de karaya oturan gemideki 10 mürettebat kurtarıldı",
      "kind": "behavioral"
     }
    ],
@@ -98,23 +93,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı bekleyişi bir başlık mahsur kalma (tehlike), bir başkası hayati tehlike olmaması (güvence), bir diğeri görüntü ile öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde gelen farklı resmi bilgileri yansıtıyor olabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: mynet 'kurtarıldı', posta 'kurtarıldı'. mynet operasyonu 'film gibi' diye niteliyor; bu ayrı bir boyut mu yoksa aynı iddiaya eklenmiş bir renk mi belirsiz.",
+   "alternative_explanation": "mynet'in ifadesi görüntülerin dramatikliğini yansıtan bir anlatım tercihi olabilir; ana iddia aynı.",
+   "missing_context": [
+    "Kurtarma görüntüleri",
+    "Haberlerin tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | Esenyurt Belediyesi'ne rüşvet operasyonu: 17 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu. 9 şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'operasyonu' (gözaltı) ve sabah 'operasyonu' (gözaltı) aynı Esenyurt operasyonunu veriyor; fark suçlama sözcüğü ve unvan. ntv 'tutuklandı' sonraki aşama.",
+   "alternative_explanation": "Suçlama sözcüğü farkı ayrıntı; Bayraklı ve Çeşme ayrı olaylar.",
+   "missing_context": [
+    "Resmi suçlama"
+   ]
+  }
+ ]
+}

@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "quote": "Tunç Soyer'e tahliye kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 18:23] Tunç Soyer hakkında 17 ay sonra tahliye kararı",
+     "quote": "Tunç Soyer'e 17 ay sonra tahliye! Gaziemir Kooperatifi davasında tüm tutuklu sanıklar serbest",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tahliye için bianet ve sol tutukluluk süresini ('518 gün', '17 ay'), Sabah ise davanın 'zimmet' suçlamasını başlığa taşıyor.",
-   "alternative_explanation": "Tutukluluk süresi ve suçlama türü olayın iki olgusal boyutu; kurumlar okura en önemli gördüğü bilgiyi seçmiş olabilir.",
-   "missing_context": [
-    "Davanın esasına ilişkin bilgi sınırlı."
-   ]
+   "mechanism": "Başlıklarda ana fiil 'tahliye (kararı)'. Farklar süre, sanık sayısı ve dava adı; ana iddiayı taşıyan ayrıntılar.",
+   "alternative_explanation": "Süre ve sanık sayısı aynı kararın ayrıntıları; duruşma başlıkları farklı aşama.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

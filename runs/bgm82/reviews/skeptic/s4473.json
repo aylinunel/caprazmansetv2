@@ -176,17 +176,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 19:23] CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
+     "quote": "Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Tutuklama sonrası düğmeye basıldı: Rüşvet soruşturmasında Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "quote": "CHP'li belediyede rüşvet operasyonu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -196,8 +191,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -205,15 +199,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırma için akit başkanın partisini, takvim tutuklama ve rüşvet soruşturmasını, tgrt işlemi yapan bakanlığı başlığa taşıyor; siyasi kimlik, suçlama ve idari süreç boyutları ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların hangi ayrıntıyı haber değeri yüksek gördüğüne bağlı olabilir.",
+   "mechanism": "sozcu 'görevden uzaklaştırıldı' ile yalnızca kararı veriyor; star aynı 'uzaklaştırıldı' kararından önce 'CHP'li belediyede rüşvet operasyonu' ile parti ve soruşturmayı başa koyuyor.",
+   "alternative_explanation": "Başkanın partisi ve rüşvet soruşturması kararın gerekçesini anlatan olağan bağlam olabilir.",
    "missing_context": [
-    "Kurumların önceki tutuklama haberlerindeki vurgular"
+    "İçişleri Bakanlığı açıklamasının metni",
+    "Soruşturmanın kapsamı"
    ]
   },
   {

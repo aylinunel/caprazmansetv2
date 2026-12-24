@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
+     "quote": "[birgun · 16:33] Mustafa Sarıgül hakkında fezleke hazırlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 16:33] Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "quote": "[cumhuriyet · 16:31] Son dakika... Mustafa Sarıgül'ün dokunulmazlığının kaldırılması için fezleke hazırlandı: Örgüt kurma, haksız mal varlığı, çocuk istismarı iddiası dahil 5 ayrı suçlama!",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı fezlekeyi takvim suçlamaların içeriği, ahaber yasal sürecin işleyişi boyutuyla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar okurun farklı sorularına yanıt vermeyi seçmiş olabilir.",
+   "mechanism": "birgun ve cumhuriyet 'fezleke hazırlandı' fiilini kullanır; cumhuriyet yalnızca suçlama ayrıntısını ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Suçlamaları sıralamak bilgi verme amaçlı olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Fezlekenin tam metni"
    ]
   },
   {

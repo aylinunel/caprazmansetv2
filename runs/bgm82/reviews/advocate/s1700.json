@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,13 +12,8 @@
     },
     {
      "source": "text",
-     "quote": "Son dakika... Merkez Bankası yılın yedinci faiz kararını açıkladı",
+     "quote": "Merkez Bankası, faizi 1 puan indirdi",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Türkiye Cumhuriyet Merkez Bankası, politika faizini yüzde 36 olarak belirledi.",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kararı bir başlık dokuz ay sonraki ilk indirim olmasıyla, bir başlık yılın kaçıncı kararı olduğuyla, bir kurumun girişi ise yalnızca ulaşılan faiz düzeyiyle öne çıkarıyor.",
-   "alternative_explanation": "Fark kurumların kararı açıklandığı andaki farklı bilgi aktarım hızından kaynaklanabilir.",
+   "mechanism": "Karar ve Tele1 'indirdi' ile aynı kararı verir. Karar 9 ay sonraki ilk indirim bağlamını, Tele1 indirim büyüklüğünü öne alır; ikisi de tarih/sayı ayrıntısı sayılabilir.",
+   "alternative_explanation": "Bağlam ve büyüklük aynı kararın standart ayrıntılarıdır; beklenti başlıkları önceki aşamadır.",
    "missing_context": [
-    "Kurumların karar metninden hangi bölümleri aldığı"
+    "PPK metni yok."
    ]
   },
   {

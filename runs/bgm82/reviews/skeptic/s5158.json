@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 11:38] Fenerbahçe, Göztepe'ye 2-1 yenildikten sonra Liverpool maçının hazırlıklarına başladı",
+     "quote": "Fenerbahçe - Liverpool maçının hakemi belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 14:37] Fenerbahçe, Liverpool maçı hazırlıklarına başladı!",
+     "quote": "Fenerbahçe-Liverpool maçına Fransız hakem",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Hazırlıkların başlaması olgusunu Son Dakika bir önceki yenilgiyle birlikte veriyor, Sabah ise yalnızca hazırlığa odaklanıyor; başlıklar aynı olgunun farklı boyutunu öne çıkarıyor.",
-   "alternative_explanation": "Önceki maçın sonucu zaman sırasını anlatan bağlamsal bir bilgi olabilir; hakem haberlerinde (ör. 'Fransız hakem' ile 'hakemi belli oldu') ise fark yalnızca ayrıntı düzeyinde.",
+   "mechanism": "cumhuriyet 'hakemi belli oldu', star 'Fransız hakem' diyor; fark hakemin uyruğu ayrıntısı.",
+   "alternative_explanation": "Hazırlık başlıkları farklı bir gelişmeyi anlatıyor.",
    "missing_context": [
-    "Sabah haberinin spotunda önceki yenilgiye değinilip değinilmediği"
+    "UEFA atama duyurusu"
    ]
   },
   {

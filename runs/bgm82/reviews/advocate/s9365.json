@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski CHP'li milletvekili Mustafa Sarıgül'le ilgili yürütülen soruşturmada",
+     "quote": "[ensonhaber · 08:18] Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gözaltı listesinde eski bir belediye başkanı, eski belediye başkan yardımcısının",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şüphelilerden 15’i gözaltına alınırken, firari durumdaki iki şüphelinin yakalanması için çalışmalar sürüyor.",
+     "quote": "[ntv · 08:38] Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -70,25 +65,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu bir kurum siyasi kimlik, biri gözaltına alınanların unvanları, biri ise firari şüpheliler üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "ensonhaber ve ntv aynı 'gözaltı kararı' iddiasını veriyor; diğer başlıklar sayı ve gözaltı/gözaltı kararı aşaması bakımından ayrışıyor, farklı boyut öne çıkmıyor.",
+   "alternative_explanation": "Farklar sayıların güncellenmesinden kaynaklanıyor.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Kesin gözaltı sayısı"
    ]
   },
   {

@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
+     "quote": "[aa · 01:45] Türkiye, Feridun Sinirlioğlu'nu BM Genel Sekreterliği için aday gösterdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Feridun Sinirlioğlu'nun BM Genel Sekreterliği adaylığı! Azerbaycan: Memnuniyete karşılıyoruz",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "BM: Türkiye neden Feridun Sinirlioğlu kartını şimdi oynadı?",
+     "quote": "[evrensel · 10:47] Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı adaylığı bir kurum karar veren kişi, biri dış tepki, biri ise zamanlama ve strateji üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "aa ve evrensel 'aday gösterdi' diyor; evrensel yalnızca Erdoğan adını ve 'eski Dışişleri Bakanı' unvanını ekliyor. Azerbaycan tepkisi ve vizyon belgesi başka aşamalar.",
+   "alternative_explanation": "Unvan ve özne adı ayrıntıdır.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Haber metinlerinin tamamı"
    ]
   },
   {

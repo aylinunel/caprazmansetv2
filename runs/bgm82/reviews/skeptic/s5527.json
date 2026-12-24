@@ -124,16 +124,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yapay zeka destekli AVCI projesiyle 39 ilde yasa dışı bahis operasyonu! 151 şüpheli yakalandı",
+     "quote": "[star · 00:48] Yasa dışı bahse geçit yok! Batman'da 3.9 milyar TL'lik vurgun deşifre edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul merkezli 39 ildeki yasa dışı bahis operasyonlarında 151 şüpheli yakalandı",
+     "quote": "[cumhuriyet · 00:57] Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -148,17 +148,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonda bazı başlıklar kullanılan yapay zeka aracını, bazıları yalnızca gözaltı sayısını öne alıyor.",
-   "alternative_explanation": "Araç bilgisi resmi açıklamanın parçasıdır; maliyet/fayda ya da kazanan/kaybeden gibi karşıt bir boyut öne çıkarılmıyor olabilir.",
+   "mechanism": "star 'deşifre edildi', cumhuriyet 'operasyonu: 32 gözaltı'. Aynı Batman operasyonu (cumhuriyet ledinde 3 milyar 950 milyon); star vurgunun büyüklüğünü (maliyet), cumhuriyet gözaltı sayısını öne alıyor.",
+   "alternative_explanation": "Para miktarı emniyet açıklamasında yer aldığı için star bunu seçmiş olabilir.",
    "missing_context": [
-    "İçişleri Bakanlığı açıklamasının tam metni"
+    "star haberinin ledi",
+    "Emniyet açıklaması"
    ]
   },
   {

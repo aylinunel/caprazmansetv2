@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması AK Parti'nin üst yönetimine uzandı: Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "haberturk ve karar ikisi de 'ifadeye çağrıldı' diyor. haberturk yalnızca kişiyi ve soruşturmayı öne koyuyor; karar kendi sözleriyle soruşturmanın AK Parti üst yönetimine uzanmasını öne çıkarıyor.",
+   "alternative_explanation": "Babanın görevi, kişinin kim olduğunu belirten bir ayrıntı olarak da görülebilir; kayyum ve adli kontrol başlıkları farklı aşamalar.",
+   "missing_context": [
+    "Mustafa Yazıcı'nın soruşturmadaki rolü metinde belirsiz."
+   ]
+  }
+ ]
+}

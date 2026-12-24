@@ -47,21 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca kişi açıklanmasını bekliyordu! Kasım ayı kira artış oranları belli oldu",
+     "quote": "Kasım ayı kira zam oranı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ekim Ayı Enflasyonu Açıklandı, Kasım Ayı Kira Zam Oranı Belli Oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ev sahibi ve kiracılar dikkat! 2026 Kasım ayı kira artış oranı belli oldu",
+     "quote": "TÜİK eylül ayı enflasyon verilerini açıkladı: Kasım ayı kira artış oranı belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -71,24 +66,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı oranın belirlenmesi olgusunu Akit bekleyen kitleyi, Onedio enflasyon açıklamasını, A Haber ev sahibi ve kiracıları öne çıkararak veriyor; ancak farklar kazanan–kaybeden ya da maliyet–fayda gibi ayrışan boyutlardan çok hitap ve kaynak vurgusunda.",
-   "alternative_explanation": "Başlıkların çoğu hizmet haberciliği kalıbında; boyut farkı yerine okur yönlendirme formülleri kullanılıyor olabilir.",
+   "mechanism": "karar ve cumhuriyet 'kira artış/zam oranı belli oldu' diyor; cumhuriyet yalnızca TÜİK açıklaması arka planını ekliyor.",
+   "alternative_explanation": "Soru başlıkları açıklama öncesi aşamaya ait; diğer farklar hizmet ayrıntısı.",
    "missing_context": [
-    "Kiracı ve ev sahibi açısından farklı sonuçları öne çıkaran başlıklar olup olmadığı"
+    "Açıklanan oranın kendisi"
    ]
   },
   {

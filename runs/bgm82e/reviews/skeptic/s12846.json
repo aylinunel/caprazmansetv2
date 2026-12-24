@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı depremi veriyor; farklar hasar bilgisi ve paniğe dair ayrıntılarda, yaralı bilgisi sonraki bir aşamaya ait.",
+   "alternative_explanation": "Farklar bilginin geliş zamanından ve ayrıntıdan geliyor; metindeki diğer depremler ayrı olgular.",
+   "missing_context": [
+    "Resmi hasar ve yaralı bilgisi"
+   ]
+  }
+ ]
+}

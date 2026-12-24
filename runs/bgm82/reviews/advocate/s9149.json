@@ -160,21 +160,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Meteoroloji'den İstanbul dahil 11 il için sarı kodlu uyarı! Fırtınanın hızı 90 kilometreye çıkabilir",
+     "quote": "[diken · 18:36] Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Hava sıcaklığının da iç ve batı kesimlerinde 3 ila 5 derece artacağı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul Valiliği ulaşımda aksamalar",
+     "quote": "[memurlar · 17:55] İstanbul dahil 11 il için sarı kodlu uyarı: Sağanak yağış geliyor",
      "kind": "behavioral"
     }
    ],
@@ -184,25 +179,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı uyarıyı bir kurum rüzgâr hızı, biri sıcaklık değişimi, biri ise ulaşım etkisi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "diken 'sarı kodlu uyarı' haberini 'Fırtına' ile, memurlar aynı uyarıyı 'Sağanak yağış geliyor' ile veriyor. Bunun farklı boyut mu uyarının ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Uyarı hem fırtına hem yağışı kapsıyor olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Meteoroloji uyarısının tam metni"
    ]
   },
   {

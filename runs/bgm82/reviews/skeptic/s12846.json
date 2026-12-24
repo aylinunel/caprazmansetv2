@@ -46,13 +46,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
@@ -70,24 +65,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı depremi veren kurumlardan Türkiye Gazetesi paniği, Yeni Şafak kayıp bildirilmediğini, Cumhuriyet yaralı sayısını öne çıkarıyor.",
-   "alternative_explanation": "Yaralı bilgisi sonradan geldi; erken ve geç başlıklar arasındaki fark bilgi düzeyinden kaynaklanabilir.",
+   "mechanism": "yenisafak ve cumhuriyet aynı depremi bildirir; fark hasar bilgisidir ve zamanla güncellenmiştir. Ana iddia aynıdır; diğer depremler ayrı olgulardır.",
+   "alternative_explanation": "Fark ilk ve sonraki resmi bilgilerden gelir.",
    "missing_context": [
-    "Yaralı ve hasar bilgisinin açıklandığı saat"
+    "Kesin hasar bilgisi"
    ]
   },
   {

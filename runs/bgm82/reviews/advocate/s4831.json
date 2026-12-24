@@ -98,17 +98,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 13:13] İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 12:00] 15 Temmuz Şehitler Köprüsü'nde 5 araç birbirine girdi",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 12:06] 15 Temmuz Şehitler Köprüsü girişinde kaza! | Video",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde feci kaza! Anadolu yakası yönünde trafik durdu",
      "kind": "behavioral"
     }
    ],
@@ -132,10 +132,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı kaza bir başlıkta kentin trafiğine etkisiyle, diğerinde araç sayısıyla, bir başkasında görüntü ile öne çıkarılıyor; başlıklar arasında araç sayısı da farklı (4 ve 5).",
-   "alternative_explanation": "Vurgu farkı, kurumların ulaştığı bilgi ve görüntü kaynaklarından doğabilir.",
+   "mechanism": "anka 'girişinde kaza', takvim 'İstanbul'u kilitleyen kaza: ... 4 araç birbirine girdi', akit 'feci kaza! Anadolu yakası yönünde trafik durdu' diyor; aynı kaza. anka yalnızca kazayı, takvim ve akit kendi sözleriyle kentteki trafik sonucunu öne alıyor.",
+   "alternative_explanation": "Trafik vurgusu, kazanın en somut etkisinin bu olmasından kaynaklanabilir.",
    "missing_context": [
-    "Kazaya karışan araç sayısına dair resmi bilgi"
+    "Yaralı olup olmadığı",
+    "Trafiğin ne kadar süre etkilendiği"
    ]
   },
   {

@@ -7,42 +7,35 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "A Milli Takım ikinci torbada!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "EURO 2028 elemelerinde Türkiye'nin muhtemel rakipleri netleşti",
+     "quote": "A Milli Takım'ın EURO 2028 Elemeleri'ndeki rakipleri belli oldu",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar arasındaki farklar büyük ölçüde kura öncesi ve sonrası yayın zamanına bağlı; kura sonrası başlıkların tümü aynı boyutu (rakipleri) öne çıkarıyor.",
-   "alternative_explanation": "Kura öncesi haberler torbayı ve olası rakipleri, kura sonrası haberler kesinleşen grubu veriyor; bu farklı aşamalardaki farklı olgulardır.",
+   "mechanism": "Kura sonrası başlıklarda ana fiil 'belli oldu'; hepsi aynı iddiayı taşıyor. 'Belli oluyor / yarın belli olacak' başlıkları farklı bir aşama.",
+   "alternative_explanation": "Farklar zamanlama ve aşamadan kaynaklanıyor.",
    "missing_context": []
   },
   {

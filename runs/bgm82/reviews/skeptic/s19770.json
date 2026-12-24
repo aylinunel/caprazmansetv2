@@ -96,17 +96,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ailesine yönelik saldırıları gerekçe gösterdi: Deniz Yavuzyılmaz, YENİ Parti'den istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi: Deniz Yavuzyılmaz partiden ayrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Deniz Yavuzyılmaz istifasını duyurdu! Deniz Yavuzyılmaz kimdir?",
+     "quote": "Yeni Parti'de gece yarısı depremi! Deniz Yavuzyılmaz istifaya böyle sürüklendi",
      "kind": "behavioral"
     }
    ],
@@ -116,8 +111,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -125,15 +119,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir kurum gerekçesiyle, bir başkası parti liderine yakınlığıyla, bir diğeri kişinin kimliğiyle başlığa taşıyor.",
-   "alternative_explanation": "Farklı boyutlar kurumların okur kitlesinin ilgisine veya haberin ilk anda bilinen ayrıntılarına göre seçilmiş olabilir; tüm boyutlar gerçek bilgilere dayanıyor.",
+   "mechanism": "sabah 'ayrıldı', aksam 'istifaya sürüklendi' diyor; ikisi de aynı istifayı aktarıyor. sabah kendi sözleriyle Özgür Özel'e yakınlığı öne koyuyor, aksam istifanın nasıl geliştiğini öne çıkarıyor.",
+   "alternative_explanation": "Özel'e yakınlık, kişiyi tanıtan bir ayrıntı olarak da okunabilir; aile saldırısı gerekçesi ise istifa edenin sözü olduğundan sayılmadı.",
    "missing_context": [
-    "Başlıkların güncellenip güncellenmediği bilinmiyor."
+    "İstifanın perde arkasına dair aksam'ın kaynakları metinde yok."
    ]
   },
   {

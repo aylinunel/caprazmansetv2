@@ -3,48 +3,39 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "HABAŞ demir-çelik fabrikasında patlama: 17 işçi hayatını kaybetti",
+     "quote": "HABAŞ demir çelik fabrikasında patlama: Altı gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İzmir'de demir çelik fabrikasında patlama! 4 Cumhuriyet savcısı görevlendirildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İzmir'de demir çelik fabrikasında yangın",
+     "quote": "Aliağa'da HABAŞ demir çelik fabrikasında patlama: 17 kişi öldü",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı patlamayı bir kurum ölen işçi sayısı ve şirket adıyla, bir başkası görevlendirilen savcılarla, bir diğeri yangınla başlığa taşıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde yayımlanmış; erken haberler can kaybı bilgisi kesinleşmeden yazılmış olabilir.",
+   "mechanism": "İki başlığın ana fiili 'patlama'; diken gözaltıları, bbcturkce can kaybını öne alıyor. Ancak gözaltılar patlamadan sonraki ayrı bir adım olduğundan aynı aşamada olunup olunmadığı belirsiz.",
+   "alternative_explanation": "Farklı vurgu, haberlerin farklı saatlerde ve olayın farklı aşamalarında yazılmasından kaynaklanabilir.",
    "missing_context": [
-    "Başlıkların yayın saatindeki resmi can kaybı bilgisi"
+    "Gözaltıların hangi saatte duyurulduğu",
+    "Aynı saatte yayımlanan başlıkların karşılaştırması"
    ]
   },
   {

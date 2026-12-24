@@ -130,17 +130,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fransa’da hükümet gösterilere karşı sokağa çıkma yasaklarına başladı",
+     "quote": "Fransa'da protestolar durdurulamıyor! Hükümetten sokağa çıkma yasağı talimatı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Protestolar kontrolden çıktı! Fransa'da sokağa çıkma yasağı ilan edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fransa'da bazı kentlerde sokağa çıkma yasağı ilan edildi",
+     "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
      "kind": "behavioral"
     }
    ],
@@ -150,8 +145,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -163,10 +157,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı sokağa çıkma yasağı bir kurumda hükümetin göstericilere karşı tutumu, diğerinde protestoların kontrolden çıkması üzerinden veriliyor.",
-   "alternative_explanation": "Kurumlar farklı yayın saatlerinde, olayın farklı aşamalarını haberleştirmiş olabilir; vurgu farkı bilgi akışından da doğabilir.",
+   "mechanism": "turkiyegz 'talimat' ve sozcu 'talimat' aynı hükümet kararını veriyor; turkiyegz durdurulamayan protestoları (neden), sozcu OHAL ihtimalini (sonuç) öne çıkarıyor.",
+   "alternative_explanation": "OHAL ve protesto vurgusu farklı ajans metinlerinden ya da güncelleme saatinden kaynaklanabilir.",
    "missing_context": [
-    "Haberlerin yayın sırasındaki olay gelişimi"
+    "Haber metinlerinin tamamı",
+    "OHAL bilgisinin kaynağı"
    ]
   },
   {

@@ -3,47 +3,36 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "quote": "[posta · 07:00] ​Hem Batman hem James Bond olacak! Robert Pattinson kararı sinemaseverleri ikiye böldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Denis Villeneuve imzalı \"Bond 26\"nın başrolü Robert Pattinson'un oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "quote": "[t24 · 18:19] James Bond rolünün yeni sahibi Robert Pattinson oldu",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı oyuncu seçimi bir başlıkta rakip adayın ünlü eşi, bir başkasında yönetmen, bir diğerinde izleyici tepkisi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların okur kitlesine ve haberin yazıldığı zamandaki bilgi düzeyine göre değişebilir.",
-   "missing_context": []
+   "mechanism": "posta 'olacak! ... kararı sinemaseverleri ikiye böldü' ile tepkiyi, t24 'yeni sahibi Robert Pattinson oldu' ile seçimi veriyor.",
+   "alternative_explanation": "Posta çok sonra yayımlanmış; tepki haberi sonraki bir gelişme olabilir. Diğer başlıklar aynı iddiayı ayrıntıyla veriyor.",
+   "missing_context": [
+    "Posta haberinin aynı duyuru mu yoksa sonraki tepki haberi mi olduğu"
+   ]
   },
   {
    "card_id": "word-choice",

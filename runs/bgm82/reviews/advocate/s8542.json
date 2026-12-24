@@ -137,16 +137,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
+     "quote": "Fon soruşturması. Eski Takasbank Genel Müdürü Yunus Arıncı dahil üç kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
+     "quote": "Fon soruşturması: Eski Takasbank Genel Müdürü dahil 3 kişi tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -161,17 +161,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir başlık kurumsal bir yönetim değişikliği olarak, diğeri gözaltı durumu ve soruşturma adıyla birlikte öne çıkarıyor.",
-   "alternative_explanation": "Ekonomi odaklı ve genel gündem odaklı kurumların okur kitlesi farklı olabilir.",
+   "mechanism": "NTV ve Yeni Yaşam 'tutuklandı' ile aynı kararı verir; fark ad ayrıntısında. İstifa ve talep başlıkları farklı aşamalardır.",
+   "alternative_explanation": "Ad eklemek kimlik ayrıntısıdır.",
    "missing_context": [
-    "Şirketin kamuyu aydınlatma açıklaması"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

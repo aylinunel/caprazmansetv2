@@ -92,12 +92,7 @@
     },
     {
      "source": "text",
-     "quote": "Mekke Paktı'nda sahada ilk somut adım: Pakistan Suudi Arabistan’a asker konuşlandırdı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[hurriyet · 11:40] Pakistan Suudi Arabistan'a asker konuşlandırdı",
+     "quote": "Pakistan Suudi Arabistan'a asker gönderdi: Mekke İttifakı sahaya iniyor",
      "kind": "behavioral"
     }
    ],
@@ -107,8 +102,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -116,14 +110,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı sevkiyatı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: Türkiye'nin olası katılımı, ittifakın ilk somut adımı, yalın konuşlandırma.",
-   "alternative_explanation": "Farklar kurumların okur kitlesine göre ilgi açısı seçmesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "karar ve sol ikisi de 'asker gönderdi' der; karar başa Türkiye için olası sonucu, sol Mekke İttifakı bağlamını koyar.",
+   "alternative_explanation": "İttifak üyeliği tartışmaları gündemdeydi; her iki bağlam olgusal olabilir.",
+   "missing_context": [
+    "Türkiye'nin ittifaktaki konumu",
+    "Konuşlanmanın ölçeği"
+   ]
   },
   {
    "card_id": "labeling",

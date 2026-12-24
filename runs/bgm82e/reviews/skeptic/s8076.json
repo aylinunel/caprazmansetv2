@@ -1,0 +1,53 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Rafael Leao şoku! Yıldız futbolcunun sakatlığında son durum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Rafael Leao fırtınası! Amedspor maçında rekor kırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rafael Leao'dan sakatlık açıklaması",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Kulüp açıklaması sonrası başlıklar aynı noktayı, sakatlık durumunu veriyor; diğerleri maç içi ya da oyuncu açıklaması gibi önceki aşamalar.",
+   "alternative_explanation": "Farklılık gelişen hikâyenin farklı anlarından ve ton eklerinden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

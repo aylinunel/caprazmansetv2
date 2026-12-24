@@ -105,22 +105,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 11:19] İş insanı Cafer Mahiroğlu'na yönelik soruşturmada gözaltına alınan 5 şüpheli tutuklandı",
+     "quote": "Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 23:17] Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "14 Ekim'de kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturmada",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 23:51] Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
+     "quote": "Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
      "kind": "behavioral"
     }
    ],
@@ -130,9 +120,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -140,16 +128,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamaları veren metinlerden biri tutuklama sayısını, biri tutuklananlar arasındaki eski belediye yöneticisini, biri Halk TV'ye kayyum atanmasını, biri rüşvet iddialarını öne çıkarıyor.",
-   "alternative_explanation": "Vurgu farkları kuruluşların erişebildiği ayrıntılara bağlı olabilir.",
+   "mechanism": "takvim '5 tutuklama', yenisafak 'beş tutuklama': aynı karar. takvim belediye ihaleleri ve rüşvet pazarlığını, yenisafak tutuklananlar arasındaki eski İzmir Büyükşehir yöneticisini öne çıkarıyor.",
+   "alternative_explanation": "Eklemeler suçlama ve kimlik ayrıntısı olarak da okunabilir.",
    "missing_context": [
-    "Tutuklananların tam listesi"
+    "Resmi suçlamalar"
    ]
   },
   {

@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 09:22] Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 11:33] İstanbul'da eğitim uçağı pistten çıktı! Çok sayıda ekip sevk edildi",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı: Pilot hastaneye kaldırıldı",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı olayda Sondakika pilotun durumunu, Mynet müdahale eden ekipleri öne çıkarıyor.",
-   "alternative_explanation": "Her iki ayrıntı da olgusal; seçim eldeki bilgiye bağlı olabilir.",
+   "mechanism": "İki başlığın ana fiili 'pistten çıktı'. haber7 aynı ana iddiayı taşıyıp yalnızca pilotun durumuna ilişkin ayrıntı ekliyor.",
+   "alternative_explanation": "Farklar olay ayrıntısından ibaret.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Pilotun durumu hakkında doğrulanmış bilgi"
    ]
   },
   {

@@ -3,26 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "quote": "[birgun · 10:49] Danıştay onadı: Ekrem İmamoğlu'nun diplomasının iptali kesinleşti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberler · 11:00] Danıştay, İmamoğlu’nun diplomasının iptali kararını onadı! İşte gerekçesi",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
      "kind": "behavioral"
     }
    ],
@@ -32,26 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı onama kararını veren kurumlar başlıkta farklı boyutları öne çıkarıyor: dosyanın Anayasa Mahkemesine taşınacağı, kararın UYAP'a yüklendiği, sürecin bittiği ya da kararın gerekçesi.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı tamamlayıcı bilgilere ulaşmış olabilir.",
+   "mechanism": "birgun 'onadı: ... iptali kesinleşti', hurriyet 'iptalini onadı' der; ikisi de aynı onama kararını ana iddia yapar.",
+   "alternative_explanation": "Onama ile kesinleşme aynı olgunun iki adıdır.",
    "missing_context": [
-    "Kurumların habere eriştiği bilgi kaynakları bilinmiyor."
+    "Kararın gerekçesi"
    ]
   },
   {

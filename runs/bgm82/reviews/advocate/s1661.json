@@ -137,17 +137,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Fransa’da protestolar büyüyor! Sokağa çıkma yasağı talimatı verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fransa'da sokağa çıkma yasakları sonrasında durum ne?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Protestolar kontrolden çıktı!",
      "kind": "behavioral"
     }
    ],
@@ -157,8 +152,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -166,15 +160,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı yasak kararını Sözcü olası OHAL tırmanışıyla, BBC yasakların sakinleştirici etkisiyle, Star ise kontrol kaybıyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar olayın farklı saatlerdeki farklı gelişmelerini başlığa taşımış olabilir.",
+   "mechanism": "Milli Gazete 'talimatı verildi', Sözcü 'talimatı' ile aynı hükümet talimatını verir. Milli Gazete büyüyen protestoları (nedeni), Sözcü OHAL olasılığını (sonrası) öne çıkarır; her biri diğerinin yer vermediği noktayla açılır.",
+   "alternative_explanation": "Kurumlar farklı ajans geçişlerini ve farklı saatlerdeki bilgiyi kullanmış olabilir.",
    "missing_context": [
-    "Başlıkların yayımlandığı saatteki mevcut bilgi"
+    "Talimatın resmi metni ve OHAL tartışmasının kaynağı yok."
    ]
   },
   {

@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'kayyım yönetimleri bitiyor: ... iade edildi' ile sonucu, takvim 'DEM'li iki başkan göreve iade' ile parti bağını öne çıkarıyor.",
+   "alternative_explanation": "Göreve iade zaten kayyım döneminin sonu demek; sol'un ifadesi aynı olgunun sonucunu açıklayan bir ek olabilir.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının tam metni",
+    "10haber 'nihayet' ifadesinin bağlamı"
+   ]
+  }
+ ]
+}

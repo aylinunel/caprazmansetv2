@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 19:35] 26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 18:30] Çağla Tuğaltay cinayetinde son durum ne? Kaç kişi gözaltında, DNA eşleşti mi, katil bulundu mu?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[t24 · 19:18] Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 19:35] 26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -70,24 +65,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama gelişmesinde Takvim dosyanın 26 yıldır çözülememesini, Milli Gazete DNA ve katil sorusunu, T24 ise yalnızca tutuklama sayısını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular, kurumların farklı okur ilgilerine yanıt vermesinden ya da habere farklı zamanlarda ulaşmasından kaynaklanabilir.",
+   "mechanism": "İki başlık da 'tutuklandı/tutuklama' bildiriyor; takvim'in '26 yıldır aydınlatılamayan' ifadesi ana iddiaya eklenen arka plan ayrıntısı.",
+   "alternative_explanation": "DNA ve sevk başlıkları hikâyenin farklı aşamalarıdır.",
    "missing_context": [
-    "Milli Gazete haberinin hangi aşamada yazıldığı",
-    "Haberlerin tam metinleri"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

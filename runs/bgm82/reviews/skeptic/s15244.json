@@ -45,28 +45,28 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İran Devrim Muhafızları: Hürmüz Boğazı’nda 1 petrol tankeri mayına çarptı",
+     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda mayına çarpan petrol tankeri alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -75,17 +75,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayda aa İran kaynağını, sol tankerin yasaklı bölgeye girmesini, haberturk yangını başlığa taşıyor; sorumluluk ve sonuç boyutları farklı öne çıkarılıyor.",
-   "alternative_explanation": "Vurgu farkları farklı ajans metinlerinden ve olayın farklı aşamalarından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Metinde birden fazla tanker olayı var (1., 2., 3. tanker; sol 'bir petrol tankeri daha'). Saatler tarihsiz olduğu için takvim 'mayına çarptı! Gemi alev aldı' ile dirilis 'alev aldı' başlıklarının aynı olayı mı aktardığı doğrulanamıyor. takvim 'Körfez'de gerilim tırmanıyor' bağlamını öne alıyor; bunun ayrı bir boyut mu yoksa arka plan cümlesi mi olduğu da belirsiz.",
+   "alternative_explanation": "Fark, aynı türden ayrı olayların (ikinci, üçüncü tanker) farklı başlıklarla verilmesinden kaynaklanabilir; çoğu başlık İran ordusuna atfediliyor.",
+   "missing_context": [
+    "Başlıkların yayım tarihleri",
+    "Hangi başlığın hangi tanker olayına ait olduğu"
+   ]
   },
   {
    "card_id": "loaded-language",

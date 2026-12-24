@@ -151,21 +151,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Japonya'da sosyal medyada ünlenen maymun Punch öldü",
+     "quote": "[karar · 12:38] Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Peluş oyuncağı artık yalnız kaldı: Sosyal medya fenomeni yavru maymun Punch yaşamını yitirdi!",
+     "quote": "[diken · 12:43] Maymun Punch öldü",
      "kind": "behavioral"
     }
    ],
@@ -175,24 +170,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm olgusunu bir başlık sosyal medya ünü, biri ölüm nedeni, biri yalnız kalan oyuncak üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar ölüm nedeni gibi farklı anlarda ortaya çıkan bilgileri aktarıyor olabilir.",
+   "mechanism": "karar 'Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti', diken 'Maymun Punch öldü' der; fark yalnızca tanıtıcı ayrıntıdır.",
+   "alternative_explanation": "Tanıtıcı ifade okurun hayvanı hatırlamasını kolaylaştırır.",
    "missing_context": [
-    "Ölüm nedeninin açıklandığı saat"
+    "Ledelerin tamamı"
    ]
   },
   {

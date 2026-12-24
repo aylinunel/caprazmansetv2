@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milligazete · 14:23] Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 14:00] Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "milligazete 'açıkladı' fiiliyle Fenerbahçeli yıldızların kadro dışı kalmasını öne alıyor; takvim aynı 'açıkladı' fiiliyle Berke Özer'in dönüşünü öne çıkarıyor.",
+   "alternative_explanation": "Kadronun farklı unsurları okur ilgisine göre seçilmiş olabilir.",
+   "missing_context": [
+    "Tam aday listesi"
+   ]
+  }
+ ]
+}

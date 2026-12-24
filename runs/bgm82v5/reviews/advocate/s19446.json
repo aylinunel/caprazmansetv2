@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 09:19] İmamoğlu'nun akrabasına gözaltı! İmamoğlu İnşaat'ın 4 projesine soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 07:07] İmamoğlu İnşaat soruşturması: Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 11:35] İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star 'gözaltı' haberini 'İmamoğlu'nun akrabasına gözaltı!' ile Ekrem İmamoğlu'yla bağı öne koyarak açıyor; Sol 'gözaltına alındı' fiiliyle İmamoğlu İnşaat soruşturmasını öne koyuyor; Sabah 'İtirafçı olup tek tek anlattı!' diyerek soruşturmadaki itirafı öne çıkarıyor.",
+   "alternative_explanation": "Akrabalık bağı kişiyi tanıtmak için eklenmiş olabilir; itirafçı bilgisi savcılık açıklamasından gelebilir.",
+   "missing_context": [
+    "Savcılık açıklamasının tam metni",
+    "İtirafçının kim olduğu"
+   ]
+  }
+ ]
+}

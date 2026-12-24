@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazeteciler Mustafa Balcı ve Şaban Sevinç tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'çarptırıldı', 'tahliye edildi', 'beraat etti' der; birgun 'tahliye edildi' der. Aynı karar; sondakika başa hapis cezasını, birgun tahliyeyi koyar.",
+   "alternative_explanation": "Mahkumiyet ve tahliye aynı kararın parçalarıdır; seçim zamanlamaya bağlı olabilir.",
+   "missing_context": [
+    "Kararın saati ve sabah verilen ara kararlar"
+   ]
+  }
+ ]
+}

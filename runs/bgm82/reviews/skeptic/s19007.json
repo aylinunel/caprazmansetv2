@@ -87,17 +87,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Yargıtay’dan ‘mutlak butlan’ kararı: Kılıçdaroğlu yönetimi devam edecek",
+     "quote": "[karar · 11:13] Yargıtay’dan CHP’nin mutlak butlan davasında karar: Kılıçdaroğlu yönetimi devam edecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "quote": "[akit · 11:12] Yargıtay CHP’nin temyiz başvurusunu incelemeden reddetti",
      "kind": "behavioral"
     }
    ],
@@ -107,8 +102,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -116,14 +110,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı karar başlıklarda farklı boyutlarla öne çıkıyor: kimin görevde kaldığı, Lütfü Savaş yönündeki bozma, CHP'nin kaybı.",
-   "alternative_explanation": "Kararın birden fazla hukuki sonucu var; kurumlar farklı sonuçları seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "karar 'karar: Kılıçdaroğlu yönetimi devam edecek' ile sonucu, akit 'temyiz başvurusunu incelemeden reddetti' ile usul reddini öne çıkarıyor.",
+   "alternative_explanation": "Usulden ret kararının doğal sonucu yönetimin devamıdır; kurumlar aynı kararın hukuki ve siyasi yönünü farklı yazmış olabilir.",
+   "missing_context": [
+    "Kararın gerekçesi",
+    "Sol'un 'incelemeye aldı' başlığı önceki aşama"
+   ]
   },
   {
    "card_id": "labeling",

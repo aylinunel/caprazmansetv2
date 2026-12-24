@@ -51,16 +51,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul'da iş yeri ve araçları kurşunlayan suç örgütüne operasyon: 22 gözaltı",
+     "quote": "[dha · 08:12] İstanbul'da iş yeri ve araçları kurşunlayan suç örgütüne operasyon: 22 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da suç örgütüne operasyon: 23 gözaltı",
+     "quote": "[diken · 08:55] İstanbul'da silahlı suç örgütüne operasyon: 22 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -75,18 +75,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "DHA örgütün eylemlerini (iş yeri ve araç kurşunlama), TRT Haber yalnızca gözaltı sayısını öne çıkarıyor. Metinde iki ayrı operasyonun karıştığı ihtimali not edilmeli.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "dha 'operasyon: 22 gözaltı', diken 'operasyon: 22 gözaltı'. dha örgütün kurşunlama eylemlerini niteleyici ayrıntı olarak ekliyor; aynı ana iddia. 23 ve 25 gözaltılı başlıklar farklı operasyon olabilir.",
+   "alternative_explanation": "Nitelemeler emniyet açıklamasındaki bilgiden alınmış olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "23, 22 ve 25 gözaltılı haberlerin aynı operasyon olup olmadığı"
    ]
   },
   {

@@ -92,16 +92,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 2 üst düzey isim daha tutuklandı!",
+     "quote": "Fon soruşturmasında 3 kişi daha tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 2 şüpheli tutuklandı",
+     "quote": "Fon soruşturması: Üç kişi daha tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -116,17 +116,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamaları bir başlık tutuklananların statüsüyle, diğeri yalnızca sayı ve şüpheli statüsüyle öne çıkarıyor; kişi ile sayı boyutları farklı biçimde ön plana alınıyor.",
-   "alternative_explanation": "Başlık uzunluğu ve kurum üslubu farkı açıklayabilir.",
+   "mechanism": "En Son Haber ve Diken 'tutuklandı' ile aynı kararı aynı iddiayla verir; diğer sayılar ayrı aşama/olaylardır.",
+   "alternative_explanation": "Aynı ajans bilgisini aktarmışlardır.",
    "missing_context": [
-    "Kurumların benzer haberlerdeki başlık kalıpları"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

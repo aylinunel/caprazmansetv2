@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son Dakika... AKP'de ikinci 'fon skandalı' depremi: AKP Genel Başkan Yardımcısı Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hayati Yazıcı, AK Parti'deki görevlerinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada bir başlık parti içindeki skandal etkisini, diğeri bireysel görev bırakmayı öne çıkarıyor.",
+   "alternative_explanation": "'İkinci istifa' vurgusu bağlam bilgisi olabilir; ana olgu aynı.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni",
+    "İlk istifanın ayrıntıları"
+   ]
+  }
+ ]
+}

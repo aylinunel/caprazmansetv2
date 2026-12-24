@@ -57,7 +57,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -66,12 +66,7 @@
     },
     {
      "source": "text",
-     "quote": "Kayyım yönetimindeki Esenyurt Belediyesi'ne yolsuzluk iddiasıyla düzenlenen operasyonda 17 kişi gözaltına alındı.",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
+     "quote": "Esenyurt Belediyesi'ne rüşvet ve ihaleye fesat operasyonu: 17 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -81,24 +76,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu bir başlık başkan yardımcısının gözaltısıyla, bir kurumun girişi belediyenin kayyım yönetiminde olmasıyla, bir başka başlık yalnızca sayıyla öne çıkarıyor.",
-   "alternative_explanation": "Kayyım bilgisi belediyenin yönetim durumunu açıklayan olgusal bir bağlam olabilir.",
+   "mechanism": "Star ve Milli Gazete 'gözaltı' ile aynı operasyonu verir; fark suç tanımı ve unvan ayrıntısında. Bayraklı ve Çeşme başlıkları ayrı olaylardır.",
+   "alternative_explanation": "Suç adı ve unvan ayrıntıdır.",
    "missing_context": [
-    "Gözaltına alınanların görev dönemleri"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

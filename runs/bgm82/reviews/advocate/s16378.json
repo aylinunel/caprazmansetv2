@@ -82,21 +82,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "quote": "[turkiyegz · 09:41] Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Yılın Oxford kelimesi belli oldu. Slopaganda nedir?",
+     "quote": "[karar · 08:14] Yılın Oxford kelimesi belli oldu: Slopaganda",
      "kind": "behavioral"
     }
    ],
@@ -106,23 +101,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı seçimi Haberler kullanım artışı rakamıyla, Türkiye Gazetesi yapay zekânın 'karanlık yüzü' değerlendirmesiyle, NTV kelimenin tanımı sorusuyla öne çıkarıyor.",
-   "alternative_explanation": "Oxford açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da kelimenin açıklandığını ('açıkladı' / 'belli oldu') bildiriyor; turkiyegz 'Yapay zekâ çağının karanlık yüzü' bağlamını öne alıyor; bu açıklayıcı ek olabilir.",
+   "alternative_explanation": "Kelimenin anlamı zaten bu bağlamı içeriyor.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "selective-statistics",

@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD'nin ilk Müslüman senatörü seçildi: Demokratlar Kongrede üstünlüğü sağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail lobisine rağmen kazandı: ABD'nin ilk Müslüman senatörü oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "anka 'seçildi', aksam 'kazandı/oldu': aynı seçim sonucu. anka Demokratların kazancını (kim kazanıyor), aksam İsrail lobisine karşı zaferi öne koyuyor.",
+   "alternative_explanation": "Kongre dengesi ayrı bir sonuç bilgisi olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Seçim sonuçlarının tamamı",
+    "İsrail lobisinin rolüne dair kaynak"
+   ]
+  }
+ ]
+}

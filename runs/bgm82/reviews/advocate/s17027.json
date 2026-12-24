@@ -7,17 +7,17 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "[sozcu · 01:40] Cafer Mahiroğlu soruşturmasında Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 01:42] Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[cumhuriyet · 08:54] Halk TV soruşturmasında yeni gelişme: Yurt dışındaki ödül töreninden dönen Kürşad Oğuz gözaltına alındı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 01:48] Mahiroğlu soruşturmasında yeni gözaltı: Hakan Kürşad Oğuz havalimanında yakalandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 18:28] Havalimanında gözaltına alınmıştı! Halk TV Haber Koordinatörü Kürşad Oğuz hakkında ev hapsi talebi",
      "kind": "behavioral"
     }
    ],
@@ -41,9 +41,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı gözaltıyı Cumhuriyet ödül töreni dönüşüyle, Akit Mahiroğlu soruşturmasındaki yeni bir gözaltı olarak, Takvim ev hapsi talebiyle başlığa taşıyor; başlıklar olgunun farklı boyutlarını öne alıyor.",
-   "alternative_explanation": "Haberler farklı saatlerde ve sürecin farklı aşamalarında yazılmış; farklı vurgu güncellemeleri yansıtıyor olabilir.",
-   "missing_context": []
+   "mechanism": "Sözcü 'gözaltına alındı' haberini 'Cafer Mahiroğlu soruşturmasında' diyerek bir kişiye yönelik soruşturmaya bağlıyor; Evrensel aynı fiille 'Halk TV operasyonu: Gazeteci' diyerek bir medya kuruluşuna ve gazeteciliğe bağlıyor; Cumhuriyet 'ödül töreninden dönen' bağlamını öne koyuyor.",
+   "alternative_explanation": "Soruşturmanın resmî adı ya da kurumların alışkın olduğu adlandırma farkı olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmî adı",
+    "Haberlerin tam metni"
+   ]
   },
   {
    "card_id": "labeling",

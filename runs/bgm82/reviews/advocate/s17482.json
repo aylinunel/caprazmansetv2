@@ -50,26 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 14:31] Emre Sakçı tarih yazdı! Dünya şampiyonasında altın madalya Türkiye'nin",
+     "quote": "[tgrt · 14:45] Türk yüzme tarihinde bir ilk: Milli yüzücü Emre Sakçı Dünya Şampiyonu oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[hurriyet · 06:13] Ve Emre Sakçı Dünya Şampiyonu... İstiklal Marşımızı okumak müthiş bir duyguydu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 11:09] Dünya rekorundan dünya şampiyonluğuna: Emre Sakçı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberler · 13:44] Emre Sakçı, Dünya Kısa Kulvar Şampiyonası'nda 50 metre kurbağalamada altın kazandı",
+     "quote": "[ntv · 13:57] Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
      "kind": "behavioral"
     }
    ],
@@ -79,25 +69,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı dünya şampiyonluğunda akit ulusal kazanımı ('Türkiye'nin'), hurriyet sporcunun duygusunu ve milli marşı, birgun sporcunun kariyer çizgisini (rekordan şampiyonluğa), haberler ise yarışın teknik ayrıntısını başlığa taşıyor.",
-   "alternative_explanation": "Farklı boyutlar kurumların okur kitlesine ve haber türüne (röportaj, son dakika, profil) göre seçilmiş olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'dünya şampiyonu oldu' diyor; tgrt 'Türk yüzme tarihinde bir ilk' bağlamını öne alıyor; bu ek bir arka plan cümlesi de sayılabilir.",
+   "alternative_explanation": "Tarihsel ilk vurgusu spor haberciliğinde yaygın bir kalıptır.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

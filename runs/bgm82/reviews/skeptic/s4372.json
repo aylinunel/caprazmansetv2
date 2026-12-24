@@ -95,17 +95,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
+     "quote": "[tgrt · 21:36] Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SPK'dan Tera ve Pusula kararı! Geçici olarak durduruldu",
+     "quote": "[aa · 10:16] SPK, Tera Portföy ve Pusula Portföy'ün sermaye piyasası faaliyetlerini geçici olarak durdurdu",
      "kind": "behavioral"
     }
    ],
@@ -115,24 +110,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı SPK kararında bazı başlıklar fonların tasfiyesini, bazıları soruşturma bağlantısını, bazıları kararın kendisini öne alıyor.",
-   "alternative_explanation": "Farklılıklar aynı kararın ek ayrıntılarından ibaret; kazanan/kaybeden ya da maliyet/fayda gibi karşıt boyutların öne çıkarıldığı açık değil.",
+   "mechanism": "tgrt 'durduruldu', aa 'durdurdu'. tgrt fon soruşturmasını, aa SPK'yı öne alıyor; ancak soruşturma ifadesi aynı iddiaya eklenen arka plan olabilir.",
+   "alternative_explanation": "Soruşturma bağlamı okuru bilgilendiren bir arka plan ekidir.",
    "missing_context": [
-    "Yatırımcılar açısından kararın sonuçlarına ilişkin kurumların ayrıntılı haber metinleri"
+    "SPK kararının soruşturmayla resmi bağlantısı"
    ]
   },
   {

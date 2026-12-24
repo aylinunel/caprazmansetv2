@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aliağa'da fabrikadaki patlama! Can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'yükseldi', star 'yükseldi': aynı sayı güncellemesi. Fark olayın 'işçi katliamı' ya da 'patlama' diye adlandırılması; bu ayrı boyut mu sözcük seçimi mi belirsiz. Başlıklar 10, 17, 18 gibi farklı aşamalar da içeriyor.",
+   "alternative_explanation": "Adlandırma farkı kurumların sabit dilinden kaynaklanabilir; sayı farkları gelişen haberden.",
+   "missing_context": [
+    "Patlamanın nedeni ve sorumluluk bilgisi"
+   ]
+  }
+ ]
+}

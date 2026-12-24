@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 14:54] Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "quote": "[t24 · 18:47] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 18:47] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı iddianameyi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: biri gizli tanık beyanını, biri ceza istemini, biri suçlamanın değişmesini.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı saatlerde ve farklı bilgi parçalarına erişmesinden kaynaklanabilir.",
+   "mechanism": "İki başlık da 'hapis istemi' bildiriyor; t24 'suçlama değişti' bulgusunu ekliyor; bu ayrı bulgu mu suçlama ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Gizli tanık vurgusu tanığa atfedildiğinden sayılmadı.",
    "missing_context": [
-    "Kurumların erişebildiği iddianame metninin kapsamı"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

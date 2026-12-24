@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "takip sistemlerini kapatıp Hürmüz Boğazı'ndan geçmeye çalışan iki petrol tankerinin",
+     "quote": "Hürmüz Boğazı'nda alarm: 2 petrol tankeri deniz mayınlarına çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dünya enerji ticaretinin en kritik geçiş noktalarından",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "ABD'nin sorumluluğuna işaret etti",
+     "quote": "İran duyurdu: Hürmüz’de iki petrol tankeri mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı mayın olayını NTV tankerlerin takip sistemini kapatması, Akit küresel enerji ticareti, Sol ise ABD'nin sorumluluğu boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı resmi açıklamaları aktarmış olabilir.",
+   "mechanism": "Akit ve Sözcü 'çarptı' fiiliyle aynı iki tanker olayını verir. Akit 'alarm' vurgusuyla, Sözcü kaynağı (İran) öne alarak açılır; 'alarm'ın ayrı bir boyut mu üslup mu olduğu net değil.",
+   "alternative_explanation": "Kaynak belirtme haber pratiği, 'alarm' ise başlık üslubu olabilir; bazı başlıklar tek tankerli ayrı bir anı veriyor.",
    "missing_context": [
-    "İran açıklamasının tam metni"
+    "Olayın bağımsız doğrulaması ve tanker sayısındaki farkın nedeni yok."
    ]
   },
   {

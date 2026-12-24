@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar! BDDK'dan yeni düzenleme: Asgari ödeme oranları değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranları yeniden belirlendi: Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK kararıyla kredi kartlarının asgari ödeme oranı değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller: ahaber 'değişti', takvim 'belirlendi/düşürüldü', sondakika 'değişti'; hepsi aynı BDDK kararını aktarıyor. ahaber başlığı kararın milyonlarca kart sahibini ilgilendirmesini öne alıyor; takvim ise oranın yüzde 40'tan 30'a indirilmesini, yani kimin lehine değiştiğini öne alıyor. Her biri diğerinin başlıkta vermediği bir noktayla açılıyor.",
+   "alternative_explanation": "Fark, haber sitelerinin tıklama odaklı başlık alışkanlığından ya da aynı kararın farklı ayrıntısını seçmekten kaynaklanabilir; 'milyonlarca' ifadesi etki kapsamına dair bir ayrıntı eki olarak da okunabilir.",
+   "missing_context": [
+    "Kaç kart sahibinin etkilendiğine dair veri",
+    "Haberlerin tam metni ve güncellenme geçmişi"
+   ]
+  }
+ ]
+}

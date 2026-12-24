@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 08:16] Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 08:22] AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 08:18] SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu! Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "TGRT 'hayatını kaybetti' fiiliyle ölümü veriyor; Takvim ve Sabah aynı fiili koruyup arka plan (15 Temmuz, tedavi) ekliyor. Ana iddia tüm başlıklarda aynı; TBMM ve taziye başlıkları farklı aşamalardır.",
+   "alternative_explanation": "Eklenenler biyografik ayrıntıdır.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

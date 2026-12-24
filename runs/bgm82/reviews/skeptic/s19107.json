@@ -75,21 +75,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Prenses Diana'nın \"İntikam Elbisesi\" New York'ta 5,8 Milyon Dolara Satıldı: Tahmin 300 Bin Dolardı",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Prenses Diana'nın intikam elbisesi 7 milyon 196 bin dolara satıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Prenses Diana'nın \"intikam elbisesi\" rekor fiyata satıldı",
+     "quote": "Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
      "kind": "behavioral"
     }
    ],
@@ -99,23 +94,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı satışı veren kurumlardan Onedio tahminle farkı, Türkiye Gazetesi komisyon dahil tutarı, NTV rekoru öne çıkarıyor.",
-   "alternative_explanation": "Farklar aynı müzayede sonucunun farklı resmi rakamlarından (çekiç fiyatı ve toplam bedel) kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "aa ve sozcu ikisi de 'satıldı' der; fark yalnızca fiyattır (alıcı primi dahil/haric). Sayı ayrıntıdır.",
+   "alternative_explanation": "Fiyat farkı primli ve primsiz rakamlardan gelir.",
+   "missing_context": [
+    "Fiyatın primi içerip içermediği"
+   ]
   },
   {
    "card_id": "word-choice",

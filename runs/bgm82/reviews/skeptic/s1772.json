@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 11:10] Zonguldak'ta maden ocağından acı haber! İsimleri belli oldu",
+     "quote": "Zonguldak'ta maden ocağında patlama: 3 can kaybı, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 10:49] Zonguldak'ta maden ocağındaki grizu patlaması: 3 kişi tutuklandı",
+     "quote": "Zonguldak'ta maden ocağında grizu patlaması! 3 işçi vefat etti",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı patlamada Takvim ölenlerin kimliğini, BirGün tutuklamaları öne çıkarıyor.",
-   "alternative_explanation": "Haberler farklı günlerde olayın farklı aşamalarını aktarıyor olabilir.",
-   "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
-   ]
+   "mechanism": "İki başlığın ana fiili 'patlama'. milligazete aynı ana iddiayı taşıyıp yalnızca patlama türü ayrıntısını ekliyor; tutuklama başlıkları ayrı bir sonraki adım.",
+   "alternative_explanation": "Farklar ayrıntı ve olayın farklı aşamalarından kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

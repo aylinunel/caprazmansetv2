@@ -106,21 +106,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "quote": "Asgari ücrette ilk toplantı tarihi belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Doğrudan 8 milyona yakın çalışanı, dolaylı olarak ise toplumun genelini ilgilendiren",
+     "quote": "Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -130,24 +125,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı toplantı tarihini veren kurumlardan TGRT mevcut ücret tutarını ve zammı, Ensonhaber yalnızca tarihi, TRT Haber etkilenen çalışan sayısını öne çıkarıyor.",
-   "alternative_explanation": "Ek bilgiler okura bağlam sağlayan standart arka plan olabilir; olgunun kendisi değişmiyor.",
+   "mechanism": "haberturk ve birgun ikisi de 'belli oldu' der; aynı iddia. İzleme Komisyonu başlıkları farklı bir olguyu bildirir.",
+   "alternative_explanation": "Metin iki ayrı komisyonun haberini karıştırıyor; vurgu farkı farklı olgulardan gelir.",
    "missing_context": [
-    "Komisyonun gündemine ilişkin resmi açıklama"
+    "Asgari ücret toplantısının kesin tarihi"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 12:38] Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nın pay devrine ilişkin süreci tamamlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 12:44] Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ensonhaber 'süreci tamamlandı', birgun 'süreci tamamlandı'. Başlıklar devir/satın alma tamamlanmasını aynı ana iddiayla veriyor; farklar şirket adlarının sayılması ve KAP gibi kaynak ayrıntıları.",
+   "alternative_explanation": "İzin alınması ile tamamlanma arasındaki farklar aşama farkı olabilir.",
+   "missing_context": [
+    "KAP bildiriminin içeriği"
+   ]
+  }
+ ]
+}

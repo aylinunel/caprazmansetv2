@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "t24 'tutuklandı', takvim 'tutuklama' bildirir; takvim yalnızca davanın yaşını arka plan olarak ekler. Ana iddia aynıdır; DNA ve sevk haberleri farklı aşamadır.",
+   "alternative_explanation": "26 yıllık geçmiş haberin bilinen arka planıdır.",
+   "missing_context": [
+    "Tutuklananların kimliği"
+   ]
+  }
+ ]
+}

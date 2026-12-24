@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. haftanın hakemleri açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süper Lig'de haftanın hakemleri açıklandı! Zorlu maça sürpriz atama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sozcu ve takvim 'hakemleri açıklandı' diyor; takvim 'Zorlu maça sürpriz atama' ekliyor.",
+   "alternative_explanation": "takvim'in eki tek bir atamaya dair ayrıntı olabilir; ayrı boyut olduğu belirsiz.",
+   "missing_context": [
+    "Hangi atamanın sürpriz sayıldığı"
+   ]
+  }
+ ]
+}

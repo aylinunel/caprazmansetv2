@@ -59,17 +59,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'da 247 kilometrelik akıllı yol projesi: Hangi güzergahları kapsayacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'dan sonra sıra Ankara'da! 5G destekli akıllı ulaşım koridoru geliyor",
+     "quote": "İstanbul'dan sonra sıra Ankara'da: 247 kilometrelik, 5G destekli akıllı ulaşım koridoru kurulacak",
      "kind": "behavioral"
     }
    ],
@@ -79,8 +74,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -88,15 +82,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı açıklamada ahaber güzergahı, akşam otonom sürüşü, haber7 İstanbul'dan sonraki sırayı öne çıkarıyor.",
-   "alternative_explanation": "Bunlar aynı açıklamanın farklı ayrıntılarıdır; karşıt boyutlar değil, okur ilgisine yönelik başlık seçimleri olabilir.",
+   "mechanism": "aksam 'akıllı rota' (yeni adım) ve turkiyegz 'kurulacak' aynı proje duyurusunu veriyor; aksam otonom sürüşe katkısını, turkiyegz İstanbul'dan sonraki sırayı (bağlam) öne alıyor.",
+   "alternative_explanation": "Farklar aynı bakanlık açıklamasının farklı cümlelerinden alınmış olabilir.",
    "missing_context": [
-    "Açıklamada hangi unsurların ön planda olduğu"
+    "Bakanlık açıklamasının tam metni",
+    "Projenin takvimi"
    ]
   },
   {

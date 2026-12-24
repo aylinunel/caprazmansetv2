@@ -112,26 +112,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[karar · 00:06] Erdoğan’dan 11 üniversiteye rektör ataması",
+     "quote": "11 üniversiteye yeni rektör atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[memurlar · 01:10] 11 üniversiteye rektör atandı: 7'sinde isim değişti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 00:20] 11 üniversiteye rektör atandı! İşte yeni rektörlerin isimleri",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dha · 00:34] 11 üniversiteye Rektör ataması Resmi Gazete'de",
+     "quote": "Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
      "kind": "behavioral"
     }
    ],
@@ -141,26 +131,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atamalar için Karar atamayı yapan kişiyi, Memurlar.net kaç rektörün değiştiğini, Sözcü isimleri, DHA ise yayım yerini öne çıkarıyor.",
-   "alternative_explanation": "Vurgu farkları farklı okur ihtiyaçlarına göre yapılan olağan seçimler olabilir.",
+   "mechanism": "sondakika 'atandı', karar 'rektör ataması': aynı atama. karar yalnızca atamayı yapan kişiyi ve Resmi Gazete'yi ekliyor.",
+   "alternative_explanation": "Eklenen ad ve yayın yeri ayrıntıdır.",
    "missing_context": [
-    "Atamaların ayrıntıları."
+    "Atanan rektörlerin listesi"
    ]
   },
   {

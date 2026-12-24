@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 23:32] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'Sağlık çalışanını darbeden AKP'li ... görevden uzaklaştırıldı' ile nedeni ve partiyi, star 'İçişleri Bakanlığı duyurdu: ... görevden uzaklaştırıldı' ile kararın kaynağını öne çıkarır.",
+   "alternative_explanation": "Gerekçe ve parti bilgisi bilinen olgulardır; yer darlığı seçimi etkilemiş olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tamamı"
+   ]
+  }
+ ]
+}

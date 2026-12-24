@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "11 üniversiteye yeni rektör atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'atandı', karar 'rektör ataması': aynı atama. karar yalnızca atamayı yapan kişiyi ve Resmi Gazete'yi ekliyor.",
+   "alternative_explanation": "Eklenen ad ve yayın yeri ayrıntıdır.",
+   "missing_context": [
+    "Atanan rektörlerin listesi"
+   ]
+  }
+ ]
+}

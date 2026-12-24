@@ -84,16 +84,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Konya'da yolcu otobüsü şarampole devrildi: 45 yaralı, 3'ünün durumu ağır",
+     "quote": "Konya’da yolcu otobüsü devrildi: 45 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Antalya-Iğdır seferini yapan yolcu otobüsü Konya'da şarampole devrildi! 45 yaralı",
+     "quote": "Konya'da yolcu otobüsü şarampole devrildi: 3'ü ağır 45 kişi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -108,14 +108,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı kazada bir başlık ağır yaralıları, diğeri seferin güzergâhını öne çıkarıyor; ancak bu farklar kartın örneklediği zıt boyutlar (maliyet/yarar, kazanan/kaybeden) kadar belirgin değil.",
-   "alternative_explanation": "Farklar yalnızca ayrıntı ekleme tercihinden kaynaklanabilir.",
+   "mechanism": "Habertürk ve Evrensel 'devrildi' fiiliyle aynı kazayı verir; Evrensel yalnızca ağır yaralı sayısını ekler.",
+   "alternative_explanation": "Ek sayı haber ayrıntısıdır.",
    "missing_context": [
-    "Başlıkların farklı bir değerlendirme boyutu kurduğunu gösteren ek ifade"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "quote": "[milligazete · 14:23] Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sergen Yalçın, ilk milli takım kadrosunu duyurdu! En çok hangi takımdan oyuncu çağırdı?",
+     "quote": "[takvim · 14:00] Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kadroda bir kurum çağrılmayanları, biri geri dönen oyuncuyu, biri ise kulüp dağılımını öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "milligazete 'açıkladı' fiiliyle Fenerbahçeli yıldızların kadro dışı kalmasını öne alıyor; takvim aynı 'açıkladı' fiiliyle Berke Özer'in dönüşünü öne çıkarıyor.",
+   "alternative_explanation": "Kadronun farklı unsurları okur ilgisine göre seçilmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Tam aday listesi"
    ]
   },
   {

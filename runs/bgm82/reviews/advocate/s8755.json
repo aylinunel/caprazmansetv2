@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
+     "quote": "[dwturkce · 10:46] ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cumhuriyetçi Kongre üyesinin hazırladığı 8 maddelik önerge, 211'e karşı 204 oyla ilgili komisyona havale edildi.",
+     "quote": "[ahaber · 07:36] ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı oylamayı bir kurum Bakan'ın kişisel sonucu, biri engelleyen grup, biri ise prosedür ve oy sayısı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "dwturkce 'engelledi' fiiliyle girişimi Cumhuriyetçilerin engellediğini, yani parti boyutunu öne alıyor; ahaber 'kurtuldu' fiiliyle Hegseth'in kazancını öne çıkarıyor.",
+   "alternative_explanation": "Aynı oylama sonucunun doğal iki yüzü olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Oylamanın parti dağılımı"
    ]
   },
   {

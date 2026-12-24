@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Şimşek, eski BDDK Başkanı Şahap Kavcıoğlu hakkında soruşturma izni verdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'izni verdi', karar 'soruşturma izni' (uzandı) diyor; aynı izin kararı. aa başlığı izni veren bakanı öne koyuyor, karar kendi sözleriyle soruşturmanın bürokrasinin tepesine uzanmasını, yani skandalın kapsamını öne çıkarıyor.",
+   "alternative_explanation": "Karar'ın ifadesi haberin önemini anlatan bir arka plan cümlesi olarak da okunabilir; bakan adı da yalnızca kimin karar verdiğini belirten bir ayrıntı olabilir.",
+   "missing_context": [
+    "Habere ait tam metinler ve sayfa yerleşimi yok."
+   ]
+  }
+ ]
+}

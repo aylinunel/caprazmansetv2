@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe tribün lideri Cem Gölbaşı'na saldırı hazırlığı: Daltonlar üyesi 5 kişi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast hazırlığı: 5 kişi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Gölbaşı'na saldırı hazırlığı iddiası: 4 şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların hepsi saldırı hazırlığı gözaltılarını öne çıkarıyor; 'suikast' kelime seçimi, sayı farkı ayrıntı.",
+   "alternative_explanation": "Farklılık sözcük tonu ve gelişen sayı bilgisinden kaynaklanıyor; farklı bir boyut başlığa taşınmamış.",
+   "missing_context": [
+    "Emniyet açıklamasındaki gözaltı sayısı"
+   ]
+  }
+ ]
+}

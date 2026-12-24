@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Geçen sene kayyım atanmıştı… Merkez Bankası o kuruluşun faaliyet iznini iptal etti",
+     "quote": "[sozcu · 08:16] Geçen sene kayyım atanmıştı… Merkez Bankası o kuruluşun faaliyet iznini iptal etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ozan Elektronik Para'nın sahibi Ozan Özerk kimdir? Faaliyet izni Merkez Bankası tarafından resmen iptal edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "TCMB, iki ödeme kuruluşunun faaliyet iznini iptal etti",
+     "quote": "[ntv · 08:07] Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Sözcü önceki kayyım atamasını, Karar şirket sahibini (kişi), AA yalnızca idari kararı öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "sozcu 'iptal etti', ntv 'iptal etti'. sozcu kayyım geçmişini öne alıyor, ntv iki kuruluşu; kayyım ifadesi ana iddiaya eklenen arka plan cümlesi olabilir.",
+   "alternative_explanation": "Kayyım bilgisi okuru bilgilendirmek için eklenmiş bir arka plan olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Kayyım atamasının iptal kararıyla ilişkisi"
    ]
   },
   {

@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 19:50] Bartın'da maden ocağında patlama! Göçük altında kalan 14 işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aydinlik · 19:51] Bartın’da maden ocağında patlama! 14 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "akit 'patlama! ... 14 işçi kurtarıldı', aydinlik 'patlama! 14 işçi yaralandı' der; aynı 14 işçi için biri kurtarmayı, diğeri yaralanmayı öne çıkarır.",
+   "alternative_explanation": "Erken saatlerde farklı resmi kaynaklardan farklı bilgi gelmiş olabilir.",
+   "missing_context": [
+    "Resmi kurtarma ve yaralı sayıları",
+    "Başlıkların hangi kaynağa dayandığı"
+   ]
+  }
+ ]
+}

@@ -90,17 +90,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "quote": "[karar · 12:05] Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mekke ittifakının ilk askeri sınavı: Pakistan Suudi Arabistan'a asker gönderiyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sevkiyat başladı! Pakistan, Suudi Arabistan'a asker gönderdi",
+     "quote": "[sol · 09:21] Pakistan Suudi Arabistan'a asker gönderdi: Mekke İttifakı sahaya iniyor",
      "kind": "behavioral"
     }
    ],
@@ -110,8 +105,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -119,15 +113,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı sevkiyatı Karar Türkiye'nin olası payı, Sözcü ittifakın sınanması, Star ise sevkiyatın başlaması boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutlar, kurumların farklı kaynaklara dayanmasından kaynaklanabilir.",
+   "mechanism": "İki başlık da 'asker gönderdi' diyor; karar 'Türkiye de gönderecek mi?' sorusuyla Türkiye'ye etkiyi, sol 'Mekke İttifakı sahaya iniyor' ile ittifak bağlamını öne alıyor.",
+   "alternative_explanation": "Yerli okur ilgisi Türkiye boyutunun öne çıkmasını açıklayabilir.",
    "missing_context": [
-    "Kurumların kullandığı kaynak metinler"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

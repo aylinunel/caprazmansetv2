@@ -90,13 +90,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Bodrum'da 4.2 büyüklüğünde deprem!",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Ege Denizi'nde 4,2 büyüklüğünde deprem",
@@ -104,7 +99,7 @@
     },
     {
      "source": "text",
-     "quote": "Muğla Bodrum açıklarında 4,2 büyüklüğünde deprem! AFAD sarsıntının detaylarını paylaştı",
+     "quote": "Bodrum açıklarında 4,2 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -114,21 +109,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Kurumlar aynı Ege depremini ya merkez üssü (Ege Denizi) ya da en yakın kent (Bodrum) üzerinden veriyor; bu, maliyet/fayda ya da kazanan/kaybeden gibi farklı boyutların öne çıkarılmasından çok yer tanımlama farkı.",
-   "alternative_explanation": "Bodrum'un anılması okurun depremin yerini tanıması için kullanılan bir referans noktası olabilir.",
-   "missing_context": [
-    "Depremin Bodrum'da hissedilip hissedilmediği"
-   ]
+   "mechanism": "Metin üç ayrı depremi (Ege 4,2, Erzurum, Muğla 4,6) içeriyor. Aynı Ege depreminin başlıklarında ana fiil 'deprem'; farklar yalnızca yer adı.",
+   "alternative_explanation": "Yer adı farkı (Ege, Bodrum, Muğla) aynı olayın konum ayrıntısı.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

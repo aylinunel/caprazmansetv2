@@ -49,21 +49,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 13:23] Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti",
+     "quote": "Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 13:38] Özgür Özel'den Bahçeli'ye taziye ziyareti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aksam · 14:00] AK Parti'den MHP Genel Başkanı Bahçeli'ye taziye ziyareti",
+     "quote": "Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti",
      "kind": "behavioral"
     }
    ],
@@ -73,25 +68,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı günkü taziye ziyaretlerinden başlıklar farklı ziyaretçileri (Kılıçdaroğlu, Özel, AK Parti) öne çıkarıyor; 'kim' boyutu kurumdan kuruma değişiyor.",
-   "alternative_explanation": "Ziyaretler farklı saatlerde gerçekleşti; kurumlar ilk ulaştıkları ziyareti vermiş olabilir.",
+   "mechanism": "star 'Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti', yenisafak 'Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti' diyor; aynı ana iddia. Özel ve AK Parti ziyaretleri ayrı olaylar.",
+   "alternative_explanation": "Farklı ziyaretçiler farklı olaylar.",
    "missing_context": [
-    "Ziyaretlerin saatleri",
-    "Kurumların sonradan güncellediği başlıklar"
+    "Ziyaretlerin saatleri"
    ]
   },
   {

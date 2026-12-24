@@ -126,16 +126,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Son 4 resmi maçını kazanan sarı-kırmızılılar",
+     "quote": "Galatasaray, Stuttgart maçı hazırlıklarına başladı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray-Stuttgart maçı TRT 1'de",
+     "quote": "Galatasaray, Stuttgart maçının hazırlıklarına başladı!",
      "kind": "behavioral"
     }
    ],
@@ -150,14 +150,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı maç bir kurumda form durumu, başka kurumda yayın kanalı üzerinden veriliyor; ancak bu farklar bir olgunun kazanç/kayıp gibi karşıt boyutları değil, farklı bilgi türleri.",
-   "alternative_explanation": "Maç öncesi haberler farklı okur ihtiyaçlarına (yayın, kadro, form) yanıt veriyor.",
+   "mechanism": "İki başlık da hazırlıklara 'başladı' diyor; aynı iddia. Diğer başlıklar yayın saati veya kadro gibi farklı konulara ait.",
+   "alternative_explanation": "Maç öncesi haberler farklı günlerin rutin gelişmelerini veriyor.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Kulübün resmi açıklaması"
    ]
   },
   {

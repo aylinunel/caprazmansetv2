@@ -61,17 +61,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "quote": "[ahaber · 15:47] Milyonlarca kredi kartı sahibini ilgilendiren karar! BDDK'dan yeni düzenleme: Asgari ödeme oranları değişti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kredi kartında asgari ödeme değişti: 200 bin lira limitte yüzde 30",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kredi kartlarında asgari ödeme oranları değişti: Konut kredilerinde de düzenleme yapıldı",
+     "quote": "[yenisafak · 15:47] Kredi kartlarında asgari ödeme oranları değişti: Konut kredilerinde de düzenleme yapıldı",
      "kind": "behavioral"
     }
    ],
@@ -81,8 +76,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -90,15 +84,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kararı bir başlık etkilenen kişi sayısıyla, bir başkası somut oran rakamıyla, bir diğeri konut kredisi boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Farklı başlıklar okur kitlelerinin ilgisine göre yapılmış haber değeri seçimleri olabilir.",
+   "mechanism": "Ana fiiller: ahaber 'değişti', yenisafak 'değişti'. ahaber başlığa kararın etkilediği kişileri (milyonlarca kart sahibi) koyuyor; yenisafak ise kararın konut kredisi ayağını öne çıkarıyor.",
+   "alternative_explanation": "Fark, aynı BDDK duyurusunun farklı kısımlarını özetleme tercihinden ya da başlık uzunluğu sınırından doğmuş olabilir.",
    "missing_context": [
-    "Tam haber metinlerinin içeriği"
+    "Haberlerin tam metni",
+    "Başlıkların sonradan güncellenip güncellenmediği"
    ]
   },
   {

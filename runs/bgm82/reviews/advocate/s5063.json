@@ -50,17 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
+     "quote": "[takvim · 13:03] Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Metin Öztürk kimdir? Galatasaray'ın ikinci başkanı neden istifa etti?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Metin Öztürk'ün ardından bir istifa daha! Galatasaray'da Abdullah Kavukcu görevi bıraktı",
+     "quote": "[turkiyegz · 13:09] Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
      "kind": "behavioral"
     }
    ],
@@ -70,8 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -79,16 +73,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir kurum toplantıdaki olaylar, biri kişinin biyografisi, biri ise ardından gelen ikinci istifa üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "takvim 'istifa etti' fiiliyle toplantıdaki olayları neden olarak öne alıyor; turkiyegz 'istifa kararı' ile yönetimdeki krizi öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı olayın neden ve sonuç yüzlerini veriyor olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Toplantıda ne olduğu"
    ]
   },
   {

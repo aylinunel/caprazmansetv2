@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bir devrin sonu! Cristiano Ronaldo milli takımı bıraktığını açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili veda etme/bırakma. milligazete kararın nedenini öne alıyor; mynet ise kararın tarihsel önemini (bir devrin sonu) öne çıkarıyor.",
+   "alternative_explanation": "milligazete'nin ifadesi tıklama odaklı bir başlık kalıbı olabilir; içerik farkı sınırlı olabilir.",
+   "missing_context": [
+    "'O olay' ifadesinin neyi kastettiği"
+   ]
+  }
+ ]
+}

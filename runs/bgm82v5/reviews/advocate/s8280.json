@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci'den Sergen Yalçın'a olay gönderme: Gol sevinci gündem oldu (VİDEO)",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci’den Sergen Yalçın’a olay gönderme! A Milli Takım kadrosuna alınmamıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "yenisafak 'olay gönderme: Gol sevinci gündem oldu', sozcu 'olay gönderme! A Milli Takım kadrosuna alınmamıştı' diyor; aynı iddia. sozcu kadro dışı kalmayı, yenisafak sevincin gündem olmasını ekliyor; ikinci kısımlar arka plan ayrıntısı olabilir. Oyuncunun açıklamasını aktaran başlıklar farklı aşama.",
+   "alternative_explanation": "Ekler arka plan bilgisi; asıl iddia her iki başlıkta aynı.",
+   "missing_context": [
+    "Gol sevincinin görüntüsü",
+    "Oyuncunun açıklamasının zamanı"
+   ]
+  }
+ ]
+}

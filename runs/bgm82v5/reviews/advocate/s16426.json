@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 20:45] İki Oscar ödüllü İngiliz oyuncu Michael Caine, 93 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 20:58] Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "evrensel ve ntv 'hayatını kaybetti' fiilini kullanır; 'İki Oscar ödüllü' ya da 'Batman serisinin Alfred'i' kişiyi tanıtan unvan ayrıntısıdır, ana iddia aynıdır.",
+   "alternative_explanation": "Okura tanıdık gelecek rolü seçmek editoryal kolaylık olabilir.",
+   "missing_context": [
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

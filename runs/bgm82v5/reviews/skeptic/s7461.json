@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Paraguay'da bankacılık krizi hükümeti devirdi: Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Partisi de desteğini çekti: Paraguay Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'istifa etti'. ntv başlığı bankacılık krizini (neden/sonuç) öne çıkarıyor, yenisafak ise partinin desteğini çekmesini (siyasi taraf) öne alıyor.",
+   "alternative_explanation": "Farklı vurgu ajans metinlerinin farklı bölümlerinden ya da başlık uzunluğu tercihinden kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Başlıkların hangi ajans metnine dayandığı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "8 yıl önce şantiyede ölü bulunmuştu: Dorukhan Büyükışık davasında 12 tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dorukhan Büyükışık davasında 22 saat süren duruşma: 12 tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dorukhan Büyükışık davasında 13 sanık tahliye edildi! 22 saatlik duruşmada ara karar açıklandı: HTS kayıtları incelenecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "karar 'tahliye', ntv 'tahliye kararı', takvim 'tahliye edildi' aynı ara kararı veriyor; karar ölümün geçmişini, ntv duruşma süresini, takvim HTS incelemesini ekliyor.",
+   "alternative_explanation": "Bu eklemeler arka plan, süre ve ayrıntı olabilir; 12/13 farkı sayım farkı.",
+   "missing_context": [
+    "Kesin tahliye sayısı",
+    "Ara kararın tam metni"
+   ]
+  }
+ ]
+}

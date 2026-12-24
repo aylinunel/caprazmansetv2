@@ -141,21 +141,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
+     "quote": "[dha · 22:31] Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Özdemir Davran Türkiye'ye iade edildi! İçişleri Bakanlığı duyurdu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sırbistan, kırmızı bültenle aranan Özdemir Davran'ı Türkiye'ye iade ediyor",
+     "quote": "[tgrt · 22:29] İçişleri Bakanlığı açıkladı: Kırmızı bültenle aranan suç örgütü üyesi Özdemir Davran Türkiye'ye iade edildi",
      "kind": "behavioral"
     }
    ],
@@ -165,24 +160,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iade olgusunu bir başlık yakalama emirleri sayısı, biri açıklamayı yapan Bakanlık, biri iadeyi gerçekleştiren Sırbistan üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Başlık farkları aynı resmi açıklamanın farklı unsurlarının seçilmesinden kaynaklanıyor olabilir.",
+   "mechanism": "dha ve tgrt 'iade edildi' der; 'suç örgütü üyesi' ve 'Kırmızı bültenle aranan' kişiyi tanıtan ayrıntıdır, ana iddia aynıdır.",
+   "alternative_explanation": "Tanıtıcı ifadeler resmi açıklamadan alınmıştır.",
    "missing_context": [
-    "Bakanlık açıklamasının tam metni"
+    "İçişleri Bakanlığı açıklaması"
    ]
   },
   {

@@ -52,7 +52,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -61,22 +61,7 @@
     },
     {
      "source": "text",
-     "quote": "Güldür Güldür ve Aile Arasında'nın Yapımcısıydı: BKM'nin Kurucularından Necati Akpınar Hayatını Kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 07:03] Artıları eksileriyle Necati Akpınar",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Necati Akpınar Metin Akpınar'ın oğlu mu, kardeşi mi?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 15:50] Necati Akpınar evli miydi, eşi kim?",
+     "quote": "[turkiyegz · 06:12] Ünlü birçok film ve dizinin yapımcısıydı! Necati Akpınar hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -86,28 +71,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3,
-      4
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3,
-      4
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kurucu ortaklık, yapımcılığını yaptığı yapımlar, artıları ve eksileri, akrabalık ilişkileri ya da evlilik hayatı.",
-   "alternative_explanation": "Kurumların farklı okur ilgilerine yönelik farklı haber türleri üretmesi olağandır.",
+   "mechanism": "sozcu ve turkiyegz 'hayatını kaybetti' der; 'kurucu ortağı' ve 'yapımcısıydı' kişiyi tanıtan unvan ayrıntısıdır.",
+   "alternative_explanation": "Kişiyi tanıtmak için farklı unvanlar seçilmiştir.",
    "missing_context": [
-    "Kurumların haber türü (portre, köşe yazısı, arama odaklı içerik) metinde belirtilmiyor."
+    "Ledelerin tamamı"
    ]
   },
   {

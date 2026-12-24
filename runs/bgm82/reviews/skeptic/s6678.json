@@ -123,21 +123,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de flaş gelişme: Emre Belözoğlu ile anlaşma sağlandı! Conceiçao olmadı",
+     "quote": "[aksam · 20:02] Fenerbahçe'de Emre Belözoğlu dönemi! Yuvaya dönüyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kasımpaşa'da Emre Belözoğlu dönemi resmen sona erdi!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi başladı! Aziz Yıldırım görüştü, anlaşma sağlandı",
+     "quote": "[ahaber · 16:04] Fenerbahçe'de Emre Belözoğlu dönemi başladı! Aziz Yıldırım görüştü, anlaşma sağlandı",
      "kind": "behavioral"
     }
    ],
@@ -147,23 +142,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı transfer bir başlıkta sonuçsuz kalan alternatif aday, başka birinde ayrılınan kulüp, bir diğerinde kulüp başkanının rolü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Her boyut olgusaldır; kurumların farklı okur kitlelerine göre giriş noktası seçmesi olağandır.",
-   "missing_context": []
+   "mechanism": "aksam 'dönemi! yuvaya dönüyor', ahaber 'dönemi başladı! anlaşma sağlandı'. aksam dönüş anlatısını, ahaber Aziz Yıldırım görüşmesini öne alıyor; ancak bunlar ek ayrıntı olabilir, diğer başlıklar farklı aşamalarda.",
+   "alternative_explanation": "Haber hızla gelişirken başlıklar farklı anları yansıtıyor.",
+   "missing_context": [
+    "Anlaşmanın resmen ne zaman duyurulduğu"
+   ]
   },
   {
    "card_id": "false-dilemma",

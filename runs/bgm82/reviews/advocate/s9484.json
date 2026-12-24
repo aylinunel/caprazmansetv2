@@ -92,21 +92,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "New York'ta çöken binanın enkazı altında kalan 8 kişi hayatını kaybetti",
+     "quote": "New York'ta bina çöktü: 2 kişi hayatını kaybetti, 17 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "New York'ta bina çöktü: Enkazda arama çalışmaları sürüyor!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "New York'ta bina çöktü: Çok sayıda ölü var",
+     "quote": "New York Brooklyn'de bina çöktü: 8 ölü, 17 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -116,24 +111,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı çökme kimi başlıkta kesin ölü sayısıyla, kimisinde süren arama-kurtarma süreciyle, kimisinde sayısız 'çok sayıda ölü' vurgusuyla öne çıkarılıyor.",
-   "alternative_explanation": "Farklılık, bilginin geldiği saat ve kaynaktaki farklılıktan doğmuş olabilir.",
+   "mechanism": "birgun 'bina çöktü: 2 kişi hayatını kaybetti', memurlar 'bina çöktü: 8 ölü' diyor; ikisi de çöküşü ve can kaybını öne alıyor, fark yalnızca sayı.",
+   "alternative_explanation": "Ölü sayısındaki fark gelişen olayın farklı anlarında yayımlanmaktan kaynaklanıyor.",
    "missing_context": [
-    "Başlıkların güncellenme saatleri"
+    "Resmi ölü ve yaralı sayılarının saatlere göre değişimi"
    ]
   },
   {

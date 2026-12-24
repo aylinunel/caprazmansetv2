@@ -92,17 +92,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 72 telefon görüşmesi, çelişkili ifadeler ve yeni bulgular",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 5 sanığa dava... 11 yıl sonra yeniden",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aa · 07:59] Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu! Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
      "kind": "behavioral"
     }
    ],
@@ -112,8 +107,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -121,15 +115,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iddianame kabulü için t24 delil ayrıntılarını, takvim geçen süreyi, aa ise prosedürel adımı öne çıkarıyor; delil içeriği ile zaman boyutu ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların iddianameden aldığı ayrıntılara bağlı olabilir.",
+   "mechanism": "aa 'iddianamesi kabul edildi' ile usul adımını veriyor; aksam aynı 'kabul edildi' fiilinden önce '72 telefon görüşmesi ve planlı eylem ifşa oldu' bulgusunu başa koyuyor.",
+   "alternative_explanation": "aksam iddianamenin içeriğini öne çıkararak okura daha somut bilgi vermeyi seçmiş olabilir.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamenin bulgular bölümü",
+    "Sanık sayısındaki farkın nedeni"
    ]
   },
   {

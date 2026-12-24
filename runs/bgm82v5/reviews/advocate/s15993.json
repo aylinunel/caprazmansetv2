@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "diken 'belli oldu: YENİ Parti ve İYİ Parti üye vermedi' ile katılmayan partileri, star 'AK Parti'nin ... belli oldu! 9 milletvekili' ile AK Parti listesini öne çıkarır; ancak diken tüm komisyonu, star yalnızca AK Parti listesini anlatıyor olabilir.",
+   "alternative_explanation": "Başlıklar farklı olguları (tüm komisyon ve tek parti listesi) aktarıyor olabilir.",
+   "missing_context": [
+    "TBMM'nin resmi üye listesi",
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

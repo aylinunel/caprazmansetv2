@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu! Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 5 sanığa dava... 11 yıl sonra yeniden",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "aa 'iddianamesi kabul edildi', aksam '72 telefon görüşmesi ve planlı eylem ifşa oldu! ... iddianamesi kabul edildi', takvim 'iddianame kabul edildi: ... 11 yıl sonra yeniden' diyor; aynı karar. aa usul adımını, aksam iddianamenin bulgularını, takvim aradan geçen süreyi öne alıyor.",
+   "alternative_explanation": "Bulgular ve süre vurgusu iddianame içeriğinden aktarılan ayrıntı olarak da okunabilir.",
+   "missing_context": [
+    "İddianamenin içeriği",
+    "Sanık sayısındaki farkın nedeni"
+   ]
+  }
+ ]
+}

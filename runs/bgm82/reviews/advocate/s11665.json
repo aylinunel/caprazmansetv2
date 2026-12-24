@@ -38,21 +38,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "quote": "[cumhuriyet · 00:07] Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında 9 şirkete kayyum: Adil Katılım Bankası ve Altınbaş Holding de listede",
+     "quote": "[sozcu · 00:04] Fon soruşturmasında 21 şirkete kayyum atandı",
      "kind": "behavioral"
     }
    ],
@@ -62,23 +57,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kayyum sürecini bir başlık kişilerin mallarına el konulmasıyla, bir başkası şirket sayısıyla, bir diğeri listedeki tanınmış şirketlerle öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı kararları (ilk 21 şirket, sonraki 4-9 şirket) haberleştirmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: cumhuriyet 'el konuldu ... atandı', sozcu 'atandı'. cumhuriyet malvarlığına el konulmasını başa alıyor; bunun aynı kararın farklı kısmı mı yoksa ayrı bir adım mı olduğu belirsiz.",
+   "alternative_explanation": "El koyma kararı ayrı bir işlem olarak duyurulmuşsa fark farklı olguyu haber vermekten kaynaklanır.",
+   "missing_context": [
+    "El koyma ve kayyum kararlarının aynı karar olup olmadığı"
+   ]
   },
   {
    "card_id": "causal-overclaim",

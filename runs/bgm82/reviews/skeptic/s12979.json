@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlığının kaldırılması için fezleke hazırlandı: Örgüt kurma, haksız mal varlığı, çocuk istismarı iddiası dahil 5 ayrı suçlama!",
+     "quote": "[takvim · 16:34] Mustafa Sarıgül'e fezleke! Dokunulmazlığının kaldırılması istendi: Cinsel saldırı, örgüt kurma, kara para suçlamaları dosyada",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "quote": "[ahaber · 16:33] Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
      "kind": "behavioral"
     }
    ],
@@ -22,21 +27,26 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı fezleke haberinin başlıkları farklı boyutları öne çıkarıyor: biri suçlamaların içeriğini, diğeri usul sürecini.",
-   "alternative_explanation": "Kurumlar savcılık açıklamasının farklı kısımlarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "takvim 'fezleke! ... istendi', ahaber 'fezleke: ... gönderildi', haberturk 'fezleke hazırlandı' diyor; suç adları ve süreç sorusu aynı iddiaya eklenen ayrıntı.",
+   "alternative_explanation": "Fezlekedeki suçlama başlıkları suç ifadesi ayrıntısıdır; tüm başlıklar aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Fezlekenin tam içeriği",
+    "Hazırlandı ve gönderildi aşamalarının aynı an olup olmadığı"
+   ]
   },
   {
    "card_id": "loaded-language",

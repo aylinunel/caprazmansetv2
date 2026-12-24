@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 21:02] Aydın merkezli 14 ilde bahis operasyonu: 34 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 21:28] 14 ilde yasa dışı bahis operasyonu: 34 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'operasyonu: 34 tutuklama', cumhuriyet 'operasyonu: 34 kişi tutuklandı'. Aynı ana iddia; diğer başlıklar farklı il ve sayılarla farklı operasyonlara ait.",
+   "alternative_explanation": "Aynı gün birden çok operasyon olduğu için başlıklar ayrı olaylar.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 15:22] Beyaz Saray yakınında silahlı saldırı: Beş kişi vuruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 17:07] Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, saldırgan kendini öldürdü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'silahlı saldırı: vuruldu', takvim 'silahlı saldırı: vuruldu'. Başlıklar aynı ana iddiayı taşıyor; farklar kayıp sayısı ve saldırganın intiharı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları gelişen olayda bilginin güncellenmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Resmi kayıp sayısının açıklandığı saat"
+   ]
+  }
+ ]
+}

@@ -51,17 +51,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon soruşturmasında Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fon soruşturması AK Parti'nin üst yönetimine uzandı: Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında Mustafa Yazıcı'ya adli kontrol kararı... 6 saat ifade verdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Yazıcı'nın ifade işlemi başladı",
      "kind": "behavioral"
     }
    ],
@@ -71,8 +66,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -80,14 +74,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ifade sürecini karar soruşturmanın iktidar partisi yönetimine uzanması, takvim ifadenin süresi ve sonucu, ahaber ise yalnızca usul adımı üzerinden veriyor.",
-   "alternative_explanation": "Haberlerin yayın saatleri farklı olduğundan bazı kurumlar sürecin farklı aşamalarını aktarmış olabilir.",
-   "missing_context": []
+   "mechanism": "haberturk ve karar ikisi de 'ifadeye çağrıldı' diyor. haberturk yalnızca kişiyi ve soruşturmayı öne koyuyor; karar kendi sözleriyle soruşturmanın AK Parti üst yönetimine uzanmasını öne çıkarıyor.",
+   "alternative_explanation": "Babanın görevi, kişinin kim olduğunu belirten bir ayrıntı olarak da görülebilir; kayyum ve adli kontrol başlıkları farklı aşamalar.",
+   "missing_context": [
+    "Mustafa Yazıcı'nın soruşturmadaki rolü metinde belirsiz."
+   ]
   },
   {
    "card_id": "word-choice",

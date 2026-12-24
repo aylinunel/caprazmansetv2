@@ -152,21 +152,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, saldırgan kendini öldürdü",
+     "quote": "Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, 1 kişi öldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beyaz Saray yakınlarında silah sesleri: Ölü ve yaralılar var, saldırgan intihar etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Beyaz Saray yakınlarında silahlı saldırı! A Haber olay yerinden canlı yayında",
+     "quote": "Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu",
      "kind": "behavioral"
     }
    ],
@@ -176,24 +171,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı saldırı bir başlıkta kurban sayısı ve saldırganın ölümü, birinde ölü-yaralı ayrımı, bir diğerinde kurumun kendi canlı yayını üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Farklı vurgular haberin gelişen aşamalarını yansıtabilir.",
+   "mechanism": "İki başlık da 'vuruldu' diyor ve aynı ana iddiayı veriyor; farklar yalnızca sayı ve ölü bilgisi gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları, gelişen bir olayda farklı saatlerdeki bilgi düzeyinden kaynaklanıyor olabilir.",
    "missing_context": [
-    "Yayın saatlerine göre resmi bilgi"
+    "Resmi yetkililerin kesin sayıları"
    ]
   },
   {

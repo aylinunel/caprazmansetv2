@@ -110,22 +110,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Mardin ve Siirt'te kayyım yönetimleri bitiyor",
+     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! Türk'ten Devlet Bahçeli'ye teşekkür",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "DEM'li iki başkan göreve iade",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
      "kind": "behavioral"
     }
    ],
@@ -135,9 +125,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -145,16 +133,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iade kararını veren başlıklar farklı boyutları öne çıkarıyor: kayyım döneminin sonu, Bahçeli'ye teşekkür, başkanların partisi ve bakanlık duyurusu.",
-   "alternative_explanation": "Teşekkür açıklaması daha sonra gelmiş olabilir; farklar gelişen haberin farklı anlarını yansıtabilir.",
+   "mechanism": "sol 'kayyım yönetimleri bitiyor: ... iade edildi' ile sonucu, takvim 'DEM'li iki başkan göreve iade' ile parti bağını öne çıkarıyor.",
+   "alternative_explanation": "Göreve iade zaten kayyım döneminin sonu demek; sol'un ifadesi aynı olgunun sonucunu açıklayan bir ek olabilir.",
    "missing_context": [
-    "Teşekkür açıklamasının saati"
+    "İçişleri Bakanlığı açıklamasının tam metni",
+    "10haber 'nihayet' ifadesinin bağlamı"
    ]
   },
   {

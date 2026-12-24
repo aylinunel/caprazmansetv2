@@ -87,13 +87,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
@@ -101,7 +96,22 @@
     },
     {
      "source": "text",
-     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "quote": "Erdoğan, Yusuf Ziya Kavakçı'yı son yolculuğuna uğurladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti! Başkan Erdoğan'dan taziye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yusuf Ziya Kavakçı hayatını kaybetti! Cenaze programı belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -117,7 +127,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -125,9 +135,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı vefatta star merhumun kendisini, aa Cumhurbaşkanının katılımını, milligazete aile bağını başlığa taşıyor.",
-   "alternative_explanation": "Haberler farklı aşamalarda (vefat, taziye, cenaze) yayımlandı; vurgu farkı kısmen zamanlamadan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "Cenaze aşamasında ana fiiller: aa 'katıldı', karar 'uğurladı', ahaber 'katıldı'; aynı ana iddiayı taşıyorlar, ahaber yalnızca 'veda' ekliyor. Vefat başlıklarındaki farklar 'İlahiyatçı', 'İlim adamı' gibi unvan ayrıntıları; takvim'in taziye, turkiyegz'in cenaze programı eklemeleri ise farklı olgular ve aşamalar.",
+   "alternative_explanation": "Farklılıklar haberin vefat, taziye ve cenaze aşamalarında yazılmasından kaynaklanıyor; aynı aşamadaki başlıklar aynı iddiayı veriyor.",
+   "missing_context": [
+    "Başlıkların hangi gün yayımlandığı",
+    "Cenaze töreni haberlerinin tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

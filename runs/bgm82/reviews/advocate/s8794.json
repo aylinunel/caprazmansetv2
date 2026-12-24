@@ -66,26 +66,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 10:00] Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha",
+     "quote": "Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha: Şüphelilerin isimleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[t24 · 09:15] Halk TV dahil şirketlerine kayyım atanan Cafer Mahiroğlu'na yönelik soruşturmada 7 gözaltı daha",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[mynet · 09:01] Cafer Mahiroğlu soruşturmasında 8 gözaltı kararı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 08:58] Cafer Mahiroğlu soruşturmasında ikinci dalga operasyon! 4 ilde 7 gözaltı",
+     "quote": "Halk TV dahil şirketlerine kayyım atanan Cafer Mahiroğlu'na yönelik soruşturmada 7 gözaltı daha",
      "kind": "behavioral"
     }
    ],
@@ -95,26 +85,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı gözaltılar için A Haber suçlama tutarını ('Milyonlarca liralık rüşvet iddiası'), T24 şirketlere atanan kayyımı, Mynet karar sayısını, Türkiye Gazetesi operasyonun yayılımını başlığa taşıyor.",
-   "alternative_explanation": "Kurumların farklı vurguları aynı resmi açıklamanın farklı paragraflarından seçilmiş olabilir.",
+   "mechanism": "ahaber 'gözaltı', t24 'gözaltı': aynı ikinci dalga. ahaber rüşvet iddiasını, t24 kayyum atanmasını öne alıyor; bunların ayrı boyut mu yoksa suçlama/kimlik ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Eklemeler suçlama ve kimlik tanıtımı niteliğinde olabilir.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni."
+    "Soruşturmanın konusu ve resmi suçlamalar"
    ]
   },
   {

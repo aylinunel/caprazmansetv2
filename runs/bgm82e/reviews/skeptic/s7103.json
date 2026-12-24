@@ -1,0 +1,53 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg maçına hazır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg'a 8 eksikle hazır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg'a yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor Freiburg maçı ne zaman, saat kaçta, hangi kanalda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar maç öncesi, yayın bilgisi ve maç sonucu gibi farklı aşamalara ait.",
+   "alternative_explanation": "Farklılık gelişen hikâyenin farklı anlarından ve eksik sayısı gibi ek ayrıntıdan kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

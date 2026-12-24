@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 18:23] Tunç Soyer hakkında 17 ay sonra tahliye kararı",
+     "quote": "[t24 · 16:25] Gaziemir kooperatif davasında ilk duruşmada tahliye kararı; tutuklu yargılandığı dava kalmayan Tunç Soyer 1 yıl 5 ay sonra serbest",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 21:18] Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "quote": "[sozcu · 20:38] Son dakika... Tunç Soyer'e tahliye kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberler · 20:47] Tunç Soyer'e 17 ay sonra tahliye! Gaziemir Kooperatifi davasında tüm tutuklu sanıklar serbest",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı kararı sol.org.tr tutukluluk süresiyle, Sabah suçlamanın türüyle ('zimmet davası'), Haberler tüm sanıkların serbest kalmasıyla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri öne almış olabilir.",
-   "missing_context": []
+   "mechanism": "T24 'tahliye kararı' haberini 'tutuklu yargılandığı dava kalmayan' bilgisiyle veriyor; Sözcü yalnızca 'tahliye kararı'nı veriyor; Bianet '518 gün sonra özgür' diyor. Eklenenlerin süre ayrıntısı mı yoksa ayrı bir boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Süre ve tutukluluk durumu ayrıntı olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Mahkeme kararının tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

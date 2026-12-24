@@ -147,21 +147,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "[karar · 03:22] Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 05:28] 160 milyar dolar serveti vardı: Borsanın babası Warren Buffett 96 yaşında öldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[onedio · 07:05] ABD'li Milyarder Yatırımcı Warren Buffett 96 Yaşında Öldü: 158 Milyar Dolarlık Serveti Ne Olacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[evrensel · 02:50] \"Omaha kahini\": Dünyanın en zengin insanlarından Warren Buffett 96 yaşında öldü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 03:34] Warren Buffett 96 yaşında yaşamını yitirdi. Dünyanın en zengin 10 insanından biriydi",
      "kind": "behavioral"
     }
    ],
@@ -177,7 +177,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -185,9 +185,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölümü Onedio servetin geleceğiyle, NTV zenginlik sıralamasıyla, Evrensel lakabıyla başlığa taşıyor; başlıklar olgunun farklı boyutlarını öne alıyor.",
-   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Karar, Akit ve Onedio aynı fiili ('hayatını kaybetti', 'öldü') veriyor; Akit servet ve niteleme, Onedio servetin ne olacağı sorusunu ekliyor. Bunlar arka plan ve açıklayıcıdır; ana iddia aynı.",
+   "alternative_explanation": "Eklenenler biyografi ve açıklayıcı bilgidir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
   },
   {
    "card_id": "thematic-framing",

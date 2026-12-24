@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe ve iş dünyasının acı günü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ölüm haberinde Sözcü girişimcilik öyküsünü, Takvim Kiğılı'nın siyasi sözünü, Mynet spor bağını öne alıyor.",
+   "alternative_explanation": "Takvim'deki ifade Kiğılı'ya ait bir alıntı; farklar biyografik ayrıntı seçimi olabilir.",
+   "missing_context": [
+    "Alıntının bağlamı ve tarihi",
+    "Ölüm haberlerinde biyografi seçiminin olağan biçimi"
+   ]
+  }
+ ]
+}

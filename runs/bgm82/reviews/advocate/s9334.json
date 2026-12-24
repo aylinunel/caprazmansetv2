@@ -99,21 +99,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'da FETÖ operasyonu: 6 gözaltı",
+     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "MİT ve Emniyet'ten FETÖ operasyonu: 6 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: Çok sayıda şüpheli gözaltında",
+     "quote": "İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -128,18 +123,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Ankara operasyonu bir kurumda yer üzerinden, diğerinde operasyonu yapan kurumlar (MİT ve Emniyet) üzerinden başlığa taşınıyor; İzmir operasyonunda da bir kurum rakam yerine 'çok sayıda' vurgusunu öne çıkarıyor.",
-   "alternative_explanation": "Başlık uzunluğu ve ajans metni seçimi farkı olabilir.",
+   "mechanism": "star 'İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı', anka 'İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı' diyor; aynı operasyon, aynı ana iddia, yalnızca il sayısı farklı. Osmaniye ve Ankara başlıkları ayrı operasyonlar.",
+   "alternative_explanation": "İl sayısındaki fark kaynak açıklamalarındaki farktan doğabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Operasyonun resmi il listesi"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şırnak'ta silah kazasında yaralanan astsubay şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar ve yenisafak ikisi de 'şehit oldu' der; fark isim, rütbe ve kaynak bilgisidir. Ana iddia aynıdır.",
+   "alternative_explanation": "Farklar ayrıntı ve kaynak belirtmedir.",
+   "missing_context": [
+    "Kazanın koşulları"
+   ]
+  }
+ ]
+}

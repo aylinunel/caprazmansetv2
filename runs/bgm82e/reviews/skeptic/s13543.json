@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 12:15] Galatasaray - Aston Villa maçına Alman hakem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 12:17] Galatasaray-Aston Villa maçına Alman hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hakem haberini veren başlıklar aynı noktayı aynı sözcüklerle veriyor; diğer başlıklar maç önü ve maç sonu gibi farklı aşamalara ait.",
+   "alternative_explanation": "Başlık farkları hikâyenin farklı aşamalarından (hakem ataması, yayın bilgisi, sonuç) kaynaklanıyor.",
+   "missing_context": [
+    "Aynı aşamada farklı boyut öne çıkaran bir başlık çifti metinde yok."
+   ]
+  }
+ ]
+}

@@ -141,21 +141,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Seraların arasında gizleniyordu",
+     "quote": "Kırmızı bültenle aranan uyuşturucu baronu Mersin'de yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mersin'de uluslararası operasyon",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Özbekistan'ın kırmızı bültenle aradığı uyuşturucu baronu, Mersin’de yakalandı",
+     "quote": "Mersin'de kırmızı bültenle aranan uyuşturucu baronu yakalandı! Seraların arasında gizleniyordu",
      "kind": "behavioral"
     }
    ],
@@ -165,24 +160,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı yakalama bir başlıkta saklanma yeri, bir başlıkta operasyonun uluslararası niteliği, bir başlıkta talep eden ülke üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Farklı ayrıntılar aynı resmi açıklamanın farklı unsurlarının seçilmesi olarak da okunabilir.",
+   "mechanism": "İki başlık da baronun Mersin'de yakalandığını veriyor; turkiyegz'in sera ayrıntısı ek bilgi.",
+   "alternative_explanation": "Başlıklar emniyet bültenine dayanıyor.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Emniyet açıklaması"
    ]
   },
   {

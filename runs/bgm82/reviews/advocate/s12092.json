@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "quote": "[mynet · 08:45] 2026 yılının kelimesi belli oldu! Yapay zeka çağında şaşırtan seçim",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "teknoloji bağımlılığına ilişkin endişelerin artması nedeniyle",
+     "quote": "[karar · 07:40] Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -32,18 +27,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı seçimi Haberler yapay zekâ çağı boyutuyla, A Haber Bill Gates'in yorumuyla, AA ise teknoloji bağımlılığı endişesiyle öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutlar sözlüğün açıklamasının farklı bölümlerinin aktarılmasından kaynaklanabilir.",
+   "mechanism": "İki başlık da kelimenin açıklandığını ('belli oldu' / 'açıkladı') bildiriyor; mynet 'yapay zeka çağı' bağlamını öne alıyor; bu açıklayıcı ek mi ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Bağlam Cambridge'in kendi duyurusundan alınmış olabilir.",
    "missing_context": [
-    "Cambridge Sözlüğü'nün açıklamasının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

@@ -94,17 +94,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 72 telefon görüşmesi, çelişkili ifadeler ve yeni bulgular",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "5 sanığa dava... 11 yıl sonra yeniden",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu! Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 5 sanığa dava... 11 yıl sonra yeniden",
      "kind": "behavioral"
     }
    ],
@@ -128,10 +128,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı iddianame kabulü kimi başlıkta bulgular, kimisinde usul, kimisinde geçen süre boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı ayrıntılara erişmiş olabilir.",
+   "mechanism": "aa 'iddianamesi kabul edildi', aksam '72 telefon görüşmesi ve planlı eylem ifşa oldu! ... iddianamesi kabul edildi', takvim 'iddianame kabul edildi: ... 11 yıl sonra yeniden' diyor; aynı karar. aa usul adımını, aksam iddianamenin bulgularını, takvim aradan geçen süreyi öne alıyor.",
+   "alternative_explanation": "Bulgular ve süre vurgusu iddianame içeriğinden aktarılan ayrıntı olarak da okunabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "İddianamenin içeriği",
+    "Sanık sayısındaki farkın nedeni"
    ]
   },
   {

@@ -75,21 +75,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Galatasaray mağlubiyeti sonrası deprem! İsmail Kartal istifa etti",
+     "quote": "[ahaber · 20:15] Fenerbahçe'de Galatasaray mağlubiyeti sonrası deprem! İsmail Kartal istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
+     "quote": "[yenisafak · 19:29] Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de 4. İsmail Kartal dönemi sona erdi",
+     "quote": "[akit · 19:38] Fenerbahçe'de 4. İsmail Kartal dönemi sona erdi: İstifası kabul edildi! Yerine gelecek isim de belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -105,18 +105,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "A Haber ayrılığı derbi mağlubiyetine bağlı bir 'deprem' olarak, Yeni Şafak halef adayı üzerinden, Sözcü ise yalnızca dönemin bitişi olarak veriyor; aynı olgunun farklı boyutları öne çıkıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "ahaber 'istifa etti', yenisafak 'yollar ayrıldı', akit 'sona erdi/kabul edildi'. ahaber derbi yenilgisini öne alıyor; yenisafak ve akit halefi öne alıyor, ancak halef haberi ayrı bir gelişme olabilir ve derbi ifadesi arka plan cümlesi niteliğinde.",
+   "alternative_explanation": "Farklılık, aynı ayrılığa eklenen arka plan ya da sonraki aşama (halef) bilgisinden kaynaklanıyor olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Halef adayının aynı açıklamada mı yoksa sonra mı duyurulduğu",
+    "Ayrılığın istifa mı görevden alma mı olduğu"
    ]
   },
   {

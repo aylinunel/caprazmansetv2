@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da katliam gibi kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'da tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'çarpıştı'. ahaber aynı ana iddiayı taşıyıp yalnızca değerlendirici bir nitelendirme ekliyor; boyut aynı (kaza ve can kaybı).",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı yapıyor; farklar ayrıntı ve üslup düzeyinde.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
+  }
+ ]
+}

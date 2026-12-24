@@ -130,22 +130,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 18:50] Polonya'da silahlı saldırı: 6 ölü, 3'ü polis 15 yaralı",
+     "quote": "Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 18:28] Polonya'da yargı krizi sonrası silahlı saldırı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Hastanede ölen saldırganın aşırı sağcı ideolojiden",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[hurriyet · 19:11] Polonya'da silahlı saldırı şoku!",
+     "quote": "Polonya'da silahlı saldırı: 6 kişi öldü, 15 kişi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -155,9 +145,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -165,16 +153,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı saldırı için TGRT yaralı polisleri, Takvim siyasi bağlamı, BBC Türkçe saldırganın ideolojisini, Hürriyet ise şoku öne çıkarıyor.",
-   "alternative_explanation": "Bazı vurgular, örneğin saldırganın ideolojisi, olayın sonraki saatlerinde ortaya çıkan bilgiye dayanıyor olabilir.",
+   "mechanism": "takvim 'silahlı saldırı', t24 'silahlı saldırı ... öldü': aynı saldırı. takvim saldırıyı yargı krizi bağlamına yerleştiriyor, t24 can kaybı ve yaralı sayısını öne alıyor.",
+   "alternative_explanation": "Yargı krizi ifadesi yalnızca zamansal arka plan olabilir.",
    "missing_context": [
-    "Bilgilerin hangi saatte doğrulandığı."
+    "Saldırı ile yargı krizi arasında bağlantı olup olmadığı",
+    "Saldırganın kimliği"
    ]
   },
   {

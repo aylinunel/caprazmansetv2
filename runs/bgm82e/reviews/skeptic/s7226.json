@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 20:57] Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 21:11] Afyonkarahisar'da silahla 8 kişiyi öldüren şahıs yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:18] Afyonkarahisar’da 5 kişiyi öldüren şahıs kırmızı bir araçla kaçmış",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Yakalanma başlıkları aynı noktayı veriyor; diğerleri farklı aşamalar.",
+   "alternative_explanation": "Farklılıklar kaçış, yakalanma, ifade ve tutuklama gibi farklı anlardan geliyor.",
+   "missing_context": [
+    "Olayın zaman çizelgesi"
+   ]
+  }
+ ]
+}

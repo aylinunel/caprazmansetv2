@@ -118,7 +118,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -127,12 +127,7 @@
     },
     {
      "source": "text",
-     "quote": "[star · 21:54] İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı — İstanbul Valisi Davut Gül, kentte yarın hayatı olumsuz etkileyecek kar yağışı beklenmediğinden eğitim ve öğretime devam edileceğini bildirdi.",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aydinlik · 21:23] İstanbul'da yarın okullar tatil olacak mı? Vali Davut Gül yanıtladı — İstanbul Valisi Davut Gül, meteorolojik verilerin incelenmesinin ardından yarın kentteki 39 ilçede okulların açık olacağını duyurdu.",
+     "quote": "[ntv · 11:12] Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
      "kind": "behavioral"
     }
    ],
@@ -142,24 +137,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı akşam aynı vali açıklaması üç kurumda farklı boyutla öne çıkarılıyor: cnnturk tehdidi ('kar alarmı'), star eğitimin süreceğini, aydinlik okulların açık kalacağı ilçe sayısını başlık/girişin merkezine koyuyor.",
-   "alternative_explanation": "Fark yayın saatindeki bilgi düzeyinden ve kurumların okur kitlesinin pratik sorusuna yanıt verme tercihinden doğmuş olabilir.",
+   "mechanism": "İki başlık da tatil sorusunu ('olacak mı?') soruyor; cnnturk 'kar alarmı'nı, ntv 'Vali Gül'den açıklama'yı öne alıyor; bunun ayrı bir boyut mu yoksa hizmet haberi ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Arama odaklı hizmet haberi kalıpları başlık farkını açıklayabilir.",
    "missing_context": [
-    "cnnturk haberinin gövdesinde valinin kararının yer alıp almadığı"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

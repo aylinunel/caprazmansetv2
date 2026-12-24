@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı sayıyı aynı noktadan veriyor; bazıları atanan isim ayrıntısı ekliyor.",
+   "alternative_explanation": "İsim eklemeleri aynı habere ayrıntı eklenmesi.",
+   "missing_context": [
+    "Kararnamenin tam listesi"
+   ]
+  }
+ ]
+}

@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu",
+     "quote": "Özgür Özel’den Emir Sarıgül hakkında suç duyurusu ve tazminat davası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Özgür Özel'den Emir Sarıgül'e suç duyurusu ve 1 milyon TL'lik dava",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Özgür Özel, Emir Sarıgül'e iftira suçundan suç duyurusu yapacak",
+     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu ve 1 milyon lira tazminat talebi",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı hukuki girişim kimi başlıkta iddianın tutarı, kimisinde tazminat miktarı, kimisinde 'iftira' suçlaması öne alınarak veriliyor.",
-   "alternative_explanation": "Kurumlar farklı ayrıntıları haber değeri yüksek bulmuş olabilir.",
+   "mechanism": "sol 'suç duyurusu ve tazminat davası', t24 '600 bin dolar iddiası: ... suç duyurusu ve ... tazminat talebi' diyor; aynı hamle. t24 davaya yol açan iddiayı öne alıyor; bunun ayrı boyut mu arka plan ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "İddianın anılması, davanın nedenini açıklayan arka plan bilgisi olabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Sarıgül'ün 600 bin dolar iddiasının bağlamı",
+    "Dilekçenin içeriği"
    ]
   },
   {

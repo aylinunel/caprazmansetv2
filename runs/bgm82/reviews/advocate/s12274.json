@@ -190,21 +190,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında hakkında soruşturma izni istenmişti: Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
      "quote": "[ensonhaber · 11:14] Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 11:31] TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 12:27] Soruşturma izni istenmişti: Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
      "kind": "behavioral"
     }
    ],
@@ -220,7 +220,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -228,10 +228,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı tedbirde bir kurum kişinin önceki üst düzey görevlerini, bir başkası bir gün önceki soruşturma izni talebini başlığa taşıyor; diğerleri yalnızca tedbiri veriyor.",
-   "alternative_explanation": "Farklı vurgular haberin bir önceki günün gelişmesiyle bağlantısını kurma gereğinden doğabilir.",
+   "mechanism": "En Son Haber 'yurt dışı çıkış yasağı getirildi' veriyor; DW Türkçe ve Takvim aynı yasağı unvan ve arka plan ('Soruşturma izni istenmişti', 'TCMB ve BDDK'nın başındaydı') ekleyerek veriyor. Ana iddia aynı.",
+   "alternative_explanation": "Eklenenler kişiyi tanıtan unvan ve arka plandır.",
    "missing_context": [
-    "Kurumların önceki gün yayımladığı haberler metinde yok."
+    "Haberlerin tam metinleri"
    ]
   },
   {

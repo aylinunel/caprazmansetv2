@@ -134,16 +134,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beyaz Saray yakınlarında silah sesleri: Ölü ve yaralılar var, saldırgan intihar etti",
+     "quote": "[sol · 15:22] Beyaz Saray yakınında silahlı saldırı: Beş kişi vuruldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beyaz Saray yakınlarında silah sesleri: 5 kişi vuruldu!",
+     "quote": "[takvim · 17:07] Beyaz Saray yakınında silahlı saldırı: 5 kişi vuruldu, saldırgan kendini öldürdü",
      "kind": "behavioral"
     }
    ],
@@ -158,18 +158,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Türkiye Gazetesi saldırganın intiharını, BirGün vurulan kişi sayısını öne çıkarıyor; kişi ve sayı boyutları ayrışıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "sol 'silahlı saldırı: vuruldu', takvim 'silahlı saldırı: vuruldu'. Başlıklar aynı ana iddiayı taşıyor; farklar kayıp sayısı ve saldırganın intiharı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları gelişen olayda bilginin güncellenmesinden kaynaklanıyor.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Resmi kayıp sayısının açıklandığı saat"
    ]
   },
   {

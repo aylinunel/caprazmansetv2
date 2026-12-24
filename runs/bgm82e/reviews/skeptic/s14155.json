@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kazayı aynı noktadan veriyor; fark sözcük seçimiyle sınırlı.",
+   "alternative_explanation": "'Şehit' ve 'hayatını kaybetti' aynı olguyu farklı sözcükle anlatıyor; boyut farkı değil.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
+  }
+ ]
+}

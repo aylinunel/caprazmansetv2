@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Polonya'da silahlı saldırı! Çok sayıda ölü ve yaralı var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim 'silahlı saldırı', sabah 'silahlı saldırı': aynı olay. takvim yalnızca 'yargı krizi sonrası' arka plan ibaresini ekliyor; bunun ayrı bir boyut mu ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Zaman bağlamını veren bir arka plan cümlesi olabilir; nedensellik iddia edilmiyor.",
+   "missing_context": [
+    "Saldırının yargı kriziyle bağına dair resmi bilgi",
+    "Sayıların gelişen haberle değişmesi"
+   ]
+  }
+ ]
+}

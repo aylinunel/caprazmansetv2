@@ -84,16 +84,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sabah · 07:00] Sarıgül soruşturmasında yeni gelişme: O okula kayyum atandı",
+     "quote": "Şişli Meslek Yüksek Okulu’na kayyım atandı! Sarıgüllere yönelik soruşturmada büyük gözaltı dalgası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 08:53] Sarıgül soruşturmasında 11 kişi daha gözaltında!",
+     "quote": "Sarıgül soruşturmasında 11 kişi daha gözaltına alındı: Şişli Meslek Yüksekokulu'na kayyum atandı",
      "kind": "behavioral"
     }
    ],
@@ -108,14 +108,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Sabah kayyum atamasını, Mynet gözaltıları başa alıyor; ancak bunlar aynı olgunun farklı boyutlarından çok aynı haberin iki ayrı olgusu olduğu için ikinci koşul belirsiz.",
-   "alternative_explanation": "Başlık sırası editoryal kısaltma olabilir; çoğu kurum iki olguyu birlikte veriyor.",
+   "mechanism": "İki başlığın ana fiilleri 'kayyım atandı' ve 'gözaltına alındı'. akit kayyım atamasını öne alıp gözaltıyı ikinci sıraya koyuyor; sozcu gözaltıları öne alıp kayyımı ikinci sıraya koyuyor.",
+   "alternative_explanation": "Aynı açıklamadaki iki gelişmenin sıralaması editoryal haber değeri tercihinden kaynaklanabilir.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Başsavcılık açıklamasının sıralaması"
    ]
   },
   {

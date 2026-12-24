@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dünya Gazetesi’nin sahibi gözaltında",
+     "quote": "[karar · 10:52] Dünya Gazetesi’nin sahibi Umut Güner fon soruşturmasında gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Umut Güner gözaltına alındı",
+     "quote": "[aksam · 15:43] Fon soruşturması derinleşiyor! Umut Güner gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı gözaltıda bir başlık kişinin medya sahipliğini, diğeri fon soruşturmasını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "karar ve aksam 'gözaltına alındı' diyor; aksam'ın 'derinleşiyor' eki ve karar'ın 'sahibi' unvanı aynı fon soruşturması iddiasına eklenen ayrıntılar.",
+   "alternative_explanation": "Tüm başlıklar aynı soruşturma bağlamını veriyor.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Gözaltı gerekçesi"
    ]
   },
   {

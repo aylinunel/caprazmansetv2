@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İspanya Ulaştırma Bakanı Óscar Puente, tren faciasından altı gün sonra istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya'da 69 kişinin öldüğü tren kazasının ardından bakan istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir kısmı istifanın gecikmesini (altı gün sonra), bir kısmı ölü sayısını öne çıkarıyor; bu bir ek ayrıntı da olabilir.",
+   "alternative_explanation": "Zaman bilgisi ve ölü sayısı başlığın ana noktasını değiştirmeyen ek ayrıntılar olabilir.",
+   "missing_context": [
+    "İstifa gerekçesi",
+    "Kesin ölü sayısı (69 ve 74 farkı)"
+   ]
+  }
+ ]
+}

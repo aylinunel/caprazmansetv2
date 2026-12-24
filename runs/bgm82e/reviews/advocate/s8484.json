@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HABAŞ demir-çelik fabrikasında patlama: 17 işçi hayatını kaybetti, 1'si ağır 12 işçi yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İzmir'de demir çelik fabrikasında patlama: 17 ölü, 12 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "HABAŞ demir çelik fabrikasında patlama: 6 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıkların çoğu can kaybını veriyor; gözaltı ve savcı görevlendirme başlıkları sonraki aşamalara ait olabilir, farkın boyut mu ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Farklı saatlerde yayımlanan başlıklar gelişen olayın farklı anlarını yansıtıyor.",
+   "missing_context": [
+    "Gözaltıların hangi saatte duyurulduğu",
+    "Haber gövdeleri"
+   ]
+  }
+ ]
+}

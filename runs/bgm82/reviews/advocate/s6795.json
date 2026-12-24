@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "KPSS Lisans branş bazı sıralamalar açıklandı! ÖSYM branş bazı sıralama sorgulama ekranı ve merkezi atama tarihleri",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "KPSS branş sıralaması 2026! KPSS branş sıralaması ile tercih yapılır mı?",
+     "quote": "2026 KPSS lisans branş bazında sıralamaları açıklandı: Sıralama nasıl öğrenilir?",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı duyuruyu bir başlık sıralamanın yerleştirmeye etkisi olmadığıyla, bir başlık sorgulama ekranı ve atama tarihleriyle, bir başka başlık tercih sorusuyla öne çıkarıyor.",
-   "alternative_explanation": "Hizmet haberlerinde farklı okur sorularına yanıt verilmesi olağandır.",
+   "mechanism": "sondakika 'erişimine açıldı', Evrensel 'açıklandı' ile aynı duyuruyu verir. sondakika yerleştirmeye etkisi olmadığını (sonuç), Evrensel sorgulama yolunu öne alır; ikincisi açıklayıcı ayrıntı olabilir.",
+   "alternative_explanation": "Etki bilgisi ÖSYM duyurusundan, sorgulama yolu hizmet haberciliğinden gelebilir; bazı başlıklar açıklanmadan önceki aşamadır.",
    "missing_context": [
-    "ÖSYM duyurusunun tam metni"
+    "ÖSYM duyurusunun metni yok."
    ]
   },
   {

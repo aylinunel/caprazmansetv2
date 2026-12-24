@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[hurriyet · 00:09] Galatasaray-Aston Villa maçı sonrası Emery'den itiraf! 'Durduramadık'",
+     "quote": "[diken · 22:39] Galatasaray Aston Villa'yı tek golle geçti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[bbcturkce · 22:59] Galatasaray, Aston Villa'yı 1-0 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı 1-0 sonucunu anka kazanan tarafın serisi üzerinden, hurriyet kaybeden teknik direktörün sözleri üzerinden, bbcturkce yalnızca skorla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar maçtan sonra farklı saatlerde ve farklı ek bilgilerle yayın yapmış olabilir; farklı boyutlar haber değeri farklılığından kaynaklanabilir.",
+   "mechanism": "diken 'geçti', bbcturkce 'yendi', anka 'mağlup ederek ... sürdürdü' aynı maç sonucunu verir; anka ayrıca seriyi öne çıkarır, bunun ayrı boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Seri bilgisi sonucun doğal bir bağlam eki olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Başlıkların yayın saatine göre güncellenip güncellenmediği"
+    "Ledelerin tamamı",
+    "Seri bilgisinin diğer kurumlarda geçip geçmediği"
    ]
   },
   {

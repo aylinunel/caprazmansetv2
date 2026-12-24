@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran ordusu: Hürmüz'de petrol tankeri mayına çarparak alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda iki tanker mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar İran'ın duyurduğu tanker olaylarını veriyor; tanker sayısındaki farklar farklı günlerdeki farklı olaylardan geliyor, 'gerilim tırmanıyor' ise ek bir niteleme.",
+   "alternative_explanation": "Gerilim ifadesi bağlam ekler ama başlığın ana noktası yine tankerin mayına çarpmasıdır; sayı farkları farklı olguları yansıtır.",
+   "missing_context": [
+    "Bağımsız doğrulama",
+    "Tankerlerin kimliği ve bayrakları"
+   ]
+  }
+ ]
+}

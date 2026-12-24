@@ -54,8 +54,17 @@ model in both roles). Each hypothesis carries three short texts composed from th
   bug. A hypothesis that either reviewer rejected is no longer published: 312 of the 387 were held back
   (`hiddenRejected` in the run summary). The 75 shown were rejected by neither reviewer.
 - **Media techniques.** These describe what the text does, and the reviewers support them far more often.
-  All 12 cards are live: `episodic-framing` since 2026-11-16, and the other 11 since lab run media-1223
-  (2026-12-23: every case completed, 83 of 91 positive cases found, no finding on a control). Five cards were retired on 2026-12-10 because no event had a finding both
+  12 cards are live: `episodic-framing` since 2026-11-16, and 11 more since lab run media-1223 (2026-12-23:
+  every case completed, 83 of 91 positive cases found, no finding on a control). `emphasis-framing` was first
+  supported in 177 of 250 real events, and in a sample of 40 only 15 were real emphasis framing (the rest: one
+  outlet adding a detail, or different moments of a story). Its card was tightened (same stage of the story;
+  extra detail is not a dimension), passed lab run media-1223b and was re-reviewed on the 250 events
+  (`runs/bgm82e`): 25 events, but it missed most real cases. Version 5 of the card (2026-12-24) names the
+  headlines' main verbs, says what counts as a different dimension and what counts as detail, and excludes quoted
+  speakers; it passed lab run media-1224 (16 of 16 positive cases, 0 of 32 controls) and was re-reviewed on the
+  250 events (`runs/bgm82v5`): now 75 events. On a held-out sample of 40 events labelled by an AI judge it found
+  9 of 12 real cases (the previous card: 4), with 9 of its 10 findings correct; no person has checked these labels,
+  so a missing emphasis finding still says little about an outlet. Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
   cards that were correctly not picked on a control case (it counted that as "did not complete"); this is
@@ -83,9 +92,10 @@ Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamin
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
 (`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
 cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
-retired). Two comparisons appear once the next media review has run with these cards: AI wording vs the
-rule-based loaded-language score (it also adds a ninth Genel bakış measure) and AI responsibility framing vs
-Anlatı haritası's 'sorumlu tutulan'. Charts use D3 7.9.0
+retired). With them the 250 reviewed events have 353 supported media findings in 187 events (2026-12-24 re-apply
+of `runs/bgm82`, with the emphasis-framing reviews of `runs/bgm82v5`; the other card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
+rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth Genel bakış measure) and
+AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 

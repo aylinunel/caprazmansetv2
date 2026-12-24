@@ -51,27 +51,17 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 00:10] İstanbul'da maraton alarmı: 1 Kasım'da bazı yollar trafiğe kapalı olacak",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 13:08] Gece 3’te başlıyor: İstanbul’da yarın bazı yollar trafiğe kapatılacak",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ahaber · 05:45] İstanbul Maratonu nedeniyle çok sayıda yol trafiğe kapatıldı! İşte alternatif güzergahlar",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "1 Kasım Pazar günü 45 bini aşkın katılımcıyla koşulacak",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -80,25 +70,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı yol kapatma olgusu bir başlıkta aksama ('alarm'), bir diğerinde başlangıç saati, bir başkasında alternatif güzergâhlar öne çıkarılarak veriliyor; bir spot ise katılımcı sayısını veriyor.",
-   "alternative_explanation": "Farklı vurgular okurlara farklı pratik bilgiler sunmayı amaçlıyor olabilir.",
-   "missing_context": []
+   "mechanism": "trthaber ve karar 'bazı yollar trafiğe kapatılacak' diyor; aynı ana iddia. 'kapatıldı' başlıkları farklı aşama.",
+   "alternative_explanation": "Rutin hizmet haberi.",
+   "missing_context": [
+    "Kapatılan yolların tam listesi"
+   ]
   },
   {
    "card_id": "word-choice",

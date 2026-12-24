@@ -3,22 +3,17 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "14 ilde eş zamanlı yasa dışı bahis operasyonunda 37 şüpheli adliyeye sevk edildi",
+     "quote": "Aydın merkezli 14 ilde bahis operasyonu: 34 tutuklama",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "14 ilde yasa dışı bahis operasyonu: 34 kişi tutuklandı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "MASAK incelemesinde şüphelilere ait hesaplarda 3 milyar 484 milyon liralık para hareketi tespit edildi",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -32,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Aydın merkezli operasyon bir başlıkta adliyeye sevk sayısıyla, bir başlıkta tutuklama sayısıyla, bir lede'de para hareketi büyüklüğüyle öne çıkarılıyor.",
-   "alternative_explanation": "Farklı yayın saatleri sürecin farklı aşamalarına denk geliyor olabilir.",
+   "mechanism": "İki başlık da 14 ildeki operasyonda 34 tutuklamayı veriyor; aynı ana iddia. Diğer başlıklar ayrı operasyonlara ait.",
+   "alternative_explanation": "Aynı gün birden çok bahis operasyonu duyurulmuş.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Emniyet açıklaması"
    ]
   },
   {

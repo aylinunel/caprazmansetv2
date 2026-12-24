@@ -145,16 +145,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
+     "quote": "Fon vurgununda 3 tutuklama daha: Eski Takasbank Genel Müdürü Yunus Arıncı cezaevine gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
+     "quote": "Fon soruşturması. Eski Takasbank Genel Müdürü Yunus Arıncı dahil üç kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Eski Takasbank Genel Müdürü'nün de aralarında olduğu 3 kişiye tutuklama talebi",
      "kind": "behavioral"
     }
    ],
@@ -169,17 +174,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "bloomberght istifayı kurumsal bir yönetim değişikliği olarak, birgun soruşturma ve gözaltı bağlamıyla öne çıkarıyor.",
-   "alternative_explanation": "bloomberght'nin şirket bildirimine dayanan ekonomi haberciliği formatı soruşturmayı başlıkta anmamayı açıklayabilir.",
+   "mechanism": "karar 'cezaevine gönderildi' ve ntv 'tutuklandı' aynı kararı veriyor; fark 'vurgun' sözcüğü. evrensel 'tutuklama talebi' önceki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; istifa haberleri ayrı olgu.",
    "missing_context": [
-    "Türk Telekom'un KAP bildiriminin içeriği"
+    "Tutuklama gerekçesi"
    ]
   },
   {

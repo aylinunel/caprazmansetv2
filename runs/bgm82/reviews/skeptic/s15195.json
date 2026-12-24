@@ -83,21 +83,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "quote": "2 bozayı öldürülmüştü! Soğuksu Milli Park Müdürü görevden alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Milli Park Müdürü görevden alındı, yavruların sağlık durumu açıklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
+     "quote": "Soğuksu Milli Park Müdürü görevden alındı",
      "kind": "behavioral"
     }
    ],
@@ -107,23 +102,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gelişmeyi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: anne-yavru ayının öldürülmesi, yavruların sağlık durumu, bakanlığın açıklaması.",
-   "alternative_explanation": "Farklar haberin farklı bilgi parçalarını içeren bakanlık açıklamasından kaynaklanıyor olabilir.",
-   "missing_context": []
+   "mechanism": "hurriyet ve trthaber ikisi de 'görevden alındı' der; hurriyet yalnızca ayıların öldürülmesini arka plan cümlesi olarak ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Arka plan cümlesi olayın nedenini hatırlatır; ayrı bir boyut değildir.",
+   "missing_context": [
+    "Soruşturmanın sonucu"
+   ]
   },
   {
    "card_id": "responsibility-framing",

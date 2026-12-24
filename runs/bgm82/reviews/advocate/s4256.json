@@ -58,17 +58,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul Barosu’nun yeni başkanı Ümit Kocasakal oldu! Kaboğlu dönemi resmen bitti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "9 bin 970 oy alarak seçimi önde tamamladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "İstanbul Baro seçimlerinde Cumhuriyetçi Güç Birliği adayı Ümit Kocasakal kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Barosu’nun yeni başkanı Ümit Kocasakal oldu! Kaboğlu dönemi resmen bitti",
      "kind": "behavioral"
     }
    ],
@@ -78,8 +73,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -87,15 +81,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunu Sabah kaybedenin döneminin bitişi, Yeni Şafak oy sayıları, Evrensel ise kazananın grubu üzerinden öne çıkarıyor (kim kaybetti / sayı / kim kazandı).",
-   "alternative_explanation": "Kurumlar okurlarının en çok merak ettiği yönü başlığa taşımış olabilir.",
+   "mechanism": "Evrensel 'kazandı', Sabah 'oldu' ile aynı seçim sonucunu verir. Evrensel kazananın bağlı olduğu grubu, Sabah önceki Kaboğlu döneminin bittiğini (kaybeden taraf) öne çıkarır.",
+   "alternative_explanation": "Grup adı ve önceki dönem, okura bağlam vermek için seçilmiş ayrıntı olabilir.",
    "missing_context": [
-    "Kesin resmi sonuçlar ve oy farkı"
+    "Oy dağılımı ve diğer adaylar hakkında bilgi sınırlı."
    ]
   },
   {

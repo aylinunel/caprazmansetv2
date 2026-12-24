@@ -3,26 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 15:26] Manifest grubunun yapımcısı Tolga Akış'a tahliye: Yurt dışına çıkışı yasak... \"+18\" savunması",
+     "quote": "Manifest'in kurucusu Tolga Akış tahliye edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[tgrt · 14:22] Manifest'in kurucusu Tolga Akış hakkında karar verildi: İfadesi de ortaya çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 14:39] Manifest'in kurucusu Tolga Akış tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Müstehcenlik, uyuşturucu madde kullanma ve suçtan kaynaklanan mal varlığı değerlerini aklama suçlamalarıyla yargılanan",
+     "quote": "Manifest’in menajeri Tolga Akış tahliye oldu",
      "kind": "behavioral"
     }
    ],
@@ -32,25 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tahliyeyi veren metinlerden biri yurt dışı yasağını ve savunmayı, biri ifadenin ortaya çıkmasını, biri yalnızca tahliyeyi, biri de müstehcenliğin yanında diğer suçlamaları öne çıkarıyor.",
-   "alternative_explanation": "Kuruluşlar duruşmanın farklı ayrıntılarına farklı zamanlarda erişmiş olabilir.",
+   "mechanism": "ensonhaber 'tahliye edildi', sabah 'tahliye oldu': aynı tahliye. Farklar kurucu/menajer unvanı gibi ayrıntılar.",
+   "alternative_explanation": "Unvan farkı kimlik ayrıntısıdır.",
    "missing_context": [
-    "İddianamedeki suçlamaların tam listesi"
+    "Davanın konusu"
    ]
   },
   {

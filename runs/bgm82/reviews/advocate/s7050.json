@@ -120,22 +120,17 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İki metrobüs çarpıştı! 6 yaralı",
+     "quote": "Esenyurt'ta 2 metrobüs çarpıştı: 6 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul Esenyurt'ta metrobüs kazası: Yolcu alan araca arkadan çarptı",
+     "quote": "Esenyurt'ta iki metrobüs çarpıştı! Haramidere'deki kazada 6 kişi yaralandı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kaza nedeniyle seferlerde aksamalar yaşandı, bölgede uzun metrobüs kuyrukları oluştu.",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -144,24 +139,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazayı bir başlık yaralı sayısıyla, bir başlık kazanın oluş biçimiyle öne çıkarıyor; bir kurumun girişi ise seferlerdeki aksamalara yer veriyor.",
-   "alternative_explanation": "Farklı ayrıntılar farklı saatlerde erişilebilir hale gelmiş olabilir.",
+   "mechanism": "BirGün ve Milli Gazete 'çarpıştı' ile aynı kazayı verir; fark yer ayrıntısında.",
+   "alternative_explanation": "Yer adı ayrıntıdır.",
    "missing_context": [
-    "Haberlerin yayım anındaki bilgi durumu"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

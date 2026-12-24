@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Merkez Bankası, A Ödeme'nin faaliyet iznini iptal etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Kayyım atanmıştı… Ozan Elektronik Para'nın faaliyet izni iptal edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ozan Elektronik Para'nın sahibi Ozan Özerk kimdir?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 08:07] Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iptal kararı Cumhuriyet'te önceki kayyım süreci, Karar'da şirket sahibi, NTV'de kurumsal işlem boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar okuyucunun bilmek isteyeceği farklı ayrıntıları seçmiş olabilir.",
+   "mechanism": "tgrt 'iptal etti', cumhuriyet 'iptal edildi' diyor; aynı Resmi Gazete kararı. tgrt A Ödeme'yi öne çıkarıyor, cumhuriyet Ozan Elektronik Para'ya daha önce kayyım atandığı bağlamını öne koyuyor.",
+   "alternative_explanation": "Kurumlar iki şirketten birini seçmiş olabilir; kayyım bilgisi arka plan olarak eklenmiş olabilir.",
    "missing_context": [
-    "İptal kararının gerekçesi"
+    "Resmi Gazete kararının tam metni",
+    "İptal gerekçesi"
    ]
   },
   {

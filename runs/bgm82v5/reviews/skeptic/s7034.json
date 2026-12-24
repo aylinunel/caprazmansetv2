@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun Adli Tıp raporu çıktı: Ölüm nedeni kalp hastalığı olarak tespit edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt 'belli oldu', evrensel 'çıktı/tespit edildi': aynı raporun açıklanması. tgrt zehirlenme şüphesinin aydınlatılmasını, evrensel kalp hastalığı bulgusunu öne koyuyor; raporun farklı bulguları.",
+   "alternative_explanation": "İki bulgu aynı sonucun iki yüzü; seçim yer kısıtından kaynaklanabilir.",
+   "missing_context": [
+    "Raporun tam içeriği",
+    "Başsavcılığın itiraz gerekçesi"
+   ]
+  }
+ ]
+}

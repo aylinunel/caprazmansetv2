@@ -141,17 +141,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 13:18] Son dakika... Fatma Betül Sayan Kaya 'ev hapsi' şartıyla tahliye edildi: Sadece 19 gün tutuklu kaldı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 13:20] Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi: Yurt dışına çıkışı yasak",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[akit · 13:21] Cezaevinde bayılmıştı! Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 13:28] 19 gün yeterli görüldü: Fatma Betül Sayan Kaya serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 13:17] Fatma Betül Sayan Kaya ev hapsi şartıyla tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -175,9 +175,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı tahliye kararını bir başlık tutukluluğun kısalığı, biri getirilen yurt dışı yasağı, biri cezaevindeki sağlık olayı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar kararın farklı gerçek ayrıntılarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Akit 'tahliye' haberini 'Cezaevinde bayılmıştı!' ile sağlık durumunu öne koyarak açıyor; Diken '19 gün yeterli görüldü' diyerek tutukluluğun kısalığını öne çıkarıyor; Hürriyet 'tahliye edildi' fiiliyle yalnızca kararı ve şartını veriyor.",
+   "alternative_explanation": "Farklı vurgu, kurumların daha önceki haberlerde öne çıkardıkları bilgilerin (sağlık durumu, tutukluluk süresi) devamı olabilir.",
+   "missing_context": [
+    "Mahkemenin tahliye gerekçesi",
+    "Önceki bayılma haberinin içeriği"
+   ]
   },
   {
    "card_id": "spin",

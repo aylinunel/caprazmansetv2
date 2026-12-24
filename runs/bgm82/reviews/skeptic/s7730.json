@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sermaye piyasası soruşturmasında BDDK Başkan Yardımcısı dahil 4 kişi gözaltına alındı",
+     "quote": "[sondakika · 17:26] Sermaye piyasası soruşturmasında BDDK Başkan Yardımcısı dahil 4 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: 4 isim gözaltına alındı",
+     "quote": "[haber7 · 19:52] Fon soruşturmasında yeni gelişme: 4 isim gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Son Dakika başlığı BDDK Başkan Yardımcısı'nı (kişi), Haber7 '4 isim' sayısını öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "sondakika 'gözaltına alındı', haber7 'gözaltına alındı'. sondakika yalnızca BDDK Başkan Yardımcısı unvanını ekliyor; bu kimlik ayrıntısı, farklı boyut değil. Diğer başlıklar tutuklama aşamasında.",
+   "alternative_explanation": "Farklar aşama (gözaltı/tutuklama) ve kimlik ayrıntısından kaynaklanıyor.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Gözaltı ve tutuklama kararlarının tarihleri"
    ]
   },
   {

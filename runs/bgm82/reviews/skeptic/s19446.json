@@ -58,17 +58,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma",
+     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İmamoğlu'nun akrabasına gözaltı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
+     "quote": "İmamoğlu İnşaat'ın dört projesinde ruhsata aykırılık tespiti: Mevlüt İmamoğlu hakkında gözaltı kararı verildi",
      "kind": "behavioral"
     }
    ],
@@ -78,8 +73,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -87,14 +81,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gözaltıyı bir kurum itirafçı beyanıyla, bir başkası siyasetçiyle akrabalıkla, bir diğeri soruşturma konusu projelerle başlığa taşıyor.",
-   "alternative_explanation": "Tüm unsurlar haberin gerçek parçaları olabilir; seçim okur ilgisine göre yapılmış olabilir.",
-   "missing_context": []
+   "mechanism": "sabah ve takvim ikisi de 'gözaltı kararı (verildi)' diyor. sabah bir itirafçının anlattıklarını öne koyuyor, takvim projelerdeki ruhsata aykırılık tespitini; soruşturmanın farklı bulguları öne çıkıyor.",
+   "alternative_explanation": "Kurumlar aynı dosyanın farklı belgelerine erişmiş olabilir; tutuklama talebi başlığı farklı aşama.",
+   "missing_context": [
+    "İtirafçının kim olduğu ve beyanı metinde yok."
+   ]
   },
   {
    "card_id": "labeling",

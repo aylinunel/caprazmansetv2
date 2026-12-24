@@ -91,21 +91,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bakanlık 60 KPSS puanıyla 1170 personel alacak!",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "1170 sözleşmeli personel için İçişleri Bakanlığı sözlü sınav düzenleyecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kamuda 1170 kişilik istihdam fırsatı!",
+     "quote": "İçişleri Bakanlığı 1170 personel alacak: KPSS puan şartı en az 60 ve üzeri",
      "kind": "behavioral"
     }
    ],
@@ -115,23 +110,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ilanı veren kurumlardan Karar KPSS puan şartını, Sondakika sözlü sınavı, Akşam istihdam fırsatını başlığa taşıyor.",
-   "alternative_explanation": "Farklı vurgular okur kitlesinin farklı bilgi ihtiyaçlarına yönelik hizmet haberciliği tercihleri olabilir.",
-   "missing_context": []
+   "mechanism": "aa 'alımı yapacak', diken 'alacak' der; diken yalnızca KPSS şartını ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Başlıklar hizmet haberidir; eklenen şart ayrıntıdır.",
+   "missing_context": [
+    "Başvuru tarihleri"
+   ]
   },
   {
    "card_id": "consequence-framing",

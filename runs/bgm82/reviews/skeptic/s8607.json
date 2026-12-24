@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül hakkındaki 'cinsel istismar' dosyası Ankara'ya gönderildi",
+     "quote": "Suçlamalar vahim! Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Mustafa Sarıgül soruşturmasında yetkisizlik kararı: Dosya Ankara'ya gönderildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,13 +30,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı dosya gönderimini bir kurum suçlamalardan birini başlığa taşıyarak, bir başkası usul gerekçesi olan yetkisizlik kararıyla, diğerleri sade biçimde veriyor.",
-   "alternative_explanation": "Suçlamaların adları resmi açıklamada yer alıyor; kurumlar haber değeri yüksek gördükleri olgusal öğeyi seçmiş olabilir.",
+   "mechanism": "İki başlığın ana fiili 'gönderildi'. sondakika suçlamaların ağırlığını öne alıyor; sol ise usule ilişkin yetkisizlik kararını öne çıkarıyor.",
+   "alternative_explanation": "Başsavcılık açıklamasının farklı bölümleri (suçlamalar ve yetki gerekçesi) seçilmiş olabilir.",
    "missing_context": [
     "Başsavcılık açıklamasının tam metni"
    ]

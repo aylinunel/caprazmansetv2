@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Meteoroloji altı bölgeyi zirai don için uyardı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Çiftçiler dikkat: Meteoroloji'den zirai don uyarısı",
@@ -17,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Erzurum'da kar kent merkezini beyaza bürüdü, Meteoroloji zirai don uyarısı yaptı",
+     "quote": "Meteoroloji'den Trakya, Sakarya ve Kocaeli için zirai don uyarısı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      0
      ]
     }
    ],
-   "mechanism": "Aynı MGM uyarısını bir başlık kapsam (altı bölge), biri etkilenen kesim (çiftçiler), biri ise yerel kar görüntüsü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı yayın saatlerinde farklı bölgesel açıklamaları (valilik, bölge müdürlüğü) temel almış olabilir.",
+   "mechanism": "Diriliş 'uyarısı' (uyarı yaptı) ve Sözcü 'uyarısı' fiili aynı Meteoroloji uyarısını verir. Diriliş çiftçilere hitabı öne alır, Sözcü bölge adlarını; bunun ayrı bir boyut mu yer ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Hitap ve yer adı, aynı uyarının ayrıntısı olarak okunabilir.",
    "missing_context": [
-    "Tüm kurumların aynı açıklamayı mı yoksa farklı bölgesel açıklamaları mı kaynak aldığı"
+    "Tam metinler ve uyarının resmi kapsamı yok."
    ]
   },
   {

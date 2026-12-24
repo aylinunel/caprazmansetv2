@@ -1,0 +1,38 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 07:00] ​Hem Batman hem James Bond olacak! Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 18:19] James Bond rolünün yeni sahibi Robert Pattinson oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "posta 'olacak! ... kararı sinemaseverleri ikiye böldü' ile tepkiyi, t24 'yeni sahibi Robert Pattinson oldu' ile seçimi veriyor.",
+   "alternative_explanation": "Posta çok sonra yayımlanmış; tepki haberi sonraki bir gelişme olabilir. Diğer başlıklar aynı iddiayı ayrıntıyla veriyor.",
+   "missing_context": [
+    "Posta haberinin aynı duyuru mu yoksa sonraki tepki haberi mi olduğu"
+   ]
+  }
+ ]
+}

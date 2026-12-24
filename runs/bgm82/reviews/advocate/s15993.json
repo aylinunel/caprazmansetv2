@@ -63,48 +63,39 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Terörsüz Türkiye sürecinde kritik gelişme: AK Parti'nin \"izleme komisyonu\" üyeleri belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Üye listelerinin bildirilmesi olgusu başlıklarda farklı boyutlarıyla öne çıkıyor: bir başlık katılmayan partileri, biri sürecin 'kritik gelişme'sini, biri AK Parti'nin milletvekili sayısını öne koyuyor.",
-   "alternative_explanation": "Kurumlar farklı anlara ait farklı bilgileri (yalnız AK Parti listesi ya da tüm partilerin bildirimi) aktarıyor olabilir.",
+   "mechanism": "diken 'belli oldu: YENİ Parti ve İYİ Parti üye vermedi' ile katılmayan partileri, star 'AK Parti'nin ... belli oldu! 9 milletvekili' ile AK Parti listesini öne çıkarır; ancak diken tüm komisyonu, star yalnızca AK Parti listesini anlatıyor olabilir.",
+   "alternative_explanation": "Başlıklar farklı olguları (tüm komisyon ve tek parti listesi) aktarıyor olabilir.",
    "missing_context": [
-    "Başlıkların hangi bildirime ve hangi saate ait olduğu"
+    "TBMM'nin resmi üye listesi",
+    "Ledelerin tamamı"
    ]
   },
   {

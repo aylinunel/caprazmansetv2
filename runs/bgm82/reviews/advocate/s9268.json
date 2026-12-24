@@ -96,21 +96,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 23:12] Merkez Bankası ihtiyaç ve taşıt kredilerinde büyüme sınırını yükseltti",
+     "quote": "Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "zorunlu karşılıklara Türk lirası cinsinden faiz-telafi ödemesi yapılmasına karar verildiğini",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti",
+     "quote": "TCMB kredi büyüme sınırlarını yükseltti",
      "kind": "behavioral"
     }
    ],
@@ -120,24 +115,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı karar için Haber7 bireysel krediler boyutunu, Mynet ve Star zorunlu karşılık telafi ödemesini, Onedio para politikasının yönünü öne çıkarıyor.",
-   "alternative_explanation": "Kararın birden çok bileşeni var; kurumlar okurlarının ilgisine göre farklı bileşeni seçmiş olabilir.",
+   "mechanism": "onedio 'gevşemeye gitti/çıktı', aa 'yükseltti': aynı karar. onedio kararı kredi freninde gevşeme olarak yorumluyor ve oranı veriyor; bunun ayrı boyut mu yoksa yeniden ifade mi olduğu belirsiz.",
+   "alternative_explanation": "Gevşeme ifadesi kararın teknik anlamının açıklaması olabilir.",
    "missing_context": [
-    "TCMB açıklamasının tam metni."
+    "Kararın ekonomik etkisine ilişkin veriler"
    ]
   },
   {

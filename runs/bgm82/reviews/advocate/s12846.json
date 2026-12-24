@@ -38,21 +38,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 07:16] Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
+     "quote": "[takvim · 04:51] Peru'da 6,7 büyüklüğünde deprem: Başkentten de hissedildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[turkiyegz · 08:13] Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 21:47] Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
+     "quote": "[aa · 03:57] Peru'da 6,7 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -62,23 +57,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı depremi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kayıp olmaması, başkentteki panik, yaralı sayısı.",
-   "alternative_explanation": "Yaralı bilgisi sonradan açıklandığı için akşam haberleri farklı bir bilgiyle başlık atmış olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da Peru'daki depremi bildiriyor; 'hissedildi' eki ayrıntı. Antalya, ABD ve İzmir depremleri ayrı olaylar.",
+   "alternative_explanation": "Başlıklar ajans metnine dayanıyor.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "episodic-framing",

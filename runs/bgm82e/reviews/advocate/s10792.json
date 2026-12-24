@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Devlet unutmadı! Şehit Binbaşı Arslan Kulaksız'ın firari faillerinden biri yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar devletin kararlılığını ('Devlet unutmadı!') öne çıkarıyor; birgün ise yalnızca şüphelinin yakalanmasını veriyor.",
+   "alternative_explanation": "Fark ayrı bir boyuttan çok duygusal ton farkı olabilir; ifade Bakan'a da atfediliyor.",
+   "missing_context": [
+    "Bakanın açıklamasının tam metni"
+   ]
+  }
+ ]
+}

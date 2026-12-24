@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kimi Antonelli 2026 Formula 1 dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kimi Antonelli, Formula 1 tarihinin en genç şampiyonu oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "AA ve TRT Haber 'şampiyonu oldu' ile aynı sonucu verir; TRT Haber yalnızca rekoru ekler, AA'nın öne aldığı farklı bir nokta yok.",
+   "alternative_explanation": "Rekor bilgisi aynı iddianın ayrıntısıdır.",
+   "missing_context": [
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
+   ]
+  }
+ ]
+}

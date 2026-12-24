@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'istifa etti/istifa kararı'. takvim istifanın nedenini (toplantıdaki olaylar), turkiyegz ise yönetimdeki krizi (sonuç) öne alıyor.",
+   "alternative_explanation": "Neden ve sonuç vurgusu Öztürk'ün açıklamasının farklı bölümlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Öztürk'ün açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -3,55 +3,36 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "quote": "[t24 · 17:19] Beşiktaş'ın UEFA Avrupa Ligi'nde rakibi İsrail ekibi Hapoel Beer-Sheva",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[tgrt · 10:13] Arda Güler gündem oldu: Beşiktaş-Hapoel Beer-Sheva maçı sonrası olay hareket!",
+     "quote": "[10haber · 13:24] Beşiktaş Hapoel Beer-Sheva’yı ağırlayacak, ama Batum’da",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı maç sonucunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: takımın Filistin'e desteği, yalın skor ya da maç sonrası bir futbolcunun hareketi.",
-   "alternative_explanation": "Kurumlar maçın farklı yönlerini farklı saatlerde haberleştirmiş olabilir.",
+   "mechanism": "t24 'rakibi İsrail ekibi', 10haber 'ağırlayacak, ama Batum’da' der; ana fiiller ve aşamalar tam örtüşmediği için aynı olgu olup olmadığı belirsiz.",
+   "alternative_explanation": "Maçın yeri ve rakibin kimliği okur için olgusal bilgidir.",
    "missing_context": [
-    "Filistin'e destek ifadesinin hangi olaya dayandığı metinde açıklanmıyor."
+    "Başlıkların aynı haber anına ait olup olmadığı",
+    "Ledelerin tamamı"
    ]
   },
   {

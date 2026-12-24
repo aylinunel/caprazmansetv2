@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 18:12] 957 hakim ve savcının görev yeri değişti, 9 ile yeni başsavcı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği! 957 hakim ve savcı atandı, 9 ilin başsavcısı değişti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 20:45] Hakim Savcı Atamaları Son Dakika! HSK Görev Yeri Değişen Hakim ve Savcıların İsim Listesi ve Yeni Görev Yerleri",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,11 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı kararnameyi T24 başlığında Yenidoğan Çetesi savcısının yer değişikliğiyle, Takvim kapsam ve başsavcı değişimiyle, Yeni Şafak isim listesiyle öne çıkarıyor; başlıklar aynı olgunun farklı boyutlarını öne alıyor.",
-   "alternative_explanation": "Kurumlar farklı okur ilgilerine göre farklı ayrıntıyı başlığa taşımış olabilir; tümü olgusal olarak doğru ayrıntılar.",
+   "mechanism": "AA, Sol ve Takvim aynı kararnameyi '957 hakim ve savcının görev yeri değişti' ya da 'atandı' fiilleriyle veriyor; eklenenler başsavcı sayısı gibi ayrıntılardır.",
+   "alternative_explanation": "Farklar ayrıntı düzeyindedir.",
    "missing_context": [
-    "Kararnamenin tam listesi",
-    "Kurumların haber metinlerinin tamamı"
+    "Kararnamenin tam listesi"
    ]
   },
   {

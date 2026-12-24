@@ -50,17 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "39 kişi tutuklandı, başkanın babasına ev hapsi",
+     "quote": "[sondakika · 07:50] Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesi soruşturması: Beş başkan yardımcısı dahil 39 tutuklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
+     "quote": "[karar · 10:07] Bakırköy Belediyesi operasyonunda 39 tutuklama: Başkan yardımcıları ve müdürler de listede",
      "kind": "behavioral"
     }
    ],
@@ -70,8 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -79,16 +73,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama kararını bir kurum başkanın yakınları, biri tutuklananların unvanı, biri ise başkanın tepkisi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "sondakika 'tutuklama kararı' haberini Ovalıoğlu'nu üzmesiyle, yani başkan üzerindeki etkisiyle veriyor; karar aynı '39 tutuklama'yı başkan yardımcıları ve müdürlerin listede olmasıyla veriyor.",
+   "alternative_explanation": "Kurumlar farklı ilgili kişileri öne almış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Tutuklananların listesi"
    ]
   },
   {

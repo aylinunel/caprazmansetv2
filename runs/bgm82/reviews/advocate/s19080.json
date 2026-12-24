@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "[mynet · 07:21] Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
+     "quote": "[trthaber · 07:23] 26 yıl önce öldürülen Çağla Tuğaltay cinayetinde 5 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 07:53] SON DAKİKA: Çağla Tuğaltay Şişli'deki evinde katledilmişti!",
+     "quote": "[haberturk · 07:22] Çağla Tuğaltay cinayetinde 26 yıl sonra operasyon: 5 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +41,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı gözaltı haberini bir başlık adli delil sayıları, biri bakanın duyurusu, biri kurbanın öldürülüşü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar olayın farklı gerçek ayrıntılarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Star 'gözaltı' haberini '234 parmak izi, 138 DNA örneği!' ile açıyor; TRT Haber ve Habertürk aynı olayı '5 gözaltı' (fiil: gözaltı/operasyon) ile veriyor. Star'ın eklediği esas olarak sayı ve ayrıntı olduğundan ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Adli tıp sayıları, aynı açıklamadan alınmış ayrıntı olabilir; vurgu farkı değil detay farkıdır.",
+   "missing_context": [
+    "Bakan açıklamasının tam metni",
+    "Gözaltı sayısının 7'ye çıktığı aşamanın zamanı"
+   ]
   },
   {
    "card_id": "loaded-language",

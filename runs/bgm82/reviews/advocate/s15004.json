@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "quote": "[karar · 14:02] Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Otopsi raporunda tiroid kanseri detayı",
+     "quote": "[evrensel · 13:42] Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı otopsi raporunu Karar ölüm nedeniyle, Takvim kanser bulgusu ve beyin bulgusuyla, Evrensel tiroid kanseri ayrıntısıyla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar rapordaki farklı bulguları haber değeri açısından farklı tartmış olabilir.",
+   "mechanism": "İki başlık da ölüm nedeninin/raporun ortaya çıktığını ('ortaya çıktı' / 'belli oldu') bildiriyor; karar 'kalp damar hastalığı' bulgusunu, evrensel 'tiroid kanseri detayı'nı öne alıyor.",
+   "alternative_explanation": "Raporun birden çok bulgusu bulunduğundan kurumlar farklı bölümleri seçmiş olabilir.",
    "missing_context": [
-    "Otopsi raporunun tam içeriği"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

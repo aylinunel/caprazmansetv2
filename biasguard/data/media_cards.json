@@ -65,8 +65,8 @@
   "name": "Emphasis framing (Vurgu çerçevelemesi)",
   "definition": "Outlets covering the same fact foreground different dimensions of it in their headlines.",
   "necessary_conditions": [
-   "Two or more outlets in the text report the same underlying fact.",
-   "Their headlines foreground different dimensions of that fact (cost versus benefit, who gains versus who loses, number versus person)."
+   "Two or more outlets in the text report the same underlying fact at the same stage of the story: the main verbs of their headlines report the same action, decision or announcement. If one headline reports a step the others do not (announced versus departed, arrived versus referred, will happen versus happened, a second incident of the same kind), the stage differs and this condition is contradicted. State each compared headline's main verb in mechanism.",
+   "Comparing the headlines themselves (the part before ' — '; the lede after it is background), each puts a different dimension of that fact first: who it concerns or whose side it is tied to (a party, an institution, a scandal), what it causes or costs, who gains or loses, which of its findings or parts matters, or the context that explains why it matters; a reviewer can name both dimensions. Test: if one headline carries the other's main claim and only adds to it (a number, place, date, charge wording, or a name or title that identifies who is involved), that is detail, not a different dimension; if each headline leads with a point the other leaves out or puts second, it is a different dimension, wherever in the headline that point sits. Mark this contradicted only when every headline makes the same main claim; mark it unknown when you cannot tell. The different point must be in the outlet's own words: a remark in quotation marks or attributed to a speaker (with 'dedi', 'açıkladı', 'iddia etti', 'savundu', or a 'Name: ...' label) does not count, even when it is what that headline puts first."
   ],
   "detection_cues": [
    "Same figure, different subject of the sentence.",
@@ -75,18 +75,20 @@
   "non_examples": [
    "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
    "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
-   "Different emphasis that follows from the outlets reporting different facts or different moments of a developing story."
+   "One headline carries the others' main claim and only adds a detail, figure, background clause, explainer, or a name or title that identifies who is involved.",
+   "Different emphasis that follows from the outlets reporting different facts or different moments of a developing story, including a second, separate incident of the same kind."
   ],
   "mitigations": [
    "Show the dimensions side by side."
   ],
   "questions": [
-   "Is the underlying fact the same across the headlines?"
+   "Is the underlying fact the same, at the same stage, across the headlines?",
+   "What is each headline's lead about, and do the leads name different dimensions of the fact, or the same subject and claim with something added?"
   ],
   "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
   "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/emphasis_framing.json",
   "source_accessed": "2026-11-15",
-  "provenance": "Operationalised from the vendored Mesa spec emphasis_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "provenance": "Operationalised from the vendored Mesa spec emphasis_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1224. Not validated against human-reviewed news.",
   "entry_type": "media_practice",
   "review_policy": "media_pattern_review"
  },

@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da İSKİ'nin çalışmasında iş cinayeti: Toprak altında kalan işçi yaşamını yitirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da yol çöktü: Göçük altında kalan işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da kazı çalışması sırasında iş cinayeti: Göçüğe düşen işçi Ali Demirci hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölümde bir başlık olayı İSKİ çalışmasındaki iş cinayeti, diğeri yol çökmesi kazası olarak konu ediyor.",
+   "alternative_explanation": "'İş cinayeti' bazı kurumların iş kazaları için kullandığı yerleşik bir terim olabilir.",
+   "missing_context": [
+    "Çökmenin nedeni ve sorumluluğa dair resmi inceleme"
+   ]
+  }
+ ]
+}

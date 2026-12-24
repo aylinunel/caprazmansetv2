@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi hayatını kaybetti: Moskova'dan komplo teorilerine cevap",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Rusya'nın ABD Büyükelçisi Aleksandr Darçiyev hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm bir başlıkta nedenin açıklanmaması, bir başlıkta komplo teorilerine verilen yanıt, bir başlıkta yalnızca ölüm olgusu üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Başlıklar resmi açıklamanın farklı aşamalarına denk gelen bilgi düzeylerini yansıtıyor olabilir.",
+   "mechanism": "İki başlık da büyükelçinin hayatını kaybettiğini veriyor; sozcu ölüm nedeninin açıklanmadığını ekliyor, bu ayrıntı.",
+   "alternative_explanation": "Moskova açıklamasına dair başlıklar sonraki bir aşamaya ait.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Rusya'nın resmi açıklaması"
    ]
   },
   {

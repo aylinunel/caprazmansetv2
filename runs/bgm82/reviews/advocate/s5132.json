@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 12:35] Galatasaray-Stuttgart maçına İngiliz hakem",
+     "quote": "Galatasaray - Stuttgart maçının hakemi belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 12:56] Galatasaray-Stuttgart maçını Kavanagh yönetecek!",
+     "quote": "Galatasaray-Stuttgart maçına İngiliz hakem",
      "kind": "behavioral"
     }
    ],
@@ -27,13 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı atama bir başlıkta hakemin uyruğu, diğerinde adı öne çıkarılarak veriliyor; ancak bu fark farklı boyutlardan çok tanımlama ayrıntısı düzeyinde.",
-   "alternative_explanation": "Uyruk ve ad Avrupa maçı haberlerinde standart ayrıntılar.",
-   "missing_context": []
+   "mechanism": "cumhuriyet 'hakemi belli oldu', sozcu 'İngiliz hakem' diyor; aynı atama, sozcu yalnızca uyruğu ekliyor.",
+   "alternative_explanation": "Uyruk bilgisi ayrıntı.",
+   "missing_context": [
+    "UEFA duyurusu"
+   ]
   },
   {
    "card_id": "word-choice",

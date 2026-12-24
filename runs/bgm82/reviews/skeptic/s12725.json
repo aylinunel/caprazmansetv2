@@ -54,13 +54,13 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: Yaralılar var",
-     "kind": "statement"
+     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
-     "kind": "statement"
+     "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -74,14 +74,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar aynı olguyu aktarıyor; farklar (yaralı sayısının verilip verilmemesi, araç sayısı) farklı boyutların öne çıkarılmasından çok bilginin hangi anda mevcut olduğundan kaynaklanıyor.",
-   "alternative_explanation": "Gelişen bir kaza haberinde ilk başlıklar sayıyı bilmeden \"yaralılar var\" der; bu vurgu tercihi değildir.",
+   "mechanism": "birgun ve aksam ikisi de 'birbirine girdi' der; aksam yalnızca dramatik bir ifade ekler. Ana iddia aynıdır; metinde ayrıca farklı kazalar (TEM, TAG) var.",
+   "alternative_explanation": "Farklı vurgu farklı kazalardan geliyor; aynı kaza içinde fark yalnızca ton ve sayıdır.",
    "missing_context": [
-    "Başlıkların yayımlandığı anda yaralı sayısının açıklanıp açıklanmadığı"
+    "Kesin yaralı sayısı"
    ]
   },
   {

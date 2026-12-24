@@ -126,8 +126,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
@@ -135,7 +140,7 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında tutuklanan Bilal Soysal kim? BDDK Daire Başkanı'nın eğitimi, yaşı ve memleketi",
+     "quote": "Fon vurgunu soruşturması: BDDK Daire Başkanı Bilal Soysal tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -145,22 +150,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama bir kurumda soruşturmanın ölçeği (sayı), diğerinde kişinin kimliği (kişi) açısından öne çıkarılıyor.",
-   "alternative_explanation": "Biyografi haberleri arama trafiğine yönelik bir format olabilir.",
+   "mechanism": "sondakika 'tutuklandı', dwturkce 'tutuklandı', evrensel 'tutuklandı': hepsi aynı ana iddia; tutuklu sayısı ve soruşturma etiketi yalnızca ayrıntı.",
+   "alternative_explanation": "Ayrıntı farkı kurumların bilgi erişimi ve kalıplarından kaynaklanabilir.",
    "missing_context": [
-    "—"
+    "Tutuklama gerekçesi"
    ]
   },
   {

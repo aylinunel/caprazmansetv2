@@ -3,27 +3,22 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Antalya'da Kepez Belediyesi'ne operasyon! Emekli emniyet mensupları dahil 20 gözaltı",
+     "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
+     "quote": "[milligazete · 11:53] Kepez Belediyesi'ne rüşvet operasyonu! 20 kişi gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kepez Belediyesi’ne rüşvet ve irtikap operasyonu! Müdüründen özel kalemine çok sayıda gözaltı",
+     "quote": "[birgun · 11:27] Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Gözaltına alınanlar arasında eski belediye başkanı, Yeni Partili belediye meclis üyesi, emekli emniyet mensupları",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -33,25 +28,20 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı gözaltı listesini veren başlıklar farklı alt grupları öne çıkarıyor: emekli emniyet mensupları, eski belediye başkanı, müdürler ve özel kalem.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı kaynaklardan bilgi almış olabilir; her biri o an en haber değeri taşıyan ismi seçmiş olabilir.",
+   "mechanism": "turkiyegz 'CHP'li ... rüşvet operasyonu', milligazete 'rüşvet operasyonu! ... gözaltına alındı', birgun 'Eski belediye başkanı dahil ... gözaltına alındı' diyor.",
+   "alternative_explanation": "'CHP'li' etiketi belediyeyi tanıtan bir unvan ayrıntısı sayılabilir; parti bağı mı yoksa kimlik ayrıntısı mı olduğu belirsiz. Kartal operasyonu ayrı olay.",
    "missing_context": [
-    "Her kurumun yayın saatinde hangi bilgilerin mevcut olduğu",
-    "Gözaltı listesinin resmi tam dökümü"
+    "Belediyenin parti bilgisinin diğer kurumların metninde geçip geçmediği",
+    "10 ve 20 gözaltı sayılarının farkı"
    ]
   },
   {

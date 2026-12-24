@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Pakistan Suudi Arabistan'a asker gönderdi: Mekke İttifakı sahaya iniyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar ve sol ikisi de 'asker gönderdi' der; karar başa Türkiye için olası sonucu, sol Mekke İttifakı bağlamını koyar.",
+   "alternative_explanation": "İttifak üyeliği tartışmaları gündemdeydi; her iki bağlam olgusal olabilir.",
+   "missing_context": [
+    "Türkiye'nin ittifaktaki konumu",
+    "Konuşlanmanın ölçeği"
+   ]
+  }
+ ]
+}

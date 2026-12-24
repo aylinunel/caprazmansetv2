@@ -58,21 +58,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 14:19] Sakarya'da zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberturk · 16:33] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sakarya'da Anadolu Otoyolu'nun Sapanca geçişinde sağanak nedeniyle kayganlaşan yolda 14 aracın karıştığı zincirleme kazada",
+     "quote": "[anka · 16:20] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -82,23 +77,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Sakarya kazasında hurriyet başlığı araç sayısını (14 araç), haberturk yaralı sayısını (14 yaralı) öne çıkarıyor; posta girişinde yolun sağanakla kayganlaşmasını öne alıyor. Başlıklar maddi ölçek, insan etkisi ve koşul gibi farklı boyutları ön plana koyuyor.",
-   "alternative_explanation": "Fark, kurumların farklı saatlerde farklı ilk bilgilere ulaşmasından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da Anadolu Otoyolu'ndaki zincirleme kazayı ('birbirine girdi' / 'zincirleme kaza') bildiriyor; farklar araç ve yaralı sayısı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki bilgi güncellemelerinden kaynaklanabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "loaded-language",

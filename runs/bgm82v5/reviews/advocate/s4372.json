@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SPK'dan Tera ve Pusula Portföy kararı: Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt 'durduruldu', karar 'durdu' diyor; aynı SPK kararı. tgrt kararı fon soruşturmasına bağlıyor, karar fonların tasfiye kapsamına alınması sonucunu öne koyuyor.",
+   "alternative_explanation": "Tasfiye bilgisi kararın bir parçası olarak sonradan eklenmiş olabilir.",
+   "missing_context": [
+    "SPK bülteninin tam metni"
+   ]
+  }
+ ]
+}

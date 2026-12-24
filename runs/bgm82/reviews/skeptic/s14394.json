@@ -38,12 +38,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "41 ilin valisi değişti: Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Valiler Kararnamesi Resmi Gazete'de! 41 ilin valisi değişti | AFAD Başkanlığı'na Önder Bozkurt",
+     "quote": "Valiler Kararnamesi Resmi Gazete'de yayımlandı",
      "kind": "behavioral"
     },
     {
@@ -58,8 +53,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -67,15 +61,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kararnameyi sol ve birgun fon vurgunu iddiasında adı geçen valinin görevden alınması üzerinden, ahaber ise AFAD Başkanlığına yapılan atama üzerinden başlığa taşıyor; çoğu kurum yalnızca sayıyı veriyor.",
-   "alternative_explanation": "Hangi atamanın öne çıkacağı kurumların okur kitlesinin ilgisine ve haber değeri değerlendirmesine göre değişebilir.",
+   "mechanism": "ensonhaber 'yayımlandı', birgun 'merkeze çekildi' diyor; ikisi de aynı kararnameyi aktarıyor. ensonhaber yayımlanma işlemini öne koyarken birgun kararnameyi kendi sözleriyle fon vurgunu skandalına bağlıyor.",
+   "alternative_explanation": "Muğla valisinin adının geçmesi haber değeri taşıyan bir ayrıntı olarak eklenmiş olabilir; diğer kurumlar bu bağlantıyı doğrulanmamış saymış olabilir.",
    "missing_context": [
-    "Kararnamedeki tüm atamaların tam listesi"
+    "Muğla valisinin soruşturmayla ilişkisi metinde doğrulanmıyor."
    ]
   },
   {

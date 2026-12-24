@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
+     "quote": "[takvim · 17:11] Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "'Çin casusu' ile ilişkisi ortaya çıktıktan sonra istifa etmişti; Nvidia, Jensen Huang'ı yeniden CEO olarak atadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Nvidia Yönetim Kurulu, soruşturma sürerken Jensen Huang'ı yeniden CEO'luğa getirdi",
+     "quote": "[cumhuriyet · 17:29] Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atama haberi bir kurumda piyasa tepkisiyle, bir başkasında istifa nedeniyle, bir diğerinde süren soruşturmayla başlığa taşınıyor.",
-   "alternative_explanation": "Farklı vurgular okur kitlesinin ilgisine (ekonomi, siyaset) ve haberin hangi saatte yazıldığına göre değişmiş olabilir; hisse verisi sonradan netleşmiş olabilir.",
+   "mechanism": "takvim 'Casusluk skandalı unutuldu: ... yeniden göreve getirildi' ile skandalı, cumhuriyet 'yeniden göreve getirildi: Hisseler yüzde 30 yükseldi' ile piyasa sonucunu öne çıkarıyor.",
+   "alternative_explanation": "Hisse artışı ve önceki soruşturma aynı haberin iki gerçek bilgisi; başlık alanı nedeniyle biri seçilmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Başlıkların güncellenme geçmişi"
+    "Soruşturmanın durumu",
+    "Hisse artışının zamanlaması"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'nin kurultay davasında karar: Ekrem İmamoğlu dahil 9 kişiye 2 yıl 1'er ay hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'karar açıklandı', evrensel 'karar' diyor; ikisi de aynı kararı aktarıyor. sondakika kararın siyasi yasak kısmını, evrensel hapis cezası kısmını öne koyuyor; kararın farklı parçaları öne çıkarılıyor.",
+   "alternative_explanation": "Kurumlar kararın farklı hükümlerini haber değeri yüksek gördüğü için seçmiş olabilir; 'karar bekleniyor' başlıkları farklı bir aşama.",
+   "missing_context": [
+    "Kararın tam metni ve hükümlerin sırası yok."
+   ]
+  }
+ ]
+}

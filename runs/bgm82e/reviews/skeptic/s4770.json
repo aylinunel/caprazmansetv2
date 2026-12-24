@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesine yönelik soruşturmada 39 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesi operasyonu: 40 kişi hakkında tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı tutuklama kararını veriyor; başkanın tepkisi ve talep sayısı ek ayrıntı ya da önceki an.",
+   "alternative_explanation": "Tutuklama talebi önceki bir aşama; başkanın tepkisi ek ayrıntı.",
+   "missing_context": [
+    "Başkanın açıklamasının tam metni"
+   ]
+  }
+ ]
+}

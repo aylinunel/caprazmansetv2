@@ -59,17 +59,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "quote": "Aliyev gelmedi ama Erdoğan Azerbaycan'a gidiyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kardeşlik sofrası: Cumhurbaşkanı Erdoğan",
+     "quote": "Cumhurbaşkanı Erdoğan Aliyev'in davetiyle Azerbaycan'a gidiyor",
      "kind": "behavioral"
     }
    ],
@@ -87,16 +82,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Evrensel ve haber7 aynı karşılamayı aktarıyor; Evrensel başlığa iki ülke arasındaki gerilimi koyarken haber7 yalnızca karşılamayı veriyor, Yeni Şafak ise yemeği 'kardeşlik' boyutuyla öne çıkarıyor. Kart, aynı olguyu aktaran kurumların başlıklarda o olgunun farklı boyutlarını öne çıkarmasını arıyor; karşılaştırma başlıklar arasında yapılıyor.",
-   "alternative_explanation": "Başlık farkları farklı yayın saatlerinde elde bulunan bilgiden, ajans metninin farklı paragraflarının seçilmesinden ya da olayın farklı aşamalarının haberleştirilmesinden kaynaklanabilir.",
+   "mechanism": "yeniasya 'gidiyor', tgrt 'gidiyor': aynı aşama. yeniasya Aliyev'in gelmemesini (ilişkideki gerilim bağlamı), tgrt Aliyev'in davetini öne koyuyor.",
+   "alternative_explanation": "İki ibare de doğru arka plan olabilir; kurumlar farklı önceki gelişmeyi hatırlatıyor.",
    "missing_context": [
-    "Her kurumun haberinin tam metni",
-    "Başlıkların yayımlandığı andaki mevcut bilgi"
+    "Aliyev'in neden gelmediği",
+    "Ziyaretin gündemi"
    ]
   },
   {

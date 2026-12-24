@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA... 15 Temmuz Şehitler Köprüsü’nde hareketli anlar! Silahla otomobilinin üzerine çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İstanbul trafiğini kilitleyen eylem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde silahlı eylem: Trafik kilitlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'hareketli anlar! Silahla otomobilinin üzerine çıktı', ntv 'İstanbul trafiğini kilitleyen eylem', dirilis 'silahlı eylem: Trafik kilitlendi' diyor; aynı olay, gözaltı aşaması yok. sozcu kişinin eylemini, ntv ve dirilis kendi sözleriyle trafik sonucunu öne alıyor.",
+   "alternative_explanation": "Trafik vurgusu, olayın köprüdeki en geniş etkisini yansıtıyor olabilir.",
+   "missing_context": [
+    "Kişinin amacı ve sonrası",
+    "Trafiğin ne kadar kapalı kaldığı"
+   ]
+  }
+ ]
+}

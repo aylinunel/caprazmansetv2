@@ -149,17 +149,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bayrampaşa'da İSKİ'nin çalışmasında iş cinayeti",
+     "quote": "Bayrampaşa'da İSKİ'nin çalışmasında iş cinayeti: Toprak altında kalan işçi yaşamını yitirdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberturk · 18:45] Bayrampaşa'da yol çöktü!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Göçükte kalan işçi Ali Demirci hayatını kaybetti",
+     "quote": "Bayrampaşa'da yol çöktü: Göçük altında kalan işçi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -169,8 +164,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -178,15 +172,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı Sol işi yürüten kurum (İSKİ), Habertürk yolun çökmesi, Takvim ise ölen işçinin kimliği üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklar haberin yayımlandığı andaki bilgi düzeyinden kaynaklanabilir.",
+   "mechanism": "sol 'yaşamını yitirdi', Sözcü 'hayatını kaybetti' ile aynı ölümü verir. sol olayı İSKİ'nin işinde 'iş cinayeti' diye kuruma bağlar; Sözcü yolun çökmesini öne alır ve kurumu anmaz.",
+   "alternative_explanation": "'İş cinayeti' bazı kurumların iş kazaları için yerleşik terimi olabilir.",
    "missing_context": [
-    "İlk bilgilerin hangi saatte doğrulandığı"
+    "Çöküşün nedeni ve sorumluluk tespiti yok."
    ]
   },
   {

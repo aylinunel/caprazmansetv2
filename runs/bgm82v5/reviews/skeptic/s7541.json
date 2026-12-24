@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Beykoz açıklarında gemi kazası! Makine arızası nedeniyle karaya oturan gemideki 13 personel kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beykoz açıklarında gemi karaya oturdu; 13 personel tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ahaber 'kurtarıldı' ve dha 'tahliye edildi' aynı kurtarmayı veriyor; ahaber yalnızca arıza nedenini ekliyor.",
+   "alternative_explanation": "Neden bilgisi arka plan ayrıntısı; ana iddia aynı.",
+   "missing_context": [
+    "Gemideki yükün durumu"
+   ]
+  }
+ ]
+}

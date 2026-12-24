@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 19:01] İrfan Can Kahveci'den Milli Takım açıklaması: Davet gelmeyince üzüldüm",
+     "quote": "İrfan Can Kahveci'den Sergen Yalçın'a olay gönderme: Gol sevinci gündem oldu (VİDEO)",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ntv · 19:52] İrfan Can Kahveci. \"Gol sevincimin Sergen hoca ile ilgisi yok\"",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 18:58] İrfan Can Kahveci'den şampiyonluk sözleri!",
+     "quote": "İrfan Can Kahveci’den Sergen Yalçın’a olay gönderme! A Milli Takım kadrosuna alınmamıştı",
      "kind": "behavioral"
     }
    ],
@@ -70,24 +65,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı maç sonrası açıklamadan bir başlık futbolcunun üzüntüsünü, bir diğeri yalanlamayı, bir başkası şampiyonluk sözlerini öne çıkarıyor; alıntılanan sözler kurumun değil konuşmacının, ancak hangi sözün başlığa taşındığı farklılaşıyor.",
-   "alternative_explanation": "Açıklamanın birden fazla konuyu içermesi farklı seçimlere yol açmış olabilir.",
+   "mechanism": "yenisafak 'olay gönderme: Gol sevinci gündem oldu', sozcu 'olay gönderme! A Milli Takım kadrosuna alınmamıştı' diyor; aynı iddia. sozcu kadro dışı kalmayı, yenisafak sevincin gündem olmasını ekliyor; ikinci kısımlar arka plan ayrıntısı olabilir. Oyuncunun açıklamasını aktaran başlıklar farklı aşama.",
+   "alternative_explanation": "Ekler arka plan bilgisi; asıl iddia her iki başlıkta aynı.",
    "missing_context": [
-    "Açıklamanın tam metni"
+    "Gol sevincinin görüntüsü",
+    "Oyuncunun açıklamasının zamanı"
    ]
   },
   {

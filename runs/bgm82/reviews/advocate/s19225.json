@@ -167,11 +167,6 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[karar · 14:27] Son dakika! Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
      "kind": "behavioral"
     },
@@ -187,8 +182,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -196,15 +190,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı erişim engeli olgusunda sol basın özgürlüğü boyutunu, karar kanalın engellenmeden önce yaptığı haberi (fon vurgunu), sabah ise başsavcılığın başlattığı soruşturmayı öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar okurlarının en çok ilgileneceği boyutu öne çıkarmış olabilir; bu, olgunun çarpıtılması anlamına gelmez.",
+   "mechanism": "İki başlık da erişim engelini ('erişim engeli' / 'getirildi') bildiriyor; karar kanalın 'fon vurgununu haberleştiren' yönünü, sabah ise 'Başsavcılık soruşturma başlattı' kurumsal adımını öne alıyor.",
+   "alternative_explanation": "Haber ajansı metinlerindeki farklı paragrafların başlığa taşınması olabilir.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

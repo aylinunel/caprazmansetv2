@@ -157,22 +157,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[agos · 09:50] AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
+     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haber7 · 02:14] Fatma Betül Sayan Kaya tutuklandı! 2 isim şartlı serbest bırakıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[vatan · 09:22] SPK soruşturması: Fatma Betül Sayan Kaya tutuklandı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dwturkce · 08:31] Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
+     "quote": "Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -182,9 +172,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -192,16 +180,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama olgusunu Agos parti kimliğini ('AKP'li eski bakan'), Haber7 diğer iki şüphelinin serbest kalmasını, Vatan soruşturmanın kurumsal adını ('SPK soruşturması'), DW Türkçe ise 'Fon krizi' bağlamını öne çıkararak veriyor.",
-   "alternative_explanation": "Başlık uzunluğu ve okur kitlesinin bildiği bağlam, hangi boyutun öne çıktığını belirliyor olabilir; farklı vurgu farklı bilgi ihtiyacına yanıt olabilir.",
+   "mechanism": "agos 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. agos başlığı kişinin AKP'li olduğunu öne çıkarıyor, dwturkce olayı 'Fon krizi' bağlamına yerleştiriyor.",
+   "alternative_explanation": "AKP'li ifadesi kişiyi tanıtan bir unvan olarak da okunabilir; fark kurum üslubundan kaynaklanabilir.",
    "missing_context": [
-    "Başlıkların aynı saat aralığında aynı bilgiye sahip olarak yazılıp yazılmadığı."
+    "Haberlerin tam metni",
+    "Kurumların benzer haberlerdeki etiketleme alışkanlığı"
    ]
   },
   {

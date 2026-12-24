@@ -97,17 +97,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
+     "quote": "[ahaber · 20:35] Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bekir Bozdağ'ın vefatına ilişkin paylaşım yapan 69 sosyal medya hesabına erişim engeli",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bozdağ'ın görev zamanındaki faaliyetlerini eleştiren sosyal medyada paylaşımları hakkında soruşturma başlatıldı",
+     "quote": "[t24 · 20:14] Bekir Bozdağ’ın vefatının ardından yapılan paylaşımlara soruşturma: 69 sosyal medya hesabına erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -117,8 +112,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -126,14 +120,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı soruşturmayı bir başlık ölen kişinin hatırasına yönelik zararla, bir başkası erişim engeli sayısıyla, bir diğeri paylaşımların eleştiri niteliğiyle öne çıkarıyor.",
-   "alternative_explanation": "Vurgu farkı kurumların farklı kaynak metinlerini kullanmasından doğabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: ahaber 'erişim engeli', t24 'soruşturma: erişim engeli'. ahaber paylaşımları kendi sözleriyle 'hatırasına çirkin saldırı' olarak öne çıkarıyor; t24 ise başlatılan soruşturmayı başa koyuyor.",
+   "alternative_explanation": "Paylaşımların içeriği gerçekten hakaret içerikliyse bu nitelendirme olgusal özet olarak da okunabilir.",
+   "missing_context": [
+    "Engellenen paylaşımların içeriği",
+    "Başsavcılık açıklamasının tam metni"
+   ]
   },
   {
    "card_id": "labeling",

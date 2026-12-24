@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Devlet Bahçeli'nin kız kardeşi Serpil Bahçeli'den acı haber! Başkan Erdoğan'dan taziye",
+     "quote": "[sozcu · 19:53] Devlet Bahçeli'nin kız kardeşi Serpil Bahçeli hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Devlet Bahçeli'nin ablası Serpil Bahçeli kim, kiminle evli, mesleği ne?",
+     "quote": "[sabah · 19:52] MHP Genel Başkanı Devlet Bahçeli'nin acı günü! Kız kardeşi Serpil Bahçeli hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm olgusunda bir başlık siyasi taziyeyi, diğeri kişisel yaşam ayrıntılarını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "sozcu ve sabah 'hayatını kaybetti' diyor; sabah yalnızca 'MHP Genel Başkanı' unvanını ve 'acı günü' ifadesini ekliyor. Taziye ve cenaze başlıkları sonraki aşamalar.",
+   "alternative_explanation": "Unvan, kim olduğunu tanıtan ayrıntıdır.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Haber metinlerinin tamamı"
    ]
   },
   {

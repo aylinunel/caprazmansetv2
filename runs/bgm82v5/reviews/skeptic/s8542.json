@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgununda 3 tutuklama daha: Eski Takasbank Genel Müdürü Yunus Arıncı cezaevine gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması. Eski Takasbank Genel Müdürü Yunus Arıncı dahil üç kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu soruşturması: Eski Takasbank Genel Müdürü'nün de aralarında olduğu 3 kişiye tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar 'cezaevine gönderildi' ve ntv 'tutuklandı' aynı kararı veriyor; fark 'vurgun' sözcüğü. evrensel 'tutuklama talebi' önceki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; istifa haberleri ayrı olgu.",
+   "missing_context": [
+    "Tutuklama gerekçesi"
+   ]
+  }
+ ]
+}

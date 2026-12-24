@@ -46,16 +46,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Trump duyurdu! Türkiye'ye F-35'leri vereceğiz...Pentagon S-400'leri işaret etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "ABD Başkanı Trump: Türkiye'ye F-35'leri vereceğiz",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
      "kind": "behavioral"
     },
     {
@@ -70,22 +65,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Kurumların çoğu yalnızca F-35 teslimatını başlığa taşırken bazıları S-400'lerin elden çıkarılması koşulunu da başlığa ekliyor.",
-   "alternative_explanation": "S-400 koşulu açıklamanın kendi parçasıdır; başlık uzunluğu sınırı hangi parçanın alındığını açıklayabilir.",
+   "mechanism": "Başlıklarda ana fiil 'vereceğiz'; hepsi Trump'ın sözünü aktarıyor. S-400 ve Hegseth noktaları da konuşmacılara atfedilen sözler, kurumun kendi sözü değil.",
+   "alternative_explanation": "Fark, konuşmacının sözünün hangi kısmının alıntılandığından kaynaklanıyor.",
    "missing_context": []
   },
   {

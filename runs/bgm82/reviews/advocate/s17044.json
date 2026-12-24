@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "[ensonhaber · 15:04] Çorum'da 5.5 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[ahaber · 15:04] Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 16:12] Çorum'da 5,5 büyüklüğünde deprem: Prof. Dr. Okan Tüysüz'den ilk yorum",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 15:05] Çorum'da peş peşe depremler",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı depremi ahaber etkilenen alan ve eğitime ara, ntv uzman yorumu, t24 art arda depremler üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar ellerindeki farklı ek bilgileri başlığa taşımış olabilir.",
+   "mechanism": "ensonhaber ve ahaber 'deprem' bildirir; ahaber hissedilen illeri ve 'eğitime 1 gün ara' sonucunu ekler; bunun ayrı boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Eğitim arası resmi bir duyuru olarak eklenmiş olabilir.",
    "missing_context": [
-    "Yok"
+    "Ledelerin tamamı",
+    "Eğitim kararının duyuru saati"
    ]
   },
   {

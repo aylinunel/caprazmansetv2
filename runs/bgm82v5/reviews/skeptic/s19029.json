@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ’ın vefatının ardından yapılan paylaşımlara soruşturma: 69 sosyal medya hesabına erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller: ahaber 'erişim engeli' (getirildi), t24 'soruşturma: erişim engeli'; aynı başsavcılık işlemi. ahaber başlığı paylaşımları merhumun hatırasına 'çirkin saldırı' olarak nitelendirip mağdur tarafını öne alıyor; t24 ise soruşturmanın kendisini öne alıyor ve paylaşımları nitelendirmiyor. Nitelendirme tırnak içinde ya da bir konuşmacıya atfedilmiş değil.",
+   "alternative_explanation": "ahaber'in nitelemesi başsavcılık açıklamasındaki 'hakaret' suç tanımının özeti olabilir; fark vurgu değil üslup farkı olarak da görülebilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni",
+    "Engellenen paylaşımların içeriği"
+   ]
+  }
+ ]
+}

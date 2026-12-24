@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İrfan Can Kahveci'den şampiyonluk sözleri!",
+     "quote": "İrfan Can Kahveci'den Sergen Yalçın'a olay gönderme: Gol sevinci gündem oldu (VİDEO)",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İrfan Can Kahveci'den Milli Takım açıklaması: Davet gelmeyince üzüldüm",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İrfan Can Kahveci'den Sergen Yalçın açıklaması! \"Hiçbir alakası yok\"",
+     "quote": "İrfan Can Kahveci’den Sergen Yalçın’a olay gönderme! A Milli Takım kadrosuna alınmamıştı",
      "kind": "behavioral"
     }
    ],
@@ -70,24 +65,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Oyuncunun maç sonu açıklamasını Cumhuriyet şampiyonluk sözleriyle, Habertürk kadroya çağrılmamanın üzüntüsüyle, Star göndermeyi reddetmesiyle başlığa taşıyor; aynı açıklamanın farklı boyutları öne çıkıyor.",
-   "alternative_explanation": "Oyuncu birden fazla konuda konuşmuş olabilir; her kurum açıklamanın farklı bir bölümünü aktarıyor.",
+   "mechanism": "yenisafak ve sozcu 'olay gönderme' diyor; sozcu yalnızca kadroya alınmama arka planını ekliyor.",
+   "alternative_explanation": "Diğer başlıklar oyuncunun sonraki açıklamasını aktarıyor; bu farklı aşama ve alıntı.",
    "missing_context": [
-    "Açıklamanın tam metni ve konuların sırası"
+    "Oyuncunun açıklamasının tam metni"
    ]
   },
   {

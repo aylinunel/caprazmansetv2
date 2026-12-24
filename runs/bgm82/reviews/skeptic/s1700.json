@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Merkez Bankası 9 ay sonra ilk kez faiz indirdi: Politika faizinde 100 baz puanlık indirim",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Merkez Bankası faiz kararını açıkladı — Türkiye Cumhuriyet Merkez Bankası, politika faizini yüzde 36 olarak belirledi.",
+     "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Son dakika... Merkez Bankası yılın yedinci faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2026 Ekim Merkez Bankası faiz kararı ne zaman? Ekonomistlerin beklentileri ne yönde?",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +27,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "evrensel indirimin tarihsel ilkliğini, ntv yalnızca yeni seviyeyi, sozcu kararın yılın kaçıncısı olduğunu öne çıkarıyor.",
-   "alternative_explanation": "ntv ve sozcu başlıkları karar anında son dakika formatında yayımlanmış olabilir; ayrıntı sonradan eklenmiş olabilir.",
+   "mechanism": "karar 'indirdi' ve sozcu 'açıkladı' aynı kararı veriyor; karar 9 ay sonraki ilk indirimi, sozcu yılın yedinci kararını öne alıyor. cumhuriyet 'ne zaman' önceki aşama.",
+   "alternative_explanation": "Her iki ek de sayı/zaman ayrıntısı sayılabilir.",
    "missing_context": [
-    "Başlıkların güncellenme geçmişi"
+    "Kararın metni",
+    "Piyasa beklentisi"
    ]
   },
   {

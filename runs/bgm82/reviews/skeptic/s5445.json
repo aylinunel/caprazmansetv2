@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Devlet Bahçeli'nin kız kardeşi Serpil Bahçeli'den acı haber! Başkan Erdoğan'dan taziye",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Devlet Bahçeli'nin ablası Serpil Bahçeli kim, kiminle evli, mesleği ne?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Devlet Bahçeli'nin kız kardeşi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MHP Genel Başkanı Devlet Bahçeli'nin acı günü! Kız kardeşi Serpil Bahçeli hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberini bir kurum Erdoğan'ın taziyesiyle, bir başkası merhumun özel hayatına dair sorularla, diğerleri sade biçimde veriyor.",
-   "alternative_explanation": "Taziye ve biyografi bilgisi ölüm haberlerinin olağan bileşenleridir.",
-   "missing_context": [
-    "Taziye mesajlarının tam listesi"
-   ]
+   "mechanism": "İki başlığın ana fiili 'hayatını kaybetti'. sabah aynı ana iddiayı taşıyıp yalnızca unvan ve isim ekliyor; taziye ve biyografi başlıkları ayrı adımlar.",
+   "alternative_explanation": "Farklar unvan, isim ve üslup ayrıntısından ibaret.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",

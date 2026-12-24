@@ -1,0 +1,46 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı, Belçika maçı için İzmir'de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı, Belçika maçı hazırlıklarını tamamladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı, UEFA Uluslar A Ligi’nde Belçika’ya 2-1 yenildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar hazırlık, şehre varış ve maç sonucu gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklılık olayın farklı anlarına ait haberlerden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

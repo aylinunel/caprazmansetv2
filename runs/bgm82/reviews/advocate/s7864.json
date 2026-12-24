@@ -59,21 +59,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Tümgeneral oğlu Dorukhan Büyükışık davasında 22 saatlik duruşma!",
+     "quote": "22 saat süren duruşma: 12 tahliye kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dorukhan Büyükışık davasında 12 sanığa tahliye",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Duruşma 20 saat sürdü! Dorukhan Büyükışık davasında yeni gelişme",
+     "quote": "8 yıl önce şantiyede ölü bulunmuştu: Dorukhan Büyükışık davasında 12 tahliye",
      "kind": "behavioral"
     }
    ],
@@ -83,24 +78,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ara kararı bir başlık maktulün babasının rütbesi ve duruşma süresiyle, bir başlık tahliye sayısıyla, bir başka başlık ise yalnızca duruşma süresiyle öne çıkarıyor.",
-   "alternative_explanation": "Duruşmanın olağandışı uzunluğu ve ailenin kimliği haber değeri taşıyan olgusal ayrıntılardır.",
+   "mechanism": "NTV ve Karar 'tahliye (kararı)' ile aynı ara kararı verir. NTV duruşmanın süresini, Karar ölümün arka planını öne alır; bunların ayrı boyut mu süre/tarih ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Süre ve arka plan, okura bağlam vermek için eklenmiş olabilir; tahliye sayısı 12/13 arasında değişiyor.",
    "missing_context": [
-    "Kararın tam içeriği"
+    "Ara kararın tam metni yok."
    ]
   },
   {

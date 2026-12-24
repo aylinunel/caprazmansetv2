@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde gözaltı sayısı 7'ye yükseldi",
+     "quote": "Çağla Tuğaltay cinayetinde 26 yıl sonra operasyon: 5 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "26 yıl sonra Çağla Tuğaltay cinayetinde operasyon: 5 gözaltı",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gözaltı gelişmesini ahaber adli inceleme sayıları, mynet açıklamayı yapan bakan, sol ise operasyon ve gözaltı sayısı üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar ellerindeki bilginin farklı yönlerini haber değeri yüksek buldukları için öne çıkarmış olabilir.",
+   "mechanism": "haberturk ve star ikisi de '5 gözaltı' bildiriyor. star başlığın başına parmak izi ve DNA sayılarını koyuyor; bu ayrı bir boyut mu yoksa yalnızca rakam ekleyen bir ayrıntı mı, belirsiz.",
+   "alternative_explanation": "Delil sayıları ana iddiayı değiştirmeyen bir ayrıntı olabilir; 7 gözaltı bildiren başlık ise farklı bir aşamayı aktarıyor.",
    "missing_context": [
-    "Bakan açıklamasının tam metni"
+    "Delil sayılarının soruşturmadaki önemi bilinmiyor."
    ]
   },
   {

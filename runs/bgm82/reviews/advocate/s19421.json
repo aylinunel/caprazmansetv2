@@ -121,22 +121,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! Türk'ten Devlet Bahçeli'ye teşekkür",
+     "quote": "[sol · 14:17] Mardin ve Siirt'te kayyım yönetimleri bitiyor: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[aa · 04:46] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
      "kind": "behavioral"
     }
    ],
@@ -146,9 +136,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -156,16 +144,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iade olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kayyım yönetiminin sona ermesi, Türk'ün Bahçeli'ye teşekkürü, başkanların parti kimliği ya da yalın iade.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı tamamlayıcı bilgilere ulaşmış olabilir.",
+   "mechanism": "sol 'kayyım yönetimleri bitiyor: ... iade edildi' ile sonucu, takvim 'DEM'li iki başkan göreve iade' ile parti bağlantısını öne çıkarır.",
+   "alternative_explanation": "Her iki bilgi de olgusal bağlamdır; seçim yer darlığından olabilir.",
    "missing_context": [
-    "Teşekkür açıklamasının yayımlanma saati bilinmiyor."
+    "İçişleri Bakanlığı açıklamasının tamamı"
    ]
   },
   {

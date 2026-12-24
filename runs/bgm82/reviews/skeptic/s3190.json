@@ -50,7 +50,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -59,7 +59,7 @@
     },
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne 'yolsuzluk' operasyonu! 19 kişi hakkında gözaltı kararı",
+     "quote": "SON DAKİKA | Esenyurt Belediyesi'ne rüşvet operasyonu: 17 gözaltı",
      "kind": "behavioral"
     },
     {
@@ -74,24 +74,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonda star başkan yardımcısını, turkiyegz gözaltı kararı sayısını, ntv tutuklama sonucunu öne çıkarıyor.",
-   "alternative_explanation": "Fark farklı saatlerde güncellenen gelişmelerden (gözaltı, tutuklama) kaynaklanabilir.",
+   "mechanism": "star 'operasyonu' (gözaltı) ve sabah 'operasyonu' (gözaltı) aynı Esenyurt operasyonunu veriyor; fark suçlama sözcüğü ve unvan. ntv 'tutuklandı' sonraki aşama.",
+   "alternative_explanation": "Suçlama sözcüğü farkı ayrıntı; Bayraklı ve Çeşme ayrı olaylar.",
    "missing_context": [
-    "Başlıkların güncellenme zamanları"
+    "Resmi suçlama"
    ]
   },
   {

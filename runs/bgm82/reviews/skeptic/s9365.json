@@ -40,16 +40,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 08:27] Mustafa Sarıgül soruşturması: 17 kişi hakkında gözaltı kararı",
+     "quote": "Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 08:29] Sarıgül soruşturmasında yeni dalga operasyon: 15 kişi gözaltına alındı",
+     "quote": "Kara para iddiasına yeni operasyon: Sarıgül soruşturmasında 19 gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -64,14 +64,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Hürriyet gözaltı kararı sayısını, BirGün fiilen gözaltına alınan sayıyı öne çıkarıyor; ancak bu fark aynı boyutun (sayı) iki ölçüsü olduğundan kartın aradığı boyut farkı belirgin değil.",
-   "alternative_explanation": "İki sayı da aynı savcılık açıklamasından gelen olgusal bilgilerdir.",
+   "mechanism": "İki başlığın ana fiili operasyon ve 'gözaltı kararı'. cnnturk aynı ana iddiayı taşıyıp yalnızca suçlama ifadesi ve farklı sayı ekliyor.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki resmî bilgilere dayanıyor olabilir.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Resmî gözaltı sayısı"
    ]
   },
   {

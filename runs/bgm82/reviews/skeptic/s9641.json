@@ -86,8 +86,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Kırmızı bültenle aranan organize suç örgütü elebaşı Sercan Sayal Yunanistan'dan getirildi",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
@@ -95,7 +100,7 @@
     },
     {
      "source": "text",
-     "quote": "Kırmızı bültenle aranan Sercan Sayal Yunanistan'dan Türkiye'ye getirildi",
+     "quote": "İzmir'de terör estiriyordu! Kırmızı bültenle aranan Sercan Sayal Türkiye’ye getirildi",
      "kind": "behavioral"
     }
    ],
@@ -105,22 +110,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı iade bir kurumda suç kayıtları, diğerinde usul açısından öne çıkarılıyor.",
-   "alternative_explanation": "—",
+   "mechanism": "hurriyet 'getirildi', tgrt 'getirildi', mynet 'getirildi': aynı iade; suç kaydı sayıları ve 'terör estiriyordu' ibaresi ana iddiaya eklenen arka plan/ayrıntı.",
+   "alternative_explanation": "Suç geçmişi kimliği tanıtan arka plandır.",
    "missing_context": [
-    "—"
+    "Diğer başlıkların yakalanma/tutuklanma gibi farklı aşamalara ait olması"
    ]
   },
   {

@@ -44,16 +44,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "quote": "[ntv · 20:58] Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kore Savaşı'ndan Hollywood'a uzanan bir hayat! Michael Caine'e 93 yaşında veda",
+     "quote": "[birgun · 20:54] İki Oscar ödüllü oyuncu Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 20:10] Michael Caine 93 Yaşında Hayatını Kaybetti: Efsane Oyuncunun Ölüm Nedeni Açıklanmadı",
      "kind": "behavioral"
     }
    ],
@@ -63,21 +68,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberinde başlıklar farklı yönleri öne çıkarıyor (Batman rolü, yaşam öyküsü, Oscar).",
-   "alternative_explanation": "Bunlar olgunun karşıt boyutları değil, aynı kişinin tanıtıcı özellikleridir.",
-   "missing_context": []
+   "mechanism": "ntv, birgun ve onedio 'hayatını kaybetti' fiiliyle aynı ölümü veriyor; 'Alfred', 'İki Oscar ödüllü' ve ölüm nedeni ifadeleri kimliği tanıtan ayrıntı.",
+   "alternative_explanation": "Ünlü birinin ölümünde kurumlar onu tanınır rolüyle anar; bu ayrı bir boyut değil kimlik ayrıntısı.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

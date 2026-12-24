@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BUDO'da hava engeli: 8 sefer iptal",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'iptal'. Her iki başlık da iptali ve hava nedenini veriyor; ana iddia aynı.",
+   "alternative_explanation": "Farklar ifade ve sayı güncellemesinden ibaret.",
+   "missing_context": []
+  }
+ ]
+}

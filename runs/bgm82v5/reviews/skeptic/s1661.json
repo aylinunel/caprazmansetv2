@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fransa'da protestolar durdurulamıyor! Hükümetten sokağa çıkma yasağı talimatı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "turkiyegz 'talimat' ve sozcu 'talimat' aynı hükümet kararını veriyor; turkiyegz durdurulamayan protestoları (neden), sozcu OHAL ihtimalini (sonuç) öne çıkarıyor.",
+   "alternative_explanation": "OHAL ve protesto vurgusu farklı ajans metinlerinden ya da güncelleme saatinden kaynaklanabilir.",
+   "missing_context": [
+    "Haber metinlerinin tamamı",
+    "OHAL bilgisinin kaynağı"
+   ]
+  }
+ ]
+}

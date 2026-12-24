@@ -165,21 +165,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[mynet · 08:30] SON DAKİKA | Fon soruşturmasında 4 yeni tutuklama kararı!",
+     "quote": "[ahaber · 08:46] Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Şüphelilerden 4'ü tutuklanırken, 2 şüpheli adli kontrol şartıyla serbest bırakıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 09:03] Fon soruşturmasında yeni gelişme! 4 şüpheli daha tutuklandı",
+     "quote": "[dha · 08:58] Sermaye piyasası soruşturmasında 4 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -189,23 +184,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama kararını veren kurumlar farklı boyutları öne çıkarıyor: biri tutuklamaların yeniliğini ve birikimini ('yeni', 'daha'), biri serbest bırakılanları da içeren tabloyu veriyor.",
-   "alternative_explanation": "Vurgu farkı kurumların soruşturmayı önceki aşamalarıyla birlikte izlemesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'tutuklandı' diyor; ana iddia aynı. Sevk ve talep başlıkları farklı aşamalar.",
+   "alternative_explanation": "Soruşturmanın adı ('fon' / 'sermaye piyasası') ajans tercihine bağlı.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "thematic-framing",

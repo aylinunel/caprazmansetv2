@@ -47,13 +47,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "20 yaşında Formula 1'in en genç şampiyonu oldu",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Kimi Antonelli 2026 Formula 1 dünya şampiyonu oldu",
@@ -61,7 +56,7 @@
     },
     {
      "source": "text",
-     "quote": "Kimi Antonelli: 'Garajda doğan' ve pistte büyüyen dünya şampiyonu",
+     "quote": "Kimi Antonelli, Formula 1 tarihinin en genç şampiyonu oldu",
      "kind": "behavioral"
     }
    ],
@@ -71,24 +66,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı şampiyonluğu bir başlık yaş ve rekorla, bir başlık yalnızca unvanla, bir başlık ise pilotun yaşam öyküsüyle öne çıkarıyor.",
-   "alternative_explanation": "Biyografik haber, şampiyonluk haberinden sonra yayımlanan farklı türde bir içerik olabilir.",
+   "mechanism": "AA ve TRT Haber 'şampiyonu oldu' ile aynı sonucu verir; TRT Haber yalnızca rekoru ekler, AA'nın öne aldığı farklı bir nokta yok.",
+   "alternative_explanation": "Rekor bilgisi aynı iddianın ayrıntısıdır.",
    "missing_context": [
-    "Haberlerin türü (son dakika ya da profil yazısı)"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

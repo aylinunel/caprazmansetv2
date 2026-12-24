@@ -271,21 +271,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 11:17] İsrail'de Netanyahu dönemi sona eriyor: Olası Eisenkot iktidarı bölge için ne anlama geliyor?",
+     "quote": "İsrail'de Netanyahu dönemi bitiyor! Eisenkot hükümeti kurdu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 00:39] İsrail'de Eisenkot hükümeti kurduğunu açıkladı: Netanyahu'dan ilk yanıt",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[karar · 22:44] 18 yıllık Netanyahu dönemi sona eriyor",
+     "quote": "Gadi Eisenkot, İsrail'de hükümeti kurduğunu duyurdu",
      "kind": "behavioral"
     }
    ],
@@ -295,24 +290,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gelişme için BirGün bölgesel etkileri, Cumhuriyet Netanyahu'nun ilk yanıtını, Karar 18 yıllık dönemin sona ermesini başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde ve farklı bilgi aşamalarında haber yapıyor; vurgu farkı haber güncellemesinden de kaynaklanabilir.",
+   "mechanism": "tgrt 'kurdu', dha 'kurduğunu duyurdu' diyor. tgrt başa Netanyahu'nun bitişini koyuyor ama dha'nın iddiasını da taşıyor; 'sona eriyor' henüz gerçekleşmemiş bir adım olduğundan ayrı boyut mu yoksa ayrı aşama mı, belirsiz.",
+   "alternative_explanation": "Netanyahu döneminin bitişi güvenoyuna bağlı ileri bir aşama; başlıklar farklı aşamaları karıştırıyor olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri yok."
+    "Güven oylamasının sonucu bu metinde yok."
    ]
   }
  ]

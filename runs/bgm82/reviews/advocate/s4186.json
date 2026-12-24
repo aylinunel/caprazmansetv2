@@ -155,7 +155,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -164,7 +164,7 @@
     },
     {
      "source": "text",
-     "quote": "adli kontrol kararına yapılan itiraz üzerine yeniden gözaltına alınan eski AK Parti milletvekili, araştırma ve kampanya şirketi kurucusu Ertan Aydın tutuklandı",
+     "quote": "Fon soruşturmasında Ertan Aydın tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -179,17 +179,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1
+      0
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamayı Sol kişinin parti kimliği üzerinden, Türkiye Gazetesi ise usul (itiraz üzerine yeniden gözaltı) ve meslek üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu kurumların haber kaynağı ve yer kısıtından kaynaklanabilir.",
+   "mechanism": "sol ve Türkiye Gazetesi 'tutuklandı' fiiliyle aynı kararı verir. sol parti bağını (AKP'li eski vekil) öne alır; bu bir taraf boyutu da kimliği belirten unvan ayrıntısı da olabilir.",
+   "alternative_explanation": "Parti ve eski görev, kişiyi tanıtmak için eklenmiş unvan olabilir; ayrıca gözaltı ve ev hapsi başlıkları farklı aşamaları veriyor.",
    "missing_context": [
-    "Tutuklama gerekçesinin içeriği"
+    "Tutuklama gerekçesi ve kararın tam metni yok."
    ]
   },
   {

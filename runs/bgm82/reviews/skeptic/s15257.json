@@ -58,12 +58,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile İstanbul'da görüşecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
+     "quote": "Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
      "kind": "behavioral"
     }
    ],
@@ -79,13 +79,17 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı görüşmede Sabah Erdoğan'ın Ege mesajını, Habertürk görüşmenin bitişini başlığa taşıyor.",
-   "alternative_explanation": "Fark, görüşme sonrası açıklamanın ne zaman bilindiğine ve haberin gelişen anlarına bağlı olabilir; Habertürk girişinde aynı mesajı veriyor, yani aynı olgunun farklı boyutu değil, farklı aşaması öne çıkıyor olabilir.",
+   "mechanism": "aa ve haber7 ikisi de 'görüşecek' der; aa öznesi Erdoğan, haber7 öznesi Tasulas ve 'kritik ziyaret'. Özne değişimi ve sıfat ayrı bir boyut mu yoksa ayrıntı mı belirsiz; görüşme sonrası başlıklar farklı aşamadadır.",
+   "alternative_explanation": "Ziyaret eden tarafı özne yapmak sıradan bir yazım tercihi olabilir.",
    "missing_context": [
-    "Başlıkların yayımlandığı anda Ege mesajının kamuoyuna açıklanıp açıklanmadığı"
+    "Görüşmenin gündemi",
+    "Resmi açıklamanın dili"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 16:11] Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 16:17] Apple Yönetim Kurulu Üyesi Beştepe’de! Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "hurriyet 'kabul etti', akit 'kabul etti'. akit yalnızca yer (Beştepe) ve unvan ekliyor; aynı ana iddia.",
+   "alternative_explanation": "Unvan farkları Cook'un görev değişikliğine ilişkin bilgi farkı olabilir.",
+   "missing_context": [
+    "Cook'un güncel unvanı"
+   ]
+  }
+ ]
+}

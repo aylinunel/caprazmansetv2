@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
+     "quote": "Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "CHP'nin 5. Genel Başkanı, eski TBMM Başkanı Hikmet Çetin, 89 yaşında hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Eski TBMM Başkanı Hikmet Çetin'in ailesine hastanede taziye ziyareti",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberini bir kurum iktidar partisinden gelen başsağlığıyla, bir başkası taziye ziyaretiyle, diğerleri ölümün kendisiyle başlığa taşıyor.",
-   "alternative_explanation": "Taziye mesajları ve ziyaretleri haberin gerçek ve sonradan gelişen ayrıntılarıdır; farklı yayın saatleri farklı ayrıntıların öne çıkmasını açıklayabilir.",
-   "missing_context": [
-    "Başlıkların yayın saatine göre güncellenip güncellenmediği bilinmiyor."
-   ]
+   "mechanism": "Başlıklarda ana fiil 'hayatını kaybetti' / 'vefat etti'. Fark yalnızca kişiyi tanıtan unvan (TBMM Başkanı ya da CHP Genel Başkanı); kart bunu ayrıntı sayıyor.",
+   "alternative_explanation": "Çetin'in birden fazla üst görevi olduğundan unvan seçimi olağan.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

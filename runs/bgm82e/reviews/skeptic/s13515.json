@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 14:07] DEM Parti İmralı Heyeti, Abdullah Öcalan ile görüşmek üzere İmralı Adası'na gitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 14:20] DEM Parti İmralı heyeti, adada Öcalan ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:43] DEM Parti Heyeti İmralı'dan döndü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar gidiş, görüşme ve dönüş gibi farklı aşamaları veriyor; aynı aşamadakiler aynı noktada.",
+   "alternative_explanation": "Farklar hikâyenin aşamalarından geliyor.",
+   "missing_context": []
+  }
+ ]
+}

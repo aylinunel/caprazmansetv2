@@ -100,21 +100,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 03:10] Bodrum açıklarında 4.2 büyüklüğünde deprem",
+     "quote": "[karar · 18:48] Muğla'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 03:04] AFAD büyüklüğünü açıkladı! Muğla'da deprem meydana geldi",
+     "quote": "[haberler · 18:49] Muğla'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 03:09] Ege Denizi'nde 4,2 büyüklüğünde deprem",
+     "quote": "[onedio · 18:57] Muğla'da 4.6 Büyüklüğünde Deprem: Çevre İllerden de Hissedildi",
      "kind": "behavioral"
     }
    ],
@@ -130,7 +130,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -138,9 +138,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı depremi bir başlık yakın turistik ilçe, biri resmi kurumun açıklaması, biri denizdeki merkez üssü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Başlık farkları yerel okur ilgisi ya da kaynak gösterme tercihleriyle açıklanabilir.",
-   "missing_context": []
+   "mechanism": "Muğla 4,6 depremi başlıkları aynı fiili ve büyüklüğü veriyor; Onedio yalnızca 'Çevre İllerden de Hissedildi' ayrıntısını ekliyor. Ege 4,2 ve Erzurum depremleri ayrı olaylardır.",
+   "alternative_explanation": "Farklar yer ve ayrıntı farkıdır.",
+   "missing_context": [
+    "AFAD açıklamasının tam metni"
+   ]
   },
   {
    "card_id": "thematic-framing",

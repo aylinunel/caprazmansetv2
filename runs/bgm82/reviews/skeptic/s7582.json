@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda 5 şüpheliye ceza istemi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İddianame: Fenerbahçe'nin otobüsüne saldırı planlı",
+     "quote": "Fenerbahçe otobüsüne saldırı soruşturmasında yeni iddianame: 5 şüpheli için istenen ceza belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +22,17 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı iddianameyi bir kurum aradan geçen 11 yıl, bir başkası ceza istemi, bir diğeri saldırının planlı olduğu tespiti üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar iddianamenin farklı olgusal öğelerini seçiyor; ayrıntıların bir kısmı sonraki gün ortaya çıkmış.",
+   "mechanism": "İki başlığın ana fiili iddianame hazırlanması. t24 aradan geçen süreyi, sabah istenen cezayı ekliyor; bunların ayrı boyut mu yoksa tarih/sayı ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Eklenen bilgiler iddianamenin ayrıntıları olup ana iddiayı değiştirmiyor olabilir.",
    "missing_context": [
     "İddianamenin tam metni"
    ]

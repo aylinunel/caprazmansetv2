@@ -41,16 +41,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "7 şüpheliden 2'si tutuklandı, 5'i ise adli kontrol tedbiriyle serbest bırakıldı",
+     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme!",
+     "quote": "26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -65,13 +65,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "BirGün tutuklananlarla birlikte serbest bırakılanları, Takvim dosyanın 26 yıldır çözülemediğini öne çıkarıyor.",
-   "alternative_explanation": "Farklar büyük ölçüde başlık uzunluğu ve haberin farklı aşamalarından kaynaklanıyor; aynı olgunun karşıt boyutlarının seçildiği açık değil.",
-   "missing_context": []
+   "mechanism": "t24 'tutuklandı', takvim 'tutuklama' bildirir; takvim yalnızca davanın yaşını arka plan olarak ekler. Ana iddia aynıdır; DNA ve sevk haberleri farklı aşamadır.",
+   "alternative_explanation": "26 yıllık geçmiş haberin bilinen arka planıdır.",
+   "missing_context": [
+    "Tutuklananların kimliği"
+   ]
   },
   {
    "card_id": "word-choice",

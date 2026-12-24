@@ -61,22 +61,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 23:30] 2 sağlık çalışanını darp etmekten tutuklanmıştı",
+     "quote": "[birgun · 23:49] Sağlık çalışanını darbeden AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[star · 23:32] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 23:34] Kasten yaralama suçundan tutuklanmıştı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 23:37] Kırıkkale'de hastanede sağlık çalışanlarını yaralayan Belediye Başkanı görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -86,9 +76,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -96,16 +84,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırmayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: sağlık çalışanlarının darp edilmesi, Bakanlık duyurusu ya da suçun hukuki adı.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı kaynak metinleri kullanmasından kaynaklanabilir.",
+   "mechanism": "birgun 'Sağlık çalışanını darbeden AKP'li ... görevden uzaklaştırıldı' ile nedeni ve partiyi, star 'İçişleri Bakanlığı duyurdu: ... görevden uzaklaştırıldı' ile kararın kaynağını öne çıkarır.",
+   "alternative_explanation": "Gerekçe ve parti bilgisi bilinen olgulardır; yer darlığı seçimi etkilemiş olabilir.",
    "missing_context": [
-    "Kurumların kaynak aldığı metinler bilinmiyor."
+    "Bakanlık açıklamasının tamamı"
    ]
   },
   {

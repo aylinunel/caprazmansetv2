@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti'de üst düzey istifa: Hayati Yazıcı görevi bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'istifa etti', milligazete 'görevi bıraktı' diyor; aynı istifa. birgun kendi sözleriyle istifayı fon vurgunu krizine bağlıyor, milligazete istifanın parti içindeki üst düzey niteliğini öne koyuyor.",
+   "alternative_explanation": "Fon bağlantısı ledde geçen bir arka plan olabilir; 'üst düzey' ifadesi kişinin görevini belirten bir ayrıntı da sayılabilir.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni yok."
+   ]
+  }
+ ]
+}

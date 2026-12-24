@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
+     "quote": "[dwturkce · 13:45] İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "TCMB enflasyon tahminlerini yükseltti",
+     "quote": "[karar · 13:54] Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Karar emekli ve memur zammını (kim etkilenir), DW Türkçe gerekçeyi, Habertürk yalnızca tahmin artışını öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "dwturkce 'yükseltti', karar 'yükseltti'. Aynı tahmin artışı; dwturkce nedeni (İran savaşı) öne alıyor, karar emekli ve memur zammına etkisini öne alıyor.",
+   "alternative_explanation": "Kurumlar farklı okur ilgisine (ekonomi analizi, maaş hesabı) hizmet ediyor olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Enflasyon Raporu'nda belirtilen gerekçeler"
    ]
   },
   {

@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi, 3 kişinin durumu ağır",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: Yaralılar var",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın! Yaralılar var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul Küçükçekmece'de 5 katlı binada yangın paniği!",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "BirGün ölümü ve ağır yaralıları, Sözcü yalnızca yaralıları, Takvim paniği başlığa taşıyor.",
-   "alternative_explanation": "Ölüm ve yaralı farkı aynı boyutun (kayıplar) farklı bilgi düzeyinde verilmesi olabilir; ölüm bilgisi bazı kurumlara sonradan ulaşmış olabilir.",
+   "mechanism": "trthaber ve cumhuriyet aynı yangını bildirir; fark can kaybı bilgisidir, yani güncellenen sayı. Ana iddia aynıdır.",
+   "alternative_explanation": "Fark bilginin zamanla netleşmesinden gelir.",
    "missing_context": [
-    "Ölüm bilgisinin resmi olarak açıklandığı saat"
+    "Kesin can kaybı ve yaralı sayısı"
    ]
   },
   {

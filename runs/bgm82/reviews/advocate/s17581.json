@@ -3,17 +3,22 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "A Milli Takım ikinci torbada! EURO 2028 Elemeleri'nde Türkiye'nin muhtemel rakipleri",
-     "kind": "statement"
+     "quote": "[aa · 08:55] Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Türkiye'nin EURO 2028 elemelerindeki rakipleri belli oldu — A Milli Futbol Takımı, 2028 Avrupa Şampiyonası (EURO 2028) elemeleri I Grubu'nda",
-     "kind": "statement"
+     "quote": "[posta · 20:52] A Milli Takım'ın EURO 2028 Elemeleri'nde rakipleri belli oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 20:57] Türkiye'nin EURO 2028 Elemeleri'ndeki rakipleri belli oldu! İşte A Milli Takım'ın oynayacağı maçlar",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -22,22 +27,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Bazı kurumlar torba konumunu ya da olası rakipleri, bazıları kesinleşen grubu öne çıkarıyor.",
-   "alternative_explanation": "Başlık farkları büyük ölçüde haberlerin kura öncesi ve sonrası farklı anlarda yazılmasından kaynaklanıyor.",
+   "mechanism": "'Belli oldu' başlıkları (AA, Posta, TGRT) aynı fiili ve aynı iddiayı veriyor; 'belli oluyor' başlıkları kura öncesine ait farklı aşamadır.",
+   "alternative_explanation": "Farklar aşama ve yazım farkıdır.",
    "missing_context": [
-    "Aynı anda yayımlanan başlıkların karşılaştırılabileceği yeterli örnek yok."
+    "Kura sonuçlarının ayrıntısı"
    ]
   },
   {

@@ -105,7 +105,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -114,12 +114,7 @@
     },
     {
      "source": "text",
-     "quote": "[birgun · 10:23] Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 10:35] SON DAKİKA: Milyonlarca kişi merakla bekliyordu: Asgari ücrette ilk toplantı tarihi belli oldu!",
+     "quote": "[karar · 10:24] Asgari ücrette ilk toplantı tarihi belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -129,23 +124,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı toplantı tarihini veren kurumlar başlıkta farklı boyutları öne çıkarıyor: mevcut ücret ve zam, işçi-işveren pazarlığı, kamuoyu beklentisi.",
-   "alternative_explanation": "Kurumlar okur kitlelerinin ilgisine göre farklı yönleri seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da asgari ücret toplantı tarihinin 'netleşti/belli oldu'ğunu bildiriyor; tgrt'nin rakamı ayrıntı. İzleme Komisyonu başlıkları ayrı bir olay.",
+   "alternative_explanation": "Farklı komisyon haberleri yanlış kümelenmiş olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "metaphorical-framing",

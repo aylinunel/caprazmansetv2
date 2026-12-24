@@ -54,16 +54,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bakan Uraloğlu açıkladı: 13 personel tahliye edildi",
+     "quote": "Beykoz açıklarında gemi kazası! Makine arızası nedeniyle karaya oturan gemideki 13 personel kurtarıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beykoz açıklarında gemi kazası! Makine arızası nedeniyle karaya oturan gemideki 13 personel kurtarıldı",
+     "quote": "Beykoz açıklarında gemi karaya oturdu; 13 personel tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -78,14 +78,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Vatan bakanın açıklamasını, A Haber arıza nedenini öne çıkarıyor.",
-   "alternative_explanation": "Bakanın açıklaması bilginin kaynağını belirtmek için eklenmiş olabilir; bu farklı bir olgu boyutu değil kaynak bilgisi.",
+   "mechanism": "ahaber 'kurtarıldı' ve dha 'tahliye edildi' aynı kurtarmayı veriyor; ahaber yalnızca arıza nedenini ekliyor.",
+   "alternative_explanation": "Neden bilgisi arka plan ayrıntısı; ana iddia aynı.",
    "missing_context": [
-    "Bakan açıklamasının içeriği"
+    "Gemideki yükün durumu"
    ]
   },
   {

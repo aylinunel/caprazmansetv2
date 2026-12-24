@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "A Milli Takım, Belçika maçı için İzmir'de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı, Belçika maçı için İzmir'de",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "t24 ve star 'Belçika maçı için İzmir'de' diyor; başlıklar aynı.",
+   "alternative_explanation": "Diğer başlıklar hazırlık, antrenman ve maç sonucu gibi farklı aşamalar.",
+   "missing_context": [
+    "Takımın günlük programı"
+   ]
+  }
+ ]
+}

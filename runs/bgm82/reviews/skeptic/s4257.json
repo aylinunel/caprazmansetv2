@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Sırbistan’da seçimleri Öğrenci Listesi kazandı, Vucic yenilgiyi kabul etti",
+     "quote": "[tele1 · 09:52] Sırbistan'da seçimi 'Öğrenci Listesi' kazandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sırbistan’da 12 yıllık Vucic iktidarı son buldu: Yenilgiyi kabul etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sırbistan'da seçimi 'Öğrenci Listesi' kazandı",
+     "quote": "[sabah · 02:44] Sırbistan'da Vucic seçim mağlubiyetini kabul etti",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucu bir başlıkta kazanan tarafın zaferi, başka bir başlıkta kaybeden liderin iktidarının sonu olarak öne çıkarılıyor.",
-   "alternative_explanation": "Her iki boyut da olgusal ve haberin zorunlu parçası; vurgu farkı yayın saati ve kurumların okur ilgisine göre seçtiği giriş noktasından kaynaklanabilir.",
+   "mechanism": "tele1 'kazandı', sabah 'kabul etti'. Aynı seçim sonucu; tele1 kazananı (Öğrenci Listesi), sabah kaybeden Vucic'in yenilgiyi kabulünü öne alıyor.",
+   "alternative_explanation": "Kazananın ve kaybedenin aynı haberin iki doğal yüzü olması editoryal tercih değil haber değeri olabilir.",
    "missing_context": [
-    "Kurumların aynı gün içindeki diğer başlık güncellemeleri"
+    "Resmi seçim sonuçları"
    ]
   },
   {

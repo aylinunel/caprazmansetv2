@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 15:42] Trabzonspor, Freiburg'a 8 eksikle hazır",
+     "quote": "Trabzonspor, Freiburg maçına hazır",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 14:04] Trabzonspor Freiburg maçına hazır",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Trabzonspor, Freiburg maçına hazır! 7 oyuncu antrenmana çıkmadı",
+     "quote": "Trabzonspor, Freiburg'a 8 eksikle hazır",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Takımın maça hazır olduğu aynı olgusu Yeni Şafak'ta yalnızca hazırlık olarak, Sözcü ve TGRT'de ise eksik oyuncu sayısı öne çıkarılarak veriliyor; başlıklar aynı olgunun farklı boyutlarını (hazırlık ile eksikler) ön plana taşıyor.",
-   "alternative_explanation": "Eksik sayısı farklı yayın saatlerinde öğrenilmiş ek bir bilgi olabilir; Sözcü (8) ile TGRT (7) farklı rakamlar veriyor, bu da sayının saatler içinde değiştiğine işaret edebilir.",
+   "mechanism": "star ve sozcu 'hazır' diyor; sozcu yalnızca '8 eksikle' ayrıntısını ekliyor.",
+   "alternative_explanation": "Diğer başlıklar yayın bilgisi, kadro ve maç sonucu gibi farklı aşamalara ait.",
    "missing_context": [
-    "Eksik oyuncu sayısının resmi kaynağı ve hangi saatte açıklandığı",
-    "Yeni Şafak haberinin spotunda eksiklerden söz edilip edilmediği"
+    "Eksik oyuncuların listesi"
    ]
   },
   {

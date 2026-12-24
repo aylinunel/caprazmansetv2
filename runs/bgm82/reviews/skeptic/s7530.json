@@ -7,7 +7,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Meteoroloji altı bölgeyi zirai don için uyardı",
+     "quote": "Meteorolojiden zirai don uyarısı",
      "kind": "behavioral"
     },
     {
@@ -17,7 +17,7 @@
     },
     {
      "source": "text",
-     "quote": "Ankaralılar dikkat! Valilikten başkent için zirai don uyarısı",
+     "quote": "Erzurum'da kar yağışı trafiği aksatırken Meteoroloji zirai don uyarısı yaptı",
      "kind": "behavioral"
     }
    ],
@@ -33,16 +33,14 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı MGM uyarısı bir kurumda bölge sayısıyla, diğerinde etkilenen çiftçiler üzerinden veriliyor; bu farklı boyutları öne çıkarma olabilir.",
-   "alternative_explanation": "Başlıklar arasındaki farkların çoğu farklı kaynaklardan (MGM, valilik, bölge müdürlüğü) gelen ayrı uyarılardan ve okur kitlesinin yerelliğinden kaynaklanıyor olabilir; bu aynı olgunun farklı boyutu değil, farklı olgudur.",
+   "mechanism": "aa 'uyarısı' (uyarı yapıldı), dirilis 'uyarısı' ve sondakika 'uyarı yaptı' aynı MGM uyarısını veriyor; dirilis çiftçileri öne alıyor, sondakika Erzurum'daki kar ve trafiği.",
+   "alternative_explanation": "Farklar çoğunlukla bölge/il ayrıntısı; Erzurum karı ayrı bir olgu olabilir, Valilik uyarıları farklı kaynak.",
    "missing_context": [
-    "Valilik ve bölge müdürlüğü uyarılarının MGM uyarısıyla aynı olgu olup olmadığı",
-    "Haber gövdelerinin tam metni"
+    "Erzurum kar haberinin aynı bülten mi ayrı olay mı olduğu",
+    "Bölge listelerinin aynı MGM duyurusundan gelip gelmediği"
    ]
   },
   {

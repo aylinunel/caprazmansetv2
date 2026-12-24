@@ -152,17 +152,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "CHP'li Çukurova Belediyesi'ne rüşvet ve yolsuzluk operasyonu",
+     "quote": "CHP'li Çukurova Belediyesi'ne rüşvet ve yolsuzluk operasyonu: Başkan Kozay ve eski başkan Çetin de...",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "SON DAKİKA HABERİ: Çukurova Belediyesi'ne operasyon: 44 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Soruşturmada, başkanın teyzesinin örgüt yöneticisi konumunda olduğu",
+     "quote": "Adana'da Çukurova Belediyesine operasyon: Başkan Emrah Kozay dahil 44 kişi gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -172,8 +167,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -181,15 +175,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyon bir başlıkta parti kimliği ve suç türü, bir başlıkta gözaltı sayısı, bir lede'de başkanın akrabasına ilişkin iddia üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı bilgi kaynaklarına erişmiş olabilir.",
+   "mechanism": "ahaber 'rüşvet ve yolsuzluk operasyonu', evrensel 'operasyon: ... gözaltında' diyor; aynı operasyon. ahaber belediyenin CHP'li olduğunu ve suçlamayı öne çıkarıyor, evrensel başkan dahil gözaltı sayısını öne koyuyor.",
+   "alternative_explanation": "Parti bilgisi belediyeyi tanıtmak için eklenmiş olabilir; diken aynı belediyeyi YENİ Partili olarak anıyor.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Başsavcılık açıklaması",
+    "Belediye başkanının güncel parti üyeliği"
    ]
   },
   {

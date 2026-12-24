@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ela Rümeysa Cebeci'nin \"Cilveleşiyorduk\" savunması dikkat çekti!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 15:39] Sadettin Saran ve Ela Rümeysa Cebeci beraat etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Hapis cezası talep edilmişti! Sadettin Saran ve Ela Rümeysa Cebeci hakkında karar verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sadettin Saran ve Ela Rümeysa Cebeci uyuşturucu davasında beraat etti! Mahkemede dikkat çeken savunma",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı duruşma A Haber'de savunmadaki bir söz, BirGün'de beraat kararı, Star'da savcının hapis talebi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar duruşmanın farklı anlarını haberleştirmiş olabilir.",
+   "mechanism": "star 'karar verildi', turkiyegz 'beraat etti' diyor; aynı mahkeme kararı. star kendi sözleriyle hapis talebini öne çıkarıyor, turkiyegz beraati ve mahkemedeki savunmayı öne koyuyor.",
+   "alternative_explanation": "star hapis talebini kararın önemini anlatan arka plan olarak eklemiş olabilir.",
    "missing_context": [
-    "Gerekçeli karar"
+    "Gerekçeli karar",
+    "Savcılığın mütalaası"
    ]
   },
   {

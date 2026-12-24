@@ -46,26 +46,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Artıları eksileriyle Necati Akpınar",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Güldür Güldür ve Aile Arasında'nın Yapımcısıydı: BKM'nin Kurucularından Necati Akpınar Hayatını Kaybetti",
+     "quote": "[turkiyegz · 06:12] Ünlü birçok film ve dizinin yapımcısıydı! Necati Akpınar hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Necati Akpınar Metin Akpınar akraba mı, nesi oluyor?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "quote": "[anka · 16:25] BKM'nin kurucu ortağı Necati Akpınar son yolculuğuna uğurlandı",
      "kind": "behavioral"
     }
    ],
@@ -76,25 +71,23 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     }
    ],
-   "mechanism": "Aynı ölümü veren başlıklar farklı boyutları öne çıkarıyor: yapımcılık eserleri, kurucu ortaklık, akrabalık sorusu ve artı-eksi değerlendirmesi.",
-   "alternative_explanation": "Bu farklar haber, biyografi ve değerlendirme gibi farklı içerik türlerinden kaynaklanabilir.",
+   "mechanism": "sozcu ve turkiyegz 'hayatını kaybetti' ile ölümü veriyor; 'BKM'nin kurucu ortağı' ve 'yapımcısıydı' kimlik ayrıntısı. anka 'uğurlandı' ile sonraki aşamayı veriyor.",
+   "alternative_explanation": "Ölüm ve cenaze farklı aşamalar; her aşamadaki başlıklar aynı iddiayı kimlik ayrıntısıyla veriyor.",
    "missing_context": [
-    "Her metnin türü (haber, köşe yazısı, arama odaklı içerik)"
+    "Tam metinler"
    ]
   },
   {

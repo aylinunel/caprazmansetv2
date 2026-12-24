@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in işaret ettiği Enver Çevik tekrar gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sermaye piyasası işlemlerine ilişkin \"fon\" soruşturmasında Enver Çevik gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'gözaltına alındı'. sozcu kişiyi bir muhalefet liderinin daha önce işaret etmesine bağlayarak siyasi boyutu öne alıyor; sabah ise soruşturmanın sermaye piyasası konusunu öne çıkarıyor.",
+   "alternative_explanation": "Özel'in önceki açıklaması kamuoyunca bilinen bir arka plan olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Özel'in açıklamasının içeriği"
+   ]
+  }
+ ]
+}

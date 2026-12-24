@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "New York'ta bina çöktü: 2 kişi hayatını kaybetti, 17 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "New York'ta bina çöktü: En az 2 kişi hayatını kaybetti, enkaz altında kalanlar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "birgun ve evrensel 'bina çöktü' fiilini kullanıyor; fark yalnızca ölü/yaralı sayısında.",
+   "alternative_explanation": "Sayı farkları gelişen olayın farklı saatlerindeki resmi bilgilerden kaynaklanıyor.",
+   "missing_context": [
+    "Resmi açıklamaların saatleri",
+    "Sayıların kaynağı"
+   ]
+  }
+ ]
+}

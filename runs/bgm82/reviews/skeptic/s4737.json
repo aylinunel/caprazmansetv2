@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 15:59] Feridun Sinirlioğlu'nun BM Genel Sekreterliği adaylığı! Azerbaycan: Memnuniyete karşılıyoruz",
+     "quote": "Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[evrensel · 10:47] Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
+     "quote": "Türkiye, Feridun Sinirlioğlu'nu BM Genel Sekreterliği için aday gösterdi",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı adaylık haberinde Star bir dış tepkiyi, Evrensel adaylığı yapan kişiyi öne çıkarıyor.",
-   "alternative_explanation": "Farklı saatlerde yayımlanan haberler olayın farklı gelişmelerini aktarıyor olabilir.",
+   "mechanism": "İki başlığın ana fiili 'aday gösterdi'. evrensel kararı Erdoğan'a, aa ise Türkiye'ye bağlıyor; özne farkının ayrı bir boyut mu yoksa kimlik ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Özne seçimi resmî başvuru mektubunun kimin adına sunulduğuna dayanabilir.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Başvuru mektubunu kimin imzaladığı"
    ]
   },
   {

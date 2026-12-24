@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, COP31 Liderler Zirvesi'nde 102 lideri ağırlayacak",
+     "quote": "Antalya'da iklim zirvesi! Emine Erdoğan'dan COP31 paylaşımı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "COP31 liderler zirvesi bugün başlıyor: Anahtar kelime 'elektrifikasyon'",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "COP31 Liderler Zirvesi’nde akredite basına sınırlı erişim",
+     "quote": "Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Zirvenin başlamasını bir kurum ev sahibi liderin ağırladığı lider sayısıyla, bir başkası gündemdeki politika başlığıyla, bir diğeri basın erişimi kısıtıyla öne çıkarıyor.",
-   "alternative_explanation": "Kümede zirveyle ilgili farklı alt olaylar birleşmiş; farklı vurgular farklı alt olaylara ait olabilir.",
+   "mechanism": "İki başlığın ana fiili paylaşım (paylaşımı/vurgu yaptı). sabah, star'ın ana iddiasını taşıyıp yalnızca paylaşımın içeriğinden bir ayrıntı ekliyor; diğer başlıklar farklı olayları (trafik, zirvenin başlaması, karşılama) veriyor.",
+   "alternative_explanation": "Başlıklar arasındaki farklar farklı olayların haberleştirilmesinden ve ayrıntı eklemeden kaynaklanıyor.",
    "missing_context": [
-    "Kümedeki haberlerin aynı alt olaya (zirve açılışı) ait olup olmadığının ayıklanması",
-    "Emine Erdoğan'ın paylaşımının kendisi"
+    "Paylaşımın tam metni"
    ]
   },
   {

@@ -45,27 +45,22 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 10:10] Ev sahibi ve kiracılar dikkat! 2026 Kasım ayı kira artış oranı belli oldu",
+     "quote": "Son dakika... Kasım ayı kira zam oranı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 10:13] Milyonlarca kişi açıklanmasını bekliyordu! Kasım ayı kira artış oranları belli oldu",
+     "quote": "Milyonlarca kişi açıklanmasını bekliyordu! Kasım ayı kira artış oranları belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[onedio · 10:05] Ekim Ayı Enflasyonu Açıklandı, Kasım Ayı Kira Zam Oranı Belli Oldu",
+     "quote": "Kasım kira artış oranı belli oldu! Ev sahibi ve kiracılar için rakam netleşti",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "kasım ayı kira artış tavanı yüzde 31,23 oldu",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -75,25 +70,20 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı oran duyurusu bir başlıkta etkilenen taraflar (ev sahibi ve kiracılar), bir diğerinde bekleyen kişi sayısı, başka birinde veri kaynağı (enflasyon) öne çıkarılarak veriliyor; rakam ise yalnızca bazı spotlarda yer alıyor.",
-   "alternative_explanation": "Farklı kurumlar farklı okur gruplarına hitap ediyor olabilir.",
+   "mechanism": "sozcu 'kira zam oranı belli oldu', akit 'Milyonlarca kişi açıklanmasını bekliyordu! ... belli oldu', mynet 'belli oldu! Ev sahibi ve kiracılar için rakam netleşti' diyor; aynı açıklama. akit beklentiyi, mynet etkilenenleri öne alıyor; bunun ayrı boyut mu dikkat çekme ifadesi mi olduğu belirsiz.",
+   "alternative_explanation": "Ekler hizmet haberlerindeki okur çağrısı olabilir; başlıklarda oran yok.",
    "missing_context": [
-    "Başlıklarda rakamın neden yer almadığına dair editoryal bilgi"
+    "Açıklanan oran",
+    "TÜİK verisi"
    ]
   },
   {

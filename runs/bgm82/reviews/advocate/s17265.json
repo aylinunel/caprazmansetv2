@@ -103,26 +103,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "quote": "[ahaber · 09:48] Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Modern dünyada bir fakih: Yusuf Ziya Kavakçı",
+     "quote": "[aa · 02:25] Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
      "kind": "behavioral"
     }
    ],
@@ -132,25 +122,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ölümü bir başlık Cumhurbaşkanının katılımıyla, bir başkası kızının kimliğiyle, bir diğeri kişinin ilmi kimliğiyle öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı aşamalarda (ölüm, taziye, cenaze) haber yaptığı için farklı boyutlar öne çıkmış olabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiiller: ahaber 'katıldı', aa 'katıldı'. ahaber başa vefat edene vedayı, aa Erdoğan'ı koyuyor; bunun farklı bir boyut olduğu belirsiz.",
+   "alternative_explanation": "Cenaze haberinde vedanın öne alınması alışılmış bir anlatım biçimi olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
   },
   {
    "card_id": "word-choice",

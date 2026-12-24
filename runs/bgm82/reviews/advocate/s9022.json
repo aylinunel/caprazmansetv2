@@ -90,21 +90,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mekke İttifakı dayanışmayı güçlendirdi",
+     "quote": "Cumhurbaşkanı Erdoğan'dan COP31'de yoğun diplomasi trafiği",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Guterres ve dünya liderleriyle görüştü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Liderlerle art arda görüşmeler gerçekleştirdi",
+     "quote": "Liderlerle art arda görüşmeler gerçekleştirdi: Erdoğan'dan COP31’de yoğun diplomasi trafiği",
      "kind": "behavioral"
     }
    ],
@@ -114,24 +109,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görüşme dizisi bir başlıkta bir ittifakın güçlenmesi sonucu, bir başlıkta görüşülen kişiler, bir başlıkta görüşmelerin sayısı ve sıklığı üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı gün ve saatlerde farklı görüşmeleri haberleştirmiş olabilir.",
+   "mechanism": "İki başlık da Erdoğan'ın COP31'deki 'yoğun diplomasi trafiği' ni veriyor; 'liderlerle art arda görüşmeler' ayrıntı.",
+   "alternative_explanation": "Başlıkların çoğu ajans metnine dayanıyor.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Görüşülen liderlerin listesi"
    ]
   },
   {

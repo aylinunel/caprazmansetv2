@@ -131,16 +131,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Toplam tutuklu sayısı ise 118'e yükseldi.",
+     "quote": "Fon soruşturmasında yeni gelişme: Eski SPK Başkan Vekili Enver Usca dahil 4 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında eski SPK Başkanvekili Enver Usca tutuklandı",
+     "quote": "Fon soruşturması: Eski SPK başkan vekili dahil dört tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -155,17 +155,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamaları Yeni Şafak toplam tutuklu sayısıyla, Mynet ise tek bir kişi (Usca) üzerinden öne çıkarıyor (sayı ve kişi).",
-   "alternative_explanation": "Toplam sayı ajans bilgisinden gelmiş olabilir; vurgu farkı yer kısıtından kaynaklanabilir.",
+   "mechanism": "Hürriyet 'tutuklandı', Diken 'tutuklama' ile aynı kararı verir; fark ad ve sayı ayrıntısında. Adliyeye sevk başlıkları önceki aşamadır.",
+   "alternative_explanation": "Ad ve sayı farkı ayrıntıdır.",
    "missing_context": [
-    "Toplam tutuklu sayısının resmi kaynağı"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

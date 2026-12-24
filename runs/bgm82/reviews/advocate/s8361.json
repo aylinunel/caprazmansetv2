@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Avukat Abdurrahman Karabulut: Rojin Kabaiş'in amcası, İstanbul'da yüzleri maskeli 4 kişinin saldırısına uğradı",
+     "quote": "[bianet · 08:34] Rojin Kabaiş'in amcasına saldırı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rojin Kabaiş'in amcasına saldırı: 'Sıra Nizamettin'e de gelecek\"",
+     "quote": "[milligazete · 10:21] Rojin Kabaiş davasında tehdit! Amcası İstanbul'da saldırıya uğradı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı saldırıda bir başlık bilgi kaynağını, diğeri babaya yönelik tehdidi öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "bianet 'saldırı', milligazete 'saldırıya uğradı' diyor; milligazete'nin 'tehdit' eki saldırganların sözlerine dayanıyor. Öteki farklar tırnak içindeki tehdit sözleri, yani konuşmacılara ait.",
+   "alternative_explanation": "Tehdit sözleri alıntı olduğu için kurumun tekniği değil.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Saldırının soruşturma durumu"
    ]
   },
   {

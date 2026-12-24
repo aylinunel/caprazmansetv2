@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 18:19] James Bond rolünün yeni sahibi Robert Pattinson oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 18:49] Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 07:00] ​Hem Batman hem James Bond olacak! Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların noktası Pattinson'ın yeni Bond olması; tepki ve yarış bilgisi sonraki gelişme ya da ayrıntı.",
+   "alternative_explanation": "Farklar ayrıntı ve aşama farkı.",
+   "missing_context": []
+  }
+ ]
+}

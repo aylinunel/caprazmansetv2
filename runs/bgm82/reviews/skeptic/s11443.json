@@ -91,12 +91,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme! Tutuklu sayısı yükseldi",
+     "quote": "[10haber · 05:33] Sarıgül soruşturmasında 9 tutuklama daha",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme! 7 şüpheli tutuklandı, 19 kişiye adli kontrol",
+     "quote": "[sabah · 07:13] Kara para soruşturmasında 9 tutuklama daha",
      "kind": "behavioral"
     }
    ],
@@ -112,16 +112,14 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı olgu bir başlıkta tutuklu sayısının artışı, diğerinde tutuklama ile adli kontrol birlikte veriliyor.",
-   "alternative_explanation": "Farklar ayrıntı düzeyindedir; kazanan–kaybeden ya da maliyet–fayda gibi açık bir boyut farkı oluşmuyor olabilir.",
+   "mechanism": "10haber 'tutuklama daha' (Sarıgül soruşturması), sabah 'tutuklama daha' (Kara para soruşturması) diyor; aynı 9 tutuklamayı biri kişiye, biri suç adına bağlıyor.",
+   "alternative_explanation": "Soruşturmanın adı kişi adı veya suç tanımıyla anılabilir; bu kimlik/suç ifadesi ayrıntısı olabilir. 9 ve 7 tutuklama sayıları ayrı dalgalara işaret edebilir.",
    "missing_context": [
-    "Başlıkların hangi boyutu öne çıkardığına dair daha açık bir karşıtlık"
+    "Sarıgül ve fon soruşturmalarının aynı dosya olup olmadığı",
+    "9 ve 7 tutuklamanın aynı karar olup olmadığı"
    ]
   },
   {

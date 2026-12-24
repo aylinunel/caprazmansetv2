@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Aliyev çifti COP31 için Antalya'ya geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Gerilim sona erdi: Aliyev COP31 için Antalya'ya geliyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Azerbaycan Cumhurbaşkanı Aliyev COP31 için Antalya'da",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı geliş bir kurumda çiftin ziyareti, bir başkasında ikili ilişkilerdeki gerilimin sonu, diğerlerinde zirveye katılım boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı haber değerlerini öne almış olabilir.",
+   "mechanism": "haberturk 'Antalya'ya geldi', hurriyet 'COP31 için Antalya'da' diyor; aynı varış ve aynı ana iddia. sozcu'nun 'geliyor' başlığı farklı aşama, Özel görüşmesi ayrı olay.",
+   "alternative_explanation": "Başlıklar ajans metnine dayanan rutin protokol haberi.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Ziyaretin programı",
+    "Sözcü'nün andığı gerilimin ayrıntısı"
    ]
   },
   {

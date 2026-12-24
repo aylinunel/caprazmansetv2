@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne silahlı saldırı: 5 şüpheli hakkında 11 yıl sonra iddianame hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe otobüsüne saldırı soruşturmasında yeni iddianame: 5 şüpheli için istenen ceza belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili iddianame hazırlanması. t24 aradan geçen süreyi, sabah istenen cezayı ekliyor; bunların ayrı boyut mu yoksa tarih/sayı ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Eklenen bilgiler iddianamenin ayrıntıları olup ana iddiayı değiştirmiyor olabilir.",
+   "missing_context": [
+    "İddianamenin tam metni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 12:38] 116 suçtan aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 16:22] 116 suçtan aranan örgüt elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 12:39] 90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 12:41] Son dakika | İzmir'de terör estiriyordu! Kırmızı bültenle aranan Sercan Sayal Türkiye’ye getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "tgrt ve mynet başlıkları şüphelinin suç kaydını ve verdiği zararı öne alıyor; diğerleri iade işlemini veriyor.",
+   "alternative_explanation": "Suç kaydı rakamları ana noktası iade olan başlığa eklenmiş ayrıntı olabilir; başlıklar yakalama, iade ve tutuklama gibi farklı aşamalara ait.",
+   "missing_context": [
+    "Aynı aşamadaki başlıkların ayrıştırılması"
+   ]
+  }
+ ]
+}

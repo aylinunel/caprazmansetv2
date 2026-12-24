@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "TCMB enflasyon tahminlerini 18. kez yükseltti: 2026 sonu yüzde 29,5",
+     "quote": "İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "TCMB yıl sonu enflasyon tahminini yükseltti, BIST 100 ilk yarıda yüzde 1,48 arttı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı revizyon Cumhuriyet'te kurumun tahmin geçmişi, Karar'da emekli ve memurlara etkisi, sondakika'da borsa hareketi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı okuyucu ilgilerine yanıt veriyor olabilir.",
+   "mechanism": "dwturkce ve karar ikisi de 'yükseltti' diyor; aynı tahmin güncellemesi. dwturkce nedeni (İran savaşı) öne çıkarıyor, karar emekli ve memur maaşlarına etkisini öne koyuyor.",
+   "alternative_explanation": "Kurumlar kendi okur kitlesinin ilgisine göre neden ya da sonuç boyutunu seçmiş olabilir.",
    "missing_context": [
-    "Enflasyon Raporu"
+    "Enflasyon Raporu sunumunun tam metni"
    ]
   },
   {

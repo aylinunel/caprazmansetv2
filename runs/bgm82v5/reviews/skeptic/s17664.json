@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ntv 'açıklaması' ile valinin açıklamasını, cnnturk 'açıkladı' ile aynı açıklamayı bildirir; cnnturk yalnızca kar uyarısını ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Başlıklar arama odaklı hizmet haberleridir; kar uyarısı arka plan bilgisidir.",
+   "missing_context": [
+    "Valiliğin kesin kararı ve saati"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzmir merkezli FETÖ operasyonu: 14 ilde 29 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 ilde FETÖ operasyonu: 29 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "yenisafak ve hurriyet 'gözaltına alındı' fiilini kullanıyor; hurriyet yalnızca İzmir bilgisini atlıyor.",
+   "alternative_explanation": "Metindeki diğer başlıklar farklı illerdeki ayrı operasyonlara ait.",
+   "missing_context": [
+    "Operasyonların birbirinden ayrı olup olmadığı"
+   ]
+  }
+ ]
+}

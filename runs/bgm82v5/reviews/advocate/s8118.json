@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 12:23] Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 12:26] İstanbul'da eğitim uçağı pistten çıktı! Pilot hastaneye sevk edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim 'pistten çıktı' fiiliyle pilotun manevrasını öne alıyor; sozcu aynı 'pistten çıktı' fiiliyle pilotun hastaneye sevkini öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar farklı tanık veya resmi açıklamalara dayanmış olabilir.",
+   "missing_context": [
+    "Pilotun sağlık durumu",
+    "Kazanın nedeni"
+   ]
+  }
+ ]
+}

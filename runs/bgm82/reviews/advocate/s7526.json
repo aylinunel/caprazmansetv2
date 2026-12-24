@@ -277,22 +277,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aksam · 00:12] Netanyahu'ya kötü haber!",
+     "quote": "Soykırımcı Netanyahu için yolun sonu! İsrail'de hükümeti kurma görevi Eisenkot'a verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eisenkot'a hükümeti kurması için 28 gün süre verilecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haber7 · 23:18] Herzog, hükümet kurma yetkisini Eisenkot'a verdi! Netanyahu'dan darbe girişimi gibi çağrı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Arap partilerinin desteklediği Eisenkot'u zorlu bir uzlaşma arayışı bekliyor",
+     "quote": "İsrail Cumhurbaşkanı Herzog hükümeti kurma görevini Eisenkot'a verdi",
      "kind": "behavioral"
     }
    ],
@@ -302,9 +292,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -312,16 +300,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevlendirme için Akşam Netanyahu'nun kaybını, Yeni Şafak süreç takvimini, Haber7 Netanyahu'nun tepkisini, DW Türkçe Arap partilerinin desteği ve zorlu uzlaşmayı öne çıkarıyor.",
-   "alternative_explanation": "Vurgular farklı okur ilgilerine yanıt veren olağan editoryal seçimler olabilir.",
+   "mechanism": "ahaber 'verildi', tgrt 'verdi': aynı görevlendirme. ahaber başlığı Netanyahu'nun kaybını ('yolun sonu') öne çıkarıyor, tgrt Herzog'un kararını aktarıyor.",
+   "alternative_explanation": "Netanyahu vurgusu olayın siyasi sonucunu okura açıklama amacı taşıyabilir.",
    "missing_context": [
-    "Başlıkların aynı bilgi düzeyinde yazılıp yazılmadığı."
+    "Haberlerin tam metni",
+    "Hükümet kurma sürecinin aşamaları"
    ]
   }
  ]

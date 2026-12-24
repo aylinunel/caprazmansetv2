@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması Borsa İstanbul'a uzandı: Genel Müdür Korkmaz Enes Ergun gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar 'gözaltında', sol 'gözaltına alındı': aynı aşama. karar soruşturmanın kapsamını öne koyuyor; ana iddiaya eklenen bağlam ayrıntısı da olabilir.",
+   "alternative_explanation": "Kapsam ibaresi soruşturmanın adını tanıtan bir arka plan olabilir.",
+   "missing_context": [
+    "Gözaltı gerekçesi"
+   ]
+  }
+ ]
+}

@@ -30,16 +30,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 14:30] Bahçelievler'de inşaat göçüğünün altında kalan bir işçi kurtarıldı",
+     "quote": "Son dakika... Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 16:25] Bahçelievler'de toprak altında kalan 2 işçiden 1'i hayatını kaybetti",
+     "quote": "Bahçelievler'deki inşaat göçüğünde acı haber: Toprak altında kalan işçi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -54,18 +54,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı olayda Yeni Şafak kurtarılan işçiyi, TRT Haber ölen işçiyi başlığa taşıyor.",
-   "alternative_explanation": "Yayın saatleri ve bilgi akışı farklı olabilir; Yeni Şafak haberi ilk bilgiye dayanıyor olabilir.",
-   "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
-   ]
+   "mechanism": "İki başlığın ana fiili işçinin ölümü (cansız bedenine ulaşıldı/hayatını kaybetti). Aynı ana iddia; diğer başlıklar kurtarma veya göçük gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklar olayın farklı aşamalarının haberleştirilmesinden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

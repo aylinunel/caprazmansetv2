@@ -1,0 +1,49 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti! İşte güncel fiyatı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatma Betül Sayan Kaya tutuklandı! Sevk yazısı ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Bakan Kaya'nın tutuklanmasının ardından Akın Gürlek'ten dikkat çeken paylaşım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı adliye sürecinde bazı başlıklar gözlüğün fiyatını, bazıları sevk yazısını, bazıları bakanın paylaşımını konu ediyor.",
+   "alternative_explanation": "Bu başlıklar aynı olgunun farklı boyutları değil, birbirinden ayrı olgular (gözlük, sevk yazısı, paylaşım) olabilir.",
+   "missing_context": [
+    "Başlıkların aynı gelişmeye mi ayrı olgulara mı dayandığı"
+   ]
+  }
+ ]
+}

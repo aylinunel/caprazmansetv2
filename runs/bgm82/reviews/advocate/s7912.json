@@ -124,16 +124,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Van'da TIR minibüsle çarpıştı: 9 ölü! Cenazeler İran'a gönderildi",
+     "quote": "[ahaber · 20:39] Van'da katliam gibi kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Van'da tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
+     "quote": "[sabah · 20:48] Van'da feci kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -148,17 +148,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bir başlık ölenlerin uyruğunu, diğerleri sayıyı öne çıkarıyor; ancak ilk başlık daha sonraki bir gelişmeyi aktarıyor olabilir.",
-   "alternative_explanation": "Farklı vurgu gelişen haberin farklı anlarından kaynaklanıyor.",
+   "mechanism": "ahaber ve sabah 'çarpıştı: 9 ölü, 5 yaralı' diyor; ahaber yalnızca 'katliam gibi' nitelemesini ekliyor, farklı bir boyut öne çıkmıyor.",
+   "alternative_explanation": "Ton farkı boyut farkı değildir.",
    "missing_context": [
-    "Haberlerin yayın sırası"
+    "Kazanın nedeni"
    ]
   },
   {

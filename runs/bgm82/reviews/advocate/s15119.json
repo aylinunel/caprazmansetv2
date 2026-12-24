@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "quote": "[ahaber · 11:46] Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
+     "quote": "[sol · 09:30] Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
      "kind": "behavioral"
     }
    ],
@@ -32,9 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -42,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı serbest bırakılmayı A Haber Erdoğan'ın talimatı, TGRT Fidan'ın girişimi, Sol taraftarların maruz kaldığı saldırı boyutuyla öne çıkarıyor; NTV ise yalın olguyu veriyor.",
-   "alternative_explanation": "Farklı vurgular, farklı resmi açıklamaların aktarılmasından kaynaklanabilir.",
+   "mechanism": "İki başlık da taraftarların 'serbest' bırakıldığını bildiriyor; ahaber 'Talimat Başkan Erdoğan'dan' ile hükümetin rolünü, sol 'Filistin bayrağı açtıkları için' bağlamını öne alıyor.",
+   "alternative_explanation": "Diplomatik süreç bilgisi resmi açıklamalardan alınmış olabilir.",
    "missing_context": [
-    "Resmi açıklamaların içerikleri"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

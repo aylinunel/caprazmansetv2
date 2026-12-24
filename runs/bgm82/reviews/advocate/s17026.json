@@ -58,13 +58,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[evrensel · 08:20] Sarıgül soruşturmasında yeni operasyon: 9 kişi gözaltına alındı",
@@ -72,12 +67,7 @@
     },
     {
      "source": "text",
-     "quote": "Sarıgül soruşturmasında yeni operasyon dalgası: 11 şüpheli gözaltında, 2 isim firari!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sarıgül soruşturmasında sıcak gelişme: Çok sayıda kişi gözaltına alındı",
+     "quote": "[sozcu · 08:16] Son dakika... Sarıgül soruşturmasında yeni dalga: 11 kişi hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -87,26 +77,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu Sol gözaltı kararı sayısı, Evrensel gözaltına alınanlar, Milli Gazete firari kişiler, Akit ise 'çok sayıda' gözaltı boyutuyla başlığa taşıyor.",
-   "alternative_explanation": "Rakam ve vurgu farkları ilk saatlerde değişen bilgilerden kaynaklanabilir.",
+   "mechanism": "İki başlık da yeni gözaltı dalgasını ('gözaltına alındı' / 'gözaltı kararı') bildiriyor; farklar kişi sayısı ayrıntısı.",
+   "alternative_explanation": "Sayı farkı gözaltı kararı ile gözaltına alınan sayısının ayrımından doğabilir.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

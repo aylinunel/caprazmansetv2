@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'na veda etti: 23 yıllık kariyer sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'nı bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı veda haberini veriyor; kariyer süresi ve merak uyandıran ifade ek ayrıntı.",
+   "alternative_explanation": "Ayrıntı veya üslup farkı; başlıkların konusu aynı karar.",
+   "missing_context": [
+    "Ronaldo'nun açıklamasının tam metni"
+   ]
+  }
+ ]
+}

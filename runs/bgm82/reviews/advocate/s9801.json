@@ -148,17 +148,17 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "AKINCI ve Bayraktar TB2 kara yoluna iniş-kalkış yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Her koşulda göreve hazır! AKINCI ve TB2 kara yoluna indi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Akıncı ve Bayraktar TB2 kara yoluna inip kalktı: Sıra Kızılelma’da!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakan Uraloğlu, AKINCI ve Bayraktar TB2'nin kara yoluna iniş-kalkış yapmasına ilişkin paylaşım",
+     "quote": "Pist olmadan görev yapacaklar! Bayraktar TB2 ve AKINCI’dan kara yoluna indi",
      "kind": "behavioral"
     }
    ],
@@ -182,10 +182,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı test bir kurumda operasyonel hazırlık, bir başkasında sıradaki platform, bir diğerinde bakanın değerlendirmesi boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı kaynak ve açıklamaları temel almış olabilir.",
+   "mechanism": "aa 'kara yoluna iniş-kalkış yaptı', star 'Her koşulda göreve hazır! ... kara yoluna indi', turkiyegz 'Pist olmadan görev yapacaklar! ... kara yoluna indi' diyor; aynı test. aa yalnızca eylemi, star ve turkiyegz kendi sözleriyle testin askeri anlamını öne alıyor.",
+   "alternative_explanation": "Anlam vurgusu, testin amacını anlatan kaynak açıklamasından kaynaklanabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Testin resmi amacı ve açıklaması",
+    "Bakanlık paylaşımının metni"
    ]
   },
   {

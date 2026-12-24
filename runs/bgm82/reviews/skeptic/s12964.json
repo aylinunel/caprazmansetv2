@@ -54,22 +54,22 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
-     "kind": "statement"
+     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar! BDDK'dan yeni düzenleme: Asgari ödeme oranları değişti",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
-     "kind": "statement"
+     "quote": "Kredi kartlarında asgari ödeme oranları yeniden belirlendi: Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Konut kredilerinde de düzenleme yapıldı",
-     "kind": "statement"
+     "quote": "BDDK kararıyla kredi kartlarının asgari ödeme oranı değişti",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -84,15 +84,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir kurum etkilenen kişi sayısını, bir başkası oran düşüşünü, bir diğeri konut kredisi düzenlemesini başlığa taşıyor.",
-   "alternative_explanation": "Bunlar aynı kararın farklı boyutlarından çok, aynı düzenleme paketinin farklı maddeleri ve haber değeri unsurları olabilir; maliyet-fayda ya da kazanan-kaybeden karşıtlığı yok.",
+   "mechanism": "Ana fiiller: ahaber 'değişti', takvim 'belirlendi/düşürüldü', sondakika 'değişti'; hepsi aynı BDDK kararını aktarıyor. ahaber başlığı kararın milyonlarca kart sahibini ilgilendirmesini öne alıyor; takvim ise oranın yüzde 40'tan 30'a indirilmesini, yani kimin lehine değiştiğini öne alıyor. Her biri diğerinin başlıkta vermediği bir noktayla açılıyor.",
+   "alternative_explanation": "Fark, haber sitelerinin tıklama odaklı başlık alışkanlığından ya da aynı kararın farklı ayrıntısını seçmekten kaynaklanabilir; 'milyonlarca' ifadesi etki kapsamına dair bir ayrıntı eki olarak da okunabilir.",
    "missing_context": [
-    "Kararın kimleri olumsuz etkilediğine dair bilgi",
-    "Başlıkların seçim gerekçesi"
+    "Kaç kart sahibinin etkilendiğine dair veri",
+    "Haberlerin tam metni ve güncellenme geçmişi"
    ]
   },
   {

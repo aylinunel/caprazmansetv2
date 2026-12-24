@@ -88,16 +88,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Afyonkarahisar'da 8 kişiyi öldüren saldırganın iki genci \"Sizi de öldürürüm\" diye tehdit ettiği anlar ortaya çıktı",
+     "quote": "[sozcu · 16:46] Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Afyon'da 8 kişiyi öldüren saldırganın ifadesi ortaya çıktı",
+     "quote": "[sabah · 21:14] Afyonkarahisar'da 8 kişiyi öldüren katil Eskişehir'de yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -112,18 +112,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Takvim şüphelinin tehdit anlarını, Evrensel ifadesini öne çıkarıyor; kaçış sırasındaki tehdit ile olayın gerekçesi farklı boyutlar.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "sozcu 'yakalandı', sabah 'yakalandı'. sabah yalnızca yer (Eskişehir) ve 'katil' nitelemesini ekliyor; aynı ana iddia. Diğer başlıklar ifade ve tutuklama gibi farklı aşamalarda.",
+   "alternative_explanation": "Farklar olayın gelişen aşamalarından kaynaklanıyor.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Yakalanma, ifade ve tutuklama zamanları"
    ]
   },
   {

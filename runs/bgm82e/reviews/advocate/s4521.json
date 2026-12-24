@@ -1,0 +1,55 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 01:33] Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 01:33] Antalya'da hortum faciası: 2 konteyner savruldu, 4 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 01:33] Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 04:03] Antalya'da hortum faciası: 4 kişi hayatını kaybetti! 4 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "ahaber başlığı önceden verilen sarı kodlu uyarıyı öne alıyor; takvim gözaltıları ekliyor; diğerleri can kaybını veriyor.",
+   "alternative_explanation": "Uyarı bilgisi ana noktası can kaybı olan başlığa eklenmiş arka plan olabilir; gözaltılar sonraki bir gelişme.",
+   "missing_context": [
+    "Gözaltıların gerekçesi",
+    "Uyarının şantiyeye ulaşıp ulaşmadığı"
+   ]
+  }
+ ]
+}

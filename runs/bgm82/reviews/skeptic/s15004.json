@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,14 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı otopsi raporunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: ölüm nedeni, tiroid kanseri, beyin bulgusu.",
-   "alternative_explanation": "Rapor birden çok bulgu içeriyor; kurumlar farklı bulguları haber değeri yüksek gördükleri için seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "evrensel 'belli oldu', karar 'ortaya çıktı' der; aynı raporda evrensel tiroid kanserini, karar kalp damar hastalığını öne çıkarır. Raporun farklı bulgusu seçiliyor.",
+   "alternative_explanation": "Rapor birden çok bulgu içerebilir; seçim başlık uzunluğu veya kaynak sırasından gelebilir.",
+   "missing_context": [
+    "Otopsi raporunun tam sonucu"
+   ]
   },
   {
    "card_id": "loaded-language",

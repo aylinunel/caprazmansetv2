@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe-Liverpool maçının hakemi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe-Liverpool maçına Fransız hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe Liverpool maçının hazırlıklarına başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hakem haberleri aynı noktayı veriyor; hazırlık haberleri ayrı bir olgu.",
+   "alternative_explanation": "Farklılık hakemin uyruğu gibi ek ayrıntı ve ayrı haberlerin kümelenmesinden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

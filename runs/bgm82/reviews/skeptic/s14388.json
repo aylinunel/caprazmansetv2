@@ -46,26 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 23:27] Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz",
+     "quote": "Ünlülere uyuşturucu operasyonunda gizli tanık detayı: 35 kişiye gözaltı kararı! Özcan Deniz de var",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "TÜSİAD yöneticisi İzzet Özilhan dahil 35 kişiye gözaltı kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ünlülere yeni operasyon dalgası! Gözaltına alınanlar arasında Özcan Deniz ve Deniz Çakır da var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ünlülere uyuşturucu operasyonunda gizli tanık detayı",
+     "quote": "Ünlülere uyuşturucu soruşturmasında yeni operasyon! Özcan Deniz ve Deniz Çakır dahil 35 gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -75,26 +65,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gözaltı olgusunda T24 ve Sol iş dünyasından İzzet Özilhan'ı ön plana alırken çoğu kurum yalnızca sanatçıları, Takvim ise gizli tanık ayrıntısını öne çıkarıyor.",
-   "alternative_explanation": "Özilhan bilgisinin bazı kurumlara daha geç ulaşmış olması ya da kurumların okur ilgisine göre isim seçmesi vurgu farkını açıklayabilir.",
+   "mechanism": "takvim ve ahaber ikisi de '35 gözaltı kararı' bildirir; takvim başa gizli tanık ayrıntısını koyar. Ancak ahaber'in takvim'de olmayan kendine ait bir noktası yok; ek bir ayrıntı mı yoksa ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Gizli tanık bilgisi aynı dosyanın bir ayrıntısı olabilir; isim ve sayı farkları ayrıntıdır.",
    "missing_context": [
-    "Özilhan'ın gözaltı listesinde yer aldığının ne zaman doğrulandığı"
+    "Gizli tanık beyanının içeriği",
+    "Kesin gözaltı sayısı"
    ]
   },
   {

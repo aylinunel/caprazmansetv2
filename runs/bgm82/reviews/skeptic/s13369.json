@@ -58,21 +58,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Silah kazasında yaralanan asker şehit oldu",
+     "quote": "Şırnak'ta silah kazasında yaralanan astsubay şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şırnak'ta silah kazasında şehit olan astsubay memleketine getirildi",
      "kind": "behavioral"
     }
    ],
@@ -87,18 +82,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "NTV kişiyi adsız 'asker' olarak, Yeni Şafak adıyla veriyor; Hürriyet cenazenin memleketine getirilmesini öne çıkarıyor.",
-   "alternative_explanation": "Adın yer alıp almaması başlık uzunluğu ve yayın saatiyle ilgili olabilir; Hürriyet haberi sonraki bir gelişmeyi aktarıyor, aynı olgunun farklı boyutu olmayabilir.",
+   "mechanism": "karar ve yenisafak ikisi de 'şehit oldu' der; fark isim, rütbe ve kaynak bilgisidir. Ana iddia aynıdır.",
+   "alternative_explanation": "Farklar ayrıntı ve kaynak belirtmedir.",
    "missing_context": [
-    "Başlıkların yayın sırasındaki bilgi düzeyi"
+    "Kazanın koşulları"
    ]
   },
   {

@@ -154,21 +154,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Buffett, “Evet, bir sınıf savaşı var; ama savaşı yürüten benim sınıfım, zenginler sınıfı… ve biz kazanıyoruz\" itirafını miras bıraktı.",
+     "quote": "Warren Buffett 96 yaşında hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[onedio · 07:05] ABD'li Milyarder Yatırımcı Warren Buffett 96 Yaşında Öldü: 158 Milyar Dolarlık Serveti Ne Olacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 03:34] Warren Buffett 96 yaşında yaşamını yitirdi. Dünyanın en zengin 10 insanından biriydi",
+     "quote": "Warren Buffett 96 yaşında hayatını kaybetti! 158 milyar dolarlık serveti ne olacak?",
      "kind": "behavioral"
     }
    ],
@@ -178,25 +173,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberinde Evrensel Buffett'ın 'sınıf savaşı' sözünü, onedio servetinin akıbetini, NTV dünyanın en zengin 10 kişisinden biri olmasını öne çıkarıyor.",
-   "alternative_explanation": "Her kurum okur kitlesinin ilgisine göre farklı biyografik ayrıntı seçmiş olabilir; tümü olgusal bilgiler.",
-   "missing_context": [
-    "Haberlerin tam metinleri yok."
-   ]
+   "mechanism": "Başlıklarda ana fiil 'hayatını kaybetti / öldü'. Servet ve lakap ekleri ana iddiayı taşıyıp açıklama ekliyor.",
+   "alternative_explanation": "Ölüm haberine servet bilgisi eklemek olağan.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

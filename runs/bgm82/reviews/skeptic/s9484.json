@@ -87,21 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "New York'ta bina çöktü: Enkazda arama çalışmaları sürüyor! En az bir kişi hayatını kaybetti...",
+     "quote": "New York'ta bina çöktü: 2 kişi hayatını kaybetti, 17 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 08:03] New York'ta bina çöktü: 2 ölü, 17 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "New York'ta bina çöktü: Çok sayıda ölü var",
+     "quote": "New York'ta bina çöktü: En az 2 kişi hayatını kaybetti, enkaz altında kalanlar var",
      "kind": "behavioral"
     }
    ],
@@ -111,24 +106,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Kurumlar aynı çökmeyi veriyor; sabah arama çalışmasını, dha ölü-yaralı sayısını, star 'çok sayıda ölü' ifadesini öne alıyor. Ancak farklar büyük ölçüde farklı saatlerde güncellenen sayılardan oluşuyor.",
-   "alternative_explanation": "Başlık farkı haberin verildiği saatteki bilgi düzeyini yansıtıyor olabilir; ölü sayısı 1'den 8'e yükseliyor.",
+   "mechanism": "birgun ve evrensel 'bina çöktü' fiilini kullanıyor; fark yalnızca ölü/yaralı sayısında.",
+   "alternative_explanation": "Sayı farkları gelişen olayın farklı saatlerindeki resmi bilgilerden kaynaklanıyor.",
    "missing_context": [
-    "Başlıkların aynı bilgi düzeyinde yazılıp yazılmadığı (yayın saatleri ve resmi açıklama zamanları)"
+    "Resmi açıklamaların saatleri",
+    "Sayıların kaynağı"
    ]
   },
   {

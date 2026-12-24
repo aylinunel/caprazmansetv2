@@ -49,21 +49,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "ihraç sürecinde baskı yapıldığı ve oyların değiştirildiği yönündeki açıklamaları nedeniyle",
+     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "TSK'dan ihraç edilen 5 teğmen hakim karşısında! İddianame kabul edildi",
+     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası: 5 teğmene 4 yıla kadar hapis istemi",
      "kind": "behavioral"
     }
    ],
@@ -73,24 +68,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı dava için karar teğmenlerin baskı iddiasının içeriğini, yenisafak iddiaların 'mesnetsiz' olduğunu, star ise yargılama sürecini öne çıkarıyor; sanık açısı ile şikâyetçi açısı ayrışıyor.",
-   "alternative_explanation": "Vurgular iddianamenin farklı bölümlerinin öne alınmasından kaynaklanabilir.",
+   "mechanism": "evrensel ve yenisafak 'hapis istemi' ifadesini kullanıyor; yenisafak 'mesnetsiz iddialarına iftira davası' ifadesini ekliyor.",
+   "alternative_explanation": "yenisafak'ın eki iddianamedeki suç adını aktarıyor olabilir; bu ayrıntı mı ayrı boyut mu belirsiz.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamenin tam metni",
+    "'mesnetsiz' nitelemesinin kaynağı"
    ]
   },
   {

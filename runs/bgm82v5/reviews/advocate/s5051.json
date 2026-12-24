@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 10:52] Dünya Gazetesi’nin sahibi Umut Güner fon soruşturmasında gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 15:43] Fon soruşturması derinleşiyor! Umut Güner gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar ve aksam 'gözaltına alındı' diyor; aksam'ın 'derinleşiyor' eki ve karar'ın 'sahibi' unvanı aynı fon soruşturması iddiasına eklenen ayrıntılar.",
+   "alternative_explanation": "Tüm başlıklar aynı soruşturma bağlamını veriyor.",
+   "missing_context": [
+    "Gözaltı gerekçesi"
+   ]
+  }
+ ]
+}

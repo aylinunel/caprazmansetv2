@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 17:04] Mısır'da yolcu treni raydan çıktı: Onlarca kişi yaralandı",
+     "quote": "Mısır'da tren kazası: 7 kişi öldü, 112 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haber7 · 18:42] Mısır'da tren kazası: 7 ölü 112 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ahaber · 10:02] Mısır'da tren faciası! Yolcu treni başka bir trene arkadan çarptı: 7 ölü, 112 yaralı",
+     "quote": "Mısır'da tren kazası: 7 ölü 112 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazayı veren başlıklardan biri raydan çıkmayı ve yaralıları, biri sayısal bilançoyu, biri çarpışmanın biçimini öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde eldeki bilgiyi yansıtıyor olabilir.",
+   "mechanism": "sol 'öldü', haber7 'tren kazası': aynı kaza. Başlıklar aynı kaza ve sayı iddiasını taşıyor.",
+   "alternative_explanation": "Sayı farkları zamanla güncellenen verilerden kaynaklanıyor.",
    "missing_context": [
-    "Mısır makamlarının açıklamalarının zaman çizelgesi"
+    "Kazanın nedeni"
    ]
   },
   {

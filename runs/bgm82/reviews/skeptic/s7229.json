@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Körfez'de sıcak saatler: Hürmüz Boğazı'nda iki tanker mayına çarptı, ABD Umman Körfezi'nde gemi vurdu",
+     "quote": "Hürmüz Boğazı'nda alarm: 2 petrol tankeri deniz mayınlarına çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İran: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
+     "quote": "İran: Hürmüz Boğazı'nda iki petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda bir petrol tankeri mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -28,16 +33,14 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "sol, tanker olayını ABD'nin ayrı bir eylemiyle yan yana koyuyor; çoğu kurum yalnızca İran açıklamasını veriyor.",
-   "alternative_explanation": "sol'un eklediği ABD eylemi aynı olgunun farklı bir boyutu değil, ayrı bir olgu olabilir; başlıkların çoğu aynı boyutu öne çıkarıyor. Tanker sayısındaki fark (bir/iki) farklı açıklamalardan kaynaklanıyor olabilir.",
+   "mechanism": "akit 'çarptı' ve ntv 'çarptı' aynı iki tanker olayını veriyor; akit 'alarm' ekliyor, ntv İran'a atfediyor. haberturk 'çarptı' ise tek tanker diyerek farklı bir aşamayı veriyor.",
+   "alternative_explanation": "Tek/iki tanker farkı olayın gelişen aşamalarından; 'alarm' sözcüğü ayrı bir boyut değil vurgu tonu olabilir.",
    "missing_context": [
-    "İran'ın birden çok açıklama yapıp yapmadığı",
-    "ABD eyleminin tanker olayıyla bağlantısı"
+    "İkinci tankerin ne zaman bildirildiği",
+    "İran açıklamasının tam metni"
    ]
   },
   {

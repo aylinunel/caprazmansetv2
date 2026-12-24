@@ -100,21 +100,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[karar · 23:57] Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
+     "quote": "Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 00:34] Eski Borsa İstanbul Genel Müdürü Ergun'a tutuklama talebi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sondakika · 13:55] Eski Borsa İstanbul Genel Müdürü Ergun, rüşvet iddiasıyla adliyeye sevk edildi",
+     "quote": "Eski Borsa İstanbul Genel Müdürü Ergun'a tutuklama talebi",
      "kind": "behavioral"
     }
    ],
@@ -124,24 +119,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı tutuklama talebi için Karar soruşturmanın Borsa İstanbul yönetimine ulaştığını, TRT Haber kişinin unvanını öne çıkarıyor; Sondakika ise suçlamanın içeriğini ('rüşvet iddiası') başlığa taşıyor.",
-   "alternative_explanation": "Sondakika'nın başlığı daha erken bir aşamaya (adliyeye sevk) ait; vurgu farkının bir kısmı gelişen olaydan kaynaklanıyor olabilir.",
+   "mechanism": "karar 'tutuklama talebi', trthaber 'tutuklama talebi': aynı aşama. karar soruşturmanın Borsa İstanbul yönetimine uzanmasını öne alıyor; bu ayrı bir boyut mu yoksa kurum ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Kurum adı kişinin kimliğini tanıtan bir unvan olabilir.",
    "missing_context": [
-    "Başlıkların hangi aşamada yazıldığı."
+    "Soruşturmanın kapsamı"
    ]
   },
   {

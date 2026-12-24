@@ -105,17 +105,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bolsonaro'dan itiraz",
+     "quote": "Brezilya’da seçimin galibi sol: Lula yeniden başkan!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Brezilya'da Lula 4'üncü kez başkan",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bolsonaro yenilgiyi kabul etmedi",
+     "quote": "Brezilya'da tarihi geri dönüş! Resmi olmayan sonuçlara göre Lula da Silva 4. kez devlet başkanı",
      "kind": "behavioral"
     }
    ],
@@ -125,8 +120,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -134,15 +128,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunu NTV kazananın rekoru, Mynet ve ANKA ise kaybedenin itirazı üzerinden öne çıkarıyor (kazanan ve kaybeden).",
-   "alternative_explanation": "İtiraz haberi ayrı bir gelişme olarak eklenmiş olabilir.",
+   "mechanism": "BirGün 'galibi'/'yeniden başkan', haberler.com 'devlet başkanı' (seçildi) ile aynı seçim sonucunu verir. BirGün kazananın siyasi tarafını (sol), haberler.com 'tarihi geri dönüş' bağlamını öne alır.",
+   "alternative_explanation": "Siyasi yön ve geri dönüş, aynı sonucun kısa açıklamaları olabilir.",
    "missing_context": [
-    "İtirazın resmi başvuru durumu"
+    "Kesin sonuçlar ve oy oranları yok."
    ]
   },
   {

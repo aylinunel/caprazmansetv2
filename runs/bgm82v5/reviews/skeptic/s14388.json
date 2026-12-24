@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu operasyonunda gizli tanık detayı: 35 kişiye gözaltı kararı! Özcan Deniz de var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu soruşturmasında yeni operasyon! Özcan Deniz ve Deniz Çakır dahil 35 gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim ve ahaber ikisi de '35 gözaltı kararı' bildirir; takvim başa gizli tanık ayrıntısını koyar. Ancak ahaber'in takvim'de olmayan kendine ait bir noktası yok; ek bir ayrıntı mı yoksa ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Gizli tanık bilgisi aynı dosyanın bir ayrıntısı olabilir; isim ve sayı farkları ayrıntıdır.",
+   "missing_context": [
+    "Gizli tanık beyanının içeriği",
+    "Kesin gözaltı sayısı"
+   ]
+  }
+ ]
+}

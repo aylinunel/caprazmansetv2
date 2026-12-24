@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ahaber 'hayatını kaybetti', sozcu 'hayatını kaybetti': aynı facia. ahaber önceden verilen sarı kodlu uyarıyı öne çıkarıyor, sozcu can kaybı ve yaralıyı.",
+   "alternative_explanation": "Uyarı bilgisi yalnızca arka plan olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Uyarıya uyulup uyulmadığına ilişkin bilgi"
+   ]
+  }
+ ]
+}

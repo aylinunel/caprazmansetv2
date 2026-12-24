@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika... Merkez Bankası yılın yedinci faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2026 Ekim Merkez Bankası faiz kararı ne zaman? Ekonomistlerin beklentileri ne yönde?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "karar 'indirdi' ve sozcu 'açıkladı' aynı kararı veriyor; karar 9 ay sonraki ilk indirimi, sozcu yılın yedinci kararını öne alıyor. cumhuriyet 'ne zaman' önceki aşama.",
+   "alternative_explanation": "Her iki ek de sayı/zaman ayrıntısı sayılabilir.",
+   "missing_context": [
+    "Kararın metni",
+    "Piyasa beklentisi"
+   ]
+  }
+ ]
+}

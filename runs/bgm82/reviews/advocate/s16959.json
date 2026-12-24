@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul’da sabah trafiğinde kaza: İETT otobüsü ile servis aracı çarpıştı",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gaziosmanpaşa'da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "quote": "[evrensel · 08:48] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -71,17 +71,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı Gaziosmanpaşa kazasını bir başlık 'sabah trafiği' zamanlaması, diğeri yaralı sayısı üzerinden veriyor; ancak boyut farkı sınırlı ve kümedeki başlıkların bir kısmı farklı bir kazaya (Mecidiyeköy) ait.",
-   "alternative_explanation": "Başlıklar iki ayrı kazayı aktarıyor; farklılıkların bir kısmı farklı olgulardan kaynaklanıyor.",
+   "mechanism": "dha ve evrensel 'servis aracı çarpıştı: 7 yaralı' der; ana iddia aynıdır. Mecidiyeköy kazası ayrı bir olaydır.",
+   "alternative_explanation": "Başlıklar aynı ajans bilgisine dayanıyor.",
    "missing_context": [
-    "Kümedeki iki kazanın ayrıştırılması"
+    "Ledelerin tamamı"
    ]
   },
   {

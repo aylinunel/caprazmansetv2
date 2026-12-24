@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 11:41] Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 12:20] Cumhurbaşkanı Erdoğan ABD'ye gidecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Gidişi veren başlıklar aynı noktayı veriyor; F-35 beklentisi ek ayrıntı, \"gidecek\" başlıkları önceki aşama.",
+   "alternative_explanation": "Farklar aşama ve ayrıntı farkı.",
+   "missing_context": []
+  }
+ ]
+}

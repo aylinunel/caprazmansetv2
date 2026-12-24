@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 22:11] Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
+     "quote": "Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Zehirlenme şüphesi aydınlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 22:03] Son Dakika... 'Kaşif Kozinoğlu'nun ATK raporu gönderildi: 'Ölüm nedeni' açıklandı! Başsavcılık itiraz edecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 23:31] Kaşif Kozinoğlu'nun ölüm nedeni belli oldu! Antimon tespit edilmişti",
+     "quote": "Kozinoğlu'nun Adli Tıp raporu savcılıkta: Ölüm nedeni kalp hastalığı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı rapor için TGRT şüphenin giderildiğini, Cumhuriyet başsavcılığın itirazını, Milli Gazete daha önce tespit edilen antimonu öne çıkarıyor.",
-   "alternative_explanation": "Kurumların vurguları raporun ve itirazın farklı bölümlerine dayanan olgusal seçimler olabilir.",
+   "mechanism": "tgrt 'belli oldu', birgun 'savcılıkta': aynı rapor. tgrt zehirlenme şüphesinin aydınlatılmasını, birgun ölüm nedeninin kalp hastalığı olmasını öne çıkarıyor.",
+   "alternative_explanation": "İki ifade aynı bulgunun iki yüzü olabilir.",
    "missing_context": [
-    "Başsavcılığın itiraz gerekçesi."
+    "Raporun tam içeriği",
+    "Savcılığın itirazının kapsamı"
    ]
   },
   {

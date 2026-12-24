@@ -62,17 +62,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 02:55] Cafer Mahiroğlu soruşturması sürüyor... Kürşad Oğuz havalimanında gözaltına alındı, Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "quote": "[anka · 09:50] Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sol · 08:10] Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı — Halk TV'ye kayyım atanmasıyla sonuçlanan soruşturmada",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 09:44] 'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "quote": "[tgrt · 09:38] Cafer Mahiroğlu soruşturmasında yeni gelişme: Gözde Şeker ve Ebru Baki ifadeye çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -82,8 +77,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -91,16 +85,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ifadeye çağırma olgusunda haberturk başlığı iş insanı Cafer Mahiroğlu soruşturmasını ve bir gözaltıyı, sol kanala kayyım atanması sonucunu, sabah ise soruşturmanın 'Halk TV’yi Fonlama' adını öne çıkarıyor. Başlıklar olgunun farklı boyutlarını (kişi, kanal üzerindeki sonuç, iddia edilen finansman) ön plana alıyor.",
-   "alternative_explanation": "Farklılık, kurumların haberi ilk duydukları kaynağa ya da önceki haber zincirlerinde kullandıkları başlık kalıbına göre de oluşmuş olabilir.",
+   "mechanism": "anka ve tgrt aynı eylemi ('ifadeye çağrıldı') bildiriyor; anka başlığı 'Kayyım atanan Halk TV' bağlamını öne çıkarırken tgrt olayı 'Cafer Mahiroğlu soruşturması'na bağlıyor.",
+   "alternative_explanation": "Kurumlar soruşturmanın resmi adını farklı kaynaklardan almış olabilir.",
    "missing_context": [
-    "Başlıkların haber ajansı metninden ne kadar sapma gösterdiği",
-    "'Fonlama Operasyonu' adının resmî belgelerdeki karşılığı"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

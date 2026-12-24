@@ -127,21 +127,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "quote": "[karar · 12:38] Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "quote": "[sozcu · 12:59] Milyonların sevgisini kazanmıştı: Maymun Punch'tan acı haber!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sosyal medya fenomeni maymun Punch öldü",
+     "quote": "[milligazete · 15:54] Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
      "kind": "behavioral"
     }
    ],
@@ -157,7 +157,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -165,10 +165,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm bir başlıkta ölüm nedeni, bir başkasında kamuoyunun duygusal tepkisi, bir diğerinde sosyal medya ünü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Başlık farkları arama motoru trafiği hedefleme ve yayın saatine göre değişen bilgi düzeyiyle açıklanabilir.",
+   "mechanism": "karar 'hayatını kaybetti', sozcu 'acı haber' ile aynı ölümü veriyor; 'Pelüş oyuncağıyla tanınan' ve 'Milyonların sevgisini kazanmıştı' tanıtıcı ayrıntı. milligazete ölüm nedenini soruyor.",
+   "alternative_explanation": "Tüm başlıklar aynı ölüm iddiasını taşıyor; eklenenler hayvanı tanıtan arka plan.",
    "missing_context": [
-    "Ölüm nedenine dair resmi açıklamanın zamanı"
+    "Ölüm nedeni"
    ]
   },
   {

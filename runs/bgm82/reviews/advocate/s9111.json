@@ -231,22 +231,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberler · 16:57] Adı yasak aşk iddialarına karışan Nvidia CEO’su Jensen Huang istifa etti",
+     "quote": "Silikon Vadisi'ni sarsan aşk: 'Çin ajanı'yla ilişkisi ortaya çıkan Nvidia CEO'su Jensen Huang, istifa etti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haber7 · 16:58] Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 17:05] Casusluk iddiasıyla gündemdeydi: Nvidia CEO'su Jensen Huang istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[anka · 17:44] Nvidia CEO'su Jensen Huang istifa etti, yerine geçici olarak Colette Kress atandı",
+     "quote": "Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
      "kind": "behavioral"
     }
    ],
@@ -256,9 +246,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -266,16 +254,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifa için Haberler.com ilişki iddiasını, Haber7 hisse düşüşünü, BirGün casusluk iddiasını, ANKA yönetim değişikliğini başlığa taşıyor.",
-   "alternative_explanation": "Kurumların okur kitlesi (ekonomi, magazin, siyaset) farklı boyutların öne çıkmasını açıklayabilir.",
+   "mechanism": "t24 'istifa etti', haber7 'istifa etti': aynı istifa. t24 'Çin ajanı'yla ilişki skandalını, haber7 hisselerin çakılmasını (piyasa maliyeti) öne çıkarıyor.",
+   "alternative_explanation": "Kurumların okur kitlesi (siyaset/finans) farklı ilgi alanlarına yönelmiş olabilir.",
    "missing_context": [
-    "Tüm başlıkların aynı bilgi düzeyinde yazılıp yazılmadığı."
+    "İstifanın resmi gerekçesi",
+    "Hisse hareketine ilişkin veri"
    ]
   }
  ]

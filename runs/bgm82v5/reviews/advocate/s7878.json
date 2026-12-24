@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 08:37] Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile telefonda görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 20:37] Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa ve sozcu 'görüştü' diyor; sozcu yalnızca gündem konularını (İran, Ukrayna) ekliyor. yenisafak ve kisadalga eki Erdoğan'ın sözü.",
+   "alternative_explanation": "Görüşme gündemi ana iddiaya eklenen ayrıntıdır.",
+   "missing_context": [
+    "Görüşmenin resmi özeti"
+   ]
+  }
+ ]
+}

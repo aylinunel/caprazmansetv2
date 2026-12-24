@@ -54,21 +54,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 10:17] Bahçelievler'de inşaatta toprak kayması! 1 işçi kurtarıldı",
+     "quote": "[hurriyet · 13:02] Son dakika... Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bahçelievler'de toprak altında kalan işçinin kurtarılma anı kamerada",
+     "quote": "[evrensel · 13:26] Bahçelievler'de inşaat temelinde toprak kayması: Göçük altındaki işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     }
    ],
@@ -78,25 +73,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı bir kurum kurtarılan işçi, biri hayatını kaybeden işçi, biri ise kurtarma görüntüsü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "hurriyet ve evrensel 'cansız bedenine ulaşıldı' diyor; aynı ana iddia. Diğer farklar kurtarma ve ölüm gibi farklı anlardan kaynaklanıyor.",
+   "alternative_explanation": "Gelişen olayın farklı anları.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Göçüğün nedeni"
    ]
   },
   {

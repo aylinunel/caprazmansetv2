@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesi'nde ihale vurgunu: 39 şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'tutuklama kararı/tutuklandı'. sondakika kararın belediye başkanına etkisini öne alıyor; aksam ise olayı ihale vurgunu olarak nitelendirip suçlamayı öne çıkarıyor.",
+   "alternative_explanation": "aksam'ın ifadesi soruşturmadaki suçlamanın kısaltılmış hâli olabilir.",
+   "missing_context": [
+    "Ovalıoğlu'nun açıklaması",
+    "Suçlamaların resmî ifadesi"
+   ]
+  }
+ ]
+}

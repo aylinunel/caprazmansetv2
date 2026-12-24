@@ -44,12 +44,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İETT otobüsü ile servis aracı çarpıştı: Çok sayıda yaralı var",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
+     "quote": "[karar · 08:44] Gaziosmanpaşa'da İETT otobüsü ile servis aracı çarpıştı! Yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -71,9 +71,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı veriyor ve farklar yaralı sayısının kesinliğinde; farklı bir boyut (maliyet/fayda, kazanan/kaybeden, sayı/kişi) öne çıkarılmıyor.",
-   "alternative_explanation": "Farklar ilk saatlerde bilginin eksik olmasından ve hız önceliğinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "dha 'çarpıştı: 7 yaralı', karar 'çarpıştı! Yaralılar var' diyor; fark sayı ayrıntısı.",
+   "alternative_explanation": "Mecidiyeköy kazası ayrı olay; Gaziosmanpaşa başlıkları aynı iddiayı taşıyor.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
   },
   {
    "card_id": "word-choice",

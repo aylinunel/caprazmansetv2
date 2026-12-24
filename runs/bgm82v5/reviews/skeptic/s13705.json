@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var, ulaşım durdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar ve birgun ikisi de 'çarpıştı' der ve aynı iddiayla açar; karar yalnızca ulaşımın durduğunu sona ekler. Diğer farklar yaralı sayısıdır.",
+   "alternative_explanation": "Ek bilgi ayrıntıdır; sayı farkları güncellemelerden gelir.",
+   "missing_context": [
+    "Kesin yaralı sayısı"
+   ]
+  }
+ ]
+}

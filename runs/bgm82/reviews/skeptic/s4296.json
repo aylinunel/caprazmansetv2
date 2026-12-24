@@ -103,17 +103,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Azerbaycan talep etmişti: Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "quote": "[sol · 16:25] Azerbaycan istemişti: Erdoğan, başdanışmanı Oktay Saral'ı görevden aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındığını açıkladı: \"Kimseye kırgınlığım yok\"",
+     "quote": "[milligazete · 18:59] Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti! Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
      "kind": "behavioral"
     }
    ],
@@ -123,8 +118,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -132,14 +126,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ayrılık bir başlıkta yabancı hükümetin talebi, başka birinde Saral'ın başörtüsü yasağına karşı tutumu, bir diğerinde onun uzlaşmacı sözleri üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Her başlık olayın gerçek bir boyutuna dayanıyor; tercih kurumların okur ilgisini çeken giriş noktasını seçmesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "sol 'görevden aldı', milligazete 'görevden alındı'. Aynı görevden alma aşaması; sol Azerbaycan'ın talebini, milligazete Saral'ın başörtüsü yasağına karşı çıkmasını öne alıyor.",
+   "alternative_explanation": "İki neden aynı olay zincirinin parçaları olabilir; farklılık bilgi erişiminden kaynaklanabilir. Sonraki başlıklar istifa aşamasında.",
+   "missing_context": [
+    "Görevden alma ile istifa açıklaması arasındaki ilişki"
+   ]
   },
   {
    "card_id": "responsibility-framing",

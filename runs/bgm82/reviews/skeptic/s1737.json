@@ -55,7 +55,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -64,7 +64,12 @@
     },
     {
      "source": "text",
-     "quote": "Çukurova Belediyesi'ne operasyon! Belediye Başkanı Emrah Kozay dahil 34 şüpheli tutuklandı",
+     "quote": "Çukurova Belediye Başkanı Emrah Kozay tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çukurova Belediye Başkanı Kozay görevinden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -79,17 +84,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "sol başkanın parti üyeliğini, ahaber tutuklanan kişi sayısını öne çıkarıyor.",
-   "alternative_explanation": "Parti bilgisi siyasi önemi olan olgusal bir unsurdur; vurgu farkı okur kitlesinin ilgisiyle açıklanabilir.",
+   "mechanism": "sol 'tutuklandı' ve cumhuriyet 'tutuklandı' aynı kararı veriyor; sol parti bağını ve 'yolsuzluk' konusunu ekliyor. aa 'uzaklaştırıldı' sonraki aşama.",
+   "alternative_explanation": "Parti ve suçlama tanımlayıcı ayrıntı olabilir; cumhuriyet sol'da olmayan bir nokta öne çıkarmıyor.",
    "missing_context": [
-    "Kurumların diğer belediye haberlerinde parti bilgisini verip vermediği"
+    "Soruşturmanın resmi konusu"
    ]
   },
   {

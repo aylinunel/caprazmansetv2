@@ -131,23 +131,23 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yapay zeka destekli AVCI projesiyle 39 ilde yasa dışı bahis operasyonu!",
+     "quote": "Yasa dışı bahse geçit yok! Batman'da 3.9 milyar TL'lik vurgun deşifre edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "39 ilde yasa dışı bahis operasyonu: 151 şüpheli yakalandı",
+     "quote": "Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
@@ -155,17 +155,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı 39 illik operasyon bir başlıkta yapay zeka yöntemiyle, diğerinde yalnızca gözaltı sayısıyla öne çıkarılıyor.",
-   "alternative_explanation": "Bakanlık açıklamasında yöntemin vurgulanmış olması farklı başlıkları açıklayabilir.",
+   "mechanism": "star 'deşifre edildi', cumhuriyet 'operasyon: 32 gözaltı' diyor. star vurgun tutarını, cumhuriyet gözaltı sayısını öne çıkarıyor; ama iki başlığın aynı eylemi bildirdiği başlıktan kesin anlaşılmıyor.",
+   "alternative_explanation": "Tutar, operasyonun bir ayrıntısı olarak öne alınmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Operasyonun resmi açıklaması",
+    "star haberinin özeti"
    ]
   },
   {

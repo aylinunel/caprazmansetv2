@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kimi Antonelli: 'Garajda doğan' ve pistte büyüyen dünya şampiyonu",
+     "quote": "Kimi Antonelli 2026 Formula 1 dünya şampiyonu oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Formula 1'de tarihi rekor! 20 yaşındaki Kimi Antonelli en genç dünya şampiyonu oldu",
+     "quote": "Kimi Antonelli Formula 1 tarihinin en genç dünya şampiyonu oldu!",
      "kind": "behavioral"
     }
    ],
@@ -71,17 +71,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık yaş rekorunu, bbcturkce yaşam öyküsünü öne çıkarıyor.",
-   "alternative_explanation": "bbcturkce metni ayrı bir portre yazısı olabilir; rekor ve unvan aynı başarının boyutları olup karşıt boyutlar (kazanan/kaybeden, maliyet/fayda) değil.",
+   "mechanism": "aa 'oldu' ve dirilis 'oldu' aynı şampiyonluğu veriyor; dirilis yalnızca 'en genç' rekorunu ekliyor.",
+   "alternative_explanation": "Rekor bilgisi ayrıntı; başlıklar aynı ana iddiayı taşıyor.",
    "missing_context": [
-    "bbcturkce metninin olay haberi mi portre mi olduğu"
+    "Sezon sonu puan durumu"
    ]
   },
   {

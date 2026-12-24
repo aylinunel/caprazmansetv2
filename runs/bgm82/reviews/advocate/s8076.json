@@ -111,21 +111,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cnnturk · 11:18] Galatasaray'da Rafael Leao'nun dönüşü uzun sürecek",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 14:21] Rafael Leao sakatlandı mı, sahalardan ne kadar uzak kalacak? Galatasaray'dan resmî açıklama geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 23:59] Galatasaray'da Rafael Leao şoku! MR sonucu açıklandı, 4 hafta sahalardan uzak kalabilir",
+     "quote": "Galatasaray'da Rafael Leao şoku! Yıldız futbolcunun sakatlığında son durum",
      "kind": "behavioral"
     }
    ],
@@ -135,24 +130,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı MR açıklaması bir başlıkta uzun dönüş süresi, diğerinde resmi açıklama, bir başkasında hafta sayısı öne çıkarılarak veriliyor; bir kurum ayrıca kulübün süre vermediğini belirtiyor.",
-   "alternative_explanation": "Süre tahminleri farklı kaynaklardan alınmış olabilir.",
+   "mechanism": "sozcu 'açıklaması: Sakatlığı belli oldu', ahaber 'Leao şoku! ... sakatlığında son durum' diyor; aynı kulüp açıklaması, ahaber yalnızca duygusal bir sözcük ekliyor.",
+   "alternative_explanation": "Spor haberlerinde yaygın dikkat çekme dili.",
    "missing_context": [
-    "Kulübün resmi açıklamasının tam metni"
+    "Kulübün sağlık açıklaması"
    ]
   },
   {

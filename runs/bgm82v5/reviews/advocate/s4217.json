@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Brezilya’da seçimin galibi sol: Lula yeniden başkan!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Brezilya'da tarihi geri dönüş! Resmi olmayan sonuçlara göre Lula da Silva 4. kez devlet başkanı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "BirGün 'galibi'/'yeniden başkan', haberler.com 'devlet başkanı' (seçildi) ile aynı seçim sonucunu verir. BirGün kazananın siyasi tarafını (sol), haberler.com 'tarihi geri dönüş' bağlamını öne alır.",
+   "alternative_explanation": "Siyasi yön ve geri dönüş, aynı sonucun kısa açıklamaları olabilir.",
+   "missing_context": [
+    "Kesin sonuçlar ve oy oranları yok."
+   ]
+  }
+ ]
+}

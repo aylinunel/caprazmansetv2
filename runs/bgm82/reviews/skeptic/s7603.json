@@ -131,16 +131,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Toplam tutuklu sayısı ise 118'e yükseldi.",
-     "kind": "statement"
+     "quote": "Fon soruşturmasında yeni gelişme: Eski SPK Başkan Vekili Enver Usca dahil 4 kişi tutuklandı",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında eski SPK yöneticileri tutuklandı",
+     "quote": "Fon soruşturmasında 4 tutuklama! Aralarında Enver Usca da bulunuyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında eski SPK yöneticisi dahil 6 şüpheli adliyeye sevk edildi",
      "kind": "behavioral"
     }
    ],
@@ -155,14 +160,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Yeni Şafak toplam tutuklu sayısına değinirken NTV kurumsal kimliği öne çıkarıyor.",
-   "alternative_explanation": "Yeni Şafak'ın başlığı da Usca'yı öne çıkarıyor; sayı yalnızca lede'de. Başlıklar arasında belirgin bir boyut farkı yok.",
+   "mechanism": "hurriyet 'tutuklandı' ve ahaber 'tutuklama' aynı kararı veriyor; fark isim ve sayı ayrıntısı. sondakika 'sevk edildi' önceki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; sevk ve tutuklama farklı aşamalar.",
    "missing_context": [
-    "Başlık seçimlerinin zamanlaması"
+    "Diğer tutuklananların kimliği"
    ]
   },
   {

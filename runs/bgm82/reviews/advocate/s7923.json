@@ -140,21 +140,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[dwturkce · 11:04] Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
+     "quote": "BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[milligazete · 18:05] Fon soruşturmasında tutuklanan Bilal Soysal kim? BDDK Daire Başkanı'nın eğitimi, yaşı ve memleketi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 14:46] BDDK Daire Başkanı tutuklandı",
+     "quote": "Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -164,24 +159,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama için DW Türkçe toplam sayıyı, Milli Gazete kişinin biyografisini öne çıkarıyor; Sabah ise ismi vermeden yalnızca unvanı kullanıyor (sayı ve kişi boyutu).",
-   "alternative_explanation": "Milli Gazete'nin haberi arama trafiğine yönelik biyografi formatında olabilir; farklı tür farklı vurgu getirir.",
+   "mechanism": "sondakika 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. dwturkce yalnızca tutuklu sayısını (118) ekliyor; ana iddia aynı.",
+   "alternative_explanation": "Sayı eklemesi bağlam ayrıntısıdır.",
    "missing_context": [
-    "Haberlerin türü (son dakika, biyografi, analiz)."
+    "Diğer tutuklamalarla ilişki"
    ]
   },
   {

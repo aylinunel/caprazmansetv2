@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rusya'da askeri nakliye uçağı düştü: 17 ölü! Düşme anı kamerada",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rusya'da korkunç kaza: Askeri nakliye uçağı düştü, kurtulan olmadı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Rusya'da askeri nakliye uçağı düştü: 19 ölü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya'da askeri nakliye uçağı düştü: 17 ölü",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: ölü sayısı, düşme anı görüntüsü, kurtulan olmaması.",
-   "alternative_explanation": "Boyut farkları büyük ölçüde haberin yazıldığı andaki eldeki bilgiye ve görsel malzemeye bağlı olabilir.",
+   "mechanism": "Her iki başlık 'düştü' der; fark yalnızca ölü sayısıdır (17/19). Sayı ayrıntıdır.",
+   "alternative_explanation": "Sayı farkı ilk ve güncel resmi bilgilerden kaynaklanıyor.",
    "missing_context": [
-    "Kurumların hangi ajans metnini kullandığı bilinmiyor."
+    "Kesin can kaybı"
    ]
   },
   {

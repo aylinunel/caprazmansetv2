@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İki gün önce tehdit edilmişti: ABD'de cuma namazı sırasında camiye silahlı saldırı",
+     "quote": "[dwturkce · 13:52] ABD'de camiye saldırı: 19 yaşındaki saldırgan öldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "ABD'de camiye saldırı: 19 yaşındaki saldırgan öldü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Üzerinden Nazi sembolü çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+     "quote": "[diken · 01:40] ABD'de camiye silahlı saldırı: Bir ölü, bir yaralı",
      "kind": "behavioral"
     }
    ],
@@ -32,9 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -42,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı saldırıyı veren başlıklar farklı boyutları öne çıkarıyor: önceki tehdit, saldırganın yaşı ve ölümü, Nazi sembolü ve kayıp sayısı.",
-   "alternative_explanation": "Bu ayrıntılar olay geliştikçe farklı saatlerde ortaya çıkmış olabilir.",
+   "mechanism": "dwturkce 'saldırı: 19 yaşındaki saldırgan öldü' ile faili, diken 'saldırı: Bir ölü, bir yaralı' ile kurbanları öne çıkarıyor.",
+   "alternative_explanation": "Saldırganın ölümü sonradan netleşen bir bilgi olabilir; başlıklar farklı saatlerdeki bilgi düzeyini yansıtıyor olabilir.",
    "missing_context": [
-    "Ayrıntıların ilk ne zaman duyurulduğu"
+    "Saldırganın ölümünün ne zaman açıklandığı",
+    "Ölü sayısına saldırganın dahil olup olmadığı"
    ]
   },
   {

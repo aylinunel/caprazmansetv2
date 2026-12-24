@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[dha · 08:12] İstanbul'da iş yeri ve araçları kurşunlayan suç örgütüne operasyon: 22 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 08:55] İstanbul'da silahlı suç örgütüne operasyon: 22 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dha 'operasyon: 22 gözaltı', diken 'operasyon: 22 gözaltı'. dha örgütün kurşunlama eylemlerini niteleyici ayrıntı olarak ekliyor; aynı ana iddia. 23 ve 25 gözaltılı başlıklar farklı operasyon olabilir.",
+   "alternative_explanation": "Nitelemeler emniyet açıklamasındaki bilgiden alınmış olabilir.",
+   "missing_context": [
+    "23, 22 ve 25 gözaltılı haberlerin aynı operasyon olup olmadığı"
+   ]
+  }
+ ]
+}

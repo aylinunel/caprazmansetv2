@@ -83,17 +83,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon tasfiyesinde 161 milyar TL ödeme yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fon vurgunu: 161 milyar lira ödeme yapıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA! Fon tasfiyesinde 161 milyar TL ödeme: 333 bini aşkın yatırımcı tamamını aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "haksız kazanç elde ettiği belirlenen yatırımcıların ara ödeme kapsamı dışında bırakıldığı bildirildi",
      "kind": "behavioral"
     }
    ],
@@ -103,8 +98,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -112,15 +106,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ödeme açıklaması için diken olayın 'vurgun' boyutunu, sabah tam ödeme alanları, evrensel ise ödeme dışında bırakılanları öne çıkarıyor; kazananlar ile dışarıda kalanlar boyutu ayrışıyor.",
-   "alternative_explanation": "Vurgular aynı resmi açıklamanın farklı cümlelerinin seçilmesinden kaynaklanabilir.",
+   "mechanism": "bianet 'ödeme yapıldı' ile tasfiye ödemesini veriyor; diken aynı 'ödeme yapıldı' fiilinden önce 'Fon vurgunu' ile skandal boyutunu başa koyuyor.",
+   "alternative_explanation": "diken'in ifadesi fonların tasfiye nedenine dair yaygın bir adlandırma olabilir.",
    "missing_context": [
-    "Resmi açıklamanın tam metni"
+    "Fonların tasfiye nedeni",
+    "Kurul açıklamasının tam metni"
    ]
   },
   {

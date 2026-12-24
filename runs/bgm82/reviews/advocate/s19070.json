@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 02:53] Fed kritik faiz kararını açıkladı, Trump indirim çağrısı yaptı",
+     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,14 +30,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Fed artırımında aksam kararı Trump'ın kaybı olarak, ntv Trump'ın indirim çağrısıyla birlikte, haberturk ise beklentilerle uyum boyutuyla başlığa/girişe taşıyor. Başlıklar siyasi aktör boyutunu ve piyasa beklentisi boyutunu farklı ölçüde öne çıkarıyor.",
-   "alternative_explanation": "Trump'ın açıklamaları haber değeri taşıdığından bazı kurumların bu boyutu öne çıkarması olağan bir seçim olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da Fed kararını 'açıkladı' fiiliyle bildiriyor; aksam kendi sözleriyle 'Trump'ın istediği olmadı' diyerek kimin kaybettiğini öne alıyor, haberturk yalnızca kararı veriyor.",
+   "alternative_explanation": "Aksam karar metnindeki siyasi bağlamı okuyucu ilgisi için öne çıkarmış olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Dirk Kuyt ile yollar ayrıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe, Dirk Kuyt ile Yolların Ayrıldığını Açıkladı: Kulüpten Duygusal Veda Mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dirk Kuyt Fenerbahçe'den ayrıldı mı, kaldı mı?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların hepsi aynı noktayı, Kuyt ile yolların ayrıldığını öne çıkarıyor; veda mesajı ek ayrıntı.",
+   "alternative_explanation": "Farklar resmi açıklamanın aktarım biçimi ve ek ayrıntı; soru başlıkları açıklama öncesi bir aşamaya ait olabilir.",
+   "missing_context": [
+    "Soru biçimli başlıkların açıklamadan önce mi sonra mı yazıldığı",
+    "Kulüp açıklamasının tam metni"
+   ]
+  }
+ ]
+}

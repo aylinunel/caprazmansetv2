@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'ye katılım açıklamasına saatler kala Bakırköy Belediyesi'ne operasyon: 68 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesine operasyon: 68 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık operasyonun siyasi zamanlamasını, diğerleri yalnızca gözaltı sayısını öne çıkarıyor.",
+   "alternative_explanation": "Zamanlama ifadesi başlığın konusunu değiştirmeyen bir arka plan ayrıntısı olabilir; farklı sayılar haberin farklı anlarından kaynaklanıyor.",
+   "missing_context": [
+    "Katılım açıklamasıyla operasyon arasında bağ olup olmadığı",
+    "Gözaltı sayılarının hangi saatte güncellendiği"
+   ]
+  }
+ ]
+}

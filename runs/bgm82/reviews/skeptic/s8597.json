@@ -132,21 +132,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İzmir'deki patlamada 11 gözaltı kararı: Can kaybı 18'e yükseldi",
+     "quote": "HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İşçilerin hikayeleri yürek burktu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İzmir Aliağa'daki HABAŞ patlamasında can kaybı 18'e yükseldi!",
+     "quote": "Aliağa'da fabrikadaki patlama! Can kaybı 18'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -156,24 +151,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı can kaybı Akşam'da gözaltılarla, Posta'da işçilerin öyküleriyle, Milli Gazete'de yalnızca sayıyla öne çıkarılıyor. Kart, aynı olguyu aktaran kurumların başlıklarda o olgunun farklı boyutlarını öne çıkarmasını arıyor; karşılaştırma başlıklar arasında yapılıyor.",
-   "alternative_explanation": "Başlık farkları farklı yayın saatlerinde elde bulunan bilgiden, ajans metninin farklı paragraflarının seçilmesinden ya da olayın farklı aşamalarının haberleştirilmesinden kaynaklanabilir.",
+   "mechanism": "sol 'yükseldi', star 'yükseldi': aynı sayı güncellemesi. Fark olayın 'işçi katliamı' ya da 'patlama' diye adlandırılması; bu ayrı boyut mu sözcük seçimi mi belirsiz. Başlıklar 10, 17, 18 gibi farklı aşamalar da içeriyor.",
+   "alternative_explanation": "Adlandırma farkı kurumların sabit dilinden kaynaklanabilir; sayı farkları gelişen haberden.",
    "missing_context": [
-    "Her kurumun haberinin tam metni",
-    "Başlıkların yayımlandığı andaki mevcut bilgi"
+    "Patlamanın nedeni ve sorumluluk bilgisi"
    ]
   },
   {

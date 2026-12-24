@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -14,11 +14,6 @@
      "source": "text",
      "quote": "[cnnturk · 12:02] Fenerbahçe'nin Shakhtar Donetsk maçı kamp kadrosu açıklandı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haber7 · 11:35] Fenerbahçe'nin kamp kadrosu açıklandı: 2 futbolcu götürülmüyor",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kadro duyurusunu veren kurumlar başlıkta ya eksik oyuncuları ya da duyurunun kendisini öne çıkarıyor; ancak bu fark değerlendirici bir boyut farkından çok ayrıntı düzeyi farkı olabilir.",
-   "alternative_explanation": "Farklı başlıklar aynı bilginin farklı uzunluktaki özetleridir; diğer başlıklar ise farklı olgu ve anlara (hakem, mekân, ilk 11'ler) ilişkin.",
+   "mechanism": "t24 'kadrosunda 2 eksik', cnnturk 'kamp kadrosu açıklandı' der; t24 yalnızca eksik sayısını ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Eksik sayısı okur için pratik bilgidir.",
    "missing_context": [
-    "Kurumların başlık uzunluğu kuralları bilinmiyor."
+    "Ledelerin tamamı"
    ]
   },
   {

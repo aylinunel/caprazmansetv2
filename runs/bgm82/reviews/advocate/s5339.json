@@ -144,17 +144,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "quote": "Google yapay zeka hizmetlerine rekabet soruşturması",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 11:58] Rekabet Kurulundan Google'ın yapay zeka hizmetlerine soruşturma ve geçici tedbir kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Google'ın haber kuruluşlarını içeriklerini yapay zeka sistemlerinde kullanmaya zorlamasının önüne geçilmesi",
+     "quote": "Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
      "kind": "behavioral"
     }
    ],
@@ -164,8 +159,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -173,15 +167,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı karar Takvim'de haber sitelerinin kazancı, AA'da usul (soruşturma ve tedbir), Evrensel'de Google'ın davranışının engellenmesi boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar kararın farklı yönlerini önemli bulmuş olabilir.",
+   "mechanism": "bloomberght 'rekabet soruşturması', takvim 'soruşturma' ve 'tedbir' diyor; aynı karar. bloomberght soruşturmayı öne çıkarıyor, takvim tedbirin haber sitelerini koruyacağını, yani kimin kazandığını kendi sözleriyle öne koyuyor.",
+   "alternative_explanation": "Kararın soruşturma ve tedbir olmak üzere iki parçası var; kurumlar farklı parçayı haber değeri yüksek bulmuş olabilir.",
    "missing_context": [
-    "Kararın gerekçesi"
+    "Rekabet Kurulu kararının tam metni",
+    "Tedbirin kapsamı"
    ]
   },
   {

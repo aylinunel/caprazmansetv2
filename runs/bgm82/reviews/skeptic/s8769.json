@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dev Satın Alma Resmen Tamamlandı: Emlak Katılım, Katılımevim ve Birevim’i Satın Aldı",
+     "quote": "[ensonhaber · 12:38] Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nın pay devrine ilişkin süreci tamamlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emlak Katılım; Katılımevim, Birevim ve İktisat Katılım'ın devri için gerekli izinleri aldı",
+     "quote": "[birgun · 12:44] Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Onedio satın almanın tamamlandığını, AA izinlerin alındığını öne çıkarıyor; fark rakip boyutlardan çok işlemin aşamasına ilişkin.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "ensonhaber 'süreci tamamlandı', birgun 'süreci tamamlandı'. Başlıklar devir/satın alma tamamlanmasını aynı ana iddiayla veriyor; farklar şirket adlarının sayılması ve KAP gibi kaynak ayrıntıları.",
+   "alternative_explanation": "İzin alınması ile tamamlanma arasındaki farklar aşama farkı olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "KAP bildiriminin içeriği"
    ]
   },
   {

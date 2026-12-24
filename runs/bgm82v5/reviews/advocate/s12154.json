@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 12:21] Fon vurgununda Şahap Kavcıoğlu için soruşturma izni talebi: 'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 12:21] Şahap Kavcıoğlu'na soruşturma izni talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 12:10] Fon vurgunu: Başsavcılık, istifa eden BDDK Başkanı Şahap Kavcıoğlu dahil 5 isim hakkında soruşturma izni istedi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karar 'soruşturma izni talebi' haberini 'Parayı çok seviyor' ifadesinin ardından savcılığın harekete geçtiği bağlamıyla veriyor; Habertürk yalnızca 'soruşturma izni talebi'ni veriyor; T24 '5 isim' ayrıntısını ekliyor. Karar'ın eklediğinin bağlam mı yoksa ayrı boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Eklenenler önceki habere gönderme ve sayısal ayrıntı olabilir.",
+   "missing_context": [
+    "'Parayı çok seviyor' ifadesinin kime ait olduğu",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

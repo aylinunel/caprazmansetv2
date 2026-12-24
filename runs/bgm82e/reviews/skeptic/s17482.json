@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli sporcu Emre Sakçı, Çin'deki Dünya Kısa Kulvar Yüzme Şampiyonası'nda finale kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türk spor tarihine geçti! Emre Sakçı, dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emre Sakçı, Dünya Kısa Kulvar Şampiyonası'nda 50 metre kurbağalamada altın kazandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Şampiyonluk başlıkları aynı başarıyı veriyor; farklar branş ayrıntısı ve \"tarihe geçti\" gibi önem vurgusu.",
+   "alternative_explanation": "\"Tarihe geçti\" bir önem eki; finale kalma başlıkları önceki aşamaya ait.",
+   "missing_context": [
+    "Yarışın derecesi",
+    "Önceki Türk derecelerine dair bilgi"
+   ]
+  }
+ ]
+}

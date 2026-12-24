@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anadolu Otoyolu'nda zincirleme kaza: 14 araç birbirine girdi, yaralılar var",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun ve aksam ikisi de 'birbirine girdi' der; aksam yalnızca dramatik bir ifade ekler. Ana iddia aynıdır; metinde ayrıca farklı kazalar (TEM, TAG) var.",
+   "alternative_explanation": "Farklı vurgu farklı kazalardan geliyor; aynı kaza içinde fark yalnızca ton ve sayıdır.",
+   "missing_context": [
+    "Kesin yaralı sayısı"
+   ]
+  }
+ ]
+}

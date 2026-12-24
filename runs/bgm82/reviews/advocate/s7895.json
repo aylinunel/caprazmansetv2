@@ -65,21 +65,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[evrensel · 11:37] Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "quote": "Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 18:57] Kardeşlik sofrası: Cumhurbaşkanı Erdoğan, Azerbaycan'da onuruna verilen yemeğe katıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yeniasya · 08:49] Aliyev gelmedi ama Erdoğan Azerbaycan'a gidiyor",
+     "quote": "Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
      "kind": "behavioral"
     }
    ],
@@ -89,25 +84,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ziyareti veren başlıklardan biri önceki gerilimi, biri ziyaretin dostane yönünü, biri Aliyev'in daha önceki katılmamasıyla kurulan karşıtlığı öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar ziyaretin farklı aşamalarında (gidiş, karşılama, yemek) yayımlandığı için farklı boyutları öne çıkarıyor olabilir.",
+   "mechanism": "evrensel 'Azerbaycan'da/karşıladı', haber7 'Azerbaycan'da/karşıladı': aynı varış. evrensel 'gerilim sonrası' bağlamını ekliyor; bunun arka plan cümlesi mi ayrı boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Gerilim ifadesi arka plan ayrıntısı olabilir.",
    "missing_context": [
-    "Her kuruluşun ziyaret boyunca yayımladığı tüm haberler",
-    "Başlıkların yayımlandığı aşamadaki mevcut bilgiler"
+    "İki ülke arasındaki gerilimin niteliği"
    ]
   },
   {

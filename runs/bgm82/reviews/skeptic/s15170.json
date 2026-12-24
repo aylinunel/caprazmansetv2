@@ -58,21 +58,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beşiktaş taraftarına saldırı sonrası Gürcistan Büyükelçisi Dışişleri'ne çağrıldı — Filistin bayrağı ve pankartı açtıkları için",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Dışişleri'nden 'Gürcistan' hamlesi! Bakanlığa çağrıldı",
+     "quote": "[hurriyet · 17:36] Gürcistan'ın Ankara Büyükelçisi Kalandia Dışişleri Bakanlığı'na çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -82,23 +77,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı çağrı bir kurumda kulüp taraftarı ve Filistin bağlamıyla, bir başkasında ulusal kimlik ('Türk taraftarlar') üzerinden, bir diğerinde Dışişleri'nin diplomatik hamlesi olarak öne çıkarılıyor.",
-   "alternative_explanation": "Vurgu farkları kurumların erişebildiği kaynaklara ve okur ilgisine göre değişebilir.",
-   "missing_context": []
+   "mechanism": "aksam 'Batum'daki polis şiddeti: ... çağrıldı', hurriyet 'Kalandia Dışişleri Bakanlığı'na çağrıldı' diyor.",
+   "alternative_explanation": "Polis şiddeti ifadesi çağrının nedenini açıklayan bir arka plan cümlesi olabilir; ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
+   "missing_context": [
+    "Dışişleri açıklamasının tam metni",
+    "Batum olaylarının resmi kaydı"
+   ]
   },
   {
    "card_id": "loaded-language",

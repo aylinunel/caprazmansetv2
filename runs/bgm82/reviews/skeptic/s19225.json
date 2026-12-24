@@ -151,17 +151,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 12:12] Basına sansürde yeni halka",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -171,8 +166,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -180,15 +174,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olguda Sol basın özgürlüğü kaybını, Sabah savcılığın yasal işlemini, Karar kanalın haberciliğini öne çıkarıyor; başlıklar kaybedeni ya da işlemi yapanı farklı biçimde ön plana alıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların haber anındaki farklı bilgilere (savcılık açıklaması ya da kanalın açıklaması) erişmesinden kaynaklanabilir.",
+   "mechanism": "sol 'erişim engeli kararı' bildirir ve başa basın sansürünü koyar; star 'erişim engeli' bildirir ve başa Başsavcılığın harekete geçmesini koyar. Biri basın özgürlüğü, öteki kurum eylemi boyutunu öne çıkarır.",
+   "alternative_explanation": "Her iki ifade de aynı kararı tanımlar; fark yayın türü veya başlık alışkanlığından gelebilir.",
    "missing_context": [
-    "Kurumların hangi açıklamaya dayanarak yazdığı"
+    "Erişim engelinin resmi gerekçesi",
+    "Soruşturmanın konusu"
    ]
   },
   {

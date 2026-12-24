@@ -68,17 +68,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'ya 247 kilometrelik akıllı ulaşım koridoru kuruluyor",
+     "quote": "Ankara'ya 247 kilometrelik yeni koridor: İstanbul'daki dev projenin ardından sıra Başkent'te",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Uraloğlu, Ankara'da 247 kilometrelik AUS koridoru çalışmalarının sürdüğünü söyledi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul'dan sonra sıra Ankara'da! 5G destekli akıllı ulaşım koridoru geliyor",
+     "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
      "kind": "behavioral"
     }
    ],
@@ -88,8 +83,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -97,15 +91,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı açıklamayı bir başlık kurulumun sürdüğü sonucuyla, bir başlık proje çalışmalarının sürdüğü süreciyle, bir başka başlık İstanbul ile sıralama ilişkisiyle öne çıkarıyor.",
-   "alternative_explanation": "Fiil farkları açıklamanın farklı bölümlerinin başlığa taşınmasından kaynaklanabilir.",
+   "mechanism": "Yeni Şafak ve Akşam aynı koridor duyurusunu (kuruluyor) fiilsiz başlıkla verir. Yeni Şafak İstanbul projesinin ardından gelişini (bağlam), Akşam otonom sürüşe katkısını (sonuç) öne alır.",
+   "alternative_explanation": "İkisi de bakanlık açıklamasının farklı cümlelerini başlığa taşımış olabilir.",
    "missing_context": [
-    "Projenin güncel aşaması ve takvimi"
+    "Bakanlık açıklamasının tam metni yok."
    ]
   },
   {

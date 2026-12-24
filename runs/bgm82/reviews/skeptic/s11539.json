@@ -82,17 +82,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "quote": "CHP'de istifa depremi Sefer Karaahmetoğlu partiden ayrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Beyoğlu Belediye Başkanvekili Sefer Karaahmetoğlu CHP'den istifa etti",
+     "quote": "AK Parti’ye geçeceği konuşuluyordu! Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -102,8 +97,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -111,15 +105,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı veren kurumlardan Sondakika başlığında gerekçeyi (iç kavgalar), Sözcü ulaşılamama ve olası AKP'ye geçişi öne çıkarıyor; BirGün yalnızca istifayı veriyor.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı bilgi kaynaklarına (açıklama metni, gazeteci kulisleri) erişiminden kaynaklanabilir.",
+   "mechanism": "star 'ayrıldı', akit 'istifa etti' der; star başa CHP'nin kaybını, akit AK Parti'nin olası kazancını koyar.",
+   "alternative_explanation": "AK Parti'ye geçiş söylentisi kamuoyunda konuşuluyordu; her iki başlık da olgusal bağlam verebilir.",
    "missing_context": [
-    "Olası parti geçişine ilişkin doğrulanmış bilgi"
+    "İstifa gerekçesi",
+    "AK Parti'ye katılımın kesinleşip kesinleşmediği"
    ]
   },
   {

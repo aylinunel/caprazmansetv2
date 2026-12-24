@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rojin Kabaiş'in amcasına İstanbul'da maskeli dört kişiden saldırı: Ailenin avukatından açıklama",
+     "quote": "Rojin Kabaiş davasında tehdit! Amcası İstanbul'da saldırıya uğradı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rojin Kabaiş'in amcasına saldırı. Maskeli dört kişi \"Davayı bırakın\" diyerek dövdü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rojin Kabaiş'in amcasına saldırı: 'Sıra Nizamettin'e de gelecek\"",
+     "quote": "Rojin Kabaiş'in amcasına saldırı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı saldırıyı bir kurum bilgi kaynağı olan avukat, bir başkası fiziksel şiddet, bir diğeri babaya yönelik tehdit üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular farklı kaynak açıklamalarına (avukat, baba) dayanıyor olabilir.",
+   "mechanism": "İki başlığın ana fiili saldırı (saldırıya uğradı/saldırı). milligazete davaya yönelik tehdidi öne alıyor; ancak çoğu başlıkta bu tehdit saldırganlara atfedilen tırnaklı sözlerle veriliyor, kurumun kendi vurgusu olup olmadığı belirsiz.",
+   "alternative_explanation": "Tehdit vurgusu ailenin avukatının açıklamasından geliyor olabilir; bu durumda konuşmacının ifadesidir.",
    "missing_context": [
-    "Saldırıya dair resmi kolluk açıklaması"
+    "Avukatın açıklamasının tam metni"
    ]
   },
   {

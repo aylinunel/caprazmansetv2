@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Faizsiz ev ve araba almak için tasarruf finansmanlarına yatırım yapan binlerce kişinin beklediği haber geldi",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emlak Katılım; Katılımevim, Birevim ve İktisat Katılım'ın devri için gerekli izinleri aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Dev Satın Alma Resmen Tamamlandı",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı devir Takvim'de tasarruf sahiplerinin beklentisi, AA'da izin süreci, Onedio'da işlemin büyüklüğü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı okuyucu kitlelerine hitap ediyor olabilir.",
+   "mechanism": "İki başlık da 'satın alma süreci tamamlandı' diyor; aynı ana iddia, farklı boyut yok.",
+   "alternative_explanation": "Kurumlar KAP bildirimini benzer biçimde aktarmış.",
    "missing_context": [
-    "KAP açıklamasının tam metni"
+    "KAP bildiriminin tam metni"
    ]
   },
   {

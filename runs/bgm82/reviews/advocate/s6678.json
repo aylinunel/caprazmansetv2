@@ -137,21 +137,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emre Belözoğlu ile anlaşma sağlandı! Conceiçao olmadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kasımpaşa'da Emre Belözoğlu dönemi resmen sona erdi!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Fenerbahçe'de Emre Belözoğlu dönemi resmen başladı: Anlaşma KAP'a bildirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi! Sarı-lacivertliler yeni teknik direktörünü açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -161,24 +156,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atama bir başlıkta başarısız alternatif aday, bir başlıkta eski kulüpten ayrılık, bir başlıkta resmi bildirim üzerinden öne çıkarılıyor; kazanan ve kaybeden taraf farklı başlıklarda öne geçiyor.",
-   "alternative_explanation": "Kurumların okur kitlelerine göre farklı kulüp perspektiflerini seçmesi olağandır.",
+   "mechanism": "İki başlık da Belözoğlu döneminin resmen başladığını veriyor; KAP bildirimi ve açıklama ayrıntı. Diğer başlıklar görüşme, imza, ilk antrenman gibi farklı aşamalara ait.",
+   "alternative_explanation": "Gelişen bir haberde kurumlar farklı saatlerde farklı aşamaları vermiş.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "KAP bildirimi"
    ]
   },
   {

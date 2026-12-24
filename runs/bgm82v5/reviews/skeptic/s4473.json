@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'li belediyede rüşvet operasyonu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'görevden uzaklaştırıldı' ile yalnızca kararı veriyor; star aynı 'uzaklaştırıldı' kararından önce 'CHP'li belediyede rüşvet operasyonu' ile parti ve soruşturmayı başa koyuyor.",
+   "alternative_explanation": "Başkanın partisi ve rüşvet soruşturması kararın gerekçesini anlatan olağan bağlam olabilir.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının metni",
+    "Soruşturmanın kapsamı"
+   ]
+  }
+ ]
+}

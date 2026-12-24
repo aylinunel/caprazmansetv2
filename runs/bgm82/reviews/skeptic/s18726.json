@@ -3,26 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu! Bekir Bozdağ hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Eski Adalet Bakanı Bekir Bozdağ vefat etti... Başkan Erdoğan'dan taziye mesajı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
      "kind": "behavioral"
     }
    ],
@@ -32,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı vefatı takvim 15 Temmuz'daki rolü, sabah hastalığı, aksam Cumhurbaşkanının taziyesi, mynet ise son sosyal medya paylaşımı üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Vefat haberlerinde farklı yayın saatlerinde farklı ayrıntıların öne çıkması olağandır.",
+   "mechanism": "Başlıklarda ana fiil 'hayatını kaybetti' / 'vefat etti'. takvim'in biyografik eki ve unvan farkları ana iddiayı değiştirmiyor; cnnturk'ün Meclis başlığı sonraki bir aşama.",
+   "alternative_explanation": "Ölüm haberine biyografi eklemek olağan bir pratik.",
    "missing_context": []
   },
   {

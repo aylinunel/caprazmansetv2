@@ -50,21 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "2 sağlık çalışanını darp etmekten tutuklanmıştı: AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "quote": "[t24 · 23:30] 2 sağlık çalışanını darp etmekten tutuklanmıştı: AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İçişleri Bakanlığı açıkladı: AK Parti'li belediye başkanı Hüseyin Özçelik görevden uzaklaştırıldı!",
+     "quote": "[star · 23:32] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -74,24 +69,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırmayı veren başlıklar farklı boyutları öne çıkarıyor: darp olayı, bakanlık duyurusu ve başkanın partisi.",
-   "alternative_explanation": "Kısa son dakika başlıkları yalnızca resmi duyuruyu verebilir; farklar başlık uzunluğu kısıtından kaynaklanabilir.",
+   "mechanism": "t24 '2 sağlık çalışanını darp etmekten tutuklanmıştı: AKP'li ... görevden uzaklaştırıldı', star 'İçişleri Bakanlığı duyurdu: ... görevden uzaklaştırıldı' diyor.",
+   "alternative_explanation": "Darp ve tutuklama bilgisi görevden almanın arka plan açıklaması, 'AKP'li' ise kimlik/unvan ayrıntısı sayılabilir; ayrı boyut olup olmadığı belirsiz.",
    "missing_context": [
-    "Kurumların aynı olayı tam haber metninde nasıl verdiği"
+    "Tutuklama haberinin diğer kurumlarda daha önce verilip verilmediği"
    ]
   },
   {

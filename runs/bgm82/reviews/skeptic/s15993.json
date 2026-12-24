@@ -52,42 +52,31 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "quote": "[turkiyegz · 17:23] İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Terörsüz Türkiye süreci: İzleme Komisyonu'nun üyeleri belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu: İşte 9 isim",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Komisyon üyelerinin belirlenmesi olgusunu bir kurum üye vermeyen partiler üzerinden, diğerleri süreç adı veya AK Parti listesi üzerinden veriyor; ancak bu farkların büyük kısmı farklı alt olguların (hangi partinin listesi) aktarılmasından kaynaklanıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı partilerin bildirimini haberleştirdi; fark çerçeveleme değil, hangi bildirimin haber konusu yapıldığı olabilir.",
+   "mechanism": "turkiyegz 'üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi', star 'AK Parti'nin ... üyeleri belli oldu! 9 milletvekili görevlendirildi' diyor.",
+   "alternative_explanation": "turkiyegz genel komisyon bileşimini, star yalnızca AK Parti listesini veriyor olabilir; bunlar farklı olgular olabilir. DEM Parti listesi ayrı olay.",
    "missing_context": [
-    "Tüm partilerin bildirimlerinin zaman çizelgesi"
+    "Tüm partilerin listelerinin aynı anda açıklanıp açıklanmadığı"
    ]
   },
   {

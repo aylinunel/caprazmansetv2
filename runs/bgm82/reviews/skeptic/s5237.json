@@ -184,21 +184,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Hücre evine operasyon: Uzun namlulu silah, 200 fişek...",
+     "quote": "Son Dakika... Fenerbahçe tribün lideri Cem Gölbaşı'na silahlı eylem hazırlığı: 5 kişi yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cem Gölbaşı'na saldırı hazırlığında olan 4 kişi yakalandı! Silahlar ele geçirildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 23:03] Fenerbahçe tribün liderine saldırı hazırlığı! Daltonlar soruşturmasında 5 gözaltı",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast planı! 5 şüpheli yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -208,25 +203,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı operasyonu Sabah ele geçirilen silahları ayrıntılı, Türkiye Gazetesi gözaltı sayısını, Mynet silahları genel olarak öne çıkararak veriyor. Gözaltı sayısı da kurumlar arasında 4 ile 5 arasında değişiyor.",
-   "alternative_explanation": "Silah bilgisi emniyet açıklamasındaki olgusal bir ayrıntı olabilir.",
+   "mechanism": "cumhuriyet ve takvim '5 ... yakalandı' diyor; takvim yalnızca 'Daltonlar'dan' fail adını ve 'suikast planı' ifadesini ekliyor.",
+   "alternative_explanation": "Örgüt adı kimin dahil olduğunu belirten ayrıntı; ana iddia aynı.",
    "missing_context": [
-    "Emniyet açıklamasının tam metni",
-    "Gözaltı sayısının kesin rakamı"
+    "Emniyet açıklaması",
+    "Şüpheli sayısındaki farkın nedeni"
    ]
   },
   {

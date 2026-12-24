@@ -118,19 +118,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray Stuttgart maçı saat kaçta ve hangi kanalda?",
+     "quote": "[sabah · 15:55] Galatasaray, Stuttgart maçı hazırlıklarına başladı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray-Stuttgart maçında muhtemel ilk 11'ler",
+     "quote": "[haberturk · 16:26] Galatasaray, Stuttgart maçının hazırlıklarına başladı!",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -145,8 +145,8 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar maçla ilgili farklı hizmet bilgilerini (saat, kanal, kadro) veriyor.",
-   "alternative_explanation": "Bunlar aynı olgunun karşıt boyutları değil, farklı hizmet haberleridir.",
+   "mechanism": "sabah 'hazırlıklarına başladı', haberturk 'hazırlıklarına başladı'. Aynı aşamadaki başlıklar aynı iddiayı taşıyor; diğerleri yayın bilgisi, ilk 11 gibi farklı anlara ait.",
+   "alternative_explanation": "Maç öncesi farklı günlerin rutin haberleri.",
    "missing_context": []
   },
   {

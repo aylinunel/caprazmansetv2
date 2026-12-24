@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 05:28] MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
+     "quote": "MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sondakika · 14:15] Fatih Terim'den Devlet Bahçeli'ye sürpriz ziyaret",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ahaber · 19:55] Fatih Terim'den MHP lideri Devlet Bahçeli'ye ziyaret! Görüşmeye ilişkin ilk açıklama geldi",
+     "quote": "Fatih Terim'den Devlet Bahçeli'ye sürpriz ziyaret",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görüşmeyi veren başlıklardan biri ev sahibinin kabulünü, biri ziyaretin beklenmedikliğini, biri görüşmeye dair açıklamayı öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular, kuruluşların erişebildiği bilgi ve yayın saatine bağlı olabilir.",
+   "mechanism": "aa 'kabul etti', sondakika 'ziyaret': aynı görüşme. aa Bahçeli'yi özne yaparak ev sahibini, sondakika Terim'i özne yaparak ziyaretçiyi ve sürprizi öne alıyor.",
+   "alternative_explanation": "Özne farkı ajans kalıbından kaynaklanabilir.",
    "missing_context": [
-    "Görüşmeye ilişkin resmi açıklamanın içeriği"
+    "Görüşmenin içeriği"
    ]
   },
   {

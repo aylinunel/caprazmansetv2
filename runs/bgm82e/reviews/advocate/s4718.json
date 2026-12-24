@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlık farkları önceden duyuru ve uygulama anından kaynaklanıyor; vurgu aynı.",
+   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
+   "missing_context": []
+  }
+ ]
+}

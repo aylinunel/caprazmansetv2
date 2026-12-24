@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Diana'nın 'intikam elbisesi' 5,8 milyon dolara satıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Satış başlıkları aynı fiyatı ve satışı veriyor.",
+   "alternative_explanation": "Fiyat farkı komisyonlu ve komisyonsuz rakamlardan kaynaklanıyor olabilir.",
+   "missing_context": []
+  }
+ ]
+}

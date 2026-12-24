@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 20:02] Fenerbahçe'de Emre Belözoğlu dönemi! Yuvaya dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 16:04] Fenerbahçe'de Emre Belözoğlu dönemi başladı! Aziz Yıldırım görüştü, anlaşma sağlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "aksam 'dönemi! yuvaya dönüyor', ahaber 'dönemi başladı! anlaşma sağlandı'. aksam dönüş anlatısını, ahaber Aziz Yıldırım görüşmesini öne alıyor; ancak bunlar ek ayrıntı olabilir, diğer başlıklar farklı aşamalarda.",
+   "alternative_explanation": "Haber hızla gelişirken başlıklar farklı anları yansıtıyor.",
+   "missing_context": [
+    "Anlaşmanın resmen ne zaman duyurulduğu"
+   ]
+  }
+ ]
+}

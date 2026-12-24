@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon tasfiyesinde 161 milyar TL ödeme yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: 161 milyar lira ödeme yapıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "bianet 'ödeme yapıldı' ile tasfiye ödemesini veriyor; diken aynı 'ödeme yapıldı' fiilinden önce 'Fon vurgunu' ile skandal boyutunu başa koyuyor.",
+   "alternative_explanation": "diken'in ifadesi fonların tasfiye nedenine dair yaygın bir adlandırma olabilir.",
+   "missing_context": [
+    "Fonların tasfiye nedeni",
+    "Kurul açıklamasının tam metni"
+   ]
+  }
+ ]
+}

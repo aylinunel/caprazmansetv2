@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski AKP milletvekili Ertan Aydın yeniden gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Ertan Aydın hakkında tutuklama istendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Ertan Aydın tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar gözaltı, talep ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadakiler aynı noktayı taşıyor.",
+   "alternative_explanation": "Farklı yayın saatleri ve hikâyenin ilerlemesi.",
+   "missing_context": [
+    "Her başlığın yayın anındaki son durum"
+   ]
+  }
+ ]
+}

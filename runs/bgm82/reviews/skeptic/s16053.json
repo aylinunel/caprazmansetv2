@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kırklareli'de fabrikada patlama! Yaralılar var",
+     "quote": "[birgun · 09:32] Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kırklareli'nde mama fabrikasındaki patlamada 7 işçi yaralandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Olayda 7 kişi yaralanırken fabrika ve çevredeki araçlarda hasar oluştu.",
+     "quote": "[sozcu · 09:33] Kırklareli'de fabrikada patlama! Yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -27,20 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar aynı patlamayı veriyor; farklar çoğunlukla yaralı sayısının bilinip bilinmemesi ve hasar ayrıntısından ibaret.",
-   "alternative_explanation": "\"Yaralılar var\" ile \"7 işçi yaralandı\" arasındaki fark bilgi akışının farklı anlarını yansıtıyor; farklı boyutlar değil.",
+   "mechanism": "birgun 'patlama: 7 işçi yaralandı', sozcu 'patlama! Yaralılar var' diyor; fark yalnızca sayı ayrıntısı.",
+   "alternative_explanation": "Tüm başlıklar aynı patlama ve yaralı iddiasını taşıyor; sayı bilgisinin o anda netleşmemiş olması fark yaratıyor.",
    "missing_context": [
-    "Her kurumun yayın saatinde mevcut bilgi"
+    "Patlamanın nedeni"
    ]
   },
   {

@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 09:18] Ünlülere yönelik soruşturmada Ceylan Kaya tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 09:39] Ünlülere yönelik uyuşturucu operasyonunda 1 tutuklama: Özcan Deniz ve Burcu Özberk hakkında flaş karar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 16:28] Ünlülere yönelik uyuşturucu operasyonu: 1 kişi tutuklandı, 9 kişi serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "haberler 'Ceylan Kaya tutuklandı', yenisafak '1 tutuklama: Özcan Deniz ve Burcu Özberk hakkında flaş karar', 10haber '1 kişi tutuklandı, 9 kişi serbest' der; aynı kararın farklı kişilerini ve sonucunu öne çıkarırlar.",
+   "alternative_explanation": "Tanınmış isimleri öne almak okur ilgisinden kaynaklanabilir.",
+   "missing_context": [
+    "Mahkeme kararının tamamı",
+    "Diğer şüphelilerin durumu"
+   ]
+  }
+ ]
+}

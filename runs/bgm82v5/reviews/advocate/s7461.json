@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 22:09] Ueno Bank skandalı Paraguay'ı sarstı: Devlet Başkanı Santiago Pena baskılar üzerine istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 22:11] Partisi de desteğini çekti: Paraguay Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'istifa etti' fiiliyle Ueno Bank skandalını öne çıkarıyor; yenisafak aynı 'istifa etti' fiiliyle partinin desteğini çekmesini öne alıyor. Aynı istifa, biri skandal biri parti boyutuyla veriliyor.",
+   "alternative_explanation": "Kurumlar farklı haber ajansı metinlerinden veya farklı ayrıntı öncelikleriyle başlık atmış olabilir.",
+   "missing_context": [
+    "Kurumların kullandığı kaynak metinler",
+    "Başlıkların güncellenme geçmişi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MSB'den \"Somali'ye 15 bin asker gönderilecek\" iddiasına yalanlama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Somali'ye 15 bin asker gönderilecek mi? MSB'den açıklama geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı yalanlamayı veriyor; soru biçimi ya da yalanlama sözcüğü aynı noktanın farklı sunuluşu, ayrı bir boyut değil.",
+   "alternative_explanation": "Soru biçimli başlıklar arama trafiğine yönelik standart bir kalıp olabilir; iddiayı aktaran haber daha önceki aşamaya ait.",
+   "missing_context": [
+    "İddiayı ilk ortaya atan kaynak"
+   ]
+  }
+ ]
+}

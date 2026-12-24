@@ -237,17 +237,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Nerede olduğu tespit edildi: Firari Murat Gülibrahimoğlu hakkında kırmızı bülten",
+     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme: Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İmamoğlu davası: Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     }
    ],
@@ -266,14 +266,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı talepte akit şüphelinin yerinin tespitini, t24 kripto para iddiasını, 10haber İmamoğlu bağlantısını başlığa taşıyor; farklı boyutlar öne çıkarılıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların dosyanın farklı yönlerini önceden izlemesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Ana fiil üç başlıkta da 'kırmızı bülten talebi'; aynı adım. takvim başlığı Gülibrahimoğlu'nu kendi sözleriyle 'İmamoğlu'nun Londra kasası' olarak İmamoğlu'na bağlıyor; t24 ise kripto para iddiasını öne alıyor ve İmamoğlu bağını başlığa koymuyor. Her biri diğerinin başlıkta vermediği noktayla açılıyor.",
+   "alternative_explanation": "takvim'in nitelemesi soruşturma dosyasındaki iddiaların özetlenmesi olabilir; takvim başlığı ayrıca kendi dosya haberini birleştirdiği için fark kısmen ayrı bir içerikten kaynaklanabilir.",
+   "missing_context": [
+    "Savcılık açıklamasında İmamoğlu bağlantısının nasıl ifade edildiği",
+    "takvim'in 'narko-fuhuş dosyası' haberinin ayrı bir haber olup olmadığı"
+   ]
   }
  ]
 }

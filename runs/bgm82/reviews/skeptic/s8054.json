@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "BDDK Başkan Yardımcısı gözaltına alındı! Fon soruşturmasında gözaltı sayısı 4'e çıktı",
+     "quote": "[birgun · 10:12] Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında BDDK Başkan Yardımcısı Muhammet Erişen gözaltına alındı",
+     "quote": "[sabah · 10:03] Fon soruşturmasında BDDK Başkan Yardımcısı ve Adil Katılım Bankası Genel Müdürü tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -27,19 +27,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Mynet gözaltı sayısını da veriyor, Haberler yalnızca kişiyi; ancak iki başlık da kişiyi öne çıkardığı için boyut farkı zayıf.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
-   "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
-   ]
+   "mechanism": "birgun 'tutuklandı', sabah 'tutuklandı'. sabah yalnızca ikinci tutuklananı ekliyor; aynı ana iddia. Diğer başlıklar gözaltı aşamasında.",
+   "alternative_explanation": "Farklar aşama ve kişi sayısı ayrıntısından kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",
