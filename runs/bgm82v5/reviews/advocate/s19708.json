@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[dha · 22:31] Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 22:29] İçişleri Bakanlığı açıkladı: Kırmızı bültenle aranan suç örgütü üyesi Özdemir Davran Türkiye'ye iade edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dha ve tgrt 'iade edildi' der; 'suç örgütü üyesi' ve 'Kırmızı bültenle aranan' kişiyi tanıtan ayrıntıdır, ana iddia aynıdır.",
+   "alternative_explanation": "Tanıtıcı ifadeler resmi açıklamadan alınmıştır.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklaması"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi resmen başladı: Anlaşma KAP'a bildirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi! Sarı-lacivertliler yeni teknik direktörünü açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da Belözoğlu döneminin resmen başladığını veriyor; KAP bildirimi ve açıklama ayrıntı. Diğer başlıklar görüşme, imza, ilk antrenman gibi farklı aşamalara ait.",
+   "alternative_explanation": "Gelişen bir haberde kurumlar farklı saatlerde farklı aşamaları vermiş.",
+   "missing_context": [
+    "KAP bildirimi"
+   ]
+  }
+ ]
+}

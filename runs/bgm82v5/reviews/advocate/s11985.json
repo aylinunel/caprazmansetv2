@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 14:57] Fon soruşturması AK Parti'nin üst yönetimine uzandı: Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:57] Mustafa Yazıcı ifadeye çağırıldı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 15:04] AK Parti Grup toplantısına bu yüzden mi katılmadı? Hayati Yazıcı’nın oğlu Mustafa Yazıcı fon soruşturmasında ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karar 'ifadeye çağrıldı' haberini 'Fon soruşturması AK Parti'nin üst yönetimine uzandı' diyerek partiye bağlıyor; Sabah aynı fiille ('ifadeye çağırıldı') yalnızca Mustafa Yazıcı'yı veriyor; Akit 'Grup toplantısına bu yüzden mi katılmadı?' sorusuyla başka bir noktayı öne koyuyor.",
+   "alternative_explanation": "Baba-oğul ilişkisinin başlığa alınıp alınmaması, haberin tanınırlığı ve başlık uzunluğu tercihlerinden kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "İfade sürecinin hangi aşamada yazıldığı"
+   ]
+  }
+ ]
+}

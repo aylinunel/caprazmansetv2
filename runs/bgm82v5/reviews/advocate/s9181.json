@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'deki fon savaşı kelle aldı: Şahap Kavcıoğlu istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bankacılık sektöründe tepe değişimi: BDDK Başkanı Şahap Kavcıoğlu görevinden ayrıldı: \"Kurum daha fazla yıpranmasın\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'istifa etti', takvim 'görevinden ayrıldı': aynı ayrılış. sol başlığı olayı AKP içindeki fon savaşına bağlıyor, takvim bankacılık sektöründe tepe değişimi olarak sunuyor.",
+   "alternative_explanation": "Farklı başlıklar haber değeri üzerine editoryal tercihlerden kaynaklanabilir.",
+   "missing_context": [
+    "Ayrılığın resmi gerekçesi",
+    "Haber metinlerinin tamamı"
+   ]
+  }
+ ]
+}

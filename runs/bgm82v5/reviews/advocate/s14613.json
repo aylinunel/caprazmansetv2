@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 11:55] DEM Parti İmralı heyeti Bakan Gürlek ile Terörsüz Türkiye sürecini görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 11:58] DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "yenisafak 'Terörsüz Türkiye sürecini görüştü', haberler 'cezaevi sorunlarını görüştü' der; aynı görüşmenin farklı gündem başlığını öne çıkarırlar.",
+   "alternative_explanation": "Görüşmede her iki konu da ele alınmış olabilir; kurumlar farklı açıklama bölümlerini aktarmış olabilir.",
+   "missing_context": [
+    "Görüşmenin resmi açıklaması",
+    "Ana olay Bahçeli görüşmesi; Gürlek görüşmesi ayrı bir olgu"
+   ]
+  }
+ ]
+}

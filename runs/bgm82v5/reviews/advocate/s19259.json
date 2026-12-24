@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 23:16] İsrail'de Netanyahu dönemi sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 23:17] İsrail'de Eisenkot hükümeti güvenoyu aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 23:24] İsrail'de Netanyahu Dönemi Sona Erdi: Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Habertürk 'sona erdi' fiiliyle Netanyahu döneminin bitişini öne koyuyor; En Son Haber 'güvenoyu aldı' fiiliyle Eisenkot hükümetini öne koyuyor; Onedio 'Netanyahu'nun Son Çabaları da Sonuçsuz Kaldı' diyerek kaybedeni öne çıkarıyor. Aynı güven oylaması, kaybeden ve kazanan tarafı ayrı ayrı öne çıkarılarak veriliyor.",
+   "alternative_explanation": "İki ifade aynı olayın iki eşdeğer özeti olabilir; seçim üslup tercihidir.",
+   "missing_context": [
+    "Güvenoyu oylamasının ayrıntıları",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

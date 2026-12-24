@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "haberler 'belli oldu', karar 'açıkladı' der; haberler başa yapay zekâ bağlamını koyar. Bu bağlam Cambridge'in kendi duyurusundan geliyor olabilir; ayrı boyut mu ayrıntı mı belirsiz.",
+   "alternative_explanation": "Yapay zekâ çerçevesi sözlüğün kendi gerekçesi olabilir.",
+   "missing_context": [
+    "Cambridge duyurusunun metni"
+   ]
+  }
+ ]
+}

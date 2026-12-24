@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'seçildi', sol 'başına geçti' diyor. sol, İnce'nin mahkemeye hangi kontenjanla girdiğini öne koyuyor; bu bir biyografi açıklaması mı yoksa farklı bir boyut mu, kesin değil.",
+   "alternative_explanation": "Kontenjan bilgisi 'kimdir' türü bir açıklayıcı arka plan olabilir; Resmi Gazete başlıkları ise farklı bir aşamayı aktarıyor.",
+   "missing_context": [
+    "Kontenjan bilgisinin haberdeki ağırlığı ledde görülmüyor."
+   ]
+  }
+ ]
+}

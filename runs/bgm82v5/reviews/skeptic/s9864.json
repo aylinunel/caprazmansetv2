@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika...Cafer Mahiroğlu soruşturmasında 5 tutuklama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim '5 tutuklama', sozcu '5 tutuklama': aynı aşama. takvim iddia konusunu öne koyuyor; bu ayrı boyut mu suçlama ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Suçlama içeriği ana iddiaya eklenmiş ayrıntı olabilir.",
+   "missing_context": [
+    "Resmi suç tanımları",
+    "Tutuklananların kimliği"
+   ]
+  }
+ ]
+}

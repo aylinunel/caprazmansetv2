@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında dört şirkete daha kayyım atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiil sozcu'da 'kayyum atandı', cumhuriyet'te 'el konuldu' ve 'kayyım atandı'. cumhuriyet mal varlıklarına el konulmasını öne alıp kayyum atamasını ikinci sıraya koyuyor; sozcu yalnızca kayyumu veriyor. El koymanın aynı kararın bir parçası mı, yoksa ayrı bir işlem mi olduğu metinden anlaşılmıyor. sol'un 'dört şirkete daha' başlığı ayrı ve sonraki bir adım.",
+   "alternative_explanation": "El koyma ayrı bir tedbirse fark farklı olguları aktarmaktan kaynaklanır; aynı kararsa bir bölümün seçilmesidir. Saat sırası da birden fazla dalga olduğunu gösteriyor.",
+   "missing_context": [
+    "Mahkeme kararının tam kapsamı",
+    "El koyma ile kayyum atamasının aynı kararda olup olmadığı"
+   ]
+  }
+ ]
+}

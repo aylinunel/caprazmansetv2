@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'de istifa depremi Sefer Karaahmetoğlu partiden ayrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti’ye geçeceği konuşuluyordu! Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'ayrıldı', akit 'istifa etti' der; star başa CHP'nin kaybını, akit AK Parti'nin olası kazancını koyar.",
+   "alternative_explanation": "AK Parti'ye geçiş söylentisi kamuoyunda konuşuluyordu; her iki başlık da olgusal bağlam verebilir.",
+   "missing_context": [
+    "İstifa gerekçesi",
+    "AK Parti'ye katılımın kesinleşip kesinleşmediği"
+   ]
+  }
+ ]
+}

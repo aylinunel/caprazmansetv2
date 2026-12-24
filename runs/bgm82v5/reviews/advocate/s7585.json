@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aydın merkezli 14 ilde bahis operasyonu: 34 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 ilde yasa dışı bahis operasyonu: 34 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da 14 ildeki operasyonda 34 tutuklamayı veriyor; aynı ana iddia. Diğer başlıklar ayrı operasyonlara ait.",
+   "alternative_explanation": "Aynı gün birden çok bahis operasyonu duyurulmuş.",
+   "missing_context": [
+    "Emniyet açıklaması"
+   ]
+  }
+ ]
+}

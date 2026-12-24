@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Soykırımcı Netanyahu için yolun sonu! İsrail'de hükümeti kurma görevi Eisenkot'a verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail Cumhurbaşkanı Herzog hükümeti kurma görevini Eisenkot'a verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ahaber 'verildi', tgrt 'verdi': aynı görevlendirme. ahaber başlığı Netanyahu'nun kaybını ('yolun sonu') öne çıkarıyor, tgrt Herzog'un kararını aktarıyor.",
+   "alternative_explanation": "Netanyahu vurgusu olayın siyasi sonucunu okura açıklama amacı taşıyabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Hükümet kurma sürecinin aşamaları"
+   ]
+  }
+ ]
+}

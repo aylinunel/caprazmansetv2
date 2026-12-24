@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan COP31 zirvesinde BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile zeytin fidanı dikti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'görüştü' ve haber7 'görüştü' aynı görüşmeyi veriyor; fark yer/zirve ayrıntısı. ntv 'fidanı dikti' farklı eylem.",
+   "alternative_explanation": "Görüşmeyi veren başlıklar aynı ana iddiayı taşıyor; diğerleri farklı olgular veya alıntılar.",
+   "missing_context": [
+    "Görüşmenin gündemi"
+   ]
+  }
+ ]
+}

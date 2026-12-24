@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması. Eski Takasbank Genel Müdürü Yunus Arıncı dahil üç kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması: Eski Takasbank Genel Müdürü dahil 3 kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "NTV ve Yeni Yaşam 'tutuklandı' ile aynı kararı verir; fark ad ayrıntısında. İstifa ve talep başlıkları farklı aşamalardır.",
+   "alternative_explanation": "Ad eklemek kimlik ayrıntısıdır.",
+   "missing_context": [
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
+   ]
+  }
+ ]
+}

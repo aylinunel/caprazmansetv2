@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Eisenkot hükümeti güvenoyu aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "haberturk 'sona erdi', ensonhaber 'güvenoyu aldı' diyor; ikisi de aynı güven oylamasını aktarıyor. haberturk kaybedeni (Netanyahu), ensonhaber kazananı (Eisenkot hükümeti) öne koyuyor ve her biri diğerinin noktasını dışarıda bırakıyor.",
+   "alternative_explanation": "Aynı sonucun iki eşdeğer ifadesi olabilir; 'yarın güvenoyu' başlıkları farklı bir aşama.",
+   "missing_context": [
+    "Oylama sonucu ve tarih ledlerde ayrıntılı değil."
+   ]
+  }
+ ]
+}

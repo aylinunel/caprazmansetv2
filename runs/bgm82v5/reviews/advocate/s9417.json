@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan Katar Emiri Al Sani'yi kabul etti: İki ülke arasında 5 kritik anlaşma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sabah 'kabul etti', haberler 'görüştü' diyor; aynı görüşme. sabah 5 anlaşmayı ekliyor; bunun ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Anlaşma sayısı görüşmenin bir ayrıntısı olarak eklenmiş olabilir.",
+   "missing_context": [
+    "İmzalanan anlaşmaların içeriği",
+    "Görüşme sonrası açıklamalar"
+   ]
+  }
+ ]
+}

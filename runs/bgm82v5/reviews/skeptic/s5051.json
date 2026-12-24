@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması derinleşiyor! Umut Güner gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya Gazetesi’nin ortağı Umut Güner gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'gözaltına alındı'. aksam soruşturmanın genişlemesini, sozcu kişinin gazete ortaklığını öne alıyor; ancak unvan ve suçlama ifadesi ayrıntı sayılabileceği için ayrı boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı yapıyor ve yalnızca kimlik ya da soruşturma adı ekliyor olabilir.",
+   "missing_context": [
+    "Gözaltının gerekçesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 09:48] Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 02:25] Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ana fiiller: ahaber 'katıldı', aa 'katıldı'. ahaber başa vefat edene vedayı, aa Erdoğan'ı koyuyor; bunun farklı bir boyut olduğu belirsiz.",
+   "alternative_explanation": "Cenaze haberinde vedanın öne alınması alışılmış bir anlatım biçimi olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

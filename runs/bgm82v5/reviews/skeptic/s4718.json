@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "hurriyet ve evrensel 'trafiğe kapatıldı' diyor; başlıklar aynı.",
+   "alternative_explanation": "'kapatılacak' başlıkları önceki aşamaya ait; diğer farklar hizmet ayrıntısı.",
+   "missing_context": [
+    "Kapanan yolların listesi"
+   ]
+  }
+ ]
+}

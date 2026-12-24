@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "trthaber ve karar 'bazı yollar trafiğe kapatılacak' diyor; aynı ana iddia. 'kapatıldı' başlıkları farklı aşama.",
+   "alternative_explanation": "Rutin hizmet haberi.",
+   "missing_context": [
+    "Kapatılan yolların tam listesi"
+   ]
+  }
+ ]
+}

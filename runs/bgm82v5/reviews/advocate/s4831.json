@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde feci kaza! Anadolu yakası yönünde trafik durdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "anka 'girişinde kaza', takvim 'İstanbul'u kilitleyen kaza: ... 4 araç birbirine girdi', akit 'feci kaza! Anadolu yakası yönünde trafik durdu' diyor; aynı kaza. anka yalnızca kazayı, takvim ve akit kendi sözleriyle kentteki trafik sonucunu öne alıyor.",
+   "alternative_explanation": "Trafik vurgusu, kazanın en somut etkisinin bu olmasından kaynaklanabilir.",
+   "missing_context": [
+    "Yaralı olup olmadığı",
+    "Trafiğin ne kadar süre etkilendiği"
+   ]
+  }
+ ]
+}

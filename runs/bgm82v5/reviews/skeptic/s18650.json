@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 23:30] 2 sağlık çalışanını darp etmekten tutuklanmıştı: AKP'li Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 23:32] İçişleri Bakanlığı duyurdu: Karakeçili Belediye Başkanı Hüseyin Özçelik görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "t24 '2 sağlık çalışanını darp etmekten tutuklanmıştı: AKP'li ... görevden uzaklaştırıldı', star 'İçişleri Bakanlığı duyurdu: ... görevden uzaklaştırıldı' diyor.",
+   "alternative_explanation": "Darp ve tutuklama bilgisi görevden almanın arka plan açıklaması, 'AKP'li' ise kimlik/unvan ayrıntısı sayılabilir; ayrı boyut olup olmadığı belirsiz.",
+   "missing_context": [
+    "Tutuklama haberinin diğer kurumlarda daha önce verilip verilmediği"
+   ]
+  }
+ ]
+}

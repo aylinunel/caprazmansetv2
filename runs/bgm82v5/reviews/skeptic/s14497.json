@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kararname çıktı: 957 hakim ve savcının yeri değişti! 9 ilin başsavcılığında değişiklik",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'görev yeri değişti'. Ekler (kararname adı, başsavcılık, isimler) ana iddiayı taşıyıp ayrıntı ekliyor.",
+   "alternative_explanation": "Kararnamenin farklı parçaları ayrıntı olarak eklenmiş.",
+   "missing_context": []
+  }
+ ]
+}

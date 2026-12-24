@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk yüzme tarihinde bir ilk: Milli yüzücü Emre Sakçı Dünya Şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt ve ntv ikisi de 'şampiyonu oldu' der; tgrt başa 'tarihte bir ilk' koyar. Bu ayrı bir boyut mu yoksa aynı başarının önemine dair ayrıntı mı belirsiz.",
+   "alternative_explanation": "'İlk' bilgisi başarının olgusal bir niteliğidir; final haberleri farklı aşamadır.",
+   "missing_context": [
+    "Daha önce Türk yüzücülerin aynı başarıya ulaşıp ulaşmadığı"
+   ]
+  }
+ ]
+}

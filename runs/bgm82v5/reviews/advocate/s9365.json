@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 08:18] Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 08:38] Sarıgül soruşturmasında yeni operasyon: 17 gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ensonhaber ve ntv aynı 'gözaltı kararı' iddiasını veriyor; diğer başlıklar sayı ve gözaltı/gözaltı kararı aşaması bakımından ayrışıyor, farklı boyut öne çıkmıyor.",
+   "alternative_explanation": "Farklar sayıların güncellenmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Kesin gözaltı sayısı"
+   ]
+  }
+ ]
+}

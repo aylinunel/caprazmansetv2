@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çiftçiler dikkat: Meteoroloji'den zirai don uyarısı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Meteoroloji'den Trakya, Sakarya ve Kocaeli için zirai don uyarısı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Diriliş 'uyarısı' (uyarı yaptı) ve Sözcü 'uyarısı' fiili aynı Meteoroloji uyarısını verir. Diriliş çiftçilere hitabı öne alır, Sözcü bölge adlarını; bunun ayrı bir boyut mu yer ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Hitap ve yer adı, aynı uyarının ayrıntısı olarak okunabilir.",
+   "missing_context": [
+    "Tam metinler ve uyarının resmi kapsamı yok."
+   ]
+  }
+ ]
+}

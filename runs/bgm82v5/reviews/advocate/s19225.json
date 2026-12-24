@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 14:27] Son dakika! Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 14:33] Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da erişim engelini ('erişim engeli' / 'getirildi') bildiriyor; karar kanalın 'fon vurgununu haberleştiren' yönünü, sabah ise 'Başsavcılık soruşturma başlattı' kurumsal adımını öne alıyor.",
+   "alternative_explanation": "Haber ajansı metinlerindeki farklı paragrafların başlığa taşınması olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

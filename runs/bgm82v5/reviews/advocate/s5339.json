@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Google yapay zeka hizmetlerine rekabet soruşturması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "bloomberght 'rekabet soruşturması', takvim 'soruşturma' ve 'tedbir' diyor; aynı karar. bloomberght soruşturmayı öne çıkarıyor, takvim tedbirin haber sitelerini koruyacağını, yani kimin kazandığını kendi sözleriyle öne koyuyor.",
+   "alternative_explanation": "Kararın soruşturma ve tedbir olmak üzere iki parçası var; kurumlar farklı parçayı haber değeri yüksek bulmuş olabilir.",
+   "missing_context": [
+    "Rekabet Kurulu kararının tam metni",
+    "Tedbirin kapsamı"
+   ]
+  }
+ ]
+}

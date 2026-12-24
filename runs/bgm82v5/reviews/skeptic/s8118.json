@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı: Pilot hastaneye kaldırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'pistten çıktı'. haber7 aynı ana iddiayı taşıyıp yalnızca pilotun durumuna ilişkin ayrıntı ekliyor.",
+   "alternative_explanation": "Farklar olay ayrıntısından ibaret.",
+   "missing_context": [
+    "Pilotun durumu hakkında doğrulanmış bilgi"
+   ]
+  }
+ ]
+}

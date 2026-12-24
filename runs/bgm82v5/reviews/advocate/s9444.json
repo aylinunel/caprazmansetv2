@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rize'de kamyonet dereye yuvarlandı; 3 ölü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rize'de kamyonet dereye devrildi: 3 kişi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hürriyet 'yuvarlandı', Cumhuriyet 'devrildi' ile aynı kazayı aynı ana iddiayla verir.",
+   "alternative_explanation": "Fiil seçimi eşanlamlıdır.",
+   "missing_context": [
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
+   ]
+  }
+ ]
+}

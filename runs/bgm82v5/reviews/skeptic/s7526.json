@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Netanyahu dönemi bitiyor! Herzog hükümeti kurma görevini Gadi Ayzenkot'a verdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Herzog hükümeti kurma görevini Gadi Eisenkot'a verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "akit 'verdi', mynet 'verdi': aynı karar. akit önce kaybedeni (Netanyahu döneminin bitişi) öne koyuyor; mynet yalnızca görevlendirmeyi veriyor ve bu noktayı akit ikinci sıraya koyuyor.",
+   "alternative_explanation": "Netanyahu'nun konumu Türk okuru için haberin ana ilgi noktası olabilir.",
+   "missing_context": [
+    "Eisenkot'un hükümeti kurma şansı",
+    "Netanyahu'nun durumuna dair resmi bilgi"
+   ]
+  }
+ ]
+}

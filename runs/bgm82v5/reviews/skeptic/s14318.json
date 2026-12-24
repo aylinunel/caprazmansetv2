@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "diken 'yendi', star 'MAÇ SONUCU: Beşiktaş 2-1' ile aynı sonucu veriyor; takvim 'dönüyor' ile sonraki bir aşamayı aktarıyor.",
+   "alternative_explanation": "Tribün olayları, UEFA soruşturması ve dönüş ayrı aşamalar; aynı sonucu veren başlıklar aynı iddiayı taşıyor.",
+   "missing_context": [
+    "Takvim'in 'Filistin'e destek' ifadesinin dayandığı olay"
+   ]
+  }
+ ]
+}

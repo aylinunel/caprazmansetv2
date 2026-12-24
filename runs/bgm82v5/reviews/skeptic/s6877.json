@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İspanya Ulaştırma Bakanı Óscar Puente, tren faciasından altı gün sonra istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya'da 74 kişinin hayatına mal olan hızlı tren kazasının ardından Ulaştırma Bakanı Oscar Puente istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "evrensel 'istifa etti' ve tgrt 'istifa etti' aynı istifayı veriyor; biri süreyi, öteki ölü sayısını ekliyor.",
+   "alternative_explanation": "Bütün başlıklar aynı ana iddiayı taşıyor; farklar sayı ve zaman ayrıntısı.",
+   "missing_context": [
+    "Istifa gerekçesinin metni"
+   ]
+  }
+ ]
+}

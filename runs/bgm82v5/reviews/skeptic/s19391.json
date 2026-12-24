@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme: Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiil üç başlıkta da 'kırmızı bülten talebi'; aynı adım. takvim başlığı Gülibrahimoğlu'nu kendi sözleriyle 'İmamoğlu'nun Londra kasası' olarak İmamoğlu'na bağlıyor; t24 ise kripto para iddiasını öne alıyor ve İmamoğlu bağını başlığa koymuyor. Her biri diğerinin başlıkta vermediği noktayla açılıyor.",
+   "alternative_explanation": "takvim'in nitelemesi soruşturma dosyasındaki iddiaların özetlenmesi olabilir; takvim başlığı ayrıca kendi dosya haberini birleştirdiği için fark kısmen ayrı bir içerikten kaynaklanabilir.",
+   "missing_context": [
+    "Savcılık açıklamasında İmamoğlu bağlantısının nasıl ifade edildiği",
+    "takvim'in 'narko-fuhuş dosyası' haberinin ayrı bir haber olup olmadığı"
+   ]
+  }
+ ]
+}

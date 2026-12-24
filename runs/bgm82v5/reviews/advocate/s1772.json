@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:24] Zonguldak'ta maden ocağında patlama: 3 can kaybı, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[kisadalga · 11:25] Zonguldak’ta maden ocağında patlama: 3 ölü, 5 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'patlama: 3 can kaybı, 5 yaralı', kisadalga 'patlama: 3 ölü, 5 yaralı' diyor; başlıklar aynı ana iddiayı taşıyor, tutuklama başlıkları sonraki aşama.",
+   "alternative_explanation": "Farklar ayrıntı ve aşama farkı.",
+   "missing_context": [
+    "Haber metinlerinin tamamı"
+   ]
+  }
+ ]
+}

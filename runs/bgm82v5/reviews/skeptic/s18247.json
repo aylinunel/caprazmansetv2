@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de Netanyahu dönemi bitiyor! Eisenkot hükümeti kurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gadi Eisenkot, İsrail'de hükümeti kurduğunu duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt 'kurdu', dha 'kurduğunu duyurdu' diyor. tgrt başa Netanyahu'nun bitişini koyuyor ama dha'nın iddiasını da taşıyor; 'sona eriyor' henüz gerçekleşmemiş bir adım olduğundan ayrı boyut mu yoksa ayrı aşama mı, belirsiz.",
+   "alternative_explanation": "Netanyahu döneminin bitişi güvenoyuna bağlı ileri bir aşama; başlıklar farklı aşamaları karıştırıyor olabilir.",
+   "missing_context": [
+    "Güven oylamasının sonucu bu metinde yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:50] 28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 10:24] Asgari ücrette ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da asgari ücret toplantı tarihinin 'netleşti/belli oldu'ğunu bildiriyor; tgrt'nin rakamı ayrıntı. İzleme Komisyonu başlıkları ayrı bir olay.",
+   "alternative_explanation": "Farklı komisyon haberleri yanlış kümelenmiş olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

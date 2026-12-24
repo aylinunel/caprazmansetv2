@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 09:08] Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 07:53] Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller: takvim 'mayına çarptı', sol 'mayına çarptı'. takvim olayı kendi sözleriyle 'Körfez'de gerilim tırmanıyor' bağlamına yerleştiriyor; sol ise tankerin 'yasaklı bölgeye giren' bir gemi olduğunu öne çıkarıyor.",
+   "alternative_explanation": "İki kurum aynı İran açıklamasının farklı kısımlarını seçmiş olabilir; sol'un ifadesi açıklamadaki bilginin özetidir.",
+   "missing_context": [
+    "İki başlığın aynı tankere ilişkin olduğunun kesinliği",
+    "İran açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray - Stuttgart maçının hakemi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray-Stuttgart maçına İngiliz hakem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "cumhuriyet 'hakemi belli oldu', sozcu 'İngiliz hakem' diyor; aynı atama, sozcu yalnızca uyruğu ekliyor.",
+   "alternative_explanation": "Uyruk bilgisi ayrıntı.",
+   "missing_context": [
+    "UEFA duyurusu"
+   ]
+  }
+ ]
+}

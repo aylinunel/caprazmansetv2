@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 14:05] Seul'den davet: Başkan Erdoğan, Güney Kore'ye gidecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 13:15] Cumhurbaşkanı Erdoğan Güney Kore'ye gidiyor: Nükleer santral inşası, savunma sanayii gündemde",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam 'gidecek' fiiliyle Seul'den gelen daveti öne alıyor; haberturk 'gidiyor' fiiliyle nükleer santral ve savunma sanayii gündemini öne çıkarıyor.",
+   "alternative_explanation": "İki kurum resmi duyurudaki farklı bilgileri seçmiş olabilir.",
+   "missing_context": [
+    "Ziyaret programı"
+   ]
+  }
+ ]
+}

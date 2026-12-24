@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başsavcılıktan Kaşif Kozinoğlu’nun ölümüne ilişkin Adli Tıp raporuna itiraz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu’nun ölümüne ilişkin rapora itiraz! Silivri Başsavcılığı dilekçesini sundu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık Adli Tıp’ın ‘zehirlenmedi’ raporuna itiraz etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "karar 'itiraz', takvim 'itiraz/sundu', akit 'itiraz etti': aynı ana iddia; akit'in farkı tırnak içindeki rapor ifadesi (kurumun kendi sözü değil), takvim'inki ayrıntı.",
+   "alternative_explanation": "Haberler aynı resmi açıklamaya dayanıyor.",
+   "missing_context": [
+    "İtirazın gerekçesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 18:12] 957 hakim ve savcının görev yeri değişti, 9 ile yeni başsavcı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği! 957 hakim ve savcı atandı, 9 ilin başsavcısı değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "AA, Sol ve Takvim aynı kararnameyi '957 hakim ve savcının görev yeri değişti' ya da 'atandı' fiilleriyle veriyor; eklenenler başsavcı sayısı gibi ayrıntılardır.",
+   "alternative_explanation": "Farklar ayrıntı düzeyindedir.",
+   "missing_context": [
+    "Kararnamenin tam listesi"
+   ]
+  }
+ ]
+}

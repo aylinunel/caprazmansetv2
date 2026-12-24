@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 21:36] Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:16] SPK, Tera Portföy ve Pusula Portföy'ün sermaye piyasası faaliyetlerini geçici olarak durdurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "tgrt 'durduruldu', aa 'durdurdu'. tgrt fon soruşturmasını, aa SPK'yı öne alıyor; ancak soruşturma ifadesi aynı iddiaya eklenen arka plan olabilir.",
+   "alternative_explanation": "Soruşturma bağlamı okuru bilgilendiren bir arka plan ekidir.",
+   "missing_context": [
+    "SPK kararının soruşturmayla resmi bağlantısı"
+   ]
+  }
+ ]
+}

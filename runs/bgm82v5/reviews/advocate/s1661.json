@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fransa’da protestolar büyüyor! Sokağa çıkma yasağı talimatı verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete 'talimatı verildi', Sözcü 'talimatı' ile aynı hükümet talimatını verir. Milli Gazete büyüyen protestoları (nedeni), Sözcü OHAL olasılığını (sonrası) öne çıkarır; her biri diğerinin yer vermediği noktayla açılır.",
+   "alternative_explanation": "Kurumlar farklı ajans geçişlerini ve farklı saatlerdeki bilgiyi kullanmış olabilir.",
+   "missing_context": [
+    "Talimatın resmi metni ve OHAL tartışmasının kaynağı yok."
+   ]
+  }
+ ]
+}

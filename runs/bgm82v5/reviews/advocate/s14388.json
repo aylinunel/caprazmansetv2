@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 23:27] Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz, Deniz Çakır ve Burcu Özberk gözaltında: Uyuşturucu soruşturmasında 35 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 23:32] Ünlülere yönelik operasyon: Özcan Deniz ve Deniz Çakır dahil 35 gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlık da gözaltını ('gözaltında' / 'gözaltı kararı') bildiriyor; t24 Anadolu Grubu yöneticisini öne alıyor, evrensel ünlüleri; bu fark isim/unvan ayrıntısı da sayılabilir.",
+   "alternative_explanation": "Kurumlar gözaltı listesinin farklı sürümlerine erişmiş olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

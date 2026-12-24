@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da Erdoğan'ın Tim Cook'u 'kabul etti' ğini aynı sözlerle veriyor; unvan farkları ayrıntı.",
+   "alternative_explanation": "Unvan farkı Cook'un görev değişikliğinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "İletişim Başkanlığı açıklaması"
+   ]
+  }
+ ]
+}

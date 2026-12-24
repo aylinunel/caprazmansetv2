@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 üniversiteye Rektör ataması Resmi Gazete'de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 üniversiteye rektör atandı: 7'sinde isim değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "karar 'atama', hurriyet 'atama', memurlar 'atandı': aynı karar; atayanın adı ve değişen isim sayısı yalnızca ayrıntı.",
+   "alternative_explanation": "Atamayı yapanı belirtmek kimliği tanıtan ayrıntıdır.",
+   "missing_context": [
+    "Atanan isimlerin listesi"
+   ]
+  }
+ ]
+}

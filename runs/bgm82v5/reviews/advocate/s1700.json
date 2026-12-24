@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası, faizi 1 puan indirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar ve Tele1 'indirdi' ile aynı kararı verir. Karar 9 ay sonraki ilk indirim bağlamını, Tele1 indirim büyüklüğünü öne alır; ikisi de tarih/sayı ayrıntısı sayılabilir.",
+   "alternative_explanation": "Bağlam ve büyüklük aynı kararın standart ayrıntılarıdır; beklenti başlıkları önceki aşamadır.",
+   "missing_context": [
+    "PPK metni yok."
+   ]
+  }
+ ]
+}

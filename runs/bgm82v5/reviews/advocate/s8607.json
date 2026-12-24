@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 13:07] Suçlamalar vahim! Mustafa Sarıgül'ün dosyası Ankara'ya gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 13:54] Mustafa Sarıgül soruşturmasında yetkisizlik kararı: Dosya Ankara'ya gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'gönderildi' fiiliyle suçlamaların vahametini öne alıyor; sol aynı 'gönderildi' fiiliyle yetkisizlik kararını, yani usul boyutunu öne çıkarıyor.",
+   "alternative_explanation": "Başsavcılık açıklamasındaki farklı unsurlar seçilmiş olabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TCMB kredi büyüme sınırlarını yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası kredi büyüme sınırlarını artırdı! İşte yeni oranlar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "aa 'yükseltti', onedio 'gevşemeye gitti/çıktı', sabah 'artırdı': hepsi sınırların artırılmasını veriyor; oran ve 'gevşeme' ifadesi aynı iddianın ayrıntısı.",
+   "alternative_explanation": "'Gevşeme' kararın yaygın ekonomi dilindeki karşılığı olabilir.",
+   "missing_context": [
+    "Önceki ve yeni oranlar"
+   ]
+  }
+ ]
+}

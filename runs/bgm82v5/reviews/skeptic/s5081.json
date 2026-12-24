@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Genel müdürü fon soruşturmasında gözaltına alındı: Borsa İstanbul'un başına 'vekaleten' Atila Türeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Borsa İstanbul Genel Müdürlüğü görevine vekaleten Atila Türeli getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'getirildi'. cumhuriyet atamayı önceki genel müdürün fon soruşturmasında gözaltına alınması bağlamıyla öne alıyor; tgrt yalnızca atamayı veriyor.",
+   "alternative_explanation": "Gözaltı bilgisi atamanın nedenini açıklayan zorunlu arka plan olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Atamanın resmî gerekçesi"
+   ]
+  }
+ ]
+}

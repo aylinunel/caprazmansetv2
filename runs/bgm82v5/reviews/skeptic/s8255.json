@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'dan sonra sıra Ankara'da: 247 kilometrelik, 5G destekli akıllı ulaşım koridoru kurulacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam 'akıllı rota' (yeni adım) ve turkiyegz 'kurulacak' aynı proje duyurusunu veriyor; aksam otonom sürüşe katkısını, turkiyegz İstanbul'dan sonraki sırayı (bağlam) öne alıyor.",
+   "alternative_explanation": "Farklar aynı bakanlık açıklamasının farklı cümlelerinden alınmış olabilir.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni",
+    "Projenin takvimi"
+   ]
+  }
+ ]
+}

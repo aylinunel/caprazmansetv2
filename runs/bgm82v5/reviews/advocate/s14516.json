@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 10:49] Danıştay onadı: Ekrem İmamoğlu'nun diplomasının iptali kesinleşti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'onadı: ... iptali kesinleşti', hurriyet 'iptalini onadı' der; ikisi de aynı onama kararını ana iddia yapar.",
+   "alternative_explanation": "Onama ile kesinleşme aynı olgunun iki adıdır.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
+  }
+ ]
+}

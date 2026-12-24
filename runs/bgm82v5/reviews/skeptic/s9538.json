@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul'da bazı vapur seferleri lodos nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "evrensel ve trthaber 'seferleri iptal edildi' diyor; fark yalnızca sıralama.",
+   "alternative_explanation": "Ek metro ve park bilgileri aynı fırtınanın ayrı etkileri, ayrıntı niteliğinde.",
+   "missing_context": [
+    "İptal edilen seferlerin listesi"
+   ]
+  }
+ ]
+}

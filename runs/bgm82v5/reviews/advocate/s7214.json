@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[milligazete · 14:21] Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 14:52] Cristiano Ronaldo Portekiz Milli Takımı'nı Resmen Bıraktı: 23 Yılda 234 Maç, 146 Gol",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "milligazete 'veda etti' fiiliyle belirsiz bir nedeni ('O olay') öne alıyor; onedio 'bıraktı' fiiliyle maç ve gol sayılarını veriyor. Nedenin ne olduğu başlıktan anlaşılmadığı için boyut adlandırılamıyor.",
+   "alternative_explanation": "'O olay' tıklama başlığı olabilir; sayılar ayrıntıdır.",
+   "missing_context": [
+    "milligazete'nin kastettiği olay"
+   ]
+  }
+ ]
+}

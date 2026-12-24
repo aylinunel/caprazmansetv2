@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 12:01] MSB: Somali'ye 15 bin asker gönderileceği iddiaları gerçeği yansıtmamaktadır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 12:13] MSB, Somali’ye 15 bin asker gönderileceği iddiasını yalanladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "hurriyet 'gerçeği yansıtmamaktadır' (MSB'ye atfen), anka 'yalanladı'. Aynı yalanlama haberi; sol başlığı yalanlamadan önceki iddia aşamasında, takvim ayrı bir olgu (envanter) ekliyor.",
+   "alternative_explanation": "Başlıkların çoğu MSB açıklamasını aktarıyor; farklılık aktarım biçiminden ibaret.",
+   "missing_context": [
+    "sol başlığının yalanlamadan önce mi yayımlandığı"
+   ]
+  }
+ ]
+}

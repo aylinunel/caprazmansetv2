@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Son Dakika... Fenerbahçe tribün lideri Cem Gölbaşı'na silahlı eylem hazırlığı: 5 kişi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast planı! 5 şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "cumhuriyet 'silahlı eylem hazırlığı: 5 kişi yakalandı', takvim 'suikast planı! 5 şüpheli yakalandı' diyor; aynı yakalama ve aynı ana iddia, fark suçlama ifadesinde.",
+   "alternative_explanation": "Suçlama ifadesindeki fark emniyet açıklamasının farklı aktarımı.",
+   "missing_context": [
+    "Emniyet açıklamasının metni",
+    "Şüpheli sayısındaki farkın nedeni"
+   ]
+  }
+ ]
+}

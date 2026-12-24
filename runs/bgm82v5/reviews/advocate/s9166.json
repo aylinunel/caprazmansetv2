@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MSB'den Somali'ye 15 bin asker gönderileceği iddiasına yanıt",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MSB'den Somali’ye 15 bin asker gönderileceği iddiasına yanıt",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da MSB'nin iddiaya 'yanıt' verdiğini bildiriyor; aynı ana iddia. sol başlığı ise yalanlamayı değil iddiayı veriyor, farklı aşama.",
+   "alternative_explanation": "Başlıkların çoğu MSB açıklamasını aktarıyor; farklılık aşama farkından geliyor.",
+   "missing_context": [
+    "İddianın ilk kaynağı",
+    "MSB açıklamasının tam metni"
+   ]
+  }
+ ]
+}

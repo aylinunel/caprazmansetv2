@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 07:50] Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 10:07] Bakırköy Belediyesi operasyonunda 39 tutuklama: Başkan yardımcıları ve müdürler de listede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika 'tutuklama kararı' haberini Ovalıoğlu'nu üzmesiyle, yani başkan üzerindeki etkisiyle veriyor; karar aynı '39 tutuklama'yı başkan yardımcıları ve müdürlerin listede olmasıyla veriyor.",
+   "alternative_explanation": "Kurumlar farklı ilgili kişileri öne almış olabilir.",
+   "missing_context": [
+    "Tutuklananların listesi"
+   ]
+  }
+ ]
+}

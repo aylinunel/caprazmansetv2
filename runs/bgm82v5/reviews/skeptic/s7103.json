@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg maçına hazır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg'a 8 eksikle hazır",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "star ve sozcu 'hazır' diyor; sozcu yalnızca '8 eksikle' ayrıntısını ekliyor.",
+   "alternative_explanation": "Diğer başlıklar yayın bilgisi, kadro ve maç sonucu gibi farklı aşamalara ait.",
+   "missing_context": [
+    "Eksik oyuncuların listesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ntv · 20:32] İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 20:48] İçişleri Bakanı Mustafa Çiftçi’den kayyım açıklaması: “8 DEM’li 3 CHP’li belediye var, yeni iadeler olabilir”",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ana fiiller: ntv ve evrensel 'iadeler olabilir'. Başlıklar aynı ana iddiayı veriyor; farklılıklar Bakan'a atfedilen sözlerde ya da belediye sayısı gibi ayrıntılarda.",
+   "alternative_explanation": "Başlıklar bir konuşmacının açıklamasını aktarıyor; vurgu kurumun değil konuşmacının.",
+   "missing_context": [
+    "Açıklamanın tam metni"
+   ]
+  }
+ ]
+}

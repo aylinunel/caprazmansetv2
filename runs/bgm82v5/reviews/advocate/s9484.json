@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "New York'ta bina çöktü: 2 kişi hayatını kaybetti, 17 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "New York Brooklyn'de bina çöktü: 8 ölü, 17 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'bina çöktü: 2 kişi hayatını kaybetti', memurlar 'bina çöktü: 8 ölü' diyor; ikisi de çöküşü ve can kaybını öne alıyor, fark yalnızca sayı.",
+   "alternative_explanation": "Ölü sayısındaki fark gelişen olayın farklı anlarında yayımlanmaktan kaynaklanıyor.",
+   "missing_context": [
+    "Resmi ölü ve yaralı sayılarının saatlere göre değişimi"
+   ]
+  }
+ ]
+}

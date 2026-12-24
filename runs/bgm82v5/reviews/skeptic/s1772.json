@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağında patlama: 3 can kaybı, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağında grizu patlaması! 3 işçi vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'patlama'. milligazete aynı ana iddiayı taşıyıp yalnızca patlama türü ayrıntısını ekliyor; tutuklama başlıkları ayrı bir sonraki adım.",
+   "alternative_explanation": "Farklar ayrıntı ve olayın farklı aşamalarından kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}
