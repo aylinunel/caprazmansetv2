@@ -47,9 +47,10 @@ Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/ola
   (`tests_repo/test_ci.py` enforces both). Python installs for pushing jobs use the hash locks.
 - Never print national ID numbers; report counts only. Masking lives in `pipeline/capraz_pipeline/privacy.py`.
 - Scraping: robots-aware, honest user agent, no block evasion, no live network in tests.
-- The Final CM claude.ai artifact (slug `ceeaed71-b2d6-40b9-9501-f8f02b7666cd`) is public: every publish sets
-  `shared_live="public"` and `artifact_title="Final CM"`. Run `scripts/freshness.sh` before refreshing it,
-  then build with `scripts/final_cm.py` (steps in the runbook).
+- The claude.ai artifact to refresh is **CM_Final_v2** (slug `ea4c98cb-2c97-4b98-962d-61b2808e2503`), by the owner's standing
+  decision (24 Dec 2026); Final CM (`ceeaed71-…`) is frozen: never publish to it. CM_Final_v2 is public: every publish sets
+  `shared_live="public"` and `artifact_title="CM_Final_v2"`. Run `scripts/freshness.sh` before refreshing it, then build with
+  `scripts/final_cm.py --title CM_Final_v2 --public <its address>` (steps in the runbook).
 - CDN fallback scripts carry SRI hashes in `site/js/v7/core.js` (`CDN_SRI`); a new CDN URL needs a hash
   (`tests_repo/test_cdn_sri.py`).
 
