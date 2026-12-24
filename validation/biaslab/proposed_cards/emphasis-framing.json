@@ -3,8 +3,8 @@
  "name": "Emphasis framing (Vurgu çerçevelemesi)",
  "definition": "Outlets covering the same fact foreground different dimensions of it in their headlines.",
  "necessary_conditions": [
-  "Two or more outlets in the text report the same underlying fact at the same stage of the story (the same development, not an earlier or later one).",
-  "The headlines' leads (the words before ':', '—' or '!', or else the headline's subject and main verb) are about different dimensions of that fact: who it concerns or whose side it is tied to (a party, an institution, a scandal), what it causes or costs, who gains or loses, or why it matters now; a reviewer can name both dimensions, and a reader of the leads alone would take away a different story. A number, place, date, charge wording or background clause added after the lead is not a different dimension, nor is a name or title that only identifies who is involved. Mark this contradicted only when every lead has the same subject and claim; when the leads differ but it is unclear whether the difference is a new dimension or only identification, mark it unknown."
+  "Two or more outlets in the text report the same underlying fact at the same stage of the story: the main verbs of their headlines report the same action, decision or announcement. If one headline reports a step the others do not (announced versus departed, arrived versus referred, will happen versus happened, a second incident of the same kind), the stage differs and this condition is contradicted.",
+  "Comparing the headlines themselves (the part before ' — '; the lede after it is background), each puts a different dimension of that fact first: who it concerns or whose side it is tied to (a party, an institution, a scandal), what it causes or costs, who gains or loses, which of its findings or parts matters, or the context that explains why it matters; a reviewer can name both dimensions. Test: if one headline carries the other's main claim and only adds to it (a number, place, date, charge wording, or a name or title that identifies who is involved), that is detail, not a different dimension; if each headline leads with a point the other leaves out or puts second, it is a different dimension, wherever in the headline that point sits. Mark this contradicted only when every headline makes the same main claim; mark it unknown when you cannot tell."
  ],
  "detection_cues": [
   "Same figure, different subject of the sentence.",
@@ -13,7 +13,7 @@
  "non_examples": [
   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
-  "One outlet adds a detail, figure, background clause or explainer after the lead, or a name or title that only identifies who is involved, while the subject and claim of its lead are the same as the others'.",
+  "One headline carries the others' main claim and only adds a detail, figure, background clause, explainer, or a name or title that identifies who is involved.",
   "Different emphasis that follows from the outlets reporting different facts or different moments of a developing story, including a second, separate incident of the same kind."
  ],
  "mitigations": [
