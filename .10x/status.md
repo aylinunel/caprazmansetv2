@@ -1,5 +1,13 @@
 # Status
 
+## headline-choices (2026-12-24)
+Phase: **Built on `claude/nice-noether-khtexa`; not merged, not published**
+- [x] Ideas 13, 15, 9, 11 and 5 from the owner's list: `validation/turkishlab/choices.py` and `edits.py`, `reference/headline-choices.json`
+- [x] Site: Örüntüler › Hangi sözcüğü seçiyor (`site/js/v7/sozcuk.js`), shown as raw counts; the tab appears when the build has `D.HC`
+- [ ] Hand check by two coders (`handcheck sample --measure 9|11|13|15`): the gates of all five are closed
+- [ ] The numbers are a snapshot (1 September to 23 December 2026): rerun `choices` to refresh, no schedule does it
+- [ ] Complete the list of mayors who changed party (`validation/turkishlab/data/README.md`)
+
 ## staged-loading (2026-12-23)
 Phase: **Release 1 built on `claude/upbeat-fermat-nea4bw`; not merged, not published** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
 - [x] Plan by CTO, PM, Architect, Staff, DBA, EM, Senior, QA, Security, DevOps and SRE roles, in one file

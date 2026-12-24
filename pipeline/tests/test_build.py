@@ -145,3 +145,6 @@ class OptionalReviewKeysTest(unittest.TestCase):
                 g.mkdir(parents=True)
                 (g / "turkishlab-gates.json").write_text(json.dumps({"measures": {"2_agency": {"public": False}}}))
                 self.assertEqual(build.review_keys(repo)["WG"]["measures"]["2_agency"]["public"], False)
+                self.assertNotIn("HC", build.review_keys(repo))
+                (g / "headline-choices.json").write_text(json.dumps({"version": "1"}))
+                self.assertEqual(build.review_keys(repo)["HC"], {"version": "1"})

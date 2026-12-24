@@ -699,6 +699,7 @@ function pgOruntu(q) {
   if (k === "dil") return orDil();
   if (k === "anlati") return orAnlati();
   if (k === "hiz") return orHiz();
+  if (k === "sozcuk") return orSozcuk();
   return orSecim();
 }
 
