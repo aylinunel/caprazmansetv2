@@ -108,7 +108,7 @@ class GateTest(unittest.TestCase):
     def test_committed_gate_file_matches_the_lab_and_has_every_measure_closed(self):
         import json
         g = json.loads(H.GATES.read_text(encoding="utf-8"))["measures"]
-        self.assertEqual(sorted(g), sorted(k for k in json.loads(H.LAB.read_text(encoding="utf-8")) if k[0].isdigit()))
+        self.assertEqual(sorted(g), sorted(k for f in (H.LAB, H.choices.OUT) for k in json.loads(f.read_text(encoding="utf-8")) if k[0].isdigit()))
         if not H.CHECKS.exists():
             self.assertFalse(any(v["public"] for v in g.values()))
 

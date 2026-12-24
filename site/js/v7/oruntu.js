@@ -56,10 +56,11 @@ function orEvList(list, extra) {
 function orEnd(list) {
   return '<section class="or-ex">' + pHead("Örüntüler", "Örnek olaylar") + '<p class="or-exs">Bu sayfadaki örüntülerden üçünü gösteren olaylar.</p><div class="xcards">' + cards(list) + "</div></section>";
 }
-function orPage(q, finds, ex) {
+/* intro: optional html between the page head and the findings. */
+function orPage(q, finds, ex, intro) {
   var t = OR_PAGES[q];
   return '<div class="wrap page or"><div class="phead"><div class="eyebrow">Örüntüler</div><h1>' + t[0] + '</h1><p class="lede">' + esc(t[1]) + "</p>" +
-    (q === "anlati" ? v7CodedNote() : "") + "</div>" +
+    (q === "anlati" ? v7CodedNote() : "") + "</div>" + (intro || "") +
     finds.filter(Boolean).map(findingBlock).join("") + (ex && ex.length ? orEnd(ex) : "") + "</div>";
 }
 
@@ -699,6 +700,7 @@ function pgOruntu(q) {
   if (k === "dil") return orDil();
   if (k === "anlati") return orAnlati();
   if (k === "hiz") return orHiz();
+  if (k === "sozcuk") return orSozcuk();
   return orSecim();
 }
 

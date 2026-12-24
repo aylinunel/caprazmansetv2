@@ -87,7 +87,7 @@ function aiBox(kind, label) { return '<div class="ai-d3" data-ai="' + kind + '" 
 /* Draws every chart placeholder under root; safe to call on any page (no placeholders = no work). */
 function aiMount(root) {
   var boxes = (root || document).querySelectorAll(".ai-d3:not([data-done])");
-  if (!boxes.length || !D.AIX) return;
+  if (!boxes.length || !(D.AIX || D.HC)) return;
   d3Load(function () {
     var T = aiTok();
     [].forEach.call(boxes, function (b) {

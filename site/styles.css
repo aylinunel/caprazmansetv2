@@ -1155,7 +1155,7 @@ th{color:var(--ink);border-bottom-width:3px}
 .yz-badge{font-family:var(--ff-m);font-size:var(--fs-s)}
 .yz-line{font-size:var(--fs-s);color:var(--ink2);margin:8px 0 2px;line-height:1.5}
 .yz-ed{display:block;margin-top:6px;color:var(--ink)}
-.v7-find{margin:28px 0}
+.v7-find{margin:28px 0;scroll-margin-top:84px}
 .v7-claim{font-size:var(--fs-h3);line-height:1.3;margin:0 0 12px;color:var(--ink)}
 .v7-viz{margin:12px 0;min-width:0}
 .v7-means{font-family:var(--ff-b);font-size:var(--fs-b);line-height:1.55;color:var(--ink2);margin:10px 0}
@@ -2535,3 +2535,39 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 
 /* Reduced motion: animations jump to their end state (so animationend still fires for the intro) */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}}
+/* Örüntüler › Hangi sözcüğü seçiyor (sozcuk.js). --sz1..3: one hue, strongest word first (…t: text on it); --sz-cool against --sz-warm: two directions */
+.or{--sz1:#7E3505;--sz1t:#FFFDF7;--sz2:#C96F22;--sz2t:#1B1813;--sz3:#DD9A4C;--sz3t:#1B1813;--sz-cool:#007C5E;--sz-warm:#B45309}
+:root[data-theme="dark"] .or{--sz1:#F5B547;--sz1t:#1B1813;--sz2:#C27D1C;--sz2t:#1B1813;--sz3:#875614;--sz3t:#FFFDF7;--sz-cool:#23A094;--sz-warm:#D97C0B}
+.sz-h{font-size:var(--fs-m);font-weight:600;margin:22px 0 8px;color:var(--ink)}
+.sz-cap{font-size:var(--fs-s);color:var(--ink2);margin:8px 0 0}
+.sz-ex{font-size:var(--fs-m);line-height:1.6;color:var(--ink2);margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line2)}
+.sz-ex b{color:var(--ink)}
+.sz-ex mark{background:var(--hl);color:var(--on-hl);padding:0 3px;border-radius:2px}
+.sz-sure{font-size:var(--fs-m);line-height:1.55;margin:18px 0 0;color:var(--ink2)}
+.sz-sure b{color:var(--ink)}
+.sz-chip{display:inline-block;font:500 var(--fs-s)/1.5 var(--ff-m);padding:0 8px;border:1px solid var(--ink2);border-radius:var(--pill);color:var(--ink);white-space:nowrap}
+.sz-chip.yes{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.sz-sum{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.sz-sum li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 290px;gap:4px 24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.sz-sum li>:last-child{justify-self:end}
+.sz-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,170px));gap:10px clamp(16px,5vw,56px)}
+.sz-dg{margin:0;border-radius:4px}
+.sz-dg svg{display:block;width:100%;height:auto;margin:6px 0 0}
+.sz-dg b{font:500 var(--fs-t)/1.1 var(--ff-d);color:var(--ink)}
+.sz-dg span{display:block;font-size:var(--fs-s);color:var(--ink2)}
+.sz-dg .off,.sz-off{fill:var(--line2)}
+.sz-sr{display:grid;grid-template-columns:minmax(56px,auto) minmax(0,1fr) 44px;gap:12px;align-items:center;min-height:38px;font-size:var(--fs-s)}
+.sz-sr>span:first-child{min-width:56px}
+.sz-bar{display:flex;gap:2px;height:26px}
+.sz-bar i{display:flex;align-items:center;justify-content:center;font:500 var(--fs-s)/1 var(--ff-m);min-width:3px}
+.sz-bar i:first-child{border-radius:4px 0 0 4px}.sz-bar i:last-child{border-radius:0 4px 4px 0}
+.sz-sv{font-family:var(--ff-m);color:var(--ink2)}
+.sz-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.sz-roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}
+.sz-roles h5{font-size:var(--fs-m);font-weight:400;margin:0 0 6px;color:var(--ink2)}.sz-roles h5 b{color:var(--ink)}
+.sz-role{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:3px 8px;align-items:center;font-size:var(--fs-s);padding:4px 0;color:var(--ink2)}
+.sz-role.top{color:var(--ink);font-weight:600}
+.sz-role>:first-child{grid-column:1/3}
+.sz-role i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--mist)}
+.sz-role em{font:inherit;font-family:var(--ff-m);text-align:right}
+@media (max-width:640px){.sz-two,.sz-roles{grid-template-columns:minmax(0,1fr)}.sz-sum li{grid-template-columns:minmax(0,1fr);gap:4px}.sz-sum li>:last-child{justify-self:start}}

@@ -835,3 +835,11 @@ test("reader-facing counts are written the Turkish way", () => {
   assert.match(L.lensSentence("Sabah", "loaded", { n: 1274, rr: 2.1, lo: 1.5, hi: 2.8, strong: true }), /1\.274 haber/);
   assert.match(L.outletKisaca({ name: "Takvim", events: 3887, total: 21229 })[0], /3\.887 olayı/);
 });
+test("dotsOf: a rare headline keeps its dot, a near-total one keeps its gap", () => {
+  assert.deepEqual([[11, 29], [0, 30], [1, 725], [724, 725], [30, 30], [0, 0]].map((x) => L.dotsOf(...x)), [38, 0, 1, 99, 100, 0]);
+});
+test("sameStory: only an interval clear of zero holds", () => {
+  const w = (lo, hi, events = 5) => ({ events, ci95: [lo, hi] });
+  assert.deepEqual([w(-0.4, -0.25), w(0.02, 0.1), w(-0.26, 0.07), w(0, 0.1), w(-0.1, 0)].map(L.sameStory), ["yes", "yes", "open", "open", "open"]);
+  assert.deepEqual([undefined, {}, w(null, null), w(0.1, 0.2, 0)].map(L.sameStory), ["none", "none", "none", "none"]);
+});
