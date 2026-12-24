@@ -3,26 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "quote": "İş insanı Abdullah Kiğılı hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İş insanı Abdullah Kiğılı hayatını kaybetti! Cenaze programı belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "ABDULLAH KİĞILI ÖLÜM NEDENİ NE, HASTALIĞI NEYDİ?",
      "kind": "behavioral"
     }
    ],
@@ -32,26 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı vefatı takvim siyasi bir alıntı, sozcu girişimcilik öyküsü, ahaber cenaze programı, cnnturk ise ölüm nedeni üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Vefat haberlerinde kurumlar okurun en çok merak edeceğini düşündükleri ayrıntıyı ve arama motoru sorgularını öne çıkarabilir.",
+   "mechanism": "Başlıkların ana noktası ölüm haberi; farklar biyografik ayrıntı ve cenaze bilgisiyle sınırlı.",
+   "alternative_explanation": "Ayrıntı farkları vefat haberlerindeki olağan biyografi eklemeleri.",
    "missing_context": [
-    "Alıntının hangi bağlamda söylendiği"
+    "Haberlerin tam metni"
    ]
   },
   {

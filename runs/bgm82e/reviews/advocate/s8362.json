@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 15:32] Adana'da 4.6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 15:40] Adana'da 4.6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 15:35] Adana'da korkutan deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 15:38] Adana'nın Kozan ilçesinde 4,6 büyüklüğünde deprem! AFAD sarsıntının derinliğini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı depremi büyüklük ve yer bilgisiyle veriyor; 'korkutan' ya da derinlik bilgisi ek nitelendirme ve ayrıntı.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; metinde farklı depremlere ait başlıklar da var.",
+   "missing_context": []
+  }
+ ]
+}

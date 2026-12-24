@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 12:35] Galatasaray-Stuttgart maçına İngiliz hakem",
+     "quote": "Galatasaray-Stuttgart maçının hakemi belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 12:49] Galatasaray-Stuttgart maçını Chris Kavanagh yönetecek",
+     "quote": "Galatasaray-Stuttgart maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray-Stuttgart maçını Chris Kavanagh yönetecek",
      "kind": "behavioral"
     }
    ],
@@ -22,23 +27,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı olguyu (hakem ataması) hakemin uyruğu ya da adıyla veriyor; bu, farklı boyutların değil aynı bilginin farklı ayrıntılarının öne çıkarılması.",
-   "alternative_explanation": "Uyruk ve ad kimlik bilgileri; karşıt boyutlar söz konusu değil.",
-   "missing_context": [
-    "Atamanın kulüp açısından anlamına dair bir değerlendirme"
-   ]
+   "mechanism": "Tüm başlıklar hakem atamasını öne çıkarıyor; isim ya da uyruk ek ayrıntı.",
+   "alternative_explanation": "Farklılık ayrıntı düzeyinden ibaret.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

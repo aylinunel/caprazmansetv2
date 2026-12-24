@@ -3,26 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Danıştay son noktayı koydu!",
+     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
      "kind": "behavioral"
     }
    ],
@@ -33,26 +28,22 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     }
    ],
-   "mechanism": "Aynı kararı veren başlıklar farklı boyutları öne çıkarıyor: kesinlik ve son nokta, oy birliği, kararın sisteme yüklenmesi ve AYM'ye başvuru yolu.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı ek bilgilere (avukat açıklaması, UYAP) ulaşmış olabilir.",
-   "missing_context": [
-    "Avukatların AYM başvurusunu ne zaman duyurduğu"
-   ]
+   "mechanism": "Tüm başlıkların noktası diploma iptalinin kesinleşmesi; UYAP gibi farklar ayrıntı.",
+   "alternative_explanation": "Farklar yalnızca ayrıntı düzeyinde.",
+   "missing_context": []
   },
   {
    "card_id": "consequence-framing",

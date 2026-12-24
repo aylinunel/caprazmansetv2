@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Devlet Bahçeli'nin kız kardeşi Serpil Bahçeli'den acı haber! Başkan Erdoğan'dan taziye",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Devlet Bahçeli'nin ablası Serpil Bahçeli kim, kiminle evli, mesleği ne?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Devlet Bahçeli'nin kız kardeşi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MHP Lideri Devlet Bahçeli’nin acı kaybı! Kız kardeşi Serpil Bahçeli son yolculuğuna uğurlandı: Başkan Erdoğan'dan taziye mesajı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberini bir kurum Erdoğan'ın taziyesiyle, bir başkası merhumun özel hayatına dair sorularla, diğerleri sade biçimde veriyor.",
-   "alternative_explanation": "Taziye ve biyografi bilgisi ölüm haberlerinin olağan bileşenleridir.",
+   "mechanism": "Başlıklar aynı vefatı veriyor; taziye ve cenaze bilgisi ek ayrıntı veya sonraki an.",
+   "alternative_explanation": "Farklılık ayrıntı eklemeden ve haberin farklı anlarından kaynaklanıyor.",
    "missing_context": [
-    "Taziye mesajlarının tam listesi"
+    "Cenaze töreninin zamanı"
    ]
   },
   {

@@ -127,16 +127,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "quote": "[bloomberght · 11:16] Google yapay zeka hizmetlerine rekabet soruşturması",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Google yapay zeka hizmetlerine rekabet soruşturması",
+     "quote": "[takvim · 11:17] Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 08:30] Rekabet Kurumu harekete geçti! Google'ın yapay zeka özetlerine \"adil paylaşım\" freni",
      "kind": "behavioral"
     }
    ],
@@ -146,23 +151,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Takvim kararın haber sitelerine sağlayacağı korumayı (kim kazanır), Bloomberg HT Google'a yönelik soruşturmayı öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Bazı başlıklar soruşturmayı, bazıları tedbirin haber sitelerine etkisini öne alıyor.",
+   "alternative_explanation": "Soruşturma ve tedbir aynı kararın iki parçası; 'haber siteleri' eklenen bir açıklama olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Kurul kararının tam metni",
+    "Tedbirin kapsamı ve gerekçesi"
    ]
   },
   {

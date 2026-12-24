@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 12:40] Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 14:36] Erdoğan Azerbaycan’da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 11:37] Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 13:04] Pistte kol kola yürüdüler... Erdoğan Azerbaycan'da: Aliyev, havalimanında karşıladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Varış aşamasında evrensel ziyareti iki ülke arasındaki gerilim bağlamında, cumhuriyet ise yakınlık görüntüsüyle veriyor.",
+   "alternative_explanation": "Gerilim ifadesi ana noktası varış olan başlığa eklenmiş arka plan olabilir; başlıklar gidiş öncesi, varış ve yemek gibi farklı anlara ait.",
+   "missing_context": [
+    "Gerilimin kaynağına dair bağlam"
+   ]
+  }
+ ]
+}

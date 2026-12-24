@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kimi Antonelli: 'Garajda doğan' ve pistte büyüyen dünya şampiyonu",
+     "quote": "Kimi Antonelli, Formula 1 tarihinin en genç şampiyonu oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Formula 1'de tarihi rekor! 20 yaşındaki Kimi Antonelli en genç dünya şampiyonu oldu",
+     "quote": "Kimi Antonelli şampiyon! 20 yaşında tarih yazdı",
      "kind": "behavioral"
     }
    ],
@@ -71,18 +71,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık yaş rekorunu, bbcturkce yaşam öyküsünü öne çıkarıyor.",
-   "alternative_explanation": "bbcturkce metni ayrı bir portre yazısı olabilir; rekor ve unvan aynı başarının boyutları olup karşıt boyutlar (kazanan/kaybeden, maliyet/fayda) değil.",
-   "missing_context": [
-    "bbcturkce metninin olay haberi mi portre mi olduğu"
-   ]
+   "mechanism": "Başlıklar aynı rekoru aynı boyutla veriyor; yaş bilgisi ayrıntı.",
+   "alternative_explanation": "Ayrıntı düzeyi farkı.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

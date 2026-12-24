@@ -45,21 +45,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İran Devrim Muhafızları: Hürmüz Boğazı’nda 1 petrol tankeri mayına çarptı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "quote": "İran ordusu: Hürmüz'de petrol tankeri mayına çarparak alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz'de gerilim tırmanıyor! İki petrol tankeri alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda iki tanker mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -69,23 +74,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı olayda aa İran kaynağını, sol tankerin yasaklı bölgeye girmesini, haberturk yangını başlığa taşıyor; sorumluluk ve sonuç boyutları farklı öne çıkarılıyor.",
-   "alternative_explanation": "Vurgu farkları farklı ajans metinlerinden ve olayın farklı aşamalarından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar İran'ın duyurduğu tanker olaylarını veriyor; tanker sayısındaki farklar farklı günlerdeki farklı olaylardan geliyor, 'gerilim tırmanıyor' ise ek bir niteleme.",
+   "alternative_explanation": "Gerilim ifadesi bağlam ekler ama başlığın ana noktası yine tankerin mayına çarpmasıdır; sayı farkları farklı olguları yansıtır.",
+   "missing_context": [
+    "Bağımsız doğrulama",
+    "Tankerlerin kimliği ve bayrakları"
+   ]
   },
   {
    "card_id": "loaded-language",

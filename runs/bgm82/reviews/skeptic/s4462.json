@@ -3,42 +3,46 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ballon d'Or'un sahibi Harry Kane oldu! 25 yıl sonra ödülü kazanan ilk İngiliz",
+     "quote": "Ballon d'Or ödülünü kim kazandı?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ballon d'Or 2026 kazananı Harry Kane oldu, Mbappe ikinci",
+     "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "haberler kazananın uyruğuna bağlı tarihsel ilkliği, dirilis sıralamadaki ikinciyi öne çıkarıyor.",
-   "alternative_explanation": "Her iki unsur da ödülün olgusal ayrıntısıdır; fark okur ilgisine yönelik başlık seçimi olabilir.",
-   "missing_context": [
-    "Tam sıralama ve oy dağılımı"
-   ]
+   "mechanism": "Başlıklar tören öncesi ve sonrası farklı aşamalara ait; sonrasındakiler aynı noktayı ek ayrıntıyla veriyor.",
+   "alternative_explanation": "Arama odaklı başlıklar ve ayrıntı farkı.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

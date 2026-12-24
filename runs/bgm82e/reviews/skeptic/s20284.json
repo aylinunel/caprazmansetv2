@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Çiftçi: Sürecin ilerlemesine bağlı olarak yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar bakanın aynı açıklamasını aktarıyor; 'sürece bağlı' vurgusu bakanın kendi sözlerinde de yer alıyor.",
+   "alternative_explanation": "Koşulluluk vurgusu konuşmacının ifadesinden geliyor; bu, kurumun tekniği değil, alıntılanan sözdür.",
+   "missing_context": [
+    "Açıklamanın tam metni",
+    "Kalan belediyelerin listesi"
+   ]
+  }
+ ]
+}

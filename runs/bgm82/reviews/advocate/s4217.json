@@ -101,21 +101,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bolsonaro'dan itiraz",
+     "quote": "Brezilya’da seçimin galibi sol: Lula yeniden başkan!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Brezilya'da Lula 4'üncü kez başkan",
+     "quote": "Brezilya'da devlet başkanlığı seçimini Lula da Silva kazandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bolsonaro yenilgiyi kabul etmedi",
+     "quote": "Tarihi zafer! Brezilya'da seçimi Lula da Silva kazandı: Bolsonaro'dan itiraz",
      "kind": "behavioral"
     }
    ],
@@ -131,18 +131,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunu NTV kazananın rekoru, Mynet ve ANKA ise kaybedenin itirazı üzerinden öne çıkarıyor (kazanan ve kaybeden).",
-   "alternative_explanation": "İtiraz haberi ayrı bir gelişme olarak eklenmiş olabilir.",
+   "mechanism": "Aynı seçim sonucunda bir başlık kazananı ideolojik kamp olarak, biri kişi olarak verirken bir diğeri kaybedenin itirazını ekliyor.",
+   "alternative_explanation": "İtiraz ayrı bir olgu, 'sol' ifadesi ise Lula'nın siyasi konumunu belirten bir ayrıntı olabilir.",
    "missing_context": [
-    "İtirazın resmi başvuru durumu"
+    "Bolsonaro itirazının zamanı",
+    "Kurumların önceki seçim haberlerindeki dili"
    ]
   },
   {

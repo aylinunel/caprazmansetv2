@@ -38,7 +38,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -47,7 +47,7 @@
     },
     {
      "source": "text",
-     "quote": "Toledo yakınlarında 69 kişinin öldüğü tren kazasının ardından Bakan Puente istifa etti",
+     "quote": "İspanya'da 69 kişinin öldüğü tren kazasının ardından bakan istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -62,17 +62,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Evrensel istifanın zamanlamasını (altı gün sonra), Son Dakika ise ölü sayısını öne çıkarıyor.",
-   "alternative_explanation": "'Altı gün sonra' yalnızca kronolojik bir bilgi olabilir; gecikme vurgusu amaçlanmamış olabilir.",
+   "mechanism": "Bir kısmı istifanın gecikmesini (altı gün sonra), bir kısmı ölü sayısını öne çıkarıyor; bu bir ek ayrıntı da olabilir.",
+   "alternative_explanation": "Zaman bilgisi ve ölü sayısı başlığın ana noktasını değiştirmeyen ek ayrıntılar olabilir.",
    "missing_context": [
-    "İstifa çağrılarının ne zaman başladığı"
+    "İstifa gerekçesi",
+    "Kesin ölü sayısı (69 ve 74 farkı)"
    ]
   },
   {

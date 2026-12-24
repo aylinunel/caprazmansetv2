@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlk toplantı tarihi belli oldu: Terörsüz Türkiye'de yeni safha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 10:23] Asgari ücrette ilk toplantı tarihi belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Asgari ücret başlıkları aynı noktayı (ilk toplantı tarihi) veriyor; İzleme Komisyonu ve \"Terörsüz Türkiye\" başlıkları ayrı bir olguya ait.",
+   "alternative_explanation": "Farklar ayrı olgulardan ve tarih ayrıntısından geliyor; ayrı bir boyut yok.",
+   "missing_context": [
+    "Toplantıya katılacak taraflar"
+   ]
+  }
+ ]
+}

@@ -142,21 +142,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "17 yakalama emri, bir kırmızı bülten!",
+     "quote": "[dha · 22:31] Kırmızı bültenle aranan Özdemir Davran, Sırbistan'dan Türkiye'ye iade edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanlığı açıkladı: Kırmızı bültenle aranan suç örgütü üyesi",
+     "quote": "[karar · 10:33] Kırmızı bültenle aranan suç makinesi Sırbistan'dan Samsun'a gönderildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kırmızı bültenle aranan suç örgütü üyesi Samsun'a getirildi",
+     "quote": "[takvim · 22:28] 17 yakalama emri, bir kırmızı bülten! Özdemir Davran Sırbistan'dan Türkiye'ye iade ediliyor",
      "kind": "behavioral"
     }
    ],
@@ -166,22 +166,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı iade bir başlıkta suç kaydı, bir başkasında açıklayan kurum, bir diğerinde varış yeri üzerinden veriliyor; ancak bunlar kartın kastettiği karşıt boyutlar (maliyet/fayda, kazanan/kaybeden) değil, aynı olgunun ayrıntıları.",
-   "alternative_explanation": "Başlık farkları yayın saati ve bilgi akışıyla açıklanabilir.",
+   "mechanism": "Başlıkların noktası iade; \"ediliyor/edildi\" ve Samsun'a getirilme farklı aşamalar, yakalama emri sayısı ayrıntı.",
+   "alternative_explanation": "Farklar aşama ve ayrıntı farkı.",
    "missing_context": []
   },
   {

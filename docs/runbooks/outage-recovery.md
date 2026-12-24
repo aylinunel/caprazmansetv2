@@ -20,7 +20,7 @@ gh api -X POST repos/aylinunel/caprazmansetv2/actions/workflows/scraper-backfill
   -f "inputs[per_day]=0" -f "inputs[per_job]=1" -f "inputs[minutes]=300"
 ```
 - Exit code 3 means some outlets are unfinished. Read `backfill_status.json` in the run's `backfill-results`
-  artifact: `partial` means the outlet stopped early (time or sitemap limit) with stories left to collect; `no_articles` means it had none.
+  artifact: `partial` means the outlet stopped early (time or sitemap limit) with stories left to collect; `no_articles` means it had none; `refused` means the outlet's firewall answered 403 to robots.txt on every try, so nothing was read from its own site. Backfills then look for its stories in the Internet Archive only (`--wayback`, on in every mode); an outlet that yields stories that way stays `partial`. To collect it directly, ask the publisher.
 - To finish the unfinished outlets, dispatch again with `inputs[sources]=<their slugs>` and
   `inputs[resume_run]=<run id>`. Stories already saved are skipped.
 - Leave out an outlet whose `candidates` count is in the hundreds of thousands (Sondakika: 821,173): it times out
@@ -42,13 +42,14 @@ If it fails only on the volume check because the backfilled days are thin, rerun
 
 ## 5. Refresh Final CM
 1. Run `scripts/freshness.sh`; both branches should be `ok`.
-2. Download the run's `site` artifact into a new, empty directory.
+2. Download the run's `data` artifact (runs before 24 Dec 2026: the `data` folder of `site`) into a new, empty directory.
 3. Save the artifact's `list_files` answer as `live.json`, then build from current `main`:
    ```
-   python scripts/final_cm.py <site>/data <out> --live live.json
+   python scripts/final_cm.py <data> <out> --live live.json
    ```
    It always assembles the page from this checkout, never from the run, so newer page changes are kept. It prints
-   only the files that differ from the live version, in batches that each fit one `publish_files` call (64 MiB).
+   only the files that differ from the live version, in batches that each fit one `publish_files` call (64 MiB). Send the batches in order:
+   `index.html` and `start.bin.txt` come last, once the files they name are live (ADR 0005). Keep the live-only files.
 4. Run `node site/tests/lint-page.cjs <out>` and `node site/tests/smoke.cjs <out> <smokeDir>` (about 6 minutes).
 5. Publish each batch with `base_version` set to the version `list_files` gave, `shared_live="public"` and
    `artifact_title="Final CM"`. If the answer is a conflict, someone else published: run `list_files` again,

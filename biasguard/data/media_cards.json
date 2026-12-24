@@ -1,5 +1,98 @@
 [
  {
+  "id": "causal-overclaim",
+  "name": "Causal overclaim (Kanıtsız nedensellik)",
+  "definition": "The text states that one thing caused another when the supplied material shows only that they occurred together or in sequence.",
+  "necessary_conditions": [
+   "The text makes an explicit causal statement (caused, led to, because of, thanks to, -dığı için, sonucunda, yüzünden).",
+   "The evidence given in the text or context for that link is co-occurrence or time order only."
+  ],
+  "detection_cues": [
+   "Causal connectives joining two events with no mechanism or source for the link.",
+   "'After X, Y' phrased as 'X brought Y'."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "A causal statement attributed to a study, court finding or official report that is named in the text."
+  ],
+  "mitigations": [
+   "State the sequence as a sequence, or name the evidence for the causal link."
+  ],
+  "questions": [
+   "What in the text supports the link beyond timing?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/causal_overclaim.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec causal_overclaim (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "consequence-framing",
+  "name": "Consequence framing (Sonuç çerçevelemesi)",
+  "definition": "The headline leads with an expected or possible effect of an event in place of the event itself.",
+  "necessary_conditions": [
+   "An identifiable event (a decision, statement, incident) is the news.",
+   "The headline's main clause states a consequence or expected effect, and the event appears only in the lede or not at all.",
+   "The consequence is a projection, not something reported as having already happened."
+  ],
+  "detection_cues": [
+   "Future-tense or conditional headline over a past-tense lede.",
+   "'What it will mean for…' ahead of what was decided."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "A headline reporting a consequence that has in fact occurred and is the news itself."
+  ],
+  "mitigations": [
+   "Lead with the event; attribute the projection."
+  ],
+  "questions": [
+   "Is the headlined effect something that happened or something expected?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/consequence_framing.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec consequence_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "emphasis-framing",
+  "name": "Emphasis framing (Vurgu çerçevelemesi)",
+  "definition": "Outlets covering the same fact foreground different dimensions of it in their headlines.",
+  "necessary_conditions": [
+   "Two or more outlets in the text report the same underlying fact at the same stage of the story (the same development, not an earlier or later one).",
+   "Their headlines make different dimensions of that fact the point of the story (cost versus benefit, who gains versus who loses, number versus person, the measure versus its critics); a reviewer can name both dimensions. One headline giving more detail, a figure, context or background than another is not a different dimension."
+  ],
+  "detection_cues": [
+   "Same figure, different subject of the sentence.",
+   "One outlet headlines the measure, another its critics."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "One outlet adds a detail, figure, background clause or explainer the others leave out, while the point of its headline is the same.",
+   "Different emphasis that follows from the outlets reporting different facts or different moments of a developing story."
+  ],
+  "mitigations": [
+   "Show the dimensions side by side."
+  ],
+  "questions": [
+   "Is the underlying fact the same, at the same stage, across the headlines?",
+   "Which two dimensions do the headlines foreground, and is each the point of its headline rather than an added detail?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/emphasis_framing.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec emphasis_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223b. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
   "id": "episodic-framing",
   "name": "Episodic framing (Olay odaklı çerçeveleme)",
   "definition": "The text presents a recurring or structural issue through a single case or person, without the conditions that produce it.",
@@ -27,6 +120,256 @@
   "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/episodic_framing.json",
   "source_accessed": "2026-11-15",
   "provenance": "Operationalised from the vendored Mesa spec episodic_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-82. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "labeling",
+  "name": "Labeling (Etiketleme)",
+  "definition": "Outlets call the same actor by different epithets or titles, and the label carries a judgement of the actor's legitimacy.",
+  "necessary_conditions": [
+   "Two or more outlets in the text refer to the same actor.",
+   "They use different epithets or titles for that actor in their own voice.",
+   "At least one label carries an evaluation beyond identification (for example 'iş insanı' against 'holding patronu', 'şüpheli' against 'terörist')."
+  ],
+  "detection_cues": [
+   "Different nouns for one person across the outlet lines.",
+   "A title that presupposes guilt or legitimacy."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Different but equally neutral identifiers, such as a full name in one outlet and an official title in another."
+  ],
+  "mitigations": [
+   "Use the identifier the actor's official role supplies; attribute evaluative labels."
+  ],
+  "questions": [
+   "Do the outlets name the same actor differently, and does a label judge?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/labeling.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec labeling (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "loaded-language",
+  "name": "Loaded language (Duygu yüklü dil)",
+  "definition": "The outlet's own evaluative words present the event positively or negatively beyond what the reported facts state.",
+  "necessary_conditions": [
+   "The outlet's own wording contains evaluative words (skandal, rezalet, müjde, tarihi, şok).",
+   "The same event is reported by another outlet in the text, or could be stated, without those words and with the same facts."
+  ],
+  "detection_cues": [
+   "Evaluative nouns or adjectives in the headline's own voice.",
+   "Exclamation and intensifiers around a routine fact."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Reporting a negative or positive event in plain terms: a death, a defeat or a record is not loaded language by itself."
+  ],
+  "mitigations": [
+   "State the fact; attribute the evaluation."
+  ],
+  "questions": [
+   "Which words could be removed without losing a fact?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/loaded_language.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec loaded_language (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "metaphorical-framing",
+  "name": "Metaphorical framing (Mecazi çerçeveleme)",
+  "definition": "The text describes the event through a metaphor that brings its own logic — war, disease, flood, game — and so shapes how the event is understood.",
+  "necessary_conditions": [
+   "The outlet's own wording uses a metaphor for the event or the actors (savaş, kuşatma, tsunami, virüs, satranç).",
+   "The metaphor is not a fixed idiom: it assigns roles or implies a course of action (an enemy, a cure, a defence)."
+  ],
+  "detection_cues": [
+   "War or disaster vocabulary for an economic or political event.",
+   "Disease vocabulary for people or ideas."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Dead metaphors and fixed idioms that no longer carry an image, such as 'faiz indirimi' or 'zam yağmuru' used as a set phrase in every outlet."
+  ],
+  "mitigations": [
+   "Describe the event literally in the headline."
+  ],
+  "questions": [
+   "What role does the metaphor assign to whom?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/metaphorical_framing.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec metaphorical_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "responsibility-framing",
+  "name": "Attribution of responsibility framing (Sorumluluk atfı çerçevelemesi)",
+  "definition": "The headline's grammar settles who is responsible before the process that would establish it is complete.",
+  "necessary_conditions": [
+   "The text concerns an event whose responsibility is undetermined in the supplied material (an investigation, trial or inquiry is ongoing or not yet begun).",
+   "The outlet's own headline grammar assigns agency or blame to a named actor (active voice with the actor as subject, or 'X'in ihmali').",
+   "No attribution marker (iddia, öne sürüldü, savcılığa göre) accompanies the assignment."
+  ],
+  "detection_cues": [
+   "Active-voice blame where other outlets use passive or attributed forms.",
+   "Possessive constructions of fault: 'X'in hatası'."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Responsibility established by a final court ruling or an official finding that the text names."
+  ],
+  "mitigations": [
+   "Attribute the assignment of blame to its source."
+  ],
+  "questions": [
+   "Has any process named in the text established responsibility?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/responsibility_framing.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec responsibility_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "selective-statistics",
+  "name": "Selective statistics (Seçici istatistik)",
+  "definition": "A media presentation pattern in which a rate or share is reported against a narrower denominator than the population the surrounding claim is about, while documented material shows a broader comparable population. The pattern concerns what the text presents; it says nothing about why, and a subgroup figure is not in itself an error.",
+  "necessary_conditions": [
+   "The text presents a rate or share and its numerator and denominator can be identified from the text or context.",
+   "The supplied context documents a different comparison population and shows it is comparable to the one used.",
+   "The text's claim extends beyond the population its denominator covers; a claim explicitly confined to the subgroup does not qualify."
+  ],
+  "detection_cues": [
+   "A percentage in the headline whose denominator in the lede is smaller than a population named in the supplied context.",
+   "Wording that generalises from the counted group to all similar cases.",
+   "The same count yields a markedly different rate against the documented comparison population."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the figure to a named speaker and reports that it was disputed or corrected.",
+   "An opinion column or interview in which the speaker, not the outlet, chooses the figure.",
+   "The text states that its figure applies only to the examined subgroup and makes no wider claim.",
+   "No comparison population is documented in the supplied material; the pattern cannot be assessed."
+  ],
+  "mitigations": [
+   "State the denominator next to the rate.",
+   "Report the rate for the documented comparison population alongside the subgroup rate."
+  ],
+  "questions": [
+   "Which population does the percentage describe?",
+   "Does the claim in the headline reach beyond that population?",
+   "What does the same count give against the documented comparison population?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news. Requires comparison material in the supplied context.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/selective_statistics.json",
+  "source_accessed": "2026-11-14",
+  "provenance": "Operationalised from the vendored Mesa spec selective_statistics and the integration guide's crosswalk example. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "media_pattern_review"
+ },
+ {
+  "id": "spin",
+  "name": "Spin (Genel eğilim)",
+  "definition": "Several presentation choices in one text — selection, labels, loaded words, emphasis — point the same way and give the story an overall direction.",
+  "necessary_conditions": [
+   "At least two distinct presentation choices are identifiable in the same outlet's headline and lede (for example an evaluative label and a selected figure).",
+   "They point in the same evaluative direction.",
+   "Another outlet in the text reports the same facts without that combination."
+  ],
+  "detection_cues": [
+   "Label plus loaded verb plus selected number in one headline.",
+   "Consistently favourable or unfavourable choices across headline and lede."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "A single presentation choice; that belongs under its own concept, not here."
+  ],
+  "mitigations": [
+   "Check each choice separately against the other outlets' wording."
+  ],
+  "questions": [
+   "Which separate choices combine, and do they all point one way?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/spin.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec spin (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "effect_context_only"
+ },
+ {
+  "id": "thematic-framing",
+  "name": "Thematic framing (Bağlamsal çerçeveleme)",
+  "definition": "The text places an event inside a trend, process or institutional context. This is not a flaw in itself; which context is chosen shapes the reading.",
+  "necessary_conditions": [
+   "An identifiable event is the news.",
+   "The outlet's own headline or lede places it in a wider trend, series or institutional context (figures over time, earlier cases, a policy process)."
+  ],
+  "detection_cues": [
+   "'Son bir yılda üçüncü…'",
+   "A trend figure alongside the single event."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Background added by an agency wire that every outlet in the text carries in identical words."
+  ],
+  "mitigations": [
+   "None needed; note which context was chosen."
+  ],
+  "questions": [
+   "Which context did the outlet choose, and did others choose a different one?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/thematic_framing.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec thematic_framing (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
+  "entry_type": "media_practice",
+  "review_policy": "effect_context_only"
+ },
+ {
+  "id": "word-choice",
+  "name": "Word choice (Sözcük seçimi)",
+  "definition": "Outlets use words with different connotations for the same fact.",
+  "necessary_conditions": [
+   "Two or more outlets in the text report the same fact.",
+   "They use different words for the same action or thing in their own voice (zam / fiyat güncellemesi, operasyon / baskın, göçmen / kaçak).",
+   "The words differ in connotation, not only in register or length."
+  ],
+  "detection_cues": [
+   "Different verbs for one action across the outlet lines.",
+   "Euphemism in one outlet, plain or harsh term in another."
+  ],
+  "non_examples": [
+   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
+   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
+   "Synonyms with no difference in connotation, or a technical term against its everyday equivalent."
+  ],
+  "mitigations": [
+   "Show the wordings side by side."
+  ],
+  "questions": [
+   "Do the differing words describe the same fact?"
+  ],
+  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
+  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/word_choice.json",
+  "source_accessed": "2026-11-15",
+  "provenance": "Operationalised from the vendored Mesa spec word_choice (definition and annotation boundary) and data/reference/editorial.json. Owner-approved; passed lab run media-1223. Not validated against human-reviewed news.",
   "entry_type": "media_practice",
   "review_policy": "media_pattern_review"
  }

@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 11 yeni gözaltı! Şişli Meslek Yüksek Okulu’na kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturması: Şişli MYO'ya kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturması okula sıçradı… Yönetime kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı iki olguyu (gözaltı ve kayyum) farklı sırayla ya da birini seçerek veriyor.",
+   "alternative_explanation": "Hangi olgunun başa alındığı ayrıntı seçimi; aynı gelişmenin farklı boyutları değil.",
+   "missing_context": [
+    "Kayyum kararının gerekçesi"
+   ]
+  }
+ ]
+}

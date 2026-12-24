@@ -99,21 +99,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Azerbaycan talep etmişti: Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "quote": "[birgun · 18:22] Azerbaycan talep etmişti: Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti!",
+     "quote": "[milligazete · 18:59] Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti! Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındığını açıkladı: \"Kimseye kırgınlığım yok\"",
+     "quote": "[evrensel · 16:41] Cumhurbaşkanı Başdanışmanı Oktay Saral görevinden alındı",
      "kind": "behavioral"
     }
    ],
@@ -129,7 +129,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -137,9 +137,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı ayrılık bir başlıkta yabancı hükümetin talebi, başka birinde Saral'ın başörtüsü yasağına karşı tutumu, bir diğerinde onun uzlaşmacı sözleri üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Her başlık olayın gerçek bir boyutuna dayanıyor; tercih kurumların okur ilgisini çeken giriş noktasını seçmesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Aynı görevden almada bir başlık Azerbaycan'ın talebini, diğeri Saral'ın başörtüsü tutumunu öne koyuyor.",
+   "alternative_explanation": "Bu ifadeler başlığın asıl noktası aynı iken eklenen arka plan cümleleri olabilir; talep iddiası doğrulanmamış.",
+   "missing_context": [
+    "Görevden almanın resmi gerekçesi",
+    "Azerbaycan talebi iddiasının kaynağı"
+   ]
   },
   {
    "card_id": "responsibility-framing",

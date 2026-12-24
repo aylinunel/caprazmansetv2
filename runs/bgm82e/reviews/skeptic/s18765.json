@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[akit · 09:59] Bayer Leverkusen-Beşiktaş maçı ne zaman, saat kaçta, hangi kanalda?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 08:10] Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 14:07] Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Maç sonucunu veren başlıklar aynı noktayı (4-0 mağlubiyet) veriyor; diğerleri maç öncesi aşamaya ait.",
+   "alternative_explanation": "Farklar hikâyenin farklı aşamalarından geliyor.",
+   "missing_context": []
+  }
+ ]
+}

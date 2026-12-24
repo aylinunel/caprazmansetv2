@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import types
 import unittest
 from unittest.mock import patch
 
@@ -68,6 +69,16 @@ class WaybackTests(unittest.IsolatedAsyncioTestCase):
         rows, status, hits = await self.run_source(FORBIDDEN)
         self.assertFalse(rows)
         self.assertEqual((status['found'], len(pages(hits))), (1, 0))
+
+    async def test_publisher_refusing_robots_with_403_is_read_from_archive(self):
+        # The real refusal: a firewall answers 403 to robots.txt on every try (17 outlets, Dec 2026).
+        info = types.SimpleNamespace(real_url=BASE + '/robots.txt')  # str() of a real 403 reads it
+        refused = aiohttp.ClientResponseError(info, (), status=403, message='Forbidden')
+        with patch('news.ROBOTS_REFUSED_WAITS', (0, 0)):
+            rows, status, hits = await self.run_source(refused)
+        self.assertEqual([(r['url'], r['method']) for r in rows], [(BASE + STORY, 'wayback+html')])
+        self.assertEqual(status['status'], 'partial')  # the publisher's own routes stayed closed
+        self.assertFalse([h for h in hits if not h.startswith(ARCHIVE)])  # nothing but the archive was asked
 
     async def test_robots_rules_still_apply_to_archived_urls(self):
         rows, status, hits = await self.run_source(b'User-agent: *\nDisallow: /\n')

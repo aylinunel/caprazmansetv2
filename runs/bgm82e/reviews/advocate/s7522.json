@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sergen Yalçın Milli Takım aday kadrosunu açıkladı! Berke Özer geri döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sergen Yalçın A Milli Takım kadrosunu açıkladı: Fenerbahçeli yıldızlar kadro dışı kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sergen Yalçın milli takım aday kadrosunu duyurdu: Kerem Aktürkoğlu yok",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kadro açıklamasında bir başlık geri dönen oyuncuyu, diğerleri kadro dışı kalanları öne çıkarıyor (kazanan ve kaybeden).",
+   "alternative_explanation": "Kurumlar okurlarının ilgilendiği oyuncuları öne çıkarmış olabilir.",
+   "missing_context": [
+    "Kadronun tam listesi"
+   ]
+  }
+ ]
+}

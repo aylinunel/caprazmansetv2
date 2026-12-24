@@ -3,22 +3,22 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "[aa · 07:58] Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti: Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti: Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
-     "kind": "statement"
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberinde kurumlar farklı boyutları öne çıkarıyor: kimi TBMM Başkanlığını, kimi CHP Genel Başkanlığını, kimi bir partiden gelen taziyeyi, kimi kişinin yaşam öyküsünü başlığa taşıyor.",
-   "alternative_explanation": "Kişinin birden çok önemli görevi olduğundan unvan seçimi haber pratiğine göre değişebilir.",
+   "mechanism": "Başlıklar Çetin'i parti lideri ya da Meclis başkanı kimliğiyle anıyor; Takvim tepkiyi ekliyor.",
+   "alternative_explanation": "Unvan seçimi ve tepki eklenmesi, aynı ölüm haberine dair ayrıntı farkı olabilir.",
    "missing_context": [
-    "Kurumların unvan seçimindeki yerleşik kuralları bilinmiyor."
+    "Ölüm haberlerinde unvan seçiminin olağan biçimi"
    ]
   },
   {

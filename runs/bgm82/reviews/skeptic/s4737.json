@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 15:59] Feridun Sinirlioğlu'nun BM Genel Sekreterliği adaylığı! Azerbaycan: Memnuniyete karşılıyoruz",
+     "quote": "Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[evrensel · 10:47] Erdoğan, eski Dışişleri Bakanı Sinirlioğlu'nu BM Genel Sekreterliğine aday gösterdi",
+     "quote": "Türkiye, Feridun Sinirlioğlu'nu BM Genel Sekreterliği için aday gösterdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Feridun Sinirlioğlu'nun BM Genel Sekreterliği adaylığı! Azerbaycan: Memnuniyete karşılıyoruz",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +32,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı adaylık haberinde Star bir dış tepkiyi, Evrensel adaylığı yapan kişiyi öne çıkarıyor.",
-   "alternative_explanation": "Farklı saatlerde yayımlanan haberler olayın farklı gelişmelerini aktarıyor olabilir.",
+   "mechanism": "Başlıklar aynı adaylığı veriyor; özne Erdoğan ya da Türkiye, Azerbaycan tepkisi ayrı bir olgu.",
+   "alternative_explanation": "Özne farkı ayrıntı düzeyinde; Azerbaycan'ın tepkisi sonraki bir gelişme.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Adaylık mektubunu kimin imzaladığı"
    ]
   },
   {

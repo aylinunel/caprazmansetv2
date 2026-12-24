@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 17:11] Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 17:04] Nvidia CEO'su Jensen Huang yeniden göreve getirildi! Hisselerde sert yükseliş",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 17:29] Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık geri dönüşü casusluk skandalıyla, diğerleri hisse yükselişiyle birlikte veriyor.",
+   "alternative_explanation": "Skandal ve hisse bilgisi ana olguya eklenen bağlam olabilir; başlıkların noktası yeniden atama.",
+   "missing_context": [
+    "Eklenen cümlelerin haberin noktasını değiştirip değiştirmediği."
+   ]
+  }
+ ]
+}

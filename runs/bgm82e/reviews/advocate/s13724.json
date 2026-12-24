@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 17:29] Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 17:11] Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 15:07] Nvidia Yönetim Kurulu, soruşturma sürerken Jensen Huang'ı yeniden CEO'luğa getirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı atama bir başlıkta hisselerin yükselişiyle (piyasa kazancı), diğerinde 'Casusluk skandalı' ve süren soruşturmayla veriliyor.",
+   "alternative_explanation": "Hisse hareketi ve skandal aynı haberin farklı bağlamları; editörler okuyucu ilgisine göre seçmiş olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Soruşturmanın durumu"
+   ]
+  }
+ ]
+}

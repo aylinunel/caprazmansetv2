@@ -55,21 +55,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'da 247 kilometrelik akıllı yol projesi: Hangi güzergahları kapsayacak?",
+     "quote": "Ankara'ya 247 kilometrelik akıllı ulaşım koridoru kuruluyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul'dan sonra sıra Ankara'da! 5G destekli akıllı ulaşım koridoru geliyor",
+     "quote": "Uraloğlu, Ankara'da 247 kilometrelik AUS koridoru çalışmalarının sürdüğünü söyledi",
      "kind": "behavioral"
     }
    ],
@@ -79,25 +74,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı açıklamada ahaber güzergahı, akşam otonom sürüşü, haber7 İstanbul'dan sonraki sırayı öne çıkarıyor.",
-   "alternative_explanation": "Bunlar aynı açıklamanın farklı ayrıntılarıdır; karşıt boyutlar değil, okur ilgisine yönelik başlık seçimleri olabilir.",
-   "missing_context": [
-    "Açıklamada hangi unsurların ön planda olduğu"
-   ]
+   "mechanism": "Başlıklar aynı projeyi aynı boyutla veriyor; bir kısmı bakana atfediyor.",
+   "alternative_explanation": "Bakan açıklamasının atıfla ya da doğrudan aktarılması.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

@@ -94,21 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
+     "quote": "[diken · 22:49] Cafer Mahiroğlu soruşturması: Beş kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cafer Mahiroğlu soruşturmasında 5 tutuklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
+     "quote": "[takvim · 23:51] Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -118,25 +113,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamalar Yeni Şafak'ta eski belediye yöneticisi, Takvim'de rüşvet tutarları, Sözcü'de yalnızca sayı üzerinden öne çıkarılıyor. Kart, aynı olguyu aktaran kurumların başlıklarda o olgunun farklı boyutlarını öne çıkarmasını arıyor; karşılaştırma başlıklar arasında yapılıyor.",
-   "alternative_explanation": "Başlık farkları farklı yayın saatlerinde elde bulunan bilgiden, ajans metninin farklı paragraflarının seçilmesinden ya da olayın farklı aşamalarının haberleştirilmesinden kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı tutuklamaları veriyor; iddia içeriği ve tutuklananların kimliği ek ayrıntı; tutuklama talebi başlıkları önceki aşama.",
+   "alternative_explanation": "Savcılık dosyasından ayrıntı eklenmesi; başlığın konusu yine tutuklama.",
    "missing_context": [
-    "Her kurumun haberinin tam metni",
-    "Başlıkların yayımlandığı andaki mevcut bilgi"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

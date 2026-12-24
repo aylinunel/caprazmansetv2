@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Çorum'da 5,5 büyüklüğünde deprem",
+     "quote": "[aa · 03:05] Çorum'da 5,5 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
+     "quote": "[ensonhaber · 15:04] Çorum'da 5.5 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 15:06] Çorum'da deprem: Ankara'da da hissedildi",
      "kind": "behavioral"
     }
    ],
@@ -22,20 +27,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı depremi bir kurum yalnızca büyüklükle, başka bir kurum hissedilen alan ve eğitime ara verilmesiyle başlıklandırıyor.",
-   "alternative_explanation": "Başlık uzunluğu ve güncelleme zamanı farkı ek ayrıntıları açıklayabilir.",
+   "mechanism": "Çorum depremi başlıklarının noktası deprem; hissedilen iller gibi farklar ek ayrıntı. Hatay ve Bulgaristan depremleri ayrı olaylar.",
+   "alternative_explanation": "Ek ayrıntılar bilgi düzeyindeki farklardır.",
    "missing_context": []
   },
   {

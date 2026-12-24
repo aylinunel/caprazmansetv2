@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan'dan COP31'de yoğun diplomasi trafiği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Şimşek'ten COP31'de diplomasi trafiği",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Erdoğan başlıkları aynı noktayı veriyor; bakanlara ait başlıklar farklı olgular.",
+   "alternative_explanation": "Zirve boyunca farklı kişilerin görüşmeleri ayrı haberler olarak verilmiş.",
+   "missing_context": []
+  }
+ ]
+}

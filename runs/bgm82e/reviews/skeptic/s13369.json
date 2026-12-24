@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MSB: Şırnak'ta silah kazasında yaralanan Astsubay şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MSB duyurdu: Şırnak'ta silah kazası sonucu yaralanan asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şırnak'tan acı haber! Astsubay Yalın Gergün şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı ölümü aynı noktadan veriyor; farklar isim verilmesi ve kelime seçiminde (\"şehit oldu\"/\"hayatını kaybetti\").",
+   "alternative_explanation": "Kelime seçimi ve isim ayrıntısı ayrı bir boyut değil.",
+   "missing_context": [
+    "Kazanın koşulları"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin hayatını kaybetti: Lice'den Meclis Başkanlığına uzanan bir siyasi yaşam",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski CHP Genel Başkanı Hikmet Çetin yaşamını yitirdi: AK Parti'den başsağlığı mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski TBMM Başkanı Hikmet Çetin hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar Çetin'i parti lideri ya da Meclis başkanı kimliğiyle anıyor; Takvim tepkiyi ekliyor.",
+   "alternative_explanation": "Unvan seçimi ve tepki eklenmesi, aynı ölüm haberine dair ayrıntı farkı olabilir.",
+   "missing_context": [
+    "Ölüm haberlerinde unvan seçiminin olağan biçimi"
+   ]
+  }
+ ]
+}

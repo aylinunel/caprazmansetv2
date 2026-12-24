@@ -20,7 +20,7 @@ Read these first; they replace re-discovery:
 ## Layout
 `scraper/` collector (every 6 h → `backfill-data` branch) · `pipeline/` analysis (`python -m capraz_pipeline`) ·
 `biasguard/` AI review · `shared/analysis/rules.cjs` scorer · `site/` page sources (`site.assemble()` builds one
-`index.html`; `site/vendor/` is the source of the vendored libraries) · `validation/` feedback, gates, labs
+`index.html` and splits the data into stages, ADR 0005; `site/vendor/` is the source of the vendored libraries) · `validation/` feedback, gates, labs
 (`mesa_bias_expanded/` is a vendored lab: excluded from ruff, checksummed) · `public/` frozen 8.2 build: never edit by hand.
 
 ## Checks (all must pass before a PR)
@@ -35,6 +35,7 @@ ruff check --no-cache . && actionlint
 # page: assemble into a scratch dir, then
 node site/tests/lint-page.cjs <dir> && node site/tests/smoke.cjs <dir> <outDir>   # smoke ≈ 6 min
 ```
+To see whether a change moved a number: `node site/tests/parity.cjs <oldSite> <newSite> [route ...]`.
 Some smoke branches run only for explicit routes (`#/yontem?s=kavramlar`, `#/olaylar?t=liste&f=konu`).
 
 ## Rules that are easy to miss

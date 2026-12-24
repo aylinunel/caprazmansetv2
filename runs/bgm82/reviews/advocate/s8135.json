@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[hurriyet · 17:04] Mısır'da yolcu treni raydan çıktı: Onlarca kişi yaralandı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[haber7 · 18:42] Mısır'da tren kazası: 7 ölü 112 yaralı",
@@ -17,7 +12,17 @@
     },
     {
      "source": "text",
-     "quote": "[ahaber · 10:02] Mısır'da tren faciası! Yolcu treni başka bir trene arkadan çarptı: 7 ölü, 112 yaralı",
+     "quote": "[trthaber · 20:42] Mısır'da tren kazası: 7 ölü, 112 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 17:46] Mısır'da tren kazası: 4 ölü, 88 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 18:28] Mısır'da tren kazası: 7 kişi öldü, 112 kişi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +32,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı kazayı veren başlıklardan biri raydan çıkmayı ve yaralıları, biri sayısal bilançoyu, biri çarpışmanın biçimini öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde eldeki bilgiyi yansıtıyor olabilir.",
-   "missing_context": [
-    "Mısır makamlarının açıklamalarının zaman çizelgesi"
-   ]
+   "mechanism": "Başlıklar aynı kazayı veriyor; ölü ve yaralı sayısı farkları farklı anlara ait bilgilerden kaynaklanıyor.",
+   "alternative_explanation": "Farklar kazanın gelişen bilançosunu yansıtıyor; ana nokta her başlıkta kaza.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

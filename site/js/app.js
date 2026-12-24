@@ -12,17 +12,18 @@ var pct = function (n, d) { return d ? Math.round(100 * n / d) : 0; };
 
 /* ---------------------------------------------------------------- index */
 var SRC = {}; D.S.forEach(function (s) { SRC[s.s] = s; });
-var ART = {}; D.A.forEach(function (a) { ART[a.i] = a; });
-window.CM_ART = ART;  /* loader.js cmUrls fills a.u through this map */
+/*@@STAGE@@*/
+window.CM_ART = ART;
 var BIA = {}; D.B.forEach(function (b) { BIA[b.k] = b; });
 var FRM = {}; D.F.forEach(function (f) { FRM[f.k] = f; });
 var REG = D.R.map(function (r) { return { s: r[0], n: r[1], u: r[2], v: r[3], lab: r[4] }; });
 
-var POL = D.A.filter(function (a) { return a.p; });
-/* Political headlines grouped by outlet once: per-outlet filters over 139k headlines inside
-   per-outlet loops were the slowest part of Bulgular. */
-var POLBY = {}; POL.forEach(function (a) { (POLBY[a.s] = POLBY[a.s] || []).push(a); });
-function polOf(s) { return POLBY[s] || []; }
+/* Political headlines grouped by outlet once: per-outlet filters inside per-outlet loops were the slowest part of Bulgular. */
+var POLBY = null;
+function polOf(s) {
+  if (!POLBY) { POLBY = {}; D.A.forEach(function (a) { if (a.p) (POLBY[a.s] = POLBY[a.s] || []).push(a); }); }
+  return POLBY[s] || [];
+}
 var DAYS = Object.keys(D.meta.perDay).sort();
 var WIN = (function () {
   var M = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
@@ -31,13 +32,20 @@ var WIN = (function () {
   return { range: f(a) + " – " + f(b) + " " + b.slice(0, 4), days: DAYS.length, half: Math.ceil(DAYS.length / 2),
     stored: st ? " (" + f(a) + " – " + f(st) + " verisi)" : "" };
 })();
-var STAT = {};
-D.A.forEach(function (a) {
-  var s = STAT[a.s] || (STAT[a.s] = { n: 0, pol: 0, sum: 0, days: {} }), d = a.d.slice(0, 10);
-  s.n++; s.days[d] = (s.days[d] || 0) + 1;
-  if (a.p) { s.pol++; s.sum += a.v; }
+/* Per outlet: headlines (all, per day) and its political headlines' load (sum, mean, standard deviation, how many at 25 or more). */
+var STAT = wholeTotal("STAT", function () {
+  var o = {};
+  D.A.forEach(function (a) {
+    var s = o[a.s] || (o[a.s] = { n: 0, pol: 0, sum: 0, hot: 0, days: {} }), d = a.d.slice(0, 10);
+    s.n++; s.days[d] = (s.days[d] || 0) + 1;
+    if (a.p) { s.pol++; s.sum += a.v; if (a.v >= 25) s.hot++; }
+  });
+  Object.keys(o).forEach(function (k) {
+    var s = o[k], m = s.pol ? s.sum / s.pol : 0; s.mean = s.pol ? m : null;
+    s.sd = Math.sqrt(polOf(k).reduce(function (t, a) { return t + (a.v - m) * (a.v - m); }, 0) / Math.max(1, s.pol - 1));
+  });
+  return o;
 });
-Object.keys(STAT).forEach(function (k) { var s = STAT[k]; s.mean = s.pol ? s.sum / s.pol : null; });
 var LIVE = Object.keys(STAT).sort();
 
 /* BANDS, bandOf and the headline rules: shared/analysis/rules.cjs, inlined here at build time
@@ -329,8 +337,19 @@ var ADMIN = { p: "/yonetim", label: "Yönetim", fn: pgAdmin, tabs: [
 function secFor(path) {
   if (path === ADMIN.p) return ADMIN;
   if (DETAIL[path]) path = DETAIL[path].of;
-  return SECTIONS.filter(function (s) { return s.p === path; })[0] || SECTIONS[0];
+  return SECTIONS.filter(function (s) { return s.p === path; })[0] || null;
 }
+/* An address with no page, or a story link whose id is not in the data: a normal page that says so, with no nav item lit. */
+function missingSec(title, text, links) {
+  return { p: null, label: title, fn: function () {
+    return '<div class="wrap page"><div class="phead"><h1>' + title + '</h1><p class="lede">' + text + "</p></div>" +
+      '<form role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false">' +
+      '<input type="search" name="q" class="xsearch" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
+      '<p style="margin-top:16px">' + links.map(function (l) { return '<a class="chip" href="' + l[0] + '">' + l[1] + "</a>"; }).join(" ") + "</p></div>";
+  } };
+}
+var NO_PAGE = missingSec("Sayfa bulunamadı", "Bu adreste bir sayfa yok.", [["#/", "Ana sayfaya dön"]]);
+var NO_STORY = missingSec("Haber bulunamadı", "Bu bağlantıdaki haber sitedeki veride yok.", [["#/ara", "Haber ara"], ["#/", "Ana sayfaya dön"]]);
 function go(h) { location.hash = h; }
 
 
@@ -662,20 +681,25 @@ function renderEvents() {
 function kuMean() {
   /* Mean load with its 95 % interval: a mean bar hid how sure each number is (small outlets swing). */
   var rows = LIVE.filter(function (k) { return STAT[k].pol >= 20; }).map(function (k) {
-    var xs = polOf(k).map(function (a) { return a.v; }), n = xs.length || STAT[k].pol, m = STAT[k].mean || 0;
-    var sd = Math.sqrt(xs.reduce(function (t, v) { return t + (v - m) * (v - m); }, 0) / Math.max(1, xs.length - 1)), se = xs.length > 1 ? 1.96 * sd / Math.sqrt(xs.length) : 0;
+    var n = STAT[k].pol, m = STAT[k].mean || 0, se = n > 1 ? 1.96 * STAT[k].sd / Math.sqrt(n) : 0;
     return { k: k, n: n, label: srcName(k), sw: lean(SRC[k] ? SRC[k].lean : null), go: "#/kurum?s=" + k, val: dec(m, 1),
       pts: [{ v: m, lo: Math.max(0, m - se), hi: m + se, c: lean(SRC[k] ? SRC[k].lean : null), big: true }],
       tip: "<span class='k'>" + esc(srcName(k)) + "</span>Ortalama " + dec(m, 1) + " · %95 aralık " + dec(Math.max(0, m - se), 1) + "–" + dec(m + se, 1) + "<br>" + orN(n) + " siyasi haber<br>Tıklayın: kurum sayfası" };
   }).sort(function (x, y) { return y.pts[0].v - x.pts[0].v; });
-  var all = 0, n = 0; D.A.forEach(function (a) { if (a.p) { all += a.v; n++; } });
+  var all = 0, n = 0; LIVE.forEach(function (k) { all += STAT[k].sum; n += STAT[k].pol; });
   return { rows: rows, all: all / (n || 1) };
+}
+function keyCounts() {
+  return wholeTotal("keys", function () {
+    var kk = {}, kb = { left: {}, mid: {}, right: {} }, nb = { left: 0, mid: 0, right: 0 };
+    D.A.forEach(function (x) { var b = bloc(x.s); if (x.p && nb[b] != null) nb[b]++;
+      x.k.forEach(function (k) { kk[k] = (kk[k] || 0) + 1; if (x.p && kb[b]) kb[b][k] = (kb[b][k] || 0) + 1; }); });
+    return { kk: kk, kb: kb, nb: nb };
+  });
 }
 function kuKeys() {
   /* Each framing structure by bloc: rate per 100 political headlines, so the larger bloc does not win by volume. */
-  var kk = {}, kb = { left: {}, mid: {}, right: {} }, nb = { left: 0, mid: 0, right: 0 };
-  D.A.forEach(function (x) { var b = bloc(x.s); if (x.p && nb[b] != null) nb[b]++;
-    x.k.forEach(function (k) { kk[k] = (kk[k] || 0) + 1; if (x.p && kb[b]) kb[b][k] = (kb[b][k] || 0) + 1; }); });
+  var C = keyCounts(), kk = C.kk, kb = C.kb, nb = C.nb;
   var bks = ["left", "mid", "right"].filter(function (b) { return nb[b]; }), rate = function (b, k) { return 100 * (kb[b][k] || 0) / nb[b]; };
   var rows = Object.keys(kk).sort(function (x, y) { return kk[y] - kk[x]; }).map(function (k) {
     return { k: k, n: kk[k], label: BIA[k] ? BIA[k].en : k, sub: BIA[k] ? BIA[k].tr : "", span: "pts", val: orN(kk[k]),
@@ -825,12 +849,12 @@ function pgSources(q) {
       '<p class="lede">Reuters Institute Digital News Report anket verisi. İki ayrı sayı ' +
       "var ve karıştırılmamaları önemli.</p>";
     h += '<div class="grid g2">' +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Kullananlar arasında güven</h3>' +
+      '<div class="card"><h3>Kullananlar arasında güven</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Bir kurumu <b>takip edenlerin</b> ona verdiği güven puanı (0–10). Neredeyse her " +
       "kurumda yüksektir — insanlar güvenmedikleri yayını zaten okumaz. Bu yüzden tek " +
       "başına kalite göstergesi değildir.</p></div>" +
-      '<div class="card"><h3 style="font-size:var(--fs-l)">Genel güven ile farkı</h3>' +
+      '<div class="card"><h3>Genel güven ile farkı</h3>' +
       '<p style="margin-top:7px;font-size:var(--fs-m);color:var(--ink2);line-height:1.6">' +
       "Aynı kuruma <b>herkesin</b> verdiği puanla arasındaki fark. Fark büyüdükçe kurum " +
       "kutuplaştırıcıdır: kendi okuru güvenir, dışarısı güvenmez. Kutuplaşmayı gösteren " +
@@ -970,7 +994,7 @@ function pgAdminV1(q) {
     h += '<div class="grid g3">' + kpi(D.FD.length, "kayıtlı akış") +
       kpi(D.FD.filter(function (f) { return f.ok && f.w > 0; }).length, "canlı akış") +
       kpi(stale.length, "terk edilmiş") + kpi(bad.length, "yanıt vermeyen") +
-      kpi(D.E.length, "aday küme") + kpi(m.clustersRejected || 0, "elenen küme") +
+      kpi(D.nE, "aday küme") + kpi(m.clustersRejected || 0, "elenen küme") +
       kpi(m.articles.toLocaleString("tr"), "haber derlemesi") +
       kpi(Object.keys(qLoad()).length, "incelenmiş kayıt") + "</div>";
     h += '<section class="sec"><h2>Bu dönem ne değişti</h2>' +
@@ -978,7 +1002,7 @@ function pgAdminV1(q) {
       " kayıt toplandı, " + m.duplicates + " yinelenen ve " + m.outOfWindow.toLocaleString("tr") +
       " pencere dışı kayıt elendi, " + m.articles.toLocaleString("tr") + " haber kaldı. " +
       "Tarihsiz kayıt yok: tarih taşımayan kayıt tahmin edilmez, düşürülür.</div>" +
-      '<div class="note" style="margin-top:10px"><b>Kümeleme.</b> ' + D.E.length +
+      '<div class="note" style="margin-top:10px"><b>Kümeleme.</b> ' + D.nE +
       " aday küme kuruldu, " + (m.clustersRejected || 0) + " aday sıkılık testinde elendi. " +
       "Test, kümedeki başlıkların başlıkların birbiriyle ne kadar kelime paylaştığına bakar: yalnızca kalıp " +
       "bir deyimi paylaşan başlıklar ayıklanır.</div>";
@@ -1667,31 +1691,15 @@ function narrBox(key) {
    with the triggering words marked. The 127-concept library is still there,
    but as a reference behind the working view rather than as the front door. */
 
+/* {structure: {n: headlines, by: {outlet: headlines}}} */
 function deviceStats() {
-  var pol = D.A.filter(function (a) { return a.p; });
-  var out = {};
-  D.A.forEach(function (a) {
-    a.k.forEach(function (k) {
-      var r = (out[k] = out[k] || { k: k, n: 0, arts: [], byOutlet: {}, byBloc: { left: 0, mid: 0, right: 0 } });
-      r.n++; r.arts.push(a);
-      r.byOutlet[a.s] = (r.byOutlet[a.s] || 0) + 1;
-      r.byBloc[bloc(a.s)]++;
+  return wholeTotal("devices", function () {
+    var out = {};
+    D.A.forEach(function (a) {
+      a.k.forEach(function (k) { var r = out[k] = out[k] || { n: 0, by: {} }; r.n++; r.by[a.s] = (r.by[a.s] || 0) + 1; });
     });
+    return out;
   });
-  /* Rate per outlet against the corpus rate, so a big publisher does not top
-     every list simply by publishing more. */
-  var corpusPol = pol.length;
-  Object.keys(out).forEach(function (k) {
-    var r = out[k];
-    r.rate = r.n / D.A.length;
-    r.top = Object.keys(r.byOutlet).map(function (sl) {
-      var mine = STAT[sl] ? STAT[sl].n : 0;
-      return { s: sl, n: r.byOutlet[sl], rate: r.byOutlet[sl] / Math.max(1, mine),
-        ratio: (r.byOutlet[sl] / Math.max(1, mine)) / Math.max(1e-9, r.rate) };
-    }).filter(function (x) { return x.n >= 2; })
-      .sort(function (a, b) { return b.ratio - a.ratio; });
-  });
-  return out;
 }
 
 
@@ -1900,18 +1908,25 @@ function blameChart() {
 /* ================================================ topic x outlet heatmap ==
    Where each outlet gets loud. An outlet can be sober on the economy and
    inflammatory on foreign news; a single average hides that completely. */
+var HEATSEC = ["gundem", "dunya", "ekonomi", "siyaset", "yorum", "egitim", "teknoloji"];
+function topicCells() {
+  return wholeTotal("cells", function () {
+    var cell = {};
+    D.A.forEach(function (a) {
+      if (!a.p || HEATSEC.indexOf(a.c) < 0) return;
+      var k = a.s + "|" + a.c;
+      (cell[k] = cell[k] || { n: 0, sum: 0 }).n++; cell[k].sum += a.v;
+    });
+    return cell;
+  });
+}
 function topicHeat() {
-  var SEC = ["gundem", "dunya", "ekonomi", "siyaset", "yorum", "egitim", "teknoloji"];
+  var SEC = HEATSEC;
   var live = LIVE.slice().sort(function (a, b) { return (STAT[b].mean || 0) - (STAT[a].mean || 0); });
   var cw = 78, ch = 21, padL = 128, padT = 40;
   var w = padL + SEC.length * cw + 16, h = padT + live.length * ch + 16;
   var s = svg(w, h);
-  var cell = {};
-  D.A.forEach(function (a) {
-    if (!a.p || SEC.indexOf(a.c) < 0) return;
-    var k = a.s + "|" + a.c;
-    (cell[k] = cell[k] || { n: 0, sum: 0 }).n++; cell[k].sum += a.v;
-  });
+  var cell = topicCells();
   SEC.forEach(function (sec, j) {
     var t = mk("text", { x: padL + j * cw + cw / 2, y: padT - 12, "text-anchor": "middle",
       fill: "var(--muted)", "font-size": 13, "font-family": "var(--ff-m)",
@@ -2310,17 +2325,21 @@ function strengthBlock(level, why) {
       .join(" · ") + "</span></div>";
 }
 
-function corpusExample(key) {
-  var best = null;
-  for (var i = 0; i < D.A.length; i++) {
-    var a = D.A[i];
-    if (a.k.indexOf(key) < 0) continue;
-    var lvl = (a.e.filter(function (x) { return x[0] === key; })[0] || [])[2];
-    var rank = (lvl === "güçlü" ? 200 : lvl === "orta" ? 100 : 0) + a.v;
-    if (!best || rank > best.rank) best = { a: a, rank: rank, lvl: lvl };
-  }
-  return best;
+/* The strongest headline for each structure: {key: {i, lvl}} */
+function corpusExamples() {
+  return wholeTotal("examples", function () {
+    var best = {}, top = {};
+    D.A.forEach(function (a) {
+      a.k.forEach(function (key) {
+        var lvl = (a.e.filter(function (x) { return x[0] === key; })[0] || [])[2];
+        var rank = (lvl === "güçlü" ? 200 : lvl === "orta" ? 100 : 0) + a.v;
+        if (!best[key] || rank > top[key]) { best[key] = { i: a.i, lvl: lvl }; top[key] = rank; }
+      });
+    });
+    return best;
+  });
 }
+function corpusExample(key) { var x = corpusExamples()[key]; return x ? { a: ART[x.i], lvl: x.lvl } : null; }
 
 var MODAL = null;
 function ensureModal() {
@@ -2479,7 +2498,6 @@ function manifestation(key, terms) {
    this browser's localStorage, by design.
    ===================================================================== */
 
-var EV = {}; D.E.forEach(function (e) { EV[e.i] = e; });
 var TPX = {}; (D.TP || []).forEach(function (t) { TPX[t.k] = t; });
 var V2 = D.meta.v2 || {};
 
@@ -2498,30 +2516,26 @@ function logStory(id) {
   var r = readLog(); if (r.st.indexOf(id) < 0) { r.st.push(id); lsSet("cm2-read", r); }
 }
 function logArticle(id) {
-  var r = readLog(); if (r.a.indexOf(id) < 0) { r.a.push(id); lsSet("cm2-read", r); }
+  var r = readLog(), a = ART[id];
+  if (r.a.indexOf(id) >= 0) return;
+  r.a.push(id); if (a) (r.m = r.m || {})[id] = [a.s, a.v]; /* what "Haber dengem" counts, so it needs no headline file */
+  lsSet("cm2-read", r);
 }
 
 /* ---------- shared bits ---------- */
 var SIDE = { left: "Sol", mid: "Merkez", right: "Sağ", none: "Yerleşimsiz" };
 function sideOf(slug) { return bloc(slug); }
-/* An article's link. URLs load after the first screen (loader.js window.cmUrls); until then the link is a
-   placeholder that the click handler below resolves, so an early click still opens the original story. */
-function artUrl(a) { return a.u != null ? a.u : "#/git?a=" + encodeURIComponent(a.i); }
-function artUrlId(href) { return new URLSearchParams(String(href).split("?")[1] || "").get("a"); }
-/* once the URLs arrive, links already on the page become real links (hover, copy link, middle-click) */
-window.CM_URLS_READY = function () {
-  [].forEach.call(document.querySelectorAll('a[href^="#/git?a="]'), function (l) {
-    var a = ART[artUrlId(l.getAttribute("href"))]; if (a && a.u) l.setAttribute("href", a.u);
-  });
-};
+/* An article's link. URLs load after the page is drawn (stagePrefetch); until then the link is a placeholder that the
+   click handler below resolves, so an early click still opens the original story. b: the file that holds its URL. */
+function artUrl(a) { return a.u != null ? a.u : "#/git?a=" + encodeURIComponent(a.i) + (a.q ? "&b=" + a.q : ""); }
+function artUrlId(href, k) { return new URLSearchParams(String(href).split("?")[1] || "").get(k || "a"); }
 document.addEventListener("click", function (ev) {
   var l = ev.target.closest && ev.target.closest('a[href^="#/git?a="]'); if (!l) return;
   ev.preventDefault(); ev.stopPropagation();
   var id = artUrlId(l.getAttribute("href")), w = window.open("", "_blank");
   if (l.hasAttribute("data-a")) logArticle(l.getAttribute("data-a"));  /* stopPropagation above skips the per-link reading log */
-  window.cmUrls().then(function () {
-    var a = ART[id];
-    if (a && a.u) { if (w) { w.opener = null; w.location = a.u; } else location.href = a.u; } else if (w) w.close();
+  stageUrlOf(id, artUrlId(l.getAttribute("href"), "b")).then(function (u) {
+    if (u) { if (w) { w.opener = null; w.location = u; } else location.href = u; } else if (w) w.close();
   }, function (err) {  /* the URL packs did not load: close the empty tab and say so, never leave it blank */
     if (w) w.close();
     console.error("Çapraz Manşet: haber bağlantıları yüklenemedi", err);
@@ -2563,6 +2577,7 @@ function tpChips(e, n) {
   }).join("");
 }
 function storyDay(e) {
+  if (e.x) return e.x.sd;
   var c = {}; e.a.forEach(function (i) { var d = ART[i].d.slice(0, 10); c[d] = (c[d] || 0) + 1; });
   return Object.keys(c).sort(function (x, y) { return c[y] - c[x] || y.localeCompare(x); })[0];
 }
@@ -2595,7 +2610,7 @@ function pgEvents(q) {
   if (tab === "liste") {
     FEEDF = feedFrom(q); FEEDVIEW = FEEDF.view; if (!bg7()) FEEDF.bg = "";
     h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
-      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.E.length.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
+      '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.nE.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
       '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
         .map(function (t) { return [t.k, t.n + " (" + t.e.length + ")"]; }), "Konu") +
@@ -2652,12 +2667,14 @@ function renderFeed() {
       '</b>.</p><button type="button" class="chip" data-fx>Süzgeçleri temizle</button>' : '<p class="xempty">Gösterilecek olay yok.</p>';
     return;
   }
-  box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
-    '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
-    list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
-  box.innerHTML += moreBtn("fmore", list.length, FEEDN, "olay");
-  var fm = $("#fmore"); if (fm) fm.onclick = function () { FEEDN += 60; renderFeed(); };
-  wireGo(box);
+  stageDo(box, function () { /* the table and the strips read headlines, the cards do not */
+    box.innerHTML = FEEDVIEW === "table" ? evTable(list.slice(0, FEEDN)) : FEEDVIEW === "spectrum" ?
+      '<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px">' +
+      list.slice(0, FEEDN).map(spectrumCard).join("") + "</div>" : '<div class="xcards">' + cards(list.slice(0, FEEDN)) + "</div>";
+    box.innerHTML += moreBtn("fmore", list.length, FEEDN, "olay");
+    var fm = $("#fmore"); if (fm) fm.onclick = function () { FEEDN += 60; renderFeed(); };
+    wireGo(box);
+  });
 }
 
 /* ---------- Olaylar süzgeçleri ----------
@@ -2673,7 +2690,8 @@ var EVX = {};
 function evx(e) {
   if (EVX[e.i]) return EVX[e.i];
   var sec = {}, keys = {};
-  e.a.forEach(function (i) { var a = ART[i]; if (!a) return; sec[a.c] = (sec[a.c] || 0) + 1;
+  if (e.x) { sec[e.x.sec] = 1; e.x.keys.forEach(function (k) { keys[k] = 1; }); }
+  else e.a.forEach(function (i) { var a = ART[i]; if (!a) return; sec[a.c] = (sec[a.c] || 0) + 1;
     a.k.forEach(function (k) { keys[k] = (keys[k] || 0) + 1; }); });
   var top = Object.keys(sec).sort(function (x, y) { return sec[y] - sec[x]; })[0] || "";
   var ns = e.ns ? e.ns[0] : null;
@@ -2764,7 +2782,7 @@ function blindspotPage() {
   var all = D.E.filter(function (e) { return e.bs && !v3isIlanEvent(e); });
   return '<div class="phead"><div class="eyebrow">Kör noktalar</div>' +
     "<h1>Yelpazenin bir tarafının az verdiği olaylar</h1>" +
-    '<p class="lede">' + D.E.length + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
+    '<p class="lede">' + D.nE + " olaydan <b>" + all.length + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
     "bir olayın bir tarafta az görünmesi editoryal tercihten, akış eksikliğinden ya da olayın bölgesel olmasından doğabilir. " +
     '<a class="lnk" href="#/yontem?s=olay">Kuralın tamamı →</a></p></div>' + findingBlock(orFindBlind());
 }
@@ -2839,16 +2857,18 @@ function mixBar(counts, colors) {
 var OWNCOL = ["var(--ink2)", "var(--muted)", "var(--line2)", "#9a8f7a", "#7f8fa6", "#b7a99a", "#a3b1a1", "#c9c2d6"];
 
 var ARTSIDE = "all", ARTSORT = "lean";
-/* Ledes are loaded on demand (window.cmLedes, see loader.js) and then shown under each headline. */
-var LEDES5 = null;
-function ledeButton5() {
-  return LEDES5 ? "" : '<button class="chip" type="button" data-ledes5 style="margin:6px 0 10px">Spotları göster</button>';
+/* Ledes load on demand (one week's for an event page, all of them for the search page) and then show under each headline. */
+var LEDES5 = new Map();
+function ledeFiles(week) { return stageNames(week ? new RegExp("^wl-" + week + "$") : /^[wr]l-/); }
+function ledeButton5(week, label) {
+  var left = stageLeft(ledeFiles(week)), size = stageSize(left);
+  return left.length ? '<button class="chip" type="button" data-ledes5="' + (week || "") + '" style="margin:6px 0 10px">' + label + (size && " · " + size) + "</button>" : "";
 }
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-ledes5]");
-  if (!b || !window.cmLedes) return;
+  if (!b) return;
   b.disabled = true; b.textContent = "Spotlar yükleniyor…";
-  window.cmLedes().then(function (m) { LEDES5 = m; route(); },
+  stageLoad(ledeFiles(b.getAttribute("data-ledes5"))).then(function () { if (document.body.contains(b)) route(); },
     function () { b.disabled = false; b.textContent = "Spotlar yüklenemedi, yeniden deneyin"; });
 });
 function artRows(e) {
@@ -2872,7 +2892,7 @@ function artRows(e) {
       '<span class="xsmall">' + esc(o[1]) + "</span>" +
       '<span class="xsmall mono" style="margin-left:auto">' + fmtDT(a.d) + "</span></div>" +
       '<a class="xart-t" href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener" data-a="' + a.i + '">' + esc(a.t) + "</a>" +
-      (LEDES5 && LEDES5.get(a.i) ? '<p class="xsmall" style="margin:4px 0 0">' + esc(LEDES5.get(a.i)) + "</p>" : "") +
+      (LEDES5.get(a.i) ? '<p class="xsmall" style="margin:4px 0 0">' + esc(LEDES5.get(a.i)) + "</p>" : "") +
       '<div class="xart-f"><span class="tag' + (a.v >= 45 ? " b" : "") + '">' + esc(bandOf(a.v).tr) + " · " + a.v + "</span>" +
       (a.lv != null ? '<span class="tag" title="Aynı kurallarla spotun puanı">spot · ' + a.lv + "</span>" : "") +
       (rep ? '<span class="tag">' + esc(srcName(ART[rep].s)) + " başlığının neredeyse aynısı</span>" : "") + v3noticeTag(a) +
@@ -2899,7 +2919,12 @@ function forYou() {
 }
 function dietCounts(r) {
   var c = { left: 0, mid: 0, right: 0, none: 0 }, src = {}, own = {}, bs = 0, load = [];
-  var arts = r.a.map(function (i) { return ART[i]; }).filter(Boolean);
+  /* outlet and score of each clicked headline: from the log; older logs hold ids only, so those are looked up once and saved */
+  var m = r.m = r.m || {}, old = r.a.filter(function (i) { return !(i in m); });
+  if (old.some(function (i) { return !ART[i]; })) [/^w-/, /^r-/].forEach(function (re) { var left = stageLeft(stageNames(re)); if (left.length) throw new StageMiss(left); });
+  old.forEach(function (i) { m[i] = ART[i] ? [ART[i].s, ART[i].v] : 0; });
+  if (old.length) lsSet("cm2-read", r);
+  var arts = r.a.filter(function (i) { return m[i]; }).map(function (i) { return { s: m[i][0], v: m[i][1] }; });
   arts.forEach(function (a) {
     var sd = sideOf(a.s); c[sd]++; src[a.s] = (src[a.s] || 0) + 1;
     var o = ownOf(a.s)[0]; own[o] = (own[o] || 0) + 1; load.push(a.v);
@@ -2984,27 +3009,41 @@ document.addEventListener("click", function (ev) {
 function pgSearch(q) {
   return '<div class="wrap page"><div class="phead"><div class="eyebrow">Arama</div><h1>Olay, kurum, konu, başlık</h1></div>' +
     '<input type="search" id="sq" class="xsearch" placeholder="Örn. Girne, Sözcü, enflasyon…" value="' + esc(q.q || "") + '" autofocus>' +
-    '<p class="xsmall" style="margin-top:8px">' + (LEDES5 ? "Başlıklarda ve spotlarda aranıyor." : "Yalnızca başlıklarda aranıyor. " + ledeButton5().replace("Spotları göster", "Spotlarda da ara")) +
+    '<p class="xsmall" style="margin-top:8px">' + (ledeButton5("", "Spotlarda da ara") || "Başlıklarda ve spotlarda aranıyor.").replace(/^<button/, "Yalnızca başlıklarda aranıyor. $&") +
     '</p><div id="sres"></div></div>';
 }
 /* Folded headlines, kept between keystrokes. Filled only as far as the newest-first scan reaches, so a common word stays
    fast; a rare word folds all 744k once. */
-var FOLD5 = [], SQ = "", SEN = 60, SAN = 40;
+var FOLD5 = [], SQ = "", SEN = 60, SAN = 40, SALL = 0; /* SALL: the reader asked for the search of all headlines */
 function fold5(j) {
-  if (FOLD5.ledes !== LEDES5) { FOLD5 = []; FOLD5.ledes = LEDES5; } /* spots arrived: fold again with them */
-  return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5 && LEDES5.get(D.A[j].i) || "")));
+  if (FOLD5.ledes !== LEDES5.size) { FOLD5 = []; FOLD5.ledes = LEDES5.size; } /* spots arrived: fold again with them */
+  return FOLD5[j] || (FOLD5[j] = trFold(D.A[j].t + " " + (LEDES5.get(D.A[j].i) || "")));
+}
+/* Events newest first, folded once and kept. searchIndex(n) folds n more (the dialog warms it in small steps); without n, all. */
+var SIDX = null, SIDX_N = 0;
+function searchIndex(n) {
+  if (!SIDX) SIDX = D.E.slice().sort(function (a, b) { return a.l < b.l ? 1 : a.l > b.l ? -1 : 0; }).map(function (e) { return { e: e }; });
+  for (var end = n ? Math.min(SIDX_N + n, SIDX.length) : SIDX.length; SIDX_N < end; SIDX_N++) {
+    var x = SIDX[SIDX_N]; x.t = trFold(x.e.t); x.sum = trFold(x.e.sum);
+  }
+  return SIDX_N < SIDX.length;
+}
+/* Events, topics and outlets for a query: names that start with the words first, and events newest first inside each step.
+   The results page and the quick search both read this, so their order and counts agree. */
+function searchHits(q) {
+  var rank = searchRank(q), named = function (x) { return rank(trFold(x.n)); };
+  searchIndex();
+  return { es: rankBy(SIDX, function (x) { return rank(x.t, x.sum); }).map(function (x) { return x.e; }).filter(function (e) { return !v3isIlanEvent(e); }),
+    ts: rankBy(D.TP || [], named), ss: rankBy(D.S.filter(function (s) { return STAT[s.s]; }), named) };
 }
 function renderSearch() {
   var box = $("#sres"); if (!box) return;
   var q = (($("#sq") || {}).value || "").trim();
   if (q.length < 2) { box.innerHTML = '<p class="xsmall" style="margin-top:14px">En az iki harf yazın.</p>'; return; }
   if (q !== SQ) { SQ = q; SEN = 60; SAN = 40; }
-  var hit = matchWords(q), has = function (s) { return hit(trFold(s)); };
-  var es = D.E.filter(function (e) { return !v3isIlanEvent(e) && has(e.t + " " + e.sum); });
-  var ts = (D.TP || []).filter(function (t) { return has(t.n); });
-  var ss = D.S.filter(function (s) { return has(s.n) && STAT[s.s]; });
-  var as = [];
-  for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
+  var hit = matchWords(q), H = searchHits(q), es = H.es, ts = H.ts, ss = H.ss;
+  var as = [], rest = stageLeft(stageAll());
+  if (!rest.length) for (var j = D.A.length - 1; j >= 0 && as.length <= SAN; j--) /* packs are in date order: newest first */
     if (hit(fold5(j))) as.push(D.A[j]);
   var more = as.length > SAN; if (more) as.pop();
   var h = "";
@@ -3014,7 +3053,9 @@ function renderSearch() {
   var tip = /\s/.test(q) ? " Daha az sözcükle deneyin." : "";
   h += '<section class="sec"><h2>Olaylar <span class="num xsmall">' + es.length + "</span></h2>" +
     (es.length ? '<div class="xcards">' + cards(es.slice(0, SEN)) + "</div>" + moreBtn("semore", es.length, SEN, "olay") : '<p class="xempty">Eşleşen olay yok.' + tip + "</p>") + "</section>";
-  h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
+  if (rest.length) h += '<section class="sec"><h2>Başlıklar</h2><div id="sall"><p class="xsmall">Tek tek haber başlıkları istendiğinde yüklenir.</p><button type="button" class="chip" id="sallb">Tüm başlıklarda ara' +
+    (stageSize(rest) && " (" + stageSize(rest) + ")") + "</button></div></section>";
+  else h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
     (as.length ? as.map(function (a) {
       return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) +
         '</a><span class="xlean ' + sideOf(a.s) + '">' + SIDE[sideOf(a.s)] + '</span><span class="xsmall mono" style="margin-left:auto">' +
@@ -3024,8 +3065,105 @@ function renderSearch() {
   box.innerHTML = h; wireGo(box);
   var em = $("#semore"), am = $("#samore");
   if (em) em.onclick = function () { SEN += 60; renderSearch(); };
+  if (rest.length) { $("#sallb").onclick = function () { SALL = 1; renderSearch(); }; if (SALL) stageDo($("#sall"), function () { if (stageLeft(rest).length) throw new StageMiss(rest); renderSearch(); }); }
   if (am) am.onclick = function () { SAN += 40; renderSearch(); };
 }
+
+/* ---------- quick search (⌘K / Ctrl+K, the header's search controls)
+   Events, outlets and topics while typing; headlines stay on #/ara, which Enter opens when no result is highlighted. */
+var MAC = /Mac|iPhone|iPad/.test(navigator.platform || "");
+function openQuick(opener) {
+  var mm = document.getElementById("mobmenu"); if (mm && mm.classList.contains("open")) $("#burger").click();
+  var d = document.createElement("div"), at = -1;
+  d.id = "qs"; d.className = "xfix qs"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", "Ara");
+  d.innerHTML = '<form class="qs-f" role="search" novalidate><div class="qs-h"><input type="search" name="q" role="combobox" aria-expanded="false" aria-controls="qs-l" ' +
+    'aria-autocomplete="list" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum ya da konu ara" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
+    '<button type="button" class="qs-x" data-x aria-label="Kapat">×</button></div>' +
+    '<div class="qs-b" data-lenis-prevent><p class="qs-n" role="status"></p><div id="qs-l" role="listbox" aria-label="Sonuçlar"></div></div><a class="qs-all" hidden></a></form>';
+  var f = d.querySelector("form"), box = d.querySelector("#qs-l"), say = d.querySelector(".qs-n"), all = d.querySelector(".qs-all");
+  var vv = window.visualViewport, fit = function () { d.style.setProperty("--vvh", vv.height + "px"); d.style.top = vv.offsetTop + "px"; }; /* the part above the on-screen keyboard */
+  var dlg = wireDialog(d, opener, "ara", function () { menuLock(false); if (vv) { vv.removeEventListener("resize", fit); vv.removeEventListener("scroll", fit); } });
+  menuLock(true);
+  if (vv) { fit(); vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+  var opts = function () { return box.querySelectorAll("[role=option]"); };
+  function mark(i) {
+    at = i;
+    [].forEach.call(opts(), function (o, k) { o.setAttribute("aria-selected", k === i); if (k === i) o.scrollIntoView({ block: "nearest" }); });
+    if (i < 0) f.q.removeAttribute("aria-activedescendant"); else f.q.setAttribute("aria-activedescendant", "qs-o" + i);
+  }
+  function leave(href) {
+    dlg.done();
+    if (location.hash === href) DLG_CLOSE(); else location.hash = href;
+  }
+  function draw() {
+    if (stageLeft(["index"]).length) {
+      say.textContent = "Olaylar yükleniyor…"; say.classList.remove("visually-hidden");
+      return stageLoad(["index"]).then(function () { if (d.isConnected) { draw(); warm(); } }, function () { say.textContent = "Olaylar şu anda yüklenemiyor. Yeniden denemek için yazmayı sürdürün."; });
+    }
+    var q = f.q.value.trim(), n = 0, h = "", num = function (x) { return x.toLocaleString("tr"); };
+    var group = function (id, label, list, max, row) {
+      if (!list.length) return;
+      h += '<div role="group" aria-labelledby="qs-' + id + '"><div class="qs-g" id="qs-' + id + '">' + label + ' <span class="num">' +
+        (list.length > max ? num(list.length) + " içinden ilk " + max : list.length) + "</span></div>" + list.slice(0, max).map(function (x) {
+          var r = row(x); return '<a class="qs-o" role="option" aria-selected="false" tabindex="-1" id="qs-o' + n++ + '" href="' + r[0] + '">' + r[1] + "</a>"; }).join("") + "</div>";
+    };
+    var outlet = function (s) { return ["#/kurum?s=" + s.s, esc(srcName(s.s))]; }, topic = function (t) { return ["#/konu?k=" + t.k, esc(t.n)]; };
+    if (q.length < 2) {
+      var F = follows();
+      if (!q) {
+        group("fs", "Takip ettiğiniz kurumlar", D.S.filter(function (s) { return F.s.indexOf(s.s) >= 0; }), 4, outlet);
+        group("ft", "Takip ettiğiniz konular", (D.TP || []).filter(function (t) { return F.t.indexOf(t.k) >= 0; }), 4, topic);
+      }
+      say.textContent = q ? "En az iki harf yazın." : "Bir olay, kurum ya da konu adı yazın.";
+    } else {
+      var H = searchHits(q);
+      group("ss", "Kurumlar", H.ss, 3, outlet);
+      group("ts", "Konular", H.ts, 3, topic);
+      group("es", "Olaylar", H.es, 6, function (e) {
+        return ["#/olay?e=" + e.i, '<span class="qs-t">' + esc(e.t) + '</span> <span class="qs-m">' + fmtD(e.l) + " · " + e.s.length + " kurum</span>"]; });
+      say.textContent = n ? num(H.ss.length) + " kurum, " + num(H.ts.length) + " konu, " + num(H.es.length) + " olay bulundu." : "Bu aramayla eşleşen olay, kurum ya da konu yok.";
+      all.href = "#/ara?q=" + encodeURIComponent(q);
+      all.textContent = n ? "Bütün sonuçlar ve haber başlıkları →" : "Haber başlıklarında ara →";
+    }
+    all.hidden = q.length < 2;
+    say.classList.toggle("visually-hidden", n > 0); /* the group labels already show the counts */
+    box.innerHTML = h; box.parentNode.scrollTop = 0; mark(-1);
+    f.q.setAttribute("aria-expanded", n > 0);
+  }
+  f.q.oninput = draw; /* also while a word is being composed: Android keyboards compose every word */
+  f.q.onkeydown = function (ev) {
+    var n = opts().length;
+    if (ev.isComposing || !n || ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+    ev.preventDefault(); /* one step past either end is "nothing highlighted" */
+    mark((at + 1 + (ev.key === "ArrowDown" ? 1 : n)) % (n + 1) - 1);
+  };
+  f.onsubmit = function (ev) {
+    ev.preventDefault();
+    if (at >= 0) leave(opts()[at].getAttribute("href")); else if (!all.hidden) leave(all.getAttribute("href"));
+  };
+  d.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[href]"); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault(); leave(a.getAttribute("href"));
+  });
+  var sq = $("#sq"); if (sq) f.q.value = sq.value;
+  f.q.focus(); f.q.select(); draw(); /* focus inside the tap, or phones keep the keyboard closed */
+  function warm() { if (d.isConnected && searchIndex(1000)) setTimeout(warm, 0); }
+  if (STAGE.got.index) warm();
+}
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest && ev.target.closest("a[data-qs]");
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  ev.preventDefault(); openQuick(a);
+});
+document.addEventListener("keydown", function (ev) {
+  /* on a Mac, Ctrl+K inside a field deletes to the end of the line */
+  if (String(ev.key).toLowerCase() !== "k" || !(ev.metaKey || ev.ctrlKey && !MAC) || ev.shiftKey || ev.altKey || ev.isComposing) return;
+  if (document.body.classList.contains("admin") || !document.getElementById("nav")) return;
+  var own = document.querySelector("#qs input");
+  if (own) { ev.preventDefault(); own.focus(); own.select(); return; }
+  if (DLG_CLOSE || MODAL && MODAL.classList.contains("on")) return;
+  ev.preventDefault(); openQuick(document.activeElement);
+});
 
 /* ================================================================ OUTLET */
 
@@ -3332,7 +3470,7 @@ function methodSecs() {
   var h = "";
   h += '<div class="abs"><p><b>Özet.</b> Bu çalışma, ' + WIN.range + ' döneminde ' + D.meta.sources.length + " Türk haber kuruluşunun " +
     "yayımladığı " + fmt(m.articles) + " başlığı inceler. Başlıklar site haritaları üzerinden geriye dönük olarak derlenmiş, sözcük ve karakter " +
-    "n-gram benzerliğine dayalı bir kümeleme ile " + fmt(D.E.length) + " olaya ayrılmış, kural tabanlı bir sözlükçeyle yüklü dil " +
+    "n-gram benzerliğine dayalı bir kümeleme ile " + fmt(D.nE) + " olaya ayrılmış, kural tabanlı bir sözlükçeyle yüklü dil " +
     "yoğunluğu bakımından puanlanmıştır. Kapsama asimetrisi, Ground News kör nokta kuralının taraf büyüklüğüne göre normalleştirilmiş ve " +
     "binom testiyle sınanmış bir uyarlamasıyla ölçülmüş (" + bs.length + " kör nokta); anlatı çerçeveleri dokuz boyutlu bir kodlama şemasıyla " +
     shown + " olayda incelenmiştir. Gözetimsiz yöntemler (hiyerarşik kümeleme, temel bileşenler analizi, Dirichlet çok terimli karışım) " +
@@ -3377,7 +3515,7 @@ function methodSecs() {
     '<div class="eq">sim(a, b) = (v<sub>a</sub> · v<sub>b</sub>) / (‖v<sub>a</sub>‖ ‖v<sub>b</sub>‖),   |t<sub>a</sub> − t<sub>b</sub>| ≤ 48 sa</div>' +
     "<p>Kümeler en güçlü bağlardan başlanarak birleştirilmiş; zincirlenmeyi önlemek için iki küme ancak aralarındaki olası çiftlerin en az " +
     "%40’ı bağlıysa birleştirilmiş ve küme büyüklüğü 120 başlıkla sınırlandırılmıştır. En az beş farklı kurumun yer aldığı " +
-    fmt(D.E.length) + " küme “olay” olarak kabul edilmiştir. En az on kurumun verdiği " + (V2.hand || 0) + " olayın başlığı ve tarafsız " +
+    fmt(D.nE) + " küme “olay” olarak kabul edilmiştir. En az on kurumun verdiği " + (V2.hand || 0) + " olayın başlığı ve tarafsız " +
     "özeti, yalnızca o olaydaki başlıklardan elle yazılmıştır. Kümeleme denetimsizdir; aynı olayın parçalara bölünmesi ya da iki olayın " +
     "birleşmesi mümkündür ve kümeler editoryal olarak doğrulanmamıştır.</p>";
 
@@ -3564,7 +3702,7 @@ function diaPipeline() {
   var px = 10 + 3 * (bw + g) + bw / 2;
   s += '<path d="M' + px + " 78 L" + px + " 104 L" + (10 + bw / 2) + " 104 L" + (10 + bw / 2) + ' 176" stroke="var(--ink2)" stroke-width="1.2" fill="none" marker-end="url(#ah)"/>';
   s += dBox(10, 180, bw, bh, "Kümeleme", "TF-IDF · 48 sa") + dArrow(10 + bw + 4, 207, 10 + bw + g - 4, 207) +
-    dBox(10 + bw + g, 180, bw, bh, "Olaylar", f(D.E.length) + " · ≥5 kurum", { hi: 1 });
+    dBox(10 + bw + g, 180, bw, bh, "Olaylar", f(D.nE) + " · ≥5 kurum", { hi: 1 });
   var outs = [["Kör nokta", D.E.filter(function (e) { return e.bs; }).length + " olay", 120],
     ["Anlatı", NW.filter(function (w) { return w.k !== "v1"; }).reduce(function (t, w) { return t + w.keys.length; }, 0) + " olay", 190],
     ["İleri analiz", "kümeleme · PCA · konu", 260]];
@@ -3577,7 +3715,7 @@ function diaPipeline() {
 }
 function diaBlind(raw, fin, finL) {
   var W = 760, s = '<svg class="xdia" viewBox="0 0 ' + W + ' 300" role="img" aria-label="Kör nokta karar akışı">' + DDEFS;
-  s += dBox(10, 20, 190, 54, "Olay", "≥4 kurum · " + D.E.length.toLocaleString("tr"));
+  s += dBox(10, 20, 190, 54, "Olay", "≥4 kurum · " + D.nE.toLocaleString("tr"));
   s += dArrow(204, 47, 246, 47) + dBox(250, 20, 230, 54, "Taraf oranları normalleştir", "p̂ = k / n etkin");
   s += dArrow(484, 47, 526, 47) + dBox(530, 20, 220, 54, "GN koşulları 1–3", "az kaynak · pay eşiği");
   s += dArrow(640, 78, 640, 124) + dBox(530, 128, 220, 54, "Binom testi", "P(X ≤ k) < 0,10");
@@ -3641,9 +3779,9 @@ function navHTML(path, over, tab) {
     '<img class="xlogo xlogo-d" src="' + (LOGO.hd || "") + '" alt="" aria-hidden="true"></a>' +
     '<nav class="pill-nav" aria-label="Ana gezinme"><ul class="xnav-l">' + items + "</ul></nav>" +
     '<div class="navtools">' +
-      '<form class="xsearch navq" role="search" onsubmit="location.hash=\'#/ara?q=\'+encodeURIComponent(this.q.value);return false"><input type="search" name="q" id="navq" placeholder="Olay ya da kurum ara" aria-label="Olay ya da kurum ara" autocomplete="off"></form>' +
+      '<a class="navq" href="#/ara" data-qs aria-haspopup="dialog" aria-keyshortcuts="' + (MAC ? "Meta" : "Control") + '+K">Olay, kurum, konu ara<kbd aria-hidden="true">' + (MAC ? "⌘K" : "Ctrl K") + "</kbd></a>" +
       '<a class="xutil xnav-pill' + (g === "/benim" ? ' on" aria-current="page' : "") + '" href="#/benim">Benim</a>' +
-      '<a class="icobtn navqi" href="#/ara" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>' +
+      '<a class="icobtn navqi" href="#/ara" data-qs aria-haspopup="dialog" aria-label="Ara"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="4.3"/><path d="m9.8 9.8 3.4 3.4"/></svg></a>' +
       '<button class="icobtn" id="theme" aria-label="Açık/koyu tema"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7.5 1.6a5.9 5.9 0 1 0 5.9 5.9 4.6 4.6 0 0 1-5.9-5.9Z"/></svg></button>' +
       '<button class="icobtn burger" id="burger" aria-label="Menü" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h11M2 10.5h11"/></svg></button>' +
     "</div></div>" + '<div class="mobmenu" id="mobmenu">' + mob + "</div></header>";
@@ -3771,8 +3909,9 @@ function introPair(e, n) {
     return [f.a.s, f.b.s].sort(function (x, y) { return ln(x) - ln(y); });
   return e ? defaultPair(e) : null;
 }
-/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one. */
-function vsBlock(e, pair, n) {
+/* Title, note and the side-by-side panel for one pair. n: the narrative to read, when the page is about a given one.
+   step: each side gets previous/next buttons (v2cAfter wires them); narrow screens then always stack the sides, so the buttons fit and stay put. */
+function vsBlock(e, pair, n, step) {
   if (n === undefined) n = narrOf(e);
   var a = vsArt(e, n, pair[0]), b = vsArt(e, n, pair[1]); if (!a || !b) return "";
   var f = n && farPair(n), is = function (p) { return p && p.slice().sort().join() === pair.slice().sort().join(); };
@@ -3781,10 +3920,14 @@ function vsBlock(e, pair, n) {
   /* a coded answer describes one headline; it is shown only beside that headline */
   var row = function (x) { return n && n.rows.filter(function (w) { return w.s === x.s && w.hl === x.t; })[0]; }, ra = row(a), rb = row(b);
   var lean = function (s) { var sd = bloc(s); return sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)"; };
-  var head = function (x, marks) {
+  var nav = function (k) {
+    var b = function (d, w, g) { return '<button type="button" data-step="' + d + '" aria-label="' + k + ". kurum: " + w + '" aria-keyshortcuts="' + (d < 0 ? "ArrowLeft" : "ArrowRight") + '">' + g + "</button>"; };
+    return step ? '<span class="xvs-nav">' + b(-1, "önceki", "‹") + b(1, "sonraki", "›") + "</span>" : "";
+  };
+  var head = function (x, marks, k) {
     var l = SRC[x.s] && SRC[x.s].lean, t = markText(x.t, marks);
     return '<div class="xvs-p" style="--lean:' + lean(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
-      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + '</p><p class="xvs-t">' +
+      esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + "</p>" + nav(k) + '<p class="xvs-t">' +
       (x.i != null ? '<a href="' + esc(artUrl(x)) + '" target="_blank" rel="noopener">' + t + "</a>" : t) + "</p></div>";
   };
   var rows = !ra && !rb ? "" : v7Dims(n).map(function (d) {
@@ -3798,9 +3941,25 @@ function vsBlock(e, pair, n) {
   return '<div class="xsec-h"><h2>' + (far ? "En uzak iki anlatı" : ends ? "En soldaki ve en sağdaki kurum" : "Seçtiğiniz iki başlık") + "</h2>" +
     (rows && n.status === "agent_coded" ? yzBadge() : "") + "</div>" +
     (far ? '<p class="xvs-n">' + f.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" : "") +
-    '<div class="xvs' + (Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
-    '<div class="xvs-h">' + head(a, cmp.markA) + head(b, cmp.markB) + "</div>" +
+    '<div class="xvs' + (step || Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
+    '<div class="xvs-h">' + head(a, cmp.markA, 1) + head(b, cmp.markB, 2) + "</div>" +
     '<p class="xvs-c"><span>ORTAK OLAN</span> <b>' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</b></p>" + rows + "</div>";
+}
+/* Redraw the panel around the step buttons: their nodes stay, so focus stays on the one in use. */
+function vsSwap(box, html) {
+  var t = document.createElement("div"); t.innerHTML = html;
+  var o = box.querySelector(".xvs"), n = t.querySelector(".xvs");
+  if (!n || !o || !o.querySelector(".xvs-nav")) { box.innerHTML = html; return; }
+  var np = n.querySelectorAll(".xvs-p");
+  o.style.cssText = n.style.cssText;
+  o.querySelectorAll(".xvs-p").forEach(function (p, i) {
+    p.style.cssText = np[i].style.cssText;
+    [".xvs-o", ".xvs-t"].forEach(function (c) { p.querySelector(c).replaceWith(np[i].querySelector(c)); });
+  });
+  while (o.children[1]) o.children[1].remove();
+  while (n.children[1]) o.appendChild(n.children[1]);
+  [].slice.call(box.children).forEach(function (c) { if (c !== o) c.remove(); });
+  while (t.firstChild !== n) box.insertBefore(t.firstChild, o);
 }
 function splitBlock(e) {
   var pair = SPLITPAIR[e.i] || introPair(e);
@@ -3811,7 +3970,7 @@ function splitBlock(e) {
       return '<option value="' + s + '"' + (s === cur ? " selected" : "") + ">" + esc(srcName(s)) + " · " + SIDE[bloc(s)] + "</option>"; }).join("") + "</select>";
   };
   var flagged = (lsGet("cm2-markflags", []) || []).some(function (f) { return f.e === e.i; });
-  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair) + "</div>" +
+  return '<section class="xspwrap" id="spwrap"><div id="spcard">' + vsBlock(e, pair, undefined, opts.length > 2) + '</div><p class="visually-hidden" id="spsay" role="status"></p>' +
     '<div class="xsp-ctl"><span class="eyebrow">Başka iki kurumu karşılaştır</span>' +
     '<label class="xsmall">1. kurum ' + sel("spA", pair[0]) + '</label><label class="xsmall">2. kurum ' + sel("spB", pair[1]) + "</label>" + shareBtn(olayRoute(e)) + "</div>" +
     '<div class="xsp-leg"><span>Altı çizili kelimeler ötekinin başlığında yok; her başlıkta en çok iki kelime işaretlenir. Başlıklar kısaltılmaz.</span>' +
@@ -3835,9 +3994,7 @@ function sCard(e, size) {
   }
   var meta = '<div class="xmeta">' + tpChips(e, 2) + '<span class="xpl">' + esc(e.pl || "") + "</span>" +
     '<span class="xdt">' + fmtD(e.l) + "</span></div>";
-  return '<div class="xcard' + (size === "lead" ? " lead" : "") + '">' + meta +
-    (size === "lead" ? tl("h2") + "<p>" + esc(e.sum) + "</p>" : tl("h3")) +
-    v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
+  return '<div class="xcard">' + meta + tl("h3") + v3diffLine(e) + bg7CardLine(e) + specStrip(e) + '<div class="xdom">' + domLine(e) + " " + bsBadge(e) + "</div></div>";
 }
 
 /* ---------------------------------------------------------------- home */
@@ -3991,13 +4148,24 @@ document.addEventListener("click", function (ev) {
   if (!b || !b.form) return;
   ev.preventDefault(); formSubmit(b.form);
 }, true);
+/* Per outlet, the ids of its 12 most loaded headlines, and of its 12 newest that are not notices. */
+function topIds(key, by, keep) {
+  return wholeTotal(key, function () {
+    var o = {}, out = {};
+    D.A.forEach(function (a) { if (!keep || keep(a)) (o[a.s] = o[a.s] || []).push(a); });
+    Object.keys(o).forEach(function (s) { out[s] = o[s].sort(by).slice(0, 12).map(function (a) { return a.i; }); });
+    return out;
+  });
+}
+function loadedTop() { return topIds("loadedTop", function (x, y) { return y.v - x.v; }); }
+function latestNews() { return topIds("latestNews", function (x, y) { return CM3.cmp(y.d, x.d); }, function (a) { return !v3N().byArt[a.i]; }); }
 /* Collapsed rows on the outlet page fill on first open: 12 most loaded headlines (marked words explained), 6 events with most outlets. */
 document.addEventListener("toggle", function (ev) {
   var d = ev.target; if (!d.matches || !d.matches("details[data-lazy]") || !d.open) return;
   var box = d.querySelector(".v7-lz"), k = d.getAttribute("data-k"); if (!box || box.firstChild) return;
   if (d.getAttribute("data-lazy") === "arts") {
     box.innerHTML = '<p class="sub">İşaretli kelimeler kuralı tetikleyen kelimelerdir. Üzerlerine gelin ya da yapı adına tıklayın.</p><div class="panel" style="padding:4px 18px 14px">' +
-      D.A.filter(function (a) { return a.s === k; }).sort(function (x, y) { return y.v - x.v; }).slice(0, 12).map(function (a) { return artRow(a, { noSrc: 1 }); }).join("") + "</div>";
+      (loadedTop()[k] || []).map(function (i) { return artRow(ART[i], { noSrc: 1 }); }).join("") + "</div>";
     wireDevices(box);
   } else {
     box.innerHTML = '<div class="xcards">' + cards(D.E.filter(function (e) { return e.s.indexOf(k) >= 0; }).sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 6)) + "</div>";
@@ -4049,10 +4217,10 @@ document.addEventListener("click", function (ev) {
 function fixLink(kind, id, label) {
   return '<button class="xfixlink" data-fix="' + kind + "|" + esc(id) + "|" + esc(label || "") + '">Hata notu al</button>';
 }
-/* Both dialogs (correction note, headline objection): one at a time; Escape, a click outside and a route change close it; Tab stays
-   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. */
+/* All dialogs (correction note, headline objection, quick search): one at a time; Escape, a click outside and a route change close it; Tab stays
+   inside; focus goes back to the opener. What the reader typed is kept in memory per key until done() says it was saved. onClose runs however the dialog closes. */
 var DRAFTS = {}, DLG_CLOSE = null;
-function wireDialog(d, opener, key) {
+function wireDialog(d, opener, key, onClose) {
   var f = d.querySelector("form"), old = DRAFTS[key] || {};
   if (DLG_CLOSE) DLG_CLOSE(true);
   var fields = function () { return [].filter.call(f.elements, function (x) { return x.name && x.type !== "checkbox"; }); }; /* consent is given anew each time */
@@ -4065,6 +4233,7 @@ function wireDialog(d, opener, key) {
     fields().forEach(function (x) { if (x.type !== "radio" || x.checked) v[x.name] = x.value; });
   });
   var onKey = function (ev) {
+    if (ev.isComposing) return;
     if (ev.key === "Escape") { ev.preventDefault(); close(); return; }
     if (ev.key !== "Tab") return;
     var fo = [].filter.call(f.querySelectorAll("input,textarea,button,a[href]"), function (x) {
@@ -4074,7 +4243,7 @@ function wireDialog(d, opener, key) {
     else if (!ev.shiftKey && (out || at === last)) { ev.preventDefault(); first.focus(); }
   };
   function close(leaving) {
-    document.removeEventListener("keydown", onKey); DLG_CLOSE = null;
+    document.removeEventListener("keydown", onKey); DLG_CLOSE = null; if (onClose) onClose();
     d.remove(); if (leaving !== true) opener.focus();
   }
   DLG_CLOSE = close;
@@ -4278,7 +4447,7 @@ function footer2() {
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
     '<div><h4>Site</h4><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı Haritası</a><a href="#/kurumlar">Kurumlar</a>' +
     '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/bulgular">Bulgular</a><a href="#/yanlilik">Çerçeveleme</a><a href="#/yontem">Yöntem</a></div>' +
-    '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.E.length.toLocaleString("tr") +
+    '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
     '</span> olay · <span class="num">' + D.meta.sources.length + "</span> kurum<br>" + WIN.range + "</p>" +
     "<p>Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p>" +
     fixLink("genel", "site", "") + "</div></div>" +
@@ -4290,12 +4459,43 @@ function v2cAfter(path, tab, params) {
     var e = EV[params.e];
     var draw = function () {
       var a = $("#spA"), b = $("#spB"), box = $("#spcard"); if (!a || !b || !box) return;
-      SPLITPAIR[e.i] = [a.value, b.value];
-      box.innerHTML = a.value === b.value ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, SPLITPAIR[e.i]);
+      var was = SPLITPAIR[e.i] || introPair(e), pair = SPLITPAIR[e.i] = [a.value, b.value], same = pair[0] === pair[1];
+      vsSwap(box, same ? '<p class="note">İki farklı kurum seçin.</p>' : vsBlock(e, pair, undefined, a.options.length > 2));
+      $("#spsay").textContent = same ? "İki farklı kurum seçin." : pair.filter(function (s, i) { return s !== was[i]; }).map(function (s) {
+        return srcName(s) + ", " + SIDE[bloc(s)] + ": " + vsArt(e, narrOf(e), s).t; }).join(". ");
+      var old = $("#spwrap .xshare input"); if (old) { old.remove(); $("#spwrap .xshare [role=status]").textContent = ""; }   /* it holds the previous pair's link */
       setRoute(olayRoute(e)); $("#spwrap [data-share]").setAttribute("data-share", olayRoute(e));
     };
     var a = $("#spA"), b = $("#spB");
     if (a) a.onchange = draw; if (b) b.onchange = draw;
+    /* Step one side to its previous or next outlet: buttons, arrow keys while focus is in that side, or a sideways swipe on it. */
+    var card = $("#spcard"), from = null;
+    var step = function (p, dir) {
+      var s = p.previousElementSibling ? b : a, top = p.getBoundingClientRect().top, onLink = p.querySelector(".xvs-t").contains(document.activeElement);
+      s.value = stepOutlet([].map.call(s.options, function (o) { return o.value; }), s.value, (s === a ? b : a).value, dir);
+      s.dispatchEvent(new Event("change"));
+      p.querySelector(".xvs-t").classList.add("in");
+      if (onLink) (p.querySelector(".xvs-t a") || p.querySelector("button")).focus({ preventScroll: true });
+      /* The title and note above can change height; the buttons stay under the pointer. A gap rather than a scroll when they shrink: the page may be at its top. */
+      var moved = p.getBoundingClientRect().top - top;
+      if (moved < 0) p.closest(".xvs").previousElementSibling.style.paddingBottom = -moved + "px"; else scrollBy({ top: moved, behavior: "instant" });
+    };
+    var side = function (ev) { var p = ev.target.closest(".xvs-p"); return p && p.querySelector(".xvs-nav") ? p : null; };
+    if (card) {
+      card.onclick = function (ev) { var k = ev.target.closest("[data-step]"); if (k) step(side(ev), +k.getAttribute("data-step")); };
+      card.onkeydown = function (ev) {
+        var dir = { ArrowLeft: -1, ArrowRight: 1 }[ev.key], p = side(ev);
+        if (!dir || !p || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey || String(getSelection())) return;
+        ev.preventDefault(); step(p, dir);
+      };
+      card.onpointerdown = function (ev) { from = ev.pointerType === "touch" && ev.isPrimary && side(ev) ? { p: side(ev), x: ev.clientX, y: ev.clientY } : null; };
+      card.onpointercancel = function () { from = null; };   /* the browser took the touch to scroll or zoom */
+      card.onpointerup = function (ev) {
+        var f = from, dx = f && ev.clientX - f.x; from = null;
+        if (!f || Math.abs(dx) < 40 || Math.abs(dx) < 2 * Math.abs(ev.clientY - f.y) || String(getSelection())) return;
+        step(f.p, dx < 0 ? 1 : -1);
+      };
+    }
     var mf = $("#markflag");
     if (mf) mf.onclick = function () {
       var l = lsGet("cm2-markflags", []) || [];
@@ -4353,8 +4553,8 @@ function v3readShadow() {
 function v3on(name) { var f = CM3.FLAGS[name]; return f === true || (V3.shadow && f !== true); }
 
 /* ------------------------------------------------- F4 · notice split */
-function v3N() { return CM3.notices(D); }
-function v3isIlanEvent(e) { return v3on("noticeSplit") && v3N().events[e.i].isIlan; }
+function v3N() { if (!STAGE.got.index) throw new StageMiss(["index"]); return CM3.notices(D); }
+function v3isIlanEvent(e) { return v3on("noticeSplit") && !!(e.x ? e.x.il : v3N().events[e.i].isIlan); }
 function v3isIlanArt(a) { return v3on("noticeSplit") && !!v3N().byArt[a.i]; }
 function v3haberCount(s, n) { var o = v3on("noticeSplit") && v3N().byOutlet[s]; return o ? o.haber : n; }
 function v3noticeBeside(s) {
@@ -4377,7 +4577,7 @@ V3.nl = { fam: "all", outlet: "", q: "", shown: 60 };
 function v3noticeRows() {
   if (V3.nlRows) return V3.nlRows;
   var n = v3N();
-  V3.nlRows = D.A.filter(function (a) { return n.byArt[a.i]; }).map(function (a) {
+  V3.nlRows = Object.keys(n.byArt).map(function (i) { return ART[i]; }).map(function (a) {
     var k = CM3.noticeKind(a.t);
     return { a: a, kind: k.kind, fam: k.family, place: CM3.noticePlace(a.t) };
   }).sort(function (x, y) { return CM3.cmp(y.a.d, x.a.d) || CM3.cmp(x.a.t, y.a.t); });
@@ -4434,7 +4634,7 @@ function v3ilanOverview() {
    Done once per page load; switching the flag off (preview) restores the originals. */
 function v3scrub() {
   var on = v3on("noticeSplit");
-  if (V3.scrubbed === on) return;
+  if (V3.scrubbed === on || !STAGE.got.index) return;
   V3.scrubbed = on;
   var n = v3N();
   if (!V3.topicOrig) { V3.topicOrig = {}; Object.keys(TPX).forEach(function (k) { V3.topicOrig[k] = TPX[k]; }); V3.secOrig = {}; }
@@ -4442,11 +4642,11 @@ function v3scrub() {
     var t = V3.topicOrig[k];
     if (!on) { TPX[k] = t; return; }
     var c = {}; Object.keys(t).forEach(function (f) { c[f] = t[f]; });
-    c.e = t.e.filter(function (i) { return !(n.events[i] && n.events[i].isIlan); });
+    c.e = t.e.filter(function (i) { return !v3isIlanEvent(EV[i]); });
     TPX[k] = c;
   });
-  D.A.forEach(function (a) {
-    if (!n.byArt[a.i]) return;
+  Object.keys(n.byArt).forEach(function (i) {
+    var a = ART[i];
     if (!(a.i in V3.secOrig)) V3.secOrig[a.i] = a.c;
     a.c = on ? "ilan" : V3.secOrig[a.i];
   });
@@ -4454,12 +4654,11 @@ function v3scrub() {
 function v3topicList() { return (D.TP || []).map(function (x) { return TPX[x.k] || x; }); }
 function v3outletNoticeTabs(k) {
   var n = v3N(), o = n.byOutlet[k]; if (!o) return "";
-  var mine = D.A.filter(function (a) { return a.s === k; }).sort(function (x, y) { return CM3.cmp(y.d, x.d); });
   function row(a) {
     return '<li><a href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener">' + esc(a.t) + '</a><span class="mono">' + v3time(a) + "</span></li>";
   }
-  var news = mine.filter(function (a) { return !n.byArt[a.i]; }).slice(0, 12);
-  var ilan = mine.filter(function (a) { return n.byArt[a.i]; });
+  var get = function (i) { return ART[i]; }, news = (latestNews()[k] || []).map(get);
+  var ilan = Object.keys(n.byArt).map(get).filter(function (a) { return a.s === k; }).sort(function (x, y) { return CM3.cmp(y.d, x.d); });
   return '<section class="sec cm3-nt" data-cm3 id="cm3nt"><div class="xtabs" role="tablist" aria-label="' + esc(t3("news") + " / " + t3("notice")) + '">' +
     '<button class="xtab on" role="tab" aria-selected="true" aria-controls="cm3nt-h" id="cm3nt-th" data-nt="h">' + esc(t3("news")) + ' <span class="num">' + o.haber + "</span></button>" +
     '<button class="xtab" role="tab" aria-selected="false" aria-controls="cm3nt-i" id="cm3nt-ti" data-nt="i">' + esc(t3("notice")) + ' <span class="num">' + o.ilan + "</span></button>" +
@@ -4540,7 +4739,7 @@ function v3time(a) {
   return CM3.timeQuality(a.d) === "real" ? fmtDT(a.d) : fmtD(a.d.slice(0, 10) + "T00:00") + " · " + esc(t3("noTime"));
 }
 function v3echo(e) {
-  var cl = CM3.clusters(D).byEvent[e.i] || [];
+  var cl = CM3.eventClusters(D, e);
   if (!cl.length) return "";
   return '<section class="cm3-echo" data-cm3><h2>' + esc(t3("similar")) + "</h2>" + cl.map(function (c) {
     var first = c.order[0];
@@ -4949,15 +5148,19 @@ function v3coverage() {
 /* ------------------------------------------- attention: home hero */
 
 /* ------------------------------------------- attention: differing words on event cards */
+/* The words that differ between an event's default pair: [outlet, words, outlet, words], or 0. */
+function diffOf(e) {
+  var pair = defaultPair(e); if (!pair) return 0;
+  var c = compareHeads(artOf(e, pair[0]), artOf(e, pair[1]));
+  return c.markA.length || c.markB.length ? [pair[0], c.markA, pair[1], c.markB] : 0;
+}
 function v3diffLine(e) {
   if (!v3on("attention")) return "";
-  var pair = defaultPair(e); if (!pair) return "";
-  var a = artOf(e, pair[0]), b = artOf(e, pair[1]); if (!a || !b) return "";
-  var c = compareHeads(a, b); if (!c.markA.length && !c.markB.length) return "";
-  var side = function (art, marks) {
-    return '<span class="cm3-diff-s"><b>' + esc(srcName(art.s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
+  var d = e.x ? e.x.df : diffOf(e); if (!d) return "";
+  var side = function (s, marks) {
+    return '<span class="cm3-diff-s"><b>' + esc(srcName(s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
   };
-  return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(a, c.markA) + side(b, c.markB) + "</p>";
+  return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(d[0], d[1]) + side(d[2], d[3]) + "</p>";
 }
 
 /* ------------------------------------------------- after each render */
@@ -5080,14 +5283,18 @@ function v3After(path, tab, params) {
 var SCROLL_T = 0;
 addEventListener("scroll", function () {
   clearTimeout(SCROLL_T);
-  SCROLL_T = setTimeout(function () { try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} }, 150);
+  SCROLL_T = setTimeout(function () { if (document.querySelector("#view > [data-cm-wait]")) return; /* still loading: keep the place to return to */ try { history.replaceState({ y: Math.round(scrollY) }, ""); } catch (e) {} }, 150);
 }, { passive: true });
-/* While the phone menu is open the page behind it must not scroll (smooth scroll paused, document locked). */
+/* While the phone menu or the quick search is open the page behind it must not scroll (smooth scroll paused, document locked). */
 function menuLock(on) {
   document.documentElement.classList.toggle("menu-lock", !!on);
   if (MOTION.lenis) { if (on) MOTION.lenis.stop(); else MOTION.lenis.start(); }
 }
 function route() {
+  var turn = ++STAGE.turn;
+  stageDo(function () { return $("#view") || $("#app"); }, drawRoute, function () { return turn === STAGE.turn; });
+}
+function drawRoute() {
   menuLock(false);
   var backY = history.state && typeof history.state.y === "number" ? history.state.y : 0;
   motionUnmount();
@@ -5104,20 +5311,20 @@ function route() {
     });
   }
   /* a placeholder opened directly (middle-click, new tab, copied link): wait for the URLs, then go to the story */
-  if (path === "/git") {
+  if (path === "/git" && /^[a-z][0-9a-f]+$/.test(params.a) && STAGE.lost !== params.a) {
     var gone = function () {
       document.getElementById("app").innerHTML = '<section class="wrap page" role="status" style="padding:48px 0"><h1 style="font-size:var(--fs-h2)">Haber bağlantısı açılamadı</h1>' +
         '<p class="lede">Bağlantılar şu anda yüklenemiyor. Sayfayı yenileyip yeniden deneyin ya da <a class="lnk" href="#/">ana sayfaya dönün</a>.</p></section>';
     };
-    var known = ART[params.a];
-    if (known && known.u) { location.replace(known.u); return; }
-    window.cmUrls().then(function () { var a = ART[params.a]; if (a && a.u) location.replace(a.u); else gone(); }, gone);
+    document.getElementById("app").innerHTML = '<section class="wrap page" data-cm-wait style="padding:48px 0"><p class="lede" role="status">Haber bağlantısı açılıyor…</p></section>';
+    stageUrlOf(params.a, params.b).then(function (u) { if (u) location.replace(u); else { STAGE.lost = params.a; route(); } }, gone);
     return;
   }
   var rd = redirectRoute(path, params);
   if (rd) { location.replace("#" + rd); return; }
   var det = DETAIL[path];
-  var sec = secFor(path);
+  /* a name without a slash (#view, #bu-hafta) is an anchor inside a page, not an address: it keeps showing the home page */
+  var sec = secFor(path) || (path === "/git" ? NO_STORY : path.charAt(0) === "/" ? NO_PAGE : SECTIONS[0]);
   var fn = det ? det.fn : sec.fn;
   var tab = det ? null : tabOf(sec, params);
   var home = false;
@@ -5126,12 +5333,20 @@ function route() {
   document.title = pageTitle(path, sec, tab, params);
 
   var skip = '<a class="skip visually-hidden focusable" href="#view">İçeriğe atla</a>';
-  document.getElementById("app").innerHTML = skip + (admin
-    ? adminShell(tab) + '<main id="view" tabindex="-1">' + fn(params) + "</main>" + adminFoot()
-    : navHTML(path, home, tab || (path === "/oruntu" ? params.q || "genel" : path === "/anlati" ? anPage(params) : null)) + '<main id="view" tabindex="-1">' + fn(params) + "</main>" + footer2());
-  closeModal();
-  if (MOTION.lenis) MOTION.lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
-  if (!admin) layoutPills();
+  var frame = function (main) {
+    document.getElementById("app").innerHTML = skip + (admin
+      ? adminShell(tab) + '<main id="view" tabindex="-1">' + main + "</main>" + adminFoot()
+      : navHTML(path, home, tab || (path === "/oruntu" ? params.q || "genel" : path === "/anlati" ? anPage(params) : null)) + '<main id="view" tabindex="-1">' + main + "</main>" + footer2());
+    closeModal(); wireHeader();
+    if (MOTION.lenis) MOTION.lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
+    if (!admin) layoutPills();
+  };
+  var main;
+  try {
+    var need = stageLeft(stageFor(path, tab, params)); if (need.length) throw new StageMiss(need);
+    main = fn(params);
+  } catch (err) { if (err instanceof StageMiss) frame(""); throw err; } /* the header works while route() loads the data */
+  frame(main);
   var onTab = document.querySelector(".subrow .subtab.on"); if (onTab && onTab.scrollIntoView) onTab.scrollIntoView({ inline: "center", block: "nearest" });
 
   var put = function (id, node) { var t = document.getElementById(id); if (t && node) t.appendChild(node); };
@@ -5288,6 +5503,9 @@ function route() {
   motionMount(document.getElementById("view"));
   if (backY > 0) { var goBack = function () { if (MOTION.lenis) MOTION.lenis.scrollTo(backY, { immediate: true, force: true }); else scrollTo(0, backY); };
     goBack(); setTimeout(goBack, 400); }
+  stagePrefetch();
+}
+function wireHeader() {
   var b3 = document.getElementById("burger"), mm = document.getElementById("mobmenu");
   if (b3) b3.onclick = function () {
     var open = mm.classList.toggle("open");
@@ -5579,6 +5797,7 @@ function bg7Rates() {
 }
 function wk7(d) { var t0 = Date.parse(DAYS[0] + "T00:00Z"); return Math.floor((Date.parse(d.slice(0, 10) + "T00:00Z") - t0) / 864e5 / 7); }
 /*@@V7@@*/
+if (window.CM_STAGE) { window.CM_STAGE(stageBuild()); return; }
 rev7Init();
 /* The measures are exposed for inspection. This is a research tool: anyone
    who wants to check a published number should be able to recompute it in the
@@ -5587,7 +5806,8 @@ window.CM = { data: D, actorMatrix: actorMatrix, actorsOf: actorsOf,
   valueProfile: valueProfile, valueHits: valueHits, VALUES: VALUES,
   yanatmaTest: yanatmaTest, deviationProfile: deviationProfile,
   timingProfile: timingProfile, registerCheck: registerCheck,
-  blameStats: blameStats, runRules: runRules };
+  blameStats: blameStats, runRules: runRules,
+  loadAll: function () { return stageLoad(["index"].concat(stageAll())); } }; /* the measures above read every headline: await CM.loadAll() first */
 
 /* Intro zoom: once per session, pure CSS from first paint; the class sits on #app so fragment (artifact) mode needs no <body> hook. */
 try {
@@ -5603,6 +5823,10 @@ try {
   }
 } catch (err) {}
 addEventListener("hashchange", route);
+/* "İçeriğe atla" moves focus without touching the address, which would draw the home page over the current one */
+document.addEventListener("click", function (ev) {
+  if (ev.target.closest && ev.target.closest("a.skip")) { ev.preventDefault(); $("#view").focus(); }
+});
 addEventListener("resize", function () { clearTimeout(window._lt); window._lt = setTimeout(layoutPills, 120); });
 route();
 })();

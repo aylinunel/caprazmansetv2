@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıkların noktası diploma iptalinin kesinleşmesi; UYAP gibi farklar ayrıntı.",
+   "alternative_explanation": "Farklar yalnızca ayrıntı düzeyinde.",
+   "missing_context": []
+  }
+ ]
+}

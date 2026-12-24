@@ -46,21 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
      "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
-     "kind": "statement"
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Türkiye’ye F-35’leri vereceğiz! Hegseth, S-400’lerin naklini işaret etti",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "[haber7 · 19:26] Trump: Türkiye'ye F-35 vereceğiz",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
      "kind": "behavioral"
     }
    ],
@@ -70,24 +65,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı açıklamada bazı kurumlar Türkiye'nin S-400'den vazgeçtiği iddiasını ya da Savunma Bakanı'nın S-400 nakline ilişkin sözünü başlığa taşıyor; diğerleri yalnızca F-35 teslimatını öne çıkarıyor.",
-   "alternative_explanation": "Başlık uzunluğu ve haberin yayın saati gibi pratik etkenler hangi boyutun öne çıktığını belirlemiş olabilir.",
+   "mechanism": "Evrensel başlığı F-35 kazanımının yanına S-400 tavizini ekliyor; diğerleri yalnızca F-35'i veriyor.",
+   "alternative_explanation": "Her iki ifade de Trump'a ait; S-400 kısmı aynı açıklamanın ek ayrıntısı olabilir.",
    "missing_context": [
-    "Açıklamanın tam metni metinde yok."
+    "Trump açıklamasının tam metni"
    ]
   },
   {

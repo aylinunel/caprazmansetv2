@@ -96,16 +96,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 00:12] Vergi, harç ve cezalarda zam miktarı şekilleniyor: 2027 yeniden değerleme oranı belli oldu",
+     "quote": "Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "quote": "Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
      "kind": "behavioral"
     }
    ],
@@ -120,17 +120,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı oran için TGRT vatandaşın ödeyeceği zammı, Bloomberg HT yalnızca oranın sayısal değerini başlığa taşıyor.",
-   "alternative_explanation": "Ekonomi odaklı bir kurumun teknik oranı, genel haber kurumunun okura etkisini öne çıkarması kitle farkıyla açıklanabilir.",
+   "mechanism": "Bir başlık oranın vatandaşa maliyetini, diğeri teknik oranı öne çıkarıyor.",
+   "alternative_explanation": "Zam sorusu oranın ne anlama geldiğini açıklayan bir ek olabilir; ana olgu aynı oran.",
    "missing_context": [
-    "Haberlerin tam metinleri yok."
+    "Oranın hangi kalemlere uygulanacağı"
    ]
   },
   {

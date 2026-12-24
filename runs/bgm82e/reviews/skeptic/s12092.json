@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı seçimi veriyor; bazıları kelimeyi ve yapay zeka bağlamını ekliyor, biri ayrı bir yorumu öne çıkarıyor.",
+   "alternative_explanation": "Kelimenin ve bağlamın eklenmesi ayrıntı; Bill Gates yorumu ayrı bir olgu.",
+   "missing_context": [
+    "Sözlüğün seçim gerekçesi"
+   ]
+  }
+ ]
+}

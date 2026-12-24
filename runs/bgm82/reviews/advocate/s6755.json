@@ -7,6 +7,11 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "[trthaber · 10:32] Abdul el-Sayed, ABD Senatosuna seçilen ilk Müslüman senatör oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[hurriyet · 10:45] Abdul el-Sayed, ABD'nin ilk Müslüman senatörü oldu",
      "kind": "behavioral"
     },
@@ -22,7 +27,7 @@
     },
     {
      "source": "text",
-     "quote": "[tgrt · 12:17] ABD'nin ilk Müslüman Senatörü Sayed'den Kongre'ye savaş yetkilerini kullanma çağrısı",
+     "quote": "[cumhuriyet · 11:23] Trump'ın tüm suçlamalarına rağmen kazandı: İlk Müslüman senatör Abdul El-Sayed seçildi!",
      "kind": "behavioral"
     }
    ],
@@ -32,26 +37,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
       2,
-      3
+      3,
+      4
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunu veren başlıklar sırasıyla 'ilk' olmayı, Demokratların genel üstünlüğünü, İsrail lobisine karşı kazanmayı ve adayın siyasi çağrısını öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde farklı gelişmeleri (sonuç, konuşma, açıklama) yansıtıyor olabilir.",
+   "mechanism": "Aynı seçim sonucunda anka Demokratların Kongre üstünlüğünü (kazanan taraf), aksam ve cumhuriyet adayın aştığı engelleri (İsrail lobisi, Trump) başlığın noktası yapıyor.",
+   "alternative_explanation": "Engeller adayın kampanyasına ilişkin arka plan; Kongre dengesi ayrı bir olgu olarak eklenmiş olabilir.",
    "missing_context": [
-    "Kuruluşların seçimle ilgili diğer haberleri"
+    "Seçim kampanyasına ilişkin bağlam",
+    "Kongre sonuçlarının kesinliği"
    ]
   },
   {

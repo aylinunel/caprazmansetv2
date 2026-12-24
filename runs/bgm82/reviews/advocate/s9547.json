@@ -103,26 +103,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 19:41] Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
+     "quote": "[tgrt · 19:09] Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 19:21] Malatya’da helikopter düştü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 19:15] Malatya'da S-70 tipi askeri helikopter düştü: Dört asker şehit",
+     "quote": "[sozcu · 19:13] Malatya'da askeri helikopter düştü: 4 asker şehit",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[milliyet · 21:40] Malatya'da askeri helikopter düştü! Uzman isim CNN Türk'te açıkladı: İşte 4 askerin şehit olduğu kazaya neden olan ihtimaller..",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 19:41] Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
      "kind": "behavioral"
     }
    ],
@@ -132,27 +132,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı kaza için T24 yangını, Yeni Şafak helikopter tipini, Milliyet uzman yorumuyla olası nedenleri öne çıkarıyor; Sabah ise başlıkta can kaybına hiç yer vermiyor.",
-   "alternative_explanation": "Sabah'ın başlığı ilk bilgi aşamasında yazılmış olabilir; Milliyet'in vurgusu olayın daha sonraki bir anına ait.",
+   "mechanism": "Çoğu başlık can kaybını, milliyet ise kazanın olası nedenlerini öne çıkarıyor.",
+   "alternative_explanation": "Neden tartışması bir uzmanın değerlendirmesine dayanıyor ve haberin sonraki aşamasına ait; 'şehit'/'yaşamını yitirdi' farkı boyut değil sözcük seçimi.",
    "missing_context": [
-    "Başlıkların güncellenip güncellenmediği.",
-    "Kayıp bilgisinin hangi saatte kesinleştiği."
+    "Kaza nedenine ilişkin resmi bilgi",
+    "Neden haberlerinin aynı aşamaya ait olup olmadığı"
    ]
   },
   {

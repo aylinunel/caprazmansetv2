@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı şampiyonluğu aynı biçimde veriyor.",
+   "alternative_explanation": "Farklılıklar final öncesi ve sonrası aşamalardan ve röportaj biçiminden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

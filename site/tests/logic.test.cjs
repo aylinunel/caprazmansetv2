@@ -1,6 +1,13 @@
 const test = require("node:test"), assert = require("node:assert");
 const L = require("../js/v7/logic.js");
 
+test("stepOutlet follows the list, wraps round and passes over the other side", () => {
+  const l = ["a", "b", "c", "d"], s = (cur, other, dir, list = l) => L.stepOutlet(list, cur, other, dir);
+  assert.deepEqual([s("a", "d", 1), s("b", "d", -1)], ["b", "a"]);
+  assert.deepEqual([s("a", "b", 1), s("c", "b", -1)], ["c", "a"]);
+  assert.deepEqual([s("d", "b", 1), s("a", "b", -1), s("c", "d", 1), s("b", "a", -1)], ["a", "d", "a", "d"]);
+  assert.deepEqual([s("a", "c", 1, ["a", "b", "c"]), s("a", "c", -1, ["a", "b", "c"])], ["b", "b"]);
+});
 test("weekEvents filters, orders by score desc, unknown week", () => {
   const N = { a: { score: 0.2 }, b: { score: 0.9 }, c: { score: 0.5 }, d: {} };
   const NW = [{ k: "w8", keys: ["a", "b", "c", "d"] }];
@@ -11,6 +18,15 @@ test("matchWords ignores accents, case and word order", () => {
   const t = L.trFold("Erdoğan'a suikast timindeki FETÖ'cü Burkay KARATEPE'nin İstanbul cezası");
   for (const q of ["erdogan", "Erdoğan", "karatepe suikast", "ISTANBUL", "istanbul", " fetö  ceza "]) assert.ok(L.matchWords(q)(t), q);
   assert.ok(!L.matchWords("karatepe ankara")(t));
+});
+test("searchRank and rankBy: word starts, then the name, then the rest; given order kept inside a step", () => {
+  const rows = [["Bakanlık", "İstanbul'da yangın"], ["Pazaristanbul", ""], ["İstanbul’da deprem", ""], ["Ankara", ""], ["Büyük İSTANBUL", ""]];
+  const order = (q) => { const r = L.searchRank(q); return L.rankBy(rows, (x) => r(L.trFold(x[0]), L.trFold(x[1]))).map((x) => x[0]); };
+  assert.deepEqual(order("istanbul"), ["İstanbul’da deprem", "Büyük İSTANBUL", "Pazaristanbul", "Bakanlık"]);
+  assert.deepEqual(order("deprem ISTANBUL"), ["İstanbul’da deprem"]);
+  assert.deepEqual(order("yangın bakan"), ["Bakanlık"]); /* one word in the name, one in the rest */
+  assert.deepEqual(order("(yok"), []);
+  assert.equal(L.searchRank("c++ (a")(L.trFold("C++ (a"), ""), 0); /* typed punctuation is text, not a pattern */
 });
 test("dietLean says nothing below ten left and right headlines", () => {
   assert.deepEqual([[1, 0], [9, 0], [10, 0], [6, 4], [5, 5], [4, 7]].map((x) => L.dietLean(...x)), ["few", "few", "left", "even", "even", "right"]);

@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,17 @@
     },
     {
      "source": "text",
-     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi — İstanbul Cumhuriyet Başsavcılığı tarafından",
+     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi: Sarıkaya’ya yöneltilen suçlama değişti",
+     "quote": "Tutuklu gazeteciler Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemiyle iddianame düzenlendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında iddianame: Para karşılığı yayın ve dezenformasyon suçlaması",
      "kind": "behavioral"
     }
    ],
@@ -28,24 +33,25 @@
      "evidence_indices": [
       0,
       1,
-      2
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı iddianameyi veren kurumlardan Sondakika başlığında gizli tanığın 'para karşılığı yayın' iddiasını, Hürriyet istenen ceza süresini, T24 suçlamanın değiştiğini öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular iddianamenin farklı bölümlerine erişimden ya da haberin farklı saatlerde güncellenmesinden kaynaklanabilir; tümü aynı belgenin içeriğini aktarıyor.",
+   "mechanism": "Başlıklar aynı iddianameyi bir kısmı istenen ceza miktarıyla, bir kısmı suçlamanın içeriğiyle (gizli tanık, para karşılığı yayın) öne çıkarıyor.",
+   "alternative_explanation": "Ceza istemi ve suçlama içeriği aynı iddianamenin iki ayrıntısı olabilir; gizli tanık sözü tanığa atfedilmiş.",
    "missing_context": [
     "İddianamenin tam metni",
-    "Kurumların haberi hangi saatte ve hangi kaynaktan aldığı"
+    "Sanıkların savunması"
    ]
   },
   {

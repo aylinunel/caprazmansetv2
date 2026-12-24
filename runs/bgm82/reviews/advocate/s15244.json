@@ -55,12 +55,12 @@
     },
     {
      "source": "text",
-     "quote": "Hürmüz'de yüksek gerilim! Petrol tankeri mayına çarptı",
+     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İran ordusu duyurdu: Hürmüz Boğazı'nda bir petrol tankeri mayına çarparak alev aldı",
+     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
      "kind": "behavioral"
     }
    ],
@@ -79,14 +79,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı bir başlık tankerin yasaklı bölgeye girmesiyle (tankerin payı), bir başkası bölgesel gerilimle, bir diğeri İran'ın duyurusuyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar İran açıklamasının farklı bölümlerini öne almış olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı tanker olayında sol başlığı tankerin yasaklı bölgeye girmesini (geminin davranışı), takvim ise bölgesel gerilimin tırmanmasını (sonuç) öne çıkarıyor; habertürk olayı İran'a atfederek veriyor.",
+   "alternative_explanation": "'Yasaklı bölge' ifadesi İran ordusunun açıklamasından alınmış olabilir; fark açıklamanın farklı öğelerinin seçilmesinden doğabilir.",
+   "missing_context": [
+    "İran açıklamasının tam metni",
+    "Bağımsız kaynaklardan doğrulama"
+   ]
   },
   {
    "card_id": "loaded-language",

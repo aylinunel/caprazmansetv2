@@ -87,7 +87,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -101,7 +101,7 @@
     },
     {
      "source": "text",
-     "quote": "Pendik'te feci kaza: CHP İlçe Başkanı ağır yaralandı",
+     "quote": "CHP Pendik İlçe Başkanı Abidin Ekren trafik kazası geçirdi! İşte son sağlık durumu",
      "kind": "behavioral"
     }
    ],
@@ -117,18 +117,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı kazayı bir başlık kazanın oluş biçimiyle (araçlara çarpıp devrilme), bir başlık kişinin adı ve unvanıyla, bir başka başlık ise kişinin adını vermeden yalnızca unvanıyla öne çıkarıyor.",
-   "alternative_explanation": "Ajans metninin başlığını izleyen ve izlemeyen kurumlar arasındaki fark olabilir.",
+   "mechanism": "Aynı kazada bir başlık kazanın oluşunu, diğeri yaralanan kişiyi, bir diğeri sağlık durumunu öne çıkarıyor.",
+   "alternative_explanation": "Kaza oluşu ve sağlık durumu aynı haberin ek ayrıntıları olabilir; başlığın noktası aynı.",
    "missing_context": [
-    "Kaynak ajans metinleri"
+    "Kazanın nedeni hakkında resmi bilgi"
    ]
   },
   {

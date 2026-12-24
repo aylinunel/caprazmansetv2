@@ -72,7 +72,7 @@ function olayHeadlines(e) {
     }).join("") + '<select id="asort" aria-label="Sırala" style="margin-left:auto"><option value="lean">Yerleşime göre (sol → sağ)</option>' +
     '<option value="time">Zamana göre</option><option value="load">Yüklü dile göre</option></select></div>' +
     '<p class="xsmall">' + glossTerms("Başlıkların altındaki etiketlerde sayı, 100 üzerinden yüklü dil puanıdır (en düşük " + runScore("", []) + "). Etiketin adı puan aralığını anlatır, haberin kaynağını değil; “spot” ayrıca puanlanır.") + "</p>" +
-    ledeButton5() + '<div id="alist"></div>' + fixLink("olay", e.i, e.t) + "</section>";
+    ledeButton5(e.x.w, "Spotları göster") + '<div id="alist"></div>' + fixLink("olay", e.i, e.t) + "</section>";
 }
 
 /* AI review of an event in two groups: Medyanın oyunları (what the text does) first, then behavioural
@@ -129,10 +129,9 @@ function olayWording(e) {
     '<p class="xsmall">Kelimeler her kurumun bu olaydaki ilk başlığından alınır; bir kelimenin geçmesi niyet göstermez. İşaretler: “fail belirsiz” ölümde kimin yaptığı yazılmamış, “fail belli” yazılmış; “anma dili” şehit, vefat gibi sözler; “duyuma dayalı” iddia, “göre” gibi aktarım kalıpları; “kendi tırnağı” kaynağı belirtilmeden tırnağa alınan söz; “aktarılan tırnak” konuşana verilen söz; “kaynak belirtilmiş” başlıkta bir konuşan ya da kaynak var.</p></section>';
 }
 /* Each outlet's first headline with a real publication time, oldest first; .untimed: outlets with only batch times. */
-var BATCH5 = null, BATCH5_N = -1;  /* rebuilt when more months of headlines have loaded */
+function batchTot() { return wholeTotal("batch", function () { return batchMinutes(D.A); }); }
 function timedFirsts(e) {
-  if (BATCH5_N !== D.A.length) { BATCH5 = batchMinutes(D.A); BATCH5_N = D.A.length; }
-  var B = BATCH5, seen = {}, all = {}, out = [];
+  var B = batchTot(), seen = {}, all = {}, out = [];
   e.a.map(function (i) { return ART[i]; }).filter(Boolean).sort(function (a, b) { return a.d.localeCompare(b.d); }).forEach(function (a) {
     all[a.s] = 1;
     if (!seen[a.s] && !(B[a.s] && B[a.s][a.d.slice(11, 16)])) { seen[a.s] = 1; out.push(a); }
@@ -200,7 +199,7 @@ function pgOlay7(q) {
   var nk = NBYEV[e.i], x = bg7ev(e.i), deep = "";
   if (nk && narrOk(nk) && D.N[nk]) deep += olayDeep("narr", "Anlatı ayrıntısı", '<div id="v7-map" data-key="' + esc(nk) + '"></div>');
   if (olayGroups(e, x, bgm7ev(e.i)).length) deep += olayDeep("yz", "AI ne fark etti?", "");
-  if (v3on("echoChain") && (CM3.clusters(D).byEvent[e.i] || []).length) deep += olayDeep("echo", "Benzer başlıklar", "");
+  if (v3on("echoChain") && CM3.eventClusters(D, e).length) deep += olayDeep("echo", "Benzer başlıklar", "");
   return '<div class="wrap page xstory">' + olayHead(e) + splitBlock(e) + olayKisaca(e) + olayHeadlines(e) + olayAA(e) + olayWording(e) + olayTiming(e) + deep + olayOutlets(e) + olaySilence(e) + "</div>";
 }
 

@@ -128,16 +128,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 18:59] Meteoroloji'den İstanbul dahil 11 kente sarı kodlu yağış uyarısı",
+     "quote": "Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 07:42] Meteoroloji'den İstanbul dahil 11 il için sarı kodlu uyarı! Fırtınanın hızı 90 kilometreye çıkabilir",
+     "quote": "Meteoroloji'den İstanbul dahil 11 kente sarı kodlu yağış uyarısı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Meteoroloji'den İstanbul dahil 11 il için sarı kodlu uyarı! Fırtınanın hızı 90 kilometreye çıkabilir",
      "kind": "behavioral"
     }
    ],
@@ -152,17 +157,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı uyarıda T24 yağışı, A Haber fırtınanın hızını öne çıkarıyor.",
-   "alternative_explanation": "Fark, tahminlerin güncellenmesinden ve yayın saatinden (akşam ile ertesi sabah) kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı uyarıyı veriyor; fırtına ya da yağış vurgusu uyarının içeriğinden seçilen ayrıntı.",
+   "alternative_explanation": "Uyarı hem yağış hem fırtına içeriyor; hız bilgisi sonraki güncellemeden geliyor.",
    "missing_context": [
-    "Uyarının resmî metninde hangi tehlikelerin yer aldığı"
+    "Meteoroloji uyarısının tam metni"
    ]
   },
   {

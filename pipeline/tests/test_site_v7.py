@@ -28,6 +28,17 @@ class V7Inline(unittest.TestCase):
             self.assertLess(html.index("/*C*/"), html.index("</script>", app_start))
 
 
+class StartSize(unittest.TestCase):
+    def test_page_says_how_large_the_first_file_is(self):
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            (t / "data").mkdir()
+            self.assertNotIn("window.CM_START =", site.assemble(t / "data", t / "out").read_text(encoding="utf-8"))
+            (t / "data" / "core.bin").write_bytes(b"")
+            with mock.patch.object(site, "split", lambda data, app, out: (out / "start.bin").write_bytes(b"x" * 35)):
+                self.assertIn("window.CM_START = 35;", site.assemble(t / "data", t / "out").read_text(encoding="utf-8"))
+
+
 class VendorCopied(unittest.TestCase):
     def test_every_vendor_script_the_page_loads_is_in_the_built_site(self):
         import re

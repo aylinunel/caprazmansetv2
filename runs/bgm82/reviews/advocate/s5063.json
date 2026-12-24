@@ -46,7 +46,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -55,12 +55,12 @@
     },
     {
      "source": "text",
-     "quote": "Metin Öztürk kimdir? Galatasaray'ın ikinci başkanı neden istifa etti?",
+     "quote": "Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Metin Öztürk'ün ardından bir istifa daha! Galatasaray'da Abdullah Kavukcu görevi bıraktı",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -76,19 +76,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı istifayı bir kurum toplantıdaki olaylar, biri kişinin biyografisi, biri ise ardından gelen ikinci istifa üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Bir başlık istifanın nedenini (toplantı olayları), bir diğeri kulüp yönetimindeki krizi öne çıkarıyor; neden vurgularının çoğu Öztürk'e atfedilen sözlere dayanıyor.",
+   "alternative_explanation": "Neden bilgisi Öztürk'ün kendi açıklamasından geliyor; kurumun tekniği olmayabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Öztürk'ün istifa açıklamasının tamamı"
    ]
   },
   {

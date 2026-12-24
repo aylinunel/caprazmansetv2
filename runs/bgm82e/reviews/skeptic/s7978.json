@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel’den Emir Sarıgül hakkında hem suç duyurusu hem tazminat davası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel'den Emir Sarıgül'e suç duyurusu ve 1 milyon TL'lik dava",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu ve 1 milyon lira tazminat talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların hepsi Özel'in hukuki adımını öne çıkarıyor; 600 bin dolar iddiası arka plan ayrıntısı.",
+   "alternative_explanation": "Farklılık tutar ve iddia bilgisinin eklenmesinden ibaret.",
+   "missing_context": [
+    "Özel'in açıklamasının tam metni"
+   ]
+  }
+ ]
+}

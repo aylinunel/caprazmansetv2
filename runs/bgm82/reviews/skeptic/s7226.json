@@ -88,16 +88,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Afyonkarahisar'da 8 kişiyi öldüren saldırganın iki genci \"Sizi de öldürürüm\" diye tehdit ettiği anlar ortaya çıktı",
+     "quote": "[yenisafak · 20:57] Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Afyon'da 8 kişiyi öldüren saldırganın ifadesi ortaya çıktı",
+     "quote": "[birgun · 21:11] Afyonkarahisar'da silahla 8 kişiyi öldüren şahıs yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:18] Afyonkarahisar’da 5 kişiyi öldüren şahıs kırmızı bir araçla kaçmış",
      "kind": "behavioral"
     }
    ],
@@ -112,18 +117,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Takvim şüphelinin tehdit anlarını, Evrensel ifadesini öne çıkarıyor; kaçış sırasındaki tehdit ile olayın gerekçesi farklı boyutlar.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Yakalanma başlıkları aynı noktayı veriyor; diğerleri farklı aşamalar.",
+   "alternative_explanation": "Farklılıklar kaçış, yakalanma, ifade ve tutuklama gibi farklı anlardan geliyor.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Olayın zaman çizelgesi"
    ]
   },
   {

@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi, 3 kişinin durumu ağır",
+     "quote": "Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın! Yaralılar var",
+     "quote": "[dha · 08:16] Küçükçekmece'de 5 katlı binada yangın; yaralılar var",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul Küçükçekmece'de 5 katlı binada yangın paniği!",
+     "quote": "[ntv · 08:20] Küçükçekmece'de 5 katlı binada yangın. Ölü ve yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +41,11 @@
      ]
     }
    ],
-   "mechanism": "BirGün ölümü ve ağır yaralıları, Sözcü yalnızca yaralıları, Takvim paniği başlığa taşıyor.",
-   "alternative_explanation": "Ölüm ve yaralı farkı aynı boyutun (kayıplar) farklı bilgi düzeyinde verilmesi olabilir; ölüm bilgisi bazı kurumlara sonradan ulaşmış olabilir.",
+   "mechanism": "Başlıklar aynı yangını veriyor; farklar ölü ve yaralı bilgisinin ne kadar kesin verildiğinde.",
+   "alternative_explanation": "Farklar bilginin geliş zamanından kaynaklanıyor; ayrı bir boyut yok.",
    "missing_context": [
-    "Ölüm bilgisinin resmi olarak açıklandığı saat"
+    "Kesin ölü ve yaralı sayısı",
+    "Yangının nedeni"
    ]
   },
   {

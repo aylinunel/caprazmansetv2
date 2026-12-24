@@ -164,16 +164,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "AKP'deki fon savaşı kelle aldı: Şahap Kavcıoğlu istifa etti",
+     "quote": "[sol · 08:10] AKP'deki fon savaşı kelle aldı: Şahap Kavcıoğlu istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bankacılık sektöründe tepe değişimi: BDDK Başkanı Şahap Kavcıoğlu görevinden ayrıldı",
+     "quote": "[ahaber · 10:54] BDDK Başkanı Şahap Kavcıoğlu görevinden affını istedi",
      "kind": "behavioral"
     }
    ],
@@ -188,17 +188,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı istifa bir kurumda parti içi çatışma, diğerinde sektörde kurumsal bir değişim olarak öne çıkarılıyor.",
-   "alternative_explanation": "Kurumların farklı bilgi kaynakları farklı vurguya yol açmış olabilir.",
+   "mechanism": "Sol istifayı parti içi çatışmanın sonucu olarak, A Haber kişisel af talebi olarak veriyor; ancak fark bir arka plan yorumu mu yoksa ayrı bir boyut mu, başlıktan net değil.",
+   "alternative_explanation": "Fon iddiaları istifanın bilinen arka planı; maaş başlıkları ise sonraki ayrı bir bilgi.",
    "missing_context": [
-    "İstifanın resmi gerekçesi"
+    "İstifanın resmi gerekçesi",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

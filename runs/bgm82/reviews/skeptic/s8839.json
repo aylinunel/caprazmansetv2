@@ -88,8 +88,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 72 telefon görüşmesi, çelişkili ifadeler ve yeni bulgular",
@@ -97,12 +102,12 @@
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 5 sanığa dava... 11 yıl sonra yeniden",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 07:59] Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "quote": "Fenerbahçe otobüsüne saldırıda yeni gelişme: 7 kişi hakkında hazırlanan iddianame kabul edildi",
      "kind": "behavioral"
     }
    ],
@@ -112,24 +117,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı iddianame kabulü için t24 delil ayrıntılarını, takvim geçen süreyi, aa ise prosedürel adımı öne çıkarıyor; delil içeriği ile zaman boyutu ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların iddianameden aldığı ayrıntılara bağlı olabilir.",
+   "mechanism": "Başlıklar iddianamenin kabulünü öne çıkarıyor; telefon görüşmesi gibi unsurlar ek ayrıntı.",
+   "alternative_explanation": "Farklılık iddianame içeriğinden seçilen ayrıntı ve sanık sayısındaki rakam farkından ibaret.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamenin tam içeriği"
    ]
   },
   {

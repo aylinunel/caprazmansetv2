@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 18:05] AK Parti'nin İzleme Komisyonu üyeleri belli oldu: İşte 9 isim",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yeniyasam · 23:15] DEM Parti’nin izleme komisyonu üyeleri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık üye vermeyen partileri, diğeri AK Parti'nin 9 ismini öne çıkarıyor.",
+   "alternative_explanation": "Bunlar aynı sürecin farklı olguları (farklı partilerin bildirimleri) olabilir.",
+   "missing_context": [
+    "Komisyon üye listesinin tamamı",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

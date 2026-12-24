@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
@@ -17,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
      "kind": "behavioral"
     },
     {
@@ -33,25 +28,20 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı maç sonucunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: takımın Filistin'e desteği, yalın skor ya da maç sonrası bir futbolcunun hareketi.",
-   "alternative_explanation": "Kurumlar maçın farklı yönlerini farklı saatlerde haberleştirmiş olabilir.",
+   "mechanism": "Maç sonrası bir başlık skoru, bir diğeri Filistin desteğini, bir diğeri Arda Güler'in hareketini öne çıkarıyor.",
+   "alternative_explanation": "Bunlar maç sonrası ayrı gelişmeler veya ek ayrıntılar olabilir.",
    "missing_context": [
-    "Filistin'e destek ifadesinin hangi olaya dayandığı metinde açıklanmıyor."
+    "Maç sonrası olayların sırası",
+    "Haberlerin tam metni"
    ]
   },
   {

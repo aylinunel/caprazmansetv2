@@ -103,11 +103,6 @@
      "source": "text",
      "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi: Deniz Yavuzyılmaz partiden ayrıldı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Deniz Yavuzyılmaz istifasını duyurdu! Deniz Yavuzyılmaz kimdir?",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -116,8 +111,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -125,15 +119,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir kurum gerekçesiyle, bir başkası parti liderine yakınlığıyla, bir diğeri kişinin kimliğiyle başlığa taşıyor.",
-   "alternative_explanation": "Farklı boyutlar kurumların okur kitlesinin ilgisine veya haberin ilk anda bilinen ayrıntılarına göre seçilmiş olabilir; tüm boyutlar gerçek bilgilere dayanıyor.",
+   "mechanism": "Aynı istifada bir başlık istifa edenin gerekçesini, diğeri partiye etkisini öne çıkarıyor.",
+   "alternative_explanation": "Gerekçe vurgusu açıklamanın içeriğini aktarıyor; 'Özel'e yakın' bilgisi arka plan olabilir.",
    "missing_context": [
-    "Başlıkların güncellenip güncellenmediği bilinmiyor."
+    "İstifa açıklamasının tam metni",
+    "Partinin tepkisi"
    ]
   },
   {

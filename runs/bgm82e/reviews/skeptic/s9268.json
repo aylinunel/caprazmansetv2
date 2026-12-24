@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ntv · 22:34] Merkez Bankası kredi büyüme sınırlarını yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı veriyor; oran ve \"yeni dönem\" gibi ifadeler ayrıntı ya da ton farkı, farklı boyut değil.",
+   "alternative_explanation": "Teknik kararın sade bir dille anlatılması.",
+   "missing_context": [
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

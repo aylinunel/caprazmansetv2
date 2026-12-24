@@ -1,0 +1,64 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı erişim engeli kararını bir grup başlık basına sansür olarak, diğer grup başsavcılığın harekete geçmesi ve soruşturma başlatması olarak öne çıkarıyor: tedbirin eleştirisi ile tedbiri uygulayan kurum.",
+   "alternative_explanation": "Sansür vurgusu kurumun basın özgürlüğünü izleme çizgisinden, savcılık vurgusu resmi açıklamanın kaynak olmasından gelebilir; iki grup da aynı karar hakkında doğru bilgi veriyor.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni",
+    "Kararı hangi mahkemenin verdiği ve gerekçesi",
+    "Onlar TV'nin yanıtı"
+   ]
+  }
+ ]
+}

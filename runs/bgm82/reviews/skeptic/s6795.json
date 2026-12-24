@@ -3,11 +3,11 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "KPSS Lisans branş sıralamaları adayların erişimine açıldı, yerleştirmeye etkisi yok",
+     "quote": "2026 KPSS branş sıralaması ne zaman açıklanacak?",
      "kind": "behavioral"
     },
     {
@@ -19,7 +19,7 @@
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
@@ -27,18 +27,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "sondakika sıralamanın yerleştirmeye etkisi olmadığını, karar erişime açılmasını öne çıkarıyor.",
-   "alternative_explanation": "Başlıkların çoğu sorgulama rehberi niteliğinde hizmet haberidir ve bir kısmı açıklama öncesi yayımlanmıştır; farklar boyut seçiminden çok yayın zamanı ve format farkı olabilir.",
-   "missing_context": [
-    "Başlıkların hangilerinin açıklamadan önce yayımlandığı"
-   ]
+   "mechanism": "Başlıklar açıklama öncesi ve sonrası farklı aşamalara ait; aynı aşamadakiler hizmet bilgisi veriyor.",
+   "alternative_explanation": "Hizmet haberciliği ve zamanlama farkı.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

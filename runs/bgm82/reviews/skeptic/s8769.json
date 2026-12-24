@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dev Satın Alma Resmen Tamamlandı: Emlak Katılım, Katılımevim ve Birevim’i Satın Aldı",
+     "quote": "[birgun · 12:44] Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emlak Katılım; Katılımevim, Birevim ve İktisat Katılım'ın devri için gerekli izinleri aldı",
+     "quote": "[sabah · 13:00] SON DAKİKA! Emlak Katılım Katılımevim ve Birevim'i satın aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 12:44] Katılımevim, Birevim ve İktisat Katılım Bankası'nın satışına onay",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +32,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Onedio satın almanın tamamlandığını, AA izinlerin alındığını öne çıkarıyor; fark rakip boyutlardan çok işlemin aşamasına ilişkin.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Başlıklar aynı devri satın alma ya da onay olarak veriyor.",
+   "alternative_explanation": "Satın alma ve onay aynı KAP açıklamasının iki ifadesi; farklı boyut yok.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "KAP açıklamasının tam metni"
    ]
   },
   {

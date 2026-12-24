@@ -47,16 +47,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul’da sabah trafiğinde kaza: İETT otobüsü ile servis aracı çarpıştı",
+     "quote": "[haberler · 17:44] Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gaziosmanpaşa'da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 18:23] Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -66,22 +71,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı Gaziosmanpaşa kazasını bir başlık 'sabah trafiği' zamanlaması, diğeri yaralı sayısı üzerinden veriyor; ancak boyut farkı sınırlı ve kümedeki başlıkların bir kısmı farklı bir kazaya (Mecidiyeköy) ait.",
-   "alternative_explanation": "Başlıklar iki ayrı kazayı aktarıyor; farklılıkların bir kısmı farklı olgulardan kaynaklanıyor.",
+   "mechanism": "Başlıklar iki ayrı kazayı (Mecidiyeköy ve Gaziosmanpaşa) veriyor; aynı kazanın başlıkları aynı noktayı taşıyor.",
+   "alternative_explanation": "Farklı olgular farklı başlıklar doğurur.",
    "missing_context": [
-    "Kümedeki iki kazanın ayrıştırılması"
+    "Haberlerin tam metni"
    ]
   },
   {

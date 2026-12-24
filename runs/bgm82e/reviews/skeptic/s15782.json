@@ -1,0 +1,59 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye de gönderecek mi? Pakistan, Suudi Arabistan’ı savunmak için asker gönderdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Pakistan Suudi Arabistan'a asker gönderdi: Mekke İttifakı sahaya iniyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Pakistan, Suudi Arabistan'a askeri birlik konuşlandırdığını duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı konuşlanmayı bazı başlıklar Türkiye'nin olası katılımı sorusuyla, bazıları ittifakın sahaya inmesi olarak, bazıları yalnızca Pakistan'ın duyurusu olarak veriyor.",
+   "alternative_explanation": "Türkiye sorusu okura yönelik bir merak eki, ittifak ifadesi arka plan; başlıkların asıl olgusu aynı: asker gönderimi.",
+   "missing_context": [
+    "Türkiye'nin ittifaktaki konumuna dair resmi bilgi",
+    "Pakistan açıklamasının metni"
+   ]
+  }
+ ]
+}

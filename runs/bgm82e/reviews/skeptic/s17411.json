@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gaziemir Yapı Kooperatifi zimmet davasında Tunç Soyer'e tahliye",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık tutukluluk süresini ve özgürlüğü, diğeri davanın zimmet niteliğini öne çıkarıyor.",
+   "alternative_explanation": "'Zimmet davası' başka kurumlarca da davanın adı olarak kullanılıyor; süre bilgisi eklenmiş bir rakam olabilir.",
+   "missing_context": [
+    "Ara kararın gerekçesi",
+    "Davanın resmi adı"
+   ]
+  }
+ ]
+}

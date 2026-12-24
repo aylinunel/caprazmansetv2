@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha",
+     "quote": "[hurriyet · 09:04] Cafer Mahiroğlu soruşturmasında 2. dalga operasyon: 7 şüpheli gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Halk TV dahil şirketlerine kayyım atanan Cafer Mahiroğlu'na yönelik soruşturmada 7 gözaltı daha",
+     "quote": "[birgun · 09:04] Cafer Mahiroğlu soruşturmasında yeni operasyon: 8 kişi hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -71,17 +71,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı 7 gözaltı bir kurumda rüşvet iddiasının büyüklüğü, diğerinde şirketlere kayyım atanması bağlamıyla öne çıkarılıyor.",
-   "alternative_explanation": "Kurumların okur kitlesine göre farklı bağlam seçmesi olağan.",
+   "mechanism": "Başlıklar aynı operasyonu gözaltı sayısıyla veriyor; 7/8 farkı karar ile yakalanan sayısının farkı, rüşvet iddiası ise ek ayrıntı.",
+   "alternative_explanation": "Rakam farkı gözaltı kararı ile fiilen gözaltına alınanların ayrımından doğuyor.",
    "missing_context": [
-    "Soruşturma dosyasının içeriği"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

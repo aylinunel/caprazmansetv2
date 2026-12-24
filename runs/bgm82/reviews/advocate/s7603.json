@@ -131,16 +131,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Toplam tutuklu sayısı ise 118'e yükseldi.",
+     "quote": "Fon soruşturmasında 4 tutuklama! Aralarında Enver Usca da bulunuyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında eski SPK Başkanvekili Enver Usca tutuklandı",
+     "quote": "Eski SPK Başkan Vekili Enver Usca tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında eski SPK yöneticileri tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -150,22 +155,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamaları Yeni Şafak toplam tutuklu sayısıyla, Mynet ise tek bir kişi (Usca) üzerinden öne çıkarıyor (sayı ve kişi).",
-   "alternative_explanation": "Toplam sayı ajans bilgisinden gelmiş olabilir; vurgu farkı yer kısıtından kaynaklanabilir.",
+   "mechanism": "Aynı tutuklamada bir başlık tutuklama sayısını, biri Usca'yı, biri SPK yöneticilerini öne çıkarıyor.",
+   "alternative_explanation": "Sayı ve isim aynı haberin ayrıntı tercihleri olabilir; başlıkların noktası tutuklama.",
    "missing_context": [
-    "Toplam tutuklu sayısının resmi kaynağı"
+    "Diğer tutuklananların kimlikleri"
    ]
   },
   {

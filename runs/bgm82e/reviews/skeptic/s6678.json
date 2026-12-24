@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 23:31] Fenerbahçe'de Emre Belözoğlu dönemi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 23:31] Resmen açıklandı: Fenerbahçe'de Emre Belözoğlu dönemi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 18:46] Emre Belözoğlu, Fenerbahçe'deki ilk idmanına çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Resmi açıklama başlıkları aynı noktayı veriyor; diğerleri görüşme ve antrenman aşamaları.",
+   "alternative_explanation": "Farklar hikâyenin farklı anlarından geliyor.",
+   "missing_context": []
+  }
+ ]
+}

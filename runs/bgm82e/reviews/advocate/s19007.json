@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 11:13] Yargıtay’dan CHP’nin mutlak butlan davasında karar: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 14:06] CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 11:12] Yargıtay CHP’nin temyiz başvurusunu incelemeden reddetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı Yargıtay kararında bir başlık kimin kaldığını ('Kılıçdaroğlu yönetimi devam edecek'), diğeri kimin kaybettiğini ('CHP'ye ret!') öne çıkarıyor.",
+   "alternative_explanation": "Kararın sonucu ve usul ayrıntısı aynı gerçeğin iki doğal özeti olabilir.",
+   "missing_context": [
+    "Kararın gerekçesi",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

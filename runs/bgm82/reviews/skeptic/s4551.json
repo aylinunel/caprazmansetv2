@@ -148,11 +148,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "30 ilde Daltonlar'a 'tetikçi' operasyonu: 30'u çocuk 85 gözaltı",
+     "quote": "Daltonlar suç örgütüne 30 ilde operasyon: 85 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "'Daltonlar' suç örgütüne 30 ilde eş zamanlı operasyon: 85 gözaltı",
      "kind": "behavioral"
     },
     {
@@ -162,7 +167,7 @@
     },
     {
      "source": "text",
-     "quote": "Son dakika... 'Daltonlar' suç örgütüne 30 ilde dev operasyon",
+     "quote": "30 ilde Daltonlar'a operasyon. 30'u çocuk 85 şüpheli gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -172,24 +177,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı operasyon için diken gözaltındaki çocukları, trthaber örgütün yöntemini, sozcu operasyonun ölçeğini başlığa taşıyor; kişi boyutu ile yöntem ve sayı boyutları ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular resmi açıklamanın farklı bölümlerinin öne alınmasından kaynaklanabilir.",
+   "mechanism": "Tüm başlıklar aynı operasyonu ve gözaltı sayısını öne çıkarıyor; çocuk sayısı ya da tetikçi ağı ek ayrıntı.",
+   "alternative_explanation": "Farklılık operasyon açıklamasından seçilen ayrıntılardan kaynaklanıyor.",
    "missing_context": [
-    "Resmi açıklamanın tam metni"
+    "Emniyet açıklamasının tam metni"
    ]
   },
   {

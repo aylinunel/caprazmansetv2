@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası: 5 teğmene 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TSK'dan ihraç edilen 5 teğmene 'iftira' davası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ihraç sürecinde baskı yapıldığı ve oyların değiştirildiği yönündeki açıklamaları nedeniyle",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların hepsi teğmenlere açılan iftira davasını ve ceza talebini veriyor; biri iddiaları 'mesnetsiz' diye niteliyor.",
+   "alternative_explanation": "Fark ayrı bir boyuttan çok değerlendirici bir nitelemeden kaynaklanıyor; ana nokta aynı.",
+   "missing_context": [
+    "İddianamedeki delil değerlendirmesi",
+    "Teğmenlerin savunması"
+   ]
+  }
+ ]
+}

@@ -51,16 +51,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emre Sakçı tarih yazdı! Dünya şampiyonasında altın madalya Türkiye'nin",
+     "quote": "Milli sporcu Emre Sakçı, Çin'deki Dünya Kısa Kulvar Yüzme Şampiyonası'nda finale kaldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "50 metre kurbağalamada 25.14 saniyelik derecesiyle dünya şampiyonu oldu",
+     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türk spor tarihine geçti! Emre Sakçı, dünya şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emre Sakçı, Dünya Kısa Kulvar Şampiyonası'nda 50 metre kurbağalamada altın kazandı",
      "kind": "behavioral"
     }
    ],
@@ -69,19 +79,27 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2,
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
     }
    ],
-   "mechanism": "Akit başarıyı ulusa mal ederek, Evrensel derece ve branş bilgisiyle veriyor.",
-   "alternative_explanation": "Her iki vurgu da aynı olumlu olgunun parçası; maliyet/fayda ya da kazanan/kaybeden gibi farklı boyutların öne çıkarıldığı açık değil.",
-   "missing_context": []
+   "mechanism": "Şampiyonluk başlıkları aynı başarıyı veriyor; farklar branş ayrıntısı ve \"tarihe geçti\" gibi önem vurgusu.",
+   "alternative_explanation": "\"Tarihe geçti\" bir önem eki; finale kalma başlıkları önceki aşamaya ait.",
+   "missing_context": [
+    "Yarışın derecesi",
+    "Önceki Türk derecelerine dair bilgi"
+   ]
   },
   {
    "card_id": "word-choice",

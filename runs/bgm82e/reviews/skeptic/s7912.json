@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da tır minibüsle çarpıştı: 9 ölü, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'da katliam gibi kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'da TIR minibüsle çarpıştı: 9 ölü! Cenazeler İran'a gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kazayı aynı bilançoyla veriyor; fark sıfat yoğunluğunda ve sonraki gelişmede.",
+   "alternative_explanation": "'Katliam gibi' gibi nitelemeler ton farkıdır, ayrı bir boyut değildir; cenaze haberi sonraki bir aşamadır.",
+   "missing_context": [
+    "Kazanın nedeni",
+    "Yolcuların kimliğine dair ilk bilgiler"
+   ]
+  }
+ ]
+}

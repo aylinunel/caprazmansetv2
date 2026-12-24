@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yenisafak · 17:40] Sarıgül soruşturmasında yeni gelişme: 9 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 07:13] Kara para soruşturmasında 9 tutuklama daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 08:48] Fon soruşturmasında 7 şüpheli daha tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sarıgül ailesi soruşturmasındaki 9 tutuklamayı veren başlıklar aynı noktayı veriyor; yalnızca soruşturmanın adı (kişi ya da suç) değişiyor. Fon soruşturmasındaki 7 tutuklama ayrı bir soruşturma.",
+   "alternative_explanation": "Soruşturmaya verilen ad farkı resmî açıklamadaki etiketlerden gelebilir; başlığın noktası tutuklama sayısı olarak kalıyor.",
+   "missing_context": [
+    "Sarıgül ve fon soruşturmalarının aynı dosya olup olmadığı metinden net değil."
+   ]
+  }
+ ]
+}

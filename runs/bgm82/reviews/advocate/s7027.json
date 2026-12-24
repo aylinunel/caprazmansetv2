@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bakan Bak duyurdu: KYK burs ve öğrenim kredisi başvuru sonuçları açıklandı",
+     "quote": "KYK burs ve öğrenim kredisi başvuru sonuçları açıklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Burs ve kredi kazanan öğrenciler için taahhütname süreci başladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Öğrenciler sonuçlarını nasıl öğrenecek?",
+     "quote": "KYK burs ve kredi sonuçları açıklandı: Öğrenciler sonuçlarını nasıl öğrenecek?",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı sonuç duyurusu bir başlıkta duyuran bakan, bir başlıkta taahhütname süreci, bir başlıkta öğrencilerin sonuca erişimi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Farklı başlıklar okura farklı pratik bilgiler sunan eşit derecede olağan seçimler olabilir.",
-   "missing_context": [
-    "Haberlerin tam metinleri"
-   ]
+   "mechanism": "Başlıklar aynı duyuruyu veriyor; sorgulama bilgisi eklemek açıklayıcı ayrıntı.",
+   "alternative_explanation": "Hizmet haberi kalıbı okura yol göstermeyi amaçlıyor olabilir.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

@@ -94,16 +94,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ile Katar Emiri Al Sani bir araya geldi: İki ülke arasında 5 yeni anlaşma imzalandı",
+     "quote": "[aa · 04:30] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "quote": "[turkiyegz · 16:44] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani'yi kabul etti: 5 anlaşmaya imza atıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 18:38] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü: İşbirliğimiz artarak sürecek",
      "kind": "behavioral"
     }
    ],
@@ -118,18 +123,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "T24 imzalanan 5 anlaşmayı, AA yalnızca görüşmeyi veriyor; fark rakip boyutlardan çok ayrıntı düzeyine işaret edebilir.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Başlıklar görüşmeyi veriyor; bazıları anlaşma sayısını, star bir konuşmacı sözünü ekliyor.",
+   "alternative_explanation": "Anlaşma sayısı eklenen bir ayrıntı; star'daki ifade konuşmacıya ait; başlığın amacı aynı.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Görüşmenin ve imzaların saat sırası"
    ]
   },
   {

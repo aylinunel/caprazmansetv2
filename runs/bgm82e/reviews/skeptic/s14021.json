@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık oranın vatandaşa maliyetini, diğeri teknik oranı öne çıkarıyor.",
+   "alternative_explanation": "Zam sorusu oranın ne anlama geldiğini açıklayan bir ek olabilir; ana olgu aynı oran.",
+   "missing_context": [
+    "Oranın hangi kalemlere uygulanacağı"
+   ]
+  }
+ ]
+}

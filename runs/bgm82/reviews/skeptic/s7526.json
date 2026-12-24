@@ -231,12 +231,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İsrail'de Netanyahu'ya büyük darbe!",
+     "quote": "[tgrt · 22:31] İsrail Cumhurbaşkanı Herzog hükümeti kurma görevini Eisenkot'a verdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eisenkot'a hükümeti kurması için 28 gün süre verilecek",
+     "quote": "[milligazete · 09:55] Netanyahu'ya ağır darbe! Hükümet kurma görevi Eisenkot'a",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 19:40] Netanyahu’ya soğuk duş! İsrail'de hükümet kurma yetkisi Eisenkot'a verildi",
      "kind": "behavioral"
     }
    ],
@@ -246,7 +251,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -254,14 +260,17 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı karar bir kurumda Netanyahu'nun kaybı, diğerinde Eisenkot'un süreç takvimi açısından öne çıkarılıyor.",
-   "alternative_explanation": "Farklı kurumların farklı okur ilgisine yanıt vermesi.",
+   "mechanism": "Aynı görevlendirmeyi bazı başlıklar görevi alan Eisenkot ve Herzog'un kararı üzerinden, bazıları kaybeden Netanyahu üzerinden veriyor: kazanan ile kaybeden boyutu.",
+   "alternative_explanation": "Netanyahu'nun uzun iktidarı nedeniyle haber değerinin onun kaybında görülmesi olağan bir gazetecilik tercihi olabilir.",
    "missing_context": [
-    "—"
+    "Netanyahu'nun görev süresi ve koalisyon durumu",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   }
  ]

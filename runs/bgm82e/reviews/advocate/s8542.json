@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada bir başlık istifayı fon soruşturması ve gözaltıyla ilişkilendirirken diğeri kurumsal istifa olarak veriyor.",
+   "alternative_explanation": "Gözaltı bilgisi istifanın bağlamını veren bir ayrıntı olabilir; başlığın noktası istifa.",
+   "missing_context": [
+    "Türk Telekom duyurusunun tam metni"
+   ]
+  }
+ ]
+}

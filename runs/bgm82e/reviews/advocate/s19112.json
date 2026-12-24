@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim haberinde sol başlığı İnce'nin mahkemeye giriş yolunu, AA başlığı ise seçim sonucunu haberin konusu yapıyor.",
+   "alternative_explanation": "sol haberi bir 'kimdir' profil yazısı olabilir; geçmiş bilgisi ekleme amacı taşıyabilir.",
+   "missing_context": [
+    "İnce'nin atanma sürecine dair resmi bilgiler",
+    "sol haberinin türü (profil mi haber mi)"
+   ]
+  }
+ ]
+}

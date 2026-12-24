@@ -3,6 +3,7 @@ import gzip
 import io
 import json
 import tempfile
+import types
 import unittest
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -174,6 +175,25 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(code, 2)
         self.assertFalse(rows)
         self.assertEqual([h for h in hits if 'web.archive.org' not in h], ['/robots.txt'] * 3)
+
+    async def test_publisher_refusing_robots_is_refused_not_unfinished(self):
+        # A firewall that always answers 403 to robots.txt is a block, not work a rerun can finish:
+        # it must not turn every backfill into "some publishers unfinished" (exit 3).
+        info = types.SimpleNamespace(real_url='https://blocked.example/robots.txt')  # str() of a real 403 reads it
+        refused = aiohttp.ClientResponseError(info, (), status=403, message='Forbidden')
+        blocked = dict(SOURCE, slug='blocked', name='Blocked', url='https://blocked.example')
+        maps = {'/sitemap.xml': urls(('/first', '2026-09-02')), '/first': page('First', '2026-09-02')}
+        async def fetch(_collector, _session, url, cache=False):
+            if url.startswith('https://blocked.example'):
+                raise refused
+            value = maps.get(url.removeprefix(BASE))
+            return (value, url) if value is not None else None
+        with patch.object(backfill.Backfill, 'fetch', fetch), patch('news.ROBOTS_REFUSED_WAITS', (0, 0)), \
+                contextlib.redirect_stdout(io.StringIO()):
+            code = await backfill.Backfill(self.args).run([SOURCE, blocked])
+        statuses = {s['source']: s['status'] for s in json.loads(self.args.status.read_text())['sources']}
+        self.assertEqual(statuses, {'example': 'ok', 'blocked': 'refused'})
+        self.assertEqual(code, 0)
 
     async def test_run_where_no_publisher_found_anything_fails(self):
         # A total outage must not pass as "some publishers partial" (exit 3), which CI accepts.
@@ -367,6 +387,20 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((code, rows, status["listing_pages"]), (2, [], 0))
         self.assertNotIn("/latest", hits)
 
+    async def test_story_path_scopes_a_source_whose_stories_live_outside_its_path(self):
+        # NOW Haber is registered at /now-haber, but its stories live under each news programme's folder:
+        # the path filter dropped all 20,239 sitemap entries (15-20 Dec 2026 run).
+        maps = {'/sitemap.xml': urls(('/Ana-Haber/one-cikan-haber/123456/story', '2026-09-02'),
+                                     ('/Dizi/ozel-sahne/123457/scene', '2026-09-03')),
+                '/Ana-Haber/one-cikan-haber/123456/story': page('News', '2026-09-02'),
+                '/Dizi/ozel-sahne/123457/scene': page('Scene', '2026-09-03')}
+        source = dict(SOURCE, url=f'{BASE}/now-haber', story_path='/one-cikan-haber/')
+        code, rows, status, hits = await self.run_maps(maps, source=source)
+        self.assertEqual(code, 0)
+        self.assertEqual([r['title'] for r in rows], ['News'])
+        self.assertEqual(status['section_skipped'], 1)
+        self.assertNotIn('/Dizi/ozel-sahne/123457/scene', hits)
+
     async def test_source_path_limits_candidates_to_its_edition(self):
         maps = {'/sitemap.xml': urls(('/turkce/articles/one', '2026-09-02'), ('/news/two', '2026-09-03'),
                                      ('/turkcell-three', '2026-09-04')),
@@ -422,7 +456,13 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         skip = backfill.skip_map
         self.assertTrue(skip('https://onedio.com/secure/sitemap/tagsSiteMap.xml.gz'))
         self.assertTrue(skip('https://www.haberler.com/terimler_sitemap.xml'))
-        self.assertFalse(skip('https://www.haberler.com/konu_sitemap.xml'))  # stories grouped by topic
+        # The generic filter keeps topic maps; Haberler drops its own through skip_sitemaps in sources.json
+        # (its topic pages are one-segment /<slug> pages, not stories: 5,406 empty fetches on 15-20 Dec 2026).
+        self.assertFalse(skip('https://www.haberler.com/konu_sitemap.xml'))
+        haberler = next(s for s in json.loads(Path(backfill.__file__).with_name('sources.json').read_text())
+                        if s['slug'] == 'haberler')
+        self.assertTrue(skip('https://www.haberler.com/konu_sitemap.xml', '/', haberler['skip_sitemaps']))
+        self.assertFalse(skip('https://www.haberler.com/sitemap_google_news.xml', '/', haberler['skip_sitemaps']))
         self.assertTrue(skip('https://www.dw.com/tr/auto-topic-sitemap.xml', '/tr/'))
         self.assertTrue(skip('https://www.trthaber.com/sitemaps/pages.xml'))
         # Ramadan timetables and city index pages: ~1,000 page requests each for Habertürk and NTV (15-20 Dec 2026).
@@ -451,6 +491,19 @@ class RegressionTests(unittest.IsolatedAsyncioTestCase):
         _, rows, status, _ = await self.run_maps(maps)
         self.assertEqual(sorted(r['title'] for r in rows), ['First', 'Second'])
         self.assertEqual(status['status'], 'ok')
+
+    async def test_outlet_skip_sitemaps_drops_advertised_and_child_maps(self):
+        robots = f'Sitemap: {BASE}/konu_sitemap.xml\nSitemap: {BASE}/sitemap.xml\n'.encode()
+        maps = {'/konu_sitemap.xml': urls(('/savas', '2026-09-02')), '/sitemap.xml': index('/konu_sitemap2.xml', '/news.xml'),
+                '/konu_sitemap2.xml': urls(('/baris', '2026-09-02')), '/news.xml': urls(('/first', '2026-09-02')),
+                '/first': page('First', '2026-09-02'), '/savas': page('Topic', '2026-09-02'),
+                '/baris': page('Topic', '2026-09-02')}
+        _, rows, status, hits = await self.run_maps(maps, robots, dict(SOURCE, skip_sitemaps=['konu_sitemap']))
+        self.assertEqual(([r['title'] for r in rows], status['status']), (['First'], 'ok'))
+        self.assertFalse({'/konu_sitemap.xml', '/konu_sitemap2.xml', '/savas', '/baris'} & set(hits))
+        self.args.db = Path(self.tmp.name) / 'plain.sqlite3'
+        _, rows, _, _ = await self.run_maps(maps, robots)  # without the setting both topic maps are read
+        self.assertEqual(sorted(r['title'] for r in rows), ['First', 'Topic', 'Topic'])
 
     async def test_gzipped_archive(self):
         body = urls(('/first', '2026-09-02'))

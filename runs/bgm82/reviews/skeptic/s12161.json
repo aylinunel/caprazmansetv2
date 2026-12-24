@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "CHP Kurultay davasında karar: Ekrem İmamoğlu'na hapis cezası verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu siyasi yasaklı hale geldi",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı karar bazı başlıklarda siyasi yasakla, bazılarında hapis cezasıyla, bir başlıkta ise bir başka sanığın beraatiyle birlikte veriliyor.",
-   "alternative_explanation": "Kararın birden çok gerçek unsuru var; başlık uzunluğu ve haberin yazıldığı aşama farklı unsurların seçilmesini açıklayabilir.",
+   "mechanism": "Aynı kararda bir başlık cezai yaptırımı, diğeri siyasi sonucu öne çıkarıyor.",
+   "alternative_explanation": "Karar her iki yaptırımı içeriyor; seçim okur ilgisine göre yapılmış olabilir.",
    "missing_context": [
-    "İlk başlıkların sonradan güncellenip güncellenmediği bilinmiyor."
+    "Gerekçeli karar",
+    "Başlıkların yayın zamanı"
    ]
   },
   {

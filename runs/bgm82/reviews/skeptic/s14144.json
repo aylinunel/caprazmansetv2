@@ -95,11 +95,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 4 tutuklama daha: Bulls Yatırım Başkanı da yeniden gözaltında",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya 3. kez gözaltında!",
      "kind": "behavioral"
     },
     {
@@ -109,7 +114,7 @@
     },
     {
      "source": "text",
-     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltında",
+     "quote": "Fon soruşturması: Bulls Yatırım Yönetim Kurulu Başkanı Akkaya üçüncü kez gözaltında!",
      "kind": "behavioral"
     }
    ],
@@ -119,24 +124,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı gelişmeyi sol tutuklama sayısıyla, türkiyegz gözaltı sayısıyla, memurlar ise yalnızca kişinin adıyla öne çıkarıyor; sayı ile kişi boyutları farklı biçimde ön plana alınıyor.",
-   "alternative_explanation": "Başlık farkları haberin farklı saatlerde ve farklı ajans metinlerinden alınmasından kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı gözaltını veriyor; farklar kaçıncı gözaltı olduğu veya gözaltı sayısı gibi ayrıntılarla sınırlı.",
+   "alternative_explanation": "Gözaltı sayısını ya da tekrarını belirtmek ek ayrıntıdır, farklı bir boyut değildir; serbest bırakılma ise sonraki bir aşamadır.",
    "missing_context": [
-    "Kurumların kullandığı ajans metinleri ve yayın saatlerindeki bilgi farkı."
+    "Gözaltı gerekçesi",
+    "Önceki gözaltıların ayrıntıları"
    ]
   },
   {

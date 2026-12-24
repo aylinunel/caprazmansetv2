@@ -7,22 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Trump çağrı yapmıştı: Nvidia, Jensen Huang’ı yeniden CEO olarak atadı",
+     "quote": "[cumhuriyet · 17:29] Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Nvidia'da Jensen Huang yeniden göreve getirildi: Hisseler yüzde 30 yükseldi",
+     "quote": "[takvim · 17:11] Casusluk skandalı unutuldu: Nvidia CEO'su Jensen Huang yeniden göreve getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Nvidia Yönetim Kurulu, soruşturma sürerken Jensen Huang'ı yeniden CEO'luğa getirdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "'Çin casusu' ile ilişkisi ortaya çıktıktan sonra istifa etmişti; Nvidia, Jensen Huang'ı yeniden CEO olarak atadı",
+     "quote": "[sondakika · 15:07] Nvidia Yönetim Kurulu, soruşturma sürerken Jensen Huang'ı yeniden CEO'luğa getirdi",
      "kind": "behavioral"
     }
    ],
@@ -33,8 +28,7 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
@@ -43,16 +37,15 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     }
    ],
-   "mechanism": "Aynı yeniden atama olgusu başlıklarda farklı boyutlarıyla öne çıkarılıyor: bir başlık Trump'ın çağrısını, biri hisse artışını, biri süren soruşturmayı, biri 'Çin casusu' ilişkisini başa koyuyor.",
-   "alternative_explanation": "Kurumlar olayın farklı anlarını ya da farklı ajans metinlerini kullanmış olabilir; hisse artışı gibi bazı bilgiler sonradan ortaya çıkmış olabilir.",
+   "mechanism": "Aynı atama bir başlıkta hisselerin yükselişiyle (piyasa kazancı), diğerinde 'Casusluk skandalı' ve süren soruşturmayla veriliyor.",
+   "alternative_explanation": "Hisse hareketi ve skandal aynı haberin farklı bağlamları; editörler okuyucu ilgisine göre seçmiş olabilir.",
    "missing_context": [
-    "Kurumların kullandığı ajans ve kaynak metinleri",
-    "Başlıkların yayınlandığı andaki mevcut bilgi"
+    "Haberlerin tam metni",
+    "Soruşturmanın durumu"
    ]
   },
   {

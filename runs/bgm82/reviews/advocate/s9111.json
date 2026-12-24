@@ -231,7 +231,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberler · 16:57] Adı yasak aşk iddialarına karışan Nvidia CEO’su Jensen Huang istifa etti",
+     "quote": "[hurriyet · 17:00] Nvidia CEO'su Jensen Huang istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 17:11] Nvidia CEO'su Jensen Huang istifa etti",
      "kind": "behavioral"
     },
     {
@@ -241,12 +246,12 @@
     },
     {
      "source": "text",
-     "quote": "[birgun · 17:05] Casusluk iddiasıyla gündemdeydi: Nvidia CEO'su Jensen Huang istifa etti",
+     "quote": "[akit · 17:03] Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[anka · 17:44] Nvidia CEO'su Jensen Huang istifa etti, yerine geçici olarak Colette Kress atandı",
+     "quote": "[sol · 16:16] Nvidia CEO'su Jensen Huang 'casusuluk' soruşturmasının ardından istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -256,26 +261,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
       2,
-      3
+      3,
+      4
      ]
     }
    ],
-   "mechanism": "Aynı istifa için Haberler.com ilişki iddiasını, Haber7 hisse düşüşünü, BirGün casusluk iddiasını, ANKA yönetim değişikliğini başlığa taşıyor.",
-   "alternative_explanation": "Kurumların okur kitlesi (ekonomi, magazin, siyaset) farklı boyutların öne çıkmasını açıklayabilir.",
+   "mechanism": "Aynı istifada haber7 piyasa kaybını (hisseler), akit ahlaki skandalı, sol ise casusluk soruşturmasını başlığın noktası yapıyor.",
+   "alternative_explanation": "Hisse düşüşü ayrı bir gelişme olarak eklenmiş olabilir; skandal ve casusluk iddiaları istifanın gerekçesiyle ilgili arka plan.",
    "missing_context": [
-    "Tüm başlıkların aynı bilgi düzeyinde yazılıp yazılmadığı."
+    "Nvidia yönetim kurulu açıklamasının tam metni",
+    "Hisse hareketinin zamanlaması"
    ]
   }
  ]

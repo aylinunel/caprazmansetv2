@@ -144,21 +144,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "AKINCI ve Bayraktar TB2 kara yoluna iniş-kalkış yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli SİHA'lardan kritik başarı! AKINCI ve Bayraktar TB2 kara yoluna iniş ve kalkış yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Her koşulda göreve hazır! AKINCI ve TB2 kara yoluna indi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Akıncı ve Bayraktar TB2 kara yoluna inip kalktı: Sıra Kızılelma’da!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Pist olmadan görev yapacaklar!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakan Uraloğlu, AKINCI ve Bayraktar TB2'nin kara yoluna iniş-kalkış yapmasına ilişkin paylaşım",
      "kind": "behavioral"
     }
    ],
@@ -168,24 +173,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Kurumlar aynı testi veriyor; sabah sonraki adımı, turkiyegz kazanılan kabiliyeti, hurriyet bakanın tepkisini öne çıkarıyor. Ancak bu vurguların hepsi aynı olumlu yönde ve maliyet/fayda gibi karşıt boyutlar değil.",
-   "alternative_explanation": "Farklı vurgular haberin farklı kaynaklardan (şirket, bakan) alınmasından kaynaklanabilir.",
+   "mechanism": "Tüm başlıklar aynı test başarısını öne çıkarıyor; övücü ekler ton farkı, farklı bir boyut değil.",
+   "alternative_explanation": "Farklılık üslup ve ek ayrıntıdan ibaret; karşı bir boyut (maliyet, eleştiri) başlığa taşınmamış.",
    "missing_context": [
-    "Testin maliyeti veya sınırlılığı gibi farklı bir boyutu öne çıkaran başlık"
+    "Testin teknik ayrıntıları ve resmi açıklama metni"
    ]
   },
   {

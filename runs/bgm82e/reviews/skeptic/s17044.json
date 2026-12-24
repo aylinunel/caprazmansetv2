@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 03:05] Çorum'da 5,5 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 15:04] Çorum'da 5.5 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 15:06] Çorum'da deprem: Ankara'da da hissedildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Çorum depremi başlıklarının noktası deprem; hissedilen iller gibi farklar ek ayrıntı. Hatay ve Bulgaristan depremleri ayrı olaylar.",
+   "alternative_explanation": "Ek ayrıntılar bilgi düzeyindeki farklardır.",
+   "missing_context": []
+  }
+ ]
+}

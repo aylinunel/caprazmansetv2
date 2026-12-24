@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 11:10] Zonguldak'ta maden ocağından acı haber! İsimleri belli oldu",
+     "quote": "Zonguldak'ta maden ocağında patlama: 3 can kaybı, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 10:49] Zonguldak'ta maden ocağındaki grizu patlaması: 3 kişi tutuklandı",
+     "quote": "Zonguldak'ta maden ocağında patlama! 3 ölü, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağındaki grizu patlaması: 3 kişi tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +32,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı patlamada Takvim ölenlerin kimliğini, BirGün tutuklamaları öne çıkarıyor.",
-   "alternative_explanation": "Haberler farklı günlerde olayın farklı aşamalarını aktarıyor olabilir.",
+   "mechanism": "Aynı aşamadaki başlıklar aynı bilançoyu veriyor; tutuklama başlıkları sonraki bir aşama.",
+   "alternative_explanation": "Farklı vurgu, haberin farklı anlarından kaynaklanıyor.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Patlamanın nedeni hakkında resmi bilgi"
    ]
   },
   {

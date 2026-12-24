@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emir Sarıgül, etkin pişmanlıktan faydalanarak tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emir Sarıgül ev hapsi kararıyla tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül davasında yeni gelişme: Mustafa Sarıgül'ün oğlu tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir grup başlık tahliyenin etkin pişmanlık gerekçesini, diğeri ev hapsi koşulunu öne çıkarıyor; bunun farklı boyut mu ek ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Etkin pişmanlık bilgisinin kurumlara farklı saatlerde ulaşmış olması mümkün.",
+   "missing_context": [
+    "Mahkeme kararının gerekçesi",
+    "Etkin pişmanlık bilgisinin kaynağı"
+   ]
+  }
+ ]
+}

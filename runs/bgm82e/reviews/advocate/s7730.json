@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 4 isim daha gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK Başkan Yardımcısı dahil 4 kişi sermaye piyasası soruşturmasında gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı gözaltıyı veriyor; birinin unvanı öne alması ayrıntı ekleme. Tutuklama başlıkları ise farklı bir olguya ait.",
+   "alternative_explanation": "Farklılıklar aynı soruşturmanın farklı adımlarının haberleştirilmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Gözaltı ve tutuklama adımlarının tarihleri"
+   ]
+  }
+ ]
+}

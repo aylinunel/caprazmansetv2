@@ -108,21 +108,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Satın aldığı biçerdöverin parasını tahsil için gelen alacaklıları öldüren saldırganın",
+     "quote": "Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "iki genci \"Sizi de öldürürüm\" diye tehdit ettiği anlar ortaya çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Afyonkarahisar’da 8 kişiyi öldüren katil hakkında yeni detaylar: İşte geçmişi",
+     "quote": "8 kişiyi öldüren Afyonkarahisar canisi Eskişehir'de kıskıvrak yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -132,24 +127,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olay Evrensel'de borç anlaşmazlığı, Takvim'de kaçış sırasındaki tehdit anı, A Haber'de şüphelinin geçmişi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı zamanlarda ortaya çıkan yeni bilgileri habere dönüştürmüş olabilir.",
+   "mechanism": "Yakalanma aşamasındaki başlıklar aynı noktayı veriyor; sözcük seçimi farkı ayrı bir boyut oluşturmuyor. Diğer başlıklar farklı aşamalara ait.",
+   "alternative_explanation": "Farklılıklar haberin gelişen aşamalarını (kaçış, yakalanma, ifade, tutuklama) yansıtıyor.",
    "missing_context": [
-    "İddianame"
+    "Olayın zaman çizelgesi"
    ]
   },
   {

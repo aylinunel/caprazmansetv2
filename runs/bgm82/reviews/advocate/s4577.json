@@ -58,6 +58,11 @@
      "source": "text",
      "quote": "Merkezefendi Belediyesi'ne operasyon: Belediye Başkanı Şeniz Doğan ve eşi gözaltında!",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediyesi'nde imar vurgunu: 27 kişi gözaltında",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -74,14 +79,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu Sabah şüpheli sayısıyla (kimlik vermeden), BirGün ise başkan ve eşi kişileri üzerinden öne çıkarıyor (sayı ve kişi).",
-   "alternative_explanation": "Başkanın adının doğrulanma zamanı kurumlar arasında farklı olabilir.",
+   "mechanism": "Aynı operasyonda bir başlık şüphelilerin sayısını, diğeri belediye başkanını ve eşini, bir diğeri iddia edilen suçu haberin konusu yapıyor.",
+   "alternative_explanation": "Erken saatte başkanın gözaltısı doğrulanmamış olabilir; fark bilgi erişiminden kaynaklanabilir.",
    "missing_context": [
-    "Sabah haberinin tam metninde başkanın adının geçip geçmediği"
+    "Başlıkların yazıldığı anda gözaltı listesinin bilinip bilinmediği"
    ]
   },
   {

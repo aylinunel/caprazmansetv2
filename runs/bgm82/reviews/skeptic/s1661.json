@@ -126,13 +126,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Fransa’da hükümet gösterilere karşı sokağa çıkma yasaklarına başladı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Protestolar kontrolden çıktı! Fransa'da sokağa çıkma yasağı ilan edildi",
@@ -142,12 +137,17 @@
      "source": "text",
      "quote": "Fransa'da bazı kentlerde sokağa çıkma yasağı ilan edildi",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Paris ve Lyon'da kısmi sokağa çıkma yasağı 1 gün uzatıldı",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -156,17 +156,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı sokağa çıkma yasağı bir kurumda hükümetin göstericilere karşı tutumu, diğerinde protestoların kontrolden çıkması üzerinden veriliyor.",
-   "alternative_explanation": "Kurumlar farklı yayın saatlerinde, olayın farklı aşamalarını haberleştirmiş olabilir; vurgu farkı bilgi akışından da doğabilir.",
+   "mechanism": "Bazı başlıklar protestoların kontrolden çıkmasını, bazıları idari önlemi öne çıkarıyor; ancak protesto bilgisi arka plan olabilir ve haberler farklı aşamalarda (talimat, ilan, uzatma).",
+   "alternative_explanation": "Protesto vurgusu önlemin gerekçesini veren arka plan bilgisi olabilir.",
    "missing_context": [
-    "Haberlerin yayın sırasındaki olay gelişimi"
+    "Başlıkların aynı karar anına ait olup olmadığı",
+    "Protestoların o saatteki gerçek durumu"
    ]
   },
   {

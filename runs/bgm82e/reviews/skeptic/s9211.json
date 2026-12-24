@@ -1,0 +1,58 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 10:45] TCMB enflasyon tahminlerini yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 11:13] TCMB enflasyon tahminlerini 18. kez yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 13:45] İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 13:54] Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı revizyonu veriyor; bazıları sayı, neden ya da maaş etkisi ekliyor.",
+   "alternative_explanation": "Bu eklemeler başlığın asıl noktası 'tahmin yükseltildi' iken eklenen arka plan ve açıklayıcı olabilir.",
+   "missing_context": [
+    "Karahan'ın sunumunun tam metni",
+    "karar haberinin ayrı bir hizmet haberi olup olmadığı"
+   ]
+  }
+ ]
+}

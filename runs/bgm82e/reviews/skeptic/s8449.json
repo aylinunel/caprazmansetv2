@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "COP31 Liderler Zirvesi’nde akredite basına sınırlı erişim",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Antalya'da COP31 Liderler Zirvesi için trafik düzenlemesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı olgunun farklı boyutlarını değil, zirveyle ilgili farklı olguları (paylaşım, basın erişimi, trafik) aktarıyor.",
+   "alternative_explanation": "Farklılık, kurumların zirvenin farklı gelişmelerini haberleştirmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Emine Erdoğan paylaşımını aynı anda veren kurumların tam metni"
+   ]
+  }
+ ]
+}

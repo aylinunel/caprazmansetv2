@@ -119,16 +119,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray'da Rafael Leao şoku! MR sonucu açıklandı, 4 hafta sahalardan uzak kalabilir",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
+     "quote": "Galatasaray'da Rafael Leao şoku! Yıldız futbolcunun sakatlığında son durum",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Rafael Leao fırtınası! Amedspor maçında rekor kırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rafael Leao'dan sakatlık açıklaması",
      "kind": "behavioral"
     }
    ],
@@ -143,18 +153,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı MR açıklamasını Milli Gazete sahalardan uzak kalma süresini, Sözcü yalnızca sakatlığın belli olduğunu öne çıkararak veriyor. Habertürk'ün spotunda ise oyuncunun 'ciddi sakatlığım yok' sözü yer alıyor; bu oyuncuya ait bir alıntı.",
-   "alternative_explanation": "Süre bilgisi okurun en çok merak ettiği olgu olabilir; kulüp kesin süre vermemiş (Karar).",
-   "missing_context": [
-    "Kulübün resmi açıklamasında süre geçip geçmediği"
-   ]
+   "mechanism": "Kulüp açıklaması sonrası başlıklar aynı noktayı, sakatlık durumunu veriyor; diğerleri maç içi ya da oyuncu açıklaması gibi önceki aşamalar.",
+   "alternative_explanation": "Farklılık gelişen hikâyenin farklı anlarından ve ton eklerinden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "causal-overclaim",

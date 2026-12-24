@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 18:22] Azerbaycan talep etmişti: Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 18:59] Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti! Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 16:41] Cumhurbaşkanı Başdanışmanı Oktay Saral görevinden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı görevden almada bir başlık Azerbaycan'ın talebini, diğeri Saral'ın başörtüsü tutumunu öne koyuyor.",
+   "alternative_explanation": "Bu ifadeler başlığın asıl noktası aynı iken eklenen arka plan cümleleri olabilir; talep iddiası doğrulanmamış.",
+   "missing_context": [
+    "Görevden almanın resmi gerekçesi",
+    "Azerbaycan talebi iddiasının kaynağı"
+   ]
+  }
+ ]
+}

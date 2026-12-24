@@ -60,22 +60,22 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İmamoğlu'nun akrabasına gözaltı! İmamoğlu İnşaat'ın 4 projesine soruşturma",
-     "kind": "statement"
+     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma",
-     "kind": "statement"
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -90,7 +90,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -98,10 +98,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı gözaltında bir kurum kişinin bir siyasetçiyle akrabalığını, bir başkası soruşturmanın konusu olan projeleri, bir diğeri bir itirafçının ifadesini başlığa taşıyor.",
-   "alternative_explanation": "Farklı vurgular haberlerin farklı saatlerde ve farklı bilgi kaynaklarıyla yazılmasından doğabilir.",
+   "mechanism": "Başlıklar aynı gözaltıda itirafçı beyanını, Ekrem İmamoğlu ile akrabalığı ya da ruhsat iddiasını öne alıyor.",
+   "alternative_explanation": "Bunlar aynı olguya dair ayrıntı farkları olabilir; itirafçı bilgisi sonraki bir aşamaya ait olabilir.",
    "missing_context": [
-    "İtirafçı ifadesine ilişkin kaynak metinde yok."
+    "İtirafçı beyanının zamanı",
+    "Haberlerin tam metni"
    ]
   },
   {

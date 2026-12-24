@@ -172,21 +172,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 19:23] CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
+     "quote": "Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Tutuklama sonrası düğmeye basıldı: Rüşvet soruşturmasında Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "quote": "CHP'li belediyede rüşvet operasyonu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanlığı duyurdu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
+     "quote": "CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tutuklanan Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
     }
    ],
@@ -196,24 +201,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı görevden uzaklaştırma için akit başkanın partisini, takvim tutuklama ve rüşvet soruşturmasını, tgrt işlemi yapan bakanlığı başlığa taşıyor; siyasi kimlik, suçlama ve idari süreç boyutları ayrışıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların hangi ayrıntıyı haber değeri yüksek gördüğüne bağlı olabilir.",
+   "mechanism": "Bir başlık görevden uzaklaştırmayı yalın veriyor, diğerleri parti kimliğini ve rüşvet operasyonunu başa alıyor.",
+   "alternative_explanation": "Parti ve suçlama bilgisi arka plan ayrıntısı olarak eklenmiş olabilir; ana nokta değişmiyor olabilir.",
    "missing_context": [
-    "Kurumların önceki tutuklama haberlerindeki vurgular"
+    "Soruşturmanın konusu ve resmi açıklama"
    ]
   },
   {

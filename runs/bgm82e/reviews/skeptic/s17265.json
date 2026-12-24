@@ -1,0 +1,54 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İlahiyatçı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlim adamı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Vefat haberleri aynı noktayı veriyor; diğer başlıklar taziye mesajları ve cenaze gibi farklı olguları ya da açıklayıcı biyografiyi konu ediyor.",
+   "alternative_explanation": "Farklılıklar farklı olguların ve anların (vefat, taziyeler, cenaze) haberleştirilmesinden kaynaklanıyor; biyografi bir açıklayıcı içeriktir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

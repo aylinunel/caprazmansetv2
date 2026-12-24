@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Başkan Erdoğan Antalya'da! BM Genel Sekreteri Guterres ile kritik görüşme",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile zeytin fidanı dikti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile Antalya'da görüştü",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +22,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Görüşmeyi bir başlık 'kritik görüşme' olarak, bir başlık yalın 'görüştü' olarak veriyor; bir başka başlık ise fidan dikimini öne çıkarıyor. Ancak fidan dikimi ayrı bir an ya da olgu olabilir.",
-   "alternative_explanation": "Kurumlar aynı günün farklı etkinliklerini haberleştirmiş olabilir.",
-   "missing_context": [
-    "Fidan dikiminin görüşmeyle aynı etkinlik olup olmadığı"
-   ]
+   "mechanism": "Görüşmeyi veren başlıklar aynı boyutu veriyor; diğer başlıklar ayrı olgulara (COP konuşması, paylaşım, fidan) dayanıyor.",
+   "alternative_explanation": "Farklı başlıklar aynı ziyaretin ayrı olaylarını aktarıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

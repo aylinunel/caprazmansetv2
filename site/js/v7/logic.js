@@ -10,6 +10,21 @@ function matchWords(q) {
   var ws = trFold(q).split(/\s+/).filter(Boolean);
   return function (folded) { return ws.every(function (w) { return folded.indexOf(w) >= 0; }); };
 }
+/* Search order: 0 every word starts a word of the name, 1 the name holds them all, 2 they need the rest of the text too, -1 no
+   match. Name and rest are already folded. rankBy keeps the given order inside each step. */
+function searchRank(q) {
+  var hit = matchWords(q), starts = trFold(q).split(/\s+/).filter(Boolean).map(function (w) {
+    return new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")); });
+  return function (name, rest) {
+    if (!hit(name)) return rest && hit(name + " " + rest) ? 2 : -1;
+    return starts.every(function (r) { return r.test(name); }) ? 0 : 1;
+  };
+}
+function rankBy(list, rank) {
+  var by = [[], [], []];
+  list.forEach(function (x) { var r = rank(x); if (r >= 0) by[r].push(x); });
+  return by[0].concat(by[1], by[2]);
+}
 /* Which side a reader's clicked headlines lean to; "few" below DIET_MIN, so a handful of clicks is never called a leaning. */
 var DIET_MIN = 10;
 function dietLean(left, right) {
@@ -969,11 +984,16 @@ function shareRoute(name) {
   for (var i = 0; i < t.length; i += 2) q.push(encodeURIComponent(t[i]) + "=" + encodeURIComponent(t[i + 1]));
   return "/" + path + (q.length ? "?" + q.join("&") : "");
 }
+/* Olay page: the outlet one step before (-1) or after (+1) cur, in list order, wrapping round and passing over the other side's outlet. */
+function stepOutlet(list, cur, other, dir) {
+  var l = list.filter(function (s) { return s !== other; });
+  return l[(l.indexOf(cur) + dir + l.length) % l.length];
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { dietLean: dietLean, matchWords: matchWords, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewCountsLine: reviewCountsLine, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, weeklySplits: weeklySplits, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, nearestParty: nearestParty, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
-    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute,
+    feedFrom: feedFrom, feedRoute: feedRoute, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };
 }

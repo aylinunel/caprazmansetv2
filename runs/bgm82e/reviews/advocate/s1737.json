@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Partili Çukurova Belediye Başkanı Emrah Kozay ‘yolsuzluk’ soruşturmasında tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çukurova Belediyesine operasyon: Aralarında Başkan Emrah Kozay'ın olduğu 34 kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çukurova Belediye Başkanı Emrah Kozay tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutuklamada bir başlık başkanın partisini, biri toplam tutuklu sayısını, biri yalnızca başkanı öne çıkarıyor.",
+   "alternative_explanation": "Parti ve sayı bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir.",
+   "missing_context": [
+    "Kurumların diğer belediye operasyonlarında parti bilgisini verip vermediği"
+   ]
+  }
+ ]
+}

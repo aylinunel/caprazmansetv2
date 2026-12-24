@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 14:06] CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 11:23] Yargıtay'dan \"mutlak butlan\" kararı: Kılıçdaroğlu yönetimi devam edecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 14:12] CHP'nin şaibeli kurultay davası! Yargıtay'dan \"mutlak butlan\" kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Yargıtay kararında bir başlık reddedilen tarafı (CHP), diğeri devam eden tarafı (Kılıçdaroğlu yönetimi) haberin noktası yapıyor.",
+   "alternative_explanation": "Kılıçdaroğlu yönetiminin devamı kararın doğrudan sonucu; başlık bunu bilgi olarak eklemiş olabilir.",
+   "missing_context": [
+    "Kararın taraflar açısından hukuki sonucunun tam metni."
+   ]
+  }
+ ]
+}

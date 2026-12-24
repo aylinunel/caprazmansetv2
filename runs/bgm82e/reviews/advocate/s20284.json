@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı: \"Yeni iadeler olabilir\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Belediyelerde yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Çiftçi: Sürecin ilerlemesine bağlı olarak yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Birgün başlığı iadelerin 'sürece' bağlanmasını, haber7 iade ihtimalini öne çıkarıyor; ancak trthaber de koşulu başlığa alıyor, fark ayrıntı düzeyinde kalabilir.",
+   "alternative_explanation": "Koşul ifadesi Bakan'ın kendi sözü; kurumlar alıntının farklı uzunlukta bölümünü başlığa almış olabilir.",
+   "missing_context": [
+    "Bakan'ın açıklamasının tam metni",
+    "'Süreç' kavramının bağlamı"
+   ]
+  }
+ ]
+}

@@ -154,55 +154,41 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Şehit olan askerlerden geriye bu görüntüler kaldı",
-     "kind": "statement"
+     "quote": "Eskişehir'de helikopter kazası: 5 eve ateş düştü! Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eskişehir'de helikopterin düştüğü yer havadan görüntülendi",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "Kazanın sebebi henüz açıklanmadı.",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "Eskişehir'de askeri helikopter düştü! MSB'den açıklama geldi: 5 askerimiz şehit olmuştur",
-     "kind": "statement"
+     "quote": "Eskişehir'de kaza kırıma uğrayan helikopterde 5 asker şehit oldu",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kazada kurumlar farklı boyutları öne çıkarıyor: kimi kayıpların kişisel görüntülerini, kimi kaza yerini, kimi kazanın nedeninin bilinmediğini, kimi resmi açıklamayı.",
-   "alternative_explanation": "Farklı vurgular haberlerin olayın farklı anlarında yazılmasından kaynaklanabilir.",
+   "mechanism": "Hürriyet başlığı ailelerin acısını ve kişisel görüntüleri, AA başlığı kazayı ve kayıp sayısını öne alıyor.",
+   "alternative_explanation": "Hürriyet haberi ertesi günün insan öyküsü takibi olabilir; yani farklı bir aşama.",
    "missing_context": [
-    "Haberlerin yayın saatleri arasındaki gelişmeler tam bilinmiyor."
+    "Hürriyet haberinin yayın günü ve aşaması"
    ]
   },
   {

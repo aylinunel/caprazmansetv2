@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "quote": "BDDK Başkanlığına Yusuf Kenan Bağır atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 01:48] BDDK'nın zirvesinde görev değişimi! Yeni başkan Yusuf Kenan Bağır oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 08:39] BDDK'nın yeni başkanı Yusuf Kenan Bağır oldu! Şimşek'in açıklamasından sonra atama kararı geldi",
+     "quote": "Fon vurgununun ardından BDDK’da yeni dönem: Şahap Kavcıoğlu’nun yerine Yusuf Kenan Bağır atandı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atama için t24 selefin hakkındaki soruşturma iznini, Takvim kurumun zirvesindeki görev değişimini, Milli Gazete Şimşek'in açıklamasından sonraki zamanlamayı başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar atamanın farklı olgusal bağlamlarını seçmiş olabilir; hepsi doğrulanabilir bilgiler.",
+   "mechanism": "Başlıklar aynı atamayı veriyor; fon soruşturmasına gönderme arka plan cümlesi olarak ekleniyor.",
+   "alternative_explanation": "Selefin soruşturması atamanın bağlamıdır; ana nokta değişmiyor.",
    "missing_context": [
-    "Atamanın resmi gerekçesi açıklanmamış."
+    "Atamanın gerekçesi"
    ]
   },
   {

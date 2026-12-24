@@ -97,16 +97,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "MİT ve Emniyet'ten FETÖ operasyonu: 6 gözaltı",
+     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "14 ilde FETÖ operasyonu: 29 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Ankara'da FETÖ operasyonu: 6 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Osmaniye’de FETÖ operasyonu: 5 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -121,17 +131,19 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı Ankara operasyonu için bazı kurumlar operasyonu yapan kurumları, bazıları yeri öne çıkarıyor; ancak bu fark maliyet/fayda veya kazanan/kaybeden gibi ayrı boyutlar değil.",
-   "alternative_explanation": "Fark resmi açıklamanın hangi kaynaktan alındığına bağlı olabilir.",
+   "mechanism": "Aynı İzmir operasyonunu veren başlıklar aynı boyutu öne çıkarıyor; diğer başlıklar ayrı operasyonlar.",
+   "alternative_explanation": "Başlık farkları farklı olayların aynı kümede toplanmasından kaynaklanıyor.",
    "missing_context": [
-    "Olgunun farklı bir boyutunu öne çıkaran başlık"
+    "Olay kümesindeki operasyonların ayrıştırılması"
    ]
   },
   {

@@ -47,23 +47,28 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 01:22] Marmara'da fırtına alarmı: BUDO 8 seferini iptal etti",
+     "quote": "BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 01:22] BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
+     "quote": "BUDO'nun 10 seferi iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Marmara'da fırtına alarmı. BUDO seferleri iptal edildi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
@@ -71,14 +76,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
     }
    ],
-   "mechanism": "TGRT bölgesel fırtınayı başlığa taşıyor, AA iptali ve nedenini aktarıyor; ancak ikisi de aynı neden-sonuç boyutunu verdiğinden farklı bir boyut öne çıkarıldığı belirsiz.",
-   "alternative_explanation": "Fark yalnızca ayrıntı düzeyinde olabilir.",
+   "mechanism": "Başlıklar sefer iptalini veriyor; 8 ve 10 sefer farkı farklı günlerin/anların iptalleri.",
+   "alternative_explanation": "Fırtına ifadesi nedeni açıklayan ayrıntı; ayrı bir boyut değil.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "İki iptal duyurusunun tarihleri"
    ]
   },
   {

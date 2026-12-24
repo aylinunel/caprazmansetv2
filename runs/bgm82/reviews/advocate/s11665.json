@@ -38,7 +38,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -47,12 +47,12 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "quote": "[aksam · 00:29] Fon soruşturmasında 21 şirkete kayyum atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 9 şirkete kayyum: Adil Katılım Bankası ve Altınbaş Holding de listede",
+     "quote": "\"Fon\" soruşturmasında dev operasyon: 21 şirkete TMSF kayyım atandı",
      "kind": "behavioral"
     }
    ],
@@ -68,17 +68,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kayyum sürecini bir başlık kişilerin mallarına el konulmasıyla, bir başkası şirket sayısıyla, bir diğeri listedeki tanınmış şirketlerle öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı kararları (ilk 21 şirket, sonraki 4-9 şirket) haberleştirmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Cumhuriyet mal varlığına el konulmasını öne alıyor, akşam yalnızca kayyum atamasını veriyor; bu, aynı noktaya ek ayrıntı olabilir.",
+   "alternative_explanation": "El koyma ve kayyum aynı açıklamada iki ayrı karar; kurumlar hangisini öne alacağını haber değeri üzerinden seçmiş olabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
   },
   {
    "card_id": "causal-overclaim",

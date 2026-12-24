@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "Otopsi: MasterChef şampiyonu Eren Kaşıkçı kalp damar hastalığından öldü",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Şef Eren Kaşıkçı’nın kesin ölüm nedeni! Otopsi raporunda kanser bulgusu... Beyninde erime görüldü",
+     "quote": "Ünlü şef Eren Kaşıkçı'nın otopsi raporu ortaya çıktı",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı otopsi raporunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: ölüm nedeni, tiroid kanseri, beyin bulgusu.",
-   "alternative_explanation": "Rapor birden çok bulgu içeriyor; kurumlar farklı bulguları haber değeri yüksek gördükleri için seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı otopsi raporunu veriyor; farklar rapordan seçilen tıbbi ayrıntıda.",
+   "alternative_explanation": "Farklı bulguların başlığa alınması aynı noktaya eklenmiş ayrıntı; ayrı bir boyut değil.",
+   "missing_context": [
+    "Otopsi raporunun tam içeriği"
+   ]
   },
   {
    "card_id": "loaded-language",

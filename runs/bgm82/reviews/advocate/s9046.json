@@ -3,8 +3,18 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 19:18] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık Adli Tıp raporuna itiraz etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 19:19] Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık, Adli Tıp raporuna itiraz etti",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[akit · 19:57] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık Adli Tıp’ın ‘zehirlenmedi’ raporuna itiraz etti",
@@ -12,17 +22,7 @@
     },
     {
      "source": "text",
-     "quote": "[ensonhaber · 19:48] Başsavcılık, Kozinoğlu'nun Adli Tıp Kurumu raporuna itiraz etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[tgrt · 20:03] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Savcılık adli tıp raporuna itiraz etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "mezardan alınan örneklerde tespit edilen antimonun kaynağının açıklanmasını ve cezaevinde tükettiği gıdaların incelenmesini istedi.",
+     "quote": "[turkiyegz · 19:40] Kaşif Kozinoğlu dosyasında dikkat çeken hamle! Başsavcılıktan Adli Tıp raporuna itiraz",
      "kind": "behavioral"
     }
    ],
@@ -32,25 +32,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı itirazı veren başlıklardan biri raporun 'zehirlenmedi' sonucunu öne çıkarıyor, diğerleri itirazı soruşturmanın yeni bir gelişmesi olarak veriyor; bir led antimon ve gıda incelemesi taleplerini öne alıyor.",
-   "alternative_explanation": "Farklılıklar kuruluşların dilekçeden aktardığı ayrıntı düzeyine bağlı olabilir.",
-   "missing_context": [
-    "İtiraz dilekçesinin tam içeriği"
-   ]
+   "mechanism": "Başlıklar aynı itirazı veriyor; 'zehirlenmedi' ya da 'dikkat çeken hamle' ifadeleri ek ayrıntı ve nitelendirme.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; başlıkların ana noktası itiraz.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

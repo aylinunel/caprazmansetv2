@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım ve Orman Bakanlığı: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2 bozayı öldürülmüştü! Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıkların asıl noktası müdürün görevden alınması; farklar arka plan cümlesindeki fiil seçimi ve kaynağın belirtilmesi.",
+   "alternative_explanation": "Fiil seçimi (\"katledildi\"/\"öldürülmüştü\") ton farkı; Bakanlık adı kaynak bilgisi; ayrı bir boyut yok.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni",
+    "Soruşturmanın durumu"
+   ]
+  }
+ ]
+}

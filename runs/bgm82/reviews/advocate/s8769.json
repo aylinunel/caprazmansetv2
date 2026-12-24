@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Faizsiz ev ve araba almak için tasarruf finansmanlarına yatırım yapan binlerce kişinin beklediği haber geldi",
+     "quote": "Emlak Katılım; Katılımevim ve Birevim'i satın aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emlak Katılım; Katılımevim, Birevim ve İktisat Katılım'ın devri için gerekli izinleri aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Dev Satın Alma Resmen Tamamlandı",
+     "quote": "Katılımevim ve Birevim için yeni dönem! Devir için onay çıktı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı devir Takvim'de tasarruf sahiplerinin beklentisi, AA'da izin süreci, Onedio'da işlemin büyüklüğü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Kurumlar farklı okuyucu kitlelerine hitap ediyor olabilir.",
+   "mechanism": "Bir başlık alıcı bankayı, diğeri devredilen şirketlerin yeni dönemini öne çıkarıyor; bu, cümle öznesinin değişmesi ile sınırlı da olabilir.",
+   "alternative_explanation": "Fark, KAP açıklamasının farklı yerlerinin özetlenmesinden ve hedef okur kitlesinden kaynaklanabilir.",
    "missing_context": [
-    "KAP açıklamasının tam metni"
+    "KAP bildiriminin tam metni",
+    "Tasarruf sahipleri için sonuçlar"
    ]
   },
   {

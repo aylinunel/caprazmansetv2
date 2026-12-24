@@ -39,16 +39,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[onedio · 14:52] Cristiano Ronaldo Portekiz Milli Takımı'nı Resmen Bıraktı: 23 Yılda 234 Maç, 146 Gol",
+     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'na veda etti: 23 yıllık kariyer sona erdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[milligazete · 14:21] Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'nı bıraktı",
      "kind": "behavioral"
     }
    ],
@@ -58,22 +63,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı emeklilik haberinde Onedio başlıkta kariyer istatistiklerini, Milli Gazete ayrılığın nedeni olarak bir 'olay'ı öne çıkarıyor.",
-   "alternative_explanation": "Her iki boyut da olgunun meşru parçası; fark başlık uzunluğu ve sahip olunan ayrıntılardan kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı veda haberini veriyor; kariyer süresi ve merak uyandıran ifade ek ayrıntı.",
+   "alternative_explanation": "Ayrıntı veya üslup farkı; başlıkların konusu aynı karar.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Ronaldo'nun açıklamasının tam metni"
    ]
   },
   {

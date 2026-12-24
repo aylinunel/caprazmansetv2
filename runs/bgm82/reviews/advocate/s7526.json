@@ -277,22 +277,32 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aksam · 00:12] Netanyahu'ya kötü haber!",
+     "quote": "[yenisafak · 22:33] İsrail'de hükümet kurma yetkisi Eisenkot'a verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eisenkot'a hükümeti kurması için 28 gün süre verilecek",
+     "quote": "[hurriyet · 22:49] İsrail'de yeni hükümeti kurma görevi Eisenkot’a verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haber7 · 23:18] Herzog, hükümet kurma yetkisini Eisenkot'a verdi! Netanyahu'dan darbe girişimi gibi çağrı",
+     "quote": "[sondakika · 19:40] Netanyahu’ya soğuk duş! İsrail'de hükümet kurma yetkisi Eisenkot'a verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Arap partilerinin desteklediği Eisenkot'u zorlu bir uzlaşma arayışı bekliyor",
+     "quote": "[aksam · 00:12] Netanyahu'ya kötü haber! İsrail'de hükümet kurma görevi Eisenkot'a verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 09:55] Netanyahu'ya ağır darbe! Hükümet kurma görevi Eisenkot'a",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 22:34] İsrail Cumhurbaşkanı Herzog, hükümeti kurma görevini Gadi Eisenkot'a verdi",
      "kind": "behavioral"
     }
    ],
@@ -302,26 +312,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
       2,
-      3
+      3,
+      4,
+      5
      ]
     }
    ],
-   "mechanism": "Aynı görevlendirme için Akşam Netanyahu'nun kaybını, Yeni Şafak süreç takvimini, Haber7 Netanyahu'nun tepkisini, DW Türkçe Arap partilerinin desteği ve zorlu uzlaşmayı öne çıkarıyor.",
-   "alternative_explanation": "Vurgular farklı okur ilgilerine yanıt veren olağan editoryal seçimler olabilir.",
+   "mechanism": "Aynı görevlendirme bazı başlıklarda Netanyahu'nun kaybı (soğuk duş, kötü haber, ağır darbe) olarak, bazılarında ise Herzog'un usule ilişkin kararı olarak sunuluyor: kaybeden ile işlem boyutu.",
+   "alternative_explanation": "Netanyahu'nun konumu haberin doğal arka planı; kaybeden vurgusu okur ilgisine yönelik başlık alışkanlığı olabilir.",
    "missing_context": [
-    "Başlıkların aynı bilgi düzeyinde yazılıp yazılmadığı."
+    "Haberlerin tam metinleri",
+    "Netanyahu cephesinin açıklamaları"
    ]
   }
  ]

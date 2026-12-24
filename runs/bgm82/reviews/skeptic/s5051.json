@@ -3,11 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dünya Gazetesi’nin sahibi gözaltında",
+     "quote": "Dünya Gazetesi’nin ortağı Umut Güner gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya Gazetesi'nin patronu Umut Güner fon soruşturmasından gözaltında",
      "kind": "behavioral"
     },
     {
@@ -22,22 +27,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı gözaltını bir kurum kişinin medya sahipliği üzerinden, bir başkası fon soruşturmasının yeni aşaması olarak ve gazete adını anmadan veriyor.",
-   "alternative_explanation": "Kişinin kamuoyunda en tanınan sıfatı ya da soruşturmanın adı haber başlığı için doğal seçimlerdir.",
+   "mechanism": "Başlıklar aynı gözaltıyı veriyor; sahip/ortak/patron farkı kimlik ayrıntısı.",
+   "alternative_explanation": "Kimlik tanımı farkı ayrı bir boyut oluşturmuyor; konu her yerde gözaltı.",
    "missing_context": [
-    "Gözaltı gerekçesine dair resmi açıklama"
+    "Güner'in şirketteki resmi unvanı"
    ]
   },
   {

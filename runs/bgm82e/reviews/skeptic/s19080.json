@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıl önce öldürülen Çağla Tuğaltay cinayetinde 5 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık adli inceleme rakamlarını, diğeri gözaltı sonucunu öne çıkarıyor.",
+   "alternative_explanation": "Parmak izi ve DNA sayıları, aynı gözaltı haberine eklenmiş bir ayrıntı olabilir; kartın istisnası bu durumu kapsıyor.",
+   "missing_context": [
+    "Bakanlık açıklamasının tam metni",
+    "Gözaltı sayısının 7'ye çıktığı anın zamanı"
+   ]
+  }
+ ]
+}
