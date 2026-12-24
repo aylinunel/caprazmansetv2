@@ -1282,12 +1282,13 @@ ol.v7-read{margin:0;padding-left:20px;display:grid;gap:6px;font-size:var(--fs-m)
 .or-hm{text-align:center;font-family:var(--ff-m);font-size:var(--fs-s);padding:6px 8px;border-radius:3px;color:var(--ink);
   background:color-mix(in srgb,var(--seq4) var(--v),var(--surface))}
 .or-sc{position:relative;padding:20px 0 22px 22px}
-.or-scp{position:relative;height:360px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-right:56px}
+.or-scp{position:relative;height:440px;border-left:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-right:56px}
 .or-mx,.or-my{position:absolute;background:none;pointer-events:none}
 .or-mx{top:0;bottom:0;border-left:1px dashed var(--line2)}.or-my{left:0;right:0;border-top:1px dashed var(--line2)}
 .or-dot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
-.or-dot::before{content:"";width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--c) 40%,var(--surface));border:2px solid var(--c)}
-.or-dot span{position:absolute;left:34px;font-size:0.75rem;white-space:nowrap;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper);pointer-events:none}
+.or-dot::before{content:"";width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--c) 40%,var(--surface));border:2px solid var(--c);position:relative;z-index:1} /* z: a visible dot wins over a neighbour's 44px target */
+.or-dot span{z-index:2;position:absolute;left:34px;font-size:0.75rem;white-space:nowrap;text-shadow:0 0 3px var(--paper),0 0 3px var(--paper);pointer-events:none}
+.or-lead{position:absolute;left:50%;top:50%;height:1px;background:var(--muted);transform-origin:0 0;pointer-events:none}
 .or-dot:hover::before,.or-dot:focus-visible::before{background:var(--c)}
 .or-sx{position:absolute;bottom:0;right:0;font-size:var(--fs-s);color:var(--muted);font-family:var(--ff-m)}
 .or-sy{position:absolute;top:2px;left:22px;font-size:var(--fs-s);color:var(--muted);font-family:var(--ff-m)}
@@ -1757,7 +1758,6 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 :root[data-theme="dark"] .cc-glare{--g:var(--ink)}
 /* finding scene: the claim pins over its chart (desktop), so it carries the page colour */
 .v7-find[data-m] .v7-claim{position:relative;z-index:2;background:var(--paper)}
-.v7-claim.is-pin{background:var(--paper);box-shadow:0 1px 0 var(--line),0 -48px 0 var(--paper);z-index:3}
 
 /* glass field near the section heads */
 .p-glass{position:absolute;top:30px;right:60px;width:min(40%,440px);height:110px;pointer-events:none;z-index:0}
@@ -2239,7 +2239,8 @@ html.menu-lock:has(.qs){background:color-mix(in srgb,rgb(27,24,19) 45%,var(--pap
 .bx-b{font:500 var(--fs-s) var(--ff-m);color:var(--ink2);background:none;border:0;border-bottom:1px dashed var(--line2);padding:2px 0;margin-left:6px;cursor:pointer}
 .bx-b[aria-expanded=true]{color:var(--ink)}
 .bx-t{display:block;max-width:46ch;margin:6px 0 4px;padding:8px 12px;font-size:var(--fs-s);line-height:1.5;color:var(--ink2);background:var(--surface,var(--paper));border:1px solid var(--line2);border-radius:var(--r-s)}
-.xcard .bx,.xcard .yz-badge{position:relative;z-index:2}
+/* real links and buttons sit above the stretched card link */
+.xcard .bx,.xcard .yz-badge,.xcard a:not(.xstretch),.xcard button{position:relative;z-index:2}
 @media (max-width:600px){.bx-b{min-height:44px;min-width:44px;padding:12px 4px}}
 .bx-t[hidden]{display:none}
 

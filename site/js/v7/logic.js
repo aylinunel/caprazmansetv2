@@ -1075,8 +1075,37 @@ function stepOutlet(list, cur, other, dir) {
   var l = list.filter(function (s) { return s !== other; });
   return l[(l.indexOf(cur) + dir + l.length) % l.length];
 }
+/* Scatter labels: each dot {x, y} (centre) with a label {w, h} goes right, left, above, below or diagonal of it, else further out
+   with a leader line; always clear of dots, other labels and lines, and inside box [x0, y0, x1, y1]. Crowded dots choose first.
+   Returns the label's top-left (lead: where the line ends), or null: hide it. */
+function placeLabels(dots, box) {
+  var out = dots.map(function () { return null; }), labels = [], wires = [];
+  var disc = dots.map(function (d) { return [d.x - 8, d.y - 8, d.x + 8, d.y + 8]; });
+  var near = function (d) { return dots.filter(function (o) { return Math.abs(o.x - d.x) < 80 && Math.abs(o.y - d.y) < 24; }).length; };
+  var clear = function (r, list) { return !list.some(function (u) { return r[0] < u[2] && r[2] > u[0] && r[1] < u[3] && r[3] > u[1]; }); };
+  var order = dots.map(function (d, i) { return i; }).sort(function (a, b) { return near(dots[b]) - near(dots[a]); });
+  [0, 24, 40, 58, 76].forEach(function (gap) { order.forEach(function (i) {
+    if (out[i]) return;
+    var d = dots[i], w = d.w, h = d.h, mx = d.x - w / 2, my = d.y - h / 2, r = d.x + 10, l = d.x - 10 - w, up = d.y - 9 - h, dn = d.y + 9;
+    var spots = !gap ? [[r, my], [l, my], [mx, up], [mx, dn], [d.x + 6, up + 4], [d.x + 6, dn - 4], [d.x - 6 - w, up + 4], [d.x - 6 - w, dn - 4]]
+      : [[1, 0], [-1, 0], [0, -1], [0, 1], [1, -1], [1, 1], [-1, -1], [-1, 1]].map(function (v) { return [mx + v[0] * (gap + w / 2), my + v[1] * gap]; });
+    spots.some(function (p) {
+      var x = p[0], y = p[1], rect = [x, y, x + w, y + h], line = [], end = null;
+      if (x < box[0] || y < box[1] || x + w > box[2] || y + h > box[3] || !clear(rect, disc) || !clear(rect, labels) || !clear(rect, wires)) return false;
+      if (gap) {
+        end = [Math.max(x - 2, Math.min(d.x, x + w + 2)), Math.max(y, Math.min(d.y, y + h))];
+        for (var t = 1; t <= 12; t++) { var px = d.x + (end[0] - d.x) * t / 12, py = d.y + (end[1] - d.y) * t / 12; line.push([px - 1, py - 1, px + 1, py + 1]); }
+        /* a line over another dot reads as that dot's; the first few points may sit under a dot touching this one */
+        var other = disc.filter(function (u, j) { return j !== i && clear(disc[i], [u]); });
+        if (!line.every(function (s) { return clear(s, labels) && clear(s, other); })) return false;
+      }
+      labels.push(rect); wires.push.apply(wires, line); out[i] = { x: x, y: y, lead: end }; return true;
+    });
+  }); });
+  return out;
+}
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { placeLabels: placeLabels, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
