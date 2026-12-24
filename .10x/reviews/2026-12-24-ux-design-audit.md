@@ -8,8 +8,8 @@ trust: the page shows something that is not quite true, or waits without saying 
 length, text size and overflow; scripted keyboard, back, slow-connection, empty-search and feedback walkthroughs; counts from the data
 files; causes read in the source. Lenses: front end (frontend engineering, design engineering), back end (error handling, performance
 and scaling), plus the accessibility and UX methods. The React parts do not apply: the site is plain JavaScript.
-**Not covered:** topic pages (`#/konu`: the address used was wrong and showed "bulunamadı"), the season and event maps under Anlatı,
-real readers, a real phone, Safari, a screen reader. "Effect" describes a risk, not observed behaviour.
+Topic pages and the two Anlatı maps were missed at first and checked in the supervision pass at the end (size, overflow and a look, no axe scan).
+**Not covered:** real readers, a real phone, Safari, a screen reader. "Effect" describes a risk, not observed behaviour.
 **Labels.** NEW: not in the earlier reviews. OPEN: already listed in `.10x/specs/2026-12-22-ux-remaining-fixes.md`.
 
 ## Fix first
@@ -55,16 +55,61 @@ real readers, a real phone, Safari, a screen reader. "Effect" describes a risk, 
 
 ## What works well
 
-- No sideways page scrolling at 390 px or 1280 px on any address, nor at 320 px on the eight tried.
+- No sideways page scrolling on the pages first scanned at 390 px and 1280 px, nor at 320 px on the eight tried. (Corrected: Olay haritası does slide, see S1.)
 - Dark mode: no contrast failures found by the scan.
 - Back returns to the same place in the list (5,000 px → 5,000 px).
 - The "Hata notu al" form now says plainly that the note is not sent to anyone.
 - The side-by-side panel on event pages is the clearest expression of the idea. Staged loading: home 1.0 MB instead of 52.5.
 
+## Supervision pass (design critique)
+
+The same reviewer went over the audit again with the design-critique method: shaky claims re-tested, missed pages opened, and every main
+finding given a principle and a severity (0 none, 1 cosmetic, 2 minor, 3 major, 4 blocks the task). It is a second pass, not an
+independent second opinion.
+
+**Reader and task assumed:** someone who opens a link, often on a phone, and wants to see how outlets told one story. A short visit, so the
+first screens must do the work. No reader research supports this yet.
+
+**Corrected:** "no sideways scrolling on any address" was wrong (S1). A3 was rated too high: the full headline is one tap away.
+**Confirmed on re-test:** the three outlets in A2 are under "Yerleşimsiz" in the picker; the section positions in B3; the 35 outlets in B4.
+
+### Found in the missed pages
+
+| # | Finding | Evidence | Principle | Sev. | Fix |
+|---|---|---|---|---|---|
+| S1 | Olay haritası slides sideways on a phone-width screen. | A sideways scroll moved the whole page 115 px. Hidden "başlıkta yok" labels (`.an-vh`, 139 of them) are placed outside the table's own scroll box. | H4 consistency; WCAG 1.4.10 | 3 | Give the table's scroll box `position:relative`. |
+| S2 | Olay haritası does not show which week is selected. | The newest week, "5–11 Aralık", is selected but sits 1,682 px to the right; the row opens at September. The same happens on desktop. | H1 status; H6 recognition | 3 | Newest week first, or scroll the selected one into view. |
+| S3 | Colours without a name on Olay haritası. | Beige bands and dots stand for outlets without a placement, but the legends list only left, centre and right. | H6 recognition | 2 | Fix with A2. |
+| S4 | Topic pages are the longest on the site. | "Belediyeler" is 30,115 px on a phone, about 36 screens, with no filter or sorting. | Hick's Law; Miller's Law | 3 | First 20 cards, then "Daha fazla göster". Fix with B3. |
+
+The flow chart there has labels of 5.1 px on a phone, smaller than anything listed in B8.
+
+### Severity of the audit's findings
+
+| Sev. | Findings | Principle broken |
+|---|---|---|
+| 3, could be 4 | A1 mixed events | H2 match with the real world. 4 if a sample shows it is common, because comparing one event is the whole task. |
+| 3 | A2 unplaced shown as centre | H2; Law of Similarity: same colour, different meaning |
+| 3 | A4 endless wait | H1 status; H9 recovery. Past 10 s people take a page for broken. |
+| 3 | A5 lost focus | H1; WCAG 2.4.3 and 4.1.3 |
+| 3 | B2 old news first (raised) | Serial position: the first cards decide what the site seems to be |
+| 3 | B3 long pages, B8 tiny chart text | Miller's Law; H8 |
+| 2 | A3 cut headlines (lowered), B1, B4, B5, B6, B7, B9, B11 | H4 for A3 and B4; H8 for B1, B6, B9; H1 for B5; H6 for B7; H9 for B11 |
+| 1 | B10, B12 and the polish list | H4, H8 |
+
+### What the audit had missed about the whole
+
+- **The words that carry the comparison are weak in every list.** On the topic page many cards show "BirGün —" or a single "dev". B6 is
+  minor on one card, but the list is where a reader decides whether to open an event. Hiding empty rows is small and changes no method.
+- **Two pages answer the same question.** "En uzak iki anlatı" is on the event page and on Olay haritası, reached by different menus. Test with
+  readers whether they see the difference before merging anything.
+
 ## Suggested order
 
-1. **One small round, no redesign:** A2, A3, A4, A5, B5, B7, B9, B12 and the polish list.
-2. **Freshness and focus:** B1, B2, B10, B11, B4.
-3. **Own projects:** A1 (clustering), B3 with B8 (phone layout), B6 (word choice, a method change).
+1. **One small round, no redesign:** S1, S2, A2 with S3, A4, A5, B2, B7, then A3, B5, B9, empty word rows, B12 and the polish list.
+2. **Measure before building:** read a sample of 100 events to learn how common A1 is. Its size decides whether it goes ahead of everything else.
+3. **Freshness and clarity:** B1, B4, B10, B11.
+4. **Own projects:** A1 (clustering), B3 with S4 and B8 (phone layout), B6 (word choice, a method change).
+5. **Five readers on their own phones,** one task: "find how two outlets told the same story". Nothing here replaces that.
 
 Still waiting for the owner from earlier: D1 contact address, D2 Turkish concept names, D3, D4.
