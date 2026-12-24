@@ -34,7 +34,7 @@ function kuFirst(k) {
 /* Titles before power holders' names: this outlet's share per person it names in 20+ headlines, and the outlets' median. */
 function respectTot() { return wholeTotal("respect", function () { return respectCounts(D.A); }); }
 function kuRespect(k) {
-  var R = respectTot(), mine = R[k] || {}, ok = function (s, a) { return R[s][a] && R[s][a][1] >= 20; };
+  var R = respectTot(), mine = R[k] || {}, ok = function (s, a) { return R[s] && R[s][a] && R[s][a][1] >= 20; };
   return RESPECT_ACTORS.filter(function (x) { return ok(k, x[0]); }).map(function (x) {
     return { name: x[1], n: mine[x[0]][1], v: mine[x[0]][0] / mine[x[0]][1],
       med: median5(Object.keys(R).filter(function (s) { return ok(s, x[0]); }).map(function (s) { return R[s][x[0]][0] / R[s][x[0]][1]; })) };
@@ -97,15 +97,15 @@ function kurumFindings7(s) {
     read: "Nokta bu kurum, dikey çizgi kurumların ortancası. “Fail belirsiz ölüm”, “hayatını kaybetti” gibi kimin yaptığını yazmayan ölüm başlıklarının, ölüm geçen bütün başlıklara oranı; diğerleri tüm Türkçe başlıkların payı. “Duyuma dayalı”: iddia, “göre”, bildirildi gibi kalıplar; “kendi tırnağı”: konuşan belirtilmeden tırnağa alınan söz; “aktarılan tırnak”: konuşana ya da söze bağlanan tırnak; “kaynak belirtilmiş”: başlıkta konuşan ya da kaynak var. En az 30 ilgili başlığı olan kurumlar karşılaştırılır.",
     table: vzTable(["Kalıp", "Başlık", "Bu kurum", "Kurumların ortancası"], gr.map(function (r) { return [r.name, orN(r.n), orPc(r.v), orPc(r.med)]; })),
     how: "Kalıplar sözlükle işaretlenir (validation/turkishlab); bir kalıp tek başına niyet göstermez, kurumlar arası fark başlık yazım alışkanlığını da yansıtır." });
-  var fp = kuFp(s).filter(function (x) { return x.value > 0; }), top = fp.filter(function (x) { return x.n >= 5; })[0];
+  var fp = STAT[s].pol < 20 ? [] : kuFp(s).filter(function (x) { return x.value > 0; }), top = fp.filter(function (x) { return x.n >= 5; })[0];
   if (fp.length) blocks += findingBlock({ id: "kurum-parmak",
     claim: top && top.value >= 1.5 ? "En belirgin farkı <b>" + esc(kuName(top.k)) + "</b> yapısında: bu kurum ona bütün haberlerin ortalamasından " + dec(top.value, 1) + " kat sık başvuruyor." :
-      "Hiçbir yapıya bütün haberlerin ortalamasından belirgin biçimde sık başvurmuyor.",
+      (fp[0].value >= 1.5 ? "En az beş başlıkta görülen hiçbir" : "Hiçbir") + " yapıya bütün haberlerin ortalamasından belirgin biçimde sık başvurmuyor.",
     viz: fig("cfp", "bu kurum ÷ bütün haberlerin ortalaması"),
     read: "Bir yapının oranı, bu kurumun siyasi başlıklarındaki görülme payının bütün kurumların payına bölünmesiyle bulunur. 1× ortalama demektir; 2×, o yapıya iki kat sık başvurulduğu. Sayı yerine oran kullanılır, çünkü çok haber veren kurum her şeyden daha çok tetikler.",
     table: vzTable(["Yapı", "Başlık", "Ortalamanın katı"], fp.map(function (x) { return [x.label, x.n, x.display]; })) });
   var fs = kuFirst(s);
-  if (fs) blocks += findingBlock({ id: "kurum-ilk",
+  if (fs && mine.length >= 20) blocks += findingBlock({ id: "kurum-ilk",
     claim: "Verdiği olayların " + orPcS(fs.v, "de") + " ilk o verdi.",
     viz: fig("cfirst", "ilk veren payı · bu kurum ve kurumların ortancası"),
     read: "Nokta bu kurum, dikey çizgi kurumların ortancası (" + orPc(fs.med) + "). " + kuLink("hiz", "hiz-ilk", "Bütün kurumlarla ilk veren payı →"),
