@@ -803,3 +803,8 @@ test("shareName/shareRoute round-trip through a plain #name", () => {
   for (const bad of ["", "view", "bu-hafta", "constructor-a", "comment-12", "settings", "/olay?e=s1", "olay-", "olay--s1", "olay-Zzz", "olay-ZFF", "olay-a_b", "olaylar-q", "olay-s1-a-b-c-d-", null]) assert.equal(L.shareRoute(bad), null, String(bad));
   assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
 });
+
+test("reader-facing counts are written the Turkish way", () => {
+  assert.match(L.lensSentence("Sabah", "loaded", { n: 1274, rr: 2.1, lo: 1.5, hi: 2.8, strong: true }), /1\.274 haber/);
+  assert.match(L.outletKisaca({ name: "Takvim", events: 3887, total: 21229 })[0], /3\.887 olayı/);
+});

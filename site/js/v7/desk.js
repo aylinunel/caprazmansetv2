@@ -138,7 +138,7 @@ function deskTabs() {
   return '<nav class="desk-tabs" aria-label="Kuyruklar">' + DESK_GROUPS.map(function (g) {
     /* In blind mode no count derived from the AI queues is shown. */
     var blind = DESK.g === "kor", n = g[0] === "kor" ? blindPackets().length : blind ? 1 : deskItems(g[0]).length; if (!n) return "";
-    return '<button class="subtab' + (g[0] === DESK.g ? " on" : "") + '" data-desk="group" data-v="' + g[0] + '">' + esc(g[1]) + (blind ? "" : ' <span class="mono">' + n + "</span>") + "</button>";
+    return '<button class="subtab' + (g[0] === DESK.g ? " on" : "") + '" data-desk="group" data-v="' + g[0] + '">' + esc(g[1]) + (blind ? "" : '&nbsp;<span class="mono">' + orN(n) + "</span>") + "</button>";
   }).join("") + "</nav>";
 }
 function pgDesk(q) {

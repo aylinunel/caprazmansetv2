@@ -120,6 +120,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await until(page, () => !document.querySelector("[data-cm-wait]"), null, 30000);
     await page.waitForFunction(() => !document.getElementById("app").classList.contains("intro"), null, { timeout: 6000 }).catch(() => {}); /* measure after the intro zoom */
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
+    const polish = await page.evaluate(() => {
+      const all = (s) => [...document.querySelectorAll(s)], bad = [];
+      if (all(".xbar i span").some((s) => s.getBoundingClientRect().right > s.parentElement.getBoundingClientRect().right + 0.5)) bad.push("coverage bar label cut");
+      if (all(".xtab, .subtab").some((t) => /\p{L}\d/u.test(t.textContent))) bad.push("tab count glued to its label");
+      const on = document.querySelector(".v7-vsw [aria-current]"), off = document.querySelector(".v7-vsw a:not([aria-current])");
+      if (on && off && getComputedStyle(on).backgroundColor === getComputedStyle(off).backgroundColor) bad.push("view switch does not show the active view");
+      const n = document.querySelector("#mnote + .xtopics");
+      if (n && n.getBoundingClientRect().top - n.previousElementSibling.getBoundingClientRect().bottom < 8) bad.push("notice touches the first card");
+      return bad;
+    });
+    if (polish.length) fails.push(`${tag}: ${polish.join(", ")}`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
     if (w === 1280 && await page.evaluate(() => [...document.querySelectorAll(".pin-spacer")].some((e) => e.offsetHeight > 0.6 * document.documentElement.scrollHeight))) fails.push(`${tag}: a pin spans most of the page`);
     /* links that leave the site carry "↗" (styles.css); in-site ones do not. textContent never sees it, so headlines compare and copy as before */
