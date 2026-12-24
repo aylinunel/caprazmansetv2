@@ -110,6 +110,20 @@ class CiTest(unittest.TestCase):
             self.assertNotIn(banned, push, banned)
         self.assertIn("git push -q origin backfill-data", push)
 
+    def test_jobs_without_a_checkout_do_not_start_in_a_repo_folder(self):
+        # A default working-directory exists only after a checkout; without one, bash cannot start.
+        # The first push-parts run failed this way and left its exports unsaved.
+        for f in WORKFLOWS.glob("*.yml"):
+            top, jobs = f.read_text(encoding="utf-8").split("\njobs:\n")
+            if "working-directory:" not in top:
+                continue
+            for job in re.split(r"\n(?=  [\w-]+:\n)", jobs):
+                if "actions/checkout@" in job:
+                    continue
+                for step in re.split(r"\n(?=      - )", job)[1:]:
+                    if re.search(r"(?m)^(      - |        )run:", step):
+                        self.assertRegex(step, r"(?m)^        working-directory: \.(\s|$)", f"{f.name}: {step[:80]}")
+
     def test_failures_open_an_issue(self):
         for name in ("daily-analysis.yml", "scraper-collect-recent.yml"):
             notify = (WORKFLOWS / name).read_text(encoding="utf-8").split("\n  notify:\n")[1]
