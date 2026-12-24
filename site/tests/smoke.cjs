@@ -939,6 +939,54 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     await ctx.close();
   }
+  /* Keyboard focus: a page the reader opens takes it to its heading; loading, typing and filtering leave it alone; the skip link comes first. */
+  {
+    const url = (r) => `http://127.0.0.1:${port}/index.html${r}`, ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), bad = (m, o) => fails.push(`focus: ${m} ${JSON.stringify(o || "")}`);
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await ctx.addInitScript(() => { window.__tab = 0; setInterval(() => document.querySelectorAll("canvas").forEach((c) => { window.__tab = Math.max(window.__tab, c.tabIndex); }), 4); });
+    /* act, then wait for a page drawn after it: the address changes before the old page is replaced */
+    const open = async (act, h) => {
+      await page.evaluate(() => { document.querySelector("#view").firstElementChild._old = 1; }); await act();
+      await until(page, (x) => { const v = document.querySelector("#view"); return location.hash === x && v && v.querySelector("h1") && !v.firstElementChild._old && !v.querySelector("[data-cm-wait]"); }, h, 30000);
+      await sleep(900);
+    };
+    const go = (h) => open(() => page.evaluate((x) => { location.hash = x; }, h), h);
+    const at = () => page.evaluate(() => { const e = document.activeElement, c = getComputedStyle(e); return { el: e.id || e.localName, h1: e === document.querySelector("#view h1"), href: e.getAttribute("href"), cur: e.getAttribute("aria-current"), v: e.value, text: e.textContent.slice(0, 200), ring: c.outlineStyle, y: scrollY, h: location.hash }; });
+    const enter = async (sel, h) => { await page.focus(sel); await open(() => page.keyboard.press("Enter"), h); return at(); };
+    let o;
+    /* no move on load, also when the address is an old one that we redirect */
+    for (const [from, to] of [["#/bulgular", null], ["#/olaylar", "#/olaylar"]]) {
+      await page.goto("about:blank"); await page.goto(url(from));
+      await until(page, () => document.querySelector("#view h1") && !document.querySelector("[data-cm-wait]") && location.hash !== "#/bulgular", null, 30000); await sleep(1500);
+      o = await at(); if (o.el !== "body" || to && o.h !== to) bad(`${from}: focus moved on load`, o);
+    }
+    /* a filter keeps its focus while it changes the list and the address */
+    await page.focus("#fq"); await page.keyboard.type("deprem"); await until(page, () => /deprem/.test(location.hash)); await sleep(500);
+    o = await at(); if (o.el !== "fq" || o.v !== "deprem" || !/deprem/.test(o.h)) bad("typing in the filter", o);
+    await page.focus("#fsort"); await page.selectOption("#fsort", "l"); await sleep(500); o = await at(); if (o.el !== "fsort") bad("sort menu", o);
+    /* Enter on a card: focus on the new heading, without a ring, and Tab goes on from there. Back: heading again, old scroll position. */
+    const card = "#flist .xcard:nth-child(9) a.xstretch"; await page.focus(card); await sleep(700);
+    const y = (await at()).y, list = (await at()).h, href = await page.getAttribute(card, "href");
+    o = await enter(card, href); const title = await page.evaluate(() => document.title);
+    if (!o.h1 || !title.startsWith(o.text.slice(0, 40)) || o.ring !== "none" || o.y) bad("Enter on a card", { ...o, title });
+    await page.keyboard.press("Tab"); if (!(await page.evaluate(() => !!document.activeElement.closest("#view") && getComputedStyle(document.activeElement).outlineStyle !== "none"))) bad("Tab after the heading", await at());
+    await open(() => page.goBack(), list); o = await at(); if (!o.h1 || !y || Math.abs(o.y - y) > 2) bad(`Back: want y ${y}`, o);
+    /* a tab of the same page stays under the reader's finger; the main menu opens a page */
+    o = await enter('.subtab[href="#/olaylar?t=kor"]', "#/olaylar?t=kor"); if (o.href !== "#/olaylar?t=kor" || o.cur !== "page") bad("sub-tab", o);
+    await open(() => page.goBack(), list); o = await at(); if (!o.h1) bad("Back from a sub-tab", o);
+    o = await enter('#nav a[href^="#/kurumlar"]', await page.getAttribute('#nav a[href^="#/kurumlar"]', "href")); if (!o.h1) bad("main menu", o);
+    /* an address that scrolls to a chapter puts the focus there, not at the top */
+    await go("#/yontem?s=kavramlar");
+    if (!(await page.evaluate(() => document.activeElement.matches(".ym-panel:not([hidden]) h2")))) bad("chapter address", await at());
+    /* the page's own redraw of the same address gives the control its focus back */
+    await go("#/benim?t=denge"); await page.focus("#clearread"); await page.keyboard.press("Enter"); await sleep(600);
+    o = await at(); if (o.el !== "clearread") bad("redraw of the same address", o);
+    /* the charts never come before the skip link, not even while they are drawn */
+    await page.goto("about:blank"); await page.goto(url("#/oruntu?q=secim")); await until(page, () => document.querySelector(".g6-box canvas"), null, 30000); await sleep(1500);
+    if (!(await page.$(".g6-box canvas")) || await page.evaluate(() => window.__tab) > 0) bad("a chart canvas has a positive tabindex");
+    await page.keyboard.press("Tab"); if (!(await page.evaluate(() => document.activeElement.matches(".skip")))) bad("first Tab is not the skip link", await at());
+    await ctx.close();
+  }
   await browser.close(); srv.close();
   fails.forEach((f) => console.error("FAIL", f));
   console.log(fails.length ? `${fails.length} failure(s)` : "smoke ok");

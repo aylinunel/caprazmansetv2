@@ -283,6 +283,7 @@ function spreadChart(evs) {
   var padL = 172, padR = 42, padT = 26, rh = 19;
   var w = 700, h = padT + evs.length * rh + 26; var iw = w - padL - padR;
   var s = svg(w, h);
+  s.setAttribute("aria-label", "Olay başına en düşük ve en yüksek yoğunluk");
   [0, 25, 50, 75, 100].forEach(function (v) {
     var x = padL + iw * v / 100;
     s.appendChild(mk("line", { x1: x, x2: x, y1: padT - 6, y2: h - 22, stroke: "var(--line)", "stroke-width": 1 }));
@@ -1925,6 +1926,7 @@ function topicHeat() {
   var cw = 78, ch = 21, padL = 128, padT = 40;
   var w = padL + SEC.length * cw + 16, h = padT + live.length * ch + 16;
   var s = svg(w, h);
+  s.setAttribute("aria-label", "Kurum ve bölüme göre ortalama yoğunluk");
   var cell = topicCells();
   SEC.forEach(function (sec, j) {
     var t = mk("text", { x: padL + j * cw + cw / 2, y: padT - 12, "text-anchor": "middle",
@@ -2622,7 +2624,7 @@ function pgEvents(q) {
       ["cards:Kartlar", "spectrum:Şerit", "table:Tablo"].map(function (x) {
         var p = x.split(":"); return '<button type="button" class="chip" data-fv2="' + p[0] + '" aria-pressed="' +
           (FEEDVIEW === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</span></div>" + feedFilters() +
-      '<div class="ctl xfcount"><span id="fcount" class="mono" role="status"></span><span id="fchips"></span></div><div id="flist"></div>';
+      '<div class="ctl xfcount"><span id="fcount" class="mono" role="status"></span><span id="fchips"></span></div><h2 class="visually-hidden">Olay listesi</h2><div id="flist"></div>';
   }
   if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
@@ -4448,9 +4450,9 @@ function footer2() {
     '<circle class="fm-ring" cx="50" cy="50" r="47" pathLength="1"/><g class="fm-dots" fill="currentColor" stroke="none"><circle cx="22" cy="50" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="78" cy="50" r="7"/></g></svg></div><p class="xfoot-d">Aynı olay, farklı manşet.</p>' +
     '<p class="xwm">Manşet bütün kalır.</p><p class="xsmall">Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p>' +
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
-    '<div><h4>Site</h4><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı Haritası</a><a href="#/kurumlar">Kurumlar</a>' +
+    '<div><h2>Site</h2><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı Haritası</a><a href="#/kurumlar">Kurumlar</a>' +
     '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/bulgular">Bulgular</a><a href="#/yanlilik">Çerçeveleme</a><a href="#/yontem">Yöntem</a></div>' +
-    '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
+    '<div><h2>Veri</h2><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
     '</span> olay · <span class="num">' + D.meta.sources.length + "</span> kurum<br>" + WIN.range + "</p>" +
     "<p>Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p>" +
     fixLink("genel", "site", "") + "</div></div>" +
@@ -5293,8 +5295,34 @@ function menuLock(on) {
   document.documentElement.classList.toggle("menu-lock", !!on);
   if (MOTION.lenis) { if (on) MOTION.lenis.stop(); else MOTION.lenis.start(); }
 }
+/* Keyboard focus across a redraw. Drawing replaces #app, so focus falls to <body>. LAND says what to do once the real content is there:
+   move: the reader opened another address; focus goes to its heading, which also announces the page. keep: the control that had focus.
+   It is found again when the same address is drawn again, or when it is a tab or picker (SWITCH) that changed the view of the same page.
+   setRoute() and replaceState() draw nothing and never come here. On the first load nothing had focus, so nothing moves. */
+var LAND = null, SHOWN = "", REDIR = false, SWITCH = ".subtab,.xtab,.admtab,.chip";
+function focusSig(el) { return [el.id, el.classList[0], el.getAttribute("href"), JSON.stringify(el.dataset)].join("|"); }
+function focusLike(tag, sig) { return [].filter.call(document.querySelectorAll("#app " + tag), function (x) { return focusSig(x) === sig; }); }
+function focusKeep() {
+  var el = document.activeElement; if (!el || !el.closest("#app")) return null;
+  var sig = focusSig(el); return { tag: el.localName, sig: sig, n: focusLike(el.localName, sig).indexOf(el) };
+}
+function land(path, params) {
+  var L = LAND, at = document.activeElement, page = [path, params.e, params.s, params.k].join("|"), same = page === SHOWN, el = null, kept;
+  LAND = null; SHOWN = page;
+  if (!L || at && at !== document.body) return; /* the page itself or an open dialog took the focus */
+  if (L.keep && (!L.move || same)) el = focusLike(L.keep.tag, L.keep.sig)[L.keep.n];
+  kept = !!el;
+  if (!el && L.move) {
+    /* an address that scrolls to a chapter or finding: that place, or the next Tab would jump back to the top */
+    el = path === "/yontem" ? (params.s || params.k) && $(".ym-panel:not([hidden]) h2") : params.f && document.getElementById(params.f);
+    el = el && el.querySelector(".v7-claim") || el || $("#view h1") || $("#view");
+    el.tabIndex = -1; el.setAttribute("data-land", "");
+  }
+  if (el) el.focus({ preventScroll: !kept || !!(history.state && history.state.y) }); /* a kept control may sit below the first screen */
+}
 function route() {
   var turn = ++STAGE.turn;
+  if (!LAND) LAND = { keep: focusKeep() };
   stageDo(function () { return $("#view") || $("#app"); }, drawRoute, function () { return turn === STAGE.turn; });
 }
 function drawRoute() {
@@ -5324,7 +5352,7 @@ function drawRoute() {
     return;
   }
   var rd = redirectRoute(path, params);
-  if (rd) { location.replace("#" + rd); return; }
+  if (rd) { REDIR = true; location.replace("#" + rd); return; }
   var det = DETAIL[path];
   /* a name without a slash (#view, #bu-hafta) is an anchor inside a page, not an address: it keeps showing the home page */
   var sec = secFor(path) || (path === "/git" ? NO_STORY : path.charAt(0) === "/" ? NO_PAGE : SECTIONS[0]);
@@ -5506,6 +5534,7 @@ function drawRoute() {
   motionMount(document.getElementById("view"));
   if (backY > 0) { var goBack = function () { if (MOTION.lenis) MOTION.lenis.scrollTo(backY, { immediate: true, force: true }); else scrollTo(0, backY); };
     goBack(); setTimeout(goBack, 400); }
+  land(path, params);
   stagePrefetch();
 }
 function wireHeader() {
@@ -5825,7 +5854,12 @@ try {
     introEl.addEventListener("animationstart", function (e) { if (e.target === introEl) setTimeout(introDone, 2000); });
   }
 } catch (err) {}
-addEventListener("hashchange", route);
+addEventListener("hashchange", function () {
+  var el = document.activeElement;
+  if (REDIR) REDIR = false; /* our own redirect: still the reader's first move, or still the first load */
+  else LAND = { move: true, keep: el && el.matches(SWITCH) && (!el.hash || el.hash === location.hash) ? focusKeep() : null };
+  route();
+});
 /* "İçeriğe atla" moves focus without touching the address, which would draw the home page over the current one */
 document.addEventListener("click", function (ev) {
   if (ev.target.closest && ev.target.closest("a.skip")) { ev.preventDefault(); $("#view").focus(); }

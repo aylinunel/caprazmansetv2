@@ -56,7 +56,7 @@ function aiCard(it, media, withEvent) {
   }).join("");
   return '<article class="ai-card">' +
     '<header class="ai-card-h"><span class="ai-kind">' + esc(aiConceptName(f, media)) + "</span>" + yzBadge() + "</header>" +
-    (withEvent ? '<h4 class="ai-ev"><a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(e ? storyLabel(e) : x.title) + "</a></h4>" : "") +
+    (withEvent ? '<h2 class="ai-ev"><a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(e ? storyLabel(e) : x.title) + "</a></h2>" : "") +
     '<dl class="ai-dl">' +
     (t.noticed ? "<dt>" + (t.editor ? "Editör notu" : "Ne fark etti") + "</dt><dd>" + esc(t.noticed) + "</dd>" : "") +
     (qs ? "<dt>Başlıklarda</dt><dd><ul class=\"ai-q\">" + qs + "</ul></dd>" : "") +
@@ -83,7 +83,7 @@ function aiTok() {
   ["left", "right", "mid", "ink", "ink2", "muted", "line", "line2", "hot", "np", "surface", "paper"].forEach(function (k) { t[k] = cs.getPropertyValue("--" + k).trim(); });
   return t;
 }
-function aiBox(kind, label) { return '<div class="ai-d3" data-ai="' + kind + '" role="img" aria-label="' + esc(label) + '"><p class="ai-wait">Grafik çiziliyor…</p></div>'; }
+function aiBox(kind, label) { return '<div class="ai-d3" data-ai="' + kind + '" role="' + (kind === "matrix" ? "group" : "img") + '" aria-label="' + esc(label) + '"><p class="ai-wait">Grafik çiziliyor…</p></div>'; }
 /* Draws every chart placeholder under root; safe to call on any page (no placeholders = no work). */
 function aiMount(root) {
   var boxes = (root || document).querySelectorAll(".ai-d3:not([data-done])");
@@ -377,7 +377,7 @@ function orFindYZConcepts() {
   };
   var mr = rows(mi, true, "medya"), br = rows(bi, false, "davranis"), mx = Math.max(1, (mr[0] || {}).n || 0, (br[0] || {}).n || 0);
   var list = function (rs, title, S) {
-    return '<div class="ai-cgrp"><h3>' + esc(title) + ' <span class="ai-sub">' + S.completed + " / " + S.planned + " olay incelendi</span></h3><ol class=\"ai-clist\">" + rs.map(function (r) {
+    return '<div class="ai-cgrp"><h2>' + esc(title) + ' <span class="ai-sub">' + S.completed + " / " + S.planned + " olay incelendi</span></h2><ol class=\"ai-clist\">" + rs.map(function (r) {
       return '<li><a href="#/oruntu?q=yz&g=' + r.g + "&k=" + encodeURIComponent(r.f.id) + '"><span class="ai-cn">' + esc(aiConceptName(r.f, r.media)) + '</span><span class="ai-cbar"><i style="width:' + (100 * r.n / mx) + '%"></i></span><b>' + r.n + "</b></a>" +
         '<p class="ai-ct">' + esc(aiConceptText(r.f, r.media)) + "</p></li>"; }).join("") + "</ol></div>";
   };

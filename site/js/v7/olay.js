@@ -109,7 +109,7 @@ function olayAA(e) {
   var ch = r.changed.sort(function (x, y) { return ld(x) - ld(y); });
   return '<section class="sec v7-aa"><h2>AA başlığıyla karşılaştırma</h2><p>Anadolu Ajansı: <b>' + esc(r.aa.t) + "</b></p>" +
     (r.same.length ? "<p>" + r.same.length + " kurum aynı başlığı attı: " + r.same.map(function (a) { return esc(srcName(a.s)); }).join(", ") + ".</p>" : "") +
-    (ch.length ? '<h4 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h4>" + ch.slice(0, 8).map(function (a) {
+    (ch.length ? '<h3 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h3>" + ch.slice(0, 8).map(function (a) {
       return '<p class="rv-line"><b>' + esc(srcName(a.s)) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
       '<p class="xsmall">' + (ch.length > 8 ? "Ve " + (ch.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler AA'nın başlığında yok. Aynı başlık kopyalama demek değildir; kurum AA'dan önce de yayımlamış olabilir.</p>" : "") + "</section>";
 }
@@ -124,7 +124,7 @@ function olayWording(e) {
   if (!(sw && (sw.left.length || sw.right.length)) && !marked.length) return "";
   var ws = function (side, label) { return sw && sw[side].length ? "<p><b>" + label + "</b> kurumların yalnızca kendi başlıklarında geçen: " + sw[side].map(esc).join(", ") + ".</p>" : ""; };
   return '<section class="sec v7-wording"><h2>Kelime seçimi</h2>' + ws("left", "Sol") + ws("right", "Sağ") +
-    (marked.length ? '<h4 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h4>' + marked.slice(0, 12).map(function (x) {
+    (marked.length ? '<h3 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h3>' + marked.slice(0, 12).map(function (x) {
       return '<p class="rv-line"><b>' + esc(srcName(x.a.s)) + "</b>: " + esc(x.a.t) + " " + x.tags.map(function (t) { return '<span class="v7-wtag">' + TAG_TR[t] + "</span>"; }).join(" ") + "</p>"; }).join("") : "") +
     '<p class="xsmall">Kelimeler her kurumun bu olaydaki ilk başlığından alınır; bir kelimenin geçmesi niyet göstermez. İşaretler: “fail belirsiz” ölümde kimin yaptığı yazılmamış, “fail belli” yazılmış; “anma dili” şehit, vefat gibi sözler; “duyuma dayalı” iddia, “göre” gibi aktarım kalıpları; “kendi tırnağı” kaynağı belirtilmeden tırnağa alınan söz; “aktarılan tırnak” konuşana verilen söz; “kaynak belirtilmiş” başlıkta bir konuşan ya da kaynak var.</p></section>';
 }
@@ -159,7 +159,7 @@ function olayTiming(e) {
     var mine = arts.filter(function (a) { return a.s === f.s; }), last = mine[mine.length - 1];
     if (last.t !== f.t) reps.push({ a: f, b: last, gap: Math.round((Date.parse(last.d + ":00Z") - Date.parse(f.d + ":00Z")) / 60000) });
   });
-  if (reps.length) h += '<h4 class="v7-grp-h">Aynı kurumun sonraki başlığı</h4>' + reps.sort(function (x, y) { return y.gap - x.gap; }).slice(0, 8).map(function (r) {
+  if (reps.length) h += '<h3 class="v7-grp-h">Aynı kurumun sonraki başlığı</h3>' + reps.sort(function (x, y) { return y.gap - x.gap; }).slice(0, 8).map(function (r) {
     var c = compareHeads(r.a, r.b);
     return '<p class="rv-line"><b>' + esc(srcName(r.a.s)) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
       " (" + dur5(r.gap) + " sonra; yüklü dil " + r.a.v + " → " + r.b.v + ")</p>";
