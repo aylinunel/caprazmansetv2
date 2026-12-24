@@ -30,6 +30,8 @@ TOKEN = r"(?u)\b[a-zçğıöşüâîû]{3,}\b"
 
 # ------------------------------------------------------------------ event topics
 def event_topic_model(train_docs: list[str], train_tp: list[list[str]], validate: bool = True):
+    if len(train_docs) < PARAMS.cv_folds:  # a short window can hold no labelled event: leave topics empty
+        return (lambda docs: [[] for _ in docs]), {}
     mlb = MultiLabelBinarizer()
     Y = mlb.fit_transform(train_tp)
     vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)

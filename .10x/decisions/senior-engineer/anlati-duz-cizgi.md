@@ -14,3 +14,4 @@ Design: `docs/superpowers/specs/2026-12-24-anlati-duz-cizgi-design.md`. Audit: `
 - `CZ_EX` holds the fixed wording for the Girne example. If `D.N.girne` disappears, the first coded event is used with neutral wording.
 - `AN_SENSITIVE` is a word list, so an unusual phrasing can get through. An editor rejection removes the whole story.
 - `AN_CACHE` must be cleared wherever `REV7` changes.
+- `geom()` writes a copy of every text, then reads all heights at once. Reading a height between two writes brings the slow load back.

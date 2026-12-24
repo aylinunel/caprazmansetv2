@@ -273,9 +273,11 @@ function czBuild(el, P) {
     /* one height for every choice, so the page does not jump: measure them all. .ms and .op give each text the look it has when open. */
     var w = openW(), m = 0;
     st.classList.add("ms"); cols.forEach(function (c) { c.classList.add("op"); });
+    var ms = [];  /* write every text into a copy, then read them all: one layout in total, not one per text */
     P.rows.forEach(function (r) {
-      ST.forEach(function (t, o) { if (ph || !t.all) for (var k = 0; k < (P.Y2 && o < 2 ? Math.max(1, r.ev.length) : 1); k++) m = Math.max(m, fill(o, r, true, k, w).B); });
+      ST.forEach(function (t, o) { if (ph || !t.all) for (var k = 0; k < (P.Y2 && o < 2 ? Math.max(1, r.ev.length) : 1); k++) ms.push([o, put(o, r, true, k, w, dts[o].parentNode.appendChild(dts[o].cloneNode(false)))]); });
     });
+    ms.map(function (x) { return x.concat(heights(x[1])); }).forEach(function (x) { m = Math.max(m, place(x[0], x[1], true, x[2]).B); x[1].remove(); });
     st.classList.remove("ms");
     g.B = Math.ceil(m) + 8; if (!ph) g.B = Math.max(g.B, CZ_H - 8 - (N - 1) * g.p);
     g.H = g.B + (N - 1) * g.p + (ph ? 6 : 8);
@@ -289,18 +291,22 @@ function czBuild(el, P) {
     return op ? [x + 64, x + w - 104] : [x + 30, x + w - 58];
   }
   /* writes a stage's text around its line(s) and returns where they cross it */
-  function fill(i, r, op, k, w, mn) {
-    var d = dts[i], h = ST[i].dt(r, op, geo.ph, k), one = ST[i].all, wide = one && !geo.ph, x = runs(i, 0, w);
+  function put(i, r, op, k, w, d) {
+    var h = ST[i].dt(r, op, geo.ph, k), one = ST[i].all, wide = one && !geo.ph, x = runs(i, 0, w);
     d.innerHTML = ["up", "md", "m2", "lo"].filter(function (q) { return h[q] != null; }).map(function (q) { return '<div class="' + q + '">' + h[q] + "</div>"; }).join("");
     d.style.width = (wide ? (op ? w - 132 : w - 66) : one ? w - 80 : x[1] - x[0]) + "px"; d.style.left = (wide ? (op ? 46 : 18) : geo.ph ? 14 : x[0]) - 1 + "px";
-    /* read every height before writing any position: one layout per text, not four */
-    var q = {}, ht = { md: 0, m2: 0 }; [].forEach.call(d.children, function (c) { q[c.className] = c; ht[c.className] = c.offsetHeight; });
+    return d;
+  }
+  function heights(d) { var ht = { md: 0, m2: 0 }; [].forEach.call(d.children, function (c) { ht[c.className] = c.offsetHeight; }); return ht; }
+  function place(i, d, op, ht, mn) {
+    var wide = ST[i].all && !geo.ph, q = {}; [].forEach.call(d.children, function (c) { q[c.className] = c; });
     var LY = wide ? geo.H / 2 : P.LY, Y2 = P.Y2 ? LY + Math.max(P.Y2, op && q.m2 ? ht.md + ht.m2 + 20 : 0, mn || 0) : 0;
     if (geo.ph) { LY = 26 + ht.up + 9; Y2 = LY + (q.m2 ? 6 + ht.md + 12 + ht.m2 + 7 : 0); }
     var lt = (q.m2 ? Y2 : LY) + (wide ? 14 : 8);
     q.up.style.top = LY - 9 - ht.up + "px"; q.lo.style.top = lt + "px"; if (q.md) q.md.style.top = LY + 7 + "px"; if (q.m2) q.m2.style.top = Y2 - 8 - ht.m2 + "px";
     return { LY: LY, Y2: Y2, B: lt + ht.lo + 6 };
   }
+  function fill(i, r, op, k, w, mn) { var d = put(i, r, op, k, w, dts[i]); return place(i, d, op, heights(d), mn); }
   function target() {
     var ph = geo.ph, p = geo.p, c = s.r, sel = P.rows[c], x = nameW(), m = { cx: [], cw: [] };
     ST.forEach(function (t, i) { var w = i === s.o ? openW() : railW(); m.cx.push(x); m.cw.push(w); x += w + gap(); });

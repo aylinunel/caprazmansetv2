@@ -5,6 +5,10 @@ from pathlib import Path
 
 
 class CardConditionsTest(unittest.TestCase):
+    def test_words_are_lowered_the_turkish_way(self):
+        from capraz_pipeline.narratives import _words
+        self.assertEqual(_words("KIZIL İSTANBUL"), _words("kızıl istanbul"))
+
     def test_only_cards_with_findings_are_shipped_with_their_conditions(self):
         from capraz_pipeline.narratives import _card_conditions
         core = {"BG": {"events": [{"supported": [], "uncertain": [{"id": "framing-effect"}]}]},

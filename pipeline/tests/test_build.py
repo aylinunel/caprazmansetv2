@@ -83,6 +83,14 @@ class BuildTest(unittest.TestCase):
             core3 = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
             self.assertEqual(sorted(e["i"] for e in core3["E"]), sorted(renamed.get(i, i) for i in ids1))
             self.assertEqual(core3["meta"]["eventIdHigh"], 500)
+            # A window without a single hand-labelled story still builds; its events just have no topic.
+            late = [{**r, "url": r["url"] + "-n", "published_at": r["published_at"].replace("09-0", "09-2")} for r in rows]
+            (src / "articles.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in late))
+            ingest(Store(tmp / "root" / "store"), src)
+            build(tmp / "root", ref, tmp / "late", since="2026-09-20", validate=True)
+            core4 = json.loads(gzip.decompress((tmp / "late" / "core.bin").read_bytes()))
+            self.assertTrue(core4["E"])
+            self.assertEqual([e["tp"] for e in core4["E"] if e.get("hand") or e["tp"]], [])
             page = assemble(out, tmp / "site")
             html = page.read_text()
             self.assertIn("function runRules", html)                   # shared scorer inlined
