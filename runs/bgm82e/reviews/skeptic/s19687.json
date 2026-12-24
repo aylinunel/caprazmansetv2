@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayetinde 7 şüpheli adliyeye sevk edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 yıllık Çağla Tuğaltay cinayetinde yeni gelişme: İki şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; \"26 yıllık\" eki arka plan bilgisi.",
+   "alternative_explanation": "Farklar haberin farklı aşamalarından (DNA sonucu, adliyeye sevk, tutuklama) ve arka plan eklerinden geliyor.",
+   "missing_context": [
+    "Tutuklanan şüphelilerin kimliği ve suçlama",
+    "DNA sonuçlarının içeriği"
+   ]
+  }
+ ]
+}

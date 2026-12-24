@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Parti Yeni vurgun eski: Merkezefendi Belediye Başkanı Şeniz Doğan uzaklaştırıldı... Rüşvet ve ihaleye fesattan tutuklanmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi'de rüşvet soruşturması: Belediye Başkanı Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika... YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık görevden uzaklaştırmayı yalın verirken diğerleri rüşvet suçlamasını ya da parti değişikliğini öne alıyor.",
+   "alternative_explanation": "Rüşvet ve parti bilgisi görevden almanın gerekçesi/arka planı olarak eklenmiş olabilir; ana nokta yine görevden uzaklaştırma.",
+   "missing_context": [
+    "Tutuklama gerekçesinin resmi metni",
+    "Doğan'ın parti geçmişi"
+   ]
+  }
+ ]
+}

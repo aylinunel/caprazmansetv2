@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile Antalya'da görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Görüşmeyi veren başlıklar aynı boyutu veriyor; diğer başlıklar ayrı olgulara (COP konuşması, paylaşım, fidan) dayanıyor.",
+   "alternative_explanation": "Farklı başlıklar aynı ziyaretin ayrı olaylarını aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

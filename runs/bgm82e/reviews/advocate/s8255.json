@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'ya 247 kilometrelik akıllı ulaşım koridoru kuruluyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkente 247 kilometrelik akıllı rota... Otonom sürüş için yeni adım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı bakan açıklamasını aynı boyutla (proje) veriyor; amaç ya da İstanbul karşılaştırması ek ayrıntı.",
+   "alternative_explanation": "Projeyi farklı sözcüklerle anlatmak aynı noktayı koruyor.",
+   "missing_context": [
+    "Projeye eleştiri ya da maliyet bilgisi olup olmadığı"
+   ]
+  }
+ ]
+}

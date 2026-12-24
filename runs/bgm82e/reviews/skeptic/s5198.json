@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kasım ayı kira zam oranı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika... Kasım ayı kira zam oranı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2026 Kasım kira artış oranı ne zaman, saat kaçta açıklanacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ev sahibi ve kiracılar dikkat! 2026 Kasım ayı kira artış oranı belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Açıklama sonrası başlıkların hepsi oranın belli olduğunu öne çıkarıyor; soru başlıkları açıklama öncesine ait.",
+   "alternative_explanation": "Farklılık açıklama öncesi ve sonrası aşamalardan ve okur yönlendirme eklerinden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

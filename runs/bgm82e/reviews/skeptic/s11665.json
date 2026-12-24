@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 21 şirkete kayyum! 2 ismin de mal varlıklarına el konuldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında 4 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Altınbaş Holding dahil 9 şirkete kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Gece başlıkları aynı 21 şirket kararını veriyor, mal varlığına el koyma ek ayrıntı; ertesi gün 4 ve 9 şirket başlıkları ayrı bir gelişmeye ait.",
+   "alternative_explanation": "Şirket sayılarındaki farklar farklı kararların ve anların haberleştirilmesinden kaynaklanıyor; aynı aşamada farklı bir boyut öne çıkmıyor.",
+   "missing_context": [
+    "Kayyum kararlarının resmi metinleri",
+    "9 şirketin listesi"
+   ]
+  }
+ ]
+}

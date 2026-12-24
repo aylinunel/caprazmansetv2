@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 00:35] Türkiye'yi savaş riskine sokan Mekke Anlaşması, TBMM'den geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 01:40] Üçlü savunma paktında tarihi adım: Mekke Anlaşması TBMM'den geçti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 23:57] Mekke Anlaşması TBMM'de kabul edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kabulü bir başlık anlaşmanın riski üzerinden, bir başlık \"tarihi adım\" olarak kazanım üzerinden veriyor: maliyet ile fayda boyutu; ifadeler bir konuşmacıya atfedilmemiş.",
+   "alternative_explanation": "Kurumlar anlaşmaya ilişkin kamuoyundaki farklı değerlendirmeleri yansıtmış olabilir; ilk madde başlıkları önceki aşama.",
+   "missing_context": [
+    "Anlaşmanın içeriği ve meclis tartışmaları",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

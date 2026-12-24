@@ -1,0 +1,57 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TCMB enflasyon tahminlerini yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TCMB enflasyon tahminlerini 18. kez yükseltti: 2026 sonu yüzde 29,5",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı tahmin artışında başlıklar sırasıyla nedeni (İran savaşı), etkiyi (emekli ve memur zammı) ve kurumun tahmin geçmişini (18. kez) haberin konusu yapıyor.",
+   "alternative_explanation": "Bu yönler raporun ve basın toplantısının farklı bölümlerinden alınmış olabilir; okur ilgisine göre seçilmiş olabilir.",
+   "missing_context": [
+    "Enflasyon Raporu sunumunun tam metni"
+   ]
+  }
+ ]
+}

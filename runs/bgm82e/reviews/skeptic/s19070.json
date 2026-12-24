@@ -1,0 +1,58 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump'ın istediği olmadı: Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası faiz kararını açıkladı: “İhtiyaç halinde para politikası daha da sıkılaştırılabilir” vurgusu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Fed kararında bir başlık kararı Trump açısından bir kayıp olarak sunuyor, diğerleri yalnızca kararın açıklandığını bildiriyor; TCMB kararında bir başlık bankanın kendi cümlesini öne çıkarıyor.",
+   "alternative_explanation": "\"Trump'ın istediği olmadı\" kararın yönünü anlatan bir bağlam eki olabilir; TCMB vurgusu bankanın kendi ifadesi. Metin Fed, TCMB ve Kanada kararlarını bir arada içeriyor.",
+   "missing_context": [
+    "Fed kararının yönü ve büyüklüğü",
+    "Trump'ın talebinin ne olduğu",
+    "TCMB kararının içeriği"
+   ]
+  }
+ ]
+}

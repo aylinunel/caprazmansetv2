@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 09:24] Kepez Belediyesi'ne yönelik rüşvet operasyonu: 21 kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 09:14] Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:23] Kepez Belediyesi'ne yönelik 'rüşvet' operasyonunda 24 şüpheli adliyede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; 'eski başkan dahil' ek ayrıntı. Adliyeye sevk önceki aşama.",
+   "alternative_explanation": "Ek ayrıntı ve farklı aşamalar.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

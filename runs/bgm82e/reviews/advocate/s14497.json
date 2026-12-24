@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararnamede T24 başlığı belirli bir davanın savcısını, AA başlığı toplam sayıyı haberin konusu yapıyor (kişi ve sayı).",
+   "alternative_explanation": "T24 kamuoyunun ilgilendiği bir ismi ek ayrıntı olarak vermiş olabilir.",
+   "missing_context": [
+    "Savcının görev değişikliğinin gerekçesi"
+   ]
+  }
+ ]
+}

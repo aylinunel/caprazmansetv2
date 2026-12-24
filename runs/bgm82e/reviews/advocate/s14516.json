@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[kisadalga · 12:01] Danıştay, Ekrem İmamoğlu’nun diploma iptali kararını onadı: Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıklar diploma iptalinin kesinleşmesini veriyor; farklar daire adı veya AYM gibi ek ayrıntılar.",
+   "alternative_explanation": "Aynı nokta farklı ayrıntı düzeyleriyle verilmiş.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

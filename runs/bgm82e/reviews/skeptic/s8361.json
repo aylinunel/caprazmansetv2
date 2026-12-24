@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rojin Kabaiş'in amcasına saldırı: “Rojin davasını bırakın!”",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rojin Kabaiş'in amcasına İstanbul'da maskeli dört kişiden saldırı: Ailenin avukatından açıklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maskeli 4 kişi Rojin Kabaiş’in amcasına saldırdı! Acılı babadan çarpıcı iddia",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı saldırıyı veriyor; tırnaklı tehdit sözleri saldırganlara atfedilmiş, kaynak ve baba iddiası ek ayrıntı.",
+   "alternative_explanation": "Alıntılanan sözler kurumun değil saldırganların; farklar hangi ayrıntının seçildiğinden ibaret.",
+   "missing_context": [
+    "Saldırganların kimliği",
+    "Emniyet açıklaması"
+   ]
+  }
+ ]
+}

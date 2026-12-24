@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci'den Milli Takım açıklaması: Davet gelmeyince üzüldüm",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci. \"Gol sevincimin Sergen hoca ile ilgisi yok\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci'den şampiyonluk sözleri!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İrfan Can Kahveci'den Sergen Yalçın açıklaması! \"Hiçbir alakası yok\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı maç sonu açıklamasından bir başlık milli takıma çağrılmamanın üzüntüsünü, diğeri göndermeyi reddetmesini, bir diğeri şampiyonluk sözlerini öne çıkarıyor.",
+   "alternative_explanation": "Sözler oyuncuya ait; kurumlar açıklamanın farklı bölümlerini haber değerine göre seçmiş olabilir.",
+   "missing_context": [
+    "Röportajın tam dökümü",
+    "Başlıkların açıklamadan önce mi sonra mı yazıldığı"
+   ]
+  }
+ ]
+}

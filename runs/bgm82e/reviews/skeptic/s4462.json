@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ballon d'Or ödülünü kim kazandı?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar tören öncesi ve sonrası farklı aşamalara ait; sonrasındakiler aynı noktayı ek ayrıntıyla veriyor.",
+   "alternative_explanation": "Arama odaklı başlıklar ve ayrıntı farkı.",
+   "missing_context": []
+  }
+ ]
+}

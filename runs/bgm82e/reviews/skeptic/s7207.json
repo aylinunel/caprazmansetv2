@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. haftanın hakemleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. haftanın hakemleri açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. hafta heyecanı! İşte maç takvimi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hakem başlıkları aynı noktayı veriyor; maç takvimi haberleri ayrı bir olgu.",
+   "alternative_explanation": "Farklılık ayrı haberlerin kümelenmesinden kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

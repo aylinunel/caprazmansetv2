@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özgür Özel'in işaret ettiği Enver Çevik tekrar gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Lydia Holding Yönetim Kurulu Başkanı Enver Çevik gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması kapsamında Enver Çevik yeniden gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık kişiyi muhalefet liderinin işaret ettiği isim olarak, diğerleri şirket unvanıyla tanıtıyor.",
+   "alternative_explanation": "Özel'e yapılan atıf, kişiyi tanıtan bir arka plan ayrıntısı olabilir; başlığın konusu yine gözaltı.",
+   "missing_context": [
+    "Özel'in önceki açıklamasının içeriği",
+    "Gözaltının gerekçesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkezefendi soruşturması. 5 şüpheli tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi'de rüşvet soruşturması! Başkan ve eşi dahil beş kişi tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar tutuklu sayısını, bazıları başkanı özne yapıyor; ancak sayı başlıklarının gövdeleri başkanı veriyor, bu bir ayrıntı farkı olabilir.",
+   "alternative_explanation": "Kısa başlık tercihi; başkan bilgisinin ledede verilmesi.",
+   "missing_context": [
+    "Sayı başlıklarının gövdelerinin tamamı"
+   ]
+  }
+ ]
+}

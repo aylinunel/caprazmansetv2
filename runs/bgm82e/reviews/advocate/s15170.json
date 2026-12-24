@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 17:58] Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:38] Gürcistan Büyükelçisi, Dışişleri Bakanlığı'na çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar nedeni 'Türk taraftarlara saldırı' veya 'polis şiddeti' olarak, bazıları yalnızca çağırmayı veriyor.",
+   "alternative_explanation": "Neden cümlesi arka plan bilgisi olabilir; başlığın asıl noktası her yerde büyükelçinin çağrılması.",
+   "missing_context": [
+    "Dışişleri açıklamasının tam metni"
+   ]
+  }
+ ]
+}

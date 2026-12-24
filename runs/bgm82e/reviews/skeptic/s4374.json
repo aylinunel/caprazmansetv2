@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesi'ne operasyon: 4 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesi’ne operasyon! Başkan yardımcısı gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesine operasyon: Belediye başkan yardımcısı dahil 4 kişi gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazıları yalnızca sayıyı, bazıları başkan yardımcısını öne çıkarıyor; bu bir ayrıntı farkı da olabilir.",
+   "alternative_explanation": "Kısa başlık tercihi.",
+   "missing_context": [
+    "Haber gövdeleri"
+   ]
+  }
+ ]
+}

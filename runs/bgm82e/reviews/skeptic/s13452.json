@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 08:04] İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kamuda 1170 kişilik istihdam fırsatı! İçişleri Bakanlığı personel alımı yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanlığı 1170 personel alacak: KPSS puan şartı en az 60 ve üzeri",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı ilanı veriyor; farklar başvuru şartı ve \"fırsat\" gibi eklerde.",
+   "alternative_explanation": "Bu bir hizmet haberi; şart ve tarih ekleri ayrıntı. Metindeki Sağlık Bakanlığı ve jandarma başlıkları ayrı olgular.",
+   "missing_context": [
+    "İlanın Resmi Gazete metni"
+   ]
+  }
+ ]
+}

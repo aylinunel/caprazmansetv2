@@ -1,0 +1,43 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[yeniasya · 08:49] Aliyev gelmedi ama Erdoğan Azerbaycan'a gidiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 21:01] Aliyev davet etti! Başkan Erdoğan Azerbaycan'ı ziyaret edecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ziyaret öncesinde biri Aliyev'in davetini, diğeri Aliyev'in gelmemesini öne çıkarıyor; ancak bu, ilişkilerdeki arka planın eklenmesi de olabilir.",
+   "alternative_explanation": "Yeni Asya önceki bir olaya gönderme yapan arka plan ekliyor olabilir; diğer başlıklar ziyaretin farklı aşamaları.",
+   "missing_context": [
+    "Aliyev'in gelmediği önceki etkinlik",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

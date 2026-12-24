@@ -1,0 +1,53 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 12:20] İsrail lobisine rağmen kazandı: ABD'nin ilk Müslüman senatörü oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 11:42] ABD'nin ilk Müslüman senatörü seçildi: Demokratlar Kongrede üstünlüğü sağladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 11:23] Trump'ın tüm suçlamalarına rağmen kazandı: İlk Müslüman senatör Abdul El-Sayed seçildi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim sonucunu başlıklar farklı karşıtlar üzerinden (İsrail lobisi, Trump) ya da Kongre dengesi üzerinden veriyor: kime karşı kazanıldığı ile parti dengesi ayrı boyutlar.",
+   "alternative_explanation": "Kampanyada farklı aktörlerin rol oynaması ve genel seçim sonucunun aynı gün açıklanması farklı vurguları açıklayabilir; anket başlıkları önceki aşama.",
+   "missing_context": [
+    "Kampanyadaki lobi harcamaları ve Trump'ın açıklamaları",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

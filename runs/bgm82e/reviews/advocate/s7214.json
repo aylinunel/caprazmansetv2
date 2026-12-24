@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bir devrin sonu: Ronaldo milli takımı bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık ayrılığın nedenine (bir olay), diğeri kariyerin tarihsel kapanışına odaklanıyor; neden iddiası metinde açık değil.",
+   "alternative_explanation": "'O olay' teknik direktörle yaşanan krize dair haberlere dayanıyor olabilir; çoğu başlık yalnızca vedayı veriyor.",
+   "missing_context": [
+    "'O olay'ın ne olduğu",
+    "Ronaldo'nun açıklamasının tamamı"
+   ]
+  }
+ ]
+}

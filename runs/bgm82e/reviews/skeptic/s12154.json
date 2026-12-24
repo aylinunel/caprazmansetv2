@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı, Şahap Kavcıoğlu hakkında soruşturma izni istedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu hakkında soruşturma izni istendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların ana noktası aynı izin talebi; farklar ayrıntı ve aktarılan ifadelerle sınırlı.",
+   "alternative_explanation": "Ek ayrıntılar aynı habere eklenmiş bilgiler.",
+   "missing_context": [
+    "Savcılık yazısının içeriği"
+   ]
+  }
+ ]
+}

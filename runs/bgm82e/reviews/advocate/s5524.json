@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya’da yolcu otobüsü devrildi: 45 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da yolcu otobüsü şarampole devrildi: 45 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kazayı aynı boyutla (devrilme ve yaralı sayısı) veriyor; farklar ayrıntı düzeyinde.",
+   "alternative_explanation": "Ağır yaralı sayısı ya da güzergah eklemek yalnızca ek ayrıntıdır.",
+   "missing_context": []
+  }
+ ]
+}

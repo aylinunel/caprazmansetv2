@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[bloomberght · 11:16] Google yapay zeka hizmetlerine rekabet soruşturması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 11:17] Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 08:30] Rekabet Kurumu harekete geçti! Google'ın yapay zeka özetlerine \"adil paylaşım\" freni",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar soruşturmayı, bazıları tedbirin haber sitelerine etkisini öne alıyor.",
+   "alternative_explanation": "Soruşturma ve tedbir aynı kararın iki parçası; 'haber siteleri' eklenen bir açıklama olabilir.",
+   "missing_context": [
+    "Kurul kararının tam metni",
+    "Tedbirin kapsamı ve gerekçesi"
+   ]
+  }
+ ]
+}

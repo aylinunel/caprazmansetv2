@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı'nın ölüm nedeni belli oldu: Otopsi raporunda tiroid kanseri detayı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlü şef Eren Kaşıkçı'nın otopsi raporu ortaya çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı otopsi raporunu veriyor; farklar rapordan seçilen tıbbi ayrıntıda.",
+   "alternative_explanation": "Farklı bulguların başlığa alınması aynı noktaya eklenmiş ayrıntı; ayrı bir boyut değil.",
+   "missing_context": [
+    "Otopsi raporunun tam içeriği"
+   ]
+  }
+ ]
+}

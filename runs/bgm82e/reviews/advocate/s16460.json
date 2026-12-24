@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret için ilk toplantı 9 Aralık'ta",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Asgari ücret başlıkları aynı toplantı tarihini veriyor.",
+   "alternative_explanation": "Metindeki İzleme Komisyonu başlıkları ayrı bir olaya ait.",
+   "missing_context": []
+  }
+ ]
+}

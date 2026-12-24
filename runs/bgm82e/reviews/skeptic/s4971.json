@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 15:55] Galatasaray, Stuttgart maçı hazırlıklarına başladı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 16:26] Galatasaray, Stuttgart maçının hazırlıklarına başladı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 09:58] Galatasaray-Stuttgart maçı için olay tahmin!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hazırlık başlıkları aynı; diğerleri farklı günlere ve hizmet haberlerine ait.",
+   "alternative_explanation": "Farklar farklı aşamalardan (hazırlık, yayın bilgisi, maç günü) geliyor.",
+   "missing_context": []
+  }
+ ]
+}

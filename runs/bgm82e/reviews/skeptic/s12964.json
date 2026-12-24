@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme oranlarında değişiklik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK kararıyla kredi kartlarının asgari ödeme oranı değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıklar aynı BDDK kararını, asgari ödeme oranındaki değişikliği konu ediyor; bazıları yalnızca düşüşün yönünü veya rakamı ekliyor.",
+   "alternative_explanation": "Oranın düştüğünü belirtmek ek ayrıntıdır; başlıkların ana noktası aynı düzenlemedir. Konut kredisi vurgusu ise ayrı bir karar unsurudur.",
+   "missing_context": [
+    "Haberlerin tam metinleri",
+    "Kararın resmi metni ve önceki oranlar"
+   ]
+  }
+ ]
+}

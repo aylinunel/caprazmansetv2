@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Anadolu Grubu Yönetim Kurulu Üyesi İzzet Özilhan, Özcan Deniz, Deniz Çakır ve Burcu Özberk gözaltında: Uyuşturucu soruşturmasında 35 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere uyuşturucu operasyonu: Özcan Deniz, Deniz Çakır ve TÜSİAD yöneticisi İzzet Özilhan dahil 35 kişiye gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ünlülere yeni uyuşturucu operasyonu! Özcan Deniz, Burcu Özberk ve Deniz Çakır gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "t24 ve sol başlığa iş insanı İzzet Özilhan'ı koyuyor; diğerleri ünlüleri öne çıkarıyor.",
+   "alternative_explanation": "Özilhan'ın adı ek bir ayrıntı olabilir; haberin konusu aynı operasyon.",
+   "missing_context": [
+    "Gözaltı listesinin tamamı",
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

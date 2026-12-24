@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Devlet Bahçeli'nin kız kardeşi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MHP lideri Devlet Bahçeli'nin acı günü! Ablası hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıklar aynı vefatı aynı biçimde veriyor; farklar taziye gibi ek ayrıntılar.",
+   "alternative_explanation": "Ek ayrıntılar sonradan gelen gelişmeler.",
+   "missing_context": [
+    "Aile açıklaması"
+   ]
+  }
+ ]
+}

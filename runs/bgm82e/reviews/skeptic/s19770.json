@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ailesine yönelik saldırıları gerekçe gösterdi: Deniz Yavuzyılmaz, YENİ Parti'den istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti'de istifa şoku! Özgür Özel'e en yakın isimlerdendi: Deniz Yavuzyılmaz partiden ayrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada bir başlık istifa edenin gerekçesini, diğeri partiye etkisini öne çıkarıyor.",
+   "alternative_explanation": "Gerekçe vurgusu açıklamanın içeriğini aktarıyor; 'Özel'e yakın' bilgisi arka plan olabilir.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni",
+    "Partinin tepkisi"
+   ]
+  }
+ ]
+}

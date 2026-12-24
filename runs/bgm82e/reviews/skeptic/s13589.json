@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 12:21] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 13:51] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 10:04] Shakhtar Donetsk-Fenerbahçe maçı ne zaman, saat kaçta ve hangi kanalda? (UEFA Şampiyonlar Ligi)",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı aşamayı veren başlıklar aynı noktayı veriyor; diğerleri farklı maç öncesi aşamalara ait.",
+   "alternative_explanation": "Farklar hikâyenin aşamalarından geliyor.",
+   "missing_context": []
+  }
+ ]
+}

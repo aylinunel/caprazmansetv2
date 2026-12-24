@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Brezilya’da seçimin galibi sol: Lula yeniden başkan!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Brezilya'da devlet başkanlığı seçimini Lula da Silva kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tarihi zafer! Brezilya'da seçimi Lula da Silva kazandı: Bolsonaro'dan itiraz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim sonucunda bir başlık kazananı ideolojik kamp olarak, biri kişi olarak verirken bir diğeri kaybedenin itirazını ekliyor.",
+   "alternative_explanation": "İtiraz ayrı bir olgu, 'sol' ifadesi ise Lula'nın siyasi konumunu belirten bir ayrıntı olabilir.",
+   "missing_context": [
+    "Bolsonaro itirazının zamanı",
+    "Kurumların önceki seçim haberlerindeki dili"
+   ]
+  }
+ ]
+}

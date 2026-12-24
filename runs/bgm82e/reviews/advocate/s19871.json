@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 23:24] ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti: ABD'de cuma namazı sırasında camiye silahlı saldırı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı saldırıda bir başlık kayıp sayısını, bir diğeri saldırıdan önceki tehdidi, bir diğeri saldırganın akıbetini öne çıkarıyor.",
+   "alternative_explanation": "Bilgiler saat saat geliyordu; başlıklar o an ellerindeki farklı bilgileri vermiş olabilir.",
+   "missing_context": [
+    "Tehdit iddiasının kaynağı",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

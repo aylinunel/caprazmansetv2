@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne silahlı saldırı: 5 şüpheli hakkında 11 yıl sonra iddianame hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe otobüsüne saldırı soruşturmasında yeni iddianame: 5 şüpheli için istenen ceza belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık aradan geçen 11 yılı, diğeri istenen cezayı öne çıkarıyor; süre vurgusu ayrı bir boyut mu yoksa ek bir rakam mı belirsiz.",
+   "alternative_explanation": "Süre ve ceza bilgisi aynı savcılık açıklamasından seçilmiş ayrıntılar olabilir.",
+   "missing_context": [
+    "Savcılık açıklamasının tamamı"
+   ]
+  }
+ ]
+}

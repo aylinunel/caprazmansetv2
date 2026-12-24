@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tanker olayında sol başlığı tankerin yasaklı bölgeye girmesini (geminin davranışı), takvim ise bölgesel gerilimin tırmanmasını (sonuç) öne çıkarıyor; habertürk olayı İran'a atfederek veriyor.",
+   "alternative_explanation": "'Yasaklı bölge' ifadesi İran ordusunun açıklamasından alınmış olabilir; fark açıklamanın farklı öğelerinin seçilmesinden doğabilir.",
+   "missing_context": [
+    "İran açıklamasının tam metni",
+    "Bağımsız kaynaklardan doğrulama"
+   ]
+  }
+ ]
+}

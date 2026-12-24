@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da 4,3 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van Gölü'nde 4,3 büyüklüğünde deprem!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Van depremi başlıkları büyüklük ve konum bildirimiyle aynı noktayı veriyor; diğer başlıklar farklı depremlere ait.",
+   "alternative_explanation": "Kümede farklı olaylar var; aynı olaydaki başlıklar teknik bildirim.",
+   "missing_context": [
+    "Hasar bilgisi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erzurum'da Karabağ Zaferi'nin 6. yılı kutlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emine Erdoğan, Karabağ Zaferi'nin 6'ncı yılını kutladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı yıl dönümüne dair farklı kişilerin ve yerlerin ayrı kutlamalarını veriyor.",
+   "alternative_explanation": "Farklı başlıklar farklı olaylara ait.",
+   "missing_context": [
+    "Olayın tek bir olgu olarak tanımı"
+   ]
+  }
+ ]
+}

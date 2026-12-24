@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "19 gün yeterli görüldü: Fatma Betül Sayan Kaya serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cezaevinde bayılmıştı! Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tahliyede bir başlık tutukluluğun kısalığını, diğeri sanığın sağlık durumunu öne çıkarıyor.",
+   "alternative_explanation": "Sağlık vurgusu tahliye gerekçesini, süre vurgusu kamuoyu tartışmasını yansıtıyor olabilir.",
+   "missing_context": [
+    "Mahkemenin tahliye gerekçesi",
+    "Avukatın itiraz dilekçesi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD'li Milyarder Yatırımcı Warren Buffett 96 Yaşında Öldü: 158 Milyar Dolarlık Serveti Ne Olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünyanın en zengin yatırımcılarından Warren Buffett hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Onedio başlığı servetin akıbetini, haberler başlığı Buffett'ın yatırımcı kimliğini öne alıyor.",
+   "alternative_explanation": "Servet sorusu ölüm haberine eklenen bir ayrıntı olabilir.",
+   "missing_context": [
+    "Ölüm haberlerinde olağan ayrıntı seçimi"
+   ]
+  }
+ ]
+}

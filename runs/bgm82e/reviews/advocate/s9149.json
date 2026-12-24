@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Meteoroloji'den İstanbul dahil 11 kente sarı kodlu yağış uyarısı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı uyarıda bir başlık fırtınayı, diğeri yağışı öne çıkarıyor; bunlar uyarının farklı içerikleri mi ayrı güncellemeler mi belirsiz.",
+   "alternative_explanation": "Uyarı hem yağışı hem rüzgârı kapsıyor; kurumlar farklı bültenleri kullanmış olabilir.",
+   "missing_context": [
+    "Meteoroloji bülteninin tam metni"
+   ]
+  }
+ ]
+}
