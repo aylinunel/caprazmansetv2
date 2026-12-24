@@ -108,9 +108,9 @@ function olayAA(e) {
   var ld = function (a) { return SRC[a.s] && SRC[a.s].lean != null ? SRC[a.s].lean : 999; };
   var ch = r.changed.sort(function (x, y) { return ld(x) - ld(y); });
   return '<section class="sec v7-aa"><h2>AA başlığıyla karşılaştırma</h2><p>Anadolu Ajansı: <b>' + esc(r.aa.t) + "</b></p>" +
-    (r.same.length ? "<p>" + r.same.length + " kurum aynı başlığı attı: " + r.same.map(function (a) { return esc(srcName(a.s)); }).join(", ") + ".</p>" : "") +
+    (r.same.length ? "<p>" + r.same.length + " kurum aynı başlığı attı: " + r.same.map(function (a) { return srcA(a.s); }).join(", ") + ".</p>" : "") +
     (ch.length ? '<h4 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h4>" + ch.slice(0, 8).map(function (a) {
-      return '<p class="rv-line"><b>' + esc(srcName(a.s)) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
+      return '<p class="rv-line"><b>' + srcA(a.s) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
       '<p class="xsmall">' + (ch.length > 8 ? "Ve " + (ch.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler AA'nın başlığında yok. Aynı başlık kopyalama demek değildir; kurum AA'dan önce de yayımlamış olabilir.</p>" : "") + "</section>";
 }
 /* "Kelime seçimi": words only one bloc's outlets used in the story, and the wording marks on each outlet's first headline (see headTags). */
@@ -125,7 +125,7 @@ function olayWording(e) {
   var ws = function (side, label) { return sw && sw[side].length ? "<p><b>" + label + "</b> kurumların yalnızca kendi başlıklarında geçen: " + sw[side].map(esc).join(", ") + ".</p>" : ""; };
   return '<section class="sec v7-wording"><h2>Kelime seçimi</h2>' + ws("left", "Sol") + ws("right", "Sağ") +
     (marked.length ? '<h4 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h4>' + marked.slice(0, 12).map(function (x) {
-      return '<p class="rv-line"><b>' + esc(srcName(x.a.s)) + "</b>: " + esc(x.a.t) + " " + x.tags.map(function (t) { return '<span class="v7-wtag">' + TAG_TR[t] + "</span>"; }).join(" ") + "</p>"; }).join("") : "") +
+      return '<p class="rv-line"><b>' + srcA(x.a.s) + "</b>: " + esc(x.a.t) + " " + x.tags.map(function (t) { return '<span class="v7-wtag">' + TAG_TR[t] + "</span>"; }).join(" ") + "</p>"; }).join("") : "") +
     '<p class="xsmall">Kelimeler her kurumun bu olaydaki ilk başlığından alınır; bir kelimenin geçmesi niyet göstermez. İşaretler: “fail belirsiz” ölümde kimin yaptığı yazılmamış, “fail belli” yazılmış; “anma dili” şehit, vefat gibi sözler; “duyuma dayalı” iddia, “göre” gibi aktarım kalıpları; “kendi tırnağı” kaynağı belirtilmeden tırnağa alınan söz; “aktarılan tırnak” konuşana verilen söz; “kaynak belirtilmiş” başlıkta bir konuşan ya da kaynak var.</p></section>';
 }
 /* Each outlet's first headline with a real publication time, oldest first; .untimed: outlets with only batch times. */
@@ -146,13 +146,13 @@ function olayTiming(e) {
   var h = "", tf = timedFirsts(e);
   if (tf.length) {
     var t0 = Date.parse(tf[0].d + ":00Z"), lags = tf.slice(1).map(function (a) { return Math.round((Date.parse(a.d + ":00Z") - t0) / 60000); });
-    h += "<p>İlk başlığı <b>" + esc(srcName(tf[0].s)) + "</b> verdi (" + fmtDT(tf[0].d) + ")" +
+    h += "<p>İlk başlığı <b>" + srcA(tf[0].s) + "</b> verdi (" + fmtDT(tf[0].d) + ")" +
       (lags.length ? "; diğer kurumların ilk başlığı medyan " + dur5(median5(lags)) + " sonra geldi." : ".") + "</p>";
   }
   if (tf.untimed.length) h += '<p class="xsmall">Yayın saati toplu görünen (her gün aynı dakikaya yığılan) ' + tf.untimed.length + " kurum sıralamaya alınmadı: " +
-    tf.untimed.map(function (s) { return esc(srcName(s)); }).join(", ") + ".</p>";
+    tf.untimed.map(srcA).join(", ") + ".</p>";
   var gap = firsts.filter(function (a) { return a.lv != null && a.v - a.lv >= 15; }).sort(function (a, b) { return (b.v - b.lv) - (a.v - a.lv); })[0];
-  if (gap) h += "<p>Başlığı spotundan en çok yüklü kurum: <b>" + esc(srcName(gap.s)) + "</b> (" + (gap.v - gap.lv) + " puan fark).</p>";
+  if (gap) h += "<p>Başlığı spotundan en çok yüklü kurum: <b>" + srcA(gap.s) + "</b> (" + (gap.v - gap.lv) + " puan fark).</p>";
   /* An outlet that reported the event again: its first and latest headline, words only in each one marked. */
   var reps = [];
   firsts.forEach(function (f) {
@@ -161,7 +161,7 @@ function olayTiming(e) {
   });
   if (reps.length) h += '<h4 class="v7-grp-h">Aynı kurumun sonraki başlığı</h4>' + reps.sort(function (x, y) { return y.gap - x.gap; }).slice(0, 8).map(function (r) {
     var c = compareHeads(r.a, r.b);
-    return '<p class="rv-line"><b>' + esc(srcName(r.a.s)) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
+    return '<p class="rv-line"><b>' + srcA(r.a.s) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
       " (" + dur5(r.gap) + " sonra; yüklü dil " + r.a.v + " → " + r.b.v + ")</p>";
   }).join("") + '<p class="xsmall">' + (reps.length > 8 ? "Ve " + (reps.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler yalnızca o başlıkta geçiyor.</p>";
   if (tf.length >= 3) h += '<div class="v7-scroll g6-spread">' + g6Box("spread", e.i, "Kurumların bu olaydaki ilk başlıklarının zaman sırası") + "</div>" +
