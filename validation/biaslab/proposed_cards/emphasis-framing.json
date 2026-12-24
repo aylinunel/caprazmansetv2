@@ -4,7 +4,7 @@
  "definition": "Outlets covering the same fact foreground different dimensions of it in their headlines.",
  "necessary_conditions": [
   "Two or more outlets in the text report the same underlying fact at the same stage of the story (the same development, not an earlier or later one).",
-  "Their headlines make different dimensions of that fact the point of the story (cost versus benefit, who gains versus who loses, number versus person, the measure versus its critics); a reviewer can name both dimensions. One headline giving more detail, a figure, context or background than another is not a different dimension."
+  "The headlines' leads (the words before ':', '—' or '!', or else the headline's subject and main verb) are about different dimensions of that fact: who it concerns or is tied to, what it causes or costs, who gains or loses, or why it matters now; a reviewer can name both dimensions, and a reader of the leads alone would take away a different story. A number, name, place, charge wording or background clause added after the lead, or as a modifier inside a lead whose subject and claim stay the same, is not a different dimension. Mark this unknown only when the leads cannot be identified."
  ],
  "detection_cues": [
   "Same figure, different subject of the sentence.",
@@ -13,7 +13,7 @@
  "non_examples": [
   "The outlet quotes or attributes the wording to a named speaker and reports it, disputes it or rejects it; the wording is the speaker's, not the outlet's.",
   "An opinion column, interview or signed commentary, where evaluative or argumentative language is the expected form.",
-  "One outlet adds a detail, figure, background clause or explainer the others leave out, while the point of its headline is the same.",
+  "One outlet adds a detail, figure, background clause or explainer after the lead, or a modifier such as a party tag inside it, while the subject and claim of its lead are the same as the others'.",
   "Different emphasis that follows from the outlets reporting different facts or different moments of a developing story."
  ],
  "mitigations": [
@@ -21,7 +21,7 @@
  ],
  "questions": [
   "Is the underlying fact the same, at the same stage, across the headlines?",
-  "Which two dimensions do the headlines foreground, and is each the point of its headline rather than an added detail?"
+  "What is each headline's lead about, and do the leads name different dimensions of the fact, or the same subject and claim with something added?"
  ],
  "limitations": "Metnin ne yaptığını tanımlar; niyet hakkında bir şey söylemez. Describes what the text does and says nothing about purpose. Assessed from headlines and ledes only; not validated against human-reviewed news.",
  "source_url": "https://github.com/aylinunel/caprazmansetfinal/blob/main/validation/mesa_bias_expanded/specs/emphasis_framing.json",
