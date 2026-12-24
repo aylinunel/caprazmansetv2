@@ -1,6 +1,6 @@
 """Hand checks, paired labelling and the publication gate for the lab (plan: .10x/specs/2026-12-21-gate-plan.md).
 
-python -m validation.turkishlab.handcheck sample --measure 2|3|5 --n 200 --out DIR   sheet for two coders
+python -m validation.turkishlab.handcheck sample --measure 2|3|5|9|11|13|15 --n 200 --out DIR   sheet for two coders
 python -m validation.turkishlab.handcheck agree --a A.csv --b B.csv [--key K.csv] [--record]
 python -m validation.turkishlab.handcheck pairs --n 300 --out DIR                    headline pairs for "which is more loaded?"
 python -m validation.turkishlab.handcheck bt --in judged.csv                         Bradley-Terry score per outlet
@@ -19,11 +19,13 @@ from pathlib import Path
 import numpy as np
 
 from .__main__ import REPO, _bloc, is_kurmanji, tags, tr_lower  # noqa: I001
+from . import choices  # noqa: E402
 from capraz_pipeline.aix import _load  # noqa: E402 (sys.path is set by .__main__)
 
 REF = REPO / "validation" / "reference"
 LAB, CHECKS, GATES = REF / "turkishlab.json", REF / "turkishlab-handchecks.json", REF / "turkishlab-gates.json"
-MEASURES = {"2": ("2_agency", ("death:", "evidential")), "3": ("3_quotes", ("quote:",)), "5": ("5_grief", ("grief:",))}
+MEASURES = {"2": ("2_agency", ("death:", "evidential")), "3": ("3_quotes", ("quote:",)), "5": ("5_grief", ("grief:",)),
+            "9": ("9_excuse", ("excuse",)), "11": ("11_women", ("women:",)), "13": ("13_party", ("party:named",)), "15": ("15_economy", ("price:",))}
 KAPPA_MIN, PRECISION_MIN, MIN_CODED = 0.6, 0.8, 150  # why these numbers: the gate plan
 
 
@@ -56,7 +58,7 @@ def load(core: dict, packs: list[dict]) -> list[dict]:
             low = tr_lower(t).replace("’", "'")
             if not is_kurmanji(low):
                 rows.append({"id": i, "outlet": src[s], "bloc": _bloc(lean.get(src[s])) or "unplaced", "text": t,
-                             "key": low, "tags": tags(low), "event": event.get(i)})
+                             "key": low, "tags": tags(low) | choices.tags(low), "event": event.get(i)})
     return rows
 
 
@@ -240,7 +242,8 @@ def main(argv=None) -> None:
         for r in res["outlets"]:
             print(f"{r['outlet']:<24}{r['score']:>7.2f}  [{r['ci95'][0]:.2f}, {r['ci95'][1]:.2f}]  n={r['games']}")
     else:
-        res = gate(json.loads(LAB.read_text(encoding="utf-8")), json.loads(CHECKS.read_text()) if CHECKS.exists() else {})
+        lab = {**json.loads(LAB.read_text(encoding="utf-8")), **json.loads(choices.OUT.read_text(encoding="utf-8"))}
+        res = gate(lab, json.loads(CHECKS.read_text()) if CHECKS.exists() else {})
         GATES.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print({m: v["public"] for m, v in res["measures"].items()})
 

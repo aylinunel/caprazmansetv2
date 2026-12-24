@@ -1,5 +1,14 @@
 # Status
 
+## headline-choices (2026-12-24)
+Phase: **Built on `claude/nice-noether-khtexa`, PR 72; not merged, not published**
+- [x] Ideas 13, 15, 9, 11 and 5 from the owner's list: `validation/turkishlab/choices.py` and `edits.py`, `reference/headline-choices.json`
+- [x] Site: Örüntüler › Hangi sözcüğü seçiyor (`site/js/v7/sozcuk.js`), shown as raw counts; the tab appears when the build has `D.HC`
+- [x] Redesign for readers (2026-12-24): summary of five short answers, invented example lines, 100-dot grids, one-scale bars, "does it hold for the same story?" line; `test_choices.py` fails when refreshed numbers stop supporting the page's fixed sentences
+- [ ] Hand check by two coders (`handcheck sample --measure 9|11|13|15`): the gates of all five are closed
+- [ ] The numbers are a snapshot (1 September to 23 December 2026): rerun `choices` to refresh, no schedule does it
+- [ ] Complete the list of mayors who changed party (`validation/turkishlab/data/README.md`)
+
 ## emphasis-framing-v5 (2026-12-24)
 Phase: **Merged (PR 68, 2ed6071) and in CM_Final_v2; Final CM still shows the older 25 findings**
 - [x] Diagnosis: the first live card found emphasis in 177 of 250 events, mostly detail-only cases (PR 63, PR 65)
