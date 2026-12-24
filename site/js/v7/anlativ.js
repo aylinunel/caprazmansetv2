@@ -1,4 +1,4 @@
-/* v7 Anlatı haritası, part two: the reading-room explainer, the season overview (repeats and skips per outlet), the narrative
+/* v7 Anlatı haritası, part two: the reading-room explainer (its worked example and the key findings are in cizgi.js), the season overview (repeats and skips per outlet), the narrative
    timeline, and two per-event views (frame → blame → solution ribbons, outlet × nine-dimension matrix). Aggregation is in logic.js. */
 var AN_SC = { left: "var(--left)", mid: "var(--mid)", right: "var(--right)", none: "var(--mist)" };
 var AN_MIN = 15; /* events an outlet needs before the season overview says anything about it */
@@ -18,35 +18,6 @@ var AN_DIMTXT = {
   moral: "Olayın hangi değer üzerinden tartıldığı: adalet, hesap verebilirlik, kamu düzeni… (Entman: ahlaki değerlendirme)",
   start: "Hikâyenin hangi andan başlatıldığı; neyin öncesi sayıldığı. (Entman: nedensel yorum)"
 };
-
-/* A real coded event, two or three outlets side by side, with numbered callouts. */
-function anExample() {
-  var key = D.N.girne ? "girne" : Object.keys(D.N)[0], n = D.N[key];
-  if (!n || !(n.rows || []).length) return "";
-  var rows = orderOutlets(n.rows, v7Lean), pick = [], seen = {};
-  ["left", "right", "mid", "none"].forEach(function (b) {
-    var r = rows.filter(function (x) { return bloc(x.s) === b && !seen[anVal(x, "frame")]; })[0];
-    if (r && pick.length < 3) { pick.push(r); seen[anVal(r, "frame")] = 1; }
-  });
-  rows.forEach(function (r) { if (pick.length < 3 && pick.indexOf(r) < 0 && !seen[anVal(r, "frame")]) { pick.push(r); seen[anVal(r, "frame")] = 1; } });
-  pick = orderOutlets(pick, v7Lean);
-  var gapAt = pick.map(function (r) { return !anVal(r, "blame"); }).indexOf(true), mk = function (i) { return '<b class="an-mk" aria-hidden="true">' + i + "</b>"; };
-  var chip = function (r, d, i) {
-    var v = anVal(r, d);
-    return "<dt>" + esc(anDim(d)) + "</dt><dd>" + (v ? '<span class="an-ec">' + esc(v) + "</span>" : '<span class="an-ec an-no">başlıkta yok</span>') + (i ? mk(i) : "") + "</dd>";
-  };
-  var cards = pick.map(function (r, j) {
-    return '<div class="an-exc" style="--c:' + AN_SC[bloc(r.s)] + '"><p class="an-exo">' + anSide(r.s) + esc(srcName(r.s)) + ' <span>' + esc(SIDE[bloc(r.s)]) + "</span></p>" +
-      (r.hl ? '<p class="an-exh">“' + esc(r.hl) + "”</p>" : "") + "<dl>" + chip(r, "frame", j === 0 ? 1 : 0) +
-      chip(r, "blame", j === 0 ? 2 : j === gapAt ? 3 : 0) + "</dl></div>";
-  }).join("");
-  var notes = "<li>" + mk(1) + "<span><b>Çerçeve</b> olayın hangi hikâyeye bağlandığıdır. Burada üç kurum aynı olayı üç ayrı tür hikâye olarak veriyor.</span></li>" +
-    "<li>" + mk(2) + "<span><b>Sorumlu tutulan</b> başlığın parmakla gösterdiğidir. Aynı olgu, farklı bir adres.</span></li>" +
-    (gapAt >= 0 ? "<li>" + mk(3) + "<span><b>Başlıkta yok</b>: başlık bu soruya yanıt vermiyor. Susmak da kodlanır; sezon özeti bunu sayar.</span></li>" : "");
-  return '<figure class="an-ex"><figcaption><span class="an-kick">Bir örnek · elle kodlandı</span><b>' + esc(narrName(key, 90)) + "</b>" +
-    (n.q && n.q.agree ? "<span>Ortak nokta: " + esc(n.q.agree) + "</span>" : "") + '</figcaption><div class="an-exg">' + cards + '</div><ol class="an-exn">' + notes + "</ol>" +
-    (n.ev && EV[n.ev] ? '<p><a class="lnk" href="#/olay?e=' + encodeURIComponent(n.ev) + '">Olayın bütün başlıkları →</a></p>' : "") + "</figure>";
-}
 
 function anRoom() {
   var ag = NW.filter(function (w) { return w.coded === "agent"; }).map(function (w) { return w.l; });
@@ -95,24 +66,13 @@ function anSeasonData() {
   AN_CACHE = { weeks: weeks, keys: keys, hab: hab, find: narrFindings(hab, AN_MIN) };
   return AN_CACHE;
 }
-function anFindText(f) {
-  var o = esc(srcName(f.s)), d = esc(anDim(f.d)), ex = esc(anPct(f.e / f.n));
-  if (f.kind === "rep") return "<b>" + o + "</b>, " + d.toLocaleLowerCase("tr") + " olarak en sık <q>" + esc(f.val) + "</q> seçiyor: " + f.k + "/" + f.n + " olayda (" + anPct(f.k / f.n) + "). Aynı olaylardaki öteki kurumlarda bu oran " + ex + ".";
-  if (f.kind === "skip") return "<b>" + o + "</b> başlıklarında <q>" + d + "</q> öteki kurumlardan daha sık boş kalıyor: " + f.k + "/" + f.n + " olayda (" + anPct(f.k / f.n) + ") başlıkta yok. Aynı olaylardaki öteki kurumlarda " + ex + ".";
-  return "<b>" + o + "</b> başlıkları <q>" + d + "</q> sorusunu öteki kurumlardan daha sık yanıtlıyor: " + (f.n - f.k) + "/" + f.n + " olayda (" + anPct((f.n - f.k) / f.n) + "). Aynı olaylardaki öteki kurumlarda " + anPct((f.n - f.e) / f.n) + ".";
-}
-var AN_KIND = { rep: "tekrarlıyor", skip: "atlıyor", fill: "dolduruyor" };
 function anSeason() {
   var S = anSeasonData(), hab = S.hab.filter(function (h) { return h.n >= AN_MIN; });
   if (!hab.length) return "";
   var best = function (h, kind, abs) {
     var b = null; Object.keys(h[kind]).forEach(function (d) { var o = h[kind][d], z = abs ? Math.abs(o.z) : o.z; if (!b || z > b.z) b = { d: d, o: o, z: z }; }); return b;
   };
-  var keys = S.find.slice(0, 8), fRep = S.find.filter(function (f) { return f.kind === "rep"; })[0], fSkip = S.find.filter(function (f) { return f.kind !== "rep"; })[0];
-  var list = keys.length ? '<ol class="an-keys">' + keys.map(function (f, i) {
-    return '<li class="' + bloc(f.s) + '"><b class="an-no">' + (i + 1) + '</b><div><p class="an-kk">' + anSide(f.s) + esc(AN_KIND[f.kind]) + " · " + esc(anDim(f.d)) +
-      '</p><p class="an-kt">' + anFindText(f) + "</p></div></li>";
-  }).join("") + "</ol>" : '<p class="v7-note">Bu ölçütle hiçbir kurumda öteki kurumlardan belirgin biçimde ayrılan bir alışkanlık bulunmadı.</p>';
+  var fRep = S.find.filter(function (f) { return f.kind === "rep"; })[0], fSkip = S.find.filter(function (f) { return f.kind !== "rep"; })[0];
   /* chart A: each outlet's strongest repeat; chart B: each outlet's most unusual empty rate (either way) */
   var rep = hab.map(function (h) { var b = best(h, "rep"); return b && { h: h, d: b.d, o: b.o }; }).filter(Boolean)
     .sort(function (a, b) { return (b.o.k - b.o.e) / b.h.n - (a.o.k - a.o.e) / a.h.n || b.o.z - a.o.z; });
@@ -135,10 +95,10 @@ function anSeason() {
     }));
   };
   var how = "<p>Yalnız en az " + AN_MIN + " olayı kodlanan kurumlar. Her kurumun payı, <b>aynı olaylardaki</b> öteki kurumların payıyla karşılaştırılır; böylece bir kurumun daha çok belli tür olay vermesi alışkanlık sayılmaz. " +
-    "Tekrar için bir değerin en az üç olayda birebir aynı yazılmış olması gerekir. Anahtar bulgular listesine, farkın en az 8 puan olduğu ve olaydan olaya oynamanın açıklayamayacağı kadar büyük olduğu (beklenen dağılımın iki katı) durumlar girer; sıralama bu güvene göredir.</p>";
+    "Tekrar için bir değerin en az üç olayda birebir aynı yazılmış olması gerekir. Anahtar bulgulara, farkın en az 8 puan olduğu ve olaydan olaya oynamanın açıklayamayacağı kadar büyük olduğu (beklenen dağılımın iki katı) durumlar girer; en belirgin " + CZ_MAX + " tanesi gösterilir.</p>";
   return '<section class="an-sec" id="an-season">' + pHead("Sezon özeti", "Kim neyi tekrarlıyor, neyi atlıyor?") +
     '<p class="an-sub">' + S.keys.length + " kodlanmış olay, " + S.weeks.filter(function (w) { return w.keys.length; }).length + " hafta. Her kurum kendi olaylarında, aynı olayları veren öteki kurumlarla karşılaştırıldı.</p>" +
-    '<div class="an-kbox"><h3 class="an-h3">Anahtar bulgular</h3>' + list + "</div>" +
+    '<div class="an-kbox">' + anFindings() + "</div>" +
     findingBlock({ id: "an-rep", claim: fRep ? esc(srcName(fRep.s)) + " en belirgin tekrarı yapıyor: " + esc(anDim(fRep.d).toLocaleLowerCase("tr")) + " olarak “" + esc(fRep.val) + "”, " + anPct(fRep.k / fRep.n) + " (aynı olaylarda öteki kurumlarda " + anPct(fRep.e / fRep.n) + ")." : "Hiçbir kurumun tekrarı öteki kurumlardan belirgin biçimde ayrılmıyor.",
       viz: key + vzRows(rRows, axis), read: "Farkı en büyük " + Math.min(TOP, rep.length) + " kurum (hepsi tabloda). Her satır bir kurum ve en çok tekrarladığı seçim. Dolu nokta boş noktadan ne kadar sağdaysa kurum o seçimi öteki kurumlardan o kadar sık yapıyor.",
       means: "Bir kurumun aynı olay türünde hep aynı çerçeveyi ya da aynı aktörü seçmesi, okurun o tür olayları hep aynı hikâyeyle görmesi demektir.", how: how,

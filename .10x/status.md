@@ -1,5 +1,11 @@
 # Status
 
+## anlati-duz-cizgi (2026-12-24)
+Phase: **Built on `claude/festive-ptolemy-fraswi`, waiting for a PR**
+- [x] Worked example and key findings as lines through four stages (`site/js/v7/cizgi.js`)
+- [x] Ponytail audit of the repo; its seven findings fixed (`.10x/reviews/2026-12-24-ponytail-audit.md`)
+- [ ] Try on a real phone and with a screen reader; refresh Final CM
+
 ## staged-loading (2026-12-23)
 Phase: **Release 1 built on `claude/upbeat-fermat-nea4bw`; not merged, not published** (`.10x/specs/2026-12-23-staged-loading-plan.md`, ADR 0005)
 - [x] Plan by CTO, PM, Architect, Staff, DBA, EM, Senior, QA, Security, DevOps and SRE roles, in one file

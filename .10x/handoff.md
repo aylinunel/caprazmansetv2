@@ -1,5 +1,9 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-24, Düz çizgi)
+Read `.10x/decisions/senior-engineer/anlati-duz-cizgi.md` before changing `site/js/v7/cizgi.js`. Still to try: a real phone and a
+screen reader. Final CM has not been refreshed with this change.
+
 ## Current handoff — senior engineer → next session (2026-12-23, staged loading)
 Read `.10x/decisions/senior-engineer/staged-loading.md` before adding anything that scans every headline. `final_cm.py` now takes a run's
 `data` artifact; the first run after the merge is the first to upload one. On the first publish keep the live-only files

@@ -21,6 +21,7 @@ from pathlib import Path
 
 from .aix import _load
 from .config import REPO
+from .store import tr_lower
 
 WEEKS = [("w7", "11–17 Ekim", "2026-10-11", "2026-10-17"), ("w8", "18–24 Ekim", "2026-10-18", "2026-10-24"),
          ("w9", "25–31 Ekim", "2026-10-25", "2026-10-31"), ("w10", "1–7 Kasım", "2026-11-01", "2026-11-07"),
@@ -48,7 +49,7 @@ METHOD = ("Başlıklardan otomatik kodlandı: her kurumun bu olaydaki ilk başl�
 
 
 def _words(t: str) -> set[str]:
-    return {w for w in re.findall(r"\w+", t.lower()) if len(w) > 2}
+    return {w for w in re.findall(r"\w+", tr_lower(t)) if len(w) > 2}
 
 
 def candidates(build: Path, out: Path) -> int:
