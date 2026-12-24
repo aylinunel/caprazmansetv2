@@ -444,8 +444,6 @@ th.r,td.r{text-align:right}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 select,input[type=search]{min-height:var(--ctl);font:inherit;font-size:var(--fs-s);padding:6px 10px;border-radius:var(--r);
   border:1px solid var(--line2);background:var(--surface);color:var(--ink)}
-.lnk{border-bottom:1px solid color-mix(in srgb,var(--right) 35%,transparent)}
-.lnk:hover{border-bottom-color:var(--right)}
 .q{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:20px 0;
   border-top:1px solid var(--line)}
 .q-n{font-family:var(--ff-m);font-size:var(--fs-s);color:var(--muted);padding-top:4px}
