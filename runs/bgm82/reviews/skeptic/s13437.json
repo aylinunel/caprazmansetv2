@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
@@ -17,7 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "[sol · 08:10] Antalya'da Kepez Belediyesi'ne operasyon: 10 gözaltı",
+     "quote": "[milligazete · 11:53] Kepez Belediyesi'ne rüşvet operasyonu! 20 kişi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 11:27] Kepez Belediyesi'ne operasyon: Eski belediye başkanı dahil 20 kişi gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +27,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıkların noktası belediyeye operasyon ve gözaltı; parti bilgisi ya da sayı farkı ek ayrıntı.",
-   "alternative_explanation": "Gözaltı sayısındaki fark farklı saatlerdeki bilgiden; parti etiketi bağlam bilgisi.",
+   "mechanism": "turkiyegz 'CHP'li ... rüşvet operasyonu', milligazete 'rüşvet operasyonu! ... gözaltına alındı', birgun 'Eski belediye başkanı dahil ... gözaltına alındı' diyor.",
+   "alternative_explanation": "'CHP'li' etiketi belediyeyi tanıtan bir unvan ayrıntısı sayılabilir; parti bağı mı yoksa kimlik ayrıntısı mı olduğu belirsiz. Kartal operasyonu ayrı olay.",
    "missing_context": [
-    "Farklı gözaltı sayılarının kaynağı."
+    "Belediyenin parti bilgisinin diğer kurumların metninde geçip geçmediği",
+    "10 ve 20 gözaltı sayılarının farkı"
    ]
   },
   {

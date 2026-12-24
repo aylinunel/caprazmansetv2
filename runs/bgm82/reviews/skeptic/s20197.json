@@ -176,13 +176,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[star · 11:41] Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
@@ -190,7 +185,7 @@
     },
     {
      "source": "text",
-     "quote": "[trthaber · 12:20] Cumhurbaşkanı Erdoğan ABD'ye gidecek",
+     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
      "kind": "behavioral"
     }
    ],
@@ -205,16 +200,19 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Gidişi veren başlıklar aynı noktayı veriyor; F-35 beklentisi ek ayrıntı, \"gidecek\" başlıkları önceki aşama.",
-   "alternative_explanation": "Farklar aşama ve ayrıntı farkı.",
-   "missing_context": []
+   "mechanism": "star 'F-35 düğümünü çözecek! ... ABD'ye gitti' ile beklenen sonucu, hurriyet 'ABD'ye gitti' ile yalnızca yolculuğu öne çıkarıyor.",
+   "alternative_explanation": "Star'ın beklentisi bir kaynağa dayanıyor olabilir; diğer kurumlar yalnızca resmi programı aktarmış olabilir. Gidecek başlıkları önceki aşama.",
+   "missing_context": [
+    "F-35 beklentisinin kaynağı",
+    "Zirve programı"
+   ]
   },
   {
    "card_id": "thematic-framing",

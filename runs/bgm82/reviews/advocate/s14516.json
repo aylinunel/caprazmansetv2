@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
+     "quote": "[birgun · 10:49] Danıştay onadı: Ekrem İmamoğlu'nun diplomasının iptali kesinleşti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[kisadalga · 12:01] Danıştay, Ekrem İmamoğlu’nun diploma iptali kararını onadı: Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Tüm başlıklar diploma iptalinin kesinleşmesini veriyor; farklar daire adı veya AYM gibi ek ayrıntılar.",
-   "alternative_explanation": "Aynı nokta farklı ayrıntı düzeyleriyle verilmiş.",
+   "mechanism": "birgun 'onadı: ... iptali kesinleşti', hurriyet 'iptalini onadı' der; ikisi de aynı onama kararını ana iddia yapar.",
+   "alternative_explanation": "Onama ile kesinleşme aynı olgunun iki adıdır.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Kararın gerekçesi"
    ]
   },
   {

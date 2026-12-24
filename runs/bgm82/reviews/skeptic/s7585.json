@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[mynet · 17:58] Yasa dışı bahis operasyonunda 34 tutuklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[birgun · 21:02] Aydın merkezli 14 ilde bahis operasyonu: 34 tutuklama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 22:17] 34 ilde yasa dışı bahis operasyonu: 90 tutuklama",
+     "quote": "[cumhuriyet · 21:28] 14 ilde yasa dışı bahis operasyonu: 34 kişi tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -35,13 +30,12 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aydın başlıkları aynı; diğer satırlar başka operasyonlar.",
-   "alternative_explanation": "Farklılıklar farklı operasyonlardan ve aşamalardan geliyor.",
+   "mechanism": "birgun 'operasyonu: 34 tutuklama', cumhuriyet 'operasyonu: 34 kişi tutuklandı'. Aynı ana iddia; diğer başlıklar farklı il ve sayılarla farklı operasyonlara ait.",
+   "alternative_explanation": "Aynı gün birden çok operasyon olduğu için başlıklar ayrı olaylar.",
    "missing_context": []
   },
   {

@@ -47,13 +47,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Merkezefendi soruşturması. 5 şüpheli tutuklandı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan tutuklandı",
@@ -71,24 +66,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar tutuklu sayısını, bazıları başkanı özne yapıyor; ancak sayı başlıklarının gövdeleri başkanı veriyor, bu bir ayrıntı farkı olabilir.",
-   "alternative_explanation": "Kısa başlık tercihi; başkan bilgisinin ledede verilmesi.",
+   "mechanism": "anka 'tutuklandı' ve aksam 'tutuklandı' aynı kararı veriyor; anka başkanın YENİ Parti bağını, aksam 'rüşvet soruşturması'nı ve eşini öne alıyor.",
+   "alternative_explanation": "Suçlama adı ve parti adı yalnızca tanımlayıcı ayrıntı olarak da okunabilir.",
    "missing_context": [
-    "Sayı başlıklarının gövdelerinin tamamı"
+    "Resmi suçlama",
+    "Tutuklananların tam listesi"
    ]
   },
   {

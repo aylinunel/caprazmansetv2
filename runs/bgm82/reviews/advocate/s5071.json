@@ -84,16 +84,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan Güney Kore'ye gidiyor: Nükleer santral inşası, savunma sanayii gündemde",
+     "quote": "[aksam · 14:05] Seul'den davet: Başkan Erdoğan, Güney Kore'ye gidecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Güney Kore'ye gidiyor",
+     "quote": "[haberturk · 13:15] Cumhurbaşkanı Erdoğan Güney Kore'ye gidiyor: Nükleer santral inşası, savunma sanayii gündemde",
      "kind": "behavioral"
     }
    ],
@@ -108,17 +108,17 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ziyaret duyurusunu veriyor; gündem maddeleri veya '8 yıl sonra' gibi eklemeler ek ayrıntı niteliğinde.",
-   "alternative_explanation": "Ek bilgiler duyuru metninden alınmış ayrıntılar.",
+   "mechanism": "aksam 'gidecek' fiiliyle Seul'den gelen daveti öne alıyor; haberturk 'gidiyor' fiiliyle nükleer santral ve savunma sanayii gündemini öne çıkarıyor.",
+   "alternative_explanation": "İki kurum resmi duyurudaki farklı bilgileri seçmiş olabilir.",
    "missing_context": [
-    "Resmi ziyaret programı"
+    "Ziyaret programı"
    ]
   },
   {

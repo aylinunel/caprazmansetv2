@@ -76,21 +76,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "quote": "[akit · 12:45] Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Meclis'te dokunulmazlık tartışması! Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
+     "quote": "[birgun · 12:01] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
      "kind": "behavioral"
     }
    ],
@@ -105,17 +100,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "akit başlığa iddia edilen ahlaki suçlamaları koyuyor; sol yalnızca dosyanın Meclis'e gelişini veriyor.",
-   "alternative_explanation": "Fark ayrı bir boyuttan çok değerlendirici dil olabilir.",
+   "mechanism": "İki başlık da dosyanın 'Meclis'te' olduğunu bildiriyor; akit kendi sözleriyle 'Ahlaksızlıkları, rezillikleri' ifadesiyle skandal boyutunu öne alıyor, birgun yalnızca usul adımını veriyor.",
+   "alternative_explanation": "Akit önceki haberlerine atıfla okuyucuya bağlam sunmuş olabilir.",
    "missing_context": [
-    "Fezlekedeki suçlamaların içeriği"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

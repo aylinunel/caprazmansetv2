@@ -47,16 +47,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 09:04] Cafer Mahiroğlu soruşturmasında 2. dalga operasyon: 7 şüpheli gözaltına alındı",
+     "quote": "Halk TV dahil şirketlerine kayyım atanan Cafer Mahiroğlu'na yönelik soruşturmada 7 gözaltı daha",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 09:04] Cafer Mahiroğlu soruşturmasında yeni operasyon: 8 kişi hakkında gözaltı kararı",
+     "quote": "Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha",
      "kind": "behavioral"
     }
    ],
@@ -71,18 +71,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı operasyonu gözaltı sayısıyla veriyor; 7/8 farkı karar ile yakalanan sayısının farkı, rüşvet iddiası ise ek ayrıntı.",
-   "alternative_explanation": "Rakam farkı gözaltı kararı ile fiilen gözaltına alınanların ayrımından doğuyor.",
+   "mechanism": "t24 '7 gözaltı daha', ahaber '7 gözaltı daha': aynı operasyon. t24 Halk TV'ye kayyım atanmasını (kurum bağlamı), ahaber rüşvet iddiasını öne koyuyor.",
+   "alternative_explanation": "ahaber'in eki suçlama ayrıntısı, t24'ünki arka plan cümlesi olarak da okunabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Soruşturmanın resmi suç tanımları",
+    "Kayyım kararının gerekçesi"
    ]
   },
   {

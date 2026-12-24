@@ -96,11 +96,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "SPK, Tera ve Pusula'nın faaliyetlerini geçici olarak durdurdu",
+     "quote": "Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
      "kind": "behavioral"
     },
     {
@@ -120,15 +120,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı SPK kararını veriyor; tasfiye bilgisini eklemek aynı noktaya ayrıntı.",
-   "alternative_explanation": "SPK bülteni tek bir kararı duyuruyor; başlıklar bunu farklı uzunlukta özetliyor.",
-   "missing_context": []
+   "mechanism": "tgrt 'durduruldu', karar 'durdu' diyor; aynı SPK kararı. tgrt kararı fon soruşturmasına bağlıyor, karar fonların tasfiye kapsamına alınması sonucunu öne koyuyor.",
+   "alternative_explanation": "Tasfiye bilgisi kararın bir parçası olarak sonradan eklenmiş olabilir.",
+   "missing_context": [
+    "SPK bülteninin tam metni"
+   ]
   },
   {
    "card_id": "thematic-framing",

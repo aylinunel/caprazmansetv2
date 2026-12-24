@@ -60,7 +60,7 @@
     },
     {
      "source": "text",
-     "quote": "İstanbul’da maraton nedeniyle bazı yollar trafiğe kapatıldı",
+     "quote": "İstanbul Maratonu nedeniyle bazı yollar trafiğe kapatılacak",
      "kind": "behavioral"
     }
    ],
@@ -69,7 +69,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     },
     {
@@ -81,9 +82,11 @@
      ]
     }
    ],
-   "mechanism": "Başlık farkları önceden duyuru ve uygulama anından kaynaklanıyor; vurgu aynı.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
-   "missing_context": []
+   "mechanism": "trthaber ve karar 'bazı yollar trafiğe kapatılacak' diyor; aynı ana iddia. 'kapatıldı' başlıkları farklı aşama.",
+   "alternative_explanation": "Rutin hizmet haberi.",
+   "missing_context": [
+    "Kapatılan yolların tam listesi"
+   ]
   },
   {
    "card_id": "word-choice",

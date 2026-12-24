@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 19:18] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık Adli Tıp raporuna itiraz etti",
+     "quote": "Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık, Adli Tıp raporuna itiraz etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sol · 19:19] Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık, Adli Tıp raporuna itiraz etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 19:57] Kaşif Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık Adli Tıp’ın ‘zehirlenmedi’ raporuna itiraz etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 19:40] Kaşif Kozinoğlu dosyasında dikkat çeken hamle! Başsavcılıktan Adli Tıp raporuna itiraz",
+     "quote": "Başsavcılıktan Kaşif Kozinoğlu'nun ölümüne ilişkin hazırlanan rapora itiraz",
      "kind": "behavioral"
     }
    ],
@@ -39,14 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı itirazı veriyor; 'zehirlenmedi' ya da 'dikkat çeken hamle' ifadeleri ek ayrıntı ve nitelendirme.",
-   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; başlıkların ana noktası itiraz.",
-   "missing_context": []
+   "mechanism": "sol 'itiraz etti', sozcu 'itiraz': aynı itiraz. Başlıklar aynı ana iddiayı taşıyor.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinde.",
+   "missing_context": [
+    "İtirazın gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

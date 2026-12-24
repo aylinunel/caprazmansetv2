@@ -87,16 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 17:27] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun'a tutuklama istemi",
+     "quote": "Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 08:07] Eski Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun tutuklandı!",
+     "quote": "Fon soruşturmasında Korkmaz Enes Ergun'a tutuklama talebi",
      "kind": "behavioral"
     }
    ],
@@ -111,18 +111,17 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar adliyeye sevk, tutuklama talebi ve tutuklama aşamalarını veriyor; aynı aşamada boyut farkı yok.",
-   "alternative_explanation": "Farklılıklar gelişen hikâyenin farklı anlarından kaynaklanıyor.",
+   "mechanism": "karar 'tutuklama talebi', haberturk 'tutuklama talebi': aynı aşama. karar soruşturmanın kapsamını öne koyuyor; bu, ana iddiaya eklenmiş bir bağlam ayrıntısı da sayılabilir.",
+   "alternative_explanation": "Kapsam ibaresi kişinin unvanını açıklayan bir tanımlayıcı olabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Diğer kurumların kapsam vurgusu yapıp yapmadığı"
    ]
   },
   {

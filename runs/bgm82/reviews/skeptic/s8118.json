@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı: Pilot hastaneye kaldırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
      "kind": "behavioral"
     }
    ],
@@ -35,15 +30,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı veriyor; pilotun durumuna dair farklar olgusal ayrıntı farkı.",
-   "alternative_explanation": "Pilotun durumu hakkındaki farklı bilgiler farklı kaynak ya da saatten geliyor olabilir; ayrı bir boyut değil.",
+   "mechanism": "İki başlığın ana fiili 'pistten çıktı'. haber7 aynı ana iddiayı taşıyıp yalnızca pilotun durumuna ilişkin ayrıntı ekliyor.",
+   "alternative_explanation": "Farklar olay ayrıntısından ibaret.",
    "missing_context": [
-    "Pilotun sağlık durumu hakkında resmi bilgi"
+    "Pilotun durumu hakkında doğrulanmış bilgi"
    ]
   },
   {

@@ -17,7 +17,7 @@
     },
     {
      "source": "text",
-     "quote": "[ntv · 10:04] Shakhtar Donetsk-Fenerbahçe maçı ne zaman, saat kaçta ve hangi kanalda? (UEFA Şampiyonlar Ligi)",
+     "quote": "[t24 · 11:39] Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
      "kind": "behavioral"
     }
    ],
@@ -27,7 +27,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -35,13 +36,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı aşamayı veren başlıklar aynı noktayı veriyor; diğerleri farklı maç öncesi aşamalara ait.",
-   "alternative_explanation": "Farklar hikâyenin aşamalarından geliyor.",
-   "missing_context": []
+   "mechanism": "cumhuriyet ve star 'maçına İngiliz hakem' ile aynı atamayı, t24 'kadrosunda 2 eksik' ile kadroyu veriyor; aynı aşamadaki başlıklar aynı iddia.",
+   "alternative_explanation": "Hakem, kadro, U19 maçı ve ilk 11 farklı olgular; aynı olguyu veren başlıklar birebir aynı.",
+   "missing_context": [
+    "Tam metinler"
+   ]
   },
   {
    "card_id": "word-choice",

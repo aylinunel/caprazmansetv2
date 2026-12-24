@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdı",
+     "quote": "Fenerbahçe Dirk Kuyt ile yollarını ayırdı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Dirk Kuyt ile yollar ayrıldı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fenerbahçe, Dirk Kuyt ile Yolların Ayrıldığını Açıkladı: Kulüpten Duygusal Veda Mesajı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Dirk Kuyt Fenerbahçe'den ayrıldı mı, kaldı mı?",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdığını duyurdu: Hollandalı antrenöre veda mesajı",
      "kind": "behavioral"
     }
    ],
@@ -38,17 +28,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıkların hepsi aynı noktayı, Kuyt ile yolların ayrıldığını öne çıkarıyor; veda mesajı ek ayrıntı.",
-   "alternative_explanation": "Farklar resmi açıklamanın aktarım biçimi ve ek ayrıntı; soru başlıkları açıklama öncesi bir aşamaya ait olabilir.",
+   "mechanism": "birgun 'yollarını ayırdı', ahaber 'yollarını ayırdığını duyurdu' fiilini kullanıyor; ahaber yalnızca veda mesajı ayrıntısını ekliyor.",
+   "alternative_explanation": "Başlıklar aynı resmi açıklamayı aktarıyor; ek unsurlar kulübün açıklamasından gelen ayrıntı.",
    "missing_context": [
-    "Soru biçimli başlıkların açıklamadan önce mi sonra mı yazıldığı",
-    "Kulüp açıklamasının tam metni"
+    "Kulübün açıklamasının tam metni",
+    "Soru başlıklarının ayrı bir gelişmeye mi işaret ettiği"
    ]
   },
   {

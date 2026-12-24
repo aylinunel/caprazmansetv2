@@ -40,7 +40,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -49,12 +49,7 @@
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesine yönelik soruşturmada 39 şüpheli tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakırköy Belediyesi operasyonu: 40 kişi hakkında tutuklama talebi",
+     "quote": "Bakırköy Belediyesi'nde ihale vurgunu: 39 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -69,18 +64,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı tutuklama kararını veriyor; başkanın tepkisi ve talep sayısı ek ayrıntı ya da önceki an.",
-   "alternative_explanation": "Tutuklama talebi önceki bir aşama; başkanın tepkisi ek ayrıntı.",
+   "mechanism": "İki başlığın ana fiili 'tutuklama kararı/tutuklandı'. sondakika kararın belediye başkanına etkisini öne alıyor; aksam ise olayı ihale vurgunu olarak nitelendirip suçlamayı öne çıkarıyor.",
+   "alternative_explanation": "aksam'ın ifadesi soruşturmadaki suçlamanın kısaltılmış hâli olabilir.",
    "missing_context": [
-    "Başkanın açıklamasının tam metni"
+    "Ovalıoğlu'nun açıklaması",
+    "Suçlamaların resmî ifadesi"
    ]
   },
   {

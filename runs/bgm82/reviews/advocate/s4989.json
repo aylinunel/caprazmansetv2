@@ -96,12 +96,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Muğla açıklarında 5.1 büyüklüğünde deprem",
+     "quote": "Muğla açıklarında 5,1 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Datça açıklarında 5,1 büyüklüğünde deprem: AFAD duyurdu",
+     "quote": "Muğla açıklarında 5,1 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -118,13 +118,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı depremi aynı noktayla veriyor; konum ya da kaynak ayrıntısı boyut farkı değil. Diğerleri farklı depremler.",
-   "alternative_explanation": "Deprem haberleri AFAD verisini standart kalıpla aktarıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık aynı depremi aynı sözlerle veriyor; farklı boyut yok.",
+   "alternative_explanation": "Deprem haberleri AFAD verisine dayalı kalıp başlıklarla yazılıyor.",
+   "missing_context": [
+    "AFAD bildirimi"
+   ]
   },
   {
    "card_id": "word-choice",

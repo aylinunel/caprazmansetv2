@@ -144,12 +144,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Google'a yapay zeka kıskacı! Rekabet Kurumu duyurdu",
+     "quote": "Google yapay zeka hizmetlerine rekabet soruşturması",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
+     "quote": "Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
      "kind": "behavioral"
     }
    ],
@@ -171,10 +171,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı tedbir kararında bir başlık Google'a getirilen kısıtlamayı, diğeri kararın haber sitelerine sağlayacağı korumayı (kaybeden ve kazanan taraf) haberin konusu yapıyor.",
-   "alternative_explanation": "Kurumun duyurusu her iki yönü de içeriyor olabilir; başlıklar duyurunun farklı cümlelerini özetlemiş olabilir.",
+   "mechanism": "bloomberght 'rekabet soruşturması', takvim 'soruşturma' ve 'tedbir' diyor; aynı karar. bloomberght soruşturmayı öne çıkarıyor, takvim tedbirin haber sitelerini koruyacağını, yani kimin kazandığını kendi sözleriyle öne koyuyor.",
+   "alternative_explanation": "Kararın soruşturma ve tedbir olmak üzere iki parçası var; kurumlar farklı parçayı haber değeri yüksek bulmuş olabilir.",
    "missing_context": [
-    "Rekabet Kurumu duyurusunun tam metni"
+    "Rekabet Kurulu kararının tam metni",
+    "Tedbirin kapsamı"
    ]
   },
   {

@@ -87,21 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[yenisafak · 17:40] Sarıgül soruşturmasında yeni gelişme: 9 şüpheli tutuklandı",
+     "quote": "[10haber · 05:33] Sarıgül soruşturmasında 9 tutuklama daha",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[sabah · 07:13] Kara para soruşturmasında 9 tutuklama daha",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[trthaber · 08:48] Fon soruşturmasında 7 şüpheli daha tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -116,17 +111,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Sarıgül ailesi soruşturmasındaki 9 tutuklamayı veren başlıklar aynı noktayı veriyor; yalnızca soruşturmanın adı (kişi ya da suç) değişiyor. Fon soruşturmasındaki 7 tutuklama ayrı bir soruşturma.",
-   "alternative_explanation": "Soruşturmaya verilen ad farkı resmî açıklamadaki etiketlerden gelebilir; başlığın noktası tutuklama sayısı olarak kalıyor.",
+   "mechanism": "10haber 'tutuklama daha' (Sarıgül soruşturması), sabah 'tutuklama daha' (Kara para soruşturması) diyor; aynı 9 tutuklamayı biri kişiye, biri suç adına bağlıyor.",
+   "alternative_explanation": "Soruşturmanın adı kişi adı veya suç tanımıyla anılabilir; bu kimlik/suç ifadesi ayrıntısı olabilir. 9 ve 7 tutuklama sayıları ayrı dalgalara işaret edebilir.",
    "missing_context": [
-    "Sarıgül ve fon soruşturmalarının aynı dosya olup olmadığı metinden net değil."
+    "Sarıgül ve fon soruşturmalarının aynı dosya olup olmadığı",
+    "9 ve 7 tutuklamanın aynı karar olup olmadığı"
    ]
   },
   {

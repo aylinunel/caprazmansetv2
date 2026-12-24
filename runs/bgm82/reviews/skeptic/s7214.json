@@ -39,13 +39,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'na veda etti: 23 yıllık kariyer sona erdi",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
@@ -53,7 +48,7 @@
     },
     {
      "source": "text",
-     "quote": "Cristiano Ronaldo Portekiz Milli Takımı'nı bıraktı",
+     "quote": "Bir devrin sonu! Cristiano Ronaldo milli takımı bıraktığını açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -63,24 +58,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı veda haberini veriyor; kariyer süresi ve merak uyandıran ifade ek ayrıntı.",
-   "alternative_explanation": "Ayrıntı veya üslup farkı; başlıkların konusu aynı karar.",
+   "mechanism": "İki başlığın ana fiili veda etme/bırakma. milligazete kararın nedenini öne alıyor; mynet ise kararın tarihsel önemini (bir devrin sonu) öne çıkarıyor.",
+   "alternative_explanation": "milligazete'nin ifadesi tıklama odaklı bir başlık kalıbı olabilir; içerik farkı sınırlı olabilir.",
    "missing_context": [
-    "Ronaldo'nun açıklamasının tam metni"
+    "'O olay' ifadesinin neyi kastettiği"
    ]
   },
   {

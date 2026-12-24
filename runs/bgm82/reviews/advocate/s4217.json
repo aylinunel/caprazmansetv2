@@ -101,7 +101,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -110,12 +110,7 @@
     },
     {
      "source": "text",
-     "quote": "Brezilya'da devlet başkanlığı seçimini Lula da Silva kazandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tarihi zafer! Brezilya'da seçimi Lula da Silva kazandı: Bolsonaro'dan itiraz",
+     "quote": "Brezilya'da tarihi geri dönüş! Resmi olmayan sonuçlara göre Lula da Silva 4. kez devlet başkanı",
      "kind": "behavioral"
     }
    ],
@@ -125,24 +120,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunda bir başlık kazananı ideolojik kamp olarak, biri kişi olarak verirken bir diğeri kaybedenin itirazını ekliyor.",
-   "alternative_explanation": "İtiraz ayrı bir olgu, 'sol' ifadesi ise Lula'nın siyasi konumunu belirten bir ayrıntı olabilir.",
+   "mechanism": "BirGün 'galibi'/'yeniden başkan', haberler.com 'devlet başkanı' (seçildi) ile aynı seçim sonucunu verir. BirGün kazananın siyasi tarafını (sol), haberler.com 'tarihi geri dönüş' bağlamını öne alır.",
+   "alternative_explanation": "Siyasi yön ve geri dönüş, aynı sonucun kısa açıklamaları olabilir.",
    "missing_context": [
-    "Bolsonaro itirazının zamanı",
-    "Kurumların önceki seçim haberlerindeki dili"
+    "Kesin sonuçlar ve oy oranları yok."
    ]
   },
   {

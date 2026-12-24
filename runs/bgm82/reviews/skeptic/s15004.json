@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -14,11 +14,6 @@
      "source": "text",
      "quote": "Şef Eren Kaşıkçı’nın otopsi raporu ortaya çıktı: Ölüm nedeni kalp damar hastalığı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ünlü şef Eren Kaşıkçı'nın otopsi raporu ortaya çıktı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı otopsi raporunu veriyor; farklar rapordan seçilen tıbbi ayrıntıda.",
-   "alternative_explanation": "Farklı bulguların başlığa alınması aynı noktaya eklenmiş ayrıntı; ayrı bir boyut değil.",
+   "mechanism": "evrensel 'belli oldu', karar 'ortaya çıktı' der; aynı raporda evrensel tiroid kanserini, karar kalp damar hastalığını öne çıkarır. Raporun farklı bulgusu seçiliyor.",
+   "alternative_explanation": "Rapor birden çok bulgu içerebilir; seçim başlık uzunluğu veya kaynak sırasından gelebilir.",
    "missing_context": [
-    "Otopsi raporunun tam içeriği"
+    "Otopsi raporunun tam sonucu"
    ]
   },
   {

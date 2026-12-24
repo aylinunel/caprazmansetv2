@@ -53,12 +53,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 23:32] Galatasaray efsanesi Cevad Prekazi hayatını kaybetti",
+     "quote": "Galatasaray efsanesi Cevad Prekazi hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[kisadalga · 08:27] “Kalbim sol tarafta, ben de sol taraftayım” diyen Cevad Prekazi hayatını kaybetti",
+     "quote": "Partizan ve Galatasaray'ın efsane futbolcularından Cevad Prekazi, yaşamını yitirdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "diyen Cevad Prekazi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -76,15 +81,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıkların hepsi ölümü veriyor; Kısa Dalga'nın farkı Prekazi'ye ait bir alıntı ve bu söz konuşmacının.",
-   "alternative_explanation": "Alıntı, anma haberinde sık kullanılan bir tanıtıcı ayrıntı olabilir.",
+   "mechanism": "ahaber 'hayatını kaybetti', t24 'yaşamını yitirdi', kisadalga 'hayatını kaybetti': aynı ana iddia; farklar kimlik tanımlayıcısı veya tırnak içindeki söz (konuşmacıya ait).",
+   "alternative_explanation": "Vefat haberlerinde kimliği tanıtan ekler olağandır.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Ölüm nedeni"
    ]
   },
   {

@@ -136,17 +136,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[posta · 15:22] İzmir'deki faciada can kaybı 18'e yükseldi! İşçilerin hikayeleri yürek burktu",
+     "quote": "HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 11:14] İzmir'deki fabrika patlamasında can kaybı 18'e yükseldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 16:59] İzmir'deki fabrika patlamasında ölen işçilerin sayısı 18'e yükseldi; HABAŞ Yönetim Kurulu Başkanı dahil 11 kişiye gözaltı!",
+     "quote": "Aliağa'da fabrikadaki patlama! Can kaybı 18'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -156,22 +151,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı bilançoyu bazı başlıklar sayı, bazıları işçilerin hikâyeleri ya da gözaltılarla birlikte veriyor; ancak küme farklı bilanço aşamalarını karıştırıyor ve eklemeler ayrıntı da sayılabilir.",
-   "alternative_explanation": "Gözaltı kararı ayrı bir gelişme; hikâyeler sonraki günün insani haberi olabilir.",
+   "mechanism": "sol 'yükseldi', star 'yükseldi': aynı sayı güncellemesi. Fark olayın 'işçi katliamı' ya da 'patlama' diye adlandırılması; bu ayrı boyut mu sözcük seçimi mi belirsiz. Başlıklar 10, 17, 18 gibi farklı aşamalar da içeriyor.",
+   "alternative_explanation": "Adlandırma farkı kurumların sabit dilinden kaynaklanabilir; sayı farkları gelişen haberden.",
    "missing_context": [
-    "Olay başlığındaki 10 rakamına ait aşamanın başlıkları",
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Patlamanın nedeni ve sorumluluk bilgisi"
    ]
   },
   {

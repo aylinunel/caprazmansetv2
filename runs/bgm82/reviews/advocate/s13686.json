@@ -104,12 +104,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Muğla'da 4,6 büyüklüğünde deprem",
+     "quote": "[karar · 18:48] Muğla'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Muğla-Milas'ta 4,6 büyüklüğünde deprem",
+     "quote": "[haberler · 18:49] Muğla'da 4,6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 18:57] Muğla'da 4.6 Büyüklüğünde Deprem: Çevre İllerden de Hissedildi",
      "kind": "behavioral"
     }
    ],
@@ -119,7 +124,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -127,13 +133,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Muğla 4,6 depremi başlıkları aynı bilgiyi veriyor; farklı boyut yok.",
-   "alternative_explanation": "Kümede başka depremler de var; ilgili başlıklar birbirine denk.",
-   "missing_context": []
+   "mechanism": "Muğla 4,6 depremi başlıkları aynı fiili ve büyüklüğü veriyor; Onedio yalnızca 'Çevre İllerden de Hissedildi' ayrıntısını ekliyor. Ege 4,2 ve Erzurum depremleri ayrı olaylardır.",
+   "alternative_explanation": "Farklar yer ve ayrıntı farkıdır.",
+   "missing_context": [
+    "AFAD açıklamasının tam metni"
+   ]
   },
   {
    "card_id": "thematic-framing",

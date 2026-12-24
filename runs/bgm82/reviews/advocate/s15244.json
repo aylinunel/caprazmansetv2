@@ -50,17 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
+     "quote": "[takvim · 09:08] Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Körfez'de gerilim tırmanıyor: Hürmüz Boğazı'nda tanker mayına çarptı! Gemi alev aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İran: Hürmüz'de bir petrol tankeri alev aldı",
+     "quote": "[sol · 07:53] Hürmüz Boğazı’nda yasaklı bölgeye giren bir petrol tankeri daha mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -70,8 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -83,11 +77,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı tanker olayında sol başlığı tankerin yasaklı bölgeye girmesini (geminin davranışı), takvim ise bölgesel gerilimin tırmanmasını (sonuç) öne çıkarıyor; habertürk olayı İran'a atfederek veriyor.",
-   "alternative_explanation": "'Yasaklı bölge' ifadesi İran ordusunun açıklamasından alınmış olabilir; fark açıklamanın farklı öğelerinin seçilmesinden doğabilir.",
+   "mechanism": "Ana fiiller: takvim 'mayına çarptı', sol 'mayına çarptı'. takvim olayı kendi sözleriyle 'Körfez'de gerilim tırmanıyor' bağlamına yerleştiriyor; sol ise tankerin 'yasaklı bölgeye giren' bir gemi olduğunu öne çıkarıyor.",
+   "alternative_explanation": "İki kurum aynı İran açıklamasının farklı kısımlarını seçmiş olabilir; sol'un ifadesi açıklamadaki bilginin özetidir.",
    "missing_context": [
-    "İran açıklamasının tam metni",
-    "Bağımsız kaynaklardan doğrulama"
+    "İki başlığın aynı tankere ilişkin olduğunun kesinliği",
+    "İran açıklamasının tam metni"
    ]
   },
   {

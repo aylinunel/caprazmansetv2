@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ABD Başkanı Trump ile görüştü: Barış için çabalarımız sürecek",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile telefonda görüştü",
+     "quote": "Başkan Erdoğan, Trump ile telefonda görüştü: Bölgesel ve küresel gelişmeler ele alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı görüşmeyi veriyor; gündem başlıkları ve Erdoğan'a atfedilen söz ek ayrıntı.",
-   "alternative_explanation": "'Barış için çabalarımız sürecek' konuşmacıya ait bir söz; gündem maddeleri resmi açıklamadan aktarılan ayrıntı.",
+   "mechanism": "İki başlığın ana fiili 'görüştü'. sozcu görüşmenin somut gündemini, aksam genel gündemi veriyor; bu fark ayrı bir boyuttan çok ayrıntı düzeyi farkı olabilir.",
+   "alternative_explanation": "İletişim Başkanlığı açıklamasının özetlenme biçimi farklı olabilir.",
    "missing_context": [
-    "İletişim Başkanlığı açıklamasının tam metni"
+    "Resmî açıklamanın tam metni"
    ]
   },
   {

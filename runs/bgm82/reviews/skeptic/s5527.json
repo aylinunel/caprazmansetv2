@@ -124,21 +124,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 00:57] Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cnnturk · 04:55] Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[star · 00:48] Yasa dışı bahse geçit yok! Batman'da 3.9 milyar TL'lik vurgun deşifre edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 00:57] Batman merkezli 10 ilde yasadışı bahis operasyonu: 32 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -153,17 +148,19 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Batman başlıkları gözaltıyı veriyor; star para hareketini öne alıyor.",
-   "alternative_explanation": "Para miktarı eklenen bir rakam; diğer satırlar başka operasyonlar.",
-   "missing_context": []
+   "mechanism": "star 'deşifre edildi', cumhuriyet 'operasyonu: 32 gözaltı'. Aynı Batman operasyonu (cumhuriyet ledinde 3 milyar 950 milyon); star vurgunun büyüklüğünü (maliyet), cumhuriyet gözaltı sayısını öne alıyor.",
+   "alternative_explanation": "Para miktarı emniyet açıklamasında yer aldığı için star bunu seçmiş olabilir.",
+   "missing_context": [
+    "star haberinin ledi",
+    "Emniyet açıklaması"
+   ]
   },
   {
    "card_id": "labeling",

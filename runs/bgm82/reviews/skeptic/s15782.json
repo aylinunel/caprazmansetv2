@@ -83,7 +83,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -92,17 +92,7 @@
     },
     {
      "source": "text",
-     "quote": "Pakistan, Suudi Arabistan'a asker yerleştirdi! Sırada Türkiye mi var?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Pakistan Suudi Arabistan'a asker gönderdi: Mekke İttifakı sahaya iniyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Pakistan, Suudi Arabistan'a askeri birlik konuşlandırdığını duyurdu",
      "kind": "behavioral"
     }
    ],
@@ -112,27 +102,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı konuşlanmayı bazı başlıklar Türkiye'nin olası katılımı sorusuyla, bazıları ittifakın sahaya inmesi olarak, bazıları yalnızca Pakistan'ın duyurusu olarak veriyor.",
-   "alternative_explanation": "Türkiye sorusu okura yönelik bir merak eki, ittifak ifadesi arka plan; başlıkların asıl olgusu aynı: asker gönderimi.",
+   "mechanism": "karar ve sol ikisi de 'asker gönderdi' der; karar başa Türkiye için olası sonucu, sol Mekke İttifakı bağlamını koyar.",
+   "alternative_explanation": "İttifak üyeliği tartışmaları gündemdeydi; her iki bağlam olgusal olabilir.",
    "missing_context": [
-    "Türkiye'nin ittifaktaki konumuna dair resmi bilgi",
-    "Pakistan açıklamasının metni"
+    "Türkiye'nin ittifaktaki konumu",
+    "Konuşlanmanın ölçeği"
    ]
   },
   {

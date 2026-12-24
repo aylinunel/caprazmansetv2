@@ -56,7 +56,7 @@
     },
     {
      "source": "text",
-     "quote": "Afyonkarahisar Dinar'da saat 03.23'te 4,1 büyüklüğünde deprem oldu",
+     "quote": "Afyonkarahisar'da 4.1 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -73,13 +73,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Afyonkarahisar depremi başlıkları aynı noktayı veriyor; saat ya da derinlik eklemek ayrıntı. Diğer başlıklar farklı depremlere ait.",
-   "alternative_explanation": "Kısa deprem haberleri AFAD verisini standart biçimde aktarıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık aynı depremi aynı sözlerle veriyor; farklı boyut yok.",
+   "alternative_explanation": "Deprem haberleri AFAD verisine dayalı kalıp başlıklarla yazılıyor.",
+   "missing_context": [
+    "AFAD bildirimi"
+   ]
   },
   {
    "card_id": "thematic-framing",

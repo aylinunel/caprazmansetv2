@@ -7,17 +7,17 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "[haberler · 15:03] Çorum’da 5.5 büyüklüğünde deprem! Ankara dahil çok sayıda il sallandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 15:04] Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[aa · 03:05] Çorum'da 5,5 büyüklüğünde deprem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ensonhaber · 15:04] Çorum'da 5.5 büyüklüğünde deprem meydana geldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 15:06] Çorum'da deprem: Ankara'da da hissedildi",
      "kind": "behavioral"
     }
    ],
@@ -41,9 +41,12 @@
      ]
     }
    ],
-   "mechanism": "Çorum depremi başlıklarının noktası deprem; hissedilen iller gibi farklar ek ayrıntı. Hatay ve Bulgaristan depremleri ayrı olaylar.",
-   "alternative_explanation": "Ek ayrıntılar bilgi düzeyindeki farklardır.",
-   "missing_context": []
+   "mechanism": "haberler, ahaber ve aa 'deprem' ile aynı 5,5'lik depremi veriyor; hissedilen iller ve eğitime ara ayrıntı.",
+   "alternative_explanation": "Bulgaristan ve Hatay depremleri ayrı olay; Çorum başlıkları aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Hasar bilgisi",
+    "Tam metinler"
+   ]
   },
   {
    "card_id": "word-choice",

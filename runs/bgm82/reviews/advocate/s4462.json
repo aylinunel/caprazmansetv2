@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
+     "quote": "Ballon d'Or'un sahibi Harry Kane oldu! 25 yıl sonra ödülü kazanan ilk İngiliz",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "2026 Ballon d'Or'un sahibi Harry Kane oldu",
+     "quote": "Ballon d'Or 2026 kazananı Harry Kane oldu, Mbappe ikinci",
      "kind": "behavioral"
     }
    ],
@@ -27,16 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Sonuç sonrası başlıklar aynı boyutu (kazanan) veriyor; '25 yıl sonra ilk İngiliz' gibi ifadeler ek ayrıntı.",
-   "alternative_explanation": "Önceki başlıklar sonuç öncesi aşamaya ait.",
-   "missing_context": []
+   "mechanism": "haberler.com ve Diriliş 'oldu' ile aynı ödül sonucunu verir. haberler.com 25 yıl sonraki ilk İngiliz bağlamını, Diriliş ikinci olan Mbappe'yi öne çıkarır.",
+   "alternative_explanation": "İki ek de sonucun kısa ayrıntıları olabilir.",
+   "missing_context": [
+    "Tam sıralama yok."
+   ]
   },
   {
    "card_id": "word-choice",

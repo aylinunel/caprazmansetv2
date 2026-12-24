@@ -40,21 +40,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray'da Metin Öztürk istifa etti: 'Fiili saldırıya dönüşmüş eylemi kabullenemem'",
+     "quote": "Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray İkinci Başkanı Metin Öztürk İstifa Etti: \"Ölmüş Anneme Hakareti Kabul Edemem\"",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Galatasaray'da Metin Öztürk istifa etti",
+     "quote": "Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
      "kind": "behavioral"
     }
    ],
@@ -64,24 +59,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı istifayı veriyor; tırnaklı gerekçeler Öztürk'e atfedilmiş sözler.",
-   "alternative_explanation": "Gerekçe vurgusu konuşmacının kendi ifadesi; kurumun tekniği değil, ek ayrıntı.",
+   "mechanism": "İki başlığın ana fiili 'istifa etti/istifa kararı'. takvim istifanın nedenini (toplantıdaki olaylar), turkiyegz ise yönetimdeki krizi (sonuç) öne alıyor.",
+   "alternative_explanation": "Neden ve sonuç vurgusu Öztürk'ün açıklamasının farklı bölümlerinden kaynaklanabilir.",
    "missing_context": [
-    "İstifa açıklamasının tam metni"
+    "Öztürk'ün açıklamasının tam metni"
    ]
   },
   {

@@ -91,22 +91,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "New York'ta bina çöktü: 2 ölü, 17 yaralı",
+     "quote": "New York'ta bina çöktü: 2 kişi hayatını kaybetti, 17 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "New York'ta bina çöktü: Ölü ve yaralılar var",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "New York'ta çöken binanın enkazı altında kalan 8 kişi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "New York’ta bina çöktü, en az 1 ölü",
+     "quote": "New York'ta bina çöktü: En az 2 kişi hayatını kaybetti, enkaz altında kalanlar var",
      "kind": "behavioral"
     }
    ],
@@ -122,16 +112,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı çöküşü ve can kaybını öne çıkarıyor; farklılık rakamlarda.",
-   "alternative_explanation": "Ölü sayısındaki fark olayın gelişen farklı anlarında verilen bilgilerden kaynaklanıyor.",
+   "mechanism": "birgun ve evrensel 'bina çöktü' fiilini kullanıyor; fark yalnızca ölü/yaralı sayısında.",
+   "alternative_explanation": "Sayı farkları gelişen olayın farklı saatlerindeki resmi bilgilerden kaynaklanıyor.",
    "missing_context": [
-    "Resmi ölü sayısının zaman içindeki seyri"
+    "Resmi açıklamaların saatleri",
+    "Sayıların kaynağı"
    ]
   },
   {

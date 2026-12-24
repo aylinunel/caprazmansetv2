@@ -101,6 +101,43 @@
    "missing_context": []
   },
   {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da 4,3 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van Gölü'nde 4,3 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Metin birden fazla depremi (Erzurum, Endonezya, Van, Romanya) karıştırıyor. Van başlıklarında ana fiil 'deprem (oldu)'; farklar yalnızca yer ayrıntısı ve AFAD atfı.",
+   "alternative_explanation": "Farklı başlıklar farklı olayları aktarıyor; aynı olay için başlıklar aynı iddiayı taşıyor.",
+   "missing_context": []
+  },
+  {
    "card_id": "thematic-framing",
    "verdict": "supported",
    "evidence": [
@@ -161,32 +198,6 @@
    ],
    "mechanism": "Kurumların kendi sesiyle kurduğu açık bir nedensellik ifadesi yok.",
    "alternative_explanation": "Haberler yalnızca ölçüm verilerini aktarıyor.",
-   "missing_context": []
-  },
-  {
-   "card_id": "metaphorical-framing",
-   "verdict": "not_supported",
-   "evidence": [
-    {
-     "source": "text",
-     "quote": "Endonezya şiddetli bir depremle sarsıldı.",
-     "kind": "statement"
-    }
-   ],
-   "necessary_conditions": [
-    {
-     "condition_index": 0,
-     "status": "unknown",
-     "evidence_indices": []
-    },
-    {
-     "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": []
-    }
-   ],
-   "mechanism": "\"Sarsıldı\" deprem için düz anlamlı ya da kalıplaşmış bir ifade; rol atayan ya da eylem öneren bir metafor yok.",
-   "alternative_explanation": "Kalıplaşmış deprem dili metafor çerçevesi sayılmaz.",
    "missing_context": []
   }
  ]

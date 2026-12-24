@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sabah · 19:50] Bartın'da maden ocağında patlama! Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "quote": "[akit · 19:50] Bartın'da maden ocağında patlama! Göçük altında kalan 14 işçi kurtarıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 19:53] Bartın'da maden ocağında patlama: 14 işçi yaralandı, bazılarının durumu ağır",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[evrensel · 19:59] Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "quote": "[aydinlik · 19:51] Bartın’da maden ocağında patlama! 14 işçi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı patlamayı aynı dakikalarda veren başlıklardan biri kurtarmayı, diğerleri yaralı ve ölü işçileri haberin noktası yapıyor.",
-   "alternative_explanation": "Hızla gelişen olayda bilgi dakikalar içinde değişmiş olabilir; kurtarma ve yaralı sayıları aynı açıklamanın farklı parçaları.",
+   "mechanism": "akit 'patlama! ... 14 işçi kurtarıldı', aydinlik 'patlama! 14 işçi yaralandı' diyor; aynı patlamada biri kurtarmayı, öteki yaralanmayı öne çıkarıyor.",
+   "alternative_explanation": "Her iki bilgi de aynı resmi açıklamada yer almış olabilir; başlık uzunluğu nedeniyle tek bilgi seçilmiş olabilir.",
    "missing_context": [
-    "Başlık saatlerinde hangi resmî bilginin elde olduğu.",
-    "Ölüm bilgisinin o saatte doğrulanıp doğrulanmadığı."
+    "Resmi açıklamanın tam metni",
+    "Yaralı ve kurtarılan sayılarının zaman içinde değişimi"
    ]
   },
   {

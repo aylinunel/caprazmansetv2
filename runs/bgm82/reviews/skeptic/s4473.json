@@ -172,7 +172,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -183,16 +183,6 @@
      "source": "text",
      "quote": "CHP'li belediyede rüşvet operasyonu: Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "CHP'li Belediye Başkanı görevinden uzaklaştırıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tutuklanan Milas Belediye Başkanı Fevzi Topuz görevden uzaklaştırıldı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -201,22 +191,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Bir başlık görevden uzaklaştırmayı yalın veriyor, diğerleri parti kimliğini ve rüşvet operasyonunu başa alıyor.",
-   "alternative_explanation": "Parti ve suçlama bilgisi arka plan ayrıntısı olarak eklenmiş olabilir; ana nokta değişmiyor olabilir.",
+   "mechanism": "sozcu 'görevden uzaklaştırıldı' ile yalnızca kararı veriyor; star aynı 'uzaklaştırıldı' kararından önce 'CHP'li belediyede rüşvet operasyonu' ile parti ve soruşturmayı başa koyuyor.",
+   "alternative_explanation": "Başkanın partisi ve rüşvet soruşturması kararın gerekçesini anlatan olağan bağlam olabilir.",
    "missing_context": [
-    "Soruşturmanın konusu ve resmi açıklama"
+    "İçişleri Bakanlığı açıklamasının metni",
+    "Soruşturmanın kapsamı"
    ]
   },
   {

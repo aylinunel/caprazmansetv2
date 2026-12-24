@@ -56,17 +56,7 @@
     },
     {
      "source": "text",
-     "quote": "Son dakika... Kasım ayı kira zam oranı belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "2026 Kasım kira artış oranı ne zaman, saat kaçta açıklanacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ev sahibi ve kiracılar dikkat! 2026 Kasım ayı kira artış oranı belli oldu",
+     "quote": "TÜİK eylül ayı enflasyon verilerini açıkladı: Kasım ayı kira artış oranı belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -82,15 +72,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Açıklama sonrası başlıkların hepsi oranın belli olduğunu öne çıkarıyor; soru başlıkları açıklama öncesine ait.",
-   "alternative_explanation": "Farklılık açıklama öncesi ve sonrası aşamalardan ve okur yönlendirme eklerinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "karar ve cumhuriyet 'kira artış/zam oranı belli oldu' diyor; cumhuriyet yalnızca TÜİK açıklaması arka planını ekliyor.",
+   "alternative_explanation": "Soru başlıkları açıklama öncesi aşamaya ait; diğer farklar hizmet ayrıntısı.",
+   "missing_context": [
+    "Açıklanan oranın kendisi"
+   ]
   },
   {
    "card_id": "loaded-language",

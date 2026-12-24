@@ -89,16 +89,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "quote": "[sol · 08:51] Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
+     "quote": "[yenisafak · 09:57] Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
      "kind": "behavioral"
     }
    ],
@@ -113,16 +113,16 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı görevden almayı veriyor; fark kelime seçiminde.",
-   "alternative_explanation": "Farklılıklar kelime seçimi ve kaynak belirtme düzeyinde.",
-   "missing_context": []
+   "mechanism": "İki başlık da müdürün 'görevden alındı'ğını bildiriyor; sol ayıların öldürülmesini, yenisafak Bakanlık açıklamasını öne alıyor; ikisi de arka plan/kaynak ayrıntısı olabilir.",
+   "alternative_explanation": "Bakanlık açıklaması haberin kaynağı olduğundan anılmış olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "responsibility-framing",

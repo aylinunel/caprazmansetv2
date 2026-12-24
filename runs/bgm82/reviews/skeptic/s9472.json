@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[ensonhaber · 14:23] Manifest'in kurucusu Tolga Akış tahliye edildi",
+     "quote": "Manifest'in kurucusu Tolga Akış tahliye edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 14:30] Manifest’in menajeri Tolga Akış tahliye oldu",
+     "quote": "Manifest'in menajeri Tolga Akış tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Manifest Kurucusu Tolga Akış İlk Duruşmada Tahliye Edildi",
      "kind": "behavioral"
     }
    ],
@@ -22,7 +27,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -30,15 +36,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı tahliyeyi veriyor; \"kurucu\", \"menajer\" farkı unvan etiketi, mynet'teki söz sanığın savunması.",
-   "alternative_explanation": "Unvan farkı kaynak bilgisinden doğuyor.",
+   "mechanism": "ensonhaber, star ve onedio 'tahliye edildi': aynı karar; 'kurucu/menajer' unvanı ve 'ilk duruşma' ayrıntı; mynet'in farkı tırnak içindeki söz.",
+   "alternative_explanation": "Unvan farkı kaynakların farklı tanımından kaynaklanabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Karar gerekçesi"
    ]
   },
   {

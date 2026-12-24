@@ -58,12 +58,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Beykoz açıklarında gemi karaya oturdu: 13 personel tahliye edildi",
+     "quote": "Beykoz açıklarında gemi kazası! Makine arızası nedeniyle karaya oturan gemideki 13 personel kurtarıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beykoz açıklarında kurtarma operasyonu: Gemi karaya oturdu!",
+     "quote": "Beykoz açıklarında gemi karaya oturdu; 13 personel tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -85,9 +85,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı olayı aynı boyutla veriyor; kurtarma ve tahliye vurgusu aynı noktadır.",
-   "alternative_explanation": "Ajans metninin farklı kısaltılması.",
-   "missing_context": []
+   "mechanism": "ahaber 'kurtarıldı' ve dha 'tahliye edildi' aynı kurtarmayı veriyor; ahaber yalnızca arıza nedenini ekliyor.",
+   "alternative_explanation": "Neden bilgisi arka plan ayrıntısı; ana iddia aynı.",
+   "missing_context": [
+    "Gemideki yükün durumu"
+   ]
   },
   {
    "card_id": "false-dilemma",

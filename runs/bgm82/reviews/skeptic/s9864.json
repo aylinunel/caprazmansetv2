@@ -94,16 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[diken · 22:49] Cafer Mahiroğlu soruşturması: Beş kişi tutuklandı",
+     "quote": "Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 23:51] Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
+     "quote": "Son dakika...Cafer Mahiroğlu soruşturmasında 5 tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -118,18 +118,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı tutuklamaları veriyor; iddia içeriği ve tutuklananların kimliği ek ayrıntı; tutuklama talebi başlıkları önceki aşama.",
-   "alternative_explanation": "Savcılık dosyasından ayrıntı eklenmesi; başlığın konusu yine tutuklama.",
+   "mechanism": "takvim '5 tutuklama', sozcu '5 tutuklama': aynı aşama. takvim iddia konusunu öne koyuyor; bu ayrı boyut mu suçlama ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Suçlama içeriği ana iddiaya eklenmiş ayrıntı olabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Resmi suç tanımları",
+    "Tutuklananların kimliği"
    ]
   },
   {

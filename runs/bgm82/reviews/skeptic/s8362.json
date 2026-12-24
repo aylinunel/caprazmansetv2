@@ -128,12 +128,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 03:40] Adana'da 4,6 büyüklüğünde deprem",
+     "quote": "Adana'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sozcu · 15:38] Son dakika: Adana'da korkutan deprem!",
+     "quote": "Adana'nın Kozan ilçesinde 4,6 büyüklüğünde deprem! AFAD sarsıntının derinliğini açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adana'da 4.6 büyüklüğünde deprem! Çevre illerde de hissedildi",
      "kind": "behavioral"
     }
    ],
@@ -143,7 +148,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -151,15 +157,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı depremi veriyor; \"korkutan\" ton farkı, Kayseri/Van başlıkları ise ayrı olaylar.",
-   "alternative_explanation": "Kümeye farklı depremler karışmış; aynı depremde boyut farkı yok.",
+   "mechanism": "aa, takvim ve star 'deprem' bildiriyor: aynı ana iddia; ilçe, derinlik ve hissedilen iller ayrıntı. Kayseri, Van ve 3,7'lik başlıklar ayrı olaylar.",
+   "alternative_explanation": "Deprem haberleri AFAD verisini benzer biçimde aktarır.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Hasar bilgisi"
    ]
   },
   {

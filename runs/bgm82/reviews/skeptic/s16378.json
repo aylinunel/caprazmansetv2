@@ -76,13 +76,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Oxford 2026'nın kelimesini seçti: Slopaganda",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
@@ -90,7 +85,7 @@
     },
     {
      "source": "text",
-     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "quote": "Oxford 2026 yılının kelimesini seçti",
      "kind": "behavioral"
     }
    ],
@@ -100,24 +95,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı seçimi veriyor; farklar kelimenin anlamı, kullanım artışı gibi ayrıntılarda.",
-   "alternative_explanation": "Açıklama ve rakam ekleri aynı noktaya ayrıntı katıyor; ayrı bir boyut yok.",
+   "mechanism": "turkiyegz 'açıkladı', aksam 'seçti' der; turkiyegz kelimenin anlamını değerlendiren bir açıklama ekler. Bu açıklayıcı ek mi yoksa ayrı boyut mu belirsiz.",
+   "alternative_explanation": "Kelimenin anlamı zaten yapay zekâ propagandasıdır; ek bir açıklayıcı olabilir.",
    "missing_context": [
-    "Oxford'un seçim gerekçesi"
+    "Oxford duyurusunun metni"
    ]
   },
   {

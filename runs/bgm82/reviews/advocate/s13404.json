@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın. Ölü ve yaralılar var",
+     "quote": "[birgun · 08:28] Küçükçekmece'de 5 katlı binada yangın: 1 kişi yaşamını yitirdi, 3 kişinin durumu ağır",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Küçükçekmece'de 5 katlı binada yangın: Ölü ve yaralılar var",
+     "quote": "[sozcu · 08:18] Küçükçekmece'de 5 katlı binada yangın! Yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -34,9 +34,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı yangını aynı biçimde veriyor.",
-   "alternative_explanation": "Farklılıklar güncelleme düzeyinde.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'binada yangın' bildiriyor; farklar ölü/yaralı ayrıntısı.",
+   "alternative_explanation": "Bilgiler saat saat güncellenmiş olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "selective-statistics",

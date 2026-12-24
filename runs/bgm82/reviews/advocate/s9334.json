@@ -103,12 +103,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "14 ilde FETÖ operasyonu: 29 gözaltı",
+     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ankara'da FETÖ operasyonu: 6 gözaltı",
+     "quote": "İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -117,7 +117,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     },
     {
@@ -129,10 +130,10 @@
      ]
     }
    ],
-   "mechanism": "Başlık farkları ayrı operasyonların (İzmir, Ankara, Osmaniye) haberlenmesinden kaynaklanıyor; İzmir haberleri aynı noktayı veriyor.",
-   "alternative_explanation": "Farklı başlıklar farklı olgulara ait.",
+   "mechanism": "star 'İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı', anka 'İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı' diyor; aynı operasyon, aynı ana iddia, yalnızca il sayısı farklı. Osmaniye ve Ankara başlıkları ayrı operasyonlar.",
+   "alternative_explanation": "İl sayısındaki fark kaynak açıklamalarındaki farktan doğabilir.",
    "missing_context": [
-    "Operasyonların birbirleriyle bağlantısı"
+    "Operasyonun resmi il listesi"
    ]
   },
   {

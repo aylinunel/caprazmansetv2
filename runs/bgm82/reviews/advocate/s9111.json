@@ -231,27 +231,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 17:00] Nvidia CEO'su Jensen Huang istifa etti",
+     "quote": "Silikon Vadisi'ni sarsan aşk: 'Çin ajanı'yla ilişkisi ortaya çıkan Nvidia CEO'su Jensen Huang, istifa etti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 17:11] Nvidia CEO'su Jensen Huang istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haber7 · 16:58] Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 17:03] Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 16:16] Nvidia CEO'su Jensen Huang 'casusuluk' soruşturmasının ardından istifa etti",
+     "quote": "Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
      "kind": "behavioral"
     }
    ],
@@ -268,17 +253,16 @@
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      2,
-      3,
-      4
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifada haber7 piyasa kaybını (hisseler), akit ahlaki skandalı, sol ise casusluk soruşturmasını başlığın noktası yapıyor.",
-   "alternative_explanation": "Hisse düşüşü ayrı bir gelişme olarak eklenmiş olabilir; skandal ve casusluk iddiaları istifanın gerekçesiyle ilgili arka plan.",
+   "mechanism": "t24 'istifa etti', haber7 'istifa etti': aynı istifa. t24 'Çin ajanı'yla ilişki skandalını, haber7 hisselerin çakılmasını (piyasa maliyeti) öne çıkarıyor.",
+   "alternative_explanation": "Kurumların okur kitlesi (siyaset/finans) farklı ilgi alanlarına yönelmiş olabilir.",
    "missing_context": [
-    "Nvidia yönetim kurulu açıklamasının tam metni",
-    "Hisse hareketinin zamanlaması"
+    "İstifanın resmi gerekçesi",
+    "Hisse hareketine ilişkin veri"
    ]
   }
  ]

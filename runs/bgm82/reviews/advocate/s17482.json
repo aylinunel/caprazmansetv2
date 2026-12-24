@@ -50,16 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "quote": "[tgrt · 14:45] Türk yüzme tarihinde bir ilk: Milli yüzücü Emre Sakçı Dünya Şampiyonu oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "quote": "[ntv · 13:57] Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
      "kind": "behavioral"
     }
    ],
@@ -74,16 +74,16 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı şampiyonluğu aynı biçimde veriyor.",
-   "alternative_explanation": "Farklılıklar final öncesi ve sonrası aşamalardan ve röportaj biçiminden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'dünya şampiyonu oldu' diyor; tgrt 'Türk yüzme tarihinde bir ilk' bağlamını öne alıyor; bu ek bir arka plan cümlesi de sayılabilir.",
+   "alternative_explanation": "Tarihsel ilk vurgusu spor haberciliğinde yaygın bir kalıptır.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -99,7 +99,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltında",
+     "quote": "Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
      "kind": "behavioral"
     },
     {
@@ -109,12 +109,7 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 3 gözaltı! Bulls Yatırım Başkanı yeniden gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturması: Bulls Yatırım Yönetim Kurulu Başkanı Akkaya üçüncü kez gözaltında!",
+     "quote": "Fon soruşturmasında 4 tutuklama daha: Bulls Yatırım Başkanı da yeniden gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -131,16 +126,17 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı gözaltını veriyor; farklar kaçıncı gözaltı olduğu veya gözaltı sayısı gibi ayrıntılarla sınırlı.",
-   "alternative_explanation": "Gözaltı sayısını ya da tekrarını belirtmek ek ayrıntıdır, farklı bir boyut değildir; serbest bırakılma ise sonraki bir aşamadır.",
+   "mechanism": "Ana fiiller: haberler 'gözaltına alındı', mynet 'gözaltında'; aynı gözaltı aktarılıyor. Başlıklar arasındaki farklar '3. kez', '3 kişi', 'yeniden' gibi sayı ve sıra ayrıntıları; sol başlığı ise '4 tutuklama' ile ayrı bir işlemi (tutuklama) öne alıyor, bu farklı bir olgu.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor; farklar ajans metnindeki ayrıntıların seçilmesinden ibaret. 'Fon vurgunu' gibi adlandırma farkları boyut değil kelime seçimi.",
    "missing_context": [
-    "Gözaltı gerekçesi",
-    "Önceki gözaltıların ayrıntıları"
+    "Tutuklamaların aynı operasyona mı ait olduğu",
+    "Gözaltı sayısının resmî kaynağı"
    ]
   },
   {

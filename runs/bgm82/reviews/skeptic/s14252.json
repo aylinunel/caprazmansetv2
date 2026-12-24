@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -14,6 +14,11 @@
      "source": "text",
      "quote": "[turkiyegz · 09:21] Ünlülere yönelik uyuşturucu soruşturmasında Ceylan Kaya tutuklandı! 9 isme yurt dışı yasağı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 10:21] Ünlülere yönelik soruşturmada yeni gelişme! 1 kişi tutuklandı",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -22,22 +27,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı mahkeme kararında bir başlık 9 kişinin serbest kalmasını, diğeri aynı 9 kişiye getirilen yurt dışı yasağını öne çıkarıyor.",
-   "alternative_explanation": "Adli kontrolle serbest bırakma tek bir kararın iki yüzü; başlık uzunluğu nedeniyle biri seçilmiş olabilir.",
+   "mechanism": "10haber 'tutuklandı ... serbest', turkiyegz 'tutuklandı! ... yurt dışı yasağı', star 'tutuklandı' diyor; isim ve adli kontrol türü ayrıntı.",
+   "alternative_explanation": "Gözaltı, sevk, talep ve 1 ile 3 tutuklama farklı aşamalar; aynı aşamadaki başlıklar aynı ana iddiayı taşıyor.",
    "missing_context": [
-    "Adli kontrol kararının tam içeriği."
+    "Hangi kararın hangi güne ait olduğu",
+    "Tam metinler"
    ]
   },
   {

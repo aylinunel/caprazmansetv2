@@ -94,16 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
+     "quote": "Emir Sarıgül tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da kara para soruşturmasında Sarıgül tutuklandı",
+     "quote": "Mustafa Sarıgül’ün oğlu Emir Sarıgül tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -118,17 +118,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Sol tutuklananın siyasetçi babasını, TRT Haber soruşturmanın konusunu başlıkta öne çıkarıyor.",
-   "alternative_explanation": "Baba bilgisi kişiyi tanıtan bir ayrıntı olabilir; başlığın noktası aynı tutuklama.",
+   "mechanism": "evrensel 'tutuklandı', sol 'Mustafa Sarıgül'ün oğlu Emir Sarıgül tutuklandı' diyor; aynı ana iddia, sol yalnızca kişiyi tanımlayan bilgiyi ekliyor. Adliyeye sevk başlıkları farklı aşama.",
+   "alternative_explanation": "Akrabalık bilgisi kimliği tanıtan ayrıntı.",
    "missing_context": [
-    "Soruşturmanın siyasi bağlantıları"
+    "Suçlamaların içeriği"
    ]
   },
   {

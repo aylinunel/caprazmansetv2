@@ -154,16 +154,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
      "quote": "[anka · 00:28] Diyarbakır’da tüp yüklü kamyon ile hafif ticari araç çarpıştı: 2 ölü, 12 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 06:47] Tüp yüklü kamyonla ticari araç çarpıştı: 2 ölü, 12 yaralı",
      "kind": "behavioral"
     },
     {
@@ -178,25 +173,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Çoğu başlık kazayı sayı ile veriyor; mynet ölenleri kardeş olarak ve araçtaki yolcu sayısıyla veriyor.",
-   "alternative_explanation": "mynet farkı başlığın noktasını değiştirmeyen ek bir ayrıntı olabilir; metinde başka kazalar da var.",
+   "mechanism": "anka 'çarpıştı', mynet 'çarpıştı'. mynet araçtaki kişi sayısı ve ölenlerin kardeş olduğu ayrıntısını ekliyor; aynı ana iddia. Metindeki diğer başlıklar farklı kazalara ait.",
+   "alternative_explanation": "Ek ayrıntılar habere sonradan ulaşan bilgiler olabilir.",
    "missing_context": [
-    "Mynet haberinin tam metni",
-    "Ölenlerin kimliğine dair resmi bilgi"
+    "Kaza raporu ayrıntıları"
    ]
   },
   {

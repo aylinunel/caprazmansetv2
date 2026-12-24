@@ -90,12 +90,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[ensonhaber · 12:38] 116 suçtan aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "quote": "Kırmızı bültenle aranan organize suç örgütü elebaşı Sercan Sayal Yunanistan'dan getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 12:41] Kırmızı bültenle aranan \"yeni nesil suç örgütü\" elebaşı Sayal, Yunanistan'da yakalandı",
+     "quote": "90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İzmir'de terör estiriyordu! Kırmızı bültenle aranan Sercan Sayal Türkiye’ye getirildi",
      "kind": "behavioral"
     }
    ],
@@ -105,7 +110,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -113,15 +119,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar yakalanma, getirilme, adliyeye sevk ve tutuklama aşamalarını veriyor; suç kaydı sayıları ek ayrıntı.",
-   "alternative_explanation": "Farklılıklar operasyonun farklı aşamalarından ve resmi açıklamalardan geliyor; Gürlek başlıkları bakanın sözü.",
+   "mechanism": "hurriyet 'getirildi', tgrt 'getirildi', mynet 'getirildi': aynı iade; suç kaydı sayıları ve 'terör estiriyordu' ibaresi ana iddiaya eklenen arka plan/ayrıntı.",
+   "alternative_explanation": "Suç geçmişi kimliği tanıtan arka plandır.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Diğer başlıkların yakalanma/tutuklanma gibi farklı aşamalara ait olması"
    ]
   },
   {

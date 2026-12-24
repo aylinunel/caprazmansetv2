@@ -152,17 +152,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "quote": "[onedio · 21:48] Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığından kritik uyarı: Güvenlik taramaları başlatıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı: Siber Güvenlik Başkanlığı ülke genelinde tarama başlattı",
+     "quote": "[sozcu · 22:19] Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
      "kind": "behavioral"
     }
    ],
@@ -172,8 +167,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -185,11 +179,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı uyarıyı onedio açığın saldırganlara sağlayabileceği sonuç (tehdit) üzerinden, trthaber ve t24 ise Başkanlığın başlattığı tarama (yanıt ölçüsü) üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Onedio genel okura açığın ne anlama geldiğini açıklamayı seçmiş olabilir; iki boyut da aynı resmi açıklamada yer alıyor.",
+   "mechanism": "Ana fiiller: onedio 'uyarı', sozcu 'uyarı: tarama başlatıldı'. onedio açığın yol açabileceği sonucu (sitelerin ele geçirilmesi) öne çıkarıyor; sozcu ise başkanlığın başlattığı ulusal taramayı.",
+   "alternative_explanation": "Aynı duyuru hem açığın etkisini hem taramayı içeriyor; kurumlar okur ilgisine göre farklı kısmı seçmiş olabilir.",
    "missing_context": [
-    "Başkanlığın açıklamasının tam metni",
-    "Açığın Türkiye'deki etkisine dair veri"
+    "Başkanlık duyurusunun tam metni"
    ]
   },
   {

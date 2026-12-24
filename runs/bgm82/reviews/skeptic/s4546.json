@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -12,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesine operasyon: 68 kişi hakkında gözaltı kararı",
+     "quote": "Bakırköy Belediyesi'ne operasyon: 68 kişi hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Bir başlık operasyonun siyasi zamanlamasını, diğerleri yalnızca gözaltı sayısını öne çıkarıyor.",
-   "alternative_explanation": "Zamanlama ifadesi başlığın konusunu değiştirmeyen bir arka plan ayrıntısı olabilir; farklı sayılar haberin farklı anlarından kaynaklanıyor.",
+   "mechanism": "İki başlığın ana fiili 'gözaltı kararı' (verildi). karar başlığı operasyonu belediyenin siyasi geçiş zamanlamasına bağlayan bağlamı öne alıyor; milligazete yalnızca operasyonu ve sayıyı veriyor.",
+   "alternative_explanation": "Zamanlama bilgisi kamuoyunca bilinen bir gelişme olduğu için haber değeri taşıyan bir arka plan olarak eklenmiş olabilir.",
    "missing_context": [
-    "Katılım açıklamasıyla operasyon arasında bağ olup olmadığı",
-    "Gözaltı sayılarının hangi saatte güncellendiği"
+    "Yeni Parti açıklamasının kamuya ne zaman duyurulduğu",
+    "Diğer kurumların ledelerinde bu bağlamın yer alıp almadığı"
    ]
   },
   {

@@ -154,41 +154,48 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eskişehir'de helikopter kazası: 5 eve ateş düştü! Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "quote": "[ensonhaber · 20:16] Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eskişehir'de kaza kırıma uğrayan helikopterde 5 asker şehit oldu",
+     "quote": "[sol · 17:38] Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 20:26] Son dakika! Acı haberi MSB duyurdu: Askeri helikopter düştü! 5 kahraman şehit oldu",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Hürriyet başlığı ailelerin acısını ve kişisel görüntüleri, AA başlığı kazayı ve kayıp sayısını öne alıyor.",
-   "alternative_explanation": "Hürriyet haberi ertesi günün insan öyküsü takibi olabilir; yani farklı bir aşama.",
+   "mechanism": "En Son Haber 'düştü' ve 'şehit oldu', Sol 'düştü' ve 'hayatını kaybetti', Akit 'düştü' ve 'şehit oldu' fiilleriyle aynı olayı veriyor; farklar kelime seçimi ve ayrıntıdır. Ana iddia aynı.",
+   "alternative_explanation": "Kelime seçimi kurumların yerleşik dil tercihidir; vurgu farkı oluşturmaz.",
    "missing_context": [
-    "Hürriyet haberinin yayın günü ve aşaması"
+    "Haberlerin tam metinleri"
    ]
   },
   {

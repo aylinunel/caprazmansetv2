@@ -137,17 +137,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Van'da tır minibüsle çarpıştı: 9 ölü, 5 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Van'da katliam gibi kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Van'da TIR minibüsle çarpıştı: 9 ölü! Cenazeler İran'a gönderildi",
+     "quote": "Van'da tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -165,16 +160,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı aynı bilançoyla veriyor; fark sıfat yoğunluğunda ve sonraki gelişmede.",
-   "alternative_explanation": "'Katliam gibi' gibi nitelemeler ton farkıdır, ayrı bir boyut değildir; cenaze haberi sonraki bir aşamadır.",
+   "mechanism": "İki başlığın ana fiili 'çarpıştı'. ahaber aynı ana iddiayı taşıyıp yalnızca değerlendirici bir nitelendirme ekliyor; boyut aynı (kaza ve can kaybı).",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı yapıyor; farklar ayrıntı ve üslup düzeyinde.",
    "missing_context": [
-    "Kazanın nedeni",
-    "Yolcuların kimliğine dair ilk bilgiler"
+    "Kazanın nedeni"
    ]
   },
   {

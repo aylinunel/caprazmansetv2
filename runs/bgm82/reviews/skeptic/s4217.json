@@ -100,7 +100,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -109,12 +109,7 @@
     },
     {
      "source": "text",
-     "quote": "Bolsonaro yenilgiyi kabul etmedi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Brezilya'da Lula yeniden devlet başkanı seçildi",
+     "quote": "Brezilya'da tarihi geri dönüş! Resmi olmayan sonuçlara göre Lula da Silva 4. kez devlet başkanı",
      "kind": "behavioral"
     }
    ],
@@ -124,25 +119,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar kazanan siyasi kampı ya da kaybedenin itirazını, çoğu kazanan kişiyi öne çıkarıyor; itiraz ayrı bir gelişme veya ek ayrıntı olabilir.",
-   "alternative_explanation": "Bolsonaro'nun tepkisi ayrı bir olgu; sol vurgusu ek nitelendirme olabilir.",
+   "mechanism": "birgun 'başkan' (kazandı) ve haberler 'devlet başkanı' (seçildi) aynı seçim sonucunu veriyor; birgun kazananı 'sol' olarak siyasi tarafa bağlıyor, haberler 'tarihi geri dönüş' ve dördüncü dönemi öne alıyor.",
+   "alternative_explanation": "Dördüncü dönem bilgisi yalnızca sayı ayrıntısı, 'sol' etiketi tanımlayıcı unvan sayılabilir.",
    "missing_context": [
-    "Bolsonaro itirazının zamanı",
-    "Resmi sonuçların ilanı"
+    "Resmi sonuçların açıklanma zamanı",
+    "Bolsonaro'nun itirazının içeriği"
    ]
   },
   {

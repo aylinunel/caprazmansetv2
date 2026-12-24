@@ -79,22 +79,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Prenses Diana'nın \"intikam elbisesi\" açık artırmayla satılacak",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İhanet itirafının simgesiydi! Prenses Diana'nın 'intikam elbisesi' açık artırmada",
      "kind": "behavioral"
     }
    ],
@@ -103,8 +93,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     },
     {
@@ -112,16 +102,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Satış başlıkları aynı noktayı veriyor; fiyat farkı ve \"rekor\" eki ayrıntı. Diğer başlıklar satış öncesi aşamaya ait.",
-   "alternative_explanation": "Fiyat farkı alıcı priminin dahil edilip edilmemesinden gelebilir; ayrı bir boyut yok.",
+   "mechanism": "aa ve sozcu ikisi de 'satıldı' der; fark yalnızca fiyattır (alıcı primi dahil/haric). Sayı ayrıntıdır.",
+   "alternative_explanation": "Fiyat farkı primli ve primsiz rakamlardan gelir.",
    "missing_context": [
-    "Satış fiyatının primli ve primsiz değeri"
+    "Fiyatın primi içerip içermediği"
    ]
   },
   {

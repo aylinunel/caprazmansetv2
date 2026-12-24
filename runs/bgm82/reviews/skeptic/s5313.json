@@ -196,22 +196,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "‘Kent Uzlaşısı’yla seçilen meclis üyeleri DEM Parti çatısında görev yapacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kent Uzlaşısı bitti: CHP’den seçilen üyeler DEM’e geçiyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İBB el mi değiştirecek?",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı! İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
      "kind": "behavioral"
     }
    ],
@@ -220,8 +210,8 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     },
     {
@@ -229,17 +219,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı DEM kararında bir başlık meclis üyelerinin yeni parti çatısını, diğerleri İBB'deki güç dengesine etkisini ya da uzlaşının sona erdiğini öne çıkarıyor.",
-   "alternative_explanation": "İBB'ye etki vurgusu kararın kamuoyunda tartışılan haber değeri yüksek sonucunu yansıtıyor olabilir; parti açıklaması kendisi uzlaşının sürdüğünü söylüyor.",
+   "mechanism": "bianet 'görev yapacak' fiiliyle üyelerin parti değişimini öne çıkarıyor; mynet 'kararı' ve 'dengeler değişti' ile İBB'deki olası sonuçları başa koyuyor.",
+   "alternative_explanation": "mynet'in vurgusu kararın yerel siyasi sonuçlarına dair haber değeri yargısı olabilir.",
    "missing_context": [
-    "Meclis aritmetiğine ilişkin somut sayılar",
-    "DEM açıklamasının tam metni"
+    "İBB meclis sandalye dağılımının sayısal verisi",
+    "mynet haberinin gövdesindeki kaynaklar"
    ]
   },
   {

@@ -7,43 +7,37 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Antalya'da iklim zirvesi! Emine Erdoğan'dan COP31 paylaşımı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "COP31 Liderler Zirvesi’nde akredite basına sınırlı erişim",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Antalya'da COP31 Liderler Zirvesi için trafik düzenlemesi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı olgunun farklı boyutlarını değil, zirveyle ilgili farklı olguları (paylaşım, basın erişimi, trafik) aktarıyor.",
-   "alternative_explanation": "Farklılık, kurumların zirvenin farklı gelişmelerini haberleştirmesinden kaynaklanıyor.",
+   "mechanism": "İki başlığın ana fiili paylaşım (paylaşımı/vurgu yaptı). sabah, star'ın ana iddiasını taşıyıp yalnızca paylaşımın içeriğinden bir ayrıntı ekliyor; diğer başlıklar farklı olayları (trafik, zirvenin başlaması, karşılama) veriyor.",
+   "alternative_explanation": "Başlıklar arasındaki farklar farklı olayların haberleştirilmesinden ve ayrıntı eklemeden kaynaklanıyor.",
    "missing_context": [
-    "Emine Erdoğan paylaşımını aynı anda veren kurumların tam metni"
+    "Paylaşımın tam metni"
    ]
   },
   {

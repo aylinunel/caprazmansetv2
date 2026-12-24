@@ -112,26 +112,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberler · 00:12] 11 üniversiteye rektör atandı",
+     "quote": "11 üniversiteye yeni rektör atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[diken · 00:18] 11 üniversiteye rektör atandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 00:36] Resmi Gazete'de yayımlandı: Erdoğan 11 üniversiteye yeni rektör atadı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[memurlar · 01:10] 11 üniversiteye rektör atandı: 7'sinde isim değişti",
+     "quote": "Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
      "kind": "behavioral"
     }
    ],
@@ -146,17 +136,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar atamayı yapan aktörü (Erdoğan) cümlenin öznesi yapıyor, bazıları edilgen yapı ve Resmi Gazete usulünü kullanıyor; memurlar değişen isim sayısını öne alıyor.",
-   "alternative_explanation": "Özne ve ek sayı farkları ayrı bir boyut olmayabilir; atamayı Cumhurbaşkanı'nın yapması kararın kendisinde yazılı.",
+   "mechanism": "sondakika 'atandı', karar 'rektör ataması': aynı atama. karar yalnızca atamayı yapan kişiyi ve Resmi Gazete'yi ekliyor.",
+   "alternative_explanation": "Eklenen ad ve yayın yeri ayrıntıdır.",
    "missing_context": [
-    "Atamaların tartışmalı olup olmadığına dair bağlam"
+    "Atanan rektörlerin listesi"
    ]
   },
   {

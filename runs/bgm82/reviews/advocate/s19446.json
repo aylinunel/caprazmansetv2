@@ -60,21 +60,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "quote": "[star · 09:19] İmamoğlu'nun akrabasına gözaltı! İmamoğlu İnşaat'ın 4 projesine soruşturma",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ekrem İmamoğlu'nun akrabası Mevlüt İmamoğlu gözaltına alındı",
+     "quote": "[sol · 07:07] İmamoğlu İnşaat soruşturması: Mevlüt İmamoğlu gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
+     "quote": "[sabah · 11:35] İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -90,7 +90,7 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1,
@@ -98,11 +98,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı gözaltıda itirafçı beyanını, Ekrem İmamoğlu ile akrabalığı ya da ruhsat iddiasını öne alıyor.",
-   "alternative_explanation": "Bunlar aynı olguya dair ayrıntı farkları olabilir; itirafçı bilgisi sonraki bir aşamaya ait olabilir.",
+   "mechanism": "Star 'gözaltı' haberini 'İmamoğlu'nun akrabasına gözaltı!' ile Ekrem İmamoğlu'yla bağı öne koyarak açıyor; Sol 'gözaltına alındı' fiiliyle İmamoğlu İnşaat soruşturmasını öne koyuyor; Sabah 'İtirafçı olup tek tek anlattı!' diyerek soruşturmadaki itirafı öne çıkarıyor.",
+   "alternative_explanation": "Akrabalık bağı kişiyi tanıtmak için eklenmiş olabilir; itirafçı bilgisi savcılık açıklamasından gelebilir.",
    "missing_context": [
-    "İtirafçı beyanının zamanı",
-    "Haberlerin tam metni"
+    "Savcılık açıklamasının tam metni",
+    "İtirafçının kim olduğu"
    ]
   },
   {

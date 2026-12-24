@@ -84,8 +84,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesi'ne operasyon: Belediye Başkan Yardımcısı dahil 4 kişi gözaltında",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Bolu Belediyesi'ne operasyon: 4 gözaltı",
@@ -93,12 +98,7 @@
     },
     {
      "source": "text",
-     "quote": "Bolu Belediyesi’ne operasyon! Başkan yardımcısı gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bolu Belediyesine operasyon: Belediye başkan yardımcısı dahil 4 kişi gözaltında",
+     "quote": "Bolu Belediyesi soruşturmasında Başkan Yardımcısı Özdemir dahil 3 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -108,24 +108,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazıları yalnızca sayıyı, bazıları başkan yardımcısını öne çıkarıyor; bu bir ayrıntı farkı da olabilir.",
-   "alternative_explanation": "Kısa başlık tercihi.",
+   "mechanism": "birgun 'gözaltında' ve sabah 'gözaltı' aynı operasyonu veriyor; fark unvan ayrıntısı. sondakika 'tutuklandı' sonraki aşama.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor.",
    "missing_context": [
-    "Haber gövdeleri"
+    "Soruşturma konusu"
    ]
   },
   {

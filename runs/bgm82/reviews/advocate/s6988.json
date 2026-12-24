@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emir Sarıgül, etkin pişmanlıktan faydalanarak tahliye edildi",
+     "quote": "[evrensel · 20:55] İtirafçı olan Emir Sarıgül ev hapsi şartıyla serbest bırakıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Emir Sarıgül ev hapsi kararıyla tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sarıgül davasında yeni gelişme: Mustafa Sarıgül'ün oğlu tahliye edildi",
+     "quote": "[ahaber · 20:30] Kara para aklama soruşturmasında Emir Sarıgül'e ev hapsi!",
      "kind": "behavioral"
     }
    ],
@@ -32,15 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir grup başlık tahliyenin etkin pişmanlık gerekçesini, diğeri ev hapsi koşulunu öne çıkarıyor; bunun farklı boyut mu ek ayrıntı mı olduğu net değil.",
-   "alternative_explanation": "Etkin pişmanlık bilgisinin kurumlara farklı saatlerde ulaşmış olması mümkün.",
+   "mechanism": "evrensel 'serbest bırakıldı' fiiliyle Sarıgül'ün itirafçı olmasını öne alıyor; ahaber 'ev hapsi' kararını kara para aklama soruşturması bağlamında veriyor.",
+   "alternative_explanation": "Etkin pişmanlık tahliyenin hukuki gerekçesi olduğundan bir ayrıntı olarak da görülebilir.",
    "missing_context": [
-    "Mahkeme kararının gerekçesi",
-    "Etkin pişmanlık bilgisinin kaynağı"
+    "Mahkeme kararının gerekçesi"
    ]
   },
   {

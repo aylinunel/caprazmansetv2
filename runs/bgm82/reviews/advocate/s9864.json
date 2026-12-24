@@ -101,26 +101,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 22:44] Cafer Mahiroğlu soruşturmasında 5 kişi daha tutuklandı",
+     "quote": "Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[tgrt · 23:10] Cafer Mahiroğlu soruşturmasında 5 kişi daha tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 23:51] Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 23:17] Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
+     "quote": "Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
      "kind": "behavioral"
     }
    ],
@@ -135,17 +125,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "takvim başlığı rüşvet ve ihale iddialarını, yenisafak tutuklananlar arasındaki eski belediye yöneticisini öne alıyor; diğerleri tutuklama sayısını veriyor.",
-   "alternative_explanation": "Her iki öğe de ana noktası tutuklama olan başlığa eklenmiş ayrıntı olabilir.",
+   "mechanism": "takvim '5 tutuklama', yenisafak 'beş tutuklama': aynı karar. takvim belediye ihaleleri ve rüşvet pazarlığını, yenisafak tutuklananlar arasındaki eski İzmir Büyükşehir yöneticisini öne çıkarıyor.",
+   "alternative_explanation": "Eklemeler suçlama ve kimlik ayrıntısı olarak da okunabilir.",
    "missing_context": [
-    "İddiaların iddianame ya da savcılık açıklamasındaki karşılığı"
+    "Resmi suçlamalar"
    ]
   },
   {

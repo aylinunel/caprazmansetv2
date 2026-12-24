@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sozcu · 23:12] Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
+     "quote": "Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 23:14] Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 23:24] Kanser tedavisi görüyordu! İş adamı Ahmet Nazif Zorlu hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[karar · 23:23] İş dünyasının acı kaybı: Ahmet Nazif Zorlu vefat etti",
+     "quote": "Kanser tedavisi görüyordu! İş adamı Ahmet Nazif Zorlu hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -39,14 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ölümü veriyor; kanser tedavisi ya da 'iş dünyasının kaybı' ifadeleri ek ayrıntı ve nitelendirme.",
-   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; ana nokta her başlıkta ölüm haberi.",
-   "missing_context": []
+   "mechanism": "sozcu 'hayatını kaybetti', turkiyegz 'hayatını kaybetti': aynı ölüm. turkiyegz yalnızca tedavi bilgisini arka plan olarak ekliyor.",
+   "alternative_explanation": "Arka plan bilgisi ayrıntıdır.",
+   "missing_context": [
+    "Ölüm nedeni"
+   ]
   },
   {
    "card_id": "word-choice",

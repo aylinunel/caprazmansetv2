@@ -34,28 +34,22 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bahçelievler'de inşaatta toprak kayması! 1 işçi kurtarıldı",
+     "quote": "Son dakika... Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bahçelievler'de toprak kayması! 1 kişi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bahçelievler'de inşaatta toprak kayması: 1 işçinin cansız bedenine ulaşıldı, 1 işçi sağ kurtarıldı",
+     "quote": "Bahçelievler'deki inşaat göçüğünde acı haber: Toprak altında kalan işçi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -63,16 +57,13 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar kurtarma ve ölüm bilgisini haberin farklı anlarında veriyor; iki olgu birlikte de aktarılıyor.",
-   "alternative_explanation": "Farklılık gelişen olayın farklı anlarından kaynaklanıyor.",
-   "missing_context": [
-    "Kurtarma ve ölüm bilgisinin açıklandığı saatler"
-   ]
+   "mechanism": "İki başlığın ana fiili işçinin ölümü (cansız bedenine ulaşıldı/hayatını kaybetti). Aynı ana iddia; diğer başlıklar kurtarma veya göçük gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklar olayın farklı aşamalarının haberleştirilmesinden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

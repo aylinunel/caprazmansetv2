@@ -266,16 +266,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
+     "quote": "[diken · 13:22] İmamoğlu odaklı 'kara para' soruşturması: Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[evrensel · 12:46] İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
+     "quote": "[t24 · 12:43] İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme: Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     }
    ],
@@ -290,14 +290,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Takvim başlığı kırmızı bülten talebine kişinin İmamoğlu'yla ilişkilendirilen rolünü ve kendi dosyasını ekliyor; evrensel yalnızca usul adımını veriyor.",
-   "alternative_explanation": "Takvim'in eklediği kısım ayrı bir habere (kendi dosyasına) dayanıyor olabilir; bu durumda fark aynı olgunun farklı boyutu değil, farklı olgulardır.",
+   "mechanism": "Ana fiiller: diken ve t24 'kırmızı bülten talebi'. diken soruşturmayı kendi sözleriyle 'İmamoğlu odaklı' diye kişiye bağlıyor; t24 ise soruşturmanın kripto para iddiası kısmını öne çıkarıyor.",
+   "alternative_explanation": "İki kurum, soruşturmanın farklı dosyalarını takip ettiği için farklı tanımlayıcılar seçmiş olabilir.",
    "missing_context": [
-    "Takvim dosyasının içeriği ve kaynağı",
+    "Talebin hangi soruşturma dosyasına ait olduğu",
     "Başsavcılık açıklamasının tam metni"
    ]
   }

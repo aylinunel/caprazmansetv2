@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Meteoroloji'den birçok bölge için zirai don uyarısı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Çiftçiler dikkat: Meteoroloji'den zirai don uyarısı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Aydın’a zirai don uyarısı",
+     "quote": "Meteoroloji'den Trakya, Sakarya ve Kocaeli için zirai don uyarısı",
      "kind": "behavioral"
     }
    ],
@@ -34,16 +29,14 @@
      "condition_index": 1,
      "status": "unknown",
      "evidence_indices": [
-      1,
-      2
+      0
      ]
     }
    ],
-   "mechanism": "Aynı MGM uyarısını veren başlıklardan biri çiftçilere seslenirken diğerleri uyarının kendisini öne çıkarıyor; il odaklı başlıklar ise farklı uyarılara dayanıyor.",
-   "alternative_explanation": "Hitap farkı uyarının etkilediği kesimi belirten bir ayrıntı olabilir; il başlıkları farklı kurumların ayrı uyarılarını aktarıyor.",
+   "mechanism": "Diriliş 'uyarısı' (uyarı yaptı) ve Sözcü 'uyarısı' fiili aynı Meteoroloji uyarısını verir. Diriliş çiftçilere hitabı öne alır, Sözcü bölge adlarını; bunun ayrı bir boyut mu yer ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Hitap ve yer adı, aynı uyarının ayrıntısı olarak okunabilir.",
    "missing_context": [
-    "Başlıkların hangi uyarı metnine dayandığı",
-    "Bölgesel uyarıların aynı duyuru olup olmadığı"
+    "Tam metinler ve uyarının resmi kapsamı yok."
    ]
   },
   {

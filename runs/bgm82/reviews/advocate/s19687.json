@@ -50,12 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "quote": "[t24 · 19:18] Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Çağla Tuğaltay cinayeti soruşturmasında 2 kişi tutuklandı",
+     "quote": "[takvim · 19:35] 26 yıldır aydınlatılamayan faili meçhul cinayette yeni gelişme! Çağla Tuğaltay dosyasında 2 tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -77,9 +77,12 @@
      ]
     }
    ],
-   "mechanism": "Tutuklama başlıkları aynı gelişmeyi aynı biçimde veriyor.",
-   "alternative_explanation": "Farklılıklar DNA, sevk ve tutuklama aşamalarından kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'tutuklandı/tutuklama' bildiriyor; takvim'in '26 yıldır aydınlatılamayan' ifadesi ana iddiaya eklenen arka plan ayrıntısı.",
+   "alternative_explanation": "DNA ve sevk başlıkları hikâyenin farklı aşamalarıdır.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "word-choice",

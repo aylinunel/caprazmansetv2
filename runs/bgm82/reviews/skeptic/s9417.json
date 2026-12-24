@@ -94,21 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 04:30] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "quote": "[sabah · 16:18] Başkan Erdoğan Katar Emiri Al Sani'yi kabul etti: İki ülke arasında 5 kritik anlaşma",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[turkiyegz · 16:44] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani'yi kabul etti: 5 anlaşmaya imza atıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[star · 18:38] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü: İşbirliğimiz artarak sürecek",
+     "quote": "[yenisafak · 16:24] Dolmabahçe'de kritik zirve: Cumhurbaşkanı Erdoğan Katar Emiri Al-Sani ile bir araya geldi",
      "kind": "behavioral"
     }
    ],
@@ -123,18 +118,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar görüşmeyi veriyor; bazıları anlaşma sayısını, star bir konuşmacı sözünü ekliyor.",
-   "alternative_explanation": "Anlaşma sayısı eklenen bir ayrıntı; star'daki ifade konuşmacıya ait; başlığın amacı aynı.",
+   "mechanism": "sabah 'kabul etti', yenisafak 'bir araya geldi'. sabah 5 anlaşmayı ekliyor; yenisafak yalnızca yeri ekliyor. Anlaşma sayısının ayrı bir boyut mu yoksa ek ayrıntı mı olduğu net değil.",
+   "alternative_explanation": "Anlaşmalar görüşmeden sonra imzalandığı için bazı başlıklar yayın saatine göre bunu henüz içermiyor olabilir.",
    "missing_context": [
-    "Görüşmenin ve imzaların saat sırası"
+    "Anlaşmaların imzalanma saati",
+    "Başlıkların yayınlandığı anda mevcut bilgi"
    ]
   },
   {

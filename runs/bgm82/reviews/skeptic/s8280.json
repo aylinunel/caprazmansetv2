@@ -46,26 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İrfan Can Kahveci'den Milli Takım açıklaması: Davet gelmeyince üzüldüm",
+     "quote": "İrfan Can Kahveci'den Sergen Yalçın'a olay gönderme: Gol sevinci gündem oldu (VİDEO)",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İrfan Can Kahveci. \"Gol sevincimin Sergen hoca ile ilgisi yok\"",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İrfan Can Kahveci'den şampiyonluk sözleri!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İrfan Can Kahveci'den Sergen Yalçın açıklaması! \"Hiçbir alakası yok\"",
+     "quote": "İrfan Can Kahveci’den Sergen Yalçın’a olay gönderme! A Milli Takım kadrosuna alınmamıştı",
      "kind": "behavioral"
     }
    ],
@@ -75,25 +65,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "contradicted",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı maç sonu açıklamasından bir başlık milli takıma çağrılmamanın üzüntüsünü, diğeri göndermeyi reddetmesini, bir diğeri şampiyonluk sözlerini öne çıkarıyor.",
-   "alternative_explanation": "Sözler oyuncuya ait; kurumlar açıklamanın farklı bölümlerini haber değerine göre seçmiş olabilir.",
+   "mechanism": "yenisafak ve sozcu 'olay gönderme' diyor; sozcu yalnızca kadroya alınmama arka planını ekliyor.",
+   "alternative_explanation": "Diğer başlıklar oyuncunun sonraki açıklamasını aktarıyor; bu farklı aşama ve alıntı.",
    "missing_context": [
-    "Röportajın tam dökümü",
-    "Başlıkların açıklamadan önce mi sonra mı yazıldığı"
+    "Oyuncunun açıklamasının tam metni"
    ]
   },
   {

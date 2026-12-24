@@ -78,18 +78,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "CHP'de istifa depremi Sefer Karaahmetoğlu partiden ayrıldı",
@@ -97,13 +87,8 @@
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 17:03] Beyoğlu Belediye Başkan Vekili Sefer Karaahmetoğlu CHP'den istifa etti",
+     "quote": "AK Parti’ye geçeceği konuşuluyordu! Beyoğlu Belediye Başkanvekili, CHP’den istifa etti",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "parti içi kavgaların yerel yönetim çalışmalarına zarar verdiğini belirterek",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -112,26 +97,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      4
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bazı başlıklar gerekçesiyle (parti içi kavga), bazıları olası yeni partisiyle (AKP), biri CHP için bir \"deprem\" olarak öne çıkarıyor.",
-   "alternative_explanation": "Gerekçe istifa edenin kendi açıklaması, AKP bilgisi bir gazeteciye atfedilen iddia; bunlar aynı noktaya eklenmiş ayrıntılar olabilir.",
+   "mechanism": "star 'ayrıldı', akit 'istifa etti' der; star başa CHP'nin kaybını, akit AK Parti'nin olası kazancını koyar.",
+   "alternative_explanation": "AK Parti'ye geçiş söylentisi kamuoyunda konuşuluyordu; her iki başlık da olgusal bağlam verebilir.",
    "missing_context": [
-    "İstifa açıklamasının tam metni",
-    "AKP'ye katılımın doğrulanıp doğrulanmadığı"
+    "İstifa gerekçesi",
+    "AK Parti'ye katılımın kesinleşip kesinleşmediği"
    ]
   },
   {

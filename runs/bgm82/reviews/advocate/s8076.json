@@ -115,12 +115,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray'da Rafael Leao sakatlandı",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
+     "quote": "Galatasaray'da Rafael Leao şoku! Yıldız futbolcunun sakatlığında son durum",
      "kind": "behavioral"
     }
    ],
@@ -129,6 +129,7 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
+      0,
       1
      ]
     },
@@ -141,9 +142,11 @@
      ]
     }
    ],
-   "mechanism": "Başlık farkları sakatlık, oyuncu açıklaması ve MR sonucu gibi farklı aşamalardan kaynaklanıyor.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarına ait.",
-   "missing_context": []
+   "mechanism": "sozcu 'açıklaması: Sakatlığı belli oldu', ahaber 'Leao şoku! ... sakatlığında son durum' diyor; aynı kulüp açıklaması, ahaber yalnızca duygusal bir sözcük ekliyor.",
+   "alternative_explanation": "Spor haberlerinde yaygın dikkat çekme dili.",
+   "missing_context": [
+    "Kulübün sağlık açıklaması"
+   ]
   },
   {
    "card_id": "causal-overclaim",

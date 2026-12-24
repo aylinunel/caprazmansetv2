@@ -118,12 +118,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Esenyurt'ta iki metrobüs çarpıştı: 6 yaralı!",
+     "quote": "İstanbul Esenyurt'ta metrobüs kazası: Yolcu alan araca arkadan çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Esenyurt'ta metrobüs kazası: Yaralılar var",
+     "quote": "Esenyurt'ta 2 metrobüs çarpıştı: 6 kişi yaralandı",
      "kind": "behavioral"
     }
    ],
@@ -145,9 +145,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı aynı boyutla veriyor; sayı ayrıntısı farkı var.",
-   "alternative_explanation": "Bilginin zamanla netleşmesi.",
-   "missing_context": []
+   "mechanism": "dirilis 'çarptı' ve birgun 'çarpıştı' aynı kazayı veriyor; dirilis çarpışma biçimini ekliyor.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı taşıyor.",
+   "missing_context": [
+    "Kaza nedeni"
+   ]
   },
   {
    "card_id": "thematic-framing",

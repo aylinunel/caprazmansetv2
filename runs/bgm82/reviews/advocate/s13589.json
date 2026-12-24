@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 12:21] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "quote": "[t24 · 11:39] Fenerbahçe'nin Shakhtar Donetsk maçı kadrosunda 2 eksik",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[star · 13:51] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[diken · 21:54] Fenerbahçe ve Shakhtar Donetsk'in 11'leri belli oldu",
+     "quote": "[cnnturk · 12:02] Fenerbahçe'nin Shakhtar Donetsk maçı kamp kadrosu açıklandı",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,15 +30,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Hakem başlıkları aynı; diğer başlıklar hazırlık, kadro ve 11'ler gibi farklı aşamaları veriyor.",
-   "alternative_explanation": "Farklı aşamalar farklı olgulardır.",
+   "mechanism": "t24 'kadrosunda 2 eksik', cnnturk 'kamp kadrosu açıklandı' der; t24 yalnızca eksik sayısını ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Eksik sayısı okur için pratik bilgidir.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Ledelerin tamamı"
    ]
   },
   {

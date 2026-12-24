@@ -165,32 +165,22 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 6 şüpheli adliyede",
+     "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Fon soruşturmasında 4 şüpheliye tutuklama talebi",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında gözaltına alınan 4 şüpheli tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Sermaye piyasası soruşturmasında 4 şüpheli tutuklandı",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     },
     {
@@ -198,16 +188,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; diğer farklar haberin sevk, talep ve tutuklama aşamalarından geliyor.",
-   "alternative_explanation": "\"Fon\" ve \"sermaye piyasası\" adlandırması aynı soruşturmanın iki adı olabilir; ayrı bir boyut yok.",
+   "mechanism": "ahaber 'tutuklandı', cnnturk 'tutuklama talebi' der: talep ve tutuklama farklı aşamalardır; aynı aşamadaki başlıklar aynı iddiayı taşır.",
+   "alternative_explanation": "Farklar haberin gelişen aşamalarından gelir.",
    "missing_context": [
-    "Şüphelilere yöneltilen suçlamalar"
+    "Tutuklananların kimliği"
    ]
   },
   {

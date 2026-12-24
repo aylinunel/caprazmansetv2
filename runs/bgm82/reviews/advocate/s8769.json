@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Emlak Katılım; Katılımevim ve Birevim'i satın aldı",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Katılımevim ve Birevim için yeni dönem! Devir için onay çıktı",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
      "kind": "behavioral"
     }
    ],
@@ -27,15 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık alıcı bankayı, diğeri devredilen şirketlerin yeni dönemini öne çıkarıyor; bu, cümle öznesinin değişmesi ile sınırlı da olabilir.",
-   "alternative_explanation": "Fark, KAP açıklamasının farklı yerlerinin özetlenmesinden ve hedef okur kitlesinden kaynaklanabilir.",
+   "mechanism": "İki başlık da 'satın alma süreci tamamlandı' diyor; aynı ana iddia, farklı boyut yok.",
+   "alternative_explanation": "Kurumlar KAP bildirimini benzer biçimde aktarmış.",
    "missing_context": [
-    "KAP bildiriminin tam metni",
-    "Tasarruf sahipleri için sonuçlar"
+    "KAP bildiriminin tam metni"
    ]
   },
   {

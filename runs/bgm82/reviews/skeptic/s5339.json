@@ -127,13 +127,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "[bloomberght · 11:16] Google yapay zeka hizmetlerine rekabet soruşturması",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "[takvim · 11:17] Google'a yapay zeka soruşturması! Rekabet Kurumundan haber sitelerini koruyacak kritik tedbir",
@@ -141,7 +136,7 @@
     },
     {
      "source": "text",
-     "quote": "[sondakika · 08:30] Rekabet Kurumu harekete geçti! Google'ın yapay zeka özetlerine \"adil paylaşım\" freni",
+     "quote": "[bloomberght · 11:16] Google yapay zeka hizmetlerine rekabet soruşturması",
      "kind": "behavioral"
     }
    ],
@@ -151,25 +146,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar soruşturmayı, bazıları tedbirin haber sitelerine etkisini öne alıyor.",
-   "alternative_explanation": "Soruşturma ve tedbir aynı kararın iki parçası; 'haber siteleri' eklenen bir açıklama olabilir.",
+   "mechanism": "takvim 'soruşturması/tedbir', bloomberght 'soruşturması'. Aynı Rekabet Kurulu kararı; takvim tedbirin haber sitelerini koruyacağını (kimin kazandığı) öne alıyor, bloomberght yalnızca rekabet soruşturmasını öne alıyor.",
+   "alternative_explanation": "Kurul aynı anda soruşturma ve geçici tedbir açıkladığı için kurumlar kararın farklı bölümünü seçmiş olabilir; bu editoryal kısaltma olabilir.",
    "missing_context": [
-    "Kurul kararının tam metni",
-    "Tedbirin kapsamı ve gerekçesi"
+    "Rekabet Kurulu duyurusunun tam metni"
    ]
   },
   {
