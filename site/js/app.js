@@ -5390,7 +5390,8 @@ function drawRoute() {
     main = fn(params);
   } catch (err) { if (err instanceof StageMiss) frame(""); throw err; } /* the header works while route() loads the data */
   frame(main);
-  var onTab = document.querySelector(".subrow .subtab.on"); if (onTab && onTab.scrollIntoView) onTab.scrollIntoView({ inline: "center", block: "nearest" });
+  var onTab = document.querySelector(".subrow .subtab.on"); /* not scrollIntoView: in Chrome 153 the first Tab would then start from here, past the skip link */
+  if (onTab) { var row = onTab.parentElement, tb = onTab.getBoundingClientRect(), rb = row.getBoundingClientRect(); row.scrollLeft += tb.left + tb.width / 2 - rb.left - rb.width / 2; }
 
   var put = function (id, node) { var t = document.getElementById(id); if (t && node) t.appendChild(node); };
 
