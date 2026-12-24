@@ -68,7 +68,7 @@ function olayHeadlines(e) {
   return '<section class="sec"><div class="xsec-h"><h2>Bütün başlıklar</h2></div>' +
     '<div class="xtabs" id="atabs">' + [["all", "Hepsi"], ["left", "Sol"], ["mid", "Merkez"], ["right", "Sağ"], ["none", "Yerleşimsiz"]].map(function (t) {
       var n = t[0] === "all" ? arts.length : arts.filter(function (a) { return sideOf(a.s) === t[0]; }).length;
-      return '<button class="xtab' + (t[0] === ARTSIDE ? " on" : "") + '" data-as="' + t[0] + '"' + (n ? "" : " disabled") + ">" + t[1] + ' <span class="num">' + n + "</span></button>";
+      return '<button class="xtab' + (t[0] === ARTSIDE ? " on" : "") + '" data-as="' + t[0] + '"' + (n ? "" : " disabled") + ">" + t[1] + '&nbsp;<span class="num">' + n + "</span></button>";
     }).join("") + '<select id="asort" aria-label="Sırala" style="margin-left:auto"><option value="lean">Yerleşime göre (sol → sağ)</option>' +
     '<option value="time">Zamana göre</option><option value="load">Yüklü dile göre</option></select></div>' +
     '<p class="xsmall">' + glossTerms("Başlıkların altındaki etiketlerde sayı, 100 üzerinden yüklü dil puanıdır (en düşük " + runScore("", []) + "). Etiketin adı puan aralığını anlatır, haberin kaynağını değil; “spot” ayrıca puanlanır.") + "</p>" +

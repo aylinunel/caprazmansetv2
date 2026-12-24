@@ -703,6 +703,27 @@ function pgOruntu(q) {
 }
 
 /* ---- after-render wiring ---- */
+/* Speed scatter: place the outlet names so none covers another name or dot; a name with no room is hidden (tooltip still has it). */
+function orLabels(root) {
+  var p = root.querySelector(".or-scp"); if (!p) return;
+  var run = function () {
+    var as = [].slice.call(p.querySelectorAll(".or-dot")), ss = as.map(function (a) { return a.firstChild; });
+    if (!ss[0] || !ss[0].offsetWidth) return; /* phones hide the names */
+    var at = placeLabels(as.map(function (a, i) { return { x: a.offsetLeft + a.offsetWidth / 2, y: a.offsetTop + a.offsetHeight / 2, w: ss[i].offsetWidth, h: ss[i].offsetHeight }; }),
+      [-20, -18, p.clientWidth + 56, p.clientHeight]);
+    [].forEach.call(p.querySelectorAll(".or-lead"), function (n) { n.remove(); });
+    ss.forEach(function (s, i) {
+      if (at[i] && at[i].lead) {
+        var n = document.createElement("i"), dx = at[i].lead[0] - as[i].offsetLeft - as[i].offsetWidth / 2, dy = at[i].lead[1] - as[i].offsetTop - as[i].offsetHeight / 2;
+        n.className = "or-lead"; n.style.width = Math.sqrt(dx * dx + dy * dy) + "px"; n.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)"; as[i].appendChild(n);
+      }
+      s.style.visibility = at[i] ? "" : "hidden";
+      if (at[i]) { s.style.left = at[i].x - as[i].offsetLeft + "px"; s.style.top = at[i].y - as[i].offsetTop + "px"; }
+    });
+  };
+  if (window.ResizeObserver) new ResizeObserver(run).observe(p); else run();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+}
 function orWire(root) {
   if (root._or) return; root._or = 1;
   var at = function (ev) { return ev.target.closest && ev.target.closest("[data-tip]"); };
@@ -720,6 +741,7 @@ function wireOruntu(q, f) {
   if (f) setTimeout(function () { var t = document.getElementById(f); if (t) t.scrollIntoView({ block: "start" }); }, 30);
   q = OR_PAGES[q] ? q : "genel";
   aiMount(root);
+  if (q === "hiz") orLabels(root);
   if (q === "secim") {
     orPut("adv-a", advHeat());
   }

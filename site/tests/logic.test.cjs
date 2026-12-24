@@ -805,3 +805,13 @@ test("shareName/shareRoute round-trip through a plain #name", () => {
   for (const bad of ["", "view", "bu-hafta", "constructor-a", "comment-12", "settings", "/olay?e=s1", "olay-", "olay--s1", "olay-Zzz", "olay-ZFF", "olay-a_b", "olaylar-q", "olay-s1-a-b-c-d-", null]) assert.equal(L.shareRoute(bad), null, String(bad));
   assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
 });
+
+test("placeLabels keeps scatter names apart, off other dots and inside the box, and hides what has no room", () => {
+  const dots = [[100, 100], [108, 100], [104, 108], [100, 92], [300, 100]].map(([x, y]) => ({ x, y, w: 60, h: 16 }));
+  const at = L.placeLabels(dots, [0, 0, 340, 200]), r = at.map((p) => p && [p.x, p.y, p.x + 60, p.y + 16]).filter(Boolean);
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  r.forEach((a, i) => { assert.ok(a[0] >= 0 && a[2] <= 340); r.forEach((b, j) => i === j || assert.ok(!hit(a, b)));
+    assert.ok(dots.every((d) => !hit(a, [d.x - 8, d.y - 8, d.x + 8, d.y + 8]))); });
+  assert.ok(at[4] && at[4].x < 300); /* no room on the right: goes left */
+  assert.deepEqual(L.placeLabels([{ x: 5, y: 5, w: 60, h: 16 }], [0, 0, 20, 20]), [null]);
+});

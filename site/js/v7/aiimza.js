@@ -310,7 +310,7 @@ function orFindGenelMatrix() {
     '<p class="or-hint">Dolu kare: anlamlı ilişki; koyuluk ilişkinin gücü, işaret yönü (+ birlikte artıyor, − biri artarken öteki azalıyor). Kesik çizgili kare: anlamlı değil. ' +
     '<span class="ai-key"><i class="k-kural"></i>kural</span><span class="ai-key"><i class="k-ai"></i>AI hipotezi</span><span class="ai-key"><i class="k-kayit"></i>kayıt</span></p></div>' +
     "<div>" + aiBox("pair", "Seçili iki ölçünün kurumlara göre saçılımı") + aiLegend() + "</div></div>";
-  return { id: "genel-iliski", nopin: true, nocount: true,
+  return { id: "genel-iliski", nocount: true,
     claim: k0 ? P.measures.length + " ölçü arasındaki " + tested.length + " ilişkiden " + sig.length + " tanesi şansla açıklanamayacak kadar güçlü; en güçlüsü: " + esc(proPlain(k0)) + ". " + yzBadge()
       : "Ölçüler arasında şansla açıklanamayacak bir ilişki bulunmadı. " + yzBadge(),
     viz: viz,
@@ -332,7 +332,7 @@ function orFindGenelStrips() {
   if (!PRO_SEL.s) PRO_SEL.s = big.s;
   var opts = P.outlets.slice().sort(function (a, b) { return trCmp(srcName(a.s), srcName(b.s)); })
     .map(function (o) { return '<option value="' + esc(o.s) + '"' + (o.s === PRO_SEL.s ? " selected" : "") + ">" + esc(srcName(o.s)) + "</option>"; }).join("");
-  return { id: "genel-kurum", nopin: true, nocount: true,
+  return { id: "genel-kurum", nocount: true,
     claim: "Her kurumun " + P.measures.length + " ölçüdeki yeri tek bakışta: bir kurum seçin, bütün şeritlerde yanar. " + yzBadge(),
     viz: '<div class="or-ctl ai-pickrow"><label class="or-cl" for="ai-pick">Kurum</label><select id="ai-pick">' + opts + "</select>" +
       '<span class="or-hint">ya da bir noktaya ' + orTap() + "</span></div>" + aiBox("strips", "Her ölçüde kurumların dağılımı, seçili kurum vurgulu"),
@@ -383,7 +383,7 @@ function orFindYZConcepts() {
         '<p class="ai-ct">' + esc(aiConceptText(r.f, r.media)) + "</p></li>"; }).join("") + "</ol></div>";
   };
   var top = mr[0], withF = M ? M.events.filter(function (x) { return x.status === "review_complete" && bg7Live(x).length; }).length : 0;
-  return { id: "dil-yz-kavram", nopin: true, nocount: true,
+  return { id: "dil-yz-kavram", nocount: true,
     claim: M ? "AI, medya tekniklerini incelediği " + M.summary.completed + " olayın " + (withF === M.summary.completed ? "hepsinde" : withF + " tanesinde") + " en az bir teknik buldu; en sık görülen <b>" +
       esc(top ? aiConceptName(top.f, true).toLocaleLowerCase("tr") : "—") + "</b> (" + (top ? top.n : 0) + " olay). " + yzBadge() : "AI incelemesi davranışsal yanlılıkları taradı. " + yzBadge(),
     viz: '<div class="ai-concepts">' + (M ? list(mr, MEDIA_GROUP, M.summary) : "") + (B ? list(br, BEHAVIOURAL_GROUP, B.summary) : "") + "</div>",
@@ -396,7 +396,7 @@ function orFindYZWording() {
   var A = D.AIX && D.AIX.wording; if (!A || !A.outlets.length || A.headlines.auc == null) return null;
   var h = A.headlines, top = A.outlets[0], low = A.outlets[A.outlets.length - 1], d = h.auc - .5;
   var verdict = Math.abs(d) < .05 ? "<b>neredeyse hiç ilişkili değil</b>" : d > 0 ? "<b>ilişkili</b>: yüksek puanlı başlıklar daha sık alıntılanıyor" : "<b>ters yönde ilişkili</b>: düşük puanlı başlıklar daha sık alıntılanıyor";
-  return { id: "dil-yz-kural", nopin: true, nocount: true,
+  return { id: "dil-yz-kural", nocount: true,
     claim: "AI’nin bir başlığı sözcük tekniği için alıntılaması, kural tabanlı yüklü dil puanıyla " + verdict + ": alıntılanan başlıkların ortalama puanı " + dec(h.vCited, 1) +
       ", alıntılanmayanlarınki " + dec(h.vNot, 1) + ". " + yzBadge(),
     viz: aiBox("wording", "Kurumlara göre kural tabanlı yüklü dil puanı ve AI’nin sözcük tekniği alıntılama payı") +
@@ -415,7 +415,7 @@ function orFindYZHeat() {
   var B = ["left", "mid", "right"], t = rows[0], spread = function (r) { var v = B.map(function (b) { return r[b].rate; }); return Math.max.apply(null, v) - Math.min.apply(null, v); };
   var widest = rows.filter(function (r) { return r.events >= 10; }).sort(function (a, b) { return spread(b) - spread(a); })[0] || t, wide = spread(widest) >= .05;
   var hiB = B.slice().sort(function (a, b) { return widest[b].rate - widest[a].rate; })[0];
-  return { id: "dil-yz-blok", nopin: true, nocount: true,
+  return { id: "dil-yz-blok", nocount: true,
     claim: (wide ? SIDE[hiB] + " kurumlar " + esc(aiConceptName(widest, true).toLocaleLowerCase("tr")) + " tekniğinde öne çıkıyor; ama en sık teknik olan " : "Hiçbir blok AI bulgularında öne çıkmıyor: en sık teknik olan ") +
       esc(aiConceptName(t, true).toLocaleLowerCase("tr")) + " sol, merkez ve sağ kurumlarda " + B.map(function (b) { return "<b>" + orPc(t[b].rate) + "</b>"; }).join(", ") + " oranında. " + yzBadge(),
     viz: aiBox("heat", "Medya teknikleri ve bloklar: AI’nin kurum başlığını alıntıladığı kurum-olay payı"),
@@ -434,7 +434,7 @@ function orFindYZBlame() {
     '<span></span><span class="ai-ch" role="columnheader">AI sorumluluk çerçevesi buldu</span><span class="ai-ch" role="columnheader">AI bulmadı</span>' +
     '<span class="ai-rh" role="rowheader">Anlatı haritası birini sorumlu tutuyor</span>' + cell(b.both, "on") + cell(b.rule, "") +
     '<span class="ai-rh" role="rowheader">Kimseyi sorumlu tutmuyor</span>' + cell(b.ai, "") + cell(b.neither, "") + "</div>";
-  return { id: "anlati-yz-sorumlu", nopin: true, nocount: true,
+  return { id: "anlati-yz-sorumlu", nocount: true,
     claim: "Anlatı haritasının “sorumlu tutulan” kodlaması ile AI’nin sorumluluk çerçevesi bulguları " + word + ": " + orN(b.events) + " olayda iki yöntemin uyumu " + (k < .2 ? "şans düzeyine yakın" : "şansın üstünde") + ". " + yzBadge(),
     viz: viz,
     read: "Her hücre bir kurum-olay satırı. Sol üst, iki yöntemin de sorumluluk gördüğü başlıklar; köşegen dışı hücreler ayrıştıkları yer.",
@@ -449,7 +449,7 @@ function orFindYZWhere() {
   var W = D.AIX && D.AIX.where; if (!W || !W.topic.length) return null;
   var t = W.topic.slice().sort(function (a, b) { return b.mean - a.mean; }), sp = W.spread, all = [].concat(W.topic, W.week).map(function (r) { return r.mean; });
   var hi = t[0], lo = t[t.length - 1], nb = W.blind.filter(function (r) { return r.k !== "kör nokta yok"; }).reduce(function (s, r) { return s + r.n; }, 0);
-  return { id: "secim-yz-nerede", nopin: true, nocount: true,
+  return { id: "secim-yz-nerede", nocount: true,
     claim: "AI bulguları konu ve haftaya göre değişmiyor: olay başına ortalama bulgu " + dec(Math.min.apply(null, all), 1) + " ile " + dec(Math.max.apply(null, all), 1) + " arasında" +
       (sp.length > 1 ? "; kurumların yüklü dil puanı birbirinden çok ayrılan olaylarda " + dec(sp[sp.length - 1].mean, 1) + ", az ayrılanlarda " + dec(sp[0].mean, 1) : "") + ". " + yzBadge(),
     viz: aiBox("where", "Konu, hafta, yüklü dil farkı ve kör noktaya göre olay başına AI bulgusu"),

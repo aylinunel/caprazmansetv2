@@ -380,7 +380,7 @@ function layoutPills() {
    reader — only kept in this browser's storage. */
 function adminShell(tab) {
   return '<div class="admtop"><div class="row">' +
-    '<span class="mk" aria-hidden="true"></span><b>Çapraz Manşet ' + esc(D.meta.version || "") + '</b>' +
+    '<span class="mk" aria-hidden="true"></span><b>Çapraz Manşet ' + SITE_VERSION + '</b>' +
     '<span class="badge">Yönetim</span><span class="sp"></span>' +
     '<a class="back" href="#/">← Siteye dön</a>' +
     '<button class="icobtn" id="theme" aria-label="Açık/koyu tema">' +
@@ -4445,13 +4445,13 @@ function footer2() {
     '<circle class="fm-ring" cx="50" cy="50" r="47" pathLength="1"/><g class="fm-dots" fill="currentColor" stroke="none"><circle cx="22" cy="50" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="78" cy="50" r="7"/></g></svg></div><p class="xfoot-d">Aynı olay, farklı manşet.</p>' +
     '<p class="xwm">Manşet bütün kalır.</p><p class="xsmall">Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p>' +
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
-    '<div><h4>Site</h4><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı Haritası</a><a href="#/kurumlar">Kurumlar</a>' +
-    '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/bulgular">Bulgular</a><a href="#/yanlilik">Çerçeveleme</a><a href="#/yontem">Yöntem</a></div>' +
+    '<div><h4>Site</h4><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı haritası</a><a href="#/kurumlar">Kurumlar</a>' +
+    '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/oruntu?q=secim">Kim neyi haber yapıyor</a><a href="#/oruntu?q=dil">Nasıl anlatıyor</a><a href="#/yontem">Nasıl çalışır</a></div>' +
     '<div><h4>Veri</h4><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
     '</span> olay · <span class="num">' + D.meta.sources.length + "</span> kurum<br>" + WIN.range + "</p>" +
     "<p>Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p>" +
     fixLink("genel", "site", "") + "</div></div>" +
-    '<div class="xfoot-b"><span class="mono">' + esc(D.meta.version || "") + ' · statik anlık görüntü · ' + esc(D.meta.built || "") + '</span><a class="footlink-adm" href="#/yonetim">Yönetim →</a></div></div></footer>';
+    '<div class="xfoot-b"><span class="mono">' + SITE_VERSION + ' · statik anlık görüntü · ' + esc(D.meta.built || "") + '</span><a class="footlink-adm" href="#/yonetim">Yönetim →</a></div></div></footer>';
 }
 
 function v2cAfter(path, tab, params) {
@@ -4660,8 +4660,8 @@ function v3outletNoticeTabs(k) {
   var get = function (i) { return ART[i]; }, news = (latestNews()[k] || []).map(get);
   var ilan = Object.keys(n.byArt).map(get).filter(function (a) { return a.s === k; }).sort(function (x, y) { return CM3.cmp(y.d, x.d); });
   return '<section class="sec cm3-nt" data-cm3 id="cm3nt"><div class="xtabs" role="tablist" aria-label="' + esc(t3("news") + " / " + t3("notice")) + '">' +
-    '<button class="xtab on" role="tab" aria-selected="true" aria-controls="cm3nt-h" id="cm3nt-th" data-nt="h">' + esc(t3("news")) + ' <span class="num">' + o.haber + "</span></button>" +
-    '<button class="xtab" role="tab" aria-selected="false" aria-controls="cm3nt-i" id="cm3nt-ti" data-nt="i">' + esc(t3("notice")) + ' <span class="num">' + o.ilan + "</span></button>" +
+    '<button class="xtab on" role="tab" aria-selected="true" aria-controls="cm3nt-h" id="cm3nt-th" data-nt="h">' + esc(t3("news")) + '&nbsp;<span class="num">' + o.haber + "</span></button>" +
+    '<button class="xtab" role="tab" aria-selected="false" aria-controls="cm3nt-i" id="cm3nt-ti" data-nt="i">' + esc(t3("notice")) + '&nbsp;<span class="num">' + o.ilan + "</span></button>" +
     '<span class="xsmall cm3-share">' + esc(t3("noticeShare", { x: CM3.pct1(o.all ? o.ilan / o.all : 0) })) + ' ' + v3est() + "</span></div>" +
     '<div role="tabpanel" id="cm3nt-h" aria-labelledby="cm3nt-th"><ul class="cm3-list">' + news.map(row).join("") + "</ul></div>" +
     '<div role="tabpanel" id="cm3nt-i" aria-labelledby="cm3nt-ti" hidden>' + v3noticeLines() +

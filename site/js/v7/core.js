@@ -17,6 +17,7 @@ function scriptTag(src) {
 
 /* ---------- Page name, address and "Bağlantıyı kopyala" ---------- */
 var SITE_TITLE = document.title;
+var SITE_VERSION = "8.2"; /* the site's release, shown in the footer and the editor bar; D.meta.version is the data format's */
 FEEDF = feedFrom();
 function pageTitle(path, sec, tab, params) {
   var e = path === "/olay" && EV[params.e], nv = NAV.filter(function (n) { return n[0] === sec.p; })[0], tb = tab && sec.tabs.filter(function (t) { return t[0] === tab; })[0];
@@ -95,7 +96,7 @@ function findingBlock(f) {
   var why = f.means || f.example ? '<details class="v7-why"><summary>Neden önemli?</summary>' + (f.means ? '<p class="v7-means">' + glossTerms(f.means) + "</p>" : "") +
     (f.example ? '<p><a href="#/olay?e=' + encodeURIComponent(f.example) + '">Bir örnek olay →</a></p>' : "") + "</details>" : "";
   var tbl = f.table ? '<details class="v7-tbl"><summary>Tabloyu göster</summary>' + f.table + "</details>" : "";
-  return '<section class="v7-find" data-m="scene"' + (f.nopin ? " data-nopin" : "") + (f.nocount ? " data-nocount" : "") + ' id="' + esc(f.id || "") + '"><p class="v7-claim">' + glossTerms(f.claim || "") + "</p>" +
+  return '<section class="v7-find" data-m="scene"' + (f.nocount ? " data-nocount" : "") + ' id="' + esc(f.id || "") + '"><p class="v7-claim">' + glossTerms(f.claim || "") + "</p>" +
     '<div class="v7-viz">' + (f.viz || "") + "</div>" + (f.read ? '<p class="v7-read">' + f.read + "</p>" : "") + why +
     (f.how || tbl ? '<details class="v7-how"><summary>Nasıl ölçtük?</summary>' + (f.how || "") + tbl + "</details>" : "") + "</section>";
 }
