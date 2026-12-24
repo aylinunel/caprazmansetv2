@@ -361,6 +361,36 @@ test("narrFindings thresholds, kinds and order", () => {
   const F = L.narrFindings(H, 10);
   assert.deepEqual(F.map((f) => [f.s, f.kind, f.d]), [["a", "skip", "blame"], ["a", "rep", "frame"], ["b", "fill", "moral"]]);
 });
+test("findingWeeks adds up to the finding, and keeps weeks without data", () => {
+  const N = {}, keys = [];
+  for (let i = 0; i < 4; i++) { keys.push("e" + i); N["e" + i] = { rows: [{ s: "a", frame: i < 3 ? "X" : "", blame: "" }, { s: "b", frame: "Y", blame: "B" }] }; }
+  N.solo = { rows: [{ s: "a", frame: "X" }] }; /* nobody to compare with: narrHabits leaves it out too */
+  const h = L.narrHabits(N, keys.concat("solo"), ["frame"])[0], f = { s: "a", kind: "rep", d: "frame", val: "X" };
+  const W = L.findingWeeks(N, [{ l: "1", keys: ["e0", "e1", "solo"] }, { l: "2", keys: [] }, { l: "3", keys: ["e2", "e3"] }], f);
+  assert.deepEqual(W, [["1", 2, 2], ["2", 0, 0], ["3", 1, 2]]);
+  assert.equal(W.reduce((t, w) => t + w[1], 0), h.rep.frame.k); assert.equal(W.reduce((t, w) => t + w[2], 0), h.n);
+  const all = [{ l: "1", keys }], k = (kind) => L.findingWeeks(N, all, { s: "a", kind, d: "frame" })[0][1];
+  assert.equal(k("fill"), 3); assert.equal(k("skip"), 1);
+});
+test("findingEvidence: only headline pairs that are safe and about the same event", () => {
+  const row = (s, hl, frame) => ({ s, hl, frame }), T = {}, N = {};
+  const add = (k, t, a, b, more) => { T[k] = t; N[k] = { status: "agent_coded", rows: [row("a", a, "X"), row("b", b, "Y")].concat(more || []) }; };
+  add("good", "Bartın'da patlama", "Bartın'da ocakta patlama", "Bartın'da göçük");
+  add("rare", "Zam geldi", "Zamlar açıklandı", "Yeni fiyatlar", [row("c", "", "")]);
+  add("shared", "Maç bitti", "Maç sona erdi", "Kupa sahibini buldu", [row("c", "Final", "X")]);
+  add("place", "Van'da kaza", "Kütahya’da kaza", "Van'da kaza oldu");
+  add("arrest", "Bir kişi GÖZALTINA alındı", "Olay yeni", "Olay eski");
+  add("hlArrest", "Belediyede gelişme", "Başkan tutuklandı", "Karar çıktı");
+  add("copy", "Karar çıktı", "Karar çıktı", "KARAR ÇIKTI"); /* same text coded two ways shows nothing about the outlets */
+  add("long", "Alım yapılacak", "Alım yapılacak dendi", "Alım ne zaman? ".repeat(10));
+  add("untitled", "", "Bir şey", "Başka şey");
+  add("nohl", "Seçim yapıldı", null, "Seçim bitti");
+  const E = L.findingEvidence(N, [{ l: "1", keys: Object.keys(N) }], { s: "a", kind: "rep", d: "frame", val: "X" }, (k) => T[k], 9);
+  assert.deepEqual(E.map((e) => e.key), ["rare", "good", "shared"]);
+  assert.deepEqual(E[0].top, [["", 1], ["Y", 1]].sort((x, y) => x[0] < y[0] ? -1 : 1)); assert.equal(E[0].others, 2);
+  assert.deepEqual(E[1].vs, { s: "b", hl: "Bartın'da göçük", val: "Y" }); assert.equal(E[1].ai, true);
+  assert.deepEqual(L.findingEvidence({}, [{ l: "1", keys: ["x"] }], { s: "a", kind: "skip", d: "aff" }, () => "t"), []);
+});
 test("narrTimeline counts per week and side", () => {
   const N = { a: { rows: [{ s: "l", frame: "X" }, { s: "r", frame: "Y" }, { s: "r", frame: "" }] }, b: { rows: [{ s: "l", frame: "Y" }] } };
   const T = L.narrTimeline(N, [{ k: "w1", l: "1", keys: ["a"] }, { k: "w2", l: "2", keys: ["b"] }], "frame", 1, (s) => (s === "l" ? "left" : "right"), true);

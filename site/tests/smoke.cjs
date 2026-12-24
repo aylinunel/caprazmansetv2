@@ -409,6 +409,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: ilan horizontal scroll after typing`);
     }
     if (route.startsWith("#/anlati")) {
+      await until(page, () => !document.querySelector(".cz .ai-wait"));
       const bad = await page.evaluate(() => {
         const q = (s) => document.querySelector(s);
         const ph = q(".phead"); if (!ph || ph.querySelector("p, details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow + h1";
@@ -416,8 +417,15 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         const sub = q(".subtab.on"), want = { nasil: "Nasıl okunur", sezon: "Sezon haritası", olay: "Olay haritası" }[kind];
         if (!sub || sub.textContent !== want) return `sub-tab should be ${want}, is ${sub && sub.textContent}`;
         const pill = q(".xnav-a.on"); if (!pill || pill.textContent !== "Anlatı haritası") return "nav pill should be Anlatı haritası";
+        const lines = (k) => {
+          const b = q(`.cz[data-cz=${k}]`); if (!b) return `no .cz ${k}`;
+          if (b.querySelectorAll(".nm[aria-checked=true]").length !== 1 || b.querySelectorAll(".hd[aria-expanded=true]").length !== 1) return `${k}: needs one chosen line and one open stage`;
+          if (b.querySelectorAll(".rw .ln[d]").length !== b.querySelectorAll(".nm").length) return `${k}: a line is missing`;
+          return b.nextElementSibling.querySelector("table") ? "" : `${k} has no table twin`;
+        };
         if (kind === "nasil") {
           if (!q(".an-room .an-h") || document.querySelectorAll(".an-ideas>li").length < 3 || !q(".an-room .an-ex")) return "reading room incomplete";
+          const cz = lines("ornek"); if (cz) return cz;
           const dd = [...document.querySelectorAll(".an-room details.an-dd summary")].map((s) => s.textContent).join("|");
           if (dd !== "Veri nereden geliyor?|Dokuz boyut ne demek?|Nasıl okunur|Neyi göstermez?") return "deep-dives: " + dd;
           if (document.querySelectorAll(".an-toc a").length !== 2) return "explainer must link to the two map pages";
@@ -425,7 +433,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         }
         if (kind === "sezon") {
           for (const id of ["an-season", "an-time"]) if (!document.getElementById(id)) return "missing #" + id;
-          if (!q(".an-keys>li")) return "no key findings";
+          const cz = lines("bulgu"); if (cz) return cz;
           for (const id of ["an-rep", "an-skip", "an-timeline"]) { const f = document.getElementById(id); if (!f) return "missing #" + id; if (!f.querySelector(".v7-tbl table")) return `#${id} has no table twin`; }
           if (!q("#an-time .an-led")) return "chart marks missing";
           if (q(".an-room")) return "explainer must not be on the season page";
@@ -440,6 +448,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         return "";
       });
       if (bad) fails.push(`${tag}: anlati ${bad}`);
+      if (await page.$(".cz .nm")) { /* choose the last line, open every stage: the page keeps its height and width, the caption follows */
+        const h = () => page.evaluate(() => document.querySelector(".cz").offsetHeight), h0 = await h(), said = await page.textContent(".cz-say");
+        await page.locator(".cz .nm").last().click();
+        for (let i = 0; i < 4; i++) {
+          await page.locator(".cz .hd").nth(i).click(); await sleep(500);
+          const st = await page.evaluate((k) => ({ ok: document.querySelectorAll(".cz .hd")[k].getAttribute("aria-expanded") === "true" && !!document.querySelectorAll(".cz .col")[k].querySelector(".dt .lo").textContent, wide: document.documentElement.scrollWidth > innerWidth }), i);
+          if (!st.ok || st.wide) fails.push(`${tag}: line stage ${i + 1} ${st.wide ? "scrolls sideways" : "does not open"}`);
+        }
+        if (await h() !== h0) fails.push(`${tag}: line chart changes height`);
+        if (await page.textContent(".cz-say") === said) fails.push(`${tag}: choosing a line does not change its sentence`);
+      }
     }
     /* Broadsheet components each page must carry (spec §5), by route prefix */
     const KINDS = { "#/": "head cascade tickets", "#/kurum?s=": "head lead tickets scene cascade", "#/oruntu?q=": "head scene", "#/ilan": "head tickets scene cascade" };
