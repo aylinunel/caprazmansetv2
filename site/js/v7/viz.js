@@ -9,7 +9,7 @@ var VZ = {};
 /* Data table twin of a chart: headers: string[], rows: (string|number)[][]; φ in headers gets a glossary popover. */
 function vzTable(headers, rows) {
   return '<div class="scroller"><table class="v7-dt"><thead><tr>' + headers.map(function (h) { return '<th scope="col">' + glossTerms(esc(h)) + "</th>"; }).join("") +
-    "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(String(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(typeof c === "number" ? orN(c) : String(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
 }
 /* 95 % Wilson interval for k of n. */
 function vzWilson(k, n) {
@@ -94,7 +94,7 @@ function vzDist(id, xs, o) {
   var mx = Math.max.apply(null, c) || 1, H = 160;
   var med = vzQ(xs, .5), q1 = vzQ(xs, .25), q3 = vzQ(xs, .75), P = function (v) { return (100 * (v - lo) / (hi - lo)).toFixed(2) + "%"; };
   VZ[id] = { o: o, xs: xs, lo: lo, hi: hi, nb: nb, c: c };
-  var ticks = vzTicks(lo, hi, 5), fmt = o.fmt || function (v) { return v; };
+  var ticks = vzTicks(lo, hi, 5), fmt = o.fmt || orN;
   var yt = vzTicks(0, mx, 2).filter(function (t) { return t > 0; });
   return '<div class="vz-dist" data-vz="' + id + '"><div class="vz-dy" aria-hidden="true">' + yt.map(function (t) { return '<span style="bottom:' + (100 * (H - 6) / H * t / mx).toFixed(1) + '%">' + orN(t) + "</span>"; }).join("") + "</div>" +
     '<div class="vz-dp" tabindex="0" role="img" aria-label="' + esc(o.label + ": " + orN(xs.length) + " olay; ortanca " + fmt(Math.round(med)) + ", çeyrekler " + fmt(Math.round(q1)) + "–" + fmt(Math.round(q3))) + '">' +

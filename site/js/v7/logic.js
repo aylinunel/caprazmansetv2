@@ -301,7 +301,7 @@ function kuDat(name) {
 }
 function outletKisaca(o) {
   var out = [], n = o.total > 0 ? Math.round(100 * o.events / o.total) : 0;
-  out.push(o.name + " bu dönemde " + o.events + " olayı verdi (olayların %" + n + kuPoss(n) + ").");
+  out.push(o.name + " bu dönemde " + (+o.events).toLocaleString("tr") + " olayı verdi (olayların %" + n + kuPoss(n) + ").");
   if (o.placed && typeof o.mean === "number" && typeof o.blocMean === "number" && isFinite(o.mean) && isFinite(o.blocMean)) {
     var d = o.mean - o.blocMean;
     out.push(Math.abs(d) <= 1 + 1e-9 ? "Başlıkları kendi bloğunun ortalamasına yakın." :
@@ -767,13 +767,13 @@ var LENS_MEASURES = [["skip", "büyük olayları atlıyor", "büyük olayı atla
 function lensDec(x) { return x < 0.05 ? "<0,1" : (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
 function lensSentence(name, key, m) {
   var ms = LENS_MEASURES.filter(function (x) { return x[0] === key; })[0] || [key, key, key];
-  var noun = "“" + ms[2] + "”";
-  if (m.rr === 0) return name + " · bu " + m.n + " haberin hiçbirinde " + noun + " yok; diğer kurumlarda var.";
-  if (m.rr == null && m.none) return name + " · bu " + m.n + " haberin hiçbirinde " + noun + " ne bu kurumda ne diğer kurumlarda var.";
-  if (m.rr == null) return name + " · bu " + m.n + " haberde " + noun + " yalnızca bu kurumda var; diğer kurumlarda yok.";
+  var noun = "“" + ms[2] + "”", n = (+m.n).toLocaleString("tr");
+  if (m.rr === 0) return name + " · bu " + n + " haberin hiçbirinde " + noun + " yok; diğer kurumlarda var.";
+  if (m.rr == null && m.none) return name + " · bu " + n + " haberin hiçbirinde " + noun + " ne bu kurumda ne diğer kurumlarda var.";
+  if (m.rr == null) return name + " · bu " + n + " haberde " + noun + " yalnızca bu kurumda var; diğer kurumlarda yok.";
   var ci = m.lo == null || m.hi == null ? "" : "%95 aralık " + lensDec(m.lo) + "–" + lensDec(m.hi) + "; ";
-  if (m.strong) return name + " aynı haberlerde sistematik olarak " + (m.rr < 1 ? "daha seyrek " : "daha sık ") + ms[1] + " (" + lensDec(m.rr) + " kat; " + ci + m.n + " haber).";
-  return name + ", aynı haberlerde " + noun + " bakımından diğer kurumların " + lensDec(m.rr) + " katı (" + ci + m.n + " haber).";
+  if (m.strong) return name + " aynı haberlerde sistematik olarak " + (m.rr < 1 ? "daha seyrek " : "daha sık ") + ms[1] + " (" + lensDec(m.rr) + " kat; " + ci + n + " haber).";
+  return name + ", aynı haberlerde " + noun + " bakımından diğer kurumların " + lensDec(m.rr) + " katı (" + ci + n + " haber).";
 }
 function lensDistanceText(d) {
   return d == null ? "Bu dilimde yeterli haber yok." : "Ortalamada diğer kurumlardan " + lensDec(d) + " kat farklı davranıyor.";

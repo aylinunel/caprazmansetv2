@@ -90,7 +90,7 @@ function orCoverage() {
 function orFindCoverage() {
   var C = ORD.cov = orCoverage(), act = V2.active || {}, tot = (act.left || 0) + (act.mid || 0) + (act.right || 0) || 1;
   var exp = 100 * (act.left || 0) / tot;
-  var cols = vzDist("cov", C.pts.map(function (p) { return p.v; }), { min: 0, max: 100, bins: 40, fmt: function (v) { return "%" + v; },
+  var cols = vzDist("cov", C.pts.map(function (p) { return p.v; }), { min: 0, max: 100, bins: 40, fmt: function (v) { return "%" + orN(v); },
     label: "Olayların sol payı dağılımı", axis: "Olayı veren, yerleşimi bilinen kurumlar içinde sola yerleşik olanların payı (%). Bir aralık seçmek için sürükleyin ya da tıklayın.",
     ref: { v: exp, label: "kurum oranı %" + Math.round(exp) },
     presets: [[0, 1, "%0 · hiç sol yok"], [1, 25, "%1–25"], [25, 50, "%25–50"], [50, 100.01, "%50 ve üstü"]],
@@ -197,7 +197,7 @@ function orFindTopics() {
         pts: blocs.map(function (b) { return { v: 100 * B.share[b][i], c: "var(--" + b + ")" }; }),
         tip: "<span class='k'>" + esc(th[i].l) + "</span>" + blocs.map(function (b) { return SIDE[b] + " bloğu: " + orP(B.share[b][i]); }).join("<br>") +
           "<br>Bütün kurumlar: " + orP(T.pool[i]) + "<br>En uç iki blok arası " + dec(100 * gap(i), 1) + " puan" };
-    }), { min: 0, max: Math.ceil(100 * mx * 1.08 / 5) * 5, fmt: function (v) { return "%" + v; }, lw: 190, vw: 78,
+    }), { min: 0, max: Math.ceil(100 * mx * 1.08 / 5) * 5, fmt: function (v) { return "%" + orN(v); }, lw: 190, vw: 78,
       axis: "Temanın bloktaki başlıklar içindeki payı. Satırlar blokların en çok ayrıştığı temadan en az ayrıştığına sıralı; sağdaki sayı en uç iki blok arasındaki fark." });
   return { id: "secim-konu",
     claim: "Sol ve sağ en çok <b>" + esc(th[diff.i].l) + "</b> konusunda ayrışıyor: sağ blok başlıklarının <b>" + orPcS(B.share.right[diff.i]) + "</b>, sol bloğunkilerin <b>" + orPcS(B.share.left[diff.i]) + "</b> bu konuda.",
@@ -462,7 +462,7 @@ function orAnBars(sel) {
       return { k: d, label: NDL[d], val: orP(sh[d]), ref: cmp ? 100 * all[d] : null, span: cmp ? "ref" : false,
         pts: [{ v: 100 * sh[d], lo: 100 * ci[0], hi: 100 * ci[1], c: "var(--ink)" }], go: sel !== "all" && sel !== "hand" && sel !== "ai" ? "#/anlati?w=" + sel : "",
         tip: "<span class='k'>" + esc(NDL[d]) + "</span>" + c + " / " + n + " olayda odak boyutu · " + orP(sh[d]) + "<br>%95 aralık " + orP(ci[0]) + " – " + orP(ci[1]) + (cmp ? "<br>Bütün kodlanan olaylarda " + orP(all[d]) : "") };
-    }), { min: 0, max: 100, fmt: function (v) { return "%" + v; }, lw: 170, vw: 60,
+    }), { min: 0, max: 100, fmt: function (v) { return "%" + orN(v); }, lw: 170, vw: 60,
       axis: cmp ? "Siyah çentik bütün kodlanan olaylardaki pay; nokta çentikten uzaksa bu seçim genel resimden ayrışıyor (aralık çentiği kesmiyorsa fark şansla açıklanamayacak kadar büyük)." : "Nokta pay, yatay çizgi %95 güven aralığı (Wilson, 1927). Bir hafta seçince o haftanın payı bütün olaylarla karşılaştırılır." });
 }
 function orFindDims() {
@@ -609,12 +609,12 @@ function orFindBlocLag() {
   var viz = '<p class="or-hint">Okuma: “Sol → sağ”: olayı ilk veren kurum sola yerleşik; satır, bu olayları sağdan en az bir kurumun da verdiği payı ve gecikmeyi gösterir. Nokta rengi olayı açan blok.</p><h2 class="or-h4">Karşı bloktan en az bir kurumun verdiği olay payı</h2>' +
     vzRows(rows.map(function (r) { var b = B[r[0]], ci = vzWilson(Math.round(b.coveredShare * b.n), b.n);
       return { k: r[0], label: r[1], val: pc5(b.coveredShare), pts: [{ v: 100 * b.coveredShare, lo: 100 * ci[0], hi: 100 * ci[1], c: src(r[0]), big: true }], tip: tip(r[0], r[1]) + "<br>%95 aralık " + orP(ci[0]) + " – " + orP(ci[1]) }; }),
-      { min: 0, max: 100, fmt: function (v) { return "%" + v; }, lw: 130, vw: 64 }) +
+      { min: 0, max: 100, fmt: function (v) { return "%" + orN(v); }, lw: 130, vw: 64 }) +
     '<h2 class="or-h4">Ortanca gecikme</h2>' +
     vzRows(rows.map(function (r) { return { k: r[0] + "l", label: r[1], val: dur5(B[r[0]].medLag), span: "zero", pts: [{ v: B[r[0]].medLag, c: src(r[0]), big: true }], tip: tip(r[0], r[1]) }; }),
       { min: 0, max: Math.ceil(Math.max.apply(null, rows.map(function (r) { return B[r[0]].medLag; })) / 60) * 60,
         ticks: (function () { var m = Math.ceil(Math.max.apply(null, rows.map(function (r) { return B[r[0]].medLag; })) / 60) * 60, t = []; for (var v = 0; v <= m; v += 60) t.push(v); return t; })(),
-        fmt: function (v) { return v ? v / 60 + " sa" : "0"; }, lw: 130, vw: 64, axis: "Pay satırlarındaki yatay çizgi %95 güven aralığıdır (Wilson, 1927); olay sayısı az olan yönde aralık geniştir." });
+        fmt: function (v) { return v ? orN(v / 60) + " sa" : "0"; }, lw: 130, vw: 64, axis: "Pay satırlarındaki yatay çizgi %95 güven aralığıdır (Wilson, 1927); olay sayısı az olan yönde aralık geniştir." });
   var lr = B["left>right"], rl = B["right>left"];
   return { id: "hiz-blok",
     claim: lr && rl ? "Soldaki bir kurumun ilk verdiği olayların <b>" + orPcS(lr.coveredShare, "i") + "</b> sağdan en az bir kurum da verdi; sağın ilk verdiklerinin <b>" + orPcS(rl.coveredShare, "i") + "</b> soldan biri verdi." : "Blok geçişi verisi yok.",
@@ -635,7 +635,7 @@ function orFindGap() {
     return { k: s, label: srcName(s), sw: lean(SRC[s] ? SRC[s].lean : null), go: "#/kurum?s=" + s, span: "pts", val: (net >= 0 ? "+" : "−") + dec(100 * Math.abs(net), 1),
       pts: [{ v: 100 * O[s].cooler, c: "var(--ink)", hollow: true }, { v: 100 * O[s].hotter, c: "var(--ink)" }],
       tip: "<span class='k'>" + esc(srcName(s)) + "</span>Başlığı spotundan en az " + th + " puan yüklü: " + pc5(O[s].hotter) + "<br>Spotu başlığından en az " + th + " puan yüklü: " + pc5(O[s].cooler) + "<br>Fark " + (net >= 0 ? "+" : "−") + dec(100 * Math.abs(net), 1) + " puan · " + orN(O[s].n) + " spotlu haber" };
-  }), { min: 0, max: Math.ceil(100 * Math.max(mx, Math.max.apply(null, ks.map(function (s) { return O[s].cooler; }))) / 5) * 5, fmt: function (v) { return "%" + v; }, lw: 150, vw: 56,
+  }), { min: 0, max: Math.ceil(100 * Math.max(mx, Math.max.apply(null, ks.map(function (s) { return O[s].cooler; }))) / 5) * 5, fmt: function (v) { return "%" + orN(v); }, lw: 150, vw: 56,
     axis: "Satırlar farka göre sıralı (sağdaki sayı, iki pay arasındaki fark, puan). Dolu nokta sağdaysa kurumun başlıkları spotlarından daha sert." }) + (top.length ? '<h2 class="or-h4">En büyük farklar</h2><div class="xcmp-list">' + top.map(function (x) { var a = ART[x.i];
     return '<section class="xcmp-i"><p class="eyebrow">' + esc(srcName(a.s)) + " · " + fmtDT(a.d) + " · başlık " + a.v + ", spot " + a.lv + '</p><p><a class="hlnk" href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener">' + esc(a.t) + '</a></p><p class="xsmall">' + esc(x.l) + "</p></section>"; }).join("") + "</div>" : "");
   var neg = ks.filter(function (s) { return O[s].mean < 0; }).length, hi = ks[0], lo = ks[ks.length - 1];

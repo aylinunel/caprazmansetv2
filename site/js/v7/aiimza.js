@@ -268,7 +268,7 @@ var AI_DRAW = {
     var cells = [];
     rows.forEach(function (r) { B.forEach(function (b) { cells.push({ r: r, b: b, v: r[b] }); }); });
     var c = svg.append("g").selectAll("g").data(cells).join("g").attr("tabindex", 0)
-      .attr("data-tip", function (d) { return "<span class='k'>" + esc(aiConceptName(d.r, true)) + " · " + SIDE[d.b] + "</span>" + d.v.k + " / " + d.v.n + " kurum-olay · " + orP(d.v.rate) + "<br>%95 aralık " + orP(d.v.lo) + " – " + orP(d.v.hi); });
+      .attr("data-tip", function (d) { return "<span class='k'>" + esc(aiConceptName(d.r, true)) + " · " + SIDE[d.b] + "</span>" + orN(d.v.k) + " / " + orN(d.v.n) + " kurum-olay · " + orP(d.v.rate) + "<br>%95 aralık " + orP(d.v.lo) + " – " + orP(d.v.hi); });
     c.append("rect").attr("x", function (d) { return x(d.b); }).attr("y", function (d) { return y(d.r.id); }).attr("width", x.bandwidth()).attr("height", y.bandwidth()).attr("rx", 3)
       .attr("fill", T.np).transition().delay(function (d, i) { return 15 * i; }).duration(450).attr("fill", function (d) { return col(d.v.rate); });
     c.append("text").attr("class", "ai-cell").attr("x", function (d) { return x(d.b) + x.bandwidth() / 2; }).attr("y", function (d) { return y(d.r.id) + y.bandwidth() / 2 + 4; }).attr("text-anchor", "middle")
@@ -421,7 +421,7 @@ function orFindYZHeat() {
     read: "Satır bir teknik (yanındaki sayı, bulunduğu olay), sütun bir blok. Hücre, o bloktaki kurumların bu teknik için alıntılandığı kurum-olay payı; koyu renk daha sık. Son satır davranışsal incelemenin tamamı.",
     means: "Kurum başına hesaplandığından, çok kurumlu blok sırf büyüklüğü yüzünden koyu görünmez. En geniş blok farkı " + esc(aiConceptName(widest, true).toLocaleLowerCase("tr")) + " tekniğinde " + dec(100 * spread(widest), 1) + " puan. " +
       "AI, çerçeveleme farkını yelpazenin bir ucuna değil, olayı veren kurumların arasına yerleştiriyor. Yerleşim kayıt defterinden gelir ve doğrulanmamıştır.",
-    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + r[b].k + "/" + r[b].n + ")"; })); })),
+    table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + orN(r[b].k) + "/" + orN(r[b].n) + ")"; })); })),
     how: orHow(["Birim: kurum-olay; incelenen olayda olayı veren her kurum bir kez sayılır. Pay = AI’nin o teknik için kurumun başlığını alıntıladığı kurum-olay / bloktaki kurum-olay.", "Yerleşimsiz kurumlar bu tabloda yok."], "yz") };
 }
 function orFindYZBlame() {
