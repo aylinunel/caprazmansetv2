@@ -44,15 +44,15 @@ and no accuracy has been measured yet. Two AI reviewers read each event: an advo
 model in both roles). Each hypothesis carries three short texts composed from the reviewers' own fields
 (`biasguard/explain_rules.py`): Ne fark etti, Ne anlama geliyor, Neden kesin değil.
 
-| Group | Cards | Raised on the 150 widest events | Published |
+| Group | Cards | Raised on the 250 reviewed events | Published |
 |---|---|---|---|
-| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 387 hypotheses, 0 confirmed by both reviewers | **75** on 61 events |
-| **Medyanın oyunları** (media techniques) | 12 (1 live), 5 retired | 18 from the live card, 604 from the 11 held back | **18** on 18 events |
+| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 590 hypotheses, 0 confirmed by both reviewers | **80** on 65 events |
+| **Medyanın oyunları** (media techniques) | 12 live, 5 retired | 860 findings, 353 confirmed by both reviewers | **353** on 187 events |
 
 - **Behavioural biases.** The cards ask about a person's reasoning, which a headline cannot show, so their
   later conditions stay "unknown" and no hypothesis reaches "supported". This is a limit of the cards, not a
-  bug. A hypothesis that either reviewer rejected is no longer published: 312 of the 387 were held back
-  (`hiddenRejected` in the run summary). The 75 shown were rejected by neither reviewer.
+  bug. A hypothesis that either reviewer rejected is no longer published: 510 of the 590 were held back
+  (`hiddenRejected` in the run summary). The 80 shown were rejected by neither reviewer.
 - **Media techniques.** These describe what the text does, and the reviewers support them far more often.
   12 cards are live: `episodic-framing` since 2026-11-16, and 11 more since lab run media-1223 (2026-12-23:
   every case completed, 83 of 91 positive cases found, no finding on a control). `emphasis-framing` was first
