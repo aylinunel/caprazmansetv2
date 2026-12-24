@@ -1,5 +1,13 @@
 # Handoff
 
+## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
+Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
+`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798133125-8d9a`. The owner made it
+public, so every publish needs `shared_live="public"` and `artifact_title="CM_Final_v2"`; it declares `downloads`, as Final CM does. Build it with
+`python scripts/final_cm.py <data> <out> --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ`
+(`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with PR 68's review files put into `core.bin`;
+PR 67's small pipeline changes reach the data at the next daily run.
+
 ## Current handoff — senior engineer → next session (2026-12-24, Düz çizgi)
 Read `.10x/decisions/senior-engineer/anlati-duz-cizgi.md` before changing `site/js/v7/cizgi.js`. Still to try: a real phone and a
 screen reader. Final CM has not been refreshed with this change.
