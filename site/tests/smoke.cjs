@@ -412,7 +412,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       await until(page, () => !document.querySelector(".cz .ai-wait"));
       const bad = await page.evaluate(() => {
         const q = (s) => document.querySelector(s);
-        const ph = q(".phead"); if (!ph || ph.querySelector("p, details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow + h1";
+        const ph = q(".phead"); if (!ph || ph.querySelector("p:not(.v7-period), details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow, h1 and the coded-weeks note";
         const page = new URLSearchParams(location.hash.split("?")[1] || "").get("t"), has = location.hash.match(/[?&](n|w|v)=/), kind = ["nasil", "sezon", "olay"].includes(page) ? page : has ? "olay" : "nasil";
         const sub = q(".subtab.on"), want = { nasil: "Nasıl okunur", sezon: "Sezon haritası", olay: "Olay haritası" }[kind];
         if (!sub || sub.textContent !== want) return `sub-tab should be ${want}, is ${sub && sub.textContent}`;

@@ -416,8 +416,8 @@ function czBuild(el, P) {
     W = w; geom();
     cols.forEach(function (c) { c.style.height = geo.H + (geo.ph ? 0 : CZ_HEAD) + "px"; });
     cap.style.minHeight = "";
-    if (W < 860) { /* reserve the caption's tallest text, so choosing a row does not move the stage */
-      var m = 0; P.rows.forEach(function (r) { say.textContent = P.say(r); cnt.innerHTML = P.count(r); m = Math.max(m, Math.ceil(cap.getBoundingClientRect().height)); }); cap.style.minHeight = m + "px"; say.textContent = "";
+    if (W < 860) { /* reserve the caption's tallest text, so choosing a row does not move the stage; offsetHeight rounds, and ignores the intro zoom */
+      var m = 0; P.rows.forEach(function (r) { say.textContent = P.say(r); cnt.innerHTML = P.count(r); m = Math.max(m, cap.offsetHeight + 1); }); cap.style.minHeight = m + "px"; say.textContent = "";
     }
     cur = null; go(false);
   }
