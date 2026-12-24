@@ -54,8 +54,11 @@ model in both roles). Each hypothesis carries three short texts composed from th
   bug. A hypothesis that either reviewer rejected is no longer published: 312 of the 387 were held back
   (`hiddenRejected` in the run summary). The 75 shown were rejected by neither reviewer.
 - **Media techniques.** These describe what the text does, and the reviewers support them far more often.
-  All 12 cards are live: `episodic-framing` since 2026-11-16, and the other 11 since lab run media-1223
-  (2026-12-23: every case completed, 83 of 91 positive cases found, no finding on a control). Five cards were retired on 2026-12-10 because no event had a finding both
+  11 cards are live: `episodic-framing` since 2026-11-16, and 10 more since lab run media-1223 (2026-12-23:
+  every case completed, 83 of 91 positive cases found, no finding on a control). `emphasis-framing` passed too
+  but is held back: on real events it was supported in 177 of 250, and in a sample of 40 only 15 were real
+  emphasis framing (the rest: one outlet adding a detail, or different moments of a story). Its card and lab
+  controls are being tightened; until then its findings appear only on Yönetim. Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
   cards that were correctly not picked on a control case (it counted that as "did not complete"); this is
@@ -82,10 +85,11 @@ It is excluded from `ruff` and keeps its own code style. Change it only together
 Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamini-Hochberg q (click a
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
 (`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
-cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
-retired). Two comparisons appear once the next media review has run with these cards: AI wording vs the
-rule-based loaded-language score (it also adds a ninth Genel bakış measure) and AI responsibility framing vs
-Anlatı haritası's 'sorumlu tutulan'. Charts use D3 7.9.0
+cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 11 of 17 (5 were
+retired, emphasis framing is held back). With them the 250 reviewed events have 278 supported media findings in 172 events (2026-12-23 re-apply
+of `runs/bgm82`; the card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
+rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth Genel bakış measure) and
+AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 
