@@ -294,6 +294,12 @@ test("pSplitPoints: panel bloc is the majority, ties and empty are mid", () => {
   assert.equal(L.pSplitPoints("a ve c", O)[0].bloc, "mid");
   assert.equal(L.pSplitPoints("hiçbiri", O)[0].bloc, "mid");
 });
+test("pSplitPoints: outlets without a placement are never counted as centre", () => {
+  const O = [["a", "none"], ["b", "none"], ["c", "mid"], ["d", "left"]].map(([s, bloc]) => ({ s, name: s, bloc }));
+  assert.equal(L.pSplitPoints("a ve b", O)[0].bloc, "none");
+  assert.equal(L.pSplitPoints("a, b, c", O)[0].bloc, "none");
+  assert.equal(L.pSplitPoints("a, c, d", O)[0].bloc, "mid"); /* a tie stays neutral */
+});
 
 test("axisDist and partyRank", () => {
   const ax = (eco, soc, sec, st, nat, cul) => ({ eco, soc, sec, st, nat, cul });

@@ -47,14 +47,19 @@ function v7Cell(r, d, col, active) {
 }
 
 function v7Row(r, dims, col, opts) {
-  var open = (opts.open || []).indexOf(r.s) >= 0, b = bloc(r.s), lv = v7Lean(r.s);
-  return '<tr class="v7-row ' + b + '"><th scope="row" class="v7-o" style="--c:' + (lv == null ? "var(--line2)" : lean(lv)) + '">' +
+  var open = (opts.open || []).indexOf(r.s) >= 0, b = bloc(r.s);
+  return '<tr class="v7-row ' + b + '"><th scope="row" class="v7-o" style="--c:' + lean(v7Lean(r.s)) + '">' +
     '<button type="button" class="v7-out" data-s="' + esc(r.s) + '" aria-expanded="' + open + '">' + esc(srcName(r.s)) + "</button></th>" +
     dims.map(function (d) { return v7Cell(r, d, col, opts.active); }).join("") + "</tr>" +
     '<tr class="v7-hlr"' + (open ? "" : " hidden") + '><td colspan="' + (dims.length + 1) + '"><q class="v7-hl">' +
     (r.hl ? esc(r.hl) : "<i>Başlık metni kaydedilmemiş</i>") + "</q></td></tr>";
 }
 
+/* Colour key under the map, the network and the flow of one event. */
+function v7Leg(rows) {
+  return '<p class="v7-leg"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span>' +
+    noneKey(rows.map(function (r) { return r.s; })).map(function (k) { return '<span class="none">' + k.t + "</span>"; }).join("") + "</p>";
+}
 /* The map for one narrative entry. opts: {active: dim to group by, open: [outlet slugs with headline shown]} */
 function narrMap(key, opts) {
   opts = opts || {};
@@ -80,7 +85,7 @@ function narrMap(key, opts) {
     body = orderOutlets(n.rows, v7Lean).map(function (r) { return v7Row(r, dims, col, o); }).join("");
   }
   return '<div class="v7-scroll"><table class="v7-map" data-key="' + esc(key) + '"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" +
-    '<p class="v7-leg"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span></p>';
+    v7Leg(n.rows);
 }
 
 var V7_BL = { left: "sol", mid: "merkez", right: "sağ", none: "yerleşimsiz" };
@@ -166,10 +171,10 @@ function pgAnlatiOlay(q) {
     '<a class="lnk" href="#/yontem">Yöntem</a></p>' + v7ViewBar(wk.k, key, tab) +
     (tab ? '<div id="v7-map" data-key="' + esc(key) + '">' + narrMap(key) + "</div>" : net ? g6Box("narr", key, "Kurumlar ve seçtikleri anlatılar ağı") +
       '<p class="v7-note">Daireler kurum, kareler bir boyuttaki seçim (çerçeve, sorumlu, çözüm…). Aynı kareye bağlanan kurumlar aynı seçimi yaptı; çok seçimi paylaşan kurumlar birbirine yakın durur. Kare büyüklüğü seçimi yapan kurum sayısı.</p>' +
-      '<p class="v7-leg"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span></p>' :
+      v7Leg(n.rows) :
       '<div class="v7-scroll"><div id="v7-flow" data-key="' + esc(key) + '"></div></div><p class="v7-note">Her çizgi bir kurum; rengi kurumun yerleşimini gösterir. ' +
       "Aynı kutudan geçen çizgiler aynı seçimi yapmıştır. Bir çizgiye " + orTap() + ": kurumun seçimleri görünür.</p>" +
-      '<p class="v7-leg"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span></p>') +
+      v7Leg(n.rows)) +
     "</div></div>" + anSankey(key) + anMatrix(key) + "</section>" + v7Body(n) + (e ? olayReview(e) : "");
   var top = latest.keys.map(function (k) { return EV[D.N[k].ev]; }).filter(Boolean)
     .sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 3);

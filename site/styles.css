@@ -611,6 +611,7 @@ a.icobtn{text-decoration:none}
 /* A slice too narrow for its word keeps the whole percentage. */
 @container (max-width:63.9px){.xbar i b{display:none}}
 @container (max-width:89.9px){.xbar i b.w{display:none}}
+.xbar-n{margin:6px 0 0}
 .xdom{font-family:var(--ff-m);font-size:var(--fs-s);color:var(--muted);margin-top:8px;display:flex;
   gap:8px;align-items:center;flex-wrap:wrap}
 .xbs{font-weight:500;background:var(--hot-fill)}
@@ -960,7 +961,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xspec{display:flex;align-items:center;gap:8px;margin-top:12px;font-family:var(--ff-m);font-size:var(--fs-s);color:var(--muted)}
 .xspec-t{position:relative;flex:1;height:16px}
 .xspec-t::before{content:"";position:absolute;left:0;right:0;top:7.5px;height:1px;background:var(--line2)}
-.xspec-t i{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--surface);border:2px solid var(--mid)}
+.xspec-t i{position:absolute;top:3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--mid);border:2px solid var(--mid)}
 .xspec-t i.left{background:var(--left);border-color:var(--left)}
 .xspec-t i.right{background:var(--right);border-color:var(--right)}
 
@@ -1222,6 +1223,7 @@ th{color:var(--ink);border-bottom-width:3px}
 .v7-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:var(--fs-s);color:var(--muted);margin:8px 0 0}
 .v7-leg span::before{content:"";display:inline-block;width:10px;height:3px;margin-right:5px;vertical-align:middle;background:var(--mid)}
 .v7-leg .left::before{background:var(--left)}.v7-leg .right::before{background:var(--right)}
+.v7-leg .none::before{width:12px;background:repeating-linear-gradient(90deg,var(--none) 0 5px,transparent 5px 7px)}
 
 .v7-weekstrip{margin-top:30px}
 
@@ -1441,13 +1443,19 @@ ol.v7-read{margin:0;padding-left:20px;display:grid;gap:6px;font-size:var(--fs-m)
 /* 7.0 · Kindred style */
 :root{
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --left:#E11D48; --right:#2563EB; --mid:#79839A;
+  --left:#E11D48; --right:#2563EB; --mid:#79839A; --none:#5E5749;
   --grain:none; --fibre:none; --dots:none; --dots-ink:none; --grid:transparent;
 }
 :root[data-theme="dark"]{
-  --left:#E8556B; --right:#4586EE; --mid:#C9C2B2; --band-line:#2a2a2a;
+  --left:#E8556B; --right:#4586EE; --mid:#C9C2B2; --none:#978F7C; --band-line:#2a2a2a;
   --grain:none; --fibre:none; --dots:none; --dots-ink:none;
 }
+/* An outlet without a placement (--none) is told from the centre by shape too: dots hollow, bars and lines dashed. */
+:is(.dot,.vz-l em,.fig-legend em,.an-sd)[style*="--none"]{background:none!important;box-shadow:inset 0 0 0 2px var(--none)}
+circle[fill="var(--none)"]{fill:var(--surface);stroke:var(--none);stroke-width:1.75}
+.xpm-s[style*="--none"]::before{background:repeating-linear-gradient(var(--none) 0 4px,transparent 4px 6px)}
+.nflow-path[stroke="var(--none)"]{stroke-dasharray:7 4}
+.an-rb[style*="--none"]{stroke:var(--none);stroke-width:1;stroke-dasharray:4 3}
 body{background-image:none}
 
 /* type */
@@ -1562,7 +1570,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .v7-outlets a{display:inline-block;margin:0 14px 0 0;padding:10px 0}
 
 /* 7.0 · Kurumlar picker, outlet page, compare */
-.v7-ld.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mist)}
+.v7-ld.none{background:transparent;box-shadow:inset 0 0 0 1.5px var(--none)}
 .kp{display:grid;gap:14px}
 .kp-g[hidden]{display:none}
 .kp-h{margin:0 0 6px}
@@ -1677,7 +1685,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .ayn li{margin:0;padding:0;min-width:0}
 .ayn button{appearance:none;border:0;background:none;margin:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ayn button:focus-visible{outline:2px solid var(--ink);outline-offset:-4px;border-radius:10px}
-.ayn-c{--c:var(--mid)}.ayn-c.left{--c:var(--left)}.ayn-c.right{--c:var(--right)}
+.ayn-c{--c:var(--mid)}.ayn-c.left{--c:var(--left)}.ayn-c.right{--c:var(--right)}.ayn-c.none{--c:var(--none)}
 /* the point: quoted word, sentence */
 .ayn-v{display:flex;gap:10px;margin:0 0 12px}
 .ayn-v b{font-family:var(--serif);font-weight:500;font-size:var(--fs-h1);line-height:1.06;letter-spacing:-.02em;min-width:0;overflow-wrap:break-word}
@@ -1696,13 +1704,13 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .ayn-d{width:9px;height:9px;border-radius:50%;box-sizing:border-box;background:var(--mid);box-shadow:0 0 0 2px var(--raise);transform:translate(-50%,-50%)}
 .ayn-d.left{background:var(--left)}.ayn-d.right{background:var(--right)}
 .ayn-lo{display:flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:96px;min-height:14px}
-.ayn-d.none{background:none;border:1.5px solid var(--mid);box-shadow:none;transform:none}
+.ayn-d.none{background:none;border:1.5px solid var(--none);box-shadow:none;transform:none}
 .ayn-ends{display:flex;justify-content:space-between;margin-top:2px;font-family:var(--ff-m);font-size:var(--fs-s);line-height:1.4;color:var(--muted)}
 .ayn .ayn-nm{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:var(--fs-m);line-height:1.5;color:var(--ink2)}
 .ayn-nm li{display:flex;align-items:center;gap:8px}
 .ayn-nm li::before{content:"";flex:none;box-sizing:border-box;width:7px;height:7px;border-radius:50%;background:var(--mid)}
 .ayn-nm .left::before{background:var(--left)}.ayn-nm .right::before{background:var(--right)}
-.ayn-nm .none::before{background:none;border:1.5px solid var(--mid)}
+.ayn-nm .none::before{background:none;border:1.5px solid var(--none)}
 .ayn .ayn-no,.ayn .ayn-note{margin:0;font-size:var(--fs-s);line-height:1.5;color:var(--muted)}
 .ayn .ayn-note{margin-top:14px}
 .ayn.hot .ayn-d:not(.same){background:var(--line2);border-color:var(--line2)}.ayn.hot .ayn-nm li:not(.same){opacity:.45}
@@ -2445,6 +2453,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--ff-b)}
 .desk-hl{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-b)}
 .desk-hl mark{background:var(--hl);color:var(--on-hl);padding:0 2px;border-radius:2px}
 .desk-src{display:inline-block;min-width:96px;font-size:var(--fs-s);font-weight:600;color:var(--ink2);border-left:3px solid var(--mist);padding-left:6px;margin-right:4px}
+.desk-src.mid{border-left-color:var(--mid)}.desk-src.none{border-left:3px dashed var(--none)}
 .desk-src.left{border-left-color:var(--left)} .desk-src.right{border-left-color:var(--right)}
 .desk-role{font-size:var(--fs-m);color:var(--ink2)}
 .desk-form{display:flex;flex-direction:column;gap:14px;border-top:2px solid var(--ink);padding-top:14px}

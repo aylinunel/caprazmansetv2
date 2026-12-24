@@ -253,6 +253,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           const a = sp.getBoundingClientRect(), b = i.getBoundingClientRect();
           if (a.left < b.left - 0.5 || a.right > b.right + 0.5) return "coverage bar label clipped: " + sp.textContent;
         }
+        /* the bar shares cover placed outlets only: the note and the bar's name say so exactly when some have no placement */
+        const m = q(".xstory").textContent.match(/kurum verdi · (\d+) sol, (\d+) merkez, (\d+) sağ(, \d+ yerleşimsiz)?/), note = (q(".xbar-n") || {}).textContent || "";
+        if (m && note !== (m[4] ? `yerleşimi bilinen ${+m[1] + +m[2] + +m[3]} kurum içinde` : "")) return "coverage bar note: " + note;
+        if (!q(".xbar.big").getAttribute("aria-label").endsWith(note || "kurum")) return "coverage bar name";
         const sh = q(".xspwrap h2"), coded = !!q(".xspwrap .xvs-n");
         if (!sh || sh.textContent.trim() !== (coded ? "En uzak iki anlatı" : "En soldaki ve en sağdaki kurum")) return "split block title";
         if (document.querySelectorAll(".xspwrap .xvs-t").length !== 2) return "side-by-side panel needs two headlines";
@@ -272,6 +276,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       });
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
       if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
+    }
+    if (route === "#/kurumlar") {   // an outlet without a placement never looks like the centre, and the legend names its look
+      const bad = await page.evaluate(() => {
+        const row = (k) => document.querySelector(`.vz-r[data-k="${k}"] .vz-d`), key = (document.querySelector("#cmean .vz-key") || {}).textContent || "";
+        const css = getComputedStyle(document.documentElement), col = (k) => css.getPropertyValue(k).trim();
+        if (!row("aksam") || !row("mynet")) return "no row for aksam (unplaced) or mynet (centre)";
+        if (!row("aksam").classList.contains("o") || row("mynet").classList.contains("o")) return "unplaced outlet is not a hollow dot";
+        if (!col("--none") || col("--none") === col("--mid")) return "unplaced colour equals the centre";
+        return key.includes("yerleşimsiz") ? "" : "legend lacks yerleşimsiz: " + key;
+      });
+      if (bad) fails.push(`${tag}: ${bad}`);
     }
     if (route.startsWith("#/oruntu?q=")) {
       const bad = await page.evaluate(() => {

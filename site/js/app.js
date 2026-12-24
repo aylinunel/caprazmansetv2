@@ -96,8 +96,9 @@ function mk(n, at) { var e = document.createElementNS(NS, n);
 
 /* Sequential ramp for intensity: one hue, light to dark, four steps. */
 function seq(v) { return v >= 65 ? "var(--seq4)" : v >= 45 ? "var(--seq3)" : v >= 25 ? "var(--seq2)" : "var(--seq1)"; }
-/* Diverging scale for placement: two poles, neutral midpoint. */
-function lean(v) { return v == null ? "var(--mid)" : v < 45 ? "var(--left)" : v > 55 ? "var(--right)" : "var(--mid)"; }
+/* Diverging scale for placement: two poles, neutral midpoint. No placement on record is not the midpoint: it has its own
+   colour, and styles.css draws its dots hollow and its lines dashed where the mark allows. */
+function lean(v) { return v == null ? "var(--none)" : v < 45 ? "var(--left)" : v > 55 ? "var(--right)" : "var(--mid)"; }
 
 /* ===================================================== figure primitives ==
    Adapted from the diagram-design grammar. Four rules carry most of the look:
@@ -278,6 +279,7 @@ function matrixChart(srcs) {
   return s;
 }
 
+function spreadEvents() { return D.E.slice().sort(function (x, y) { return y.p - x.p; }).slice(0, 26); }
 /** Event spread: one row per event, min→max intensity range. */
 function spreadChart(evs) {
   var padL = 172, padR = 42, padT = 26, rh = 19;
@@ -619,6 +621,8 @@ function evTable(list) {
    places on this side", never "the left said X". */
 function bloc(slug) { var p = SRC[slug]; if (!p || p.lean == null) return "none"; /* no placement on record: never counted as centre */
   return p.lean < 45 ? "left" : p.lean > 55 ? "right" : "mid"; }
+/* The legend entry for outlets without a placement, given only when one of these outlets has none. */
+function noneKey(slugs) { return slugs.some(function (s) { return bloc(s) === "none"; }) ? [{ c: "var(--none)", kind: "o", t: "yerleşimsiz" }] : []; }
 function evCoverage(e) {
   var c = { left: 0, mid: 0, right: 0, none: 0 };
   e.s.forEach(function (s) { c[bloc(s)]++; });
@@ -683,7 +687,7 @@ function kuMean() {
   var rows = LIVE.filter(function (k) { return STAT[k].pol >= 20; }).map(function (k) {
     var n = STAT[k].pol, m = STAT[k].mean || 0, se = n > 1 ? 1.96 * STAT[k].sd / Math.sqrt(n) : 0;
     return { k: k, n: n, label: srcName(k), sw: lean(SRC[k] ? SRC[k].lean : null), go: "#/kurum?s=" + k, val: dec(m, 1),
-      pts: [{ v: m, lo: Math.max(0, m - se), hi: m + se, c: lean(SRC[k] ? SRC[k].lean : null), big: true }],
+      pts: [{ v: m, lo: Math.max(0, m - se), hi: m + se, c: lean(SRC[k] ? SRC[k].lean : null), big: true, hollow: bloc(k) === "none" }],
       tip: "<span class='k'>" + esc(srcName(k)) + "</span>Ortalama " + dec(m, 1) + " · %95 aralık " + dec(Math.max(0, m - se), 1) + "–" + dec(m + se, 1) + "<br>" + orN(n) + " siyasi haber<br>Tıklayın: kurum sayfası" };
   }).sort(function (x, y) { return y.pts[0].v - x.pts[0].v; });
   var all = 0, n = 0; LIVE.forEach(function (k) { all += STAT[k].sum; n += STAT[k].pol; });
@@ -778,7 +782,7 @@ function pgSources(q) {
       "rengi kurumun yerleşimi. Uzun çizgi, aynı olayın çok farklı dillerle kurulduğu " +
       "anlamına gelir. Satıra tıklayın.</p>" +
       fig("cspread", "olay başına en düşük–en yüksek yoğunluk", {
-        legend: legendHTML([{c:"var(--left)",t:"sola yerleşik"},{c:"var(--mid)",t:"merkez"},{c:"var(--right)",t:"sağa yerleşik"}]),
+        legend: legendHTML([{c:"var(--left)",t:"sola yerleşik"},{c:"var(--mid)",t:"merkez"},{c:"var(--right)",t:"sağa yerleşik"}].concat(noneKey(spreadEvents().reduce(function (l, e) { return l.concat(e.s); }, [])))),
         take: "Uzun çizgi, aynı olguyu bildiren başlıkların çok farklı dillerle kurulduğu " +
           "yerdir — bu sitenin bakmaya değer bulduğu şey tam olarak orada." }) +
       "</section>";
@@ -2554,12 +2558,20 @@ function domLine(e) {
   var c = covOf(e), none = e.s.length - c[0] - c[1] - c[2];
   return "%" + p[i] + " " + ["Sol", "Merkez", "Sağ"][i] + " kapsama · " + e.s.length + " kurum" + (none > 0 ? " (" + none + " yerleşimsiz)" : "");
 }
+/* The bars show shares of the placed outlets only; "" when every outlet of the event has a placement. */
+function covBase(e) {
+  var c = covOf(e), t = c[0] + c[1] + c[2];
+  return e.s.length <= t ? "" : t ? "yerleşimi bilinen " + t + " kurum içinde" : "kurumların yerleşimi bilinmiyor";
+}
+function covLabel(e) {
+  var c = covOf(e), b = covBase(e);
+  return "Kapsama: Sol " + orN(c[0]) + ", Merkez " + orN(c[1]) + ", Sağ " + orN(c[2]) + " kurum" + (b ? "; " + b : "");
+}
 /* The bar always carries numbers and words beside its colour, so colour is
    never the only carrier of meaning (see Yöntem › Renkler). */
 function bbar(e, big) {
   var c = covOf(e), p = covPct(e), lab = ["Sol", "Merkez", "Sağ"], col = ["var(--left)", "var(--mid)", "var(--right)"];
-  var h = '<div class="xbar' + (big ? " big" : "") + '" role="img" aria-label="Kapsama: Sol ' + orN(c[0]) +
-    ", Merkez " + orN(c[1]) + ", Sağ " + orN(c[2]) + ' kurum">';
+  var h = '<div class="xbar' + (big ? " big" : "") + '" role="img" aria-label="' + covLabel(e) + '">';
   for (var i = 0; i < 3; i++) {
     if (!c[i]) continue;
     h += '<i style="flex:' + c[i] + ';background:' + col[i] + '" title="' + lab[i] + " · " + orN(c[i]) + ' kurum">' +
@@ -2939,7 +2951,7 @@ function dietCounts(r) {
     load: load.length ? load.reduce(function (t, v) { return t + v; }, 0) / load.length : null };
 }
 function dietBar(dc) {
-  var fake = { cov: [dc.c.left, dc.c.mid, dc.c.right], s: { length: dc.n } };
+  var fake = { cov: [dc.c.left, dc.c.mid, dc.c.right], s: { length: dc.n - dc.c.none } };
   return dc.n ? bbar(fake) : '<p class="xsmall">Henüz bir haber başlığına tıklamadınız; dağılım haber tıklamalarından hesaplanır.</p>';
 }
 function mineCount() { var f = follows(); return f.t.length + " konu ve " + f.s.length + " kurum takip ediyorsunuz."; }
@@ -3867,7 +3879,7 @@ function splitCard(e, pair, opt) {
   var a = artOf(e, pair[0]), b = artOf(e, pair[1]);
   if (!a || !b) return "";
   var cmp = compareHeads(a, b);
-  var side = function (s) { var sd = bloc(s); return { sd: sd, w: SIDE[sd], c: sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)" }; };
+  var side = function (s) { var sd = bloc(s); return { sd: sd, w: SIDE[sd], c: lean(SRC[s] ? SRC[s].lean : null) }; };
   var sa = side(a.s), sb = side(b.s);
   var nm = function (s) { return srcName(s).toLocaleUpperCase("tr"); };
   var panel = function (art, sd, marks, cls) {
@@ -3924,21 +3936,21 @@ function vsBlock(e, pair, n, step) {
   var cmp = compareHeads(a, b);
   /* a coded answer describes one headline; it is shown only beside that headline */
   var row = function (x) { return n && n.rows.filter(function (w) { return w.s === x.s && w.hl === x.t; })[0]; }, ra = row(a), rb = row(b);
-  var lean = function (s) { var sd = bloc(s); return sd === "left" ? "var(--left)" : sd === "right" ? "var(--right)" : "var(--mid)"; };
+  var col = function (s) { return lean(SRC[s] ? SRC[s].lean : null); };
   var nav = function (k) {
     var b = function (d, w, g) { return '<button type="button" data-step="' + d + '" aria-label="' + k + ". kurum: " + w + '" aria-keyshortcuts="' + (d < 0 ? "ArrowLeft" : "ArrowRight") + '">' + g + "</button>"; };
     return step ? '<span class="xvs-nav">' + b(-1, "önceki", "‹") + b(1, "sonraki", "›") + "</span>" : "";
   };
   var head = function (x, marks, k) {
     var l = SRC[x.s] && SRC[x.s].lean, t = markText(x.t, marks);
-    return '<div class="xvs-p" style="--lean:' + lean(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
+    return '<div class="xvs-p" style="--lean:' + col(x.s) + '"><p class="xvs-o">' + esc(srcName(x.s).toLocaleUpperCase("tr")) + " · " +
       esc(SIDE[bloc(x.s)].toLocaleUpperCase("tr")) + (l != null ? ' <span class="num">' + l + "</span>" : "") + "</p>" + nav(k) + '<p class="xvs-t">' +
       (x.i != null ? '<a href="' + esc(artUrl(x)) + '" target="_blank" rel="noopener">' + t + "</a>" : t) + "</p></div>";
   };
   var rows = !ra && !rb ? "" : v7Dims(n).map(function (d) {
     var p = narrVal(ra, d), q = narrVal(rb, d); if (!p && !q) return "";
     var val = function (v, s) {
-      return '<span class="xvs-v' + (p && q && p !== q ? " diff" : v ? "" : " none") + '" style="--lean:' + lean(s) + '"><span class="visually-hidden">' + esc(srcName(s)) + ": </span><b>" +
+      return '<span class="xvs-v' + (p && q && p !== q ? " diff" : v ? "" : " none") + '" style="--lean:' + col(s) + '"><span class="visually-hidden">' + esc(srcName(s)) + ": </span><b>" +
         esc(v || "başlıkta yok") + "</b></span>";
     };
     return '<div class="xvs-r"><span class="xvs-d">' + esc(NDL[d] || d) + "</span>" + val(p, a.s) + val(q, b.s) + "</div>";
@@ -3946,7 +3958,7 @@ function vsBlock(e, pair, n, step) {
   return '<div class="xsec-h"><h2>' + (far ? "En uzak iki anlatı" : ends ? "En soldaki ve en sağdaki kurum" : "Seçtiğiniz iki başlık") + "</h2>" +
     (rows && n.status === "agent_coded" ? yzBadge() : "") + "</div>" +
     (far ? '<p class="xvs-n">' + f.c + " boyutta farklı seçim yapan iki kurum. Aynı olay, iki ayrı hikâye.</p>" : "") +
-    '<div class="xvs' + (step || Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + lean(a.s) + ";--lb:" + lean(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
+    '<div class="xvs' + (step || Math.max(a.t.length, b.t.length) > 75 ? " long" : "") + '" style="--la:' + col(a.s) + ";--lb:" + col(b.s) + '"' + (e ? ' data-e="' + esc(e.i) + '"' : "") + ">" +
     '<div class="xvs-h">' + head(a, cmp.markA, 1) + head(b, cmp.markB, 2) + "</div>" +
     '<p class="xvs-c"><span>ORTAK OLAN</span> <b>' + (cmp.shared.length ? esc(cmp.shared.join(" ")) : "ortak kelime yok") + "</b></p>" + rows + "</div>";
 }
@@ -4072,7 +4084,7 @@ function pgSource(q) {
 
 /* -------------------------------------------------------------- compare */
 function compareMark(a, b) {
-  var col = function (s) { var sd = bloc(s); return sd === "left" ? "#E8556B" : sd === "right" ? "#4586EE" : "#8A93B0"; };
+  var col = function (s) { var sd = bloc(s); return sd === "left" ? "#E8556B" : sd === "right" ? "#4586EE" : sd === "mid" ? "#8A93B0" : "#978F7C"; };
   return '<img class="xcmp-mark" alt="Karşılaştırma işareti: üst yarı ' + esc(srcName(a)) + ", alt yarı " + esc(srcName(b)) + '" src="' +
     svgURI((LOGO.cmp || "").replace(/#E8556B|#4586EE/g, function (c) { return col(c === "#E8556B" ? a : b); })) + '">';
 }
@@ -5398,7 +5410,7 @@ function drawRoute() {
 
   if (path === "/kurumlar" && tab === "liste" && params.v !== "harita") {
     var KM = kuMean(), cmRows = KM.rows;
-    vzPut("cmean", vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { kind: "ci", t: "%95 aralık" }, { kind: "al", t: "bütün siyasi haberler" }]) +
+    vzPut("cmean", vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(noneKey(cmRows.map(function (r) { return r.k; })), [{ kind: "ci", t: "%95 aralık" }, { kind: "al", t: "bütün siyasi haberler" }])) +
       vzRows(cmRows, { min: Math.floor(Math.min.apply(null, cmRows.map(function (r) { return r.pts[0].lo; })) * .9), max: Math.ceil(Math.max.apply(null, cmRows.map(function (r) { return r.pts[0].hi; })) * 1.1 / 5) * 5, refAll: { v: KM.all, label: "tümü " + dec(KM.all, 1) },
         lw: 140, vw: 48, fmt: orN, axis: "Aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir; en az 20 siyasi haberi olan kurumlar." }));
     var KK = kuKeys(), kRows = KK.rows;
@@ -5407,7 +5419,7 @@ function drawRoute() {
         ticks: null, fmt: function (v) { return v < 1 ? dec(v, 2) : orN(v); }, lw: 270, vw: 60,
         axis: "100 siyasi başlıkta görülme sayısı, bloklara göre (logaritmik ölçek: her çizgi bir öncekinin 10 katı). Sağdaki sayı bütün başlıklardaki toplam. Uzun çizgi, yapının bir blokta belirgin biçimde daha sık olduğunu gösterir." }));
     put("cheat", topicHeat());
-    put("cspread", spreadChart(D.E.slice().sort(function (x, y) { return y.p - x.p; }).slice(0, 26)));
+    put("cspread", spreadChart(spreadEvents()));
   }
   /* The coverage matrix answers a collection question, not a framing one, so it
      sits with the rest of the collection evidence on the method page. */
