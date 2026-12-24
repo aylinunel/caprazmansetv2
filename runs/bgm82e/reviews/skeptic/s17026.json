@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında yeni operasyon: 9 kişi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 07:33] Sarıgül soruşturmasında 11 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturmasında 13 gözaltı daha",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı operasyonu veriyor; farklar gözaltı kararı ile gözaltına alınanların sayısında.",
+   "alternative_explanation": "Sayı farkı karar sayısı ile yakalanan sayısının ayrımından gelebilir; ayrı bir boyut yok.",
+   "missing_context": [
+    "Resmi gözaltı kararı ve yakalanan sayısı"
+   ]
+  }
+ ]
+}

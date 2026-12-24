@@ -1,0 +1,39 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe Liverpool maçının hazırlıklarına başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe-Liverpool maçına Fransız hakem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar hazırlık ve hakem ataması gibi ayrı olguları veriyor; hakem haberleri aynı noktada.",
+   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

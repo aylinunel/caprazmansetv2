@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 04:30] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 16:44] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani'yi kabul etti: 5 anlaşmaya imza atıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 18:38] Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü: İşbirliğimiz artarak sürecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar görüşmeyi veriyor; bazıları anlaşma sayısını, star bir konuşmacı sözünü ekliyor.",
+   "alternative_explanation": "Anlaşma sayısı eklenen bir ayrıntı; star'daki ifade konuşmacıya ait; başlığın amacı aynı.",
+   "missing_context": [
+    "Görüşmenin ve imzaların saat sırası"
+   ]
+  }
+ ]
+}

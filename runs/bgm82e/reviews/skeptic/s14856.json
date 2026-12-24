@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mehmet Şimşek onayladı: BDDK Başkanlığından istifa eden Şahap Kavcıoğlu için soruşturma izni verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı izin kararını bir başlık bakan onayı üzerinden, diğeri soruşturmanın kapsamı üzerinden veriyor.",
+   "alternative_explanation": "'Bürokrasinin tepesi' Kavcıoğlu'nun eski görevini yeniden anlatıyor olabilir; başlıkların ana noktası aynı izin kararı.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Başlıkların güncellenme geçmişi"
+   ]
+  }
+ ]
+}

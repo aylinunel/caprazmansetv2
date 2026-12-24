@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini seçti: Slopaganda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı seçimi veriyor; farklar kelimenin anlamı, kullanım artışı gibi ayrıntılarda.",
+   "alternative_explanation": "Açıklama ve rakam ekleri aynı noktaya ayrıntı katıyor; ayrı bir boyut yok.",
+   "missing_context": [
+    "Oxford'un seçim gerekçesi"
+   ]
+  }
+ ]
+}

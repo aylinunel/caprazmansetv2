@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 20:07] Polonya'da silahlı saldırı: 6 kişi öldü, 15 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 20:12] Polonya'nın Krakov kentinde silahlı saldırı: 6 kişi hayatını kaybetti, 15 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 18:28] Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 18:43] Yargı krizinin ardından Polonya'da silahlı saldırı! Krakow'da ölü ve yaralılar var, güvenlik güçleri alarmda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "takvim ve ahaber saldırıyı 'yargı krizi' bağlamına yerleştiriyor; diğerleri yalnızca can kaybını veriyor.",
+   "alternative_explanation": "Yargı krizi ifadesi ana noktası saldırı olan başlığa eklenmiş bir arka plan cümlesi olabilir; rakam farkları farklı anlara ait.",
+   "missing_context": [
+    "Saldırı ile yargı krizi arasında bilinen bir bağ olup olmadığı"
+   ]
+  }
+ ]
+}

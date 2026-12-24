@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İsrail'de Eisenkot hükümeti kurdu! Sıra şimdi Meclis'te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İsrail'de Eisenkot hükümeti kurduğunu duyurdu: Netanyahu'nun siyasi kariyeri sona mı eriyor?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık sürecin meclis aşamasını, diğeri Netanyahu'nun geleceğini öne çıkarıyor.",
+   "alternative_explanation": "Farklar daha çok sürecin tamamlanıp tamamlanmadığına dair aşama ve kesinlik farkı olabilir.",
+   "missing_context": [
+    "Güvenoyu tarihi",
+    "Koalisyonun sandalye sayısı"
+   ]
+  }
+ ]
+}

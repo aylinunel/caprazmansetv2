@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 10:58] Kepez Belediyesi'ne operasyon: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 11:15] CHP'li Kepez Belediyesi'ne rüşvet operasyonu: 20 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 08:10] Antalya'da Kepez Belediyesi'ne operasyon: 10 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların noktası belediyeye operasyon ve gözaltı; parti bilgisi ya da sayı farkı ek ayrıntı.",
+   "alternative_explanation": "Gözaltı sayısındaki fark farklı saatlerdeki bilgiden; parti etiketi bağlam bilgisi.",
+   "missing_context": [
+    "Farklı gözaltı sayılarının kaynağı."
+   ]
+  }
+ ]
+}

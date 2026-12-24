@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Afyonkarahisar'da 4.1 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Afyonkarahisar Dinar'da saat 03.23'te 4,1 büyüklüğünde deprem oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Afyonkarahisar depremi başlıkları aynı noktayı veriyor; saat ya da derinlik eklemek ayrıntı. Diğer başlıklar farklı depremlere ait.",
+   "alternative_explanation": "Kısa deprem haberleri AFAD verisini standart biçimde aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

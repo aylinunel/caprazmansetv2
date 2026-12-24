@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından kritik ASP.NET güvenlik açığı uyarısı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların tamamı aynı uyarıyı ve açığı konu ediyor; farklar açığın teknik etkisi veya tarama ayrıntısı gibi eklerle sınırlı.",
+   "alternative_explanation": "Açığın ne yapabileceğini ya da taramayı belirtmek ek ayrıntıdır; ana nokta aynı uyarıdır.",
+   "missing_context": [
+    "Uyarının resmi metni",
+    "Etkilenen sistemlerin kapsamı"
+   ]
+  }
+ ]
+}

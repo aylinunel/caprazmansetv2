@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde zincirleme trafik kazası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde 5 araçlı zincirleme kaza",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü ve Avrasya Tüneli trafiğe kapanıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kaza başlıkları aynı noktayı veriyor; maraton kapanışı ayrı bir olgu.",
+   "alternative_explanation": "Farklılık ayrı olayların aynı kümeye girmesinden ve araç sayısı ayrıntısından kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

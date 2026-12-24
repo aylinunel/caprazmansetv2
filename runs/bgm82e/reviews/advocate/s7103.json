@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg maçına hazır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Freiburg'a yenildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar maç öncesi ve maç sonrası farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklar hikâyenin farklı anlarından kaynaklanıyor.",
+   "missing_context": [
+    "Aynı aşamadaki başlıkların karşılaştırması"
+   ]
+  }
+ ]
+}

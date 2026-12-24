@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu için soruşturma izni istendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu hakkında soruşturma izni istendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı izin talebini aynı odakla veriyor; farklar yalnızca ek ayrıntı.",
+   "alternative_explanation": "Karar ve T24 gibi başlıklardaki ekler bağlam bilgisi niteliğinde.",
+   "missing_context": []
+  }
+ ]
+}

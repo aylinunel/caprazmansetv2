@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kimi Antonelli, Formula 1 tarihinin en genç şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kimi Antonelli şampiyon! 20 yaşında tarih yazdı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı rekoru aynı boyutla veriyor; yaş bilgisi ayrıntı.",
+   "alternative_explanation": "Ayrıntı düzeyi farkı.",
+   "missing_context": []
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İspanya Ulaştırma Bakanı Óscar Puente, tren faciasından altı gün sonra istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya Ulaştırma Bakanı Puente, 69 kişinin öldüğü kazanın ardından istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya'da 74 kişinin hayatına mal olan hızlı tren kazasının ardından Ulaştırma Bakanı Oscar Puente istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifa haberinde bir başlık istifanın zamanlamasını (altı gün sonra), diğerleri ölü sayısını öne çıkarıyor.",
+   "alternative_explanation": "Zamanlama bilgisi başlığın noktasını değiştirmeyen ek bir ayrıntı olabilir.",
+   "missing_context": [
+    "İstifanın gecikmeli sayılıp sayılmadığına dair tartışma"
+   ]
+  }
+ ]
+}

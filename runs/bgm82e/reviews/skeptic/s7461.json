@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Paraguay'da fon skandalı devlet başkanını devirdi: Santiago Pena istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Partisi de desteğini çekti: Paraguay Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Paraguay Devlet Başkanı Pena bankacılık krizinin ardından istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifa haberinde bazı başlıklar banka/fon skandalını, bazıları partinin desteğini çekmesini öne çıkarıyor.",
+   "alternative_explanation": "İkisi aynı nedensellik zincirinin halkaları; 'ardından' ifadeleri arka plan bilgisi olabilir, başlığın asıl konusu her yerde istifa.",
+   "missing_context": [
+    "İstifanın resmi gerekçesi",
+    "Kurumların sonraki haberlerde neyi vurguladığı"
+   ]
+  }
+ ]
+}

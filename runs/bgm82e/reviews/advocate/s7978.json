@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "600 bin dolar iddiası: Özgür Özel'den Emir Sarıgül hakkında suç duyurusu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel'den Emir Sarıgül'e suç duyurusu ve 1 milyon TL'lik dava",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "T24 davanın nedeni olan iddiayı, diğerleri davanın kendisini başlıkta öne çıkarıyor.",
+   "alternative_explanation": "İddia bilgisi arka plan olarak eklenmiş olabilir; başlığın noktası aynı dava.",
+   "missing_context": [
+    "İddianın içeriği"
+   ]
+  }
+ ]
+}

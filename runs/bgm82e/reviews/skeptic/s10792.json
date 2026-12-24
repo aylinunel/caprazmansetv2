@@ -1,0 +1,64 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 yıl geçse de hesap sorulacak: Şehit Binbaşı Arslan Kulaksız’ın faillerinden biri yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 18:33] Şehit Binbaşı Kulaksız'ın faili yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı! Bakan Çiftçi: Devlet unutmaz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar yakalamayı devletin hesap sorması ya da adalet olarak sunuyor, diğerleri yakalama olgusunu yalın veriyor; \"Devlet unutmaz\" sözü bakana atfediliyor.",
+   "alternative_explanation": "Değerlendirici ekler aynı noktanın (failin yakalanması) duygusal tonu olabilir, ayrı bir boyut değil; slogan bakanın kendi sözü.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının tam metni",
+    "Şüphelinin hukuki durumu"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Toplantıdaki olaylar bardağı taşırdı! Metin Öztürk Galatasaray'daki görevlerinden istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray yönetiminde kriz: Metin Öztürk'ten istifa kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık istifanın nedenini (toplantı olayları), bir diğeri kulüp yönetimindeki krizi öne çıkarıyor; neden vurgularının çoğu Öztürk'e atfedilen sözlere dayanıyor.",
+   "alternative_explanation": "Neden bilgisi Öztürk'ün kendi açıklamasından geliyor; kurumun tekniği olmayabilir.",
+   "missing_context": [
+    "Öztürk'ün istifa açıklamasının tamamı"
+   ]
+  }
+ ]
+}

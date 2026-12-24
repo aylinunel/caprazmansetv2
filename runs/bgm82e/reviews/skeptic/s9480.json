@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BUDO'nun 10 seferi iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Marmara'da fırtına alarmı. BUDO seferleri iptal edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar sefer iptalini veriyor; 8 ve 10 sefer farkı farklı günlerin/anların iptalleri.",
+   "alternative_explanation": "Fırtına ifadesi nedeni açıklayan ayrıntı; ayrı bir boyut değil.",
+   "missing_context": [
+    "İki iptal duyurusunun tarihleri"
+   ]
+  }
+ ]
+}

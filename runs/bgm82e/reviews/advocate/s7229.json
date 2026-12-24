@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası! İran'dan ABD'ye sert uyarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Devrim Muhafızları: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Aynı İran açıklamasında bir başlık olayı iddia olarak sunup ABD'ye yönelik uyarıyı öne çıkarıyor, diğerleri çarpmanın kendisini veriyor.",
+   "alternative_explanation": "ABD'ye uyarı ayrı bir açıklama olabilir; fark farklı bir olgunun eklenmesinden kaynaklanabilir.",
+   "missing_context": [
+    "İran açıklamasının tam metni",
+    "ABD'ye uyarının aynı açıklamada olup olmadığı"
+   ]
+  }
+ ]
+}

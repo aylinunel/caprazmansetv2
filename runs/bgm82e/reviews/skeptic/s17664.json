@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da okullar için kar tatili olacak mı? Vali Gül'den açıklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı soruyu (okullar tatil mi) ve valinin açıklamasını aynı noktadan veriyor; farklar soru biçimi, tarih ve \"kar alarmı\" gibi eklerde.",
+   "alternative_explanation": "Bu bir hizmet ve merak haberi; arama odaklı başlık kalıpları ayrı bir boyut değil. Başlıkların bir kısmı karar öncesi, bir kısmı sonrası atılmış.",
+   "missing_context": [
+    "Valinin açıklamasının içeriği",
+    "Hangi başlıkların karar öncesi, hangilerinin sonrası olduğu"
+   ]
+  }
+ ]
+}

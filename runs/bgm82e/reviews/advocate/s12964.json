@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BDDK'dan milyonlarca kredi kartı kullanıcısını ilgilendiren düzenleme: Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kredi kartlarında asgari ödeme tutarı değişti — Bankacılık Düzenleme ve Denetleme Kurumu (BDDK) kredi kartlarında asgari ödeme tutarına yüzde 30 limitini de ekledi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı BDDK kararını karar oranın düşürülmesi, ntv yeni bir yüzde 30 diliminin eklenmesi olarak başlığa taşıyor; bu fark ayrı bir boyuttan çok aynı ölçünün farklı ayrıntısı olabilir.",
+   "alternative_explanation": "Kararın hem bir dilimde indirim hem yeni dilim ekleme içermesi; kurumlar aynı ölçünün farklı teknik yönünü seçmiş olabilir.",
+   "missing_context": [
+    "Kararın resmi metni ve önceki oranlar",
+    "Kurumların tam haber metinleri"
+   ]
+  }
+ ]
+}

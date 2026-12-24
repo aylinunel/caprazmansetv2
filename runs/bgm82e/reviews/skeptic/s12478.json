@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 18:11] Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık uçağı üreticinin aile bağıyla (\"Damat Bayraktar\"), diğeri ulusal başarı olarak niteliyor.",
+   "alternative_explanation": "Üretici bilgisi tanıtıcı ayrıntı olabilir; iki başlığın noktası da envantere giriş.",
+   "missing_context": [
+    "Tanıtıcı ifadenin haberin noktasını değiştirip değiştirmediği ledin geri kalanından anlaşılamıyor."
+   ]
+  }
+ ]
+}

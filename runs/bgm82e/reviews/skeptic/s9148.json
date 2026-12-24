@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 09:08] İstanbul'da suç örgütüne operasyon: 23 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 09:13] İstanbul'da suç örgütüne operasyon: 23 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 08:55] İstanbul'da silahlı suç örgütüne operasyon: 22 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı operasyonu veren başlıklar aynı; farklı sayılar ayrı operasyonlara ait.",
+   "alternative_explanation": "Farklar farklı olgulardan (23, 22, 25 gözaltılı ayrı operasyonlar) geliyor.",
+   "missing_context": [
+    "Operasyonların birbirinden ayrımı"
+   ]
+  }
+ ]
+}

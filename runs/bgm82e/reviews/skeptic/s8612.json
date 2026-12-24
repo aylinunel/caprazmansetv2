@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gürkan Uygun'un acı günü! Babasını son yolculuğuna uğurladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Oyuncu Gürkan Uygun'un babası Kocaeli'de toprağa verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı cenazeyi aynı boyutla veriyor; farklar üslupta.",
+   "alternative_explanation": "Magazin üslubu farkı.",
+   "missing_context": []
+  }
+ ]
+}

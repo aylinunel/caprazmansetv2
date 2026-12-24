@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme... Malvarlıklarına el konuldu: TMSF, 21 şirkete kayyım atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 00:29] Fon soruşturmasında 21 şirkete kayyum atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "\"Fon\" soruşturmasında dev operasyon: 21 şirkete TMSF kayyım atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet mal varlığına el konulmasını öne alıyor, akşam yalnızca kayyum atamasını veriyor; bu, aynı noktaya ek ayrıntı olabilir.",
+   "alternative_explanation": "El koyma ve kayyum aynı açıklamada iki ayrı karar; kurumlar hangisini öne alacağını haber değeri üzerinden seçmiş olabilir.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
+  }
+ ]
+}

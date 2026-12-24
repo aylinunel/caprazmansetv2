@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberturk · 10:12] Fatma Betül Sayan Kaya’nın ifadesi ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 09:04] Tutuklanan Fatma Betül Sayan Kaya, suçlamaları reddetti: Eşimle birikimimizi değerlendirmek istedik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 09:56] Fatma Betül Sayan Kaya'nın hakimlik ifadesi ortaya çıktı: Mesleği ev hanımı, aylık geliri 500 bin lira",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 10:04] Fatma Betül Sayan Kaya’nın hakimlik ifadesi ortaya çıktı: 'Ev hanımıyım' dedi, siyasileri işaret etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı ifadeden farklı bölümleri öne çıkarıyor: savunma, gelir, siyasilere atıf.",
+   "alternative_explanation": "Seçilen bölümler konuşmacının kendi sözleri; ifadeden farklı ayrıntı seçimi farklı boyut sayılmayabilir.",
+   "missing_context": [
+    "İfadenin tam metni"
+   ]
+  }
+ ]
+}

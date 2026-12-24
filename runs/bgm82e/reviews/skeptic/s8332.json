@@ -1,0 +1,50 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 16:11] Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 19:41] Cumhurbaşkanı Erdoğan, Tim Cook'u kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 16:07] Cumhurbaşkanı Erdoğan Apple Yönetim Kurulu Üyesi Cook'u kabul etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kabulü veriyor; fark Cook'un unvanında.",
+   "alternative_explanation": "Unvan farkı olgusal bir ayrıntı, vurgu boyutu değil.",
+   "missing_context": [
+    "Cook'un güncel unvanı"
+   ]
+  }
+ ]
+}

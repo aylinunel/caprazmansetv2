@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP trolleri hedef göstermişti: Gözaltına alınan Ahmet Şık'ın eşi Yonca Verdioğlu Şık serbest bırakıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Casusluk soruşturması: TİP milletvekili Ahmet Şık'ın eşi Yonca Şık serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı serbest bırakılma haberini bir başlık hedef gösterilme bağlamıyla, diğeri casusluk soruşturmasıyla çerçeveliyor.",
+   "alternative_explanation": "Her iki ifade de arka plan bilgisi olarak okunabilir; sol önceki haberlerinin devamı olarak hedef göstermeyi, hurriyet resmi soruşturma adını kullanmış olabilir.",
+   "missing_context": [
+    "Hedef gösterme iddiasının kaynağı",
+    "Soruşturmanın içeriği ve resmi açıklama"
+   ]
+  }
+ ]
+}

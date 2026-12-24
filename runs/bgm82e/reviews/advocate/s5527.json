@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yasa dışı bahis çetesini AVCI yakaladı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "39 ilde yasa dışı bahis operasyonu: 151 şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı operasyonda bir başlık yapay zeka destekli AVCI aracını cümlenin öznesi yaparken diğeri yakalanan sayısını veriyor; bu yöntem ayrıntısı da olabilir.",
+   "alternative_explanation": "AVCI bilgisi İçişleri Bakanlığı açıklamasında yer aldığı için başlıklara taşınmış olabilir.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının tam metni"
+   ]
+  }
+ ]
+}

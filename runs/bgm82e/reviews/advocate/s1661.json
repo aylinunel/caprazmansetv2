@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fransa’da hükümet gösterilere karşı sokağa çıkma yasaklarına başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Protestolar kontrolden çıktı! Fransa'da sokağa çıkma yasağı ilan edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fransa'dan sokağa çıkma yasağı hamlesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı sokağa çıkma yasağı kararında bir başlık hükümetin gösterilere karşı attığı adımı, diğeri protestoların kontrolden çıkmasını haberin konusu yapıyor.",
+   "alternative_explanation": "Fark, kurumların olayın farklı saatlerdeki gelişimini (önce talimat, sonra ilan) izlemesinden kaynaklanabilir.",
+   "missing_context": [
+    "Yasak kararının resmi metni",
+    "Başlıkların yazıldığı andaki saha bilgisi"
+   ]
+  }
+ ]
+}

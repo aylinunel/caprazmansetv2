@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan ABD Başkanı Trump ile görüştü: Barış için çabalarımız sürecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık Erdoğan'ın barış mesajını, diğeri gündem başlıklarını öne çıkarıyor; ilki konuşmacıya atfedilen söz olduğundan boyut farkı belirsiz.",
+   "alternative_explanation": "Başlıklar İletişim Başkanlığı açıklamasının farklı cümlelerini seçmiş olabilir.",
+   "missing_context": [
+    "İletişim Başkanlığı açıklamasının tam metni"
+   ]
+  }
+ ]
+}

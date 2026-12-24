@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık AK Parti üyelerini, diğeri üye vermeyen partileri öne çıkarıyor.",
+   "alternative_explanation": "Başlıklar komisyonun farklı parçalarını (bir partinin listesi ile genel tablo) aktarıyor olabilir; bu farklı olgu.",
+   "missing_context": [
+    "AK Parti listesi ile komisyonun genel durumunun aynı olgu sayılıp sayılmayacağı."
+   ]
+  }
+ ]
+}

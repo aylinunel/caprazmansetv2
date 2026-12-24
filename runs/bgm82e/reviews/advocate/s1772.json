@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağından acı haber! İsimleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağındaki grizu patlamasında 3 kişi öldü, 5 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Zonguldak'ta maden ocağında patlama! 3 madenci can verdi, isimleri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı patlamada bir başlık ölenlerin kimliğini, diğeri ölü ve yaralı sayısını öne çıkarıyor (kişi ve sayı).",
+   "alternative_explanation": "İsimler sonradan açıklandığı için başlığa eklenmiş bir ayrıntı olabilir.",
+   "missing_context": [
+    "İsimlerin açıklanma saati"
+   ]
+  }
+ ]
+}

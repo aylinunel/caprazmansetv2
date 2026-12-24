@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 14:31] Fatma Betül Sayan Kaya ve eşi ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 17:24] Fon soruşturmasında Fatma Betül Sayan Kaya, İlyas Kaya ve İbrahim Ömer Gönül şüpheli sıfatıyla ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar ifadeye çağrılma, adliyeye geliş, tutuklama talebi ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadaki başlıklar yalnızca ayrıntı ve etiket ekliyor.",
+   "alternative_explanation": "Farklılıklar haberin farklı saatlerdeki aşamalarından ve \"AKP'li\" gibi ek tanımlayıcılardan kaynaklanıyor; başlığın konusu aynı kalıyor.",
+   "missing_context": [
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

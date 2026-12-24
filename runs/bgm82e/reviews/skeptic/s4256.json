@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaboğlu dönemi resmen bitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Barosu seçimleri: Ümit Kocasakal yeni başkan seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kazanan Cumhuriyetçi Güç Birliği Grubu adayı Ümit Kocasakal oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sabah önceki yönetimin sona ermesini ekliyor, diğerleri kazananı veriyor; ancak başlığın ana noktası yine Kocasakal'ın seçilmesi.",
+   "alternative_explanation": "Ek bir arka plan cümlesi; farklı boyut değil, ek ayrıntı olabilir.",
+   "missing_context": [
+    "Kaboğlu'nun aday olup olmadığı",
+    "Haber gövdelerinin vurgusu"
+   ]
+  }
+ ]
+}

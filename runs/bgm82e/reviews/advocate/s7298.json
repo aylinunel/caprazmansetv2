@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bahçelievler'de inşaat göçüğünün altında kalan bir işçi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bahçelievler'deki inşaat göçüğünde acı haber: Toprak altında kalan işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ölüm haberi duyurulduktan sonra bir başlık kurtarılan işçiyi, diğerleri ölen işçiyi öne çıkarıyor.",
+   "alternative_explanation": "Kurtarma haberi önceki bir güncellemeye dayanıyor ve geç yayımlanmış olabilir.",
+   "missing_context": [
+    "Yeni Şafak haberinin gövdesinde ölümün yer alıp almadığı"
+   ]
+  }
+ ]
+}

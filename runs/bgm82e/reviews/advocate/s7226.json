@@ -1,0 +1,43 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Afyonkarahisar'da 8 kişiyi öldüren saldırgan yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "8 kişiyi öldüren Afyonkarahisar canisi Eskişehir'de kıskıvrak yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Yakalanma aşamasındaki başlıklar aynı noktayı veriyor; sözcük seçimi farkı ayrı bir boyut oluşturmuyor. Diğer başlıklar farklı aşamalara ait.",
+   "alternative_explanation": "Farklılıklar haberin gelişen aşamalarını (kaçış, yakalanma, ifade, tutuklama) yansıtıyor.",
+   "missing_context": [
+    "Olayın zaman çizelgesi"
+   ]
+  }
+ ]
+}

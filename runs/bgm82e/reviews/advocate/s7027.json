@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "KYK burs ve öğrenim kredisi başvuru sonuçları açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "KYK burs ve kredi sonuçları açıklandı: Öğrenciler sonuçlarını nasıl öğrenecek?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı duyuruyu veriyor; sorgulama bilgisi eklemek açıklayıcı ayrıntı.",
+   "alternative_explanation": "Hizmet haberi kalıbı okura yol göstermeyi amaçlıyor olabilir.",
+   "missing_context": []
+  }
+ ]
+}

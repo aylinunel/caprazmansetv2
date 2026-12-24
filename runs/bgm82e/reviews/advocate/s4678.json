@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de İsmail Kartal istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "teknik direktör İsmail Kartal gönderildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ayrılığı bir başlık Kartal'ın istifası, diğeri kulübün onu göndermesi olarak sunuyor; ancak bu fark boyuttan çok olgunun nitelenmesi olabilir.",
+   "alternative_explanation": "Başlıklar farklı bilgi kaynaklarına ya da ayrılığın nasıl gerçekleştiğine dair farklı aktarımlara dayanıyor olabilir.",
+   "missing_context": [
+    "Kulübün resmi açıklamasının tam metni",
+    "Haberlerin gövde metinleri"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:00] Nvidia CEO'su Jensen Huang istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 17:11] Nvidia CEO'su Jensen Huang istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 16:58] Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 17:03] Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 16:16] Nvidia CEO'su Jensen Huang 'casusuluk' soruşturmasının ardından istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada haber7 piyasa kaybını (hisseler), akit ahlaki skandalı, sol ise casusluk soruşturmasını başlığın noktası yapıyor.",
+   "alternative_explanation": "Hisse düşüşü ayrı bir gelişme olarak eklenmiş olabilir; skandal ve casusluk iddiaları istifanın gerekçesiyle ilgili arka plan.",
+   "missing_context": [
+    "Nvidia yönetim kurulu açıklamasının tam metni",
+    "Hisse hareketinin zamanlaması"
+   ]
+  }
+ ]
+}

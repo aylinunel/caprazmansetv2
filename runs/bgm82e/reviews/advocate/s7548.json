@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şişli Meslek Yüksek Okulu’na kayyım atandı! Sarıgüllere yönelik soruşturmada büyük gözaltı dalgası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıgül soruşturması: Şişli MYO'ya kayyum atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar kayyum atamasını ve gözaltıları farklı ağırlıkla veriyor; ancak bunlar aynı olgunun boyutları değil, iki ayrı olgu olabilir.",
+   "alternative_explanation": "Kurumlar aynı gelişmenin iki bileşeninden birini seçmiş olabilir.",
+   "missing_context": [
+    "Savcılık açıklaması"
+   ]
+  }
+ ]
+}

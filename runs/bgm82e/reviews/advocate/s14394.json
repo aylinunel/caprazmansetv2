@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "41 ilin valisi değişti: Fon vurgununda adı geçen Muğla Valisi merkeze çekildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "41 ilin valisi değişti, 14 vali merkeze çekildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararnamede sol başlığı fon vurgunuyla anılan tek bir valiyi, TRT Haber başlığı toplam sayıları öne çıkarıyor (kişi ve sayı).",
+   "alternative_explanation": "Muğla Valisi'nin durumu, kararnamenin kamuoyunca en çok merak edilen ayrıntısı olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Diğer valilerin değişiklik gerekçeleri",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

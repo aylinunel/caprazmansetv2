@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tüp yüklü kamyonla ticari araç çarpıştı: 2 ölü, 12 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Araca 12 kişi binmişler... 2 kardeş vefat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı Diyarbakır kazasında bir başlık ölü-yaralı sayısını, diğeri ölenlerin kardeş olmasını ve araca binen kişi sayısını (sayı ve kişi) öne çıkarıyor.",
+   "alternative_explanation": "Kardeşlik bilgisi sonradan öğrenilmiş ve insani ayrıntı olarak eklenmiş olabilir; metindeki öteki başlıklar farklı kazalara ait.",
+   "missing_context": [
+    "Kazanın resmi raporu",
+    "Bilginin hangi saatte öğrenildiği"
+   ]
+  }
+ ]
+}

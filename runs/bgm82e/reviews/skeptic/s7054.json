@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 15:39] Sadettin Saran ve Ela Rümeysa Cebeci beraat etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:04] Hapis cezası talep edilmişti! Sadettin Saran ve Ela Rümeysa Cebeci hakkında karar verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 16:05] Ela Rümeysa Cebeci'nin \"Cilveleşiyorduk\" savunması dikkat çekti!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar beraati, star savcının talebini, ahaber sanığın savunmasını öne alıyor.",
+   "alternative_explanation": "star'daki talep bir arka plan cümlesi; ahaber'deki ifade sanığa ait; karar haberi aynı.",
+   "missing_context": [
+    "Gerekçeli karar",
+    "Duruşmadaki ifadelerin sırası"
+   ]
+  }
+ ]
+}

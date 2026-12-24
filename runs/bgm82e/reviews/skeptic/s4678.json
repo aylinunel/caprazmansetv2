@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 19:58] Fenerbahçe'de İsmail Kartal dönemi sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 20:33] Fenerbahçe'de İsmail Kartal istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 22:09] Fenerbahçe'de derbi mağlubiyetinin ardından teknik direktör İsmail Kartal gönderildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kartalın görevden ayrılma isteğinin kabul edildiği bildirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların çoğu ayrılığı aynı noktadan veriyor; takvim 'gönderildi', tgrt 'istifa etti' diyor.",
+   "alternative_explanation": "Bu fark vurgu değil, ayrılığın kimin kararı olduğuna dair olgusal bir uyuşmazlık olabilir.",
+   "missing_context": [
+    "Ayrılığın istifa mı görevden alma mı olduğuna dair resmi metin",
+    "Takvim haberinin tam metni"
+   ]
+  }
+ ]
+}
