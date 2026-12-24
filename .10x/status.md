@@ -1,12 +1,23 @@
 # Status
 
+## emphasis-framing-v5 (2026-12-24)
+Phase: **Merged (PR 68, 2ed6071) and in CM_Final_v2; Final CM still shows the older 25 findings**
+- [x] Diagnosis: the first live card found emphasis in 177 of 250 events, mostly detail-only cases (PR 63, PR 65)
+- [x] Card v5: names the headlines' main verbs and excludes quoted speakers; lab run media-1224 found 16 of 16 positive cases and no finding on any of the 32 controls
+- [x] Re-review of the 250 events (`runs/bgm82v5`): 75 emphasis findings, 353 media findings in 187 events
+- [x] README table brought up to the 250-event runs (PR 70)
+- [ ] Owner: have a person check a sample; every label so far is AI-only, and s19259 is a likely false positive
+- [ ] Owner: decide where the cards' public "Kaynak" link should point (`source_url` still names `caprazmansetfinal`)
+- Branch `claude/fix-emphasis-card` is superseded by PR 65 and PR 68 and can be deleted
+
 ## home-kelimeden-oruntuye (2026-12-24)
-Phase: **Built on `claude/upbeat-fermat-nea4bw` and live in the new artifact CM_Final_v2; no pull request yet**
+Phase: **Merged (PR 69, 2026-12-24) and live in the new artifact CM_Final_v2**
 (`.10x/decisions/senior-engineer/home-kelimeden-oruntuye.md`; the four proposals are in `.10x/reviews/2026-12-24-home-proposals/`)
 - [x] Owner chose design D with C's opening headline, and a new artifact instead of a new Final CM version
 - [x] Home page built from the data (`homeStories()` in `logic.js`), old hero, feed and foil strip removed
 - [x] All checks and the full smoke test pass on the 24 Dec data with PR 67 and PR 68 merged
-- [ ] Pull request and merge; try on a real phone and with a screen reader
+- [x] Pull request and merge (PR 69)
+- [ ] Try on a real phone and with a screen reader
 
 ## anlati-duz-cizgi (2026-12-24)
 Phase: **Merged (PR 67); live in CM_Final_v2, not in Final CM**
@@ -37,13 +48,13 @@ Phase: **Done and published (PRs 36, 40 and 60); the remaining fixes are in `.10
   Published (PR 44).
 
 ## simbench (2026-12-19)
-Phase: **Built on `claude/simbench`; awaiting owner merge**
+Phase: **Merged into main**
 - [x] System design, QA, DevOps, guardrails review (`.10x/specs/2026-12-19-simbench-plan.md` §1–§4)
 - [x] `validation/simbench/`, tests in the `lab` job, `validation/reference/simbench.json` from the real data
 - Result: test F1 0.826 at the current 0.33; the train-tuned 0.37 gives 0.822, 95% CI of the gap [−0.023, +0.015]. Threshold unchanged.
 
 ## turkishlab (2026-12-20)
-Phase: **Lab v1 built on `claude/turkishlab`; four outside reviews in `.10x/reviews/2026-12-20-turkishlab/`**
+Phase: **Lab v1 merged into main; four outside reviews in `.10x/reviews/2026-12-20-turkishlab/`**
 - [x] Eight within-event measures, tests, `validation/reference/turkishlab.json` (plan `.10x/specs/2026-12-20-turkishlab-plan.md`)
 - [x] Fixed: pack `s` indexes `meta.packs.sources`, not `FD` (earlier per-outlet figures were misattributed)
 - [x] On the site (`claude/wording-site`): Kurum titles chart, Olay AA comparison, batch times out of "who was first"
@@ -62,8 +73,6 @@ Phase: **Phase 1 and 2 merged; review fixes merged in PRs #27–#29 (2026-12-18)
 - [ ] Owner: protect `main` (Settings → Branches)
 - [ ] Verify workflows with `workflow_dispatch` once billing is fixed
 
-# Status
-
 ## code-audit-v2 (2026-12-12)
 Phase: **Audit complete → modernize review → Karpathy final review → owner approval**
 - [x] 10x audit: `.10x/reviews/2026-12-12-code-audit.md` (F1–F9)
@@ -72,9 +81,8 @@ Phase: **Audit complete → modernize review → Karpathy final review → owner
 - [x] Ponytail ultra whole-codebase review (E7–E9)
 - [x] Owner approval, apply, test, push (E1–E9)
 
-# Status
-
-Phase: **Design complete — approved** (2026-11-06)
+## architecture-design (2026-11-06)
+Phase: **Design complete — approved**
 
 - [x] Architecture analysis and options (architect)
 - [x] Decision council: architect + 2 design critics, 10 points voted
