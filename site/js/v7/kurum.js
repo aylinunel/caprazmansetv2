@@ -64,7 +64,7 @@ function kurumFindings7(s) {
   if (og) {
     var gk = {}; CM3.ownerGroups(D).forEach(function (g) { g.members.forEach(function (m) { gk[m] = g.key; }); });
     var os = ownerSameText(evs, ART, s, function (o) { return gk[o] || ""; });
-    if (os.same.n >= 20 && os.diff.n) L.push("Sahip: " + esc(og.label) + " çatısındaki " + og.members.filter(function (m) { return m !== s; }).map(srcName).map(esc).join(", ") +
+    if (os.same.n >= 20 && os.diff.n) L.push("Sahip: " + esc(og.label) + " çatısındaki " + og.members.filter(function (m) { return m !== s; }).map(srcA).join(", ") +
       " ile ortak olaylarda aynı başlık metnini kullanma oranı %" + dec(100 * os.same.k / os.same.n, 1) + " (" + orN(os.same.n) + " kurum-olay çifti); başka sahipli kurumlarla " +
       "%" + dec(100 * os.diff.k / os.diff.n, 1) + ". Büyük/küçük harf ve noktalama farkı sayılmadı. Bu oran bir nedeni göstermez.");
   }

@@ -1,12 +1,12 @@
 /* 8.1 "Yeni": what the added data changed, from D.W81 (pipeline/capraz_pipeline/whatsnew.py compares the 8.0 and 8.1 builds). */
 var YN_TAG = { yeni: "Yeni", "değişti": "Değişti", "sürüyor": "Sürüyor", "uyarı": "Sınır" };
 function ynCard(f, i) {
-  var rows = f.rows || [], three = rows.length && rows[0].length === 3 && !f.events, ev = f.events;
+  var rows = f.rows || [], three = rows.length && rows[0].length === 3 && !f.events, ev = f.events, who = rows.every(function (r) { return srcOf(r[0]); });
   var cols = f.cols || ["8.0", "8.1"];
   var head = three ? "<tr><th></th><th class=\"r\">" + esc(cols[0]) + "</th><th class=\"r\">" + esc(cols[1]) + "</th></tr>" : ev ? "<tr><th>Olay</th><th class=\"r\">Kurum</th></tr>" : "";
   var body = rows.map(function (r) {
     if (ev) return '<tr><td><a href="#/olay?e=' + encodeURIComponent(r[2]) + '">' + esc(r[0]) + '</a></td><td class="r num">' + esc(r[1]) + "</td></tr>";
-    return "<tr><td>" + esc(r[0]) + '</td><td class="r num">' + esc(r[1]) + "</td>" + (r[2] !== "" ? '<td class="r num">' + esc(r[2]) + "</td>" : "") + "</tr>";
+    return "<tr><td>" + (who ? srcA(srcOf(r[0])) : esc(r[0])) + '</td><td class="r num">' + esc(r[1]) + "</td>" + (r[2] !== "" ? '<td class="r num">' + esc(r[2]) + "</td>" : "") + "</tr>";
   }).join("");
   return '<article class="yn-card yn-' + (f.tag === "uyarı" ? "warn" : f.tag === "yeni" ? "new" : f.tag === "değişti" ? "chg" : "same") + '" id="yn-' + esc(f.id) + '">' +
     '<p class="yn-tag"><span class="yn-chip">' + esc(YN_TAG[f.tag] || f.tag) + '</span><span class="yn-n">' + (i + 1) + "</span></p>" +

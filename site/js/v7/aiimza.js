@@ -51,7 +51,7 @@ function aiTopic(k) { var t = TPX[k]; return t && (t.n || t.l) || k; }
 function aiCard(it, media, withEvent) {
   var f = it.f, x = it.x, e = EV[x.event], t = yzText(f, rev7For(x, f)) || {};
   var qs = (f.evidence || []).slice(0, 3).map(function (q) {
-    var who = (q.o || []).map(function (o) { return esc(srcName(o)); }).join(", ");
+    var who = (q.o || []).map(srcA).join(", ");
     return "<li><q>" + esc(aiQuote(q.q)) + "</q>" + (who ? '<span class="ai-who">' + who + "</span>" : "") + "</li>";
   }).join("");
   return '<article class="ai-card">' +
@@ -187,7 +187,7 @@ var AI_DRAW = {
     if (PRO_SEL.s) ext = ext.concat(rows.filter(function (o) { return o.s === PRO_SEL.s; }));
     var lab = []; ext.forEach(function (o) { if (lab.indexOf(o) < 0) lab.push(o); });
     /* labels in the right third sit left of their dot, so they never run past the chart */
-    svg.append("g").selectAll("text").data(lab).join("text").attr("class", "ai-lab").attr("y", function (o) { return y(o.m[b]) - 7; })
+    svg.append("g").selectAll("text").data(lab).join("a").attr("class", "lnk").attr("href", function (o) { return srcHref(o.s); }).append("text").attr("class", "ai-lab").attr("y", function (o) { return y(o.m[b]) - 7; })
       .attr("x", function (o) { return x(o.m[a]) > W * .66 ? x(o.m[a]) - 9 : x(o.m[a]) + 9; }).attr("text-anchor", function (o) { return x(o.m[a]) > W * .66 ? "end" : "start"; })
       .text(function (o) { return srcName(o.s); });
     box.append(svg.node());
@@ -249,7 +249,7 @@ var AI_DRAW = {
     /* label only the extremes, never two labels on one spot */
     var lab = [], cand = rows.slice().sort(function (a, b) { return b.rate - a.rate; }).slice(0, 2).concat(rows.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 2));
     cand.forEach(function (r) { if (lab.every(function (l) { return Math.abs(x(l.v) - x(r.v)) > 90 || Math.abs(y(l.rate) - y(r.rate)) > 18; })) lab.push(r); });
-    svg.append("g").selectAll("text").data(lab).join("text").attr("class", "ai-lab").attr("y", function (r) { return y(r.rate) + 4; })
+    svg.append("g").selectAll("text").data(lab).join("a").attr("class", "lnk").attr("href", function (o) { return srcHref(o.s); }).append("text").attr("class", "ai-lab").attr("y", function (r) { return y(r.rate) + 4; })
       .attr("x", function (r) { return x(r.v) > W * .66 ? x(r.v) - 9 : x(r.v) + 9; }).attr("text-anchor", function (r) { return x(r.v) > W * .66 ? "end" : "start"; })
       .text(function (r) { return srcName(r.s); });
     box.append(svg.node());
@@ -356,7 +356,7 @@ function orFindGenelOutliers() {
   }), { min: 0, fmt: function (v) { return dec(v, 1); }, lw: 150, vw: 50, axis: "Ölçüler genelinde ortalamadan uzaklık (standart sapma cinsinden ortalama). 0 tam ortada demektir." });
   var a = show[0], b = show[1], c = show[2];
   return { id: "genel-uzak", nocount: true,
-    claim: "Bütün ölçülere birlikte bakınca kurumların ortasından en uzak duran <b>" + esc(srcName(a.o.s)) + "</b>; onu " + esc(srcName(b.o.s)) + " ve " + esc(srcName(c.o.s)) + " izliyor. " + yzBadge(),
+    claim: "Bütün ölçülere birlikte bakınca kurumların ortasından en uzak duran <b>" + srcA(a.o.s) + "</b>; onu " + srcA(b.o.s) + " ve " + srcA(c.o.s) + " izliyor. " + yzBadge(),
     viz: bars,
     read: "Her satır bir kurum; nokta sağa gittikçe kurum ölçülerin çoğunda ötekilerden daha farklı. Renk kayıttaki yerleşim. Bir noktaya " + orTap() + ": kurumu en çok hangi ölçünün ayırdığı görünür.",
     means: esc(srcName(a.o.s)) + " en çok " + esc(why(a)) + " olduğu için, " + esc(srcName(b.o.s)) + " " + esc(why(b)) + " olduğu için öne çıkıyor. " +

@@ -111,7 +111,7 @@ function v7Body(n) {
     if (vs.length < 2) return "";
     var li = vs.slice(0, 4).map(function (x) {
       return "<li><b>“" + esc(x.v) + "”</b> — " + x.n + " kurum <span class=\"v7-cnt\">(" + v7BlocTxt(x.b) + ")</span><br><span class=\"v7-note\">" +
-        x.s.map(srcName).map(esc).join(", ") + "</span></li>";
+        x.s.map(srcA).join(", ") + "</span></li>";
     }).join("");
     var gap = tot - filled;
     return "<div class=\"v7-dim\"><h3>" + esc(NDL[d] || d) + " <span class=\"v7-cnt\">" + vs.length + " farklı yanıt</span></h3><ul>" + li + "</ul>" +
@@ -155,7 +155,7 @@ function pgAnlatiOlay(q) {
   V7VIEW = tab ? "tablo" : net ? "ag" : "";
   var title = narrName(key, 140), ai = n.status === "agent_coded";
   var h = '<div class="wrap page v7-an">' + purpose +
-    '<section class="an-sec an-evs" id="an-event">' + pHead("Olay olay", "Bir olay seçin, kurumları yan yana okuyun") + '<h2 class="v7-evt">' + esc(title) + "</h2>";
+    '<section class="an-sec an-evs" id="an-event">' + pHead("Olay olay", "Bir olay seçin, kurumları yan yana okuyun") + '<h2 class="v7-evt">' + nameA(e && "#/olay?e=" + e.i, title) + "</h2>";
   h += v7WeekBar(weeks, wk.k);
   h += '<div class="v7-events" role="group" aria-label="Olay">' + wk.keys.map(function (k) {
     return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k, 44)) + "</button>";

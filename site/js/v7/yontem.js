@@ -110,7 +110,7 @@ function turkiyeBlocks() {
   out.push(trBlock("yerlesim", "Sağlanan yerleşim ve sahiplik",
     "Türkiye’de kurumların siyasi yerleşimini ve sahipliğini ölçen, tek bir bağımsız ve güncel kaynak yoktur. Bir yayının sahibinin başka alanlarda da faaliyeti olabilir; sahiplik notu bu yüzden bir yargı değil, bir bağlamdır.",
     "Yerleşim (0 sol – 100 sağ) ve sahiplik notları projeye sağlanmış veridir; bizim hesabımız değildir ve her yerde böyle anılır. " + P.bloc_left_below + " altı sol, " + P.bloc_right_above + " üstü sağ, arası merkez sayılır. Sahiplik notu kurum sayfasında olduğu gibi gösterilir." +
-    (g0 ? " Birden çok kurumu olan " + groups.length + " sahip grubu var (ör. " + esc(g0.label) + ": " + g0.members.map(function (s) { return esc(srcName(s)); }).join(", ") + ")." : ""),
+    (g0 ? " Birden çok kurumu olan " + groups.length + " sahip grubu var (ör. " + esc(g0.label) + ": " + g0.members.map(srcA).join(", ") + ")." : ""),
     "Doğrulanmadı. " + D.S.length + " kurumdan " + withLean + " tanesinin yerleşimi, " + withOwn + " tanesinin sahiplik notu var; yerleşime dayanan her bulgu bu varsayıma bağlıdır. Sahip gruplarının " + unsrc + " / " + groups.length + " tanesi için kaynak gösterilmemiştir."));
 
   /* 9 · 48-hour window */
