@@ -9,7 +9,7 @@ wording, prompts, retrieval settings or thresholds.
 | When | Command | Who acts |
 |---|---|---|
 | Every data pack | `python -m validation.learning snapshot` | automatic |
-| After reviewing on the site | download with "İncelemeleri indir", then `python -m validation.feedback import <file> --results runs/bg/biasguard.json` and `python -m validation.feedback status --pack <pack>` | owner |
+| After reviewing on the site | download with "İncelemeleri indir", then `python -m validation.feedback import <file> --results runs/bg/biasguard.json --results runs/bg/biasguard-media.json` (the second file carries the media cards' findings) and `python -m validation.feedback status --pack <pack>` | owner |
 | Weekly, or after 50 new reviews | `python -m validation.learning errors`, `replay-build`, `insights` | owner reads the two reports in `docs/validation/reports/` |
 | Before changing cards or prompts | write the Iteration Compact below | owner / builder |
 | After the change | `replay-inputs --out runs/replay/<name>`, reviewer run as in `biasguard/AGENT_REVIEW.md`, lab run (`validation/README.md`), then `promote-check` | owner starts the reviewer runs |

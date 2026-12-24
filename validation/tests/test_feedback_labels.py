@@ -117,6 +117,34 @@ class LabelsTest(unittest.TestCase):
     def test_read_missing_file_is_empty(self):
         self.assertEqual(read(self.path), [])
 
+    def test_import_media_and_behavioural_together(self):
+        media = {"pack": "p1", "events": [{"event": "ev1", "text": "t" * 64, "supported": [{"id": "emphasis-framing"}]}]}
+        ls = import_export(export(rev("ev1__framing-effect", "rejected"), rev("ev1__emphasis-framing")),
+                           [RESULTS, media], CARDS | {"emphasis-framing"})
+        self.assertEqual({(l.card_id, l.outcome) for l in ls}, {("framing-effect", "rejected"), ("emphasis-framing", "verified")})
+
+    def test_results_on_different_packs_rejected(self):
+        with self.assertRaisesRegex(ValueError, "pack"):
+            import_export(export(rev("ev1__framing-effect")), [RESULTS, {"pack": "p2", "events": []}], CARDS)
+
+    def test_media_review_on_wrong_pack_rejects_all(self):
+        media = {"pack": "p1", "events": [{"event": "ev1", "text": "t" * 64, "supported": [{"id": "emphasis-framing"}]}]}
+        with self.assertRaisesRegex(ValueError, "nothing was imported"):
+            import_export(export(rev("ev1__framing-effect"), rev("ev1__emphasis-framing", pack="p0")),
+                          [RESULTS, media], CARDS | {"emphasis-framing"})
+
+    def test_cli_imports_a_media_review_with_the_real_catalogues(self):
+        from validation.feedback.__main__ import main
+        d = Path(self.dir.name)
+        beh = {"pack": "p1", "events": [{"event": "ev1", "text": "t" * 64, "supported": [{"id": "framing-effect"}]}]}
+        med = {"pack": "p1", "events": [{"event": "ev1", "text": "t" * 64, "supported": [{"id": "emphasis-framing"}]}]}
+        for name, obj in (("b.json", beh), ("m.json", med),
+                          ("e.json", export(rev("ev1__framing-effect"), rev("ev1__emphasis-framing", "rejected")))):
+            (d / name).write_text(json.dumps(obj), encoding="utf-8")
+        self.assertEqual(main(["import", str(d / "e.json"), "--results", str(d / "b.json"),
+                               "--results", str(d / "m.json"), "--labels", str(self.path)]), 0)
+        self.assertEqual({l.card_id for l in read(self.path)}, {"framing-effect", "emphasis-framing"})
+
 
 if __name__ == "__main__":
     unittest.main()

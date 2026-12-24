@@ -36,11 +36,17 @@ class Label:
     seconds: float | None = None
 
 
-def import_export(export: dict, results: dict, known_cards: set[str]) -> list[Label]:
-    """Turn a site reviews export into labels. Any bad entry rejects the whole file."""
+def import_export(export: dict, results: dict | list[dict], known_cards: set[str]) -> list[Label]:
+    """Turn a site reviews export into labels. Any bad entry rejects the whole file.
+    results: one results file, or several on the same pack (behavioural and media cards)."""
+    runs = results if isinstance(results, list) else [results]
+    packs = {r.get("pack") for r in runs}
+    if len(packs) != 1:
+        raise ValueError(f"results files are on different packs: {sorted(map(str, packs))}")
+    results = {"pack": runs[0].get("pack")}
     if export.get("pack") != results.get("pack"):
         raise ValueError(f"export is for pack {export.get('pack')!r}, results are for {results.get('pack')!r}")
-    findings = {(e["event"], f["id"]): (e, f) for e in results["events"]
+    findings = {(e["event"], f["id"]): (e, f) for r in runs for e in r["events"]
                 for key in _FINDING_KEYS for f in e.get(key) or []}
     labels, seen = [], set()
     for number, r in enumerate(export["reviews"], 1):
