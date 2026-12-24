@@ -64,7 +64,10 @@ model in both roles). Each hypothesis carries three short texts composed from th
   speakers; it passed lab run media-1224 (16 of 16 positive cases, 0 of 32 controls) and was re-reviewed on the
   250 events (`runs/bgm82v5`): now 75 events. On a held-out sample of 40 events labelled by an AI judge it found
   9 of 12 real cases (the previous card: 4), with 9 of its 10 findings correct; no person has checked these labels,
-  so a missing emphasis finding still says little about an outlet. Five cards were retired on 2026-12-10 because no event had a finding both
+  so a missing emphasis finding still says little about an outlet. A second check on 24 Dec 2026, by two AI judges that
+  saw only the headlines: both judged 54 of the 75 findings real and 13 not real, and split on 8, so about 72–83% hold up
+  (`validation/reference/emphasis-second-check.json`). The 13 mostly lead with the same fact and add only a detail or a
+  loaded word. Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
   cards that were correctly not picked on a control case (it counted that as "did not complete"); this is
