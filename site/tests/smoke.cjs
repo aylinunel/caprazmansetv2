@@ -10,7 +10,7 @@ for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { 
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
 const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/yok", "#/git?a=yok"];
+  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -448,6 +448,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         return "";
       });
       if (bad) fails.push(`${tag}: anlati ${bad}`);
+      if (route === "#/anlati?t=sezon" && w === 1280 && theme === "light") { /* the editor's reviews arrive after the first draw: a rejected story leaves the season's numbers */
+        const p2 = await page.context().newPage();
+        await p2.addInitScript(() => {
+          window.claude = { use: async (k) => k === "user" ? { isOwner: async () => false } : { collection: () => ({ onSnapshot: (cb) => { window.__reviews = cb; } }) } };
+        });
+        await p2.goto(page.url()); await p2.waitForFunction(() => window.__reviews && document.querySelector("#an-season .an-sub"), null, { timeout: 60000 });
+        const events = () => p2.evaluate(() => parseInt(document.querySelector("#an-season .an-sub").textContent, 10)), n0 = await events();
+        await p2.evaluate(() => { const k = CM.data.NW.filter((x) => x.k !== "v1" && x.keys.length).pop().keys[0]; window.__reviews({ docs: [{ id: "narr__" + k, data: () => ({ status: "rejected" }) }] }); });
+        const n1 = await settle(events, (n) => n === n0 - 1);
+        if (n1 !== n0 - 1) fails.push(`${tag}: a rejected story still counts in the season (${n0} -> ${n1})`);
+        await p2.close();
+      }
       if (await page.$(".cz .nm")) { /* choose the last line, open every stage: the page keeps its height and width, the caption follows */
         const h = () => page.evaluate(() => document.querySelector(".cz").offsetHeight), h0 = await h(), said = await page.textContent(".cz-say");
         await page.locator(".cz .nm").last().click();

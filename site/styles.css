@@ -276,9 +276,6 @@ button{font:inherit;color:inherit}
 }
 
 /* ============================================================ masthead == */
-.masthead{position:relative;isolation:isolate;background:#000;overflow:hidden;
-  border-bottom:1px solid var(--line)}
-#acid{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 
 .mh-stats{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));
   gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16)}
@@ -396,8 +393,7 @@ body.admin{--adm:#6D5BD0;--adm-soft:#EFEBFC;--adm-ink:#4B3DA8}
 @media print{
   *,*::before,*::after{background:#fff!important;color:#000!important;
     box-shadow:none!important;text-shadow:none!important}
-  .navbar,.subnav,.mobmenu,.admtop,.admtabs,.icobtn,.ctl,.foot a,.skip,#acid{display:none!important}
-  .masthead{background:#fff!important;border-bottom:2px solid #000}
+  .navbar,.subnav,.mobmenu,.admtop,.admtabs,.icobtn,.ctl,.foot a,.skip{display:none!important}
 
   a,a:visited{text-decoration:underline}
   /* Only real destinations, not in-page routes — a printed "#/olaylar" is noise. */
@@ -581,8 +577,6 @@ mark.hl:hover,mark.hl:focus{background:var(--hot);color:var(--paper);outline:non
 .ncard h4{font-size:var(--fs-m);display:flex;
   align-items:baseline;gap:8px}
 .ncard h4 span{font-family:var(--ff-m);font-size:var(--fs-s);color:var(--muted);margin-left:auto}
-.ncard .story{margin-top:10px;font-size:var(--fs-m);line-height:1.65;color:var(--ink2)}
-.ncard .story b{color:var(--ink);font-weight:600}
 .ncard .quote{margin-top:11px;padding-left:10px;border-left:2px solid var(--line2);
   font-size:var(--fs-s);color:var(--muted);line-height:1.55}
 .nflow-path{fill:none;stroke-width:2;cursor:pointer;transition:opacity .16s,stroke-width .16s}
@@ -2112,7 +2106,7 @@ body:has(#app.intro){overflow-x:hidden}
    Contrast: text takes the brand inks (ink #1B1813, soft ink #5E5749 = 6.3:1+, mist #BDB4A0 on dark = 8.6:1).
    Nasıl çalışır accents: newsprint surfaces, highlight yellow only behind a word, evidence amber only on small numerals. */
 .xbs{color:var(--ink);border-color:var(--hot)}
-.p-head .p-kick,.eyebrow,.tix-l,.p-no{color:var(--ink2)}
+.p-head .p-kick,.eyebrow,.tix-l{color:var(--ink2)}
 
 /* home · Çapraz Manşet nasıl çalışır */
 section.v7-how{padding-bottom:28px}

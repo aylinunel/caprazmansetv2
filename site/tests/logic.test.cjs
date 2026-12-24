@@ -281,21 +281,21 @@ test("pSplitPoints: panel bloc is the majority, ties and empty are mid", () => {
   assert.equal(L.pSplitPoints("hiçbiri", O)[0].bloc, "mid");
 });
 
-test("axisDist and nearestParty", () => {
+test("axisDist and partyRank", () => {
   const ax = (eco, soc, sec, st, nat, cul) => ({ eco, soc, sec, st, nat, cul });
   const o = ax(50, 50, 50, 50, 50, 50);
   assert.equal(L.axisDist(o, ax(53, 54, 50, 50, 50, 50)), 5);
   assert.equal(L.axisDist(o, { eco: 1 }), null);
   const ps = [{ s: "far", ...ax(0, 0, 0, 0, 0, 0) }, { s: "near", ...ax(52, 50, 50, 50, 50, 50) }, { s: "gap", eco: 50 }];
-  const n = L.nearestParty(o, ps);
+  const n = L.partyRank(o, ps)[0];
   assert.equal(n.p.s, "near"); assert.equal(n.d, 2);
   assert.equal(L.partyRank(o, ps).length, 2);
-  assert.equal(L.nearestParty({ eco: 1 }, ps), null);
+  assert.deepEqual(L.partyRank({ eco: 1 }, ps), []);
 });
 test("a minor party never ranks ahead of a major one", () => {
   const o = { eco: 50, soc: 50, sec: 50, st: 50, nat: 50, cul: 50 };
   const mk = (s, v, minor) => ({ s, minor, eco: v, soc: v, sec: v, st: v, nat: v, cul: v });
-  assert.equal(L.nearestParty(o, [mk("small", 50, true), mk("big", 80)]).p.s, "big");
+  assert.equal(L.partyRank(o, [mk("small", 50, true), mk("big", 80)])[0].p.s, "big");
 });
 test("alias matching: hits, suffixes, false positives", () => {
   const P = ["akp", "chp", "dem", "tip", "deva", "zafer", "yep", "dp", "saadet"].map((s) => ({ s }));
@@ -360,6 +360,8 @@ test("narrFindings thresholds, kinds and order", () => {
     h("d", 5, { frame: { val: "X", k: 5, e: 0, v: 1, z: 9 } }, {})]; /* under minN */
   const F = L.narrFindings(H, 10);
   assert.deepEqual(F.map((f) => [f.s, f.kind, f.d]), [["a", "skip", "blame"], ["a", "rep", "frame"], ["b", "fill", "moral"]]);
+  /* a value used far less than expected must not hide a clear repeat in another dimension */
+  assert.deepEqual(L.narrFindings([h("e", 20, { frame: { val: "X", k: 3, e: 12, v: 4, z: -4.5 }, hero: { val: "Y", k: 12, e: 4, v: 4, z: 4 } }, {})], 10).map((f) => [f.kind, f.d]), [["rep", "hero"]]);
 });
 test("findingWeeks adds up to the finding, and keeps weeks without data", () => {
   const N = {}, keys = [];
@@ -461,11 +463,6 @@ test("reviewsExport carries pack and text for every review", () => {
 test("reviewOrder sorts human-checked first, waiting last", () => {
   const states = ["insan_bekliyor", "ai_onayli", "duzeltildi", "dogrulandi"];
   assert.deepEqual(states.slice().sort((a, b) => L.reviewOrder(a) - L.reviewOrder(b)), ["dogrulandi", "duzeltildi", "ai_onayli", "insan_bekliyor"]);
-});
-test("reviewCounts line lists only non-zero groups", () => {
-  assert.equal(L.reviewCountsLine({ ai_onayli: 2, insan_bekliyor: 1 }), "2 bulgu hipotez · 1 bulgu insan kontrolü bekliyor");
-  assert.equal(L.reviewCountsLine({ insan_bekliyor: 3 }), "3 bulgu insan kontrolü bekliyor");
-  assert.equal(L.reviewCountsLine({}), "");
 });
 test("reviewsExport carries the new-pattern flag only when set", () => {
   const out = L.reviewsExport({ "e1__a": rv("corrected", { note: "n", new_pattern: true }), "e1__b": rv("verified") }, "p1");

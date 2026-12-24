@@ -3,7 +3,6 @@
    The panel-widens-on-choice mechanic is adapted from:
    From Uiverse.io by kamehame-ha - https://uiverse.io/kamehame-ha/chilly-snake-91
    MIT License, Copyright (c) kamehame-ha (kameHame HA) */
-var CZ_SIDE = { left: "sol", right: "sağ", mid: "merkez", none: "yerleşimi yok" };
 var CZ_Q = { frame: "Bu ne tür bir hikâye?", hero: "Merkezde kim var?", blame: "Kim sorumlu?", cause: "Neden oldu?", cons: "Hangi sonuç önde?",
   aff: "Kim etkilendi?", sol: "Ne yapılmalı?", moral: "Hangi değer önde?", start: "Hikâye nerede başlıyor?" };
 var CZ_D = { frame: "Çerçeve", hero: "Aktör", blame: "Sorumlu", cause: "Neden", cons: "Sonuç", aff: "Etkilenen", sol: "Çözüm", moral: "Değer", start: "Başlangıç" };
@@ -16,8 +15,7 @@ var CZ_SKIP = { frame: "olayın ne tür bir hikâye olduğunu", hero: "başlığ
 var CZ_MAX = 14; /* findings shown: each needs a 44px row */
 var CZ_NONE = "başlıkta yok", CZ_HEAD = 60, CZ_H = 656, CZ_PH = 800; /* header and stage height; below CZ_PH px the phone layout */
 
-function czCol(b) { return "var(--" + (b === "none" ? "mist" : b) + ")"; }
-function czDot(b) { return '<i class="cz-dot ' + b + '" style="--c:' + czCol(b) + '"></i>'; }
+function czDot(b) { return '<i class="cz-dot ' + b + '" style="--c:' + AN_SC[b] + '"></i>'; }
 function czVal(v) { return v ? esc(v) : "<em>" + CZ_NONE + "</em>"; }
 function czP(cls, html) { return "<p" + (cls ? ' class="' + cls + '"' : "") + ">" + html + "</p>"; }
 function czBig(v) { return czP(v.length > 16 ? "bg h2" : "bg", czVal(v)); } /* a long answer in the smaller size stays on one line */
@@ -54,7 +52,7 @@ function czExample() {
   var none = all.filter(function (r) { return !r.sol; });
   /* outlets without a solution last, so their lines meet at the bottom */
   var rows = all.filter(function (r) { return r.sol; }).concat(none).map(function (r, i) {
-    r.i = i; r.sub = CZ_SIDE[r.side]; r.aria = r.name + ", " + CZ_SIDE[r.side] + ": çerçeve " + (r.frame || CZ_NONE) + ", çözüm " + (r.sol || CZ_NONE); return r;
+    r.i = i; r.sub = V7_BL[r.side]; r.aria = r.name + ", " + V7_BL[r.side] + ": çerçeve " + (r.frame || CZ_NONE) + ", çözüm " + (r.sol || CZ_NONE); return r;
   });
   var bead = function (xa, xb, i) { return xa + (xb - xa) * (i + .5) / NORD.length; };
   var differ = q.differ ? "<p><strong>Ayrışan ne?</strong><br>" + czText(q.differ) + "</p>" : "";
@@ -62,7 +60,7 @@ function czExample() {
   var fact = E.x.fact + (E.x.more ? ". " + E.x.more : "");
   return { rows: rows, first: Math.max(0, rows.map(function (r) { return r.s; }).indexOf(E.x.first)), open: 2, LY: 88, pick: "Bir kurum seçin",
     key: czLineKey([czDot("left") + "sol", czDot("right") + "sağ"].concat(
-      ["mid", "none"].filter(function (b) { return rows.some(function (r) { return r.side === b; }); }).map(function (b) { return czDot(b) + CZ_SIDE[b]; }),
+      ["mid", "none"].filter(function (b) { return rows.some(function (r) { return r.side === b; }); }).map(function (b) { return czDot(b) + V7_BL[b]; }),
       ['<i class="key-l"></i>her çizgi bir kurum', '<i class="key-b"><i></i></i>çizgi kopuyor: yanıt başlıkta yok'])),
     say: function (r) { return r.frame ? r.name + " olayı “" + r.frame + "” olarak çerçeveliyor" : r.name + " başlığında belli bir çerçeve yok"; },
     count: function (r) {
@@ -125,13 +123,15 @@ function czSay(f) {
   return srcName(f.s) + (f.d === "frame" ? " olayı daha sık “" + f.val + "” olarak çerçeveliyor" : f.d === "hero" ? " başlığın merkezine daha sık “" + f.val + "” yanıtını koyuyor" :
     " “" + CZ_Q[f.d] + "” sorusuna daha sık “" + f.val + "” yanıtını veriyor");
 }
+/* narrFindings counts empty answers for skip and fill; a fill finding is told by its answered ones */
+function czCounts(f) { return f.kind === "fill" ? { k: f.n - f.k, e: f.n - f.e } : { k: f.k, e: f.e }; }
 function anFindings() {
   var S = anSeasonData(), F = S.find.slice(0, CZ_MAX);
   if (!F.length) return '<h3 class="an-h3">Anahtar bulgular</h3><p class="v7-note">Bu ölçütle hiçbir kurumda öteki kurumlardan belirgin biçimde ayrılan bir alışkanlık bulunmadı.</p>';
   return '<p class="an-kick">Anahtar bulgular</p><h3 class="cz-h">Kim neyi daha sık söylüyor, neyi boş bırakıyor?</h3>' +
     czP("cz-lede", (S.find.length > F.length ? "En belirgin " + F.length + " bulgu. " : "") + "Her kurum, yalnız kendi verdiği olaylarda, aynı olayları veren öteki kurumlarla karşılaştırılır.") +
     czBox("bulgu", vzTable(["Kurum", "Yerleşim", "Bulgu", "Olay", "Kurum", "Öteki kurumlar"], F.map(function (f) {
-      var k = f.kind === "fill" ? f.n - f.k : f.k, e = f.kind === "fill" ? f.n - f.e : f.e;
+      var c = czCounts(f), k = c.k, e = c.e;
       return [srcName(f.s), SIDE[bloc(f.s)], czSay(f), f.n, k + "/" + f.n + " (" + anPct(k / f.n) + ")", anPct(e / f.n)];
     }))) + czP("cz-foot", "Oranlar neyin kaç kez kodlandığını gösterir; nedenini ya da niyeti göstermez. Suçlama, gözaltı ve sağlık haberleri örnek başlık olarak seçilmez.");
 }
@@ -148,7 +148,7 @@ function czFindings() {
   var F = S.find.slice(0, CZ_MAX); F.forEach(function (f) { top[gk(f)] = Math.max(top[gk(f)] || 0, Math.abs(f.z)); });
   /* the same answer side by side, so lines that meet do not cross the others */
   var rows = F.slice().sort(function (a, b) { return KO[a.kind] - KO[b.kind] || top[gk(b)] - top[gk(a)] || trCmp(gk(a), gk(b)) || Math.abs(b.z) - Math.abs(a.z); }).map(function (f, i) {
-    var k = f.kind === "fill" ? f.n - f.k : f.k, e = f.kind === "fill" ? f.n - f.e : f.e;
+    var c = czCounts(f), k = c.k, e = c.e;
     var r = { i: i, s: f.s, name: srcName(f.s), side: bloc(f.s), sub: anDim(f.d), kind: f.kind, d: f.d, g: gk(f), n: f.n, k: k, pct: Math.round(100 * k / f.n), oth: Math.round(100 * e / f.n), exp: e, z: Math.abs(f.z),
       say: czSay(f), weeks: findingWeeks(D.N, S.weeks, f), ev: findingEvidence(D.N, S.weeks, f, title, 3) };
     r.ans = f.kind === "rep" ? "“" + esc(f.val) + "”" : CZ_D[f.d] + ": " + (f.kind === "fill" ? "yanıtlı" : "boş");
@@ -162,7 +162,7 @@ function czFindings() {
   var who = function (s) { return "<strong>" + esc(srcName(s)) + "</strong>"; };
   var noEv = { up: "", m2: "", lo: "<p>Bu bulgu için yan yana gösterilebilecek uygun bir başlık çifti yok; sayılar yine de geçerli.</p>" };
   return { rows: rows, first: first, open: 0, LY: 78, Y2: 106, pick: "Bir bulgu seçin",
-    key: czLineKey([czDot("left") + "sol", czDot("right") + "sağ", czDot("mid") + "merkez", czDot("none") + "yerleşimi yok", '<i class="key-l"></i>her çizgi bir bulgu', '<i class="key-t"></i>aynı olaylarda öteki kurumlar',
+    key: czLineKey([czDot("left") + "sol", czDot("right") + "sağ", czDot("mid") + "merkez", czDot("none") + "yerleşimsiz", '<i class="key-l"></i>her çizgi bir bulgu', '<i class="key-t"></i>aynı olaylarda öteki kurumlar',
       '<i class="key-b"><i></i></i>soru boş', '<i class="key-l d"></i>veri olmayan hafta']),
     say: function (r) { return r.say; },
     count: function (r) {
@@ -172,8 +172,8 @@ function czFindings() {
       { n: "Başlık", s: "gerçek bir örnek", key: function (r) { return r.i; }, lb: function (r) { return esc(r.ev.length ? r.ev[0].hl : "örnek başlık yok"); }, no: function (r) { return !r.ev.length; },
         dt: function (r, op, ph, k) {
           var e = r.ev[k], m = r.ev.length; if (!e) return op ? noEv : { up: "", m2: "", lo: "Örnek başlık yok" };
-          return op ? { up: czP("se", esc(e.hl)), md: who(r.s) + " (" + CZ_SIDE[r.side] + ")", m2: czP("se", esc(e.vs.hl)),
-              lo: who(e.vs.s) + " (" + CZ_SIDE[bloc(e.vs.s)] + '), aynı olay<div class="pg"><span>' + esc(e.week) + ' <span class="cz-yz">' + (e.ai ? "YZ kodladı" : "elle kodlandı") + "</span></span>" +
+          return op ? { up: czP("se", esc(e.hl)), md: who(r.s) + " (" + V7_BL[r.side] + ")", m2: czP("se", esc(e.vs.hl)),
+              lo: who(e.vs.s) + " (" + V7_BL[bloc(e.vs.s)] + '), aynı olay<div class="pg"><span>' + esc(e.week) + ' <span class="cz-yz">' + (e.ai ? "YZ kodladı" : "elle kodlandı") + "</span></span>" +
                 (m > 1 ? '<button type="button" class="cz-go" data-k="-1" aria-label="Önceki örnek">←</button><span>' + (k + 1) + "/" + m + '</span><button type="button" class="cz-go" data-k="1" aria-label="Sonraki örnek">→</button>' : "") + "</div>" } :
             { up: '<span class="cl">' + esc(e.hl) + "</span>", m2: '<span class="cl">' + esc(e.vs.hl) + "</span>", lo: esc(srcName(e.vs.s)) + ", aynı olay" };
         } },
@@ -259,7 +259,7 @@ function czBuild(el, P) {
   var st = el.querySelector(".st"), all = function (q, p) { return [].slice.call((p || st).querySelectorAll(q)); };
   var cols = all(".col"), hds = all(".hd"), nms = all(".nm"), lbs = cols.map(function (c) { return all(".lb", c); }), dts = cols.map(function (c) { return c.querySelector(".dt"); });
   var cap = el.querySelector(".cz-cap"), say = el.querySelector(".cz-say"), cnt = el.querySelector(".cz-count"), svg = d3.select(st).select("svg");
-  var rows = svg.selectAll(".rw").data(P.rows).join("g").attr("class", "rw").style("--c", function (r) { return czCol(r.side); });
+  var rows = svg.selectAll(".rw").data(P.rows).join("g").attr("class", "rw").style("--c", function (r) { return AN_SC[r.side]; });
   rows.append("path").attr("class", "ln"); rows.append("path").attr("class", "dd");
   var gs = ST.map(function (s, i) { var g = rows.append("g").attr("class", "s" + i); if (s.make) s.make(g); return g; });
   var hub = ST[0].all ? svg.append("circle").attr("class", "hub").attr("r", 6) : null, th = P.Y2 ? svg.insert("path", ":first-child").attr("class", "th") : null;
@@ -293,12 +293,13 @@ function czBuild(el, P) {
     var d = dts[i], h = ST[i].dt(r, op, geo.ph, k), one = ST[i].all, wide = one && !geo.ph, x = runs(i, 0, w);
     d.innerHTML = ["up", "md", "m2", "lo"].filter(function (q) { return h[q] != null; }).map(function (q) { return '<div class="' + q + '">' + h[q] + "</div>"; }).join("");
     d.style.width = (wide ? (op ? w - 132 : w - 66) : one ? w - 80 : x[1] - x[0]) + "px"; d.style.left = (wide ? (op ? 46 : 18) : geo.ph ? 14 : x[0]) - 1 + "px";
-    var q = function (c) { return d.querySelector("." + c); }, ht = function (c) { return q(c) ? q(c).offsetHeight : 0; }, m2 = q("m2");
-    var LY = wide ? geo.H / 2 : P.LY, Y2 = P.Y2 ? LY + Math.max(P.Y2, op && m2 ? ht("md") + ht("m2") + 20 : 0, mn || 0) : 0;
-    if (geo.ph) { LY = 26 + ht("up") + 9; Y2 = LY + (m2 ? 6 + ht("md") + 12 + ht("m2") + 7 : 0); }
-    q("up").style.top = LY - 9 - ht("up") + "px"; if (q("md")) q("md").style.top = LY + 7 + "px"; if (m2) m2.style.top = Y2 - 8 - ht("m2") + "px";
-    var lt = (m2 ? Y2 : LY) + (wide ? 14 : 8); q("lo").style.top = lt + "px";
-    return { LY: LY, Y2: Y2, B: lt + ht("lo") + 6 };
+    /* read every height before writing any position: one layout per text, not four */
+    var q = {}, ht = { md: 0, m2: 0 }; [].forEach.call(d.children, function (c) { q[c.className] = c; ht[c.className] = c.offsetHeight; });
+    var LY = wide ? geo.H / 2 : P.LY, Y2 = P.Y2 ? LY + Math.max(P.Y2, op && q.m2 ? ht.md + ht.m2 + 20 : 0, mn || 0) : 0;
+    if (geo.ph) { LY = 26 + ht.up + 9; Y2 = LY + (q.m2 ? 6 + ht.md + 12 + ht.m2 + 7 : 0); }
+    var lt = (q.m2 ? Y2 : LY) + (wide ? 14 : 8);
+    q.up.style.top = LY - 9 - ht.up + "px"; q.lo.style.top = lt + "px"; if (q.md) q.md.style.top = LY + 7 + "px"; if (q.m2) q.m2.style.top = Y2 - 8 - ht.m2 + "px";
+    return { LY: LY, Y2: Y2, B: lt + ht.lo + 6 };
   }
   function target() {
     var ph = geo.ph, p = geo.p, c = s.r, sel = P.rows[c], x = nameW(), m = { cx: [], cw: [] };
@@ -363,7 +364,7 @@ function czBuild(el, P) {
     rows.classed("on", function (q) { return q === sel; }).filter(function (q) { return q === sel; }).raise();
     if (hub) hub.classed("op", s.o === 0).raise();
     nms.forEach(function (n, i) { n.setAttribute("aria-checked", i === s.r); n.tabIndex = i === s.r ? 0 : -1; n.style.width = (geo.ph ? openW() - 28 : 190) + "px"; });
-    if (th && sel.ev.length) th.style("--c", czCol(bloc(sel.ev[s.k].vs.s)));
+    if (th && sel.ev.length) th.style("--c", AN_SC[bloc(sel.ev[s.k].vs.s)]);
     if (say.textContent !== P.say(sel)) { say.textContent = P.say(sel); cnt.innerHTML = P.count(sel); }
   }
   /* keep: on a phone the chosen row moves as texts above it close; scroll along so it stays under the finger */
@@ -421,5 +422,5 @@ function czBuild(el, P) {
     cur = null; go(false);
   }
   new ResizeObserver(size).observe(st); size();
-  if (document.fonts) document.fonts.ready.then(function () { W = 0; size(); });
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(function () { W = 0; size(); });
 }

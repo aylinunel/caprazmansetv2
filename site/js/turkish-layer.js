@@ -280,10 +280,6 @@ function trUpper(s) { return String(s).toLocaleUpperCase("tr"); }
 function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? m : String(o[k]); }); }
 function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
 function pct1(x) { return (Math.round(x * 1000) / 10).toLocaleString("tr"); }
-function scanForbidden(text) {
-  var low = trLower(text);
-  return FORBIDDEN.filter(function (w) { return low.indexOf(w) >= 0; });
-}
 
 /* ---------------------------------------------------------------- index */
 var CACHE = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -517,41 +513,6 @@ function voices(outlets, groups, citedOnly) {
   outlets.forEach(function (s) { seen[groupKeyOf(groups, s, citedOnly)] = 1; });
   return Object.keys(seen).length;
 }
-function ownerShadow(D, scope) {
-  var n = notices(D), groups = ownerGroups(D);
-  var adm = scope === "all" ? null : admittedSet(D, "old");
-  var clean = D.E.filter(function (e) { return n.events[e.i].clean; });
-  var sumO = 0, sumV = 0, under = 0, sets = [];
-  clean.forEach(function (e) {
-    var os = n.events[e.i].newsOutlets.filter(function (s) { return !adm || adm.indexOf(s) >= 0; });
-    var v = voices(os, groups, false);
-    sumO += os.length; sumV += v; if (v < PARAMS.minVoices) under++;
-    sets.push(os);
-  });
-  // Pairwise co-coverage lift = P(both) / (P(a) × P(b)), over clean events and the old-rule panel.
-  var outs = admittedSet(D, "old"), N = sets.length, P = {};
-  outs.forEach(function (s) { P[s] = sets.filter(function (x) { return x.indexOf(s) >= 0; }).length / N; });
-  var acc = { same: { l: [], num: 0, den: 0 }, bloc: { l: [], num: 0, den: 0 }, cross: { l: [], num: 0, den: 0 } };
-  for (var i = 0; i < outs.length; i++) for (var j = i + 1; j < outs.length; j++) {
-    var a = outs[i], b = outs[j];
-    var pb = sets.filter(function (x) { return x.indexOf(a) >= 0 && x.indexOf(b) >= 0; }).length / N;
-    var t = groupKeyOf(groups, a, false) === groupKeyOf(groups, b, false) ? "same" : blocOf(D, a) === blocOf(D, b) ? "bloc" : "cross";
-    acc[t].l.push(pb / (P[a] * P[b])); acc[t].num += pb; acc[t].den += P[a] * P[b];
-  }
-  var lift = {};
-  Object.keys(acc).forEach(function (k) {
-    var l = acc[k].l;
-    lift[k] = { pairs: l.length, mean: l.reduce(function (x, y) { return x + y; }, 0) / (l.length || 1), pooled: acc[k].den ? acc[k].num / acc[k].den : null };
-  });
-  // Blind-spot flags whose event keeps five or more voices (the site's event floor) after grouping.
-  var bs = D.E.filter(function (e) { return e.bs; });
-  var bsKept = bs.filter(function (e) { return voices(n.events[e.i].newsOutlets, groups, false) >= PARAMS.cleanMinOutlets; });
-  var right = D.S.filter(function (s) { return blocOfLean(s.lean) === "right" && outs.indexOf(s.s) >= 0; }).map(function (s) { return s.s; });
-  return { scope: scope || "admitted", groups: groups, cleanEvents: clean.length,
-    meanOutlets: sumO / (clean.length || 1), meanVoices: sumV / (clean.length || 1), underVoices: under,
-    lift: lift, rightOutlets: right.length, rightVoices: voices(right, groups, false),
-    blindSpots: bs.length, blindSpotsKept: bsKept.length };
-}
 
 /* ======================================================== T5 time quality */
 function timeQuality(stamp) {
@@ -600,27 +561,6 @@ function clusters(D) {
       perOutletAll: perOutletAll, flowsAll: flowsAll, flowsKnown: flowsKnown, blocAll: blocAll, blocKnown: blocKnown };
   });
 }
-function rankFlows(f) {
-  return Object.keys(f).map(function (k) { var p = k.split(">"); return { from: p[0], to: p[1], n: f[k] }; })
-    .sort(function (a, b) { return b.n - a.n || (a.from + a.to < b.from + b.to ? -1 : 1); });
-}
-// Paired right-minus-left loading: per event, first headline per admitted outlet; optional dedupe of near-copies.
-function pairedLoading(D, dedupe) {
-  var ix = index(D), adm = admittedSet(D, "old"), cop = dedupe ? clusters(D).copyOf : {}, d = [];
-  D.E.forEach(function (e) {
-    var first = {};
-    e.a.map(function (i) { return ix.ART[i]; }).filter(function (a) { return adm.indexOf(a.s) >= 0 && !cop[a.i]; })
-      .sort(function (x, y) { return cmp(x.d, y.d); })
-      .forEach(function (a) { if (!first[a.s]) first[a.s] = a; });
-    var L = [], R = [];
-    Object.keys(first).forEach(function (s) { var b = blocOf(D, s); if (b === "left") L.push(first[s].v); else if (b === "right") R.push(first[s].v); });
-    if (L.length && R.length) d.push(mean(R) - mean(L));
-  });
-  var m = mean(d), sd = Math.sqrt(d.reduce(function (t, x) { return t + (x - m) * (x - m); }, 0) / (d.length - 1));
-  var se = sd / Math.sqrt(d.length);
-  return { n: d.length, diff: m, lo: m - 1.96 * se, hi: m + 1.96 * se };
-}
-function mean(x) { return x.reduce(function (a, b) { return a + b; }, 0) / (x.length || 1); }
 
 /* ====================================================== T7 stem matching */
 // Inflectional surface forms only, longest first. Chains are listed as single forms.
@@ -644,10 +584,6 @@ function stemTR(word, P) {
     w = cut;
   }
   return w;
-}
-function suffixOnly(a, b) {
-  var na = trLower(String(a).split(APOS)[0]), nb = trLower(String(b).split(APOS)[0]);
-  return na === nb || stemTR(a) === stemTR(b);
 }
 
 /* ===================================================== appeal adapter (F12) */
@@ -860,11 +796,11 @@ function applyOwnerSources(D, stored) {
 }
 
 var API = { PARAMS: PARAMS, FLAGS: FLAGS, CONFIG: CONFIG, TR: TR, LBL: LBL, FORBIDDEN: FORBIDDEN, OWNER_SOURCES: OWNER_SOURCES,
-  storedView: storedView, trSuffix: trSuffix, trLower: trLower, trUpper: trUpper, cmp: cmp, fill: fill, pct1: pct1, scanForbidden: scanForbidden, blocOfLean: blocOfLean,
+  storedView: storedView, trSuffix: trSuffix, trLower: trLower, trUpper: trUpper, cmp: cmp, fill: fill, pct1: pct1, blocOfLean: blocOfLean,
   registryAudit: registryAudit, panel: panel, admittedSet: admittedSet, participation: participation, topicGaps: topicGaps,
   sensitivity: sensitivity, classify: classify, ruleHits: ruleHits, noticeKind: noticeKind, noticePlace: noticePlace, isAllCaps: isAllCaps, notices: notices, ownerGroups: ownerGroups,
-  voices: voices, ownerShadow: ownerShadow, timeQuality: timeQuality, firstSeen: firstSeen, clusters: clusters,
-  rankFlows: rankFlows, pairedLoading: pairedLoading, stemTR: stemTR, suffixOnly: suffixOnly,
+  voices: voices, timeQuality: timeQuality, firstSeen: firstSeen, clusters: clusters,
+  stemTR: stemTR,
   rng: rng, shuffle: shuffle, defaultPairOf: defaultPairOf, reviewSets: reviewSets, scoreIlan: scoreIlan,
   scoreYanki: scoreYanki, scoreIsaret: scoreIsaret, safeId: safeId, applyOwnerSources: applyOwnerSources,
   setRegister: setRegister, registerExtras: registerExtras, coverage: coverage,

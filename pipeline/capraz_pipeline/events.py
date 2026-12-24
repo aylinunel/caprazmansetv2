@@ -111,6 +111,8 @@ def build_events(arts: dict[str, dict], groups: list[list[str]], hand: list[dict
         out.append(event_record(gid, g, arts, lean, active, active_set, df, n_docs, auto=True))
     for h in hand:
         members = [m for m in h["members"] if m in arts]
+        if not members:  # a shorter window (--since) can leave out a whole hand-checked event
+            continue
         e = event_record(h["refId"], sorted(members, key=lambda m: arts[m]["d"]), arts, lean, active,
                          active_set, df, n_docs, auto=False)
         # Supplied fields stay as supplied; only membership-derived counts are recomputed.

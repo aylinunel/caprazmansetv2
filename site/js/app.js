@@ -5673,7 +5673,7 @@ async function rev7Init() {
     var db = await window.claude.use("db"); if (!db) { if (REV7OWNER) route(); return; }
     REV7DB = db;
     db.collection("reviews").onSnapshot(function (snap) {
-      REV7 = {}; snap.docs.forEach(function (d) { REV7[d.id] = d.data(); }); BG7S = null; route();
+      REV7 = {}; snap.docs.forEach(function (d) { REV7[d.id] = d.data(); }); BG7S = null; AN_CACHE = null; route();
     }, function () { REV7MSG = "İnceleme kayıtları okunamadı; YZ sonuçları düzeltmesiz gösteriliyor."; });
   } catch (e) {}
 }
