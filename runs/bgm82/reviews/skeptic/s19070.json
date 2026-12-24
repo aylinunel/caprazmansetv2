@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,7 +12,17 @@
     },
     {
      "source": "text",
-     "quote": "Fed yılın son faiz kararını açıkladı — Fed beklentilere paralel bir şekilde 25 baz puanlık faiz artırımına gitti.",
+     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası faiz kararını açıkladı: “İhtiyaç halinde para politikası daha da sıkılaştırılabilir” vurgusu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +37,21 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı Fed kararını Akşam Trump'ın kaybı üzerinden, Habertürk beklentiyle uyum ve artış miktarı üzerinden başlığa taşıyor; başlık kaybedeni öne çıkarıyor.",
-   "alternative_explanation": "Trump'ın açık indirim çağrısı kararın haber değerli bir boyutu; vurgu farkı olgusal bağlamı yansıtıyor olabilir.",
+   "mechanism": "Fed kararında bir başlık kararı Trump açısından bir kayıp olarak sunuyor, diğerleri yalnızca kararın açıklandığını bildiriyor; TCMB kararında bir başlık bankanın kendi cümlesini öne çıkarıyor.",
+   "alternative_explanation": "\"Trump'ın istediği olmadı\" kararın yönünü anlatan bir bağlam eki olabilir; TCMB vurgusu bankanın kendi ifadesi. Metin Fed, TCMB ve Kanada kararlarını bir arada içeriyor.",
    "missing_context": [
-    "Akşam'ın haber gövdesinde artış miktarına yer verip vermediği"
+    "Fed kararının yönü ve büyüklüğü",
+    "Trump'ın talebinin ne olduğu",
+    "TCMB kararının içeriği"
    ]
   },
   {

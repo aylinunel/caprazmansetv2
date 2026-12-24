@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'de fon vurgunu krizi: Hayati Yazıcı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hayati Yazıcı AK Parti'deki tüm görevlerinden istifa etti: \"Alnım ak başım dik\"",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifada BirGün başlığı partideki fon krizini, Takvim başlığı istifacının kendi aklanma sözünü öne çıkarıyor.",
+   "alternative_explanation": "Takvim'deki ifade Yazıcı'ya ait bir alıntı; BirGün ise olayın bağlamını veriyor olabilir.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rize'de kamyonet dereye yuvarlandı; 3 ölü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rize'de feci kaza! Dereye uçan kamyonette 3 can kaybı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı kazayı aynı boyutla veriyor; farklar üslupta.",
+   "alternative_explanation": "Ajans metninin farklı üslupla aktarılması.",
+   "missing_context": []
+  }
+ ]
+}

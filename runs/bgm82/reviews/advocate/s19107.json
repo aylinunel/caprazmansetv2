@@ -75,21 +75,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[milliyet · 09:50] İhanet itirafının simgesiydi!",
+     "quote": "Prenses Diana'nın ünlü \"intikam elbisesi\" 5,8 milyon dolara satıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[onedio · 20:12] Prenses Diana'nın \"İntikam Elbisesi\" New York'ta 5,8 Milyon Dolara Satıldı: Tahmin 300 Bin Dolardı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 20:34] Prenses Diana'nın 'intikam elbisesi' 7,19 milyon dolara satıldı",
+     "quote": "Diana'nın 'intikam elbisesi' 5,8 milyon dolara satıldı",
      "kind": "behavioral"
     }
    ],
@@ -99,22 +94,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı satışı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: elbisenin arkasındaki ihanet hikâyesi, tahminle fark, ya da komisyon dahil toplam tutar.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgilere erişmiş olabilir; satış öncesi ve sonrası haberler doğal olarak farklıdır.",
+   "mechanism": "Satış başlıkları aynı fiyatı ve satışı veriyor.",
+   "alternative_explanation": "Fiyat farkı komisyonlu ve komisyonsuz rakamlardan kaynaklanıyor olabilir.",
    "missing_context": []
   },
   {

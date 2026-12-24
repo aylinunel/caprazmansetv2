@@ -1,0 +1,48 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:13] Arda Güler gündem oldu: Beşiktaş-Hapoel Beer-Sheva maçı sonrası olay hareket!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maç sonrası bir başlık skoru, bir diğeri Filistin desteğini, bir diğeri Arda Güler'in hareketini öne çıkarıyor.",
+   "alternative_explanation": "Bunlar maç sonrası ayrı gelişmeler veya ek ayrıntılar olabilir.",
+   "missing_context": [
+    "Maç sonrası olayların sırası",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

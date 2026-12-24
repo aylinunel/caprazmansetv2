@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti!",
+     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti! İşte güncel fiyatı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon tasfiyesinden 1 gün önce dikkat çeken satış",
+     "quote": "Fatma Betül Sayan Kaya tutuklandı! Sevk yazısı ortaya çıktı",
      "kind": "behavioral"
     },
     {
@@ -24,27 +24,25 @@
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama sürecini kurumlar gözlük, hisse satışının zamanlaması ve Adalet Bakanının paylaşımı gibi çok farklı boyutlarla öne çıkarıyor.",
-   "alternative_explanation": "Süreç birkaç gün sürdüğünden kurumlar farklı gelişmeleri ayrı haberler olarak vermiş olabilir.",
+   "mechanism": "Aynı adliye sürecinde bazı başlıklar gözlüğün fiyatını, bazıları sevk yazısını, bazıları bakanın paylaşımını konu ediyor.",
+   "alternative_explanation": "Bu başlıklar aynı olgunun farklı boyutları değil, birbirinden ayrı olgular (gözlük, sevk yazısı, paylaşım) olabilir.",
    "missing_context": [
-    "Her başlığın yayımlandığı andaki mevcut bilgi"
+    "Başlıkların aynı gelişmeye mi ayrı olgulara mı dayandığı"
    ]
   },
   {

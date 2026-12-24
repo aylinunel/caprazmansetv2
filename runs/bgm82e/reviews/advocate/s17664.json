@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı soruyu ve valinin açıklamasını veriyor; farklı bir boyut öne çıkmıyor.",
+   "alternative_explanation": "Farklılıklar saat ve aşama farkından kaynaklanıyor.",
+   "missing_context": [
+    "Valiliğin kararının kesin zamanı"
+   ]
+  }
+ ]
+}

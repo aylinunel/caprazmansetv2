@@ -50,21 +50,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beykoz açıklarında kurtarma operasyonu: Gemi karaya oturdu!",
+     "quote": "Beykoz açıklarında gemi karaya oturdu: 13 personel tahliye edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakan Uraloğlu açıkladı: 13 personel tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Beykoz'da çelik yüklü gemi karaya oturdu! 13 personel varagele sistemiyle tahliye edildi",
+     "quote": "Beykoz açıklarında gemi karaya oturdu: 13 personel kurtarıldı",
      "kind": "behavioral"
     }
    ],
@@ -74,25 +69,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı Sabah kurtarma operasyonu, Vatan bakanın açıklaması, Haberler ise yük ve tahliye yöntemi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklar kurumların erişebildiği kaynak ve görüntülerden kaynaklanabilir.",
-   "missing_context": [
-    "Kurumların kullandığı birincil kaynak"
-   ]
+   "mechanism": "Başlıklar aynı olayı aynı boyutla (karaya oturma ve tahliye) veriyor.",
+   "alternative_explanation": "Bakan açıklaması ya da tahliye yöntemi gibi farklar ek ayrıntı.",
+   "missing_context": []
   },
   {
    "card_id": "false-dilemma",

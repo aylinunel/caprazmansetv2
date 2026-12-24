@@ -1,0 +1,54 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 00:12] 11 üniversiteye rektör atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 00:18] 11 üniversiteye rektör atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 00:36] Resmi Gazete'de yayımlandı: Erdoğan 11 üniversiteye yeni rektör atadı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 01:10] 11 üniversiteye rektör atandı: 7'sinde isim değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Bazı başlıklar atamayı yapan aktörü (Erdoğan) cümlenin öznesi yapıyor, bazıları edilgen yapı ve Resmi Gazete usulünü kullanıyor; memurlar değişen isim sayısını öne alıyor.",
+   "alternative_explanation": "Özne ve ek sayı farkları ayrı bir boyut olmayabilir; atamayı Cumhurbaşkanı'nın yapması kararın kendisinde yazılı.",
+   "missing_context": [
+    "Atamaların tartışmalı olup olmadığına dair bağlam"
+   ]
+  }
+ ]
+}

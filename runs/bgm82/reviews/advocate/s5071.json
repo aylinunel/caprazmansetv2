@@ -84,7 +84,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -93,7 +93,7 @@
     },
     {
      "source": "text",
-     "quote": "Erdoğan 8 yıl sonra Güney Kore'ye gidiyor",
+     "quote": "Cumhurbaşkanı Erdoğan, Güney Kore'ye gidiyor",
      "kind": "behavioral"
     }
    ],
@@ -108,18 +108,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı ziyarette bir başlık gündem konularını, diğeri aradan geçen süreyi öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Başlıklar aynı ziyaret duyurusunu veriyor; gündem maddeleri veya '8 yıl sonra' gibi eklemeler ek ayrıntı niteliğinde.",
+   "alternative_explanation": "Ek bilgiler duyuru metninden alınmış ayrıntılar.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Resmi ziyaret programı"
    ]
   },
   {

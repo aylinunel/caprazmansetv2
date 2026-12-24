@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[posta · 15:22] İzmir'deki faciada can kaybı 18'e yükseldi! İşçilerin hikayeleri yürek burktu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 11:14] İzmir'deki fabrika patlamasında can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 16:59] İzmir'deki fabrika patlamasında ölen işçilerin sayısı 18'e yükseldi; HABAŞ Yönetim Kurulu Başkanı dahil 11 kişiye gözaltı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı bilançoyu bazı başlıklar sayı, bazıları işçilerin hikâyeleri ya da gözaltılarla birlikte veriyor; ancak küme farklı bilanço aşamalarını karıştırıyor ve eklemeler ayrıntı da sayılabilir.",
+   "alternative_explanation": "Gözaltı kararı ayrı bir gelişme; hikâyeler sonraki günün insani haberi olabilir.",
+   "missing_context": [
+    "Olay başlığındaki 10 rakamına ait aşamanın başlıkları",
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

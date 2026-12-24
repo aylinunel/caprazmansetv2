@@ -53,34 +53,47 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "AK Parti Sözcüsü Çelik Karabağ Zaferi'nin 6. yılını kutladı",
+     "quote": "Erzurum'da Karabağ Zaferi'nin 6. yılı kutlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Karabağ Zaferi'nin 6. yılını kutladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Emine Erdoğan, Karabağ Zaferi'nin 6'ncı yılını kutladı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti Sözcüsü Çelik Karabağ Zaferi'nin 6. yılını kutladı",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      0
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
     }
    ],
-   "mechanism": "Kurumlar farklı kişilerin ayrı kutlama mesajlarını veriyor; bunlar aynı olgunun farklı boyutları değil, ayrı olgular.",
-   "alternative_explanation": "Her haber farklı bir açıklamayı aktarıyor.",
+   "mechanism": "Başlıklar farklı kişilerin ayrı kutlamalarını veriyor; aynı olgunun farklı boyutu değil.",
+   "alternative_explanation": "Farklılık ayrı olayların tek kümede toplanmasından kaynaklanıyor.",
    "missing_context": [
-    "Aynı olguyu farklı boyutlarla veren başlıklar"
+    "Kümedeki haberlerin ayrı olaylara bölünmesi"
    ]
   },
   {

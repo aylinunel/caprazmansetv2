@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel’den Devlet Bahçeli’ye taziye ziyareti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "AK Parti, Yeni Parti ve CHP'den Bahçeli'ye taziye ziyareti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar farklı liderlerin ayrı ziyaretlerini veriyor; aynı ziyaretin farklı boyutu değil.",
+   "alternative_explanation": "Farklılık ayrı ziyaretlerin ayrı haberlerle verilmesinden kaynaklanıyor.",
+   "missing_context": [
+    "Ziyaretlerin saatleri"
+   ]
+  }
+ ]
+}

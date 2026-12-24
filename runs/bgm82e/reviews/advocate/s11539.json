@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karaahmetoğlu CHP'den ayrıldı: Beyoğlu'nda gerekçe iç kavgalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Üç gündür ulaşılamıyordu! Beyoğlu Belediye Başkanvekili CHP'den istifa etti, AKP'ye geçebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Beyoğlu Belediye Başkan Vekili Karaahmetoğlu CHP'den istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika istifanın gerekçesini (CHP içi kavga), sözcü ise AKP'ye geçme olasılığını başlığın konusu yapıyor.",
+   "alternative_explanation": "İki bilgi de aynı haberin farklı ayrıntıları olabilir.",
+   "missing_context": [
+    "Karaahmetoğlu'nun açıklamasının tam metni"
+   ]
+  }
+ ]
+}

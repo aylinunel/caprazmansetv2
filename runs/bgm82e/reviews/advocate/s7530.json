@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Meteoroloji'den birçok bölge için zirai don uyarısı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çiftçiler dikkat: Meteoroloji'den zirai don uyarısı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aydın’a zirai don uyarısı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı MGM uyarısını veren başlıklardan biri çiftçilere seslenirken diğerleri uyarının kendisini öne çıkarıyor; il odaklı başlıklar ise farklı uyarılara dayanıyor.",
+   "alternative_explanation": "Hitap farkı uyarının etkilediği kesimi belirten bir ayrıntı olabilir; il başlıkları farklı kurumların ayrı uyarılarını aktarıyor.",
+   "missing_context": [
+    "Başlıkların hangi uyarı metnine dayandığı",
+    "Bölgesel uyarıların aynı duyuru olup olmadığı"
+   ]
+  }
+ ]
+}

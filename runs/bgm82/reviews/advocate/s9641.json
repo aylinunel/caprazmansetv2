@@ -99,21 +99,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 12:39] 90 kurşunlama, 164 tehdit, 1 cinayet...",
+     "quote": "[ensonhaber · 12:38] 116 suçtan aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 20:11] Gürlek: Kırmızı bültenle aranan Sercan Sayal'ın Yunanistan'dan Türkiye'ye teslimi sağlandı",
+     "quote": "[memurlar · 16:22] 116 suçtan aranan örgüt elebaşı Sercan Sayal Türkiye'ye getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[t24 · 15:24] Kırmızı bültenle aranan ve 116 suçtan aranma kaydı olan olan Sercan Sayal Türkiye'de; adliyeye sevk edildi",
+     "quote": "[tgrt · 12:39] 90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[mynet · 12:41] Son dakika | İzmir'de terör estiriyordu! Kırmızı bültenle aranan Sercan Sayal Türkiye’ye getirildi",
      "kind": "behavioral"
     }
    ],
@@ -123,24 +128,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı iade için TGRT suç dökümünü, BirGün bakanın açıklamasını, T24 adli süreci öne çıkarıyor.",
-   "alternative_explanation": "T24'ün başlığı sonraki bir aşamaya (adliyeye sevk) ait; vurgu farkının bir kısmı gelişen olaydan kaynaklanıyor olabilir.",
+   "mechanism": "tgrt ve mynet başlıkları şüphelinin suç kaydını ve verdiği zararı öne alıyor; diğerleri iade işlemini veriyor.",
+   "alternative_explanation": "Suç kaydı rakamları ana noktası iade olan başlığa eklenmiş ayrıntı olabilir; başlıklar yakalama, iade ve tutuklama gibi farklı aşamalara ait.",
    "missing_context": [
-    "Başlıkların hangi aşamada yazıldığı."
+    "Aynı aşamadaki başlıkların ayrıştırılması"
    ]
   },
   {

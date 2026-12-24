@@ -1,0 +1,55 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKINCI ve Bayraktar TB2 kara yoluna iniş-kalkış yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milli SİHA'lardan kritik başarı! AKINCI ve Bayraktar TB2 kara yoluna iniş ve kalkış yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Her koşulda göreve hazır! AKINCI ve TB2 kara yoluna indi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Akıncı ve Bayraktar TB2 kara yoluna inip kalktı: Sıra Kızılelma’da!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıklar aynı test başarısını öne çıkarıyor; övücü ekler ton farkı, farklı bir boyut değil.",
+   "alternative_explanation": "Farklılık üslup ve ek ayrıntıdan ibaret; karşı bir boyut (maliyet, eleştiri) başlığa taşınmamış.",
+   "missing_context": [
+    "Testin teknik ayrıntıları ve resmi açıklama metni"
+   ]
+  }
+ ]
+}

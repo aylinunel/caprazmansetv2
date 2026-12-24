@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 17:44] Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 18:23] Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar iki ayrı kazayı (Mecidiyeköy ve Gaziosmanpaşa) veriyor; aynı kazanın başlıkları aynı noktayı taşıyor.",
+   "alternative_explanation": "Farklı olgular farklı başlıklar doğurur.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

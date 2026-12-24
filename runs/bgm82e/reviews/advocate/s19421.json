@@ -1,0 +1,47 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 16:50] Mardin ve Siirt'te kayyum dönemi sona eriyor: Ahmet Türk ve Sofya Alağaş görevlerine iade edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 16:45] DEM'li iki başkan göreve iade: Mardin'de Ahmet Türk, Siirt'te Sofya Alağaş belediyeye döndü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 16:43] Ahmet Türk ve Sofya Alağaş görevlerine iade edildi! İçişleri Bakanlığı duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar kayyum döneminin bitişini, bazıları 'DEM'li' başkanların dönüşünü, bazıları bakanlık duyurusunu öne çıkarıyor.",
+   "alternative_explanation": "Kayyumun bitişi ile göreve iade aynı olgunun iki yüzü; ek bağlam cümlesi olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

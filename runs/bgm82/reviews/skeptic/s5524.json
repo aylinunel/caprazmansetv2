@@ -88,12 +88,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Konya'da yolcu otobüsü devrildi: Çok sayıda yaralı var!",
+     "quote": "Konya’da yolcu otobüsü devrildi: 45 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Konya'da yolcu otobüsü devrildi: 3'ü ağır 45 kişi yaralandı",
+     "quote": "Konya'da yolcu otobüsü devrildi: Çok sayıda yaralı var!",
      "kind": "behavioral"
     }
    ],
@@ -115,11 +115,9 @@
      ]
     }
    ],
-   "mechanism": "Başlıkların tümü yaralı sayısını öne çıkarıyor; farklı bir boyut öne çıkarılmıyor.",
-   "alternative_explanation": "Kurumlar aynı ajans bilgisini benzer biçimde kullanmış.",
-   "missing_context": [
-    "Kazanın nedenine ilişkin haberler"
-   ]
+   "mechanism": "Başlıklar aynı kazayı aynı boyutla veriyor; farklar yalnızca ayrıntı düzeyinde.",
+   "alternative_explanation": "Ajans metninin benzer biçimde kullanılması.",
+   "missing_context": []
   },
   {
    "card_id": "false-dilemma",

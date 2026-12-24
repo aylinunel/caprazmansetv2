@@ -133,16 +133,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Van'da TIR minibüsle çarpıştı: 9 ölü! Cenazeler İran'a gönderildi",
+     "quote": "Van'da tır minibüsle çarpıştı: 9 ölü, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Van-Özalp karayolunda tır ile minibüs çarpıştı, 9 kişi öldü, 5 kişi yaralandı",
+     "quote": "Van'da katliam gibi kaza! Tır ile minibüs çarpıştı: 9 ölü, 5 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'da TIR minibüsle çarpıştı: 9 ölü! Cenazeler İran'a gönderildi",
      "kind": "behavioral"
     }
    ],
@@ -157,18 +162,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı kazayı bir kurum ölenlerin uyruğu ve cenazelerin gönderilmesi üzerinden, diğerleri sayı üzerinden veriyor.",
-   "alternative_explanation": "Uyruk bilgisi sonraki gün ortaya çıkan bir gelişmedir; vurgu farkı yayın zamanından kaynaklanıyor olabilir.",
+   "mechanism": "Başlıklar aynı kazayı aynı bilançoyla veriyor; fark sıfat yoğunluğunda ve sonraki gelişmede.",
+   "alternative_explanation": "'Katliam gibi' gibi nitelemeler ton farkıdır, ayrı bir boyut değildir; cenaze haberi sonraki bir aşamadır.",
    "missing_context": [
-    "Kümedeki Kütahya ve Balıkesir kazalarının ayrı olaylar olduğunun ayıklanması",
-    "7 ölü ve 9 ölü sayıları arasındaki farkın kaynağı"
+    "Kazanın nedeni",
+    "Yolcuların kimliğine dair ilk bilgiler"
    ]
   },
   {

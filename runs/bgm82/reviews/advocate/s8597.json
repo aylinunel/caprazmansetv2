@@ -157,17 +157,32 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "[cumhuriyet · 16:42] Son dakika... İzmir'de HABAŞ Demir Çelik Fabrikası'nda patlama: Can kaybı 18'e yükseldi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 16:44] İzmir'de demir-çelik fabrikasında patlama: Can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 17:30] Aliağa'da fabrikadaki patlama! Can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[t24 · 16:59] İzmir'deki fabrika patlamasında ölen işçilerin sayısı 18'e yükseldi; HABAŞ Yönetim Kurulu Başkanı dahil 11 kişiye gözaltı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[posta · 15:22] İzmir'deki faciada can kaybı 18'e yükseldi! İşçilerin hikayeleri yürek burktu",
+     "quote": "[sol · 14:13] HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 12:09] İzmir'deki fabrika patlamasında can kaybı 18'e yükseldi: Vefat eden işçilerin kimliği belli oldu",
+     "quote": "[posta · 15:22] İzmir'deki faciada can kaybı 18'e yükseldi! İşçilerin hikayeleri yürek burktu",
      "kind": "behavioral"
     }
    ],
@@ -177,24 +192,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3,
+      4,
+      5
      ]
     }
    ],
-   "mechanism": "Aynı bilançoyu veren başlıklardan biri yönetim kurulu başkanı dahil gözaltıları, biri işçilerin hikayelerini, biri kimlik tespitini öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde ortaya çıkan gelişmeleri yansıtıyor olabilir.",
+   "mechanism": "Aynı can kaybı aşamasında star yalnızca sayıyı, t24 şirket yöneticilerinin gözaltısını, sol olayı 'işçi katliamı' olarak, posta işçilerin hikayelerini öne alıyor: sayı, sorumluluk ve kişi boyutları.",
+   "alternative_explanation": "Gözaltılar ayrı bir gelişme olarak eklenmiş olabilir; 'katliam' sözcük seçimi; bağlamdaki olay başlığı daha erken bir can kaybı aşamasına ait.",
    "missing_context": [
-    "Gözaltı ve kimlik bilgilerinin açıklanma saatleri"
+    "Gözaltıların gerekçesi",
+    "Olayın resmi soruşturma bulguları"
    ]
   },
   {

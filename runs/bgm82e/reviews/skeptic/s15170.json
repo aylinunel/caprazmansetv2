@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sondakika · 17:32] Gürcistan’ın Ankara Büyükelçisi, Dışişleri Bakanlığı’na çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 17:31] Gürcistan'ın Ankara Büyükelçisi, Beşiktaş olayları nedeniyle Dışişleri'ne çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların noktası büyükelçinin çağrılması; Batum olayları neden olarak arka plan cümlesinde.",
+   "alternative_explanation": "Arka plan cümlesi çağrının nedenini açıklıyor; aynı nokta.",
+   "missing_context": [
+    "Batum olaylarının ayrıntıları."
+   ]
+  }
+ ]
+}

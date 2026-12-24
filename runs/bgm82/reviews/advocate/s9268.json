@@ -96,21 +96,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 23:12] Merkez Bankası ihtiyaç ve taşıt kredilerinde büyüme sınırını yükseltti",
+     "quote": "[ntv · 22:34] Merkez Bankası kredi büyüme sınırlarını yükseltti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "zorunlu karşılıklara Türk lirası cinsinden faiz-telafi ödemesi yapılmasına karar verildiğini",
+     "quote": "[trthaber · 23:06] Merkez Bankası kredi büyüme sınırlarını yükseltti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti",
+     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 22:34] Son dakika...Merkez Bankası'ndan kredi hamlesi: İhtiyaç, taşıt ve ticari kredilerde yeni dönem",
      "kind": "behavioral"
     }
    ],
@@ -120,24 +125,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı karar için Haber7 bireysel krediler boyutunu, Mynet ve Star zorunlu karşılık telafi ödemesini, Onedio para politikasının yönünü öne çıkarıyor.",
-   "alternative_explanation": "Kararın birden çok bileşeni var; kurumlar okurlarının ilgisine göre farklı bileşeni seçmiş olabilir.",
+   "mechanism": "Bazı başlıklar kararı Merkez Bankası'nın teknik önlemi olarak, bazıları kredi kullanıcıları için 'yeni dönem' ya da 'kredi freninde gevşeme' olarak sunuyor.",
+   "alternative_explanation": "Bu farklar aynı noktanın farklı sözcüklerle anlatımı olabilir; onedio oran ayrıntısı ekliyor.",
    "missing_context": [
-    "TCMB açıklamasının tam metni."
+    "Kararın etkilerine ilişkin eleştiri ya da destek içeren başlık olup olmadığı"
    ]
   },
   {

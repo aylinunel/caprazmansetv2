@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 08:22] AK Parti Şanlıurfa Milletvekili Bekir Bozdağ hayatını kaybetti! 15 Temmuz direnişiyle hafızalara kazındı",
+     "quote": "15 Temmuz direnişiyle hafızalara kazındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 08:18] Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
+     "quote": "Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 08:18] SON DAKİKA | Sağlık sorunları nedeniyle tedavi görüyordu!",
+     "quote": "Sağlık sorunları nedeniyle tedavi görüyordu! Bekir Bozdağ hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm haberini bir başlık kişinin 15 Temmuz'daki rolü, biri son sosyal medya paylaşımı, biri sağlık sorunları üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar kişinin hayatının farklı gerçek yönlerini seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Ölüm haberinde Takvim siyasi mirası, Mynet son paylaşımı, Sabah sağlık durumunu öne alıyor.",
+   "alternative_explanation": "Bunlar ölüm haberine eklenen biyografik ayrıntılar olabilir; haberin asıl noktası aynı.",
+   "missing_context": [
+    "Ölüm haberlerinde olağan ayrıntı seçimi"
+   ]
   },
   {
    "card_id": "word-choice",

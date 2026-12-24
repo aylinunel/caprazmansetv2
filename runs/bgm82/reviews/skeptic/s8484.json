@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "HABAŞ demir-çelik fabrikasında patlama: 17 işçi hayatını kaybetti",
+     "quote": "İzmir Aliağa’daki HABAŞ fabrikasında patlama: 17 ölü, 12 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İzmir'de demir çelik fabrikasında patlama! 4 Cumhuriyet savcısı görevlendirildi",
+     "quote": "İzmir'de demir çelik fabrikasında patlama: 17 ölü, 12 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İzmir'de demir çelik fabrikasında yangın",
+     "quote": "HABAŞ demir çelik fabrikasında patlama: 6 kişi gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,13 +27,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +40,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı patlamayı bir kurum ölen işçi sayısı ve şirket adıyla, bir başkası görevlendirilen savcılarla, bir diğeri yangınla başlığa taşıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde yayımlanmış; erken haberler can kaybı bilgisi kesinleşmeden yazılmış olabilir.",
+   "mechanism": "Aynı bilançoyu veren başlıklar aynı noktayı (can kaybı) öne çıkarıyor; gözaltı başlıkları sonraki bir gelişmeyi aktarıyor.",
+   "alternative_explanation": "Farklı vurgu, haberin farklı anlarından (ilk bilanço, sonra gözaltılar) ve eklenen ayrıntılardan kaynaklanıyor.",
    "missing_context": [
-    "Başlıkların yayın saatindeki resmi can kaybı bilgisi"
+    "Gözaltıların açıklandığı saat",
+    "Kurumların aynı saatteki tam başlık setleri"
    ]
   },
   {

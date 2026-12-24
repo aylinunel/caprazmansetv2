@@ -57,21 +57,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "BUDO'nun 8 seferi olumsuz hava koşulları nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Marmara'da fırtına alarmı: BUDO 8 seferini iptal etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "BUDO'da 8 sefer iptali: İşte iptal edilen seferler",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bursa, İstanbul ve Armutlu arasında deniz yoluyla seyahat edecek yolcuları ilgilendiren karara göre",
      "kind": "behavioral"
     }
    ],
@@ -81,25 +76,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı iptali bir kurum bölgesel fırtına, biri sefer listesi, biri ise yolculara etkisi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı iptali aynı biçimde veriyor; 8 ve 10 sefer farkı farklı günlere ait.",
+   "alternative_explanation": "Fırtına sözcüğü hava koşulunun adlandırılması, ayrı bir boyut değil.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "BUDO duyurularının tarihleri"
    ]
   },
   {

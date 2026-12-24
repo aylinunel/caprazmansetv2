@@ -100,13 +100,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Brezilya'da Lula da Silva dördüncü kez Devlet Başkanı seçildi, Bolsonaro yenilgiyi kabul etmedi",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Brezilya’da seçimin galibi sol: Lula yeniden başkan!",
@@ -114,7 +109,12 @@
     },
     {
      "source": "text",
-     "quote": "Brezilya'da Lula 4'üncü kez başkan",
+     "quote": "Bolsonaro yenilgiyi kabul etmedi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Brezilya'da Lula yeniden devlet başkanı seçildi",
      "kind": "behavioral"
     }
    ],
@@ -130,17 +130,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "ANKA kaybedenin itirazını, BirGün kazananın ideolojik kimliğini, NTV dönem rekorunu öne çıkarıyor.",
-   "alternative_explanation": "Bolsonaro'nun itirazı ayrı bir gelişme olarak haber değeri taşıyor olabilir.",
+   "mechanism": "Bazı başlıklar kazanan siyasi kampı ya da kaybedenin itirazını, çoğu kazanan kişiyi öne çıkarıyor; itiraz ayrı bir gelişme veya ek ayrıntı olabilir.",
+   "alternative_explanation": "Bolsonaro'nun tepkisi ayrı bir olgu; sol vurgusu ek nitelendirme olabilir.",
    "missing_context": [
-    "İtirazın resmi niteliği"
+    "Bolsonaro itirazının zamanı",
+    "Resmi sonuçların ilanı"
    ]
   },
   {

@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "quote": "[t24 · 18:19] James Bond rolünün yeni sahibi Robert Pattinson oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Denis Villeneuve imzalı \"Bond 26\"nın başrolü Robert Pattinson'un oldu",
+     "quote": "[sabah · 18:49] Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Robert Pattinson kararı sinemaseverleri ikiye böldü",
+     "quote": "[posta · 07:00] ​Hem Batman hem James Bond olacak! Robert Pattinson kararı sinemaseverleri ikiye böldü",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +27,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı oyuncu seçimi bir başlıkta rakip adayın ünlü eşi, bir başkasında yönetmen, bir diğerinde izleyici tepkisi üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların okur kitlesine ve haberin yazıldığı zamandaki bilgi düzeyine göre değişebilir.",
+   "mechanism": "Başlıkların noktası Pattinson'ın yeni Bond olması; tepki ve yarış bilgisi sonraki gelişme ya da ayrıntı.",
+   "alternative_explanation": "Farklar ayrıntı ve aşama farkı.",
    "missing_context": []
   },
   {

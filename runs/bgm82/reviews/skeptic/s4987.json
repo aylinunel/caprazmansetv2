@@ -43,16 +43,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturması Borsa İstanbul'a uzandı: Genel Müdür Korkmaz Enes Ergun gözaltında",
+     "quote": "[sol · 17:28] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun gözaltına alındı",
+     "quote": "[haberler · 20:14] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun, fon soruşturması kapsamında \"rüşvet almak\" ile \"örgüt üyeliği\" iddiasıyla gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -67,15 +67,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Karar soruşturmanın kapsamının genişlemesini, diğerleri yalın gözaltıyı veriyor; başlıkların büyük çoğunluğu neredeyse aynı ve farklı boyut öne çıkarma sınırlı. Kart, aynı olguyu aktaran kurumların başlıklarda o olgunun farklı boyutlarını öne çıkarmasını arıyor; karşılaştırma başlıklar arasında yapılıyor.",
-   "alternative_explanation": "Başlık farkları farklı yayın saatlerinde elde bulunan bilgiden, ajans metninin farklı paragraflarının seçilmesinden ya da olayın farklı aşamalarının haberleştirilmesinden kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı gözaltıyı veriyor; suçlama adları ek ayrıntı.",
+   "alternative_explanation": "Ayrıntı farkı; başlığın konusu aynı.",
    "missing_context": [
-    "Her kurumun haberinin tam metni",
-    "Başlıkların yayımlandığı andaki mevcut bilgi"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

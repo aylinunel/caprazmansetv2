@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "30’u çocuk yaşta 85 şüpheli gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sosyal medyadan tetikçi ağı kuran suç örgütüne operasyon: 85 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar gözaltındaki çocuk sayısını, TRT Haber örgütün sosyal medya üzerinden tetikçi bulma yöntemini öne çıkarıyor.",
+   "alternative_explanation": "İki başlık da aynı operasyona ek ayrıntı ekliyor olabilir.",
+   "missing_context": [
+    "Emniyet açıklamasının tam metni"
+   ]
+  }
+ ]
+}

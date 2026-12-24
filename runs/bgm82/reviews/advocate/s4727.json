@@ -51,12 +51,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Merkezefendi Belediye Başkanı Doğan tutuklandı, oğlu Reşat Çınar'ı emanet etti",
+     "quote": "Merkezefendi soruşturması. 5 şüpheli tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ntv · 04:51] Merkezefendi soruşturması. 5 şüpheli tutuklandı",
+     "quote": "YENİ Partili Merkezefendi Belediye Başkanı Şeniz Doğan tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediye Başkanı Doğan tutuklandı, oğlu Reşat Çınar'ı emanet etti",
      "kind": "behavioral"
     }
    ],
@@ -66,7 +71,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -74,14 +80,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamayı Sondakika başkanın oğlunu emanet etmesi (kişi ve duygu), NTV ise şüpheli sayısı üzerinden öne çıkarıyor (kişi ve sayı).",
-   "alternative_explanation": "Başkanın mesajı ayrı bir gelişme olarak habere eklenmiş olabilir.",
+   "mechanism": "Aynı tutuklama kararında bir başlık şüpheli sayısını, biri başkanın partisini ve kişiliğini, bir diğeri başkanın ailesine dair kişisel mesajını haberin konusu yapıyor.",
+   "alternative_explanation": "Kısa başlık biçimi ya da sonradan gelen mesaj bilgisi farkı açıklayabilir.",
    "missing_context": [
-    "Mesajın yayımlanma zamanı"
+    "Başkanın mesajının yayımlanma zamanı"
    ]
   },
   {

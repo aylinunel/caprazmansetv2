@@ -87,17 +87,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 02:52] KPSS ortaöğretim sonuçları erişime açıldı: Sorgulama kimlik numarası ve şifreyle yapılıyor",
+     "quote": "KPSS ortaöğretim sonuçları açıklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aa · 06:13] KPSS ortaöğretim sonuçları açıklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 09:27] Saatler kaldı! KPSS 2026 ortaöğretim sonuçları ne zaman açıklanacak?",
+     "quote": "2026-KPSS Ortaöğretim sonuçları açıklandı",
      "kind": "behavioral"
     }
    ],
@@ -112,14 +107,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Kurumlar aynı sonuç duyurusunu veriyor; başlık farkları açıklanma zamanı, sorgulama yöntemi ve 'ne zaman' sorusu arasında. Bunlar maliyet-fayda ya da kazanan-kaybeden gibi farklı boyutlar değil, aynı hizmet bilgisinin farklı anları.",
-   "alternative_explanation": "Başlıklar haberin yayımlandığı saatte bilinene göre değişiyor; sonuç açıklanmadan önceki başlıklar 'ne zaman' sorusunu soruyor.",
+   "mechanism": "Sonuç sonrası başlıklar aynı noktayı veriyor; diğer başlıklar açıklama öncesine ait.",
+   "alternative_explanation": "Farklar haberin farklı aşamalarından kaynaklanıyor.",
    "missing_context": [
-    "Başlıkların yayım saatleri farklı günlere yayılmış; aynı anda karşılaştırma yapılamıyor."
+    "Sonuç istatistikleri"
    ]
   },
   {

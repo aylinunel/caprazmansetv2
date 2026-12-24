@@ -135,21 +135,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
+     "quote": "[sondakika · 14:31] Fatma Betül Sayan Kaya ve eşi ifadeye çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fatma Betül Sayan Kaya tutuklandı! 2 isim şartlı serbest bırakıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
+     "quote": "[mynet · 17:24] Fon soruşturmasında Fatma Betül Sayan Kaya, İlyas Kaya ve İbrahim Ömer Gönül şüpheli sıfatıyla ifadeye çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -159,24 +154,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama haberinde bir kurum parti bağını, diğeri öbür iki şüphelinin serbest bırakılmasını, bir başkası \"fon krizi\" bağlamını başlığa taşıyor.",
-   "alternative_explanation": "Farklılıklar başlık uzunluğu ve haberin güncellenme anından kaynaklanabilir.",
+   "mechanism": "Başlıklar ifadeye çağrılma, adliyeye geliş, tutuklama talebi ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadaki başlıklar yalnızca ayrıntı ve etiket ekliyor.",
+   "alternative_explanation": "Farklılıklar haberin farklı saatlerdeki aşamalarından ve \"AKP'li\" gibi ek tanımlayıcılardan kaynaklanıyor; başlığın konusu aynı kalıyor.",
    "missing_context": [
-    "Kurumların aynı anda erişebildiği bilgi"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

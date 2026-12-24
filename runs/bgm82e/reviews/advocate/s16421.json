@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel başlığı F-35 kazanımının yanına S-400 tavizini ekliyor; diğerleri yalnızca F-35'i veriyor.",
+   "alternative_explanation": "Her iki ifade de Trump'a ait; S-400 kısmı aynı açıklamanın ek ayrıntısı olabilir.",
+   "missing_context": [
+    "Trump açıklamasının tam metni"
+   ]
+  }
+ ]
+}

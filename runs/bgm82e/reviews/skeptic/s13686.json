@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Muğla'da 4,6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Muğla-Milas'ta 4,6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Muğla depremi başlıkları büyüklük ve konumu aynı şekilde veriyor; kümedeki diğer başlıklar başka depremler.",
+   "alternative_explanation": "Teknik afet bildirimi; farklı olaylar aynı kümeye düşmüş.",
+   "missing_context": [
+    "Hasar bilgisi"
+   ]
+  }
+ ]
+}

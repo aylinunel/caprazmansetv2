@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 19:50] Bartın'da maden ocağında patlama! Göçükte mahsur kalan işçilerin tamamı kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 19:53] Bartın'da maden ocağında patlama: 14 işçi yaralandı, bazılarının durumu ağır",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 19:59] Bartın’da HEMA maden ocağında patlama: 1 işçi hayatını kaybetti, 15 işçi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı patlamayı aynı dakikalarda veren başlıklardan biri kurtarmayı, diğerleri yaralı ve ölü işçileri haberin noktası yapıyor.",
+   "alternative_explanation": "Hızla gelişen olayda bilgi dakikalar içinde değişmiş olabilir; kurtarma ve yaralı sayıları aynı açıklamanın farklı parçaları.",
+   "missing_context": [
+    "Başlık saatlerinde hangi resmî bilginin elde olduğu.",
+    "Ölüm bilgisinin o saatte doğrulanıp doğrulanmadığı."
+   ]
+  }
+ ]
+}

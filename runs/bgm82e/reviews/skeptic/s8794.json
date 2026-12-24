@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[hurriyet · 09:04] Cafer Mahiroğlu soruşturmasında 2. dalga operasyon: 7 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 09:04] Cafer Mahiroğlu soruşturmasında yeni operasyon: 8 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı operasyonu gözaltı sayısıyla veriyor; 7/8 farkı karar ile yakalanan sayısının farkı, rüşvet iddiası ise ek ayrıntı.",
+   "alternative_explanation": "Rakam farkı gözaltı kararı ile fiilen gözaltına alınanların ayrımından doğuyor.",
+   "missing_context": [
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+   ]
+  }
+ ]
+}

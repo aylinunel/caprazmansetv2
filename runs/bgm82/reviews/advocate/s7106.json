@@ -153,8 +153,18 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[aa · 10:48] Eski bakan Fatma Betül Sayan Kaya fon soruşturması kapsamında tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 02:31] Eski Bakan Fatma Betül Sayan Kaya tutuklandı",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[agos · 09:50] AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
@@ -162,17 +172,7 @@
     },
     {
      "source": "text",
-     "quote": "[haber7 · 02:14] Fatma Betül Sayan Kaya tutuklandı! 2 isim şartlı serbest bırakıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[vatan · 09:22] SPK soruşturması: Fatma Betül Sayan Kaya tutuklandı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dwturkce · 08:31] Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -182,26 +182,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama olgusunu Agos parti kimliğini ('AKP'li eski bakan'), Haber7 diğer iki şüphelinin serbest kalmasını, Vatan soruşturmanın kurumsal adını ('SPK soruşturması'), DW Türkçe ise 'Fon krizi' bağlamını öne çıkararak veriyor.",
-   "alternative_explanation": "Başlık uzunluğu ve okur kitlesinin bildiği bağlam, hangi boyutun öne çıktığını belirliyor olabilir; farklı vurgu farklı bilgi ihtiyacına yanıt olabilir.",
+   "mechanism": "Tutuklama aşamasında bazı başlıklar kişinin parti kimliğini (AKP'li), bazıları soruşturmanın türünü (SPK) öne çıkarıyor; ancak bu fark ayrı bir boyuttan çok ek nitelendirme olabilir.",
+   "alternative_explanation": "Başlıklar farklı aşamaları (ifadeye çağrı, adliye, tutuklama talebi, tutuklama) veriyor; farklar çoğunlukla aşama ve ayrıntı farkı.",
    "missing_context": [
-    "Başlıkların aynı saat aralığında aynı bilgiye sahip olarak yazılıp yazılmadığı."
+    "Parti kimliği vurgusunun haberin ana noktasını değiştirip değiştirmediği",
+    "Haber metinlerinin tamamı"
    ]
   },
   {

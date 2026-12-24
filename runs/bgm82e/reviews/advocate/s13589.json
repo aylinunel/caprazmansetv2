@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 12:21] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 13:51] Shakhtar Donetsk - Fenerbahçe maçına İngiliz hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 21:54] Fenerbahçe ve Shakhtar Donetsk'in 11'leri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hakem başlıkları aynı; diğer başlıklar hazırlık, kadro ve 11'ler gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklı aşamalar farklı olgulardır.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

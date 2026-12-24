@@ -3,23 +3,28 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Körfez'de sıcak saatler: Hürmüz Boğazı'nda iki tanker mayına çarptı, ABD Umman Körfezi'nde gemi vurdu",
+     "quote": "Hürmüz Boğazı'nda bir petrol tankeri mayına çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İran: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
+     "quote": "İran: Hürmüz Boğazı'nda iki petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası!",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
@@ -27,17 +32,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "sol, tanker olayını ABD'nin ayrı bir eylemiyle yan yana koyuyor; çoğu kurum yalnızca İran açıklamasını veriyor.",
-   "alternative_explanation": "sol'un eklediği ABD eylemi aynı olgunun farklı bir boyutu değil, ayrı bir olgu olabilir; başlıkların çoğu aynı boyutu öne çıkarıyor. Tanker sayısındaki fark (bir/iki) farklı açıklamalardan kaynaklanıyor olabilir.",
+   "mechanism": "Bir ve iki tanker başlıkları gelişen hikâyenin farklı anlarına ait; kaynak belirtme farkı boyut farkı değil.",
+   "alternative_explanation": "Haberin sayısının zamanla güncellenmesi ve İran kaynağına atıf yapılması.",
    "missing_context": [
-    "İran'ın birden çok açıklama yapıp yapmadığı",
-    "ABD eyleminin tanker olayıyla bağlantısı"
+    "Tanker sayısının netleştiği saat"
    ]
   },
   {

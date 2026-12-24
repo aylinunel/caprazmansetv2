@@ -141,17 +141,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 13:18] Son dakika... Fatma Betül Sayan Kaya 'ev hapsi' şartıyla tahliye edildi: Sadece 19 gün tutuklu kaldı!",
+     "quote": "Cezaevinde bayılmıştı! Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 13:20] Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi: Yurt dışına çıkışı yasak",
+     "quote": "19 gün yeterli görüldü: Fatma Betül Sayan Kaya serbest",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 13:21] Cezaevinde bayılmıştı! Fatma Betül Sayan Kaya'ya \"ev hapsi\" tahliyesi",
+     "quote": "Fonda 'hesap sorma' masalı tümden bitti",
      "kind": "behavioral"
     }
    ],
@@ -161,8 +161,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -175,9 +174,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı tahliye kararını bir başlık tutukluluğun kısalığı, biri getirilen yurt dışı yasağı, biri cezaevindeki sağlık olayı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar kararın farklı gerçek ayrıntılarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı tahliye kararında Akit başlığı sanığın cezaevindeki sağlık durumunu, Diken ve sol başlıkları tutukluluğun kısalığını ve hesap sorma sürecini öne çıkarıyor.",
+   "alternative_explanation": "Sağlık bilgisi ve süre bilgisi, aynı karara dair kamuya açık ayrıntılar olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Tahliye gerekçesi",
+    "Sağlık durumuna dair resmi bilgi"
+   ]
   },
   {
    "card_id": "spin",

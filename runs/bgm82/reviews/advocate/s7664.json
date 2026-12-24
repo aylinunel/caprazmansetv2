@@ -7,17 +7,22 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sabah · 20:17] Hakan Bahçetepe’ye 6 yıl 3 ay hapis cezası",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "[birgun · 19:44] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye ev hapsiyle tahliye",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "haksız mal edinme ve suçtan kaynaklanan malvarlığı değerlerini aklama suçlarından ayrı ayrı beraat etti.",
+     "quote": "[karar · 19:45] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 20:17] Hakan Bahçetepe’ye 6 yıl 3 ay hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 16:56] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye ev hapsiyle tahliye",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +32,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı kararı veren metinlerden biri hapis cezasını, biri tahliyeyi, biri beraati öne çıkarıyor.",
-   "alternative_explanation": "Karar birden çok unsur içerdiği için kuruluşlar farklı unsurları başlığa taşımış olabilir.",
+   "mechanism": "Aynı mahkeme kararında sabah hapis cezasını, sol ve birgun ev hapsiyle tahliyeyi başlığın noktası yapıyor: ceza ile tahliye.",
+   "alternative_explanation": "Karar her iki öğeyi de içeriyor; başlık uzunluğu nedeniyle biri seçilmiş olabilir.",
    "missing_context": [
     "Kararın tam metni"
    ]

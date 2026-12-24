@@ -47,21 +47,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Çukurova Belediyesinde 34 tutuklama! Emrah Kozay görevden uzaklaştırıldı",
+     "quote": "Yeni Partili Çukurova Belediye Başkanı Emrah Kozay ‘yolsuzluk’ soruşturmasında tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çukurova Belediyesine operasyon: Aralarında Başkan Emrah Kozay'ın olduğu 34 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Çukurova Belediye Başkanı Emrah Kozay tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Yeni Partili Çukurova Belediye Başkanı Emrah Kozay ‘yolsuzluk’ soruşturmasında tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -77,18 +77,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı soruşturmayı bir başlık toplam tutuklu sayısı ve görevden uzaklaştırmayla, bir başlık başkanın tutuklanmasıyla, bir başka başlık başkanın parti bağlantısıyla öne çıkarıyor.",
-   "alternative_explanation": "Görevden uzaklaştırma tutuklamadan sonra gelen ayrı bir gelişme olabilir.",
+   "mechanism": "Aynı tutuklamada bir başlık başkanın partisini, biri toplam tutuklu sayısını, biri yalnızca başkanı öne çıkarıyor.",
+   "alternative_explanation": "Parti ve sayı bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir.",
    "missing_context": [
-    "Gelişmelerin zaman sırası"
+    "Kurumların diğer belediye operasyonlarında parti bilgisini verip vermediği"
    ]
   },
   {

@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne silahlı saldırı: 5 şüpheli hakkında 11 yıl sonra iddianame hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe otobüsüne saldırıda 5 şüpheliye ceza istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesinin detayları ortaya çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı iddianameyi veriyor; '11 yıl sonra' ve ceza istemi ek ayrıntı, detay haberleri sonraki aşama.",
+   "alternative_explanation": "Farklılık ayrıntı eklemekten ve haberin farklı anlarından kaynaklanıyor; başlıkların konusu aynı.",
+   "missing_context": [
+    "İddianamenin tam içeriği",
+    "Detay haberlerinin yayımlandığı zaman"
+   ]
+  }
+ ]
+}

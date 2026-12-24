@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda bir petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran: Hürmüz Boğazı'nda iki petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Bir ve iki tanker başlıkları gelişen hikâyenin farklı anlarına ait; kaynak belirtme farkı boyut farkı değil.",
+   "alternative_explanation": "Haberin sayısının zamanla güncellenmesi ve İran kaynağına atıf yapılması.",
+   "missing_context": [
+    "Tanker sayısının netleştiği saat"
+   ]
+  }
+ ]
+}

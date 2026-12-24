@@ -3,46 +3,47 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Meteoroloji altı bölgeyi zirai don için uyardı",
+     "quote": "Aydın’a zirai don uyarısı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Çiftçiler dikkat: Meteoroloji'den zirai don uyarısı",
+     "quote": "Ankara Valiliğinden zirai don uyarısı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ankaralılar dikkat! Valilikten başkent için zirai don uyarısı",
+     "quote": "Meteoroloji'den birçok bölge için zirai don uyarısı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı MGM uyarısı bir kurumda bölge sayısıyla, diğerinde etkilenen çiftçiler üzerinden veriliyor; bu farklı boyutları öne çıkarma olabilir.",
-   "alternative_explanation": "Başlıklar arasındaki farkların çoğu farklı kaynaklardan (MGM, valilik, bölge müdürlüğü) gelen ayrı uyarılardan ve okur kitlesinin yerelliğinden kaynaklanıyor olabilir; bu aynı olgunun farklı boyutu değil, farklı olgudur.",
+   "mechanism": "Başlıklar farklı il ve kurumların uyarılarını veriyor; aynı uyarının farklı boyutu değil.",
+   "alternative_explanation": "Farklı bölgesel uyarılar ve yerel haber önceliği.",
    "missing_context": [
-    "Valilik ve bölge müdürlüğü uyarılarının MGM uyarısıyla aynı olgu olup olmadığı",
-    "Haber gövdelerinin tam metni"
+    "Uyarıların aynı MGM bültenine dayanıp dayanmadığı"
    ]
   },
   {

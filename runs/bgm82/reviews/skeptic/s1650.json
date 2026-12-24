@@ -152,21 +152,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "CHP'li Çukurova Belediyesi'ne rüşvet ve yolsuzluk operasyonu",
+     "quote": "[evrensel · 07:56] Adana'da Çukurova Belediyesine operasyon: Başkan Emrah Kozay dahil 44 kişi gözaltında",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Çukurova Belediyesi'ne rüşvet operasyonu! Eski ve yeni başkanlar gözaltında",
+     "quote": "[ahaber · 07:48] CHP'li Çukurova Belediyesi'ne rüşvet ve yolsuzluk operasyonu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Adana'da Çukurova Belediyesi'ne operasyon: 44 gözaltı",
+     "quote": "[diken · 09:43] YENİ Partili Çukurova Belediyesi'ne operasyon: Başkan dahil 44 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -182,17 +182,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı operasyon bir başlıkta parti kimliği ve suç türü, başka birinde başkanların kişisel durumu, bir diğerinde yalnızca gözaltı sayısı üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Her boyut olgusaldır; seçim kurumların farklı okur ilgilerine göre giriş noktasından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Aynı operasyonda başlıklar belediyeye farklı parti etiketi veriyor.",
+   "alternative_explanation": "Parti etiketi bir tanımlayıcı ayrıntı; eski başkanın CHP'li, mevcut başkanın YENİ Partili olması iki etiketi de açıklayabilir.",
+   "missing_context": [
+    "Belediyenin ve başkanların güncel parti üyeliği"
+   ]
   },
   {
    "card_id": "loaded-language",

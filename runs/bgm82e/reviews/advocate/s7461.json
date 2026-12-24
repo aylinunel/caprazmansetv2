@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Paraguay'da bankacılık krizi hükümeti devirdi: Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Partisi de desteğini çekti: Paraguay Devlet Başkanı istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "355 milyon dolarlık emeklilik fonu krizi Pena’yı koltuğundan etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifayı bir başlık bankacılık/fon krizinin sonucu, diğeri partinin desteğini çekmesiyle siyasi bir kopuş olarak öne çıkarıyor.",
+   "alternative_explanation": "Başlıklar ajans metninin farklı cümlelerinden alınmış olabilir; iki neden de olayda gerçekten birlikte bulunuyor.",
+   "missing_context": [
+    "Başlıkların hangi ajans bültenine dayandığı",
+    "Haber gövdelerinin tamamı"
+   ]
+  }
+ ]
+}

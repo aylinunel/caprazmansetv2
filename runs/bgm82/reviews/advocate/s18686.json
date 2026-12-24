@@ -52,7 +52,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -61,22 +61,12 @@
     },
     {
      "source": "text",
-     "quote": "Güldür Güldür ve Aile Arasında'nın Yapımcısıydı: BKM'nin Kurucularından Necati Akpınar Hayatını Kaybetti",
+     "quote": "[haberturk · 06:08] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 07:03] Artıları eksileriyle Necati Akpınar",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Necati Akpınar Metin Akpınar'ın oğlu mu, kardeşi mi?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milligazete · 15:50] Necati Akpınar evli miydi, eşi kim?",
+     "quote": "[anka · 16:25] BKM'nin kurucu ortağı Necati Akpınar son yolculuğuna uğurlandı",
      "kind": "behavioral"
     }
    ],
@@ -87,27 +77,23 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3,
-      4
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
-      2,
-      3,
-      4
+      2
      ]
     }
    ],
-   "mechanism": "Aynı ölüm olgusunu veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kurucu ortaklık, yapımcılığını yaptığı yapımlar, artıları ve eksileri, akrabalık ilişkileri ya da evlilik hayatı.",
-   "alternative_explanation": "Kurumların farklı okur ilgilerine yönelik farklı haber türleri üretmesi olağandır.",
+   "mechanism": "Ölüm haberleri aynı noktayı veriyor; cenaze başlıkları sonraki aşama.",
+   "alternative_explanation": "Farklı aşamalar ve tanıtıcı ayrıntılar.",
    "missing_context": [
-    "Kurumların haber türü (portre, köşe yazısı, arama odaklı içerik) metinde belirtilmiyor."
+    "Haberlerin tam metni"
    ]
   },
   {

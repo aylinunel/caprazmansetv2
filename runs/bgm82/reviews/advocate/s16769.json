@@ -74,21 +74,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı",
+     "quote": "[evrensel · 12:11] Sarıyer'de karaya oturan gemideki 10 kişilik mürettebatı tahliye etmek için çalışma başlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
+     "quote": "[yenisafak · 15:44] Sarıyer'de karaya oturan gemideki 10 kişilik mürettebatı tahliye etmek için çalışma başlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sarıyer'de karaya oturan gemideki 10 kişinin kurtarılmayı beklediği anlar kamerada!",
+     "quote": "Sarıyer'de karaya oturan gemide 10 mürettebat kaptan köşkünde tahliye bekliyor",
      "kind": "behavioral"
     }
    ],
@@ -104,7 +104,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -112,9 +112,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı bekleyişi bir başlık mahsur kalma (tehlike), bir başkası hayati tehlike olmaması (güvence), bir diğeri görüntü ile öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde gelen farklı resmi bilgileri yansıtıyor olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı aşamadaki başlıklar aynı noktayı (mürettebatın tahliyesi/bekleyişi) veriyor; başlık farkları büyük ölçüde hikayenin farklı anlarından (ara verilmesi, kurtarma) kaynaklanıyor.",
+   "alternative_explanation": "Gelişen bir kurtarma olayında kurumlar farklı saatlerde farklı aşamaları haberleştirmiş.",
+   "missing_context": [
+    "Her başlığın yayımlandığı andaki resmi durum"
+   ]
   },
   {
    "card_id": "word-choice",

@@ -266,21 +266,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İBB soruşturmasının firarisi Yunanistan'da! Türkiye Murat Gülibrahimoğlu için harekete geçti",
+     "quote": "Murat Gülibrahimoğlu için kırmızı bülten talebi! Takvim narko-fuhuş dosyasını açtı: SİSTEM'in iki numarası, İmamoğlu'nun Londra kasası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İmamoğlu odaklı 'kara para' soruşturması: Murat Gülibrahimoğlu için kırmızı bülten talebi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İBB soruşturmasındaki kripto para iddiasına ilişkin yeni gelişme",
+     "quote": "[evrensel · 12:46] İBB soruşturmasında Murat Gülibrahimoğlu için kırmızı bülten talebi",
      "kind": "behavioral"
     }
    ],
@@ -290,23 +285,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kırmızı bülten talebini bir başlık kişinin kaçak olması ve konumuyla, bir başkası İmamoğlu bağlantısıyla, bir diğeri kripto para iddiasıyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar soruşturmanın farklı yönlerini okurlarının ilgisine göre seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Takvim başlığı kırmızı bülten talebine kişinin İmamoğlu'yla ilişkilendirilen rolünü ve kendi dosyasını ekliyor; evrensel yalnızca usul adımını veriyor.",
+   "alternative_explanation": "Takvim'in eklediği kısım ayrı bir habere (kendi dosyasına) dayanıyor olabilir; bu durumda fark aynı olgunun farklı boyutu değil, farklı olgulardır.",
+   "missing_context": [
+    "Takvim dosyasının içeriği ve kaynağı",
+    "Başsavcılık açıklamasının tam metni"
+   ]
   }
  ]
 }

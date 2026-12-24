@@ -3,21 +3,26 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fatma Betül Sayan Kaya'nın hakimlik ifadesi ortaya çıktı: Mesleği ev hanımı, aylık geliri 500 bin lira",
+     "quote": "[haberturk · 10:12] Fatma Betül Sayan Kaya’nın ifadesi ortaya çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Tutuklanan Fatma Betül Sayan Kaya, suçlamaları reddetti",
+     "quote": "[t24 · 09:04] Tutuklanan Fatma Betül Sayan Kaya, suçlamaları reddetti: Eşimle birikimimizi değerlendirmek istedik",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "'Ev hanımıyım' dedi, siyasileri işaret etti",
+     "quote": "[sozcu · 09:56] Fatma Betül Sayan Kaya'nın hakimlik ifadesi ortaya çıktı: Mesleği ev hanımı, aylık geliri 500 bin lira",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 10:04] Fatma Betül Sayan Kaya’nın hakimlik ifadesi ortaya çıktı: 'Ev hanımıyım' dedi, siyasileri işaret etti",
      "kind": "behavioral"
     }
    ],
@@ -28,23 +33,24 @@
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      3
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı ifade metni bir başlıkta gelir ve meslek, başka birinde suçlamaların reddi, bir diğerinde başka siyasetçilere yapılan atıf üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Uzun bir ifadeden farklı alıntıların seçilmesi kaçınılmazdır; her başlık ifadenin gerçek bir bölümüne dayanıyor.",
+   "mechanism": "Başlıklar aynı ifadeden farklı bölümleri öne çıkarıyor: savunma, gelir, siyasilere atıf.",
+   "alternative_explanation": "Seçilen bölümler konuşmacının kendi sözleri; ifadeden farklı ayrıntı seçimi farklı boyut sayılmayabilir.",
    "missing_context": [
-    "İfade metninin tamamı"
+    "İfadenin tam metni"
    ]
   },
   {

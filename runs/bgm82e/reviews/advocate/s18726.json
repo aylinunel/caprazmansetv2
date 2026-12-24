@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz direnişiyle hafızalara kazındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bekir Bozdağ hayatını kaybetti! Son paylaşımını dün yapmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sağlık sorunları nedeniyle tedavi görüyordu! Bekir Bozdağ hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ölüm haberinde Takvim siyasi mirası, Mynet son paylaşımı, Sabah sağlık durumunu öne alıyor.",
+   "alternative_explanation": "Bunlar ölüm haberine eklenen biyografik ayrıntılar olabilir; haberin asıl noktası aynı.",
+   "missing_context": [
+    "Ölüm haberlerinde olağan ayrıntı seçimi"
+   ]
+  }
+ ]
+}

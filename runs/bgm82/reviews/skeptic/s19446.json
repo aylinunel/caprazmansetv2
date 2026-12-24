@@ -54,21 +54,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma",
+     "quote": "İmamoğlu'nun akrabasına gözaltı! İmamoğlu İnşaat'ın 4 projesine soruşturma",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İmamoğlu'nun akrabasına gözaltı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ruhsata aykırı 4 proje soruşturmasında Mevlüt İmamoğlu hakkında gözaltı kararı çıktı",
+     "quote": "Mevlüt İmamoğlu hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -78,23 +73,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı gözaltıyı bir kurum itirafçı beyanıyla, bir başkası siyasetçiyle akrabalıkla, bir diğeri soruşturma konusu projelerle başlığa taşıyor.",
-   "alternative_explanation": "Tüm unsurlar haberin gerçek parçaları olabilir; seçim okur ilgisine göre yapılmış olabilir.",
-   "missing_context": []
+   "mechanism": "Bir başlık Ekrem İmamoğlu ile akrabalığı, diğeri yalnızca gözaltı kararını öne çıkarıyor.",
+   "alternative_explanation": "Akrabalık bilgisi tanıtıcı bir ayrıntı olabilir; ana nokta aynı gözaltı.",
+   "missing_context": [
+    "Soruşturmanın kapsamı",
+    "Şüphelinin şirketteki rolü"
+   ]
   },
   {
    "card_id": "labeling",

@@ -127,21 +127,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "quote": "[karar · 12:38] Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Milyonları ağlatan maymun Punch hayatını kaybetti!",
+     "quote": "[diken · 12:43] Maymun Punch öldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sosyal medya fenomeni maymun Punch öldü",
+     "quote": "[sozcu · 12:59] Milyonların sevgisini kazanmıştı: Maymun Punch'tan acı haber!",
      "kind": "behavioral"
     }
    ],
@@ -157,7 +157,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -165,11 +165,9 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm bir başlıkta ölüm nedeni, bir başkasında kamuoyunun duygusal tepkisi, bir diğerinde sosyal medya ünü üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Başlık farkları arama motoru trafiği hedefleme ve yayın saatine göre değişen bilgi düzeyiyle açıklanabilir.",
-   "missing_context": [
-    "Ölüm nedenine dair resmi açıklamanın zamanı"
-   ]
+   "mechanism": "Başlıkların noktası maymunun ölümü; farklar tanıtıcı ayrıntı.",
+   "alternative_explanation": "Duygusal tanıtıcılar okur ilgisi için eklenmiş.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

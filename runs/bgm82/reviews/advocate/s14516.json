@@ -3,26 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
+     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 10:58] Danıştay son noktayı koydu! Ekrem İmamoğlu'nun diploma iptali kesinleşti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberler · 11:00] Danıştay, İmamoğlu’nun diplomasının iptali kararını onadı! İşte gerekçesi",
+     "quote": "[kisadalga · 12:01] Danıştay, Ekrem İmamoğlu’nun diploma iptali kararını onadı: Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
      "kind": "behavioral"
     }
    ],
@@ -33,25 +28,23 @@
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
-      2,
-      3
+      2
      ]
     }
    ],
-   "mechanism": "Aynı onama kararını veren kurumlar başlıkta farklı boyutları öne çıkarıyor: dosyanın Anayasa Mahkemesine taşınacağı, kararın UYAP'a yüklendiği, sürecin bittiği ya da kararın gerekçesi.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı tamamlayıcı bilgilere ulaşmış olabilir.",
+   "mechanism": "Tüm başlıklar diploma iptalinin kesinleşmesini veriyor; farklar daire adı veya AYM gibi ek ayrıntılar.",
+   "alternative_explanation": "Aynı nokta farklı ayrıntı düzeyleriyle verilmiş.",
    "missing_context": [
-    "Kurumların habere eriştiği bilgi kaynakları bilinmiyor."
+    "Haberlerin tam metni"
    ]
   },
   {

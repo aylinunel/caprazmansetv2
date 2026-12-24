@@ -1,0 +1,50 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SON DAKİKA | Esenyurt Belediyesi'ne rüşvet operasyonu: 17 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı Esenyurt operasyonunda başlıklar sayıyı, suç türünü ya da başkan yardımcısını öne çıkarıyor.",
+   "alternative_explanation": "Suç türü ve kimlik bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir; metinde başka belediyelere ait ayrı olaylar da var.",
+   "missing_context": [
+    "Başsavcılık açıklamasının tam metni"
+   ]
+  }
+ ]
+}

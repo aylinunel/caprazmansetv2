@@ -3,22 +3,22 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
      "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
-     "kind": "statement"
+     "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
-     "kind": "statement"
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "CHP'nin kurultay davasında karar: Ekrem İmamoğlu dahil 9 kişiye 2 yıl 1'er ay hapis cezası",
-     "kind": "statement"
+     "quote": "CHP Kurultay davasında karar: Ekrem İmamoğlu'na hapis cezası verildi",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı mahkeme kararını kurumlar farklı boyutlarla başlığa taşıyor: kimi beraat edeni, kimi siyasi yasağı, kimi hapis cezasını ve sanık sayısını öne çıkarıyor.",
-   "alternative_explanation": "Kararın birden çok haber değeri taşıyan unsuru olduğundan farklı seçimler olağan editoryal tercih olabilir.",
+   "mechanism": "Aynı kararda başlıklar hapis cezasını, siyasi yasağı ya da bir sanığın beraatini öne alıyor.",
+   "alternative_explanation": "Bunlar aynı hükmün farklı bileşenleri; seçim yer darlığından kaynaklanabilir.",
    "missing_context": [
-    "Kararın gerekçesi ve tam metni metinde yok."
+    "Kararın tam metni",
+    "Hapis ve yasağın hukuki ilişkisi"
    ]
   },
   {

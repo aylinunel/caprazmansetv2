@@ -92,21 +92,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya 3. kez gözaltında!",
+     "quote": "Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 4 tutuklama daha",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Kemal Akkaya dahil 3 kişi gözaltına alındı",
+     "quote": "Fon soruşturmasında yeni gelişme: Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya yeniden gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -116,23 +111,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı gelişmeyi bir başlık kişinin tekrarlanan gözaltısıyla, bir başkası tutuklama sayısıyla, bir diğeri toplam gözaltı sayısıyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı bilgiye ulaşmış olabilir; vurgu farkı bilgi akışından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Aynı gözaltıyı karar 'fon vurgunu', cumhuriyet 'fon soruşturması' etiketiyle veriyor; başlığın odağı her ikisinde de Akkaya'nın gözaltısı, ayrı bir boyut net değil.",
+   "alternative_explanation": "Fark sözcük seçimi düzeyinde; 'vurgun' ifadesi kamuoyunda yerleşik bir adlandırma olabilir.",
+   "missing_context": [
+    "Kurumların bu soruşturmayı önceki haberlerde nasıl adlandırdığı"
+   ]
   },
   {
    "card_id": "responsibility-framing",

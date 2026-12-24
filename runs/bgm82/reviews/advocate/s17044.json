@@ -3,8 +3,13 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 15:04] Çorum'da 5.5 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[ahaber · 15:04] Çorum'da 5,5 büyüklüğünde deprem! Ankara dahil 8 ilde hissedildi: İskilip'te eğitime 1 gün ara",
@@ -12,12 +17,7 @@
     },
     {
      "source": "text",
-     "quote": "[ntv · 16:12] Çorum'da 5,5 büyüklüğünde deprem: Prof. Dr. Okan Tüysüz'den ilk yorum",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 15:05] Çorum'da peş peşe depremler",
+     "quote": "[hurriyet · 13:55] Bulgaristan'da 3.9 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,10 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı depremi ahaber etkilenen alan ve eğitime ara, ntv uzman yorumu, t24 art arda depremler üzerinden başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar ellerindeki farklı ek bilgileri başlığa taşımış olabilir.",
+   "mechanism": "Çorum depremi başlıkları aynı noktayı veriyor; farklar hissedilen iller gibi ek ayrıntılar. Bulgaristan ve Hatay ayrı depremler.",
+   "alternative_explanation": "Ek ayrıntılar başlığın noktasını değiştirmiyor; farklı depremler farklı olgular.",
    "missing_context": [
-    "Yok"
+    "Haberlerin tam metni"
    ]
   },
   {

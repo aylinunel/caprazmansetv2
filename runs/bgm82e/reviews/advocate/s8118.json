@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da eğitim uçağı iniş sırasında kaza kırıma uğradı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kazayı bir başlık pilotun müdahalesi üzerinden, diğeri uçağın kaza kırıma uğraması üzerinden anlatıyor.",
+   "alternative_explanation": "Pilot vurgusu olayın yaralanmasız bitmesinden doğan doğal bir ayrıntı olabilir.",
+   "missing_context": [
+    "Kaza raporu",
+    "Pilotun müdahalesine dair resmi bilgi"
+   ]
+  }
+ ]
+}

@@ -88,7 +88,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -97,7 +97,7 @@
     },
     {
      "source": "text",
-     "quote": "Bolu Belediyesi'ne operasyon! Başkan Yardımcısı Rasim Özdemir dahil 4 kişi gözaltında",
+     "quote": "Bolu Belediyesi'ne operasyon: Belediye Başkan Yardımcısı dahil 4 kişi gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -112,17 +112,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı olguyu bir başlık yalnızca gözaltı sayısıyla, diğeri gözaltına alınan başkan yardımcısının adıyla öne çıkarıyor; sayı ile kişi boyutları farklı biçimde ön plana alınıyor.",
-   "alternative_explanation": "Başlık uzunluğu sınırları ya da isim bilgisinin yayın anında doğrulanmamış olması farkı açıklayabilir.",
+   "mechanism": "Aynı operasyonda bir başlık yalnızca sayıyı, diğeri başkan yardımcısını da öne çıkarıyor.",
+   "alternative_explanation": "Başkan yardımcısını anmak başlığın noktasını değiştirmeyen bir ayrıntı olabilir.",
    "missing_context": [
-    "Başlıkların yayımlandığı anda isim bilgisinin erişilebilir olup olmadığı"
+    "Gözaltına alınanların kimlikleri hakkında ilk açıklama"
    ]
   },
   {

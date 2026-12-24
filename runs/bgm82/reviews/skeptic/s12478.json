@@ -91,26 +91,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "3 adet KIZILELMA TSK envanterine girdi",
+     "quote": "[evrensel · 21:23] Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Damat Bayraktar'ın insansız savaş uçağı \"KIZILELMA\" envantere girdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakan Kacır'dan KIZILELMA paylaşımı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Türkiye'den dünya havacılık tarihinde bir ilk: KIZILELMA TSK envanterine girdi",
+     "quote": "[turkiyegz · 18:11] Dünya havacılık tarihinde bir ilk! KIZILELMA envantere girdi: Türkiye tarihe geçti",
      "kind": "behavioral"
     }
    ],
@@ -120,25 +110,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı teslimatı veren başlıklar farklı boyutları öne çıkarıyor: adet, şirket sahibinin akrabalık bağı, bakanın paylaşımı ve \"dünyada ilk\" niteliği.",
-   "alternative_explanation": "Kurumlar farklı kaynak açıklamalarını (bakan, şirket, parti sözcüsü) temel almış olabilir.",
+   "mechanism": "Bir başlık uçağı üreticinin aile bağıyla (\"Damat Bayraktar\"), diğeri ulusal başarı olarak niteliyor.",
+   "alternative_explanation": "Üretici bilgisi tanıtıcı ayrıntı olabilir; iki başlığın noktası da envantere giriş.",
    "missing_context": [
-    "Her kurumun dayandığı birincil kaynak"
+    "Tanıtıcı ifadenin haberin noktasını değiştirip değiştirmediği ledin geri kalanından anlaşılamıyor."
    ]
   },
   {

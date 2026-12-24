@@ -1,0 +1,58 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İsrail karşıtı protesto: Silahıyla aracın üzerine çıktı, şüpheli gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü trafiğe kapatıldı: Silahlı kişi aracının üzerine çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde silahlı şahıs alarmı: Elinde bayraklarla aracının üzerine çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İstanbul trafiğini kilitleyen eylem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Aynı olayda bir başlık eylemin siyasi protesto niteliğini, diğerleri trafik kapanmasını ya da güvenlik alarmını öne çıkarıyor.",
+   "alternative_explanation": "Protesto niteliği olay yerindeki sloganlardan gelen ek bilgi olabilir; trafik vurgusu okur hizmeti olabilir.",
+   "missing_context": [
+    "Şahsın attığı sloganların içeriği",
+    "Resmi emniyet açıklaması"
+   ]
+  }
+ ]
+}

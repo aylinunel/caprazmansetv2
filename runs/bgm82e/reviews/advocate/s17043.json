@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "anka 'kayyım atanan' spikerleri, sabah 'fonlama operasyonu' adını başlığa taşıyor; diğerleri yalnızca ifadeye çağrılmayı veriyor.",
+   "alternative_explanation": "Kayyım ifadesi ve operasyon adı ayrı bir boyut değil, arka plan bilgisi olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri",
+    "Operasyon adının kaynağı"
+   ]
+  }
+ ]
+}

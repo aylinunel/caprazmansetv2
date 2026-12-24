@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sabah · 12:15] Galatasaray - Aston Villa maçına Alman hakem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 12:17] Galatasaray-Aston Villa maçına Alman hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hakem haberi veren başlıklar aynı unsuru öne çıkarıyor; diğer başlıklar maçın farklı aşamalarını (hazırlık, yayın, sonuç) veriyor.",
+   "alternative_explanation": "Farklı başlıklar farklı anlarda yayımlandı; aynı aşamada ayrışan bir boyut yok.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

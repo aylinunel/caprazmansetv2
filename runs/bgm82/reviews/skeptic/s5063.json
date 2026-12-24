@@ -40,16 +40,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[cumhuriyet · 13:04] Galatasaray'da Metin Öztürk istifa etti: 'Fiili saldırıya dönüşmüş eylemi kabullenemem'",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti: 'Fiili saldırıya dönüşmüş eylemi kabullenemem'",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haberler · 14:35] Metin Öztürk kimdir? Galatasaray'ın ikinci başkanı neden istifa etti?",
+     "quote": "Galatasaray İkinci Başkanı Metin Öztürk İstifa Etti: \"Ölmüş Anneme Hakareti Kabul Edemem\"",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'da Metin Öztürk istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -59,22 +64,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı istifada Cumhuriyet Öztürk'ün gerekçesini, Haberler kişinin kimliğini öne çıkarıyor.",
-   "alternative_explanation": "Biyografi başlıkları arama trafiğine yönelik standart bir biçim olabilir.",
+   "mechanism": "Başlıklar aynı istifayı veriyor; tırnaklı gerekçeler Öztürk'e atfedilmiş sözler.",
+   "alternative_explanation": "Gerekçe vurgusu konuşmacının kendi ifadesi; kurumun tekniği değil, ek ayrıntı.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "İstifa açıklamasının tam metni"
    ]
   },
   {

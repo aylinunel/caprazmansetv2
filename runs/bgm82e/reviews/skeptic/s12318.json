@@ -1,0 +1,58 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gizli tanık 'para karşılığı yayın' dedi: Cem Küçük ve Tahir Sarıkaya hakkında iddianame",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[hurriyet · 17:59] Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tutuklu gazeteciler Cem Küçük ve Tahir Sarıkaya hakkında 5 yıl 3 aya kadar hapis istemiyle iddianame düzenlendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya hakkında iddianame: Para karşılığı yayın ve dezenformasyon suçlaması",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      3
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar aynı iddianameyi bir kısmı istenen ceza miktarıyla, bir kısmı suçlamanın içeriğiyle (gizli tanık, para karşılığı yayın) öne çıkarıyor.",
+   "alternative_explanation": "Ceza istemi ve suçlama içeriği aynı iddianamenin iki ayrıntısı olabilir; gizli tanık sözü tanığa atfedilmiş.",
+   "missing_context": [
+    "İddianamenin tam metni",
+    "Sanıkların savunması"
+   ]
+  }
+ ]
+}

@@ -123,16 +123,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Polonya'da silahlı saldırı: 6 ölü, 3'ü polis 15 yaralı",
+     "quote": "[t24 · 20:07] Polonya'da silahlı saldırı: 6 kişi öldü, 15 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yargı krizinin ardından Polonya'da silahlı saldırı!",
+     "quote": "[takvim · 18:28] Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
      "kind": "behavioral"
     }
    ],
@@ -147,17 +147,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı saldırı bir kurumda kurbanlar (polis yaralılar), diğerinde siyasi bağlam (yargı krizi) açısından öne çıkarılıyor.",
-   "alternative_explanation": "—",
+   "mechanism": "Başlıklar saldırı ve kayıpları veriyor; rakam farkları farklı saatlerdeki bilançolardan, \"yargı krizi sonrası\" ise arka plan ifadesinden ibaret.",
+   "alternative_explanation": "Erken saatlerde rakam belirsizliği ve bağlam eklemesi; başlığın konusu yine saldırı.",
    "missing_context": [
-    "—"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "A Milli Futbol Takımı, Belçika maçının hazırlıklarına devam etti: Sergen Yalçın'dan farklı antrenman yöntemi",
+     "quote": "A Milli Futbol Takımı, Belçika maçı için İzmir'de",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dha · 18:37] A Milli Futbol Takımı, Belçika maçının hazırlıklarına devam etti",
+     "quote": "A Milli Futbol Takımı, Belçika maçı hazırlıklarını tamamladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Futbol Takımı, UEFA Uluslar A Ligi’nde Belçika’ya 2-1 yenildi",
      "kind": "behavioral"
     }
    ],
@@ -21,24 +26,21 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      0
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Antrenman olgusunu Habertürk teknik direktörün yöntemini öne çıkararak, DHA ise yalnızca hazırlığın sürdüğünü belirterek veriyor; ancak bu fark maliyet–fayda ya da kazanan–kaybeden gibi farklı bir boyuttan çok ek ayrıntı düzeyinde.",
-   "alternative_explanation": "Habertürk'ün ek ayrıntısı antrenmanda gözlenen yeni bir uygulamayı aktarıyor olabilir; aynı olgunun karşıt boyutları öne çıkarılmıyor.",
-   "missing_context": [
-    "Diğer kurumların spotlarında antrenman yöntemine değinilip değinilmediği"
-   ]
+   "mechanism": "Başlıklar hazırlık, şehre varış ve maç sonucu gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Farklılık olayın farklı anlarına ait haberlerden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

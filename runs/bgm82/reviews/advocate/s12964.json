@@ -57,21 +57,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
+     "quote": "BDDK'dan milyonlarca kredi kartı kullanıcısını ilgilendiren düzenleme: Asgari ödeme oranı düşürüldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kredi kartında asgari ödeme değişti: 200 bin lira limitte yüzde 30",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kredi kartlarında asgari ödeme oranları değişti: Konut kredilerinde de düzenleme yapıldı",
+     "quote": "Kredi kartlarında asgari ödeme tutarı değişti — Bankacılık Düzenleme ve Denetleme Kurumu (BDDK) kredi kartlarında asgari ödeme tutarına yüzde 30 limitini de ekledi",
      "kind": "behavioral"
     }
    ],
@@ -81,24 +76,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kararı bir başlık etkilenen kişi sayısıyla, bir başkası somut oran rakamıyla, bir diğeri konut kredisi boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Farklı başlıklar okur kitlelerinin ilgisine göre yapılmış haber değeri seçimleri olabilir.",
+   "mechanism": "Aynı BDDK kararını karar oranın düşürülmesi, ntv yeni bir yüzde 30 diliminin eklenmesi olarak başlığa taşıyor; bu fark ayrı bir boyuttan çok aynı ölçünün farklı ayrıntısı olabilir.",
+   "alternative_explanation": "Kararın hem bir dilimde indirim hem yeni dilim ekleme içermesi; kurumlar aynı ölçünün farklı teknik yönünü seçmiş olabilir.",
    "missing_context": [
-    "Tam haber metinlerinin içeriği"
+    "Kararın resmi metni ve önceki oranlar",
+    "Kurumların tam haber metinleri"
    ]
   },
   {

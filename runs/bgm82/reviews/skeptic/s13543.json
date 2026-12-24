@@ -7,12 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray-Aston Villa maçına Alman hakem",
+     "quote": "[sabah · 12:15] Galatasaray - Aston Villa maçına Alman hakem!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray - Aston Villa maçına Alman hakem",
+     "quote": "[sozcu · 12:17] Galatasaray-Aston Villa maçına Alman hakem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
      "kind": "behavioral"
     }
    ],
@@ -34,10 +39,10 @@
      ]
     }
    ],
-   "mechanism": "Hakem haberini veren kurumlar aynı boyutu (hakemin kimliği) neredeyse aynı sözcüklerle başlığa taşıyor; aynı olgunun farklı boyutları öne çıkarılmıyor.",
-   "alternative_explanation": "Diğer başlıklar (yayın kanalı, muhtemel 11, sonuç) aynı olgunun farklı boyutları değil, farklı alt haberlerdir.",
+   "mechanism": "Hakem haberini veren başlıklar aynı noktayı aynı sözcüklerle veriyor; diğer başlıklar maç önü ve maç sonu gibi farklı aşamalara ait.",
+   "alternative_explanation": "Başlık farkları hikâyenin farklı aşamalarından (hakem ataması, yayın bilgisi, sonuç) kaynaklanıyor.",
    "missing_context": [
-    "Aynı olgunun farklı boyutlarını öne çıkaran başlık çifti"
+    "Aynı aşamada farklı boyut öne çıkaran bir başlık çifti metinde yok."
    ]
   },
   {

@@ -1,0 +1,49 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 20:08] Usta oyuncu Michael Caine, 93 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 20:58] Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 21:14] Kore Savaşı'ndan Hollywood'a uzanan bir hayat! Michael Caine'e 93 yaşında veda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tüm başlıkların noktası oyuncunun ölümü; farklar yalnızca tanıtıcı ayrıntı (Oscar, Alfred, Kore Savaşı).",
+   "alternative_explanation": "Tanıtıcı ayrıntılar okur ilgisi için eklenmiş; farklı bir boyut öne çıkarılmıyor.",
+   "missing_context": []
+  }
+ ]
+}

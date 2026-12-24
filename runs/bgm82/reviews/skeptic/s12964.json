@@ -54,22 +54,27 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milyonlarca kredi kartı sahibini ilgilendiren karar!",
-     "kind": "statement"
+     "quote": "Kredi kartlarında asgari ödeme oranlarında değişiklik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BDDK kararıyla kredi kartlarının asgari ödeme oranı değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ödeme oranı düşürüldü",
+     "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Yüzde 40'tan yüzde 30'a düşürüldü",
-     "kind": "statement"
-    },
-    {
-     "source": "text",
-     "quote": "Konut kredilerinde de düzenleme yapıldı",
-     "kind": "statement"
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -78,21 +83,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      2,
+      3
+     ]
     }
    ],
-   "mechanism": "Bir kurum etkilenen kişi sayısını, bir başkası oran düşüşünü, bir diğeri konut kredisi düzenlemesini başlığa taşıyor.",
-   "alternative_explanation": "Bunlar aynı kararın farklı boyutlarından çok, aynı düzenleme paketinin farklı maddeleri ve haber değeri unsurları olabilir; maliyet-fayda ya da kazanan-kaybeden karşıtlığı yok.",
+   "mechanism": "Tüm başlıklar aynı BDDK kararını, asgari ödeme oranındaki değişikliği konu ediyor; bazıları yalnızca düşüşün yönünü veya rakamı ekliyor.",
+   "alternative_explanation": "Oranın düştüğünü belirtmek ek ayrıntıdır; başlıkların ana noktası aynı düzenlemedir. Konut kredisi vurgusu ise ayrı bir karar unsurudur.",
    "missing_context": [
-    "Kararın kimleri olumsuz etkilediğine dair bilgi",
-    "Başlıkların seçim gerekçesi"
+    "Haberlerin tam metinleri",
+    "Kararın resmi metni ve önceki oranlar"
    ]
   },
   {

@@ -87,16 +87,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Somali'ye 15 bin asker gönderilecek mi? Yanıt geldi",
+     "quote": "[ntv · 12:07] MSB'den \"Somali'ye 15 bin asker gönderilecek\" iddiasına yalanlama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Milli Savunma Bakanlığı Somali’ye 15 bin asker gönderileceği iddiasını yalanladı",
+     "quote": "[sabah · 12:10] Milli Savunma Bakanlığı Somali’ye 15 bin asker gönderileceği iddiasını yalanladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 07:07] 'AKP Somali'ye 15 bin asker gönderecek' iddiası",
      "kind": "behavioral"
     }
    ],
@@ -111,18 +116,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Akit soru başlığıyla iddiayı, Sabah bakanlığın yalanlamasını öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Yanıt başlıkları aynı noktayı, yani MSB yalanlamasını öne çıkarıyor.",
+   "alternative_explanation": "sol başlığı yalanlamadan önceki iddia aşamasına ait; farklı an.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "İddianın ilk kaynağı"
    ]
   },
   {

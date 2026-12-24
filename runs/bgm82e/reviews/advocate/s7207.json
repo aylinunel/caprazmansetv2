@@ -1,0 +1,39 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. haftanın hakemleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. hafta heyecanı! İşte maç programı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar hakem atamaları ve maç programı gibi ayrı olguları veriyor.",
+   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
+   "missing_context": []
+  }
+ ]
+}

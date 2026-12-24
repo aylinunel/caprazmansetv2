@@ -164,21 +164,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "TCMB ve BDDK'nın başındaydı: Fon krizinde adı geçen Şahap Kavcıoğlu'na yurt dışı çıkış yasağı geldi",
+     "quote": "Şahap Kavcıoğlu'na yurt dışı çıkış yasağı getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Soruşturma izni istenmişti: Eski BDDK Başkanı Şahap Kavcıoğlu'na yurt dışına çıkış yasağı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şahap Kavcıoğlu kimdir? BDDK eski başkanı Şahap Kavcıoğlu nereli, kaç yaşında, eşi kim?",
+     "quote": "Eski BDDK Başkanı Kavcıoğlu'na yurt dışı çıkış yasağı",
      "kind": "behavioral"
     }
    ],
@@ -188,23 +183,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tedbiri bir kurum kişinin önceki görevleriyle, bir başkası önceki soruşturma izni talebiyle, bir diğeri kişinin biyografisiyle başlığa taşıyor.",
-   "alternative_explanation": "Tüm boyutlar olgusaldır; seçim farkları okur ilgisi ve arka plan bilgisi tercihine bağlı olabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı yurt dışı çıkış yasağını aynı noktadan veriyor.",
+   "alternative_explanation": "Farklar unvan ve arka plan cümleleriyle sınırlı.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
   },
   {
    "card_id": "false-dilemma",

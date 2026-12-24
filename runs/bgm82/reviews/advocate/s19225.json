@@ -167,17 +167,22 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sol · 12:12] Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
+     "quote": "Basına sansürde yeni halka: Onlar TV'nin YouTube ve X hesaplarına erişim engeli kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 14:27] Son dakika! Fon vurgununu haberleştiren Onlar TV’ye erişim engeli",
+     "quote": "Sansür tam gaz: ONLAR TV için erişim engeli kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 14:33] Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "quote": "Başsavcılık soruşturma başlattı! OnlarTV hesaplarına erişim engeli getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılık harekete geçti! \"Onlar TV\"ye erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -187,7 +192,6 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     },
@@ -197,14 +201,16 @@
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı erişim engeli olgusunda sol basın özgürlüğü boyutunu, karar kanalın engellenmeden önce yaptığı haberi (fon vurgunu), sabah ise başsavcılığın başlattığı soruşturmayı öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar okurlarının en çok ilgileneceği boyutu öne çıkarmış olabilir; bu, olgunun çarpıtılması anlamına gelmez.",
+   "mechanism": "sol ve diken kararı basın sansürü olarak başlığın konusu yapıyor; sabah ve star ise Başsavcılığın harekete geçmesini öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar aynı kararın farklı yönlerini editoryal hat yerine haber değerine göre seçmiş olabilir.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni"
+    "Kararın gerekçe metni",
+    "Haberlerin tam metinleri"
    ]
   },
   {

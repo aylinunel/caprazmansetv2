@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
+     "quote": "[diken · 23:45] Beşiktaş, Hapoel Beer-Sheva'yı 2-1 yendi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "UEFA Avrupa Ligi'nde olaylı geçen maçta Beşiktaş, İsrail temsilcisi Hapoel Beer-Sheva'yı 2-1 yendi.",
+     "quote": "[star · 00:20] MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "MAÇ SONUCU: Beşiktaş 2-1 Hapoel Beer-Sheva",
+     "quote": "[karar · 16:38] UEFA'dan Beşiktaş-Hapoel Beer Sheva maçına soruşturma",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +27,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı 2-1 galibiyeti veren başlıklar farklı boyutları öne çıkarıyor: Filistin'e destek, olaylı geçen maç ve salt skor.",
-   "alternative_explanation": "Kurumlar maç sonrası farklı saatlerde farklı gelişmelere (tribün olayları, taraftar tavrı) odaklanmış olabilir.",
-   "missing_context": [
-    "\"Filistin'e destek\" ifadesinin hangi olaya dayandığı"
-   ]
+   "mechanism": "Maç sonucunu veren başlıklar aynı noktayı veriyor; diğerleri maç öncesi ya da sonraki gelişmelere ait.",
+   "alternative_explanation": "Farklar farklı olgulardan ve aşamalardan geliyor.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",

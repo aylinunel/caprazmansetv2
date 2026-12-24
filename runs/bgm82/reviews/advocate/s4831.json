@@ -94,49 +94,37 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[takvim · 13:13] İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
+     "quote": "15 Temmuz Şehitler Köprüsü ve Avrasya Tüneli trafiğe kapanıyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 12:00] 15 Temmuz Şehitler Köprüsü'nde 5 araç birbirine girdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 12:06] 15 Temmuz Şehitler Köprüsü girişinde kaza! | Video",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde 5 araçlı zincirleme kaza",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı kaza bir başlıkta kentin trafiğine etkisiyle, diğerinde araç sayısıyla, bir başkasında görüntü ile öne çıkarılıyor; başlıklar arasında araç sayısı da farklı (4 ve 5).",
-   "alternative_explanation": "Vurgu farkı, kurumların ulaştığı bilgi ve görüntü kaynaklarından doğabilir.",
-   "missing_context": [
-    "Kazaya karışan araç sayısına dair resmi bilgi"
-   ]
+   "mechanism": "Başlıklar maraton kapanması ve zincirleme kaza gibi ayrı olguları veriyor.",
+   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "fear-appeal",

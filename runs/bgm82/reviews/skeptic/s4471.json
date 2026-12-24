@@ -153,7 +153,12 @@
     },
     {
      "source": "text",
-     "quote": "Bayrampaşa'da yol çöktü!",
+     "quote": "Bayrampaşa'da yol çöktü: Göçük altında kalan işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bayrampaşa'da kazı çalışması sırasında iş cinayeti",
      "kind": "behavioral"
     }
    ],
@@ -171,14 +176,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "sol, işi yürüten kurumu ve işçi ölümünü, Habertürk ise yolun çökmesini öne çıkarıyor.",
-   "alternative_explanation": "Habertürk ilk anda yalnızca çökme bilgisine sahip olabilir.",
+   "mechanism": "Aynı ölümü bazı başlıklar 'iş cinayeti' olarak iş güvenliği boyutuyla, çoğu 'yol çöktü' olarak kaza olayı boyutuyla veriyor.",
+   "alternative_explanation": "'İş cinayeti' bu yayınların kalıcı terminolojisi olabilir; olay saatleri de farklı.",
    "missing_context": [
-    "Habertürk haberinin güncellenmiş hali"
+    "Sorumluluk ve iş güvenliği önlemlerine dair resmi bilgi"
    ]
   },
   {

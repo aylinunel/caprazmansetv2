@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eskişehir'de helikopter kazası: 5 eve ateş düştü! Şehit olan askerlerden geriye bu görüntüler kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eskişehir'de kaza kırıma uğrayan helikopterde 5 asker şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Hürriyet başlığı ailelerin acısını ve kişisel görüntüleri, AA başlığı kazayı ve kayıp sayısını öne alıyor.",
+   "alternative_explanation": "Hürriyet haberi ertesi günün insan öyküsü takibi olabilir; yani farklı bir aşama.",
+   "missing_context": [
+    "Hürriyet haberinin yayın günü ve aşaması"
+   ]
+  }
+ ]
+}

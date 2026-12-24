@@ -3,26 +3,26 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "[sozcu · 14:22] Manifest’in kurucusu Tolga Akış'a tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 14:34] Manifest’in kurucusu Tolga Akış tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[agos · 14:25] Manifest menajeri Tolga Akış ilk duruşmada tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "[takvim · 15:26] Manifest grubunun yapımcısı Tolga Akış'a tahliye: Yurt dışına çıkışı yasak... \"+18\" savunması",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[tgrt · 14:22] Manifest'in kurucusu Tolga Akış hakkında karar verildi: İfadesi de ortaya çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ntv · 14:39] Manifest'in kurucusu Tolga Akış tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Müstehcenlik, uyuşturucu madde kullanma ve suçtan kaynaklanan mal varlığı değerlerini aklama suçlamalarıyla yargılanan",
      "kind": "behavioral"
     }
    ],
@@ -32,26 +32,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı tahliyeyi veren metinlerden biri yurt dışı yasağını ve savunmayı, biri ifadenin ortaya çıkmasını, biri yalnızca tahliyeyi, biri de müstehcenliğin yanında diğer suçlamaları öne çıkarıyor.",
-   "alternative_explanation": "Kuruluşlar duruşmanın farklı ayrıntılarına farklı zamanlarda erişmiş olabilir.",
-   "missing_context": [
-    "İddianamedeki suçlamaların tam listesi"
-   ]
+   "mechanism": "Başlıklar aynı tahliyeyi veriyor; ilk duruşma ya da yurt dışı yasağı ek ayrıntı; savunma ifadeleri Akış'a ait alıntılar.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden ve 'kurucu'/'menajer' unvan seçiminden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

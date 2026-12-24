@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, COP31 Liderler Zirvesi'nde 102 lideri ağırlayacak",
+     "quote": "Emine Erdoğan, COP31 Liderler Zirvesi'ne katılan liderler ve eşleriyle yakından ilgilendi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "COP31 liderler zirvesi bugün başlıyor: Anahtar kelime 'elektrifikasyon'",
+     "quote": "Emine Erdoğan'dan COP31 paylaşımı: Küresel iş birliği vurgusu yaptı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "COP31 Liderler Zirvesi’nde akredite basına sınırlı erişim",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +32,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Zirvenin başlaması olgusunda bir başlık ev sahipliği ve lider sayısını, diğeri politika içeriğini öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Başlıklar zirvenin farklı yönlerine (ağırlama, paylaşım, basın erişimi) odaklanıyor; ancak bunlar aynı olgunun boyutları değil, ayrı olgular gibi görünüyor.",
+   "alternative_explanation": "Kurumlar zirvenin farklı anlarını ve farklı gelişmelerini haberleştirmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Paylaşım ile karşılamanın aynı an olup olmadığı",
+    "Basın erişimi haberinin içeriği"
    ]
   },
   {

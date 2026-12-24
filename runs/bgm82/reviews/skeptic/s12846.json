@@ -46,13 +46,8 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Peru'da 6,7 büyüklüğünde deprem: Can veya mal kaybı bildirilmedi",
@@ -62,6 +57,11 @@
      "source": "text",
      "quote": "Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -70,13 +70,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -84,10 +83,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı depremi veren kurumlardan Türkiye Gazetesi paniği, Yeni Şafak kayıp bildirilmediğini, Cumhuriyet yaralı sayısını öne çıkarıyor.",
-   "alternative_explanation": "Yaralı bilgisi sonradan geldi; erken ve geç başlıklar arasındaki fark bilgi düzeyinden kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı depremi veriyor; farklar hasar bilgisi ve paniğe dair ayrıntılarda, yaralı bilgisi sonraki bir aşamaya ait.",
+   "alternative_explanation": "Farklar bilginin geliş zamanından ve ayrıntıdan geliyor; metindeki diğer depremler ayrı olgular.",
    "missing_context": [
-    "Yaralı ve hasar bilgisinin açıklandığı saat"
+    "Resmi hasar ve yaralı bilgisi"
    ]
   },
   {

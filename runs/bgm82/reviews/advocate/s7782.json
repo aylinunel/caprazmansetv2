@@ -47,7 +47,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -56,39 +56,29 @@
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Karabağ Zaferi'nin 6. yılını kutladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Karabağ Zaferi'nin üzerinden 6 yıl geçti",
+     "quote": "Emine Erdoğan, Karabağ Zaferi'nin 6'ncı yılını kutladı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı yıl dönümü kimi başlıkta yerel kutlama, kimisinde Cumhurbaşkanı'nın mesajı, kimisinde tarihsel olay öne alınarak veriliyor.",
-   "alternative_explanation": "Kurumlar farklı haber kaynaklarını kullanmış olabilir.",
+   "mechanism": "Başlıklar aynı yıl dönümüne dair farklı kişilerin ve yerlerin ayrı kutlamalarını veriyor.",
+   "alternative_explanation": "Farklı başlıklar farklı olaylara ait.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Olayın tek bir olgu olarak tanımı"
    ]
   },
   {

@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ABD Başkanı Trump ile görüştü: Barış için çabalarımız sürecek",
+     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Masada İran ve Ukrayna vardı! Cumhurbaşkanı Erdoğan ile Trump telefonda görüştü!",
+     "quote": "Cumhurbaşkanı Erdoğan ABD Başkanı Trump ile görüştü: Barış için çabalarımız sürecek",
      "kind": "behavioral"
     },
     {
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,8 +41,8 @@
      ]
     }
    ],
-   "mechanism": "Aynı görüşmeyi bir kurum Erdoğan'ın barış vurgusu, bir başkası gündemdeki çatışmalar üzerinden, diğerleri sade biçimde veriyor.",
-   "alternative_explanation": "Vurgular İletişim Başkanlığı açıklamasının farklı cümlelerinden alınmış olabilir.",
+   "mechanism": "Başlıklar aynı görüşmeyi veriyor; gündem başlıkları ve Erdoğan'a atfedilen söz ek ayrıntı.",
+   "alternative_explanation": "'Barış için çabalarımız sürecek' konuşmacıya ait bir söz; gündem maddeleri resmi açıklamadan aktarılan ayrıntı.",
    "missing_context": [
     "İletişim Başkanlığı açıklamasının tam metni"
    ]

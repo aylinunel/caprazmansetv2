@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fon soruşturmasında iki tutuklama daha! BDDK Başkan Yardımcısı ve banka genel müdürü cezaevinde",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 04:00] BDDK Başkan Yardımcısı tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon vurgunu soruşturması: BDDK Başkan Yardımcısı Erişen ve Katılım Bankası Genel Müdürü Yönaç tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama Star'da soruşturmanın genişlemesi ve cezaevi sonucu, Yeni Şafak'ta yalnızca bir kamu görevlisinin unvanı, Evrensel'de soruşturmanın konusu üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Başlık uzunluğu ve kurum üslubu farkları belirleyici olabilir.",
-   "missing_context": [
-    "Savcılık açıklaması"
-   ]
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; ikinci kişiyi eklemek ayrıntı. Gözaltı başlıkları farklı aşamaya ait.",
+   "alternative_explanation": "Farklar soruşturmanın gözaltı ve tutuklama aşamalarından kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",

@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzmir Aliağa’daki HABAŞ fabrikasında patlama: 17 ölü, 12 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İzmir'de demir çelik fabrikasında patlama: 17 ölü, 12 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "HABAŞ demir çelik fabrikasında patlama: 6 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı bilançoyu veren başlıklar aynı noktayı (can kaybı) öne çıkarıyor; gözaltı başlıkları sonraki bir gelişmeyi aktarıyor.",
+   "alternative_explanation": "Farklı vurgu, haberin farklı anlarından (ilk bilanço, sonra gözaltılar) ve eklenen ayrıntılardan kaynaklanıyor.",
+   "missing_context": [
+    "Gözaltıların açıklandığı saat",
+    "Kurumların aynı saatteki tam başlık setleri"
+   ]
+  }
+ ]
+}

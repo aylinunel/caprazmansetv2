@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 10:12] Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yeniyasam · 10:56] Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 17:27] Fon soruşturmasında BDDK Başkan Yardımcısı Muhammet Erişen gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; gözaltı başlıkları önceki aşama.",
+   "alternative_explanation": "Farklar gözaltı ve tutuklama aşamalarından geliyor.",
+   "missing_context": []
+  }
+ ]
+}

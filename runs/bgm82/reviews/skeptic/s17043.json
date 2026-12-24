@@ -62,21 +62,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 08:30] Cafer Mahiroğlu soruşturması: Halk TV spikeri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 08:10] Halk TV soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "quote": "Kayyım atanan Halk TV spikerleri Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "'Halk TV’yi Fonlama Operasyonu' soruşturması: Ebru Baki ve Gözde Şeker ifadeye çağrıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cafer Mahiroğlu soruşturmasında yeni gelişme: Gözde Şeker ve Ebru Baki ifadeye çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -92,7 +92,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -100,11 +100,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı olgu (spikerlerin ifadeye çağrılması) bir grupta iş insanının adıyla \"Cafer Mahiroğlu soruşturması\", başka grupta \"Halk TV soruşturması\", bir başkasında \"Halk TV’yi Fonlama Operasyonu\" olarak öne çıkarılıyor; başlık soruşturmanın odağını farklı aktörlere yerleştiriyor.",
-   "alternative_explanation": "Adlandırma farkı, soruşturmanın resmi dosya adına ya da kurumun önceki haberlerinde kullandığı başlık serisine bağlı olabilir; \"Fonlama Operasyonu\" tırnak içinde olduğundan muhtemelen başka bir kaynağın ifadesidir.",
+   "mechanism": "Başlıklar aynı ifade çağrısını farklı soruşturma adları ve arka plan nitelemeleriyle (\"kayyım atanan\", \"fonlama operasyonu\") veriyor.",
+   "alternative_explanation": "Farklı adlar soruşturmanın resmi ya da yaygın adlarını veya arka plan bilgisini yansıtıyor olabilir; başlıkların asıl noktası aynı: iki spikerin ifadeye çağrılması.",
    "missing_context": [
-    "Soruşturmanın savcılık kayıtlarındaki resmi adı",
-    "Kurumların bu soruşturmayı önceki haberlerde nasıl adlandırdığı"
+    "Soruşturmanın resmi adı",
+    "Haber gövdelerinde kayyım ve fonlama iddiasının nasıl anlatıldığı"
    ]
   },
   {

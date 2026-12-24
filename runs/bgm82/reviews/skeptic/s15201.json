@@ -12,13 +12,23 @@
     },
     {
      "source": "text",
-     "quote": "18 yıla kadar hapis isteniyordu: Şaban Sevinç ve Mustafa Balcı hakkında mahkemeden karar çıktı",
+     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "quote": "Mahkeme Şaban Sevinç'e 1 yıl 3 ay hapis verip tahliyesine hükmetti; Balcı beraat etti",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 10:17] Gazeteciler Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mahkeme, Şaban Sevinç'e 1 yıl 3 ay hapis cezası vererek tahliyesine hükmederken Mustafa Balcı'nın tüm suçlardan beraatine karar verdi.",
+     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -28,7 +38,7 @@
      "evidence_indices": [
       0,
       1,
-      2
+      4
      ]
     },
     {
@@ -37,13 +47,17 @@
      "evidence_indices": [
       0,
       1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı kararı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: tutuklama gerekçesi olan fotoğraf, istenen ceza miktarı, yalnızca tahliye.",
-   "alternative_explanation": "Kararın birden çok unsuru olduğu için kurumların farklı unsurları seçmesi doğal olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı karar duruşmasını bir grup başlık serbest kalma (tahliye) olarak, başka bir grup mahkûmiyet ve beraat olarak öne çıkarıyor.",
+   "alternative_explanation": "Tahliye başlıkları ilk gelen bilgiye ya da gazetecilerin tutukluluğunu izleyen bir habercilik alışkanlığına dayanabilir; karar hem cezayı hem tahliyeyi içeriyor.",
+   "missing_context": [
+    "Gerekçeli karar",
+    "Cezanın ertelenip ertelenmediği"
+   ]
   },
   {
    "card_id": "thematic-framing",

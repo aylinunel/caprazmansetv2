@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[haberler · 23:24] ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık kurban sayısını, diğeri saldırganın öldürülmesini haberin noktası yapıyor.",
+   "alternative_explanation": "Saldırganın ölümü kurban sayısından ayrı bir olgu olabilir; farklı olgu farklı vurgu sayılmaz.",
+   "missing_context": [
+    "Saldırganın ölümünün başlık saatinde doğrulanmış olup olmadığı."
+   ]
+  }
+ ]
+}

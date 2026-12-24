@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,7 +12,12 @@
     },
     {
      "source": "text",
-     "quote": "[ahaber · 16:33] Mustafa Sarıgül için fezleke: Dokunulmazlık dosyası Adalet Bakanlığı'na gönderildi! Süreç nasıl işleyecek?",
+     "quote": "[haberturk · 16:28] Mustafa Sarıgül hakkında fezleke hazırlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[dwturkce · 18:01] Mustafa Sarıgül için fezleke: Ankara Başsavcılığından dokunulmazlık hamlesi",
      "kind": "behavioral"
     }
    ],
@@ -22,22 +27,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı fezlekeyi takvim suçlamaların içeriği, ahaber yasal sürecin işleyişi boyutuyla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar okurun farklı sorularına yanıt vermeyi seçmiş olabilir.",
+   "mechanism": "Bazı başlıklar fezlekedeki suçlamaları, bazıları usul adımını (bakanlığa gönderim, savcılık hamlesi) öne çıkarıyor.",
+   "alternative_explanation": "Suçlama listesi aynı haberin ek ayrıntısı olabilir; başlığın asıl noktası her yerde fezlekenin hazırlanması.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Fezlekenin içeriği",
+    "Haberlerin tam metni"
    ]
   },
   {

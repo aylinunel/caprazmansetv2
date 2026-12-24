@@ -93,7 +93,12 @@
     },
     {
      "source": "text",
-     "quote": "Bolu Belediyesi'ne operasyon! Başkan Yardımcısı Rasim Özdemir dahil 4 kişi gözaltında",
+     "quote": "Bolu Belediyesi’ne operasyon! Başkan yardımcısı gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bolu Belediyesine operasyon: Belediye başkan yardımcısı dahil 4 kişi gözaltında",
      "kind": "behavioral"
     }
    ],
@@ -103,7 +108,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -111,14 +117,15 @@
      "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar yalnızca sayıyı, bazıları başkan yardımcısının adını öne alıyor.",
-   "alternative_explanation": "Fark başlık uzunluğu ve ilk ajans metnine erişimle açıklanabilir; her iki başlık da aynı boyutu (gözaltı) öne çıkarıyor, maliyet/fayda gibi farklı boyutlar yok.",
+   "mechanism": "Bazıları yalnızca sayıyı, bazıları başkan yardımcısını öne çıkarıyor; bu bir ayrıntı farkı da olabilir.",
+   "alternative_explanation": "Kısa başlık tercihi.",
    "missing_context": [
-    "Başlıkların aynı olgunun gerçekten farklı boyutlarını seçtiğini gösteren daha belirgin bir ayrım"
+    "Haber gövdeleri"
    ]
   },
   {

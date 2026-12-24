@@ -58,17 +58,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 10:17] Bahçelievler'de inşaatta toprak kayması! 1 işçi kurtarıldı",
+     "quote": "Bahçelievler'de inşaat göçüğünün altında kalan bir işçi kurtarıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
+     "quote": "Bahçelievler'deki inşaat göçüğünde acı haber: Toprak altında kalan işçi hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bahçelievler'de toprak altında kalan işçinin kurtarılma anı kamerada",
+     "quote": "Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     }
    ],
@@ -87,16 +87,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı bir kurum kurtarılan işçi, biri hayatını kaybeden işçi, biri ise kurtarma görüntüsü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Ölüm haberi duyurulduktan sonra bir başlık kurtarılan işçiyi, diğerleri ölen işçiyi öne çıkarıyor.",
+   "alternative_explanation": "Kurtarma haberi önceki bir güncellemeye dayanıyor ve geç yayımlanmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Yeni Şafak haberinin gövdesinde ölümün yer alıp almadığı"
    ]
   },
   {

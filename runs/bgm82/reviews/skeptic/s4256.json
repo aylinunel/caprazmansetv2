@@ -47,16 +47,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul Barosu’nun yeni başkanı Ümit Kocasakal oldu! Kaboğlu dönemi resmen bitti",
+     "quote": "Kaboğlu dönemi resmen bitti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "İstanbul Barosu seçimleri: Ümit Kocasakal yeni başkan seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kazanan Cumhuriyetçi Güç Birliği Grubu adayı Ümit Kocasakal oldu",
      "kind": "behavioral"
     }
    ],
@@ -66,22 +71,25 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Sabah aynı seçim sonucunu kaybeden tarafın döneminin sona ermesi üzerinden, BirGün ise kazanan üzerinden veriyor.",
-   "alternative_explanation": "Görevdeki başkanın değişmesi haber değeri taşıyan bir olgudur; Sabah bunu bilgilendirme amacıyla eklemiş olabilir.",
+   "mechanism": "Sabah önceki yönetimin sona ermesini ekliyor, diğerleri kazananı veriyor; ancak başlığın ana noktası yine Kocasakal'ın seçilmesi.",
+   "alternative_explanation": "Ek bir arka plan cümlesi; farklı boyut değil, ek ayrıntı olabilir.",
    "missing_context": [
-    "Sabah haberinin gövdesinde Kaboğlu dönemine ilişkin değerlendirme olup olmadığı"
+    "Kaboğlu'nun aday olup olmadığı",
+    "Haber gövdelerinin vurgusu"
    ]
   },
   {

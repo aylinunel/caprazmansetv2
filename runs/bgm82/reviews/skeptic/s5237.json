@@ -184,21 +184,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Hücre evine operasyon: Uzun namlulu silah, 200 fişek...",
+     "quote": "Fenerbahçe tribün lideri Cem Gölbaşı'na saldırı hazırlığı: Daltonlar üyesi 5 kişi yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cem Gölbaşı'na saldırı hazırlığında olan 4 kişi yakalandı! Silahlar ele geçirildi",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast hazırlığı: 5 kişi yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[turkiyegz · 23:03] Fenerbahçe tribün liderine saldırı hazırlığı! Daltonlar soruşturmasında 5 gözaltı",
+     "quote": "Cem Gölbaşı'na saldırı hazırlığı iddiası: 4 şüpheli yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -208,25 +208,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
       1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu Sabah ele geçirilen silahları ayrıntılı, Türkiye Gazetesi gözaltı sayısını, Mynet silahları genel olarak öne çıkararak veriyor. Gözaltı sayısı da kurumlar arasında 4 ile 5 arasında değişiyor.",
-   "alternative_explanation": "Silah bilgisi emniyet açıklamasındaki olgusal bir ayrıntı olabilir.",
+   "mechanism": "Başlıkların hepsi saldırı hazırlığı gözaltılarını öne çıkarıyor; 'suikast' kelime seçimi, sayı farkı ayrıntı.",
+   "alternative_explanation": "Farklılık sözcük tonu ve gelişen sayı bilgisinden kaynaklanıyor; farklı bir boyut başlığa taşınmamış.",
    "missing_context": [
-    "Emniyet açıklamasının tam metni",
-    "Gözaltı sayısının kesin rakamı"
+    "Emniyet açıklamasındaki gözaltı sayısı"
    ]
   },
   {

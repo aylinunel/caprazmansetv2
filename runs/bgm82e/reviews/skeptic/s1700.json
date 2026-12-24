@@ -1,0 +1,47 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası faiz kararını açıklayacak: Beklentiler ne yönde?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika... Merkez Bankası yılın yedinci faiz kararını açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar karar öncesi ve sonrası farklı aşamalara ait; karar sonrası başlıklar aynı noktayı ayrıntı farkıyla veriyor.",
+   "alternative_explanation": "Zamanlama ve ayrıntı farkı.",
+   "missing_context": []
+  }
+ ]
+}

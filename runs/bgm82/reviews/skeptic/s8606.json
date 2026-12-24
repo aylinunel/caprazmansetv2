@@ -49,21 +49,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası: 5 teğmene 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TSK'dan ihraç edilen 5 teğmene 'iftira' davası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "ihraç sürecinde baskı yapıldığı ve oyların değiştirildiği yönündeki açıklamaları nedeniyle",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "TSK'dan ihraç edilen 5 teğmen hakim karşısında! İddianame kabul edildi",
      "kind": "behavioral"
     }
    ],
@@ -79,18 +84,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
-      2
+      3
      ]
     }
    ],
-   "mechanism": "Aynı dava için karar teğmenlerin baskı iddiasının içeriğini, yenisafak iddiaların 'mesnetsiz' olduğunu, star ise yargılama sürecini öne çıkarıyor; sanık açısı ile şikâyetçi açısı ayrışıyor.",
-   "alternative_explanation": "Vurgular iddianamenin farklı bölümlerinin öne alınmasından kaynaklanabilir.",
+   "mechanism": "Başlıkların hepsi teğmenlere açılan iftira davasını ve ceza talebini veriyor; biri iddiaları 'mesnetsiz' diye niteliyor.",
+   "alternative_explanation": "Fark ayrı bir boyuttan çok değerlendirici bir nitelemeden kaynaklanıyor; ana nokta aynı.",
    "missing_context": [
-    "İddianamenin tam metni"
+    "İddianamedeki delil değerlendirmesi",
+    "Teğmenlerin savunması"
    ]
   },
   {

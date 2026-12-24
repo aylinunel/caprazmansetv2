@@ -112,26 +112,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[karar · 00:06] Erdoğan’dan 11 üniversiteye rektör ataması",
+     "quote": "[haberler · 00:12] 11 üniversiteye rektör atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[diken · 00:18] 11 üniversiteye rektör atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 00:36] Resmi Gazete'de yayımlandı: Erdoğan 11 üniversiteye yeni rektör atadı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[memurlar · 01:10] 11 üniversiteye rektör atandı: 7'sinde isim değişti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 00:20] 11 üniversiteye rektör atandı! İşte yeni rektörlerin isimleri",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dha · 00:34] 11 üniversiteye Rektör ataması Resmi Gazete'de",
      "kind": "behavioral"
     }
    ],
@@ -141,26 +141,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı atamalar için Karar atamayı yapan kişiyi, Memurlar.net kaç rektörün değiştiğini, Sözcü isimleri, DHA ise yayım yerini öne çıkarıyor.",
-   "alternative_explanation": "Vurgu farkları farklı okur ihtiyaçlarına göre yapılan olağan seçimler olabilir.",
+   "mechanism": "Bazı başlıklar atamayı yapan aktörü (Erdoğan) cümlenin öznesi yapıyor, bazıları edilgen yapı ve Resmi Gazete usulünü kullanıyor; memurlar değişen isim sayısını öne alıyor.",
+   "alternative_explanation": "Özne ve ek sayı farkları ayrı bir boyut olmayabilir; atamayı Cumhurbaşkanı'nın yapması kararın kendisinde yazılı.",
    "missing_context": [
-    "Atamaların ayrıntıları."
+    "Atamaların tartışmalı olup olmadığına dair bağlam"
    ]
   },
   {

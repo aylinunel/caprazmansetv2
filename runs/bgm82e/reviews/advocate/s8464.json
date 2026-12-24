@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gerilim sona erdi: Aliyev COP31 için Antalya'ya geliyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İlham Aliyev COP31'e katılmak üzere Antalya'ya geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sözcü ziyareti iki ülke arasındaki gerilimin bitişi olarak, diğerleri zirveye katılım olarak veriyor.",
+   "alternative_explanation": "Sözcü başlığı geliş öncesi farklı bir aşamaya ait; diğer başlıklar varışı veriyor.",
+   "missing_context": [
+    "Söz konusu gerilimin ne olduğu",
+    "Sözcü haberinin tam metni"
+   ]
+  }
+ ]
+}

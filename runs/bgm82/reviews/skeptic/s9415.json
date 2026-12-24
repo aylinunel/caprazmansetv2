@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi aniden öldü: Rusya açıklamadı",
+     "quote": "[ntv · 21:41] Rusya'nın ABD Büyükelçisi Aleksandr Darçiyev hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rusya'nın ABD Büyükelçisi hayatını kaybetti: Moskova'dan komplo teorilerine cevap",
+     "quote": "[sozcu · 21:32] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Ölüm nedeni açıklanmadı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rusya'nın Washington Büyükelçisi Darçiyev hayatını kaybetti",
+     "quote": "[turkiyegz · 02:14] Rusya'nın ABD Büyükelçisi hayatını kaybetti: Moskova'dan komplo teorilerine cevap",
      "kind": "behavioral"
     }
    ],
@@ -27,13 +27,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,11 +40,9 @@
      ]
     }
    ],
-   "mechanism": "Aynı ölüm bir başlıkta açıklanmayan neden, başka birinde komplo teorilerine yanıt, çoğunda ise yalnızca ölüm olgusu üzerinden veriliyor.",
-   "alternative_explanation": "Farklar büyük ölçüde zamanlamadan kaynaklanıyor: ilk açıklamada neden yoktu, sonra Zaharova kronik hastalık dedi; kurumlar o anki bilgi düzeyini yansıtıyor olabilir.",
-   "missing_context": [
-    "Her başlığın hangi açıklamadan sonra yayımlandığı"
-   ]
+   "mechanism": "Başlıklar ölümü veriyor; ekler ölüm nedeni bilgisinin farklı anlarına ait.",
+   "alternative_explanation": "Neden açıklanmadı ve sonraki Zaharova açıklaması farklı gelişmeler.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ballon d'Or ödülünü Harry Kane kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2026 Ballon d'Or'un sahibi Harry Kane oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sonuç sonrası başlıklar aynı boyutu (kazanan) veriyor; '25 yıl sonra ilk İngiliz' gibi ifadeler ek ayrıntı.",
+   "alternative_explanation": "Önceki başlıklar sonuç öncesi aşamaya ait.",
+   "missing_context": []
+  }
+ ]
+}

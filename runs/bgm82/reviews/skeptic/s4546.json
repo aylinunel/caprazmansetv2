@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,12 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesi'ne ihale operasyonu: Başkan yardımcıları ve meclis üyelerinin de olduğu 68 kişi için gözaltı kararı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA | Bakırköy Belediyesi'ne 'ihale' operasyonu: 68 gözaltı kararı! 2024-2026 yıllarına ait 42 ihale mercek altında",
+     "quote": "Bakırköy Belediyesine operasyon: 68 kişi hakkında gözaltı kararı",
      "kind": "behavioral"
     }
    ],
@@ -27,25 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      0
      ]
     }
    ],
-   "mechanism": "Aynı 68 kişilik gözaltı kararını bir kurum siyasi zamanlama, bir başkası gözaltındaki görevlilerin unvanları, bir diğeri incelenen ihale sayısı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Seçilen ayrıntıların hepsi olgusal; kurumlar farklı kaynak açıklamalardan farklı bilgileri almış olabilir.",
+   "mechanism": "Bir başlık operasyonun siyasi zamanlamasını, diğerleri yalnızca gözaltı sayısını öne çıkarıyor.",
+   "alternative_explanation": "Zamanlama ifadesi başlığın konusunu değiştirmeyen bir arka plan ayrıntısı olabilir; farklı sayılar haberin farklı anlarından kaynaklanıyor.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni",
-    "Yeni Parti katılım açıklamasının zamanlamasına dair doğrulama"
+    "Katılım açıklamasıyla operasyon arasında bağ olup olmadığı",
+    "Gözaltı sayılarının hangi saatte güncellendiği"
    ]
   },
   {

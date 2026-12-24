@@ -98,12 +98,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aksam · 08:20] Fon soruşturmasında yeni gelişme! Tutuklu sayısı yükseldi",
+     "quote": "[t24 · 10:56] Sarıgül soruşturmasında yeni gelişme: 9 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 22:57] Fon soruşturmasında 7 şüpheli tutuklandı: 19 kişi hakkında adli kontrol kararı",
+     "quote": "[sabah · 07:13] Kara para soruşturmasında 9 tutuklama daha",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 08:48] Fon soruşturmasında 7 şüpheli daha tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -113,22 +118,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı tutuklama kararını aksam toplam sayının artışı, ahaber tutuklanan ve adli kontrol verilen sayılar üzerinden başlığa taşıyor; boyut farkının kartın tanımladığı türden olup olmadığı belirsiz.",
-   "alternative_explanation": "Farklılık yalnızca başlık uzunluğu ve ayrıntı düzeyinden kaynaklanabilir.",
+   "mechanism": "Bazı başlıklar soruşturmayı kişi adıyla ('Sarıgül'), bazıları 'fon' ya da 'kara para' adıyla anıyor.",
+   "alternative_explanation": "9 ve 7 kişilik tutuklamalar ayrı gelişmeler olabilir; adlandırma farkı soruşturmanın resmi adlarından kaynaklanabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "9 ve 7 tutuklamanın aynı soruşturma olup olmadığı",
+    "Savcılığın kullandığı resmi soruşturma adı"
    ]
   },
   {

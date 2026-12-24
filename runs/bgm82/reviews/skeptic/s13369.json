@@ -58,21 +58,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Silah kazasında yaralanan asker şehit oldu",
+     "quote": "MSB: Şırnak'ta silah kazasında yaralanan Astsubay şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
+     "quote": "MSB duyurdu: Şırnak'ta silah kazası sonucu yaralanan asker hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Şırnak'ta silah kazasında şehit olan astsubay memleketine getirildi",
+     "quote": "Şırnak'tan acı haber! Astsubay Yalın Gergün şehit oldu",
      "kind": "behavioral"
     }
    ],
@@ -82,12 +82,13 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -95,10 +96,10 @@
      ]
     }
    ],
-   "mechanism": "NTV kişiyi adsız 'asker' olarak, Yeni Şafak adıyla veriyor; Hürriyet cenazenin memleketine getirilmesini öne çıkarıyor.",
-   "alternative_explanation": "Adın yer alıp almaması başlık uzunluğu ve yayın saatiyle ilgili olabilir; Hürriyet haberi sonraki bir gelişmeyi aktarıyor, aynı olgunun farklı boyutu olmayabilir.",
+   "mechanism": "Başlıklar aynı ölümü aynı noktadan veriyor; farklar isim verilmesi ve kelime seçiminde (\"şehit oldu\"/\"hayatını kaybetti\").",
+   "alternative_explanation": "Kelime seçimi ve isim ayrıntısı ayrı bir boyut değil.",
    "missing_context": [
-    "Başlıkların yayın sırasındaki bilgi düzeyi"
+    "Kazanın koşulları"
    ]
   },
   {

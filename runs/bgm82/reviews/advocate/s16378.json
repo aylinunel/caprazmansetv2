@@ -82,21 +82,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "quote": "Yılın Oxford kelimesi belli oldu: Slopaganda",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Oxford 2026'nın kelimesini açıkladı: Yapay zekâ çağının karanlık yüzü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Yılın Oxford kelimesi belli oldu. Slopaganda nedir?",
+     "quote": "Oxford 2026'nın kelimesini seçti: Slopaganda",
      "kind": "behavioral"
     }
    ],
@@ -106,22 +101,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçimi Haberler kullanım artışı rakamıyla, Türkiye Gazetesi yapay zekânın 'karanlık yüzü' değerlendirmesiyle, NTV kelimenin tanımı sorusuyla öne çıkarıyor.",
-   "alternative_explanation": "Oxford açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
+   "mechanism": "Başlıklar aynı kelime seçimini veriyor; kullanım artışı ek ayrıntı.",
+   "alternative_explanation": "Farklılıklar ek ayrıntı düzeyinde.",
    "missing_context": []
   },
   {

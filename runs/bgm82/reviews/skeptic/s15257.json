@@ -54,8 +54,13 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile İstanbul'da görüşecek",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
@@ -65,6 +70,11 @@
      "source": "text",
      "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yunanistan Cumhurbaşkanı Tasulas Heybeliada’da: Ayine katıldı, Ruhban Okulu’nu gezdi",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -72,20 +82,26 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2,
+      3
+     ]
     }
    ],
-   "mechanism": "Aynı görüşmede Sabah Erdoğan'ın Ege mesajını, Habertürk görüşmenin bitişini başlığa taşıyor.",
-   "alternative_explanation": "Fark, görüşme sonrası açıklamanın ne zaman bilindiğine ve haberin gelişen anlarına bağlı olabilir; Habertürk girişinde aynı mesajı veriyor, yani aynı olgunun farklı boyutu değil, farklı aşaması öne çıkıyor olabilir.",
+   "mechanism": "Görüşme sonrası başlıklar aynı görüşmeyi veriyor; biri Erdoğan'ın mesajını ekliyor. Diğer farklar görüşme öncesi ve sonrası başlıklardan ve ziyaretin ayrı programlarından geliyor.",
+   "alternative_explanation": "Ege mesajı eklenmiş bir ayrıntı; Heybeliada ve sergi haberleri ayrı olgular; \"görüşecek\" başlıkları önceki aşama.",
    "missing_context": [
-    "Başlıkların yayımlandığı anda Ege mesajının kamuoyuna açıklanıp açıklanmadığı"
+    "Görüşmenin resmi açıklaması",
+    "Ziyaret programının tamamı"
    ]
   },
   {

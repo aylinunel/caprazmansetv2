@@ -45,11 +45,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "“8 DEM’li 3 CHP’li belediye var, yeni iadeler olabilir”",
+     "quote": "İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
      "kind": "behavioral"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
+     "quote": "Bakan Çiftçi: Sürecin ilerlemesine bağlı olarak yeni göreve iadeler olabilir",
      "kind": "behavioral"
     }
    ],
@@ -69,23 +69,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı açıklamada evrensel kalan belediye sayısını, birgün iadelerin koşula bağlanmasını, ntv ise olası yeni iadeleri öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular açıklamanın farklı cümlelerinin seçilmesinden kaynaklanıyor; hepsi bakanın sözlerine dayanıyor.",
-   "missing_context": []
+   "mechanism": "Başlıklar bakanın aynı açıklamasını aktarıyor; 'sürece bağlı' vurgusu bakanın kendi sözlerinde de yer alıyor.",
+   "alternative_explanation": "Koşulluluk vurgusu konuşmacının ifadesinden geliyor; bu, kurumun tekniği değil, alıntılanan sözdür.",
+   "missing_context": [
+    "Açıklamanın tam metni",
+    "Kalan belediyelerin listesi"
+   ]
   },
   {
    "card_id": "labeling",
