@@ -17,6 +17,7 @@ function scriptTag(src) {
 
 /* ---------- Page name, address and "Bağlantıyı kopyala" ---------- */
 var SITE_TITLE = document.title;
+var SITE_VERSION = "8.2"; /* the site's release, shown in the footer and the editor bar; D.meta.version is the data format's */
 FEEDF = feedFrom();
 function pageTitle(path, sec, tab, params) {
   var e = path === "/olay" && EV[params.e], nv = NAV.filter(function (n) { return n[0] === sec.p; })[0], tb = tab && sec.tabs.filter(function (t) { return t[0] === tab; })[0];
