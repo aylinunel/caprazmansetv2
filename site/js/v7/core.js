@@ -20,7 +20,7 @@ var SITE_TITLE = document.title;
 FEEDF = feedFrom();
 function pageTitle(path, sec, tab, params) {
   var e = path === "/olay" && EV[params.e], nv = NAV.filter(function (n) { return n[0] === sec.p; })[0], tb = tab && sec.tabs.filter(function (t) { return t[0] === tab; })[0];
-  var t = e ? e.t : path === "/kurum" && SRC[params.s] ? srcName(params.s) : path === "/konu" && TPX[params.k] ? TPX[params.k].n : path === "/ara" ? "Arama" :
+  var t = e ? e.t : path === "/kurum" && STAT[params.s] ? srcName(params.s) : path === "/konu" && TPX[params.k] ? TPX[params.k].n : path === "/ara" ? "Arama" :
     sec.p === "/" ? "" : tb && tb !== sec.tabs[0] ? tb[1] : nv ? nv[1] : sec.label;
   return (t ? t + " · " : "") + SITE_TITLE;
 }
