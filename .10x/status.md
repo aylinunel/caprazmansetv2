@@ -1,12 +1,18 @@
 # Status
 
+## audit-round-1 (2026-12-24)
+Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/decisions/senior-engineer/audit-round-1.md`)
+- [x] A2 + S3, A5, B2, A3, B5 and the polish list of the 24 Dec audit
+- [ ] Merge, then update CM_Final_v2: both wait for the owner
+- [ ] Rest of the audit's first step (S1, S2, A4, B7, B9, empty word rows): not approved
+
 ## home-kelimeden-oruntuye (2026-12-24)
-Phase: **Built on `claude/upbeat-fermat-nea4bw` and live in the new artifact CM_Final_v2; no pull request yet**
+Phase: **Merged (PR 69); live in the new artifact CM_Final_v2**
 (`.10x/decisions/senior-engineer/home-kelimeden-oruntuye.md`; the four proposals are in `.10x/reviews/2026-12-24-home-proposals/`)
 - [x] Owner chose design D with C's opening headline, and a new artifact instead of a new Final CM version
 - [x] Home page built from the data (`homeStories()` in `logic.js`), old hero, feed and foil strip removed
 - [x] All checks and the full smoke test pass on the 24 Dec data with PR 67 and PR 68 merged
-- [ ] Pull request and merge; try on a real phone and with a screen reader
+- [ ] Try on a real phone and with a screen reader
 
 ## anlati-duz-cizgi (2026-12-24)
 Phase: **Merged (PR 67); live in CM_Final_v2, not in Final CM**
