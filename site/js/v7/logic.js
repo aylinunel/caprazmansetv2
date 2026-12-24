@@ -301,7 +301,7 @@ function kuDat(name) {
 }
 function outletKisaca(o) {
   var out = [], n = o.total > 0 ? Math.round(100 * o.events / o.total) : 0;
-  out.push(o.name + " bu dönemde " + o.events + " olayı verdi (olayların %" + n + kuPoss(n) + ").");
+  out.push(o.name + " bu dönemde " + (!o.events ? "hiçbir olayda yer almadı." : o.events + " olayı verdi (olayların " + (n ? "%" + n + kuPoss(n) : "%1’inden azı") + ")."));
   if (o.placed && typeof o.mean === "number" && typeof o.blocMean === "number" && isFinite(o.mean) && isFinite(o.blocMean)) {
     var d = o.mean - o.blocMean;
     out.push(Math.abs(d) <= 1 + 1e-9 ? "Başlıkları kendi bloğunun ortalamasına yakın." :

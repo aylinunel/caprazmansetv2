@@ -175,6 +175,8 @@ test("outletKisaca: placed, band edges, unplaced, empty nb", () => {
   assert.ok(k({ events: 40, total: 200 })[0].includes("%20’si"));
   assert.ok(k({ nb: ["Birgün", "Hürriyet"] })[2].endsWith("Birgün ve Hürriyet’e benziyor."));
   assert.ok(k({ nb: ["Sabah"] })[2].includes("Sabah’a benziyor"));
+  assert.equal(k({ events: 13, total: 21229 })[0], "Takvim bu dönemde 13 olayı verdi (olayların %1’inden azı).");
+  assert.equal(k({ events: 0 })[0], "Takvim bu dönemde hiçbir olayda yer almadı.");
 });
 test("recentSplits: recency, opposite bloc only, <=5, min 5 outlets", () => {
   const bl = { a: "left", b: "left", c: "right", d: "right", m: "mid", z: "none" };

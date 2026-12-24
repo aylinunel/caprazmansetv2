@@ -56,7 +56,8 @@ function aiCard(it, media, withEvent) {
   }).join("");
   return '<article class="ai-card">' +
     '<header class="ai-card-h"><span class="ai-kind">' + esc(aiConceptName(f, media)) + "</span>" + yzBadge() + "</header>" +
-    (withEvent ? '<h4 class="ai-ev"><a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(e ? storyLabel(e, 110) : x.title) + "</a></h4>" : "") +
+    (withEvent ? '<h4 class="ai-ev">' + (e ? '<a href="#/olay?e=' + encodeURIComponent(x.event) + '">' + esc(storyLabel(e, 110)) + "</a>" :
+      esc(x.title) + ' <span class="ai-sub">· olaylar yeniden gruplandı, bu olayın sayfası artık yok</span>') + "</h4>" : "") +
     '<dl class="ai-dl">' +
     (t.noticed ? "<dt>" + (t.editor ? "Editör notu" : "Ne fark etti") + "</dt><dd>" + esc(t.noticed) + "</dd>" : "") +
     (qs ? "<dt>Başlıklarda</dt><dd><ul class=\"ai-q\">" + qs + "</ul></dd>" : "") +
