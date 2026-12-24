@@ -97,8 +97,8 @@ function aiMount(root) {
   });
 }
 /* outlet colour key, shared by the AI scatters (lean colours are claims about outlets) */
-function aiLegend() { return legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { c: "var(--line2)", t: "yerleşimsiz" }], "Kurum"); }
-var aiBlocC = function (T, b) { return b === "left" ? T.left : b === "right" ? T.right : b === "mid" ? T.mid : T.line2; };
+function aiLegend() { return legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { c: "var(--none)", t: "yerleşimsiz" }], "Kurum"); }
+var aiBlocC = function (T, b) { return b === "left" ? T.left : b === "right" ? T.right : b === "mid" ? T.mid : "var(--none)"; };
 function aiLum(c) { return d3.hsl(c).l; }
 
 /* ---- the outlet profile (D.AIX.profile): measure metadata and formatting ---- */

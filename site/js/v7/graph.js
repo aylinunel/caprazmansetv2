@@ -20,14 +20,14 @@ function g6Load(cb) {
 
 function g6Tok() {
   var cs = getComputedStyle(document.getElementById("view") || document.body), t = {};
-  ["left", "right", "mid", "ink", "ink2", "muted", "line", "line2", "surface", "paper", "hot", "hl"].forEach(function (k) {
+  ["left", "right", "mid", "none", "ink", "ink2", "muted", "line", "line2", "surface", "paper", "hot", "hl"].forEach(function (k) {
     t[k] = cs.getPropertyValue("--" + k).trim() || "#888";
   });
   t.font = cs.getPropertyValue("--ff-b").trim() || "sans-serif";
   t.dark = document.documentElement.getAttribute("data-theme") === "dark";
   return t;
 }
-function g6Bloc(t, s) { var b = bloc(s); return b === "left" ? t.left : b === "right" ? t.right : b === "none" ? t.line2 : t.mid; }
+function g6Bloc(t, s) { var b = bloc(s); return b === "left" ? t.left : b === "right" ? t.right : b === "none" ? t.none : t.mid; }
 
 /* Build every unmounted box under root; drop graphs whose box left the page. */
 function g6Mount(root) {
@@ -74,9 +74,10 @@ function g6NodeStyle(t, o) {
     type: function (d) { return d.data.shape || "circle"; },
     style: {
       size: function (d) { return d.data.size || 18; },
-      fill: function (d) { return d.data.c || t.mid; },
-      stroke: function (d) { return d.data.ring || t.surface; },
-      lineWidth: function (d) { return d.data.ring ? 2.5 : 1.5; },
+      /* an outlet without a placement is a hollow disc */
+      fill: function (d) { return d.data.c === t.none ? t.surface : d.data.c || t.mid; },
+      stroke: function (d) { return d.data.ring || (d.data.c === t.none ? t.none : t.surface); },
+      lineWidth: function (d) { return d.data.ring || d.data.c === t.none ? 2.5 : 1.5; },
       radius: 6,
       labelText: function (d) { return d.data.label || ""; },
       labelFill: function (d) { return d.data.labelFill || t.ink; },

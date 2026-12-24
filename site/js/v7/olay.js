@@ -7,7 +7,8 @@ function olayHead(e) {
     '<h1 class="xh1">' + esc(e.t) + "</h1>" +
     '<div class="xmeta" style="margin-top:8px">' + tpChips(e, 4) + "</div>" +
     '<div class="xmeta" style="margin-top:10px"><span>' + e.s.length + " kurum verdi · " + c[0] + " sol, " + c[1] + " merkez, " + c[2] + " sağ" + (e.s.length > c[0] + c[1] + c[2] ? ", " + (e.s.length - c[0] - c[1] - c[2]) + " yerleşimsiz" : "") + " · " +
-    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + (introPair(e) ? "" : shareBtn(olayRoute(e))) + "</div>" + bbar(e, true);
+    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + (introPair(e) ? "" : shareBtn(olayRoute(e))) + "</div>" + bbar(e, true) +
+    (covBase(e) ? '<p class="xsmall xbar-n">' + covBase(e) + "</p>" : "");
 }
 
 /* Content words (stemmed, as compareHeads) that more than half of the outlets' first headlines share; one display form each. */
@@ -28,7 +29,7 @@ function olayKisaca(e) {
   var nk = NBYEV[e.i], n = nk && narrOk(nk) && D.N[nk], q = (n && n.q) || {};
   if (q.happened || q.agree || q.differ) {
     var side = function (c) { return e.s.filter(function (s) { return bloc(s) === c; }).map(srcName).join(", "); };
-    var outs = e.s.map(function (s) { var c = bloc(s); return { s: s, name: srcName(s), bloc: c === "none" ? "mid" : c }; });
+    var outs = e.s.map(function (s) { return { s: s, name: srcName(s), bloc: bloc(s) }; });
     var inner = pGlass(6) +
       (q.happened ? '<div class="p-ne">' + pHead("Kısaca", "Ne oldu") + pLead(q.happened) + pTickets(pNums(q.happened)) + "</div>" : "") +
       (q.agree ? pHead("Kısaca", "Ortak nokta") + pCommon(side("left"), q.agree, side("right")) : "") +
@@ -164,9 +165,10 @@ function olayTiming(e) {
     return '<p class="rv-line"><b>' + esc(srcName(r.a.s)) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
       " (" + dur5(r.gap) + " sonra; yüklü dil " + r.a.v + " → " + r.b.v + ")</p>";
   }).join("") + '<p class="xsmall">' + (reps.length > 8 ? "Ve " + (reps.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler yalnızca o başlıkta geçiyor.</p>";
+  var loose = noneKey(tf.map(function (a) { return a.s; }));
   if (tf.length >= 3) h += '<div class="v7-scroll g6-spread">' + g6Box("spread", e.i, "Kurumların bu olaydaki ilk başlıklarının zaman sırası") + "</div>" +
-    legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }], "Yayılım") +
-    '<p class="v7-note">Soldan sağa: ilk başlıktan sonra geçen süre (karekök ölçek, ilk saatler geniş). Yukarıdan aşağıya: kurumun yerleşimi, sol üstte. Her düğüm kurumun bu olaydaki ilk başlığıdır.</p>';
+    legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(loose), "Yayılım") +
+    '<p class="v7-note">Soldan sağa: ilk başlıktan sonra geçen süre (karekök ölçek, ilk saatler geniş). Yukarıdan aşağıya: kurumun yerleşimi, sol üstte' + (loose.length ? "; yerleşimsiz kurumlar ortada durur" : "") + '. Her düğüm kurumun bu olaydaki ilk başlığıdır.</p>';
   return h ? '<section class="sec v7-time"><h2>Kim önce verdi</h2>' + h + "</section>" : "";
 }
 

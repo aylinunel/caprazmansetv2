@@ -41,7 +41,7 @@ function orTip(html) {
 function orEvents() { return D.E.filter(function (e) { return !v3isIlanEvent(e); }); }
 function orMini(e) {
   var c = covOf(e), t = c[0] + c[1] + c[2] || 1;
-  return '<span class="or-cv" aria-hidden="true">' + [["left", c[0]], ["mid", c[1]], ["right", c[2]]].map(function (x) {
+  return '<span class="or-cv" role="img" aria-label="' + covLabel(e) + '">' + [["left", c[0]], ["mid", c[1]], ["right", c[2]]].map(function (x) {
     return x[1] ? '<i style="flex:' + x[1] + ";background:var(--" + x[0] + ')"></i>' : "";
   }).join("") + "</span>";
 }
@@ -512,7 +512,7 @@ function orFindBlame() {
     }), { min: 0, fmt: function (v) { return dec(v / 100, 1); }, lw: 190, vw: 70,
       axis: "Etkin kurum başına sorumlu tutma sayısı: blokların kurum sayısı farklı olduğu için ham sayı yerine kurum başına değer. Uzun çizgi bloklar arasında ayrışmayı gösterir." });
   viz = g6Switch("sorumlu", g6Box("blame", "", "Kurumlardan sorumlu tutulan aktörlere giden ağ") +
-    legendHTML([{ c: "var(--hot)", t: "sorumlu tutulan aktör (kare)" }, { c: "var(--left)", t: "sola yerleşik kurum" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik kurum" }], "Ağ") +
+    legendHTML([{ c: "var(--hot)", t: "sorumlu tutulan aktör (kare)" }, { c: "var(--left)", t: "sola yerleşik kurum" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik kurum" }].concat(noneKey(top.reduce(function (l, r) { return l.concat(Object.keys((who[r.value] || {}).none || {})); }, []))), "Ağ") +
     '<p class="or-hint">Her çizgi bir kurumun başlığında o aktörü sorumlu tuttuğu olaylar; kalınlık olay sayısı. Aynı aktöre bağlanan kurumlar bir araya toplanır.</p>', viz, "Kurum başına");
   var t0 = top[0] || { value: "—", left: 0, mid: 0, right: 0, none: 0 };
   return { id: "anlati-sorumlu",
