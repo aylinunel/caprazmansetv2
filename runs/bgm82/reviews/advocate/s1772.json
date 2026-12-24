@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Zonguldak'ta maden ocağından acı haber! İsimleri belli oldu",
+     "quote": "[sol · 08:24] Zonguldak'ta maden ocağında patlama: 3 can kaybı, 5 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Zonguldak'ta maden ocağındaki grizu patlamasında 3 kişi öldü, 5 kişi yaralandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Zonguldak'ta maden ocağında patlama! 3 madenci can verdi, isimleri belli oldu",
+     "quote": "[kisadalga · 11:25] Zonguldak’ta maden ocağında patlama: 3 ölü, 5 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı patlamada bir başlık ölenlerin kimliğini, diğeri ölü ve yaralı sayısını öne çıkarıyor (kişi ve sayı).",
-   "alternative_explanation": "İsimler sonradan açıklandığı için başlığa eklenmiş bir ayrıntı olabilir.",
+   "mechanism": "sol 'patlama: 3 can kaybı, 5 yaralı', kisadalga 'patlama: 3 ölü, 5 yaralı' diyor; başlıklar aynı ana iddiayı taşıyor, tutuklama başlıkları sonraki aşama.",
+   "alternative_explanation": "Farklar ayrıntı ve aşama farkı.",
    "missing_context": [
-    "İsimlerin açıklanma saati"
+    "Haber metinlerinin tamamı"
    ]
   },
   {

@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "yenisafak ve sozcu 'Sakatlığı belli oldu' diyor; başlıklar aynı.",
+   "alternative_explanation": "Diğer başlıklar sakatlanma anı, oyuncu sözleri ve MR sonucu gibi farklı aşamalar.",
+   "missing_context": [
+    "Kulübün sağlık açıklaması"
+   ]
+  }
+ ]
+}

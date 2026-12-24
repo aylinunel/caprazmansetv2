@@ -7,7 +7,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe Liverpool maçının hazırlıklarına başladı",
+     "quote": "Fenerbahçe - Liverpool maçının hakemi belli oldu",
      "kind": "behavioral"
     },
     {
@@ -19,7 +19,7 @@
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -27,13 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar hazırlık ve hakem ataması gibi ayrı olguları veriyor; hakem haberleri aynı noktada.",
-   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "cumhuriyet 'hakemi belli oldu', star 'Fransız hakem' diyor; aynı atama, star yalnızca uyruğu ekliyor. Hazırlık başlıkları ayrı olay.",
+   "alternative_explanation": "Uyruk bilgisi ayrıntı.",
+   "missing_context": [
+    "UEFA atama duyurusu"
+   ]
   },
   {
    "card_id": "word-choice",

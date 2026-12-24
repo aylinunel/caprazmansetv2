@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cafer Mahiroğlu soruşturmasında Hakan Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Halk TV operasyonu: Gazeteci Kürşad Oğuz gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu ve evrensel ikisi de 'gözaltına alındı' diyor. sozcu gözaltıyı Cafer Mahiroğlu soruşturmasına, evrensel kendi sözleriyle bir 'Halk TV operasyonu'na ve gazeteci kimliğine bağlıyor.",
+   "alternative_explanation": "İki ad aynı soruşturmanın iki adı olabilir; fark yalnızca adlandırma olabilir.",
+   "missing_context": [
+    "Soruşturmanın resmi adı ve kapsamı metinde yok."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 07:54] 234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 07:23] 26 yıl önce öldürülen Çağla Tuğaltay cinayetinde 5 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 07:22] Çağla Tuğaltay cinayetinde 26 yıl sonra operasyon: 5 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star 'gözaltı' haberini '234 parmak izi, 138 DNA örneği!' ile açıyor; TRT Haber ve Habertürk aynı olayı '5 gözaltı' (fiil: gözaltı/operasyon) ile veriyor. Star'ın eklediği esas olarak sayı ve ayrıntı olduğundan ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Adli tıp sayıları, aynı açıklamadan alınmış ayrıntı olabilir; vurgu farkı değil detay farkıdır.",
+   "missing_context": [
+    "Bakan açıklamasının tam metni",
+    "Gözaltı sayısının 7'ye çıktığı aşamanın zamanı"
+   ]
+  }
+ ]
+}

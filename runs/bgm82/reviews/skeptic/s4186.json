@@ -153,46 +153,44 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon soruşturması: AKP'li eski vekil Ertan Aydın tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında yeni gelişme: Ertan Aydın tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Eski AKP milletvekili Ertan Aydın yeniden gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında Ertan Aydın hakkında tutuklama istendi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında Ertan Aydın tutuklandı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar gözaltı, talep ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadakiler aynı noktayı taşıyor.",
-   "alternative_explanation": "Farklı yayın saatleri ve hikâyenin ilerlemesi.",
+   "mechanism": "sol 'tutuklandı' ve haberturk 'tutuklandı' aynı kararı veriyor; sol AKP'li eski vekil kimliğini ekliyor. sozcu 'gözaltına alındı' önceki aşamayı veriyor.",
+   "alternative_explanation": "Parti ve unvan kişiyi tanımlayan ayrıntı sayılabilir; haberturk sol'da olmayan bir nokta öne çıkarmıyor.",
    "missing_context": [
-    "Her başlığın yayın anındaki son durum"
+    "Tutuklama gerekçesi",
+    "Diğer şüphelilerin durumu"
    ]
   },
   {

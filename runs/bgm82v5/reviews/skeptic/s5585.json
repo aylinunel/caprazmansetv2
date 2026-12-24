@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti: Kardeş acısını paylaştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "yenisafak ve takvim 'taziye ziyareti' diyor; takvim yalnızca 'Kardeş acısını paylaştı' ayrıntısını ekliyor.",
+   "alternative_explanation": "Diğer başlıklar farklı kişilerin ayrı ziyaretlerini anlatıyor.",
+   "missing_context": [
+    "Ziyaretlerin sırası"
+   ]
+  }
+ ]
+}

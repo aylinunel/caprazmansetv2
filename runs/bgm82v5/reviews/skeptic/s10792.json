@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ailesinin yanında şehit etmişlerdi: Binbaşı Arslan Kulaksız'ın faili yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar ve haber7 ikisi de 'yakalandı' der; karar başa adaletin yerini bulmasını, haber7 saldırının koşullarını koyar. Her biri ötekinin vermediği bir noktayla açar.",
+   "alternative_explanation": "İkisi de olayın bilinen yönlerini hatırlatan yaygın duygusal başlık kalıpları olabilir.",
+   "missing_context": [
+    "Yakalamanın ayrıntıları",
+    "Bakanlık açıklamasının metni"
+   ]
+  }
+ ]
+}

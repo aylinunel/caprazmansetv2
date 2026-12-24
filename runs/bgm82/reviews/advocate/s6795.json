@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "KPSS Lisans'ın branş bazında sıralamaları yayımlandı",
+     "quote": "KPSS Lisans branş sıralamaları adayların erişimine açıldı, yerleştirmeye etkisi yok",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "2026 KPSS branş sıralamaları erişime açıldı",
+     "quote": "2026 KPSS lisans branş bazında sıralamaları açıklandı: Sıralama nasıl öğrenilir?",
      "kind": "behavioral"
     }
    ],
@@ -27,16 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Açıklama sonrası başlıklar aynı boyutu (sıralamaların yayımlanması) veriyor; önceki başlıklar farklı aşamaya ait.",
-   "alternative_explanation": "Sorgulama rehberi ya da yerleştirmeye etkisi gibi farklar ek bilgi.",
-   "missing_context": []
+   "mechanism": "sondakika 'erişimine açıldı', Evrensel 'açıklandı' ile aynı duyuruyu verir. sondakika yerleştirmeye etkisi olmadığını (sonuç), Evrensel sorgulama yolunu öne alır; ikincisi açıklayıcı ayrıntı olabilir.",
+   "alternative_explanation": "Etki bilgisi ÖSYM duyurusundan, sorgulama yolu hizmet haberciliğinden gelebilir; bazı başlıklar açıklanmadan önceki aşamadır.",
+   "missing_context": [
+    "ÖSYM duyurusunun metni yok."
+   ]
   },
   {
    "card_id": "word-choice",

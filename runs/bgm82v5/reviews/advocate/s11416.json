@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 05:54] KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 05:57] Son Dakika... 2026 KPSS ortaöğretim sonuçları açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[onedio · 07:44] KPSS Ortaöğretim Sonuçları Açıklandı: KPSS Sonucu Nasıl Öğrenilir?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "'Açıklandı' başlıkları (TRT Haber, Sözcü, Onedio) aynı fiili ve iddiayı veriyor; 'ne zaman açıklanacak' başlıkları farklı aşamadır.",
+   "alternative_explanation": "Farklar aşama ve hizmet bilgisidir.",
+   "missing_context": [
+    "ÖSYM duyurusu"
+   ]
+  }
+ ]
+}

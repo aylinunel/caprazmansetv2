@@ -123,16 +123,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 20:07] Polonya'da silahlı saldırı: 6 kişi öldü, 15 kişi yaralandı",
+     "quote": "Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 18:28] Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
+     "quote": "Polonya'da silahlı saldırı! Çok sayıda ölü ve yaralı var",
      "kind": "behavioral"
     }
    ],
@@ -147,18 +147,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar saldırı ve kayıpları veriyor; rakam farkları farklı saatlerdeki bilançolardan, \"yargı krizi sonrası\" ise arka plan ifadesinden ibaret.",
-   "alternative_explanation": "Erken saatlerde rakam belirsizliği ve bağlam eklemesi; başlığın konusu yine saldırı.",
+   "mechanism": "takvim 'silahlı saldırı', sabah 'silahlı saldırı': aynı olay. takvim yalnızca 'yargı krizi sonrası' arka plan ibaresini ekliyor; bunun ayrı bir boyut mu ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Zaman bağlamını veren bir arka plan cümlesi olabilir; nedensellik iddia edilmiyor.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Saldırının yargı kriziyle bağına dair resmi bilgi",
+    "Sayıların gelişen haberle değişmesi"
    ]
   },
   {

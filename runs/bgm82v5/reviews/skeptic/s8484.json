@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HABAŞ demir çelik fabrikasında patlama: Altı gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aliağa'da HABAŞ demir çelik fabrikasında patlama: 17 kişi öldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'patlama'; diken gözaltıları, bbcturkce can kaybını öne alıyor. Ancak gözaltılar patlamadan sonraki ayrı bir adım olduğundan aynı aşamada olunup olunmadığı belirsiz.",
+   "alternative_explanation": "Farklı vurgu, haberlerin farklı saatlerde ve olayın farklı aşamalarında yazılmasından kaynaklanabilir.",
+   "missing_context": [
+    "Gözaltıların hangi saatte duyurulduğu",
+    "Aynı saatte yayımlanan başlıkların karşılaştırması"
+   ]
+  }
+ ]
+}

@@ -94,16 +94,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bekir Bozdağ paylaşımlarına soruşturma; 69 hesaba erişim engeli",
+     "quote": "Merhum bakan Bekir Bozdağ’ın hatırasına çirkin saldırı: 69 hesaba erişim engeli",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bekir Bozdağ’ın vefatı sonrası çirkin saldırı! Başsavcılık harekete geçti: 69 hesaba erişim engeli",
+     "quote": "Bekir Bozdağ’ın vefatının ardından yapılan paylaşımlara soruşturma: 69 sosyal medya hesabına erişim engeli",
      "kind": "behavioral"
     }
    ],
@@ -118,12 +118,15 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bazı başlıklar paylaşımları 'çirkin saldırı' olarak nitelerken diğerleri soruşturma ve erişim engelini öne çıkarıyor; ancak nitelemeli başlıklar da aynı tedbiri veriyor.",
-   "alternative_explanation": "Nitelemeli sözcük farklı bir boyuttan çok değer yüklü dil olabilir; başlıkların tamamının ana noktası soruşturma ve erişim engelidir. Nitelemenin savcılık açıklamasından gelip gelmediği belirsiz.",
+   "mechanism": "Ana fiiller: ahaber 'erişim engeli' (getirildi), t24 'soruşturma: erişim engeli'; aynı başsavcılık işlemi. ahaber başlığı paylaşımları merhumun hatırasına 'çirkin saldırı' olarak nitelendirip mağdur tarafını öne alıyor; t24 ise soruşturmanın kendisini öne alıyor ve paylaşımları nitelendirmiyor. Nitelendirme tırnak içinde ya da bir konuşmacıya atfedilmiş değil.",
+   "alternative_explanation": "ahaber'in nitelemesi başsavcılık açıklamasındaki 'hakaret' suç tanımının özeti olabilir; fark vurgu değil üslup farkı olarak da görülebilir.",
    "missing_context": [
     "Başsavcılık açıklamasının tam metni",
     "Engellenen paylaşımların içeriği"

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Malatya'da askeri helikopter düştü: 4 asker şehit",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son dakika haberi: Malatya'da helikopter düştü: 4 asker şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sozcu 'düştü', haberturk 'düştü': aynı kaza. Başlıkların hepsi düşüş ve 4 şehit ana iddiasını taşıyor; farklar yer, tip veya kaynak gibi ayrıntılar.",
+   "alternative_explanation": "Kurumlar aynı resmi açıklamayı aktarıyor.",
+   "missing_context": [
+    "Kaza nedenine ilişkin resmi bilgi"
+   ]
+  }
+ ]
+}

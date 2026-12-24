@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 11:15] Fon vurgununda yeni gelişme: Bulls Yatırım Başkanı Kemal Akkaya yeniden gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 11:07] Fon soruşturmasında Bulls Yatırım Yönetim Kurulu Başkanı Kemal Akkaya gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ana fiiller: karar 'gözaltında', haberler 'gözaltına alındı'. karar olayı 'vurgun' diye adlandırıyor; ancak bu ayrı bir boyuttan çok aynı iddiaya eklenen bir nitelendirme olabilir.",
+   "alternative_explanation": "Başlıklar aynı gözaltını veriyor; 'yeniden', '3. kez' gibi farklar ayrıntı düzeyinde.",
+   "missing_context": [
+    "Soruşturmanın resmi adlandırması",
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

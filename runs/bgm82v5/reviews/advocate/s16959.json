@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[evrensel · 08:48] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dha ve evrensel 'servis aracı çarpıştı: 7 yaralı' der; ana iddia aynıdır. Mecidiyeköy kazası ayrı bir olaydır.",
+   "alternative_explanation": "Başlıklar aynı ajans bilgisine dayanıyor.",
+   "missing_context": [
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

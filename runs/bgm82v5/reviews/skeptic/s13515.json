@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 14:31] DEM Parti heyeti 18.kez İmralı'ya gitti: Gündem İzleme Komisyonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haber7 · 14:47] DEM Parti heyeti, İmralı'ya gitti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 15:09] DEM Parti heyeti İmralı'ya gitti! Süreçteki son durum konuşulacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "takvim '18.kez İmralı'ya gitti', haber7 'İmralı'ya gitti', akit 'gitti! ... konuşulacak' diyor; ziyaret sayısı ve gündem ayrıntı.",
+   "alternative_explanation": "Gitti, görüştü ve döndü farklı aşamalar; aynı aşamadaki başlıklar aynı iddiayı taşıyor.",
+   "missing_context": [
+    "Görüşmenin içeriği"
+   ]
+  }
+ ]
+}

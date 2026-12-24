@@ -99,21 +99,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 18:22] Azerbaycan talep etmişti: Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
+     "quote": "[sol · 16:25] Azerbaycan istemişti: Erdoğan, başdanışmanı Oktay Saral'ı görevden aldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[milligazete · 18:59] Başörtüsü yasağına karşı çıkıp Azerbaycan'ın tepkisini çekmişti! Cumhurbaşkanı Başdanışmanı Oktay Saral görevden alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[evrensel · 16:41] Cumhurbaşkanı Başdanışmanı Oktay Saral görevinden alındı",
      "kind": "behavioral"
     }
    ],
@@ -123,25 +118,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevden almada bir başlık Azerbaycan'ın talebini, diğeri Saral'ın başörtüsü tutumunu öne koyuyor.",
-   "alternative_explanation": "Bu ifadeler başlığın asıl noktası aynı iken eklenen arka plan cümleleri olabilir; talep iddiası doğrulanmamış.",
+   "mechanism": "sol 'görevden aldı', milligazete 'görevden alındı'. Aynı görevden alma aşaması; sol Azerbaycan'ın talebini, milligazete Saral'ın başörtüsü yasağına karşı çıkmasını öne alıyor.",
+   "alternative_explanation": "İki neden aynı olay zincirinin parçaları olabilir; farklılık bilgi erişiminden kaynaklanabilir. Sonraki başlıklar istifa aşamasında.",
    "missing_context": [
-    "Görevden almanın resmi gerekçesi",
-    "Azerbaycan talebi iddiasının kaynağı"
+    "Görevden alma ile istifa açıklaması arasındaki ilişki"
    ]
   },
   {

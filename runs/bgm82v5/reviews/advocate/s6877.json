@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İspanya Ulaştırma Bakanı Óscar Puente, tren faciasından altı gün sonra istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İspanya'da 69 kişinin öldüğü tren kazası sonrası Ulaştırma Bakanı Puente istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel ve Hürriyet 'istifa etti' fiiliyle aynı istifayı verir. Fark yalnızca süre ve ölü sayısı gibi ayrıntılarda; ana iddia aynı.",
+   "alternative_explanation": "Süre ve ölü sayısı haberin standart ayrıntılarıdır.",
+   "missing_context": [
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
+   ]
+  }
+ ]
+}

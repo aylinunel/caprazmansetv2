@@ -12,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "KYK burs ve kredi sonuçları açıklandı: Öğrenciler sonuçlarını nasıl öğrenecek?",
+     "quote": "KYK burs ve öğrenim kredisi başvuru sonuçları açıklandı",
      "kind": "behavioral"
     }
    ],
@@ -29,13 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı duyuruyu veriyor; sorgulama bilgisi eklemek açıklayıcı ayrıntı.",
-   "alternative_explanation": "Hizmet haberi kalıbı okura yol göstermeyi amaçlıyor olabilir.",
-   "missing_context": []
+   "mechanism": "İki başlık da sonuçların açıklandığını aynı sözlerle veriyor.",
+   "alternative_explanation": "Başlıklar bakanlık duyurusunu aktarıyor.",
+   "missing_context": [
+    "Bakanlık duyurusu"
+   ]
   },
   {
    "card_id": "word-choice",

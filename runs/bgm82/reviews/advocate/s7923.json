@@ -140,26 +140,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 14:27] Fon soruşturmasında BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
+     "quote": "BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 14:28] Fon soruşturmasında BDDK Daire Başkanı Bilal Soysal tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dwturkce · 11:04] Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[turkiyegz · 10:31] Fon soruşturmasında 4 tutuklama daha! Eski SPK Başkan Vekili ve BDDK Daire Başkanı da listede",
+     "quote": "Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -174,17 +164,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "dwturkce ve turkiyegz tutuklamayı toplam tutuklu/tutuklama sayısı üzerinden, diğerleri tek bir kişinin tutuklanması üzerinden veriyor (sayı ile kişi).",
-   "alternative_explanation": "Toplam sayı ek bir rakam olabilir; turkiyegz birden fazla kişinin tutuklanmasını içeren daha geniş bir olguyu veriyor.",
+   "mechanism": "sondakika 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. dwturkce yalnızca tutuklu sayısını (118) ekliyor; ana iddia aynı.",
+   "alternative_explanation": "Sayı eklemesi bağlam ayrıntısıdır.",
    "missing_context": [
-    "Diğer tutuklamaların aynı karar olup olmadığı"
+    "Diğer tutuklamalarla ilişki"
    ]
   },
   {

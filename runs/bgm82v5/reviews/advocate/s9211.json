@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İran savaşı hesapları bozdu: TCMB enflasyon tahminini yükseltti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası enflasyon tahminini yükseltti: İşte emekli ve memur maaşlarında yeni zam hesabı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "dwturkce ve karar ikisi de 'yükseltti' diyor; aynı tahmin güncellemesi. dwturkce nedeni (İran savaşı) öne çıkarıyor, karar emekli ve memur maaşlarına etkisini öne koyuyor.",
+   "alternative_explanation": "Kurumlar kendi okur kitlesinin ilgisine göre neden ya da sonuç boyutunu seçmiş olabilir.",
+   "missing_context": [
+    "Enflasyon Raporu sunumunun tam metni"
+   ]
+  }
+ ]
+}

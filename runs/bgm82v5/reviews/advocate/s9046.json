@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kozinoğlu soruşturmasında yeni gelişme: Başsavcılık, Adli Tıp raporuna itiraz etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başsavcılıktan Kaşif Kozinoğlu'nun ölümüne ilişkin hazırlanan rapora itiraz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sol 'itiraz etti', sozcu 'itiraz': aynı itiraz. Başlıklar aynı ana iddiayı taşıyor.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinde.",
+   "missing_context": [
+    "İtirazın gerekçesi"
+   ]
+  }
+ ]
+}

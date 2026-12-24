@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturması Borsa İstanbul'un yönetimine uzandı: Korkmaz Enes Ergun'a tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Korkmaz Enes Ergun'a tutuklama talebi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "karar 'tutuklama talebi', haberturk 'tutuklama talebi': aynı aşama. karar soruşturmanın kapsamını öne koyuyor; bu, ana iddiaya eklenmiş bir bağlam ayrıntısı da sayılabilir.",
+   "alternative_explanation": "Kapsam ibaresi kişinin unvanını açıklayan bir tanımlayıcı olabilir.",
+   "missing_context": [
+    "Diğer kurumların kapsam vurgusu yapıp yapmadığı"
+   ]
+  }
+ ]
+}

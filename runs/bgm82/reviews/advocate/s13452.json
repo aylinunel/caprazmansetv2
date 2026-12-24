@@ -101,12 +101,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "quote": "[aksam · 07:43] Kamuda 1170 kişilik istihdam fırsatı! İçişleri Bakanlığı personel alımı yapacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
+     "quote": "[birgun · 07:47] İçişleri Bakanlığı 1170 personel alacak: Başvuru şartları ve tarihleri açıklandı",
      "kind": "behavioral"
     }
    ],
@@ -128,9 +128,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı alım duyurusunu veriyor.",
-   "alternative_explanation": "Farklılıklar ek ayrıntı düzeyinde.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'personel alımı yapacak/alacak' diyor; farklar başvuru şartı gibi ayrıntılar. Sağlık ve Jandarma başlıkları ayrı olaylar.",
+   "alternative_explanation": "Hizmet haberi kalıpları başlık farkını açıklar.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "consequence-framing",

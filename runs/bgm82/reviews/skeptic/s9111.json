@@ -206,17 +206,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 16:58] Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
+     "quote": "Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 17:03] Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sondakika · 15:02] Nvidia CEO'su Huang istifa etti, New York borsası düşüşle açıldı",
+     "quote": "Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
      "kind": "behavioral"
     }
    ],
@@ -226,8 +221,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -235,17 +229,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir grup başlık piyasa kaybı üzerinden, başka bir başlık ahlaki skandal üzerinden veriyor: piyasa etkisi ile kişisel skandal ayrı boyutlar.",
-   "alternative_explanation": "Ekonomi ve genel haber odaklı kurumlar kendi okurlarının ilgisine göre farklı yönleri öne çıkarmış olabilir; skandal istifanın bildirilen gerekçesi.",
+   "mechanism": "akit 'istifa etti', haber7 'istifa etti': aynı istifa. akit skandalı (neden) öne koyuyor, haber7 hisselerdeki düşüşü (sonuç/maliyet) öne koyuyor.",
+   "alternative_explanation": "Kurumların ekonomi ve magazin ağırlıklı yayın profilleri farklı olabilir.",
    "missing_context": [
-    "İstifa açıklamasının resmi gerekçesi",
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "İstifanın şirketçe açıklanan gerekçesi",
+    "Hisse hareketinin istifayla zaman ilişkisi"
    ]
   }
  ]

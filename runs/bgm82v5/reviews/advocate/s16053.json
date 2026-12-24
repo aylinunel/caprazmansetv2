@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 09:32] Kırklareli'nde fabrikada patlama: 7 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 09:38] Kırklareli'de mama fabrikasında patlama, yaralılar var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'patlama: 7 işçi yaralandı', haberler 'patlama, yaralılar var' der; fark yalnızca sayı ve yer ayrıntısıdır.",
+   "alternative_explanation": "Erken saatte yaralı sayısı bilinmiyor olabilir.",
+   "missing_context": [
+    "Resmi yaralı sayısı"
+   ]
+  }
+ ]
+}

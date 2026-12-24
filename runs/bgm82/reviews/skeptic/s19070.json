@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -12,17 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "[haberturk · 22:00] Fed yılın son faiz kararını açıkladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Merkez Bankası faiz kararını açıkladı: “İhtiyaç halinde para politikası daha da sıkılaştırılabilir” vurgusu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Merkez Bankası yılın son faiz kararını açıkladı",
+     "quote": "Fed yılın son faiz kararını açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -37,21 +27,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Fed kararında bir başlık kararı Trump açısından bir kayıp olarak sunuyor, diğerleri yalnızca kararın açıklandığını bildiriyor; TCMB kararında bir başlık bankanın kendi cümlesini öne çıkarıyor.",
-   "alternative_explanation": "\"Trump'ın istediği olmadı\" kararın yönünü anlatan bir bağlam eki olabilir; TCMB vurgusu bankanın kendi ifadesi. Metin Fed, TCMB ve Kanada kararlarını bir arada içeriyor.",
+   "mechanism": "aksam ve haberturk ikisi de 'açıkladı' der (Fed kararı); aksam başa Trump'ın isteğinin karşılanmamasını, yani kimin kaybettiğini koyar, duyuruyu ikinci sıraya iter.",
+   "alternative_explanation": "Trump'ın faiz indirimi talebi kamuya açıktı; bağlam ekleme habercilik pratiği olabilir.",
    "missing_context": [
-    "Fed kararının yönü ve büyüklüğü",
-    "Trump'ın talebinin ne olduğu",
-    "TCMB kararının içeriği"
+    "Bu karşılaştırma Fed kararına dayanır, olayın kendisi olan TCMB kararına değil",
+    "Fed'in kararının yönü"
    ]
   },
   {

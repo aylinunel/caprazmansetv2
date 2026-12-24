@@ -57,11 +57,6 @@
      "source": "text",
      "quote": "Peru'da 6,7 büyüklüğünde deprem: 15 kişi yaralandı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Peru'da 6,7 büyüklüğünde deprem! Başkent Lima'da panik",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -70,7 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     },
     {
@@ -78,15 +73,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı depremi veriyor; farklar hasar bilgisi ve paniğe dair ayrıntılarda, yaralı bilgisi sonraki bir aşamaya ait.",
-   "alternative_explanation": "Farklar bilginin geliş zamanından ve ayrıntıdan geliyor; metindeki diğer depremler ayrı olgular.",
+   "mechanism": "yenisafak ve cumhuriyet aynı depremi bildirir; fark hasar bilgisidir ve zamanla güncellenmiştir. Ana iddia aynıdır; diğer depremler ayrı olgulardır.",
+   "alternative_explanation": "Fark ilk ve sonraki resmi bilgilerden gelir.",
    "missing_context": [
-    "Resmi hasar ve yaralı bilgisi"
+    "Kesin hasar bilgisi"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Karabağ Zaferi'nin 6. yılını kutladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan Karabağ Zaferi'nin 6. yıl dönümünü kutladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'Erdoğan ... 6. yılını kutladı', ntv 'Erdoğan ... yıl dönümünü kutladı' diyor; aynı ana iddia. Diğer başlıklar farklı kişilerin kutlamaları ya da farklı aşamalar.",
+   "alternative_explanation": "Başlıklar farklı kişilerin ayrı mesajlarını aktarıyor.",
+   "missing_context": [
+    "Erdoğan'ın mesajının metni"
+   ]
+  }
+ ]
+}

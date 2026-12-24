@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[takvim · 08:10] Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 14:07] Beşiktaş, UEFA Avrupa Ligi'nde Bayer Leverkusen'e 4-0 mağlup oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim 'yenildi', ahaber 'mağlup oldu' der; takvim yalnızca yer ve 'farklı' nitelemesini ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Skor farkını vurgulamak spor haberciliğinde olağandır.",
+   "missing_context": [
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

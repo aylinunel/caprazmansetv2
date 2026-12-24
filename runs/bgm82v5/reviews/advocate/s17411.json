@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 16:25] Gaziemir kooperatif davasında ilk duruşmada tahliye kararı; tutuklu yargılandığı dava kalmayan Tunç Soyer 1 yıl 5 ay sonra serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 20:38] Son dakika... Tunç Soyer'e tahliye kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 22:13] Eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer 518 gün sonra özgür",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "T24 'tahliye kararı' haberini 'tutuklu yargılandığı dava kalmayan' bilgisiyle veriyor; Sözcü yalnızca 'tahliye kararı'nı veriyor; Bianet '518 gün sonra özgür' diyor. Eklenenlerin süre ayrıntısı mı yoksa ayrı bir boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Süre ve tutukluluk durumu ayrıntı olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Mahkeme kararının tam metni"
+   ]
+  }
+ ]
+}

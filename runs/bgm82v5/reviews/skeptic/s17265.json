@@ -1,0 +1,62 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, Yusuf Ziya Kavakçı'yı son yolculuğuna uğurladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Prof. Dr. Yusuf Ziya Kavakçı'ya veda! Başkan Erdoğan cenazeye katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ömrünü ilme adayan Prof. Dr. Yusuf Ziya Kavakçı hayatını kaybetti! Başkan Erdoğan'dan taziye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yusuf Ziya Kavakçı hayatını kaybetti! Cenaze programı belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Cenaze aşamasında ana fiiller: aa 'katıldı', karar 'uğurladı', ahaber 'katıldı'; aynı ana iddiayı taşıyorlar, ahaber yalnızca 'veda' ekliyor. Vefat başlıklarındaki farklar 'İlahiyatçı', 'İlim adamı' gibi unvan ayrıntıları; takvim'in taziye, turkiyegz'in cenaze programı eklemeleri ise farklı olgular ve aşamalar.",
+   "alternative_explanation": "Farklılıklar haberin vefat, taziye ve cenaze aşamalarında yazılmasından kaynaklanıyor; aynı aşamadaki başlıklar aynı iddiayı veriyor.",
+   "missing_context": [
+    "Başlıkların hangi gün yayımlandığı",
+    "Cenaze töreni haberlerinin tam metni"
+   ]
+  }
+ ]
+}

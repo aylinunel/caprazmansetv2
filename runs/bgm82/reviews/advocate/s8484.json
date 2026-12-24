@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "HABAŞ demir-çelik fabrikasında patlama: 17 işçi hayatını kaybetti, 1'si ağır 12 işçi yaralı",
+     "quote": "[sol · 09:49] HABAŞ demir-çelik fabrikasında patlama: 17 işçi hayatını kaybetti, 1'si ağır 12 işçi yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İzmir'de demir çelik fabrikasında patlama: 17 ölü, 12 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "HABAŞ demir çelik fabrikasında patlama: 6 kişi gözaltına alındı",
+     "quote": "[takvim · 12:43] İzmir Aliağa’daki HABAŞ fabrikasında patlama: 17 ölü, 12 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -32,15 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıkların çoğu can kaybını veriyor; gözaltı ve savcı görevlendirme başlıkları sonraki aşamalara ait olabilir, farkın boyut mu ayrıntı mı olduğu belirsiz.",
-   "alternative_explanation": "Farklı saatlerde yayımlanan başlıklar gelişen olayın farklı anlarını yansıtıyor.",
+   "mechanism": "sol 'patlama: 17 işçi hayatını kaybetti', takvim 'patlama: 17 ölü, 12 yaralı' diyor; ikisi aynı ana iddiayı taşıyor, fark yalnızca sayı ve şirket adı. Gözaltı ve savcı başlıkları sonraki aşamaları veriyor.",
+   "alternative_explanation": "Farklar haberin gelişen aşamalarından kaynaklanıyor.",
    "missing_context": [
-    "Gözaltıların hangi saatte duyurulduğu",
-    "Haber gövdeleri"
+    "Can kaybının saat saat güncellenmesi"
    ]
   },
   {

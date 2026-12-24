@@ -54,21 +54,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İçişleri Bakanı Çiftçi, kayyum iadelerini 'sürece' bağladı: \"Yeni iadeler olabilir\"",
+     "quote": "[ntv · 20:32] İçişleri Bakanı Çiftçi: Yeni göreve iadeler olabilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İçişleri Bakanı Çiftçi: Belediyelerde yeni göreve iadeler olabilir",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bakan Çiftçi: Sürecin ilerlemesine bağlı olarak yeni göreve iadeler olabilir",
+     "quote": "[evrensel · 20:48] İçişleri Bakanı Mustafa Çiftçi’den kayyım açıklaması: “8 DEM’li 3 CHP’li belediye var, yeni iadeler olabilir”",
      "kind": "behavioral"
     }
    ],
@@ -78,21 +73,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": []
     }
    ],
-   "mechanism": "Birgün başlığı iadelerin 'sürece' bağlanmasını, haber7 iade ihtimalini öne çıkarıyor; ancak trthaber de koşulu başlığa alıyor, fark ayrıntı düzeyinde kalabilir.",
-   "alternative_explanation": "Koşul ifadesi Bakan'ın kendi sözü; kurumlar alıntının farklı uzunlukta bölümünü başlığa almış olabilir.",
+   "mechanism": "Ana fiiller: ntv ve evrensel 'iadeler olabilir'. Başlıklar aynı ana iddiayı veriyor; farklılıklar Bakan'a atfedilen sözlerde ya da belediye sayısı gibi ayrıntılarda.",
+   "alternative_explanation": "Başlıklar bir konuşmacının açıklamasını aktarıyor; vurgu kurumun değil konuşmacının.",
    "missing_context": [
-    "Bakan'ın açıklamasının tam metni",
-    "'Süreç' kavramının bağlamı"
+    "Açıklamanın tam metni"
    ]
   },
   {

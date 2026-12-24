@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon soruşturması derinleşiyor! Umut Güner gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Dünya Gazetesi’nin ortağı Umut Güner gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Dünya Gazetesi'nin patronu Umut Güner fon soruşturmasından gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Umut Güner gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı gözaltıyı veriyor; sahip/ortak/patron farkı kimlik ayrıntısı.",
-   "alternative_explanation": "Kimlik tanımı farkı ayrı bir boyut oluşturmuyor; konu her yerde gözaltı.",
+   "mechanism": "İki başlığın ana fiili 'gözaltına alındı'. aksam soruşturmanın genişlemesini, sozcu kişinin gazete ortaklığını öne alıyor; ancak unvan ve suçlama ifadesi ayrıntı sayılabileceği için ayrı boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Başlıklar aynı ana iddiayı yapıyor ve yalnızca kimlik ya da soruşturma adı ekliyor olabilir.",
    "missing_context": [
-    "Güner'in şirketteki resmi unvanı"
+    "Gözaltının gerekçesi"
    ]
   },
   {

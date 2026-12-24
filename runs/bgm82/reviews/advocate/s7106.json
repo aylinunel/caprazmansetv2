@@ -153,26 +153,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 10:48] Eski bakan Fatma Betül Sayan Kaya fon soruşturması kapsamında tutuklandı",
+     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[anka · 02:31] Eski Bakan Fatma Betül Sayan Kaya tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[agos · 09:50] AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[vatan · 09:22] SPK soruşturması: Fatma Betül Sayan Kaya tutuklandı!",
+     "quote": "Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -187,18 +177,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Tutuklama aşamasında bazı başlıklar kişinin parti kimliğini (AKP'li), bazıları soruşturmanın türünü (SPK) öne çıkarıyor; ancak bu fark ayrı bir boyuttan çok ek nitelendirme olabilir.",
-   "alternative_explanation": "Başlıklar farklı aşamaları (ifadeye çağrı, adliye, tutuklama talebi, tutuklama) veriyor; farklar çoğunlukla aşama ve ayrıntı farkı.",
+   "mechanism": "agos 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. agos başlığı kişinin AKP'li olduğunu öne çıkarıyor, dwturkce olayı 'Fon krizi' bağlamına yerleştiriyor.",
+   "alternative_explanation": "AKP'li ifadesi kişiyi tanıtan bir unvan olarak da okunabilir; fark kurum üslubundan kaynaklanabilir.",
    "missing_context": [
-    "Parti kimliği vurgusunun haberin ana noktasını değiştirip değiştirmediği",
-    "Haber metinlerinin tamamı"
+    "Haberlerin tam metni",
+    "Kurumların benzer haberlerdeki etiketleme alışkanlığı"
    ]
   },
   {

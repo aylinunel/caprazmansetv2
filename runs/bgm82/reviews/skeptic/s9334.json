@@ -101,22 +101,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı",
+     "quote": "İzmir merkezli FETÖ operasyonu: 14 ilde 29 şüpheli gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "14 ilde FETÖ operasyonu: 29 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ankara'da FETÖ operasyonu: 6 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Osmaniye’de FETÖ operasyonu: 5 gözaltı",
+     "quote": "14 ilde FETÖ operasyonu: 29 şüpheli gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -132,18 +122,13 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı İzmir operasyonunu veren başlıklar aynı boyutu öne çıkarıyor; diğer başlıklar ayrı operasyonlar.",
-   "alternative_explanation": "Başlık farkları farklı olayların aynı kümede toplanmasından kaynaklanıyor.",
+   "mechanism": "yenisafak ve hurriyet 'gözaltına alındı' fiilini kullanıyor; hurriyet yalnızca İzmir bilgisini atlıyor.",
+   "alternative_explanation": "Metindeki diğer başlıklar farklı illerdeki ayrı operasyonlara ait.",
    "missing_context": [
-    "Olay kümesindeki operasyonların ayrıştırılması"
+    "Operasyonların birbirinden ayrı olup olmadığı"
    ]
   },
   {

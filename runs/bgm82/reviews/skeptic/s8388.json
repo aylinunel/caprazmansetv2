@@ -3,26 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 10:12] Fatma Betül Sayan Kaya’nın ifadesi ortaya çıktı",
+     "quote": "[aksam · 11:08] İşte tutuklanma gerekçesi! Kaya'nın hakimlik ifadesi ortaya çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[t24 · 09:04] Tutuklanan Fatma Betül Sayan Kaya, suçlamaları reddetti: Eşimle birikimimizi değerlendirmek istedik",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 09:56] Fatma Betül Sayan Kaya'nın hakimlik ifadesi ortaya çıktı: Mesleği ev hanımı, aylık geliri 500 bin lira",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 10:04] Fatma Betül Sayan Kaya’nın hakimlik ifadesi ortaya çıktı: 'Ev hanımıyım' dedi, siyasileri işaret etti",
+     "quote": "[tgrt · 10:53] Fatma Betül Sayan Kaya'nın ifadesi ortaya çıktı: Aylık geliri dikkat çekti",
      "kind": "behavioral"
     }
    ],
@@ -32,23 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ifadeden farklı bölümleri öne çıkarıyor: savunma, gelir, siyasilere atıf.",
-   "alternative_explanation": "Seçilen bölümler konuşmacının kendi sözleri; ifadeden farklı ayrıntı seçimi farklı boyut sayılmayabilir.",
+   "mechanism": "aksam 'ifadesi ortaya çıktı', tgrt 'ifadesi ortaya çıktı'. Aynı ifade haberi; aksam kendi sözleriyle tutuklanma gerekçesini, tgrt aylık geliri öne alıyor.",
+   "alternative_explanation": "İfade uzun olduğu için kurumlar farklı bölümleri seçmiş olabilir.",
    "missing_context": [
     "İfadenin tam metni"
    ]

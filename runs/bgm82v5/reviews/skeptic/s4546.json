@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti'ye katılım açıklamasına saatler kala Bakırköy Belediyesi'ne operasyon: 68 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakırköy Belediyesi'ne operasyon: 68 kişi hakkında gözaltı kararı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'gözaltı kararı' (verildi). karar başlığı operasyonu belediyenin siyasi geçiş zamanlamasına bağlayan bağlamı öne alıyor; milligazete yalnızca operasyonu ve sayıyı veriyor.",
+   "alternative_explanation": "Zamanlama bilgisi kamuoyunca bilinen bir gelişme olduğu için haber değeri taşıyan bir arka plan olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Yeni Parti açıklamasının kamuya ne zaman duyurulduğu",
+    "Diğer kurumların ledelerinde bu bağlamın yer alıp almadığı"
+   ]
+  }
+ ]
+}

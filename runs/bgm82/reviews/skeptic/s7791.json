@@ -104,12 +104,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberler · 00:12] 11 üniversiteye rektör atandı",
+     "quote": "Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 00:06] Erdoğan’dan 11 üniversiteye rektör ataması: Kararlar Resmi Gazete’de",
+     "quote": "11 üniversiteye Rektör ataması Resmi Gazete'de",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 üniversiteye rektör atandı: 7'sinde isim değişti",
      "kind": "behavioral"
     }
    ],
@@ -127,15 +132,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı atamayı veriyor; atayanın adının yazılması ya da kaç isim değiştiği ek ayrıntı.",
-   "alternative_explanation": "Resmi Gazete kararının imza sahibini belirtmek bilgi eklemesi olabilir.",
+   "mechanism": "karar 'atama', hurriyet 'atama', memurlar 'atandı': aynı karar; atayanın adı ve değişen isim sayısı yalnızca ayrıntı.",
+   "alternative_explanation": "Atamayı yapanı belirtmek kimliği tanıtan ayrıntıdır.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Atanan isimlerin listesi"
    ]
   },
   {

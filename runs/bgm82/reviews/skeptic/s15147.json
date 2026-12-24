@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -27,17 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı atamayı veriyor; fon soruşturmasına gönderme arka plan cümlesi olarak ekleniyor.",
-   "alternative_explanation": "Selefin soruşturması atamanın bağlamıdır; ana nokta değişmiyor.",
+   "mechanism": "Başlıklarda ana fiil 'atandı'. karar atamayı fon vurgununa bağlıyor; bu ayrı bir boyut mu yoksa bir arka plan cümlesi mi, kesin değil.",
+   "alternative_explanation": "Fon bağlantısı ve selefin adı, atamayı açıklayan arka plan olabilir.",
    "missing_context": [
-    "Atamanın gerekçesi"
+    "Atamanın gerekçesi metinde yok."
    ]
   },
   {

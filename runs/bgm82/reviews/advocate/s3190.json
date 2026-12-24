@@ -57,21 +57,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA | Esenyurt Belediyesi'ne rüşvet operasyonu: 17 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Esenyurt Belediyesi'ne rüşvet ve ihaleye fesat operasyonu: 17 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -81,23 +76,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı Esenyurt operasyonunda başlıklar sayıyı, suç türünü ya da başkan yardımcısını öne çıkarıyor.",
-   "alternative_explanation": "Suç türü ve kimlik bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir; metinde başka belediyelere ait ayrı olaylar da var.",
+   "mechanism": "Star ve Milli Gazete 'gözaltı' ile aynı operasyonu verir; fark suç tanımı ve unvan ayrıntısında. Bayraklı ve Çeşme başlıkları ayrı olaylardır.",
+   "alternative_explanation": "Suç adı ve unvan ayrıntıdır.",
    "missing_context": [
-    "Başsavcılık açıklamasının tam metni"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

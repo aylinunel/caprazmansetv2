@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberler · 23:24] ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti: ABD'de cuma namazı sırasında camiye silahlı saldırı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti: ABD'de cuma namazı sırasında camiye silahlı saldırı",
+     "quote": "[haberler · 23:24] ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
      "kind": "behavioral"
     },
     {
@@ -41,11 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı saldırıda bir başlık kayıp sayısını, bir diğeri saldırıdan önceki tehdidi, bir diğeri saldırganın akıbetini öne çıkarıyor.",
-   "alternative_explanation": "Bilgiler saat saat geliyordu; başlıklar o an ellerindeki farklı bilgileri vermiş olabilir.",
+   "mechanism": "karar 'İki gün önce tehdit edilmişti: ... silahlı saldırı' ile önceki tehdidi, haberler 'silahlı saldırı: 1 ölü, 1 yaralı' ile kaybı, turkiyegz 'Müslümanları hedef alan saldırgan öldürüldü' ile saldırganı öne çıkarır.",
+   "alternative_explanation": "Erken saatlerde farklı ajans bilgileri kullanılmış olabilir.",
    "missing_context": [
-    "Tehdit iddiasının kaynağı",
-    "Haberlerin tam metni"
+    "Polis açıklamasının tamamı"
    ]
   },
   {

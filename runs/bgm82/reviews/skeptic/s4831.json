@@ -97,21 +97,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü'nde zincirleme trafik kazası",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü'nde 5 araçlı zincirleme kaza",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü ve Avrasya Tüneli trafiğe kapanıyor",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
      "kind": "behavioral"
     }
    ],
@@ -126,16 +121,16 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Kaza başlıkları aynı noktayı veriyor; maraton kapanışı ayrı bir olgu.",
-   "alternative_explanation": "Farklılık ayrı olayların aynı kümeye girmesinden ve araç sayısı ayrıntısından kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "anka 'girişinde kaza', takvim '4 araç birbirine girdi' diyor; takvim 'İstanbul'u kilitleyen' etkisini başa koyuyor.",
+   "alternative_explanation": "Trafiğe etkisi bir kaza haberinde olağan ayrıntı olabilir; ayrı boyut olduğu belirsiz.",
+   "missing_context": [
+    "Trafik yoğunluğunun süresi",
+    "Kapanış haberlerinin ayrı olay olduğu"
+   ]
   },
   {
    "card_id": "fear-appeal",

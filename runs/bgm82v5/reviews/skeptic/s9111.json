@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Teknoloji devinde ahlaksızlık depremi! Adı yasak aşk skandallarına karışan NVIDIA CEO’su Jensen Huang istifa etti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Son Dakika: Nvidia CEO’su Jensen Huang istifa etti! Hisseler çakıldı...",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "akit 'istifa etti', haber7 'istifa etti': aynı istifa. akit skandalı (neden) öne koyuyor, haber7 hisselerdeki düşüşü (sonuç/maliyet) öne koyuyor.",
+   "alternative_explanation": "Kurumların ekonomi ve magazin ağırlıklı yayın profilleri farklı olabilir.",
+   "missing_context": [
+    "İstifanın şirketçe açıklanan gerekçesi",
+    "Hisse hareketinin istifayla zaman ilişkisi"
+   ]
+  }
+ ]
+}

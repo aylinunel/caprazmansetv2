@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe takım otobüsüne silahlı saldırı: 5 şüpheli hakkında 11 yıl sonra iddianame hazırlandı",
+     "quote": "[t24 · 19:41] Fenerbahçe takım otobüsüne silahlı saldırı: 5 şüpheli hakkında 11 yıl sonra iddianame hazırlandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırı soruşturmasında yeni iddianame: 5 şüpheli için istenen ceza belli oldu",
+     "quote": "[sabah · 19:46] Fenerbahçe otobüsüne saldırı soruşturmasında yeni iddianame: 5 şüpheli için istenen ceza belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -28,13 +28,16 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": []
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık aradan geçen 11 yılı, diğeri istenen cezayı öne çıkarıyor; süre vurgusu ayrı bir boyut mu yoksa ek bir rakam mı belirsiz.",
-   "alternative_explanation": "Süre ve ceza bilgisi aynı savcılık açıklamasından seçilmiş ayrıntılar olabilir.",
+   "mechanism": "t24 'iddianame hazırlandı' fiiliyle 11 yıllık gecikmeyi, sabah 'ceza belli oldu' ile istenen cezayı öne alıyor. İkisi de süre veya sayı türünden ayrıntı sayılabileceği için boyut farkı net değil.",
+   "alternative_explanation": "Eklemeler ana iddiaya eklenmiş ayrıntılar olabilir.",
    "missing_context": [
-    "Savcılık açıklamasının tamamı"
+    "İddianamenin içeriği"
    ]
   },
   {

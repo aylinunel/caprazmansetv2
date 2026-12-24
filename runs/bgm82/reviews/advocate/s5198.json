@@ -45,16 +45,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kasım ayı kira zam oranı belli oldu",
+     "quote": "Son dakika... Kasım ayı kira zam oranı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ev sahibi ve kiracılar dikkat!",
+     "quote": "Milyonlarca kişi açıklanmasını bekliyordu! Kasım ayı kira artış oranları belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kasım kira artış oranı belli oldu! Ev sahibi ve kiracılar için rakam netleşti",
      "kind": "behavioral"
     }
    ],
@@ -63,21 +68,23 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0
+      0,
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Açıklama sonrası başlıklar aynı oranın belli olduğunu veriyor; öncekiler açıklama zamanını soruyor.",
-   "alternative_explanation": "Farklar açıklama öncesi ve sonrası aşamalardan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "sozcu 'kira zam oranı belli oldu', akit 'Milyonlarca kişi açıklanmasını bekliyordu! ... belli oldu', mynet 'belli oldu! Ev sahibi ve kiracılar için rakam netleşti' diyor; aynı açıklama. akit beklentiyi, mynet etkilenenleri öne alıyor; bunun ayrı boyut mu dikkat çekme ifadesi mi olduğu belirsiz.",
+   "alternative_explanation": "Ekler hizmet haberlerindeki okur çağrısı olabilir; başlıklarda oran yok.",
+   "missing_context": [
+    "Açıklanan oran",
+    "TÜİK verisi"
+   ]
   },
   {
    "card_id": "loaded-language",

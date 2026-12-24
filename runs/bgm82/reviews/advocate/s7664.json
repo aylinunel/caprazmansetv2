@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 19:44] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye ev hapsiyle tahliye",
+     "quote": "Hakan Bahçetepe’ye 6 yıl 3 ay hapis cezası",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 19:45] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye tahliye",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 20:17] Hakan Bahçetepe’ye 6 yıl 3 ay hapis cezası",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 16:56] Gaziosmanpaşa Belediye Başkanı Hakan Bahçetepe'ye ev hapsiyle tahliye",
+     "quote": "Hakan Bahçetepe’ye ev hapsiyle tahliye",
      "kind": "behavioral"
     }
    ],
@@ -39,13 +29,13 @@
      "condition_index": 1,
      "status": "satisfied",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı mahkeme kararında sabah hapis cezasını, sol ve birgun ev hapsiyle tahliyeyi başlığın noktası yapıyor: ceza ile tahliye.",
-   "alternative_explanation": "Karar her iki öğeyi de içeriyor; başlık uzunluğu nedeniyle biri seçilmiş olabilir.",
+   "mechanism": "sabah 'hapis cezası', hurriyet 'tahliye': aynı karar. sabah kararın hapis cezası kısmını, hurriyet ev hapsiyle tahliye kısmını öne alıyor.",
+   "alternative_explanation": "Başlık uzunluğu nedeniyle kararın bir kısmı seçilmiş olabilir.",
    "missing_context": [
     "Kararın tam metni"
    ]

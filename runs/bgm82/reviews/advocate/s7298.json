@@ -54,21 +54,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bahçelievler'de inşaat göçüğünün altında kalan bir işçi kurtarıldı",
+     "quote": "[hurriyet · 13:02] Son dakika... Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bahçelievler'deki inşaat göçüğünde acı haber: Toprak altında kalan işçi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Bahçelievler'de inşaatta toprak kayması: Göçük altında kalan 1 işçinin cansız bedenine ulaşıldı",
+     "quote": "[evrensel · 13:26] Bahçelievler'de inşaat temelinde toprak kayması: Göçük altındaki işçinin cansız bedenine ulaşıldı",
      "kind": "behavioral"
     }
    ],
@@ -78,23 +73,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Ölüm haberi duyurulduktan sonra bir başlık kurtarılan işçiyi, diğerleri ölen işçiyi öne çıkarıyor.",
-   "alternative_explanation": "Kurtarma haberi önceki bir güncellemeye dayanıyor ve geç yayımlanmış olabilir.",
+   "mechanism": "hurriyet ve evrensel 'cansız bedenine ulaşıldı' diyor; aynı ana iddia. Diğer farklar kurtarma ve ölüm gibi farklı anlardan kaynaklanıyor.",
+   "alternative_explanation": "Gelişen olayın farklı anları.",
    "missing_context": [
-    "Yeni Şafak haberinin gövdesinde ölümün yer alıp almadığı"
+    "Göçüğün nedeni"
    ]
   },
   {

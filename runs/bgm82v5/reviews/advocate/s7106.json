@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon krizi: Fatma Betül Sayan Kaya tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "agos 'tutuklandı', dwturkce 'tutuklandı': aynı tutuklama. agos başlığı kişinin AKP'li olduğunu öne çıkarıyor, dwturkce olayı 'Fon krizi' bağlamına yerleştiriyor.",
+   "alternative_explanation": "AKP'li ifadesi kişiyi tanıtan bir unvan olarak da okunabilir; fark kurum üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Haberlerin tam metni",
+    "Kurumların benzer haberlerdeki etiketleme alışkanlığı"
+   ]
+  }
+ ]
+}

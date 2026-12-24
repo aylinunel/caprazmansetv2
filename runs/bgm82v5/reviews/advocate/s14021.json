@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[cumhuriyet · 00:26] Vergi, harç ve cezalara ne kadar zam gelecek? Resmi Gazete'de yayımlandı: Yeniden değerleme oranı belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 00:03] Yeniden değerleme oranı Resmi Gazete'de: Yüzde 27,83",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 00:42] Vergi, harç ve cezaları etkileyecek: 2026 yılı yeniden değerleme oranı yüzde 27,83 oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet 'belli oldu' haberini 'Vergi, harç ve cezalara ne kadar zam gelecek?' sorusuyla sonucu/maliyeti öne koyarak açıyor; En Son Haber 'Resmi Gazete'de: Yüzde 27,83' ile oranı öne koyuyor; Karar 'Vergi, harç ve cezaları etkileyecek' diyerek etkiyi öne çıkarıyor.",
+   "alternative_explanation": "Maliyet vurgusu okur için hizmet bilgisi olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Tebliğin tam metni"
+   ]
+  }
+ ]
+}

@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Galatasaray-Stuttgart maçının hakemi belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Galatasaray-Stuttgart maçına İngiliz hakem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Galatasaray-Stuttgart maçını Chris Kavanagh yönetecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Galatasaray-Stuttgart maçını İngiliz hakem Kavanagh yönetecek",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +22,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Tüm başlıklar hakem atamasını öne çıkarıyor; isim ya da uyruk ek ayrıntı.",
-   "alternative_explanation": "Farklılık ayrıntı düzeyinden ibaret.",
-   "missing_context": []
+   "mechanism": "birgun ve aa 'Kavanagh yönetecek' diyor; aa yalnızca 'İngiliz hakem' ayrıntısını ekliyor.",
+   "alternative_explanation": "Başlıklar aynı UEFA atamasını aktarıyor.",
+   "missing_context": [
+    "UEFA duyurusu"
+   ]
   },
   {
    "card_id": "word-choice",

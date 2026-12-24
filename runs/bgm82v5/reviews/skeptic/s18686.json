@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 02:57] BKM'nin kurucu ortağı Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 06:12] Ünlü birçok film ve dizinin yapımcısıydı! Necati Akpınar hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 16:25] BKM'nin kurucu ortağı Necati Akpınar son yolculuğuna uğurlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "sozcu ve turkiyegz 'hayatını kaybetti' ile ölümü veriyor; 'BKM'nin kurucu ortağı' ve 'yapımcısıydı' kimlik ayrıntısı. anka 'uğurlandı' ile sonraki aşamayı veriyor.",
+   "alternative_explanation": "Ölüm ve cenaze farklı aşamalar; her aşamadaki başlıklar aynı iddiayı kimlik ayrıntısıyla veriyor.",
+   "missing_context": [
+    "Tam metinler"
+   ]
+  }
+ ]
+}

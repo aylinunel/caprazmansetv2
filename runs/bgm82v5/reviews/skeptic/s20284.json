@@ -1,0 +1,52 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi: Belediyelerde yeni göreve iadeler olabilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi'den yeni kayyum mesajı: Önümüzdeki günlerde yeni iadeler olabilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İçişleri Bakanı Çiftçi'den görevine iade edilen belediye başkanlarına ilişkin açıklama: Yeni iadeler olabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ana fiil tüm başlıklarda 'yeni iadeler olabilir' sözü; aynı açıklama. Bu ana iddia Bakan Çiftçi'ye atfediliyor ('Çiftçi:' etiketi, açıklama), dolayısıyla kurumların tekniği sayılmaz. Kurumların kendi sözleri yalnızca konuyu 'kayyum' ya da 'görevine iade edilen belediye başkanları' diye adlandırıyor; bu bir konu etiketi, farklı bir boyut değil.",
+   "alternative_explanation": "Farklı adlandırmalar sorunun bağlamını tanımlamak için kullanılan eşdeğer etiketler olabilir; evrensel'deki parti sayıları da tırnak içinde Bakan'a atfediliyor.",
+   "missing_context": [
+    "Bakan'ın açıklamasının tam metni",
+    "Hangi belediyelerin söz konusu olduğu"
+   ]
+  }
+ ]
+}

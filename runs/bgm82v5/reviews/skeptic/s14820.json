@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "akit ve sol ikisi de dosyanın Meclis'te olduğunu ('Meclis'te') bildirir; akit başa kendi sözleriyle Sarıgül'e yönelik skandal nitelemesini koyar, olguyu ikinci sıraya iter.",
+   "alternative_explanation": "akit'in nitelemesi daha önceki haberlere gönderme olabilir; yine de başlığın kendi sözüdür.",
+   "missing_context": [
+    "Fezlekedeki suçlamaların içeriği"
+   ]
+  }
+ ]
+}

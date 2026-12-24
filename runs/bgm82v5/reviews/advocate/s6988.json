@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[evrensel · 20:55] İtirafçı olan Emir Sarıgül ev hapsi şartıyla serbest bırakıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ahaber · 20:30] Kara para aklama soruşturmasında Emir Sarıgül'e ev hapsi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "evrensel 'serbest bırakıldı' fiiliyle Sarıgül'ün itirafçı olmasını öne alıyor; ahaber 'ev hapsi' kararını kara para aklama soruşturması bağlamında veriyor.",
+   "alternative_explanation": "Etkin pişmanlık tahliyenin hukuki gerekçesi olduğundan bir ayrıntı olarak da görülebilir.",
+   "missing_context": [
+    "Mahkeme kararının gerekçesi"
+   ]
+  }
+ ]
+}

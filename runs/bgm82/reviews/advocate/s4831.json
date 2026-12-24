@@ -94,37 +94,50 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü ve Avrasya Tüneli trafiğe kapanıyor",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü'nde 5 araçlı zincirleme kaza",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde feci kaza! Anadolu yakası yönünde trafik durdu",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
     }
    ],
-   "mechanism": "Başlıklar maraton kapanması ve zincirleme kaza gibi ayrı olguları veriyor.",
-   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "anka 'girişinde kaza', takvim 'İstanbul'u kilitleyen kaza: ... 4 araç birbirine girdi', akit 'feci kaza! Anadolu yakası yönünde trafik durdu' diyor; aynı kaza. anka yalnızca kazayı, takvim ve akit kendi sözleriyle kentteki trafik sonucunu öne alıyor.",
+   "alternative_explanation": "Trafik vurgusu, kazanın en somut etkisinin bu olmasından kaynaklanabilir.",
+   "missing_context": [
+    "Yaralı olup olmadığı",
+    "Trafiğin ne kadar süre etkilendiği"
+   ]
   },
   {
    "card_id": "fear-appeal",

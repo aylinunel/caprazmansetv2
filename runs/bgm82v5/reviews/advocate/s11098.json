@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[t24 · 18:19] James Bond rolünün yeni sahibi Robert Pattinson oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 18:49] Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "t24 'rolünün yeni sahibi Robert Pattinson oldu', sabah 'Callum Turner’la yarışıyordu! ... yeni James Bond oldu' der; sabah rekabeti öne alır, bunun ayrı boyut mu arka plan mı olduğu belirsiz.",
+   "alternative_explanation": "Rakip adayı anmak magazin haberciliğinde olağan arka plan bilgisidir.",
+   "missing_context": [
+    "Resmi duyuru",
+    "Ledelerin tamamı"
+   ]
+  }
+ ]
+}

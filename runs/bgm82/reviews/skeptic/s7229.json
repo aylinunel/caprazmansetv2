@@ -3,11 +3,11 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Hürmüz Boğazı'nda bir petrol tankeri mayına çarptı",
+     "quote": "Hürmüz Boğazı'nda alarm: 2 petrol tankeri deniz mayınlarına çarptı",
      "kind": "behavioral"
     },
     {
@@ -17,14 +17,14 @@
     },
     {
      "source": "text",
-     "quote": "Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası!",
+     "quote": "Hürmüz Boğazı'nda bir petrol tankeri mayına çarptı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -32,17 +32,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Bir ve iki tanker başlıkları gelişen hikâyenin farklı anlarına ait; kaynak belirtme farkı boyut farkı değil.",
-   "alternative_explanation": "Haberin sayısının zamanla güncellenmesi ve İran kaynağına atıf yapılması.",
+   "mechanism": "akit 'çarptı' ve ntv 'çarptı' aynı iki tanker olayını veriyor; akit 'alarm' ekliyor, ntv İran'a atfediyor. haberturk 'çarptı' ise tek tanker diyerek farklı bir aşamayı veriyor.",
+   "alternative_explanation": "Tek/iki tanker farkı olayın gelişen aşamalarından; 'alarm' sözcüğü ayrı bir boyut değil vurgu tonu olabilir.",
    "missing_context": [
-    "Tanker sayısının netleştiği saat"
+    "İkinci tankerin ne zaman bildirildiği",
+    "İran açıklamasının tam metni"
    ]
   },
   {

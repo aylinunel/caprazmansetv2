@@ -159,17 +159,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturması. Ertan Aydın ve Gürol Sami Özer tutuklandı",
+     "quote": "Fon soruşturması: AKP'li eski vekil Ertan Aydın tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon vurgunu soruşturması: Ertan Aydın ve Gürol Sami Özer tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soygunu: Eski AK Parti milletvekili Ertan Aydın ve Gürol Sami Özer tutuklandı",
+     "quote": "Fon soruşturmasında Ertan Aydın tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -179,23 +174,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
      "evidence_indices": [
-      1,
-      2
+      0
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama başlıklarında soruşturmanın adı 'fon soruşturması', 'fon vurgunu' ve 'fon soygunu' olarak farklı etiketleniyor; haberin konusu ise aynı.",
-   "alternative_explanation": "Etiket farkı kurumların süregelen dosya için kullandığı yerleşik adlandırma olabilir; başlığın noktası değişmiyor.",
+   "mechanism": "sol ve Türkiye Gazetesi 'tutuklandı' fiiliyle aynı kararı verir. sol parti bağını (AKP'li eski vekil) öne alır; bu bir taraf boyutu da kimliği belirten unvan ayrıntısı da olabilir.",
+   "alternative_explanation": "Parti ve eski görev, kişiyi tanıtmak için eklenmiş unvan olabilir; ayrıca gözaltı ve ev hapsi başlıkları farklı aşamaları veriyor.",
    "missing_context": [
-    "Kurumların bu soruşturmayı önceki haberlerde nasıl adlandırdığı"
+    "Tutuklama gerekçesi ve kararın tam metni yok."
    ]
   },
   {

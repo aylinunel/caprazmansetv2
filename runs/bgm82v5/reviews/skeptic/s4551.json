@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Daltonlar suç örgütüne 30 ilde operasyon: 85 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sosyal medyadan tetikçi ağı kuran suç örgütüne operasyon: 85 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sol ve trthaber 'operasyon: 85 gözaltı' diyor; trthaber örgütü 'Sosyal medyadan tetikçi ağı kuran' diye tanımlıyor.",
+   "alternative_explanation": "trthaber'in tanımı örgütü tanıtan bir ayrıntı olabilir; ayrı bir boyut olduğu net değil.",
+   "missing_context": [
+    "Emniyet açıklamasında örgütün nasıl tanımlandığı"
+   ]
+  }
+ ]
+}

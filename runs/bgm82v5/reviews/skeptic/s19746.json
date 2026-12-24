@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 12:38] Pelüş oyuncağıyla tanınan maymun Punch hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 12:59] Milyonların sevgisini kazanmıştı: Maymun Punch'tan acı haber!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milligazete · 15:54] Maymun Punch ölüm nedeni? Punch’ın hastalığı neydi?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "karar 'hayatını kaybetti', sozcu 'acı haber' ile aynı ölümü veriyor; 'Pelüş oyuncağıyla tanınan' ve 'Milyonların sevgisini kazanmıştı' tanıtıcı ayrıntı. milligazete ölüm nedenini soruyor.",
+   "alternative_explanation": "Tüm başlıklar aynı ölüm iddiasını taşıyor; eklenenler hayvanı tanıtan arka plan.",
+   "missing_context": [
+    "Ölüm nedeni"
+   ]
+  }
+ ]
+}

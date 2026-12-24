@@ -135,16 +135,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 14:31] Fatma Betül Sayan Kaya ve eşi ifadeye çağrıldı",
+     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 17:24] Fon soruşturmasında Fatma Betül Sayan Kaya, İlyas Kaya ve İbrahim Ömer Gönül şüpheli sıfatıyla ifadeye çağrıldı",
+     "quote": "SPK soruşturması: Fatma Betül Sayan Kaya tutuklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatma Betül Sayan Kaya tutuklandı! 2 isim şartlı serbest bırakıldı",
      "kind": "behavioral"
     }
    ],
@@ -159,18 +164,19 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar ifadeye çağrılma, adliyeye geliş, tutuklama talebi ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadaki başlıklar yalnızca ayrıntı ve etiket ekliyor.",
-   "alternative_explanation": "Farklılıklar haberin farklı saatlerdeki aşamalarından ve \"AKP'li\" gibi ek tanımlayıcılardan kaynaklanıyor; başlığın konusu aynı kalıyor.",
+   "mechanism": "agos 'tutuklandı', vatan 'tutuklandı', haber7 'tutuklandı': aynı aşama. Farklar 'AKP'li eski bakan' ve 'SPK soruşturması' gibi tanımlayıcı/etiket önekleri; ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Parti ve soruşturma adı, kişiyi ve dosyayı tanıtan rutin tanımlayıcılar olabilir; ana iddia her başlıkta aynı.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Kurumların bu dosyada etiketleri ne sıklıkla kullandığı",
+    "Tam haber metinleri"
    ]
   },
   {

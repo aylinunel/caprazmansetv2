@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MHP Genel Başkanı Bahçeli, Fatih Terim'i kabul etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih Terim, Devlet Bahçeli'yi ziyaret etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'kabul etti', ensonhaber 'ziyaret etti': aynı görüşme. Fark yalnızca cümlenin öznesi (ev sahibi ya da ziyaretçi); ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "'Kabul etti' kalıbı protokol dilidir; ajans üslubu farkı olabilir.",
+   "missing_context": [
+    "Görüşmenin içeriği",
+    "Kurtulmuş ziyaretinin ayrı bir olay olması"
+   ]
+  }
+ ]
+}

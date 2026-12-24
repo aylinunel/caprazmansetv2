@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
@@ -17,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "ABD Temsilciler Meclisi, Savunma Bakanı Hegseth'e yönelik azil girişimini engelledi",
+     "quote": "ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
      "kind": "behavioral"
     }
    ],
@@ -27,24 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bir başlık Hegseth'in kurtulmasını, bir diğeri engelleyen partiyi, çoğunluk kurumu öne çıkarıyor.",
-   "alternative_explanation": "Aynı oylama sonucunun farklı özneyle anlatımı olabilir; partiyi belirtmek ek ayrıntıdır.",
+   "mechanism": "İki başlığın ana fiili 'engelledi/ret'. dwturkce kararı Cumhuriyetçilere bağlayarak parti boyutunu öne alıyor; ahaber ise Hegseth'in görevden alınmaktan kurtulmasını (kazanan taraf) öne çıkarıyor.",
+   "alternative_explanation": "Oylama sonucunun farklı yönleri (kimin oy verdiği ve sonucu) habercilik kalıpları gereği seçilmiş olabilir.",
    "missing_context": [
-    "Oylamanın parti dağılımı",
-    "Kurumların sonraki haberleri"
+    "Oylamanın parti dağılımı"
    ]
   },
   {

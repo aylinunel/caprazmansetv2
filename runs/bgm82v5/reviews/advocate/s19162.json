@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[onedio · 21:48] Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sozcu · 22:19] Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller: onedio 'uyarı', sozcu 'uyarı: tarama başlatıldı'. onedio açığın yol açabileceği sonucu (sitelerin ele geçirilmesi) öne çıkarıyor; sozcu ise başkanlığın başlattığı ulusal taramayı.",
+   "alternative_explanation": "Aynı duyuru hem açığın etkisini hem taramayı içeriyor; kurumlar okur ilgisine göre farklı kısmı seçmiş olabilir.",
+   "missing_context": [
+    "Başkanlık duyurusunun tam metni"
+   ]
+  }
+ ]
+}

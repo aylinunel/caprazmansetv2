@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti', yenisafak 'Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti' diyor; aynı ana iddia. Özel ve AK Parti ziyaretleri ayrı olaylar.",
+   "alternative_explanation": "Farklı ziyaretçiler farklı olaylar.",
+   "missing_context": [
+    "Ziyaretlerin saatleri"
+   ]
+  }
+ ]
+}

@@ -12,14 +12,14 @@
     },
     {
      "source": "text",
-     "quote": "Aydın merkezli yasa dışı bahis operasyonunda 37 zanlı adliyeye sevk edildi",
+     "quote": "14 ilde yasa dışı bahis operasyonu: 34 kişi tutuklandı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -29,13 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar farklı operasyonlara ya da aynı operasyonun farklı aşamalarına (sevk ve tutuklama) ait.",
-   "alternative_explanation": "Farklılık haberin gelişen aşamalarından kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "İki başlık da 14 ildeki operasyonda 34 tutuklamayı veriyor; aynı ana iddia. Diğer başlıklar ayrı operasyonlara ait.",
+   "alternative_explanation": "Aynı gün birden çok bahis operasyonu duyurulmuş.",
+   "missing_context": [
+    "Emniyet açıklaması"
+   ]
   },
   {
    "card_id": "word-choice",

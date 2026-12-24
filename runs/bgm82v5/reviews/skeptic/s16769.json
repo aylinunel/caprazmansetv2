@@ -1,0 +1,57 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Karadeniz'de film gibi kurtarma operasyonu! Kilyos'ta karaya oturan gemideki 10 kişi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemideki 10 mürettebat kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer açıklarında karaya oturan gemideki 10 denizci 38 saat sonra kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Sarıyer'de karaya oturan gemideki mürettebatı tahliye çalışmalarına ara verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Hikâye gelişen bir olay: aa 'ara verildi', ötekiler 'tahliye başladı', 'kurtarıldı' gibi farklı aşamalar veriyor. Aynı aşamada ana fiil 'kurtarıldı' (mynet, posta, kisadalga). mynet 'film gibi kurtarma operasyonu' nitelemesini, kisadalga '38 saat sonra' süresini ekliyor; bunlar aynı iddiaya eklenen nitelik ve sayı ayrıntısı gibi görünüyor, ayrı bir boyut olduğu net değil.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde haberin farklı saatlerde ve farklı aşamalarda yazılmasından kaynaklanıyor; Vali Gül'e atfedilen başlıklar kurumun tekniği sayılmaz.",
+   "missing_context": [
+    "Kurtarma operasyonunun ayrıntıları",
+    "Başlıkların güncellenip güncellenmediği"
+   ]
+  }
+ ]
+}

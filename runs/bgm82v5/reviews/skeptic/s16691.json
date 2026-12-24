@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Warren Buffett 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Warren Buffett 96 yaşında hayatını kaybetti! 158 milyar dolarlık serveti ne olacak?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'hayatını kaybetti / öldü'. Servet ve lakap ekleri ana iddiayı taşıyıp açıklama ekliyor.",
+   "alternative_explanation": "Ölüm haberine servet bilgisi eklemek olağan.",
+   "missing_context": []
+  }
+ ]
+}

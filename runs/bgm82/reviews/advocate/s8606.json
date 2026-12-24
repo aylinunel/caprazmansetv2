@@ -60,12 +60,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası",
+     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İhraç edilen 5 teğmen hakkında 4 yıla kadar hapis istemi",
+     "quote": "İhraç teğmenlerin mesnetsiz iddialarına iftira davası: 5 teğmene 4 yıla kadar hapis istemi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kılıçlı yemin sonrası 5 teğmene iftira suçundan 4 yıla kadar hapis istendi",
      "kind": "behavioral"
     }
    ],
@@ -75,7 +80,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -83,15 +89,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı iddianameyi yenisafak teğmenlerin iddialarının dayanaksızlığı, evrensel teğmenlere istenen ceza üzerinden veriyor.",
-   "alternative_explanation": "Yenisafak 'mesnetsiz' nitelemesini iddianameden almış olabilir.",
+   "mechanism": "evrensel 'hapis istemi', yenisafak 'mesnetsiz iddialarına iftira davası: ... hapis istemi', sondakika 'Kılıçlı yemin sonrası ... hapis istendi' diyor; aynı iddianame. evrensel ihracı, yenisafak teğmenlerin iddialarını kendi sözüyle 'mesnetsiz' sayan çerçeveyi, sondakika yemin olayını öne alıyor.",
+   "alternative_explanation": "'Mesnetsiz' nitelemesi iddianamedeki dilden alınmış olabilir.",
    "missing_context": [
-    "İddianamenin tam metni",
-    "Teğmenlerin iddialarının içeriği"
+    "İddianamenin metni",
+    "Teğmenlerin hangi açıklamalarının dava konusu olduğu"
    ]
   },
   {

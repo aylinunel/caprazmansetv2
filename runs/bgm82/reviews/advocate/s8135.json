@@ -7,22 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 18:42] Mısır'da tren kazası: 7 ölü 112 yaralı",
+     "quote": "Mısır'da tren kazası: 7 kişi öldü, 112 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[trthaber · 20:42] Mısır'da tren kazası: 7 ölü, 112 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[dha · 17:46] Mısır'da tren kazası: 4 ölü, 88 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 18:28] Mısır'da tren kazası: 7 kişi öldü, 112 kişi yaralandı",
+     "quote": "Mısır'da tren kazası: 7 ölü 112 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -39,14 +29,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı veriyor; ölü ve yaralı sayısı farkları farklı anlara ait bilgilerden kaynaklanıyor.",
-   "alternative_explanation": "Farklar kazanın gelişen bilançosunu yansıtıyor; ana nokta her başlıkta kaza.",
-   "missing_context": []
+   "mechanism": "sol 'öldü', haber7 'tren kazası': aynı kaza. Başlıklar aynı kaza ve sayı iddiasını taşıyor.",
+   "alternative_explanation": "Sayı farkları zamanla güncellenen verilerden kaynaklanıyor.",
+   "missing_context": [
+    "Kazanın nedeni"
+   ]
   },
   {
    "card_id": "word-choice",

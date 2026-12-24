@@ -50,17 +50,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 20:50] Batman’ın uşağıydı! Michael Caine 93 yaşında öldü",
+     "quote": "[evrensel · 20:45] İki Oscar ödüllü İngiliz oyuncu Michael Caine, 93 yaşında hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 20:54] İki Oscar ödüllü oyuncu Michael Caine hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 20:14] Ünlü aktör Michael Caine hayatını kaybetti",
+     "quote": "[ntv · 20:58] Batman serisinin Alfred'i Michael Caine hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -70,8 +65,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -79,15 +73,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Tüm başlıkların konusu ölüm haberi; farklar oyuncuyu tanıtan ek ayrıntılardan ibaret.",
-   "alternative_explanation": "Tanıtıcı unvanlar (Oscar, Batman) arka plan bilgisidir, aynı noktayı verir.",
+   "mechanism": "evrensel ve ntv 'hayatını kaybetti' fiilini kullanır; 'İki Oscar ödüllü' ya da 'Batman serisinin Alfred'i' kişiyi tanıtan unvan ayrıntısıdır, ana iddia aynıdır.",
+   "alternative_explanation": "Okura tanıdık gelecek rolü seçmek editoryal kolaylık olabilir.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Ledelerin tamamı"
    ]
   },
   {

@@ -3,13 +3,8 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
-    {
-     "source": "text",
-     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
-     "kind": "behavioral"
-    },
     {
      "source": "text",
      "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
@@ -17,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -32,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı seçimi veriyor; bazıları kelimeyi ve yapay zeka bağlamını ekliyor, biri ayrı bir yorumu öne çıkarıyor.",
-   "alternative_explanation": "Kelimenin ve bağlamın eklenmesi ayrıntı; Bill Gates yorumu ayrı bir olgu.",
+   "mechanism": "haberler 'belli oldu', karar 'açıkladı' der; haberler başa yapay zekâ bağlamını koyar. Bu bağlam Cambridge'in kendi duyurusundan geliyor olabilir; ayrı boyut mu ayrıntı mı belirsiz.",
+   "alternative_explanation": "Yapay zekâ çerçevesi sözlüğün kendi gerekçesi olabilir.",
    "missing_context": [
-    "Sözlüğün seçim gerekçesi"
+    "Cambridge duyurusunun metni"
    ]
   },
   {

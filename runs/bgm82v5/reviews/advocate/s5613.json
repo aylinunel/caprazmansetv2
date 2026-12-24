@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Parti Yeni vurgun eski: Merkezefendi Belediye Başkanı Şeniz Doğan uzaklaştırıldı... Rüşvet ve ihaleye fesattan tutuklanmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkezefendi'de rüşvet soruşturması: Belediye Başkanı Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "birgun 'görevden uzaklaştırıldı', takvim 'Parti Yeni vurgun eski: ... uzaklaştırıldı', aksam 'rüşvet soruşturması: ... görevden uzaklaştırıldı' diyor; aynı karar. birgun yalnızca kararı, takvim partiyle ilişkilendirilen yolsuzluk çerçevesini, aksam rüşvet soruşturmasını kendi sözleriyle öne alıyor.",
+   "alternative_explanation": "Soruşturma vurgusu, uzaklaştırmanın tutuklamaya bağlı olmasından kaynaklanan arka plan bilgisi olabilir.",
+   "missing_context": [
+    "İçişleri Bakanlığı açıklamasının metni",
+    "Tutuklamanın dayandığı suçlamalar"
+   ]
+  }
+ ]
+}

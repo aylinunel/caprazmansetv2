@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[star · 17:04] Hapis cezası talep edilmişti! Sadettin Saran ve Ela Rümeysa Cebeci hakkında karar verildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 15:39] Sadettin Saran ve Ela Rümeysa Cebeci beraat etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'karar verildi', birgun 'beraat etti'. Aynı karar aşaması; star kendi sözleriyle daha önce hapis talep edildiğini öne alıp sonucu söylemiyor, birgun beraat sonucunu öne alıyor.",
+   "alternative_explanation": "star başlığı kararın içeriği netleşmeden yazılmış olabilir; vurgu farkı zamanlamadan kaynaklanabilir.",
+   "missing_context": [
+    "star başlığının karar ayrıntısı öğrenilmeden mi yazıldığı"
+   ]
+  }
+ ]
+}

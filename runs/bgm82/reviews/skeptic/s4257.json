@@ -12,17 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "[ntv · 23:56] Sırbistan erken genel seçim: Vucic yenilgiyi kabul etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[bloomberght · 06:44] Sırbistan'da Vucic seçim yenilgisini kabul etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[milliyet · 07:01] Sırbistan’da seçimi öğrenciler kazandı!",
+     "quote": "[sabah · 02:44] Sırbistan'da Vucic seçim mağlubiyetini kabul etti",
      "kind": "behavioral"
     }
    ],
@@ -32,9 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
@@ -42,17 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı seçim sonucunda bazı başlıklar kazananı (Öğrenci Listesi), bazıları kaybedeni (Vucic) cümlenin öznesi yapıyor.",
-   "alternative_explanation": "Vucic'in yenilgiyi kabulü ayrı bir haber değeri taşıyan açıklama; kaybedeni öne almak bu açıklamayı izlemekten kaynaklanabilir.",
+   "mechanism": "tele1 'kazandı', sabah 'kabul etti'. Aynı seçim sonucu; tele1 kazananı (Öğrenci Listesi), sabah kaybeden Vucic'in yenilgiyi kabulünü öne alıyor.",
+   "alternative_explanation": "Kazananın ve kaybedenin aynı haberin iki doğal yüzü olması editoryal tercih değil haber değeri olabilir.",
    "missing_context": [
-    "Resmi seçim sonuçlarının açıklanma saati",
-    "Vucic açıklamasının saati"
+    "Resmi seçim sonuçları"
    ]
   },
   {

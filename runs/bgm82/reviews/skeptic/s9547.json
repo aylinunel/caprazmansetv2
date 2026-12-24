@@ -91,12 +91,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 19:09] Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
+     "quote": "Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 19:19] Malatya'da askeri helikopter düştü: 4 asker yaşamını yitirdi",
+     "quote": "Malatya'da askeri helikopter düştü: 4 asker yaşamını yitirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
      "kind": "behavioral"
     }
    ],
@@ -114,15 +119,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıkların hepsi kaza ve can kaybını konu ediyor; fark \"şehit\" ve \"yaşamını yitirdi\" gibi sözcük seçiminde.",
-   "alternative_explanation": "Sözcük farkı yerleşik kurum dili olabilir; vurgulanan boyut değişmiyor.",
+   "mechanism": "tgrt 'düştü/şehit oldu', birgun 'düştü/yaşamını yitirdi', t24 'düştü/şehit oldu': hepsi aynı ana iddiayı veriyor; farklar sözcük seçimi veya yangın gibi ayrıntı.",
+   "alternative_explanation": "Son dakika haberinde ajans bilgisinin benzer biçimde aktarılması.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Kaza nedenine ilişkin resmi açıklama"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2 bozayı öldürülmüştü! Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "hurriyet ve trthaber ikisi de 'görevden alındı' der; hurriyet yalnızca ayıların öldürülmesini arka plan cümlesi olarak ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Arka plan cümlesi olayın nedenini hatırlatır; ayrı bir boyut değildir.",
+   "missing_context": [
+    "Soruşturmanın sonucu"
+   ]
+  }
+ ]
+}

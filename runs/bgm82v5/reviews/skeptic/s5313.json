@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "‘Kent Uzlaşısı’yla seçilen meclis üyeleri DEM Parti çatısında görev yapacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı! İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "bianet 'görev yapacak' fiiliyle üyelerin parti değişimini öne çıkarıyor; mynet 'kararı' ve 'dengeler değişti' ile İBB'deki olası sonuçları başa koyuyor.",
+   "alternative_explanation": "mynet'in vurgusu kararın yerel siyasi sonuçlarına dair haber değeri yargısı olabilir.",
+   "missing_context": [
+    "İBB meclis sandalye dağılımının sayısal verisi",
+    "mynet haberinin gövdesindeki kaynaklar"
+   ]
+  }
+ ]
+}

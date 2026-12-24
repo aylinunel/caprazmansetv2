@@ -118,16 +118,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
+     "quote": "[cnnturk · 22:05] İstanbul'da kar alarmı! Okullar tatil olacak mı? Vali Gül açıkladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da yarın okullar tatil mi? Vali Gül kararı açıkladı",
+     "quote": "[ntv · 11:12] Pazartesi İstanbul'da okullar tatil olacak mı? Vali Gül'den kar tatili açıklaması",
      "kind": "behavioral"
     }
    ],
@@ -142,17 +142,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar aynı soruyu ve valinin açıklamasını veriyor; farklı bir boyut öne çıkmıyor.",
-   "alternative_explanation": "Farklılıklar saat ve aşama farkından kaynaklanıyor.",
+   "mechanism": "İki başlık da tatil sorusunu ('olacak mı?') soruyor; cnnturk 'kar alarmı'nı, ntv 'Vali Gül'den açıklama'yı öne alıyor; bunun ayrı bir boyut mu yoksa hizmet haberi ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Arama odaklı hizmet haberi kalıpları başlık farkını açıklayabilir.",
    "missing_context": [
-    "Valiliğin kararının kesin zamanı"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

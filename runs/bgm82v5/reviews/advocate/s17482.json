@@ -1,0 +1,42 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 14:45] Türk yüzme tarihinde bir ilk: Milli yüzücü Emre Sakçı Dünya Şampiyonu oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[ntv · 13:57] Milli yüzücü Emre Sakçı dünya şampiyonu oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlık da 'dünya şampiyonu oldu' diyor; tgrt 'Türk yüzme tarihinde bir ilk' bağlamını öne alıyor; bu ek bir arka plan cümlesi de sayılabilir.",
+   "alternative_explanation": "Tarihsel ilk vurgusu spor haberciliğinde yaygın bir kalıptır.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

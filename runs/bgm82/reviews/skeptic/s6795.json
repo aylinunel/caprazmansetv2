@@ -3,23 +3,28 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "2026 KPSS branş sıralaması ne zaman açıklanacak?",
+     "quote": "KPSS Lisans branş sıralamaları adayların erişimine açıldı, yerleştirmeye etkisi yok",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "2026 KPSS branş sıralamaları erişime açıldı",
+     "quote": "2026 KPSS lisans branş bazında sıralamaları açıklandı: Sıralama nasıl öğrenilir?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "KPSS branş sıralaması belli oldu mu, ne zaman açıklanır? Branş bazında sıralamalar için gözler ÖSYM'de!",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -27,16 +32,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar açıklama öncesi ve sonrası farklı aşamalara ait; aynı aşamadakiler hizmet bilgisi veriyor.",
-   "alternative_explanation": "Hizmet haberciliği ve zamanlama farkı.",
-   "missing_context": []
+   "mechanism": "sondakika 'erişimine açıldı' ve evrensel 'açıklandı' aynı yayını veriyor; sondakika yerleştirmeye etkisi olmadığını, evrensel nasıl öğrenileceğini öne alıyor. sabah 'ne zaman açıklanır' önceki aşama.",
+   "alternative_explanation": "'Nasıl öğrenilir' hizmet haberciliği kalıbı olabilir; boyut farkı belirsiz.",
+   "missing_context": [
+    "ÖSYM duyurusunun metni"
+   ]
   },
   {
    "card_id": "word-choice",

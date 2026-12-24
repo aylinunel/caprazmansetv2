@@ -97,16 +97,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Şişli Meslek Yüksek Okulu’na kayyım atandı! Sarıgüllere yönelik soruşturmada büyük gözaltı dalgası",
+     "quote": "[sol · 08:23] Sarıgül soruşturmasında Şişli MYO'ya kayyım atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Sarıgül soruşturması: Şişli MYO'ya kayyum atandı",
+     "quote": "[sondakika · 06:17] Sarıgül soruşturmasında 11 yeni gözaltı! Şişli Meslek Yüksek Okulu’na kayyum atandı",
      "kind": "behavioral"
     }
    ],
@@ -121,14 +121,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar kayyum atamasını ve gözaltıları farklı ağırlıkla veriyor; ancak bunlar aynı olgunun boyutları değil, iki ayrı olgu olabilir.",
-   "alternative_explanation": "Kurumlar aynı gelişmenin iki bileşeninden birini seçmiş olabilir.",
+   "mechanism": "sol ve sondakika 'kayyum atandı' diyor; sondakika yalnızca 11 gözaltı sayısını ekliyor, aynı ana iddia sürüyor.",
+   "alternative_explanation": "Gözaltı sayısı ayrıntı olarak eklenmiş.",
    "missing_context": [
-    "Savcılık açıklaması"
+    "Kayyum kararının gerekçesi"
    ]
   },
   {

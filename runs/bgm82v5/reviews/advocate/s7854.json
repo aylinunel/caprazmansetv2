@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Polonya'da yargı krizi sonrası silahlı saldırı: Çok sayıda ölü ve yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Polonya'da silahlı saldırı: 6 kişi öldü, 15 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim 'silahlı saldırı', t24 'silahlı saldırı ... öldü': aynı saldırı. takvim saldırıyı yargı krizi bağlamına yerleştiriyor, t24 can kaybı ve yaralı sayısını öne alıyor.",
+   "alternative_explanation": "Yargı krizi ifadesi yalnızca zamansal arka plan olabilir.",
+   "missing_context": [
+    "Saldırı ile yargı krizi arasında bağlantı olup olmadığı",
+    "Saldırganın kimliği"
+   ]
+  }
+ ]
+}

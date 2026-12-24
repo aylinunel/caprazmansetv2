@@ -131,21 +131,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 4 tutuklama! Aralarında Enver Usca da bulunuyor",
+     "quote": "Fon soruşturmasında yeni gelişme: Eski SPK Başkan Vekili Enver Usca dahil 4 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Eski SPK Başkan Vekili Enver Usca tutuklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturmasında eski SPK yöneticileri tutuklandı",
+     "quote": "Fon soruşturması: Eski SPK başkan vekili dahil dört tutuklama",
      "kind": "behavioral"
     }
    ],
@@ -155,24 +150,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamada bir başlık tutuklama sayısını, biri Usca'yı, biri SPK yöneticilerini öne çıkarıyor.",
-   "alternative_explanation": "Sayı ve isim aynı haberin ayrıntı tercihleri olabilir; başlıkların noktası tutuklama.",
+   "mechanism": "Hürriyet 'tutuklandı', Diken 'tutuklama' ile aynı kararı verir; fark ad ve sayı ayrıntısında. Adliyeye sevk başlıkları önceki aşamadır.",
+   "alternative_explanation": "Ad ve sayı farkı ayrıntıdır.",
    "missing_context": [
-    "Diğer tutuklananların kimlikleri"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

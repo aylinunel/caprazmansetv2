@@ -123,21 +123,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 23:31] Fenerbahçe'de Emre Belözoğlu dönemi!",
+     "quote": "[aksam · 20:02] Fenerbahçe'de Emre Belözoğlu dönemi! Yuvaya dönüyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 23:31] Resmen açıklandı: Fenerbahçe'de Emre Belözoğlu dönemi!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 18:46] Emre Belözoğlu, Fenerbahçe'deki ilk idmanına çıktı",
+     "quote": "[ahaber · 16:04] Fenerbahçe'de Emre Belözoğlu dönemi başladı! Aziz Yıldırım görüştü, anlaşma sağlandı",
      "kind": "behavioral"
     }
    ],
@@ -152,17 +147,15 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Resmi açıklama başlıkları aynı noktayı veriyor; diğerleri görüşme ve antrenman aşamaları.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarından geliyor.",
-   "missing_context": []
+   "mechanism": "aksam 'dönemi! yuvaya dönüyor', ahaber 'dönemi başladı! anlaşma sağlandı'. aksam dönüş anlatısını, ahaber Aziz Yıldırım görüşmesini öne alıyor; ancak bunlar ek ayrıntı olabilir, diğer başlıklar farklı aşamalarda.",
+   "alternative_explanation": "Haber hızla gelişirken başlıklar farklı anları yansıtıyor.",
+   "missing_context": [
+    "Anlaşmanın resmen ne zaman duyurulduğu"
+   ]
   },
   {
    "card_id": "false-dilemma",

@@ -64,11 +64,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ankara'ya 247 kilometrelik akıllı ulaşım koridoru kuruluyor",
+     "quote": "Ankara'ya 247 kilometrelik yeni koridor: İstanbul'daki dev projenin ardından sıra Başkent'te",
      "kind": "behavioral"
     },
     {
@@ -88,17 +88,17 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı bakan açıklamasını aynı boyutla (proje) veriyor; amaç ya da İstanbul karşılaştırması ek ayrıntı.",
-   "alternative_explanation": "Projeyi farklı sözcüklerle anlatmak aynı noktayı koruyor.",
+   "mechanism": "Yeni Şafak ve Akşam aynı koridor duyurusunu (kuruluyor) fiilsiz başlıkla verir. Yeni Şafak İstanbul projesinin ardından gelişini (bağlam), Akşam otonom sürüşe katkısını (sonuç) öne alır.",
+   "alternative_explanation": "İkisi de bakanlık açıklamasının farklı cümlelerini başlığa taşımış olabilir.",
    "missing_context": [
-    "Projeye eleştiri ya da maliyet bilgisi olup olmadığı"
+    "Bakanlık açıklamasının tam metni yok."
    ]
   },
   {

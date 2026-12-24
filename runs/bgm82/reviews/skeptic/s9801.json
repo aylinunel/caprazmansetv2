@@ -144,7 +144,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -153,17 +153,7 @@
     },
     {
      "source": "text",
-     "quote": "Milli SİHA'lardan kritik başarı! AKINCI ve Bayraktar TB2 kara yoluna iniş ve kalkış yaptı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Her koşulda göreve hazır! AKINCI ve TB2 kara yoluna indi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Akıncı ve Bayraktar TB2 kara yoluna inip kalktı: Sıra Kızılelma’da!",
+     "quote": "Pist olmadan görev yapacaklar! Bayraktar TB2 ve AKINCI’dan kara yoluna indi",
      "kind": "behavioral"
     }
    ],
@@ -178,18 +168,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Tüm başlıklar aynı test başarısını öne çıkarıyor; övücü ekler ton farkı, farklı bir boyut değil.",
-   "alternative_explanation": "Farklılık üslup ve ek ayrıntıdan ibaret; karşı bir boyut (maliyet, eleştiri) başlığa taşınmamış.",
+   "mechanism": "aa 'iniş-kalkış yaptı' fiiliyle testi aktarıyor; turkiyegz 'görev yapacaklar' ile testin pistsiz operasyon kabiliyeti anlamını başa koyuyor.",
+   "alternative_explanation": "turkiyegz'in vurgusu testin resmi amacını özetliyor olabilir; resmi açıklama da aynı anlamı veriyor olabilir.",
    "missing_context": [
-    "Testin teknik ayrıntıları ve resmi açıklama metni"
+    "Testin resmi açıklamadaki amacı",
+    "Bakanlık paylaşımının tam metni"
    ]
   },
   {

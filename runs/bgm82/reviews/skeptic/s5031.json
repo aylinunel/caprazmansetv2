@@ -83,12 +83,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haberturk · 00:06] SPK Başkanlığına Muhsin Atcı atandı",
+     "quote": "SPK Başkanlığına Muhsin Atcı atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[milligazete · 00:44] Yeni SPK Başkanı Muhsin Atcı kim, nereli? Eğitimi, eşi, çocukları, kariyeri ve önceki görevleri",
+     "quote": "SPK Başkanlığına Vergi Denetim Kurulu Başkanı Muhsin Atcı atandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan SPK Başkanlığına Muhsin Atcı'yı atadı",
      "kind": "behavioral"
     }
    ],
@@ -98,7 +103,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -106,15 +112,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı atamayı veriyor; biyografi başlıkları açıklayıcı ek içerik.",
-   "alternative_explanation": "Açıklayıcı içerik arama trafiği için üretilmiş olabilir.",
+   "mechanism": "haberturk 'atandı', sondakika 'atandı', evrensel 'atadı': aynı atama; önceki unvan ve atayanın adı kimliği tanıtan ayrıntı.",
+   "alternative_explanation": "Unvan eklemek rutin haber dilidir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Atamanın gerekçesi"
    ]
   },
   {

@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İtirafçı olup tek tek anlattı! İmamoğlu İnşaat'a soruşturma: Mevlüt İmamoğlu hakkında gözaltı kararı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İmamoğlu İnşaat'ın dört projesinde ruhsata aykırılık tespiti: Mevlüt İmamoğlu hakkında gözaltı kararı verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "sabah ve takvim ikisi de 'gözaltı kararı (verildi)' diyor. sabah bir itirafçının anlattıklarını öne koyuyor, takvim projelerdeki ruhsata aykırılık tespitini; soruşturmanın farklı bulguları öne çıkıyor.",
+   "alternative_explanation": "Kurumlar aynı dosyanın farklı belgelerine erişmiş olabilir; tutuklama talebi başlığı farklı aşama.",
+   "missing_context": [
+    "İtirafçının kim olduğu ve beyanı metinde yok."
+   ]
+  }
+ ]
+}

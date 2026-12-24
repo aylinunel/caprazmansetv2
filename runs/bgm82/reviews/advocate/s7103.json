@@ -7,19 +7,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Trabzonspor, Freiburg maçına hazır",
+     "quote": "Trabzonspor, Freiburg'a yenildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Trabzonspor, Freiburg'a yenildi",
+     "quote": "Trabzonspor Freiburg'a kaybetti",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
@@ -27,14 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Başlıklar maç öncesi ve maç sonrası farklı aşamaları veriyor.",
-   "alternative_explanation": "Farklar hikâyenin farklı anlarından kaynaklanıyor.",
+   "mechanism": "aa 'Freiburg'a yenildi', trthaber 'Freiburg'a kaybetti' diyor; aynı ana iddia. Diğer başlıklar maç öncesi farklı aşamalar.",
+   "alternative_explanation": "Maç sonucu haberleri standart biçimde yazılmış.",
    "missing_context": [
-    "Aynı aşamadaki başlıkların karşılaştırması"
+    "Maçın ayrıntıları"
    ]
   },
   {

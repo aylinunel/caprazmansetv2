@@ -99,16 +99,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
+     "quote": "Başkan Erdoğan Katar Emiri Al Sani'yi kabul etti: İki ülke arasında 5 kritik anlaşma",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani'yi kabul etti: 5 anlaşmaya imza atıldı",
+     "quote": "Cumhurbaşkanı Erdoğan, Katar Emiri Al Sani ile görüştü",
      "kind": "behavioral"
     }
    ],
@@ -123,17 +123,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
+      0,
       1
      ]
     }
    ],
-   "mechanism": "Başlıkların hepsi görüşmeyi öne çıkarıyor; bazılarının eklediği anlaşma sayısı aynı noktaya eklenen bir ayrıntı.",
-   "alternative_explanation": "Anlaşmaların imzalanması görüşmenin daha ileri bir aşamasında duyurulmuş olabilir.",
+   "mechanism": "sabah 'kabul etti', haberler 'görüştü' diyor; aynı görüşme. sabah 5 anlaşmayı ekliyor; bunun ayrı bir boyut mu yoksa ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Anlaşma sayısı görüşmenin bir ayrıntısı olarak eklenmiş olabilir.",
    "missing_context": [
-    "Anlaşmaların içeriği",
-    "Yayın saatlerine göre bilgi akışı"
+    "İmzalanan anlaşmaların içeriği",
+    "Görüşme sonrası açıklamalar"
    ]
   },
   {

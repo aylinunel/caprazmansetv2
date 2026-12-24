@@ -140,7 +140,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -149,12 +149,7 @@
     },
     {
      "source": "text",
-     "quote": "Lydia Holding Yönetim Kurulu Başkanı Enver Çevik gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fon soruşturması kapsamında Enver Çevik yeniden gözaltına alındı",
+     "quote": "Sermaye piyasası işlemlerine ilişkin \"fon\" soruşturmasında Enver Çevik gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -164,24 +159,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bir başlık kişiyi muhalefet liderinin işaret ettiği isim olarak, diğerleri şirket unvanıyla tanıtıyor.",
-   "alternative_explanation": "Özel'e yapılan atıf, kişiyi tanıtan bir arka plan ayrıntısı olabilir; başlığın konusu yine gözaltı.",
+   "mechanism": "İki başlığın ana fiili 'gözaltına alındı'. sozcu kişiyi bir muhalefet liderinin daha önce işaret etmesine bağlayarak siyasi boyutu öne alıyor; sabah ise soruşturmanın sermaye piyasası konusunu öne çıkarıyor.",
+   "alternative_explanation": "Özel'in önceki açıklaması kamuoyunca bilinen bir arka plan olarak eklenmiş olabilir.",
    "missing_context": [
-    "Özel'in önceki açıklamasının içeriği",
-    "Gözaltının gerekçesi"
+    "Özel'in açıklamasının içeriği"
    ]
   },
   {

@@ -128,17 +128,7 @@
     },
     {
      "source": "text",
-     "quote": "Galatasaray'da Rafael Leao şoku! Yıldız futbolcunun sakatlığında son durum",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Galatasaray'da Rafael Leao fırtınası! Amedspor maçında rekor kırdı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Rafael Leao'dan sakatlık açıklaması",
+     "quote": "Galatasaray'dan Rafael Leao açıklaması: Sakatlığı belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -154,16 +144,14 @@
     {
      "condition_index": 1,
      "status": "contradicted",
-     "evidence_indices": [
-      1,
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Kulüp açıklaması sonrası başlıklar aynı noktayı, sakatlık durumunu veriyor; diğerleri maç içi ya da oyuncu açıklaması gibi önceki aşamalar.",
-   "alternative_explanation": "Farklılık gelişen hikâyenin farklı anlarından ve ton eklerinden kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "yenisafak ve sozcu 'Sakatlığı belli oldu' diyor; başlıklar aynı.",
+   "alternative_explanation": "Diğer başlıklar sakatlanma anı, oyuncu sözleri ve MR sonucu gibi farklı aşamalar.",
+   "missing_context": [
+    "Kulübün sağlık açıklaması"
+   ]
   },
   {
    "card_id": "causal-overclaim",

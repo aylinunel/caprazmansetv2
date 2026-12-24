@@ -3,48 +3,44 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti!",
+     "quote": "Fatma Betül Sayan Kaya hakkında suç duyurusunu SPK yapmış: Tutuklama sevk yazısında ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatma Betül Sayan Kaya tutuklandı! Sevk yazısı ortaya çıktı: Fon tasfiyesinden 1 gün önce dikkat çeken satış",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Fatma Betül Sayan Kaya'nın tutukluluğa sevk yazısı ortaya çıktı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fatma Betül Sayan Kaya'nın tutuklama talebinin ardından Akın Gürlek'ten dikkat çeken paylaşım",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Başlıklar gözlük, sevk yazısı ve paylaşım gibi ayrı olguları veriyor; aynı olgunun farklı boyutları değil.",
-   "alternative_explanation": "Farklı olguların ayrı haberleştirilmesi.",
+   "mechanism": "karar 'yapmış/ortaya çıktı', birgun 'ortaya çıktı' sevk yazısını veriyor; karar SPK suç duyurusunu öne alıyor. ahaber 'tutuklandı' ve 'ortaya çıktı' ile ayrıca tutuklama aşamasını veriyor.",
+   "alternative_explanation": "Başlıkların çoğu farklı olguları (gözlük, paylaşım, sevk yazısı) veriyor; aynı aşamadaki çiftlerde fark ayrıntı düzeyinde kalabilir.",
    "missing_context": [
-    "Haberlerin aynı habere mi ayrı gelişmelere mi bağlı olduğu"
+    "Sevk yazısının tam içeriği",
+    "Hangi başlığın tutuklamadan önce yayımlandığı"
    ]
   },
   {

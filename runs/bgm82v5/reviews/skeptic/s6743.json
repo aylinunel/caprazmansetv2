@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[birgun · 03:25] Afyonkarahisar'da 4.1 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[trthaber · 03:50] Afyonkarahisar'da 4,1 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'deprem', trthaber 'deprem'. Afyonkarahisar başlıkları aynı ana iddiayı taşıyor; farklar ilçe, saat, derinlik gibi ayrıntılar. Diğer başlıklar farklı depremlere ait.",
+   "alternative_explanation": "Deprem haberleri AFAD verisini standart biçimde aktarıyor.",
+   "missing_context": []
+  }
+ ]
+}

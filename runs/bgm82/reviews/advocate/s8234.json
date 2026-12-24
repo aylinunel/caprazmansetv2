@@ -61,22 +61,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 20:38] Galatasaray efsanesi Cevad Prekazi, hayatını kaybetti",
+     "quote": "Galatasaray efsanesi Cevad Prekazi, hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[ahaber · 23:32] Galatasaray efsanesi Cevad Prekazi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 23:34] Futbolun efsanesi Yugoslav Cevad Prekazi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 23:37] Partizan ve Galatasaray'ın efsane futbolcularından Cevad Prekazi, yaşamını yitirdi!",
+     "quote": "Futbolun efsanesi Yugoslav Cevad Prekazi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -93,14 +83,16 @@
      "condition_index": 1,
      "status": "contradicted",
      "evidence_indices": [
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ölüm haberini veriyor; farklar kulüp, uyruk ya da yaş gibi ek ayrıntılar.",
-   "alternative_explanation": "Farklılıklar ayrıntı düzeyinden kaynaklanıyor; kisadalga'daki söz Prekazi'ye ait bir alıntı.",
-   "missing_context": []
+   "mechanism": "sondakika 'hayatını kaybetti', birgun 'hayatını kaybetti': aynı ölüm. Farklar yalnızca kişiyi tanıtan unvanlar.",
+   "alternative_explanation": "Unvan seçimi kimlik ayrıntısıdır.",
+   "missing_context": [
+    "Ölüm nedeni"
+   ]
   },
   {
    "card_id": "word-choice",

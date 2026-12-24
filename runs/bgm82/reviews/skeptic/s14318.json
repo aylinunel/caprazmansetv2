@@ -17,7 +17,7 @@
     },
     {
      "source": "text",
-     "quote": "[karar · 16:38] UEFA'dan Beşiktaş-Hapoel Beer Sheva maçına soruşturma",
+     "quote": "[takvim · 10:49] Filistin'e destek veren ve Hapoel Beer-Sheva'yı 2-1 mağlup eden Beşiktaş Gürcistan'dan dönüyor",
      "kind": "behavioral"
     }
    ],
@@ -27,7 +27,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -35,13 +36,16 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Maç sonucunu veren başlıklar aynı noktayı veriyor; diğerleri maç öncesi ya da sonraki gelişmelere ait.",
-   "alternative_explanation": "Farklar farklı olgulardan ve aşamalardan geliyor.",
-   "missing_context": []
+   "mechanism": "diken 'yendi', star 'MAÇ SONUCU: Beşiktaş 2-1' ile aynı sonucu veriyor; takvim 'dönüyor' ile sonraki bir aşamayı aktarıyor.",
+   "alternative_explanation": "Tribün olayları, UEFA soruşturması ve dönüş ayrı aşamalar; aynı sonucu veren başlıklar aynı iddiayı taşıyor.",
+   "missing_context": [
+    "Takvim'in 'Filistin'e destek' ifadesinin dayandığı olay"
+   ]
   },
   {
    "card_id": "labeling",

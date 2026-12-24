@@ -79,26 +79,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon tasfiyesinde 161 milyar TL ödeme yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fon vurgunu: 161 milyar lira ödeme yapıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "SON DAKİKA! Fon tasfiyesinde 161 milyar TL ödeme: 333 bini aşkın yatırımcı tamamını aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tasfiye edilen 119 fonda yatırımcılara 161 milyar TL ödeme yapıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "haksız kazanç elde ettiği belirlenen yatırımcıların ara ödeme kapsamı dışında bırakıldığı bildirildi",
      "kind": "behavioral"
     }
    ],
@@ -108,25 +98,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ödeme rakamı bir başlıkta 'vurgun' etiketiyle, bir başlıkta tam ödeme alan yatırımcılarla veriliyor.",
-   "alternative_explanation": "'Fon vurgunu' bir dosya/konu etiketi olabilir; başlıkların asıl noktası yine 161 milyar TL ödeme.",
+   "mechanism": "bianet 'ödeme yapıldı' ile tasfiye ödemesini veriyor; diken aynı 'ödeme yapıldı' fiilinden önce 'Fon vurgunu' ile skandal boyutunu başa koyuyor.",
+   "alternative_explanation": "diken'in ifadesi fonların tasfiye nedenine dair yaygın bir adlandırma olabilir.",
    "missing_context": [
-    "Ödeme almayan yatırımcı sayısı",
-    "Diken'in etiketi sürekli kullanıp kullanmadığı"
+    "Fonların tasfiye nedeni",
+    "Kurul açıklamasının tam metni"
    ]
   },
   {

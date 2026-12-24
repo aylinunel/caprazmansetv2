@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emir Sarıgül, etkin pişmanlıktan faydalanarak tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emir Sarıgül ev hapsi kararıyla tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'tahliye edildi'. sondakika tahliyenin dayanağı olan etkin pişmanlığı, yenisafak ise tahliyenin koşulu olan ev hapsini öne alıyor.",
+   "alternative_explanation": "Etkin pişmanlık ve ev hapsi aynı kararın iki bileşeni; başlık kısalığı nedeniyle biri seçilmiş olabilir.",
+   "missing_context": [
+    "Mahkeme kararının tam metni"
+   ]
+  }
+ ]
+}

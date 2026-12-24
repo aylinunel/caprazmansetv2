@@ -95,12 +95,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 08:04] İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Kamuda 1170 kişilik istihdam fırsatı! İçişleri Bakanlığı personel alımı yapacak",
+     "quote": "İçişleri Bakanlığı 1170 sözleşmeli personel alımı yapacak",
      "kind": "behavioral"
     },
     {
@@ -115,8 +110,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -124,15 +118,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı ilanı veriyor; farklar başvuru şartı ve \"fırsat\" gibi eklerde.",
-   "alternative_explanation": "Bu bir hizmet haberi; şart ve tarih ekleri ayrıntı. Metindeki Sağlık Bakanlığı ve jandarma başlıkları ayrı olgular.",
+   "mechanism": "aa 'alımı yapacak', diken 'alacak' der; diken yalnızca KPSS şartını ekler. Ana iddia aynıdır.",
+   "alternative_explanation": "Başlıklar hizmet haberidir; eklenen şart ayrıntıdır.",
    "missing_context": [
-    "İlanın Resmi Gazete metni"
+    "Başvuru tarihleri"
    ]
   },
   {

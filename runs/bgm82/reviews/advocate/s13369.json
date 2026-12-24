@@ -62,12 +62,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
+     "quote": "[yenisafak · 00:23] MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "MSB: Şırnak'ta silah kazasında yaralanan Astsubay Yalın Gergün şehit oldu",
+     "quote": "[karar · 00:48] Şırnak'ta silah kazasında yaralanan astsubay şehit oldu",
      "kind": "behavioral"
     }
    ],
@@ -89,9 +89,12 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı şehadet haberini aynı biçimde veriyor.",
-   "alternative_explanation": "Fark yok denecek kadar az.",
-   "missing_context": []
+   "mechanism": "İki başlık da 'şehit oldu' diyor; farklar isim, rütbe ve yer ayrıntısı.",
+   "alternative_explanation": "Başlıklar MSB açıklamasından türetilmiş.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
   },
   {
    "card_id": "episodic-framing",

@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tgrt · 01:22] Marmara'da fırtına alarmı: BUDO 8 seferini iptal etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 01:07] BUDO'da 8 sefer iptal edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt ve karar '8 sefer iptal' diyor; tgrt yalnızca 'Marmara'da fırtına alarmı' arka planını ekliyor. 10 sefer başlıkları ayrı bir günün iptali.",
+   "alternative_explanation": "Hava nedeni ayrıntıdır.",
+   "missing_context": [
+    "Haber metinlerinin tamamı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü girişinde kaza",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'u kilitleyen kaza: 15 Temmuz Şehitler Köprüsü'nde 4 araç birbirine girdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "anka 'girişinde kaza', takvim '4 araç birbirine girdi' diyor; takvim 'İstanbul'u kilitleyen' etkisini başa koyuyor.",
+   "alternative_explanation": "Trafiğe etkisi bir kaza haberinde olağan ayrıntı olabilir; ayrı boyut olduğu belirsiz.",
+   "missing_context": [
+    "Trafik yoğunluğunun süresi",
+    "Kapanış haberlerinin ayrı olay olduğu"
+   ]
+  }
+ ]
+}

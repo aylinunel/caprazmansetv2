@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hürmüz Boğazı'nda alarm: 2 petrol tankeri deniz mayınlarına çarptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İran duyurdu: Hürmüz’de iki petrol tankeri mayına çarptı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit ve Sözcü 'çarptı' fiiliyle aynı iki tanker olayını verir. Akit 'alarm' vurgusuyla, Sözcü kaynağı (İran) öne alarak açılır; 'alarm'ın ayrı bir boyut mu üslup mu olduğu net değil.",
+   "alternative_explanation": "Kaynak belirtme haber pratiği, 'alarm' ise başlık üslubu olabilir; bazı başlıklar tek tankerli ayrı bir anı veriyor.",
+   "missing_context": [
+    "Olayın bağımsız doğrulaması ve tanker sayısındaki farkın nedeni yok."
+   ]
+  }
+ ]
+}

@@ -62,12 +62,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza: 18 yaralı",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bağcılar TEM Otoyolu'nda zincirleme kaza! 18 kişi yaralandı",
+     "quote": "[anka · 16:20] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -89,10 +89,11 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı aynı yaralı sayısıyla veriyor.",
-   "alternative_explanation": "Metindeki farklılıklar iki ayrı kazadan kaynaklanıyor.",
+   "mechanism": "İki başlık da Anadolu Otoyolu'ndaki zincirleme kazayı ('birbirine girdi' / 'zincirleme kaza') bildiriyor; farklar araç ve yaralı sayısı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki bilgi güncellemelerinden kaynaklanabilir.",
    "missing_context": [
-    "Hangi kazanın olayla eşleştiği"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {

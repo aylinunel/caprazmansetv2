@@ -1,0 +1,48 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 20:15] Fenerbahçe'de Galatasaray mağlubiyeti sonrası deprem! İsmail Kartal istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 19:29] Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 19:38] Fenerbahçe'de 4. İsmail Kartal dönemi sona erdi: İstifası kabul edildi! Yerine gelecek isim de belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "ahaber 'istifa etti', yenisafak 'yollar ayrıldı', akit 'sona erdi/kabul edildi'. ahaber derbi yenilgisini öne alıyor; yenisafak ve akit halefi öne alıyor, ancak halef haberi ayrı bir gelişme olabilir ve derbi ifadesi arka plan cümlesi niteliğinde.",
+   "alternative_explanation": "Farklılık, aynı ayrılığa eklenen arka plan ya da sonraki aşama (halef) bilgisinden kaynaklanıyor olabilir.",
+   "missing_context": [
+    "Halef adayının aynı açıklamada mı yoksa sonra mı duyurulduğu",
+    "Ayrılığın istifa mı görevden alma mı olduğu"
+   ]
+  }
+ ]
+}

@@ -104,7 +104,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -114,11 +114,6 @@
     {
      "source": "text",
      "quote": "[haberler · 11:58] DEM Parti İmralı Heyeti, Adalet Bakanı Gürlek ile cezaevi sorunlarını görüştü",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[posta · 16:17] MHP lideri Bahçeli, DEM Parti İmralı heyetini kabul etti",
      "kind": "behavioral"
     }
    ],
@@ -133,18 +128,18 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Gürlek görüşmesinde bir başlık Terörsüz Türkiye sürecini, diğeri cezaevi sorunlarını görüşmenin konusu yapıyor.",
-   "alternative_explanation": "İki başlık görüşmede konuşulan farklı gündem maddelerini aktarıyor olabilir; bu farklı olgu, aynı olgunun farklı boyutu değil.",
+   "mechanism": "yenisafak 'Terörsüz Türkiye sürecini görüştü', haberler 'cezaevi sorunlarını görüştü' diyor; aynı görüşmenin farklı gündem başlığını öne çıkarıyorlar.",
+   "alternative_explanation": "Görüşmede birden çok konu konuşulmuş olabilir; her kurum kendi kaynağının ya da açıklamanın vurguladığı konuyu seçmiş olabilir.",
    "missing_context": [
-    "Görüşmenin tam gündemi ve iki konunun da konuşulup konuşulmadığı.",
-    "Bahçeli görüşmesine ait başlıklar ise farklı aşamaları (görüşecek/görüştü) veriyor."
+    "Görüşmenin resmi gündemi",
+    "Bahçeli görüşmesinin ayrı olay olduğu; görüşecek/görüştü aşamaları"
    ]
   },
   {

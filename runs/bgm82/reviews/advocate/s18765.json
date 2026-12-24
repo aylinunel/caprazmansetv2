@@ -51,12 +51,7 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[akit · 09:59] Bayer Leverkusen-Beşiktaş maçı ne zaman, saat kaçta, hangi kanalda?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 15:04] Beşiktaş, Leverkusen hazırlıklarına başladı",
+     "quote": "[takvim · 08:10] Almanya'da farklı mağlubiyet! Beşiktaş Bayer Leverkusen'e 4-0 yenildi",
      "kind": "behavioral"
     },
     {
@@ -71,8 +66,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -80,15 +74,14 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar maçın farklı aşamalarını (yayın bilgisi, hazırlık, sonuç) veriyor; aynı aşamada ayrışan boyut yok.",
-   "alternative_explanation": "Farklı zamanlarda farklı gelişmeler haberleştirildi.",
+   "mechanism": "takvim 'yenildi', ahaber 'mağlup oldu' der; takvim yalnızca yer ve 'farklı' nitelemesini ekler, ana iddia aynıdır.",
+   "alternative_explanation": "Skor farkını vurgulamak spor haberciliğinde olağandır.",
    "missing_context": [
-    "Haberlerin tam metni"
+    "Ledelerin tamamı"
    ]
   },
   {

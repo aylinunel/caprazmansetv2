@@ -1,0 +1,41 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Trump ile görüştü: İran gerilimi ve Ukrayna gündemde",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan, Trump ile telefonda görüştü: Bölgesel ve küresel gelişmeler ele alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'görüştü'. sozcu görüşmenin somut gündemini, aksam genel gündemi veriyor; bu fark ayrı bir boyuttan çok ayrıntı düzeyi farkı olabilir.",
+   "alternative_explanation": "İletişim Başkanlığı açıklamasının özetlenme biçimi farklı olabilir.",
+   "missing_context": [
+    "Resmî açıklamanın tam metni"
+   ]
+  }
+ ]
+}

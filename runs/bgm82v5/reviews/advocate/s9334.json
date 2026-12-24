@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "star 'İzmir merkezli 14 ilde FETÖ operasyonu: 29 gözaltı', anka 'İzmir merkezli 13 ilde FETÖ operasyonu: 29 gözaltı' diyor; aynı operasyon, aynı ana iddia, yalnızca il sayısı farklı. Osmaniye ve Ankara başlıkları ayrı operasyonlar.",
+   "alternative_explanation": "İl sayısındaki fark kaynak açıklamalarındaki farktan doğabilir.",
+   "missing_context": [
+    "Operasyonun resmi il listesi"
+   ]
+  }
+ ]
+}

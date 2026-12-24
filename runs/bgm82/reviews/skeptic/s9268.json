@@ -83,12 +83,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[ntv · 22:34] Merkez Bankası kredi büyüme sınırlarını yükseltti",
+     "quote": "TCMB kredi büyüme sınırlarını yükseltti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[onedio · 07:08] Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "quote": "Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası kredi büyüme sınırlarını artırdı! İşte yeni oranlar",
      "kind": "behavioral"
     }
    ],
@@ -106,15 +111,15 @@
      "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kararı veriyor; oran ve \"yeni dönem\" gibi ifadeler ayrıntı ya da ton farkı, farklı boyut değil.",
-   "alternative_explanation": "Teknik kararın sade bir dille anlatılması.",
+   "mechanism": "aa 'yükseltti', onedio 'gevşemeye gitti/çıktı', sabah 'artırdı': hepsi sınırların artırılmasını veriyor; oran ve 'gevşeme' ifadesi aynı iddianın ayrıntısı.",
+   "alternative_explanation": "'Gevşeme' kararın yaygın ekonomi dilindeki karşılığı olabilir.",
    "missing_context": [
-    "Başlık dışındaki haber gövdeleri",
-    "Kurumların yayın politikası ve editoryal süreç bilgisi"
+    "Önceki ve yeni oranlar"
    ]
   },
   {

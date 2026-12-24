@@ -96,16 +96,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "quote": "2026 yılı yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
+     "quote": "Vergi, harç ve cezaları etkileyecek: 2026 yılı yeniden değerleme oranı yüzde 27,83 oldu",
      "kind": "behavioral"
     }
    ],
@@ -120,17 +120,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bir başlık oranın vatandaşa maliyetini, diğeri teknik oranı öne çıkarıyor.",
-   "alternative_explanation": "Zam sorusu oranın ne anlama geldiğini açıklayan bir ek olabilir; ana olgu aynı oran.",
+   "mechanism": "ahaber 'belirlendi', karar 'oldu' diyor; aynı oran. ahaber yalnızca oranı öne koyuyor, karar kendi sözleriyle oranın vergi, harç ve cezalara etkisini öne çıkarıyor.",
+   "alternative_explanation": "Etki ifadesi oranı açıklayan bir açıklama olarak da okunabilir.",
    "missing_context": [
-    "Oranın hangi kalemlere uygulanacağı"
+    "Etkinin miktarı başlıkta yok."
    ]
   },
   {

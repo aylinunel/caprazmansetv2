@@ -137,16 +137,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kasımpaşa'da Emre Belözoğlu dönemi resmen sona erdi!",
+     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi resmen başladı: Anlaşma KAP'a bildirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi resmen başladı: Anlaşma KAP'a bildirildi",
+     "quote": "Fenerbahçe'de Emre Belözoğlu dönemi! Sarı-lacivertliler yeni teknik direktörünü açıkladı",
      "kind": "behavioral"
     }
    ],
@@ -161,17 +161,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı transfer kararında bir başlık Kasımpaşa'nın teknik direktörünü kaybetmesini, diğeri Fenerbahçe'nin onu kazanmasını (kaybeden ve kazanan) haberin konusu yapıyor.",
-   "alternative_explanation": "Kasımpaşa'nın ayrılığı ayrı bir duyuru olarak yapmış olması başlığın bu açıdan kurulmasına yol açmış olabilir.",
+   "mechanism": "İki başlık da Belözoğlu döneminin resmen başladığını veriyor; KAP bildirimi ve açıklama ayrıntı. Diğer başlıklar görüşme, imza, ilk antrenman gibi farklı aşamalara ait.",
+   "alternative_explanation": "Gelişen bir haberde kurumlar farklı saatlerde farklı aşamaları vermiş.",
    "missing_context": [
-    "Kasımpaşa açıklamasının saati ve metni"
+    "KAP bildirimi"
    ]
   },
   {

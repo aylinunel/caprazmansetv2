@@ -204,17 +204,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Kent Uzlaşısı bitti: CHP’den seçilen üyeler DEM’e geçiyor",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı: Meclis üyeleri görevlerini DEM Parti çatısı altında sürdürecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı! İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "‘Kent Uzlaşısı’yla seçilen meclis üyeleri DEM Parti çatısında görev yapacak",
+     "quote": "Kent uzlaşısı dağıldı! CHP listelerinden seçilenler DEM Parti'ye geçiyor",
      "kind": "behavioral"
     }
    ],
@@ -233,15 +233,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı DEM Parti kararını karar ittifakın sona ermesi, mynet İBB'deki güç dengesine etkisi, bianet ise üyelerin yeni görev çatısı olarak öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular, kararın gerçekten birden çok sonucu olmasından ve okuyucu ilgisi tahmininden kaynaklanabilir.",
+   "mechanism": "sol 'kararı: üyeler görevlerini DEM Parti çatısı altında sürdürecek', mynet 'kararı! İBB'de dengeler değişti; belediye el değiştirebilir', turkiyegz 'Kent uzlaşısı dağıldı!' diyor; aynı karar. sol üyelerin yeni konumunu, mynet İBB için olası sonucu, turkiyegz ittifakın dağılmasını kendi sözleriyle öne alıyor.",
+   "alternative_explanation": "Sonuç vurgusu, kararın İBB meclisindeki sayısal dengeye etkisinin haber değeri taşımasından kaynaklanabilir.",
    "missing_context": [
     "İBB meclisindeki sandalye dağılımı",
-    "Haberlerin tam metni"
+    "DEM Parti açıklamasının tam metni"
    ]
   },
   {

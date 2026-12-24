@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 15:15] 14 araç birbirine girdi! Otoyolda can pazarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[anka · 16:20] Anadolu Otoyolu'nun Sakarya geçişinde zincirleme kaza: 14 yaralı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da Anadolu Otoyolu'ndaki zincirleme kazayı ('birbirine girdi' / 'zincirleme kaza') bildiriyor; farklar araç ve yaralı sayısı gibi ayrıntılar.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki bilgi güncellemelerinden kaynaklanabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

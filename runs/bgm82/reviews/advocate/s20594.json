@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
+     "quote": "[turkiyegz · 09:58] Abdullah Kiğılı hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
+     "quote": "[sozcu · 10:01] Abdullah Kiğılı hayatını kaybetti: 26 yaşında ailesinden gizli açtığı mağazayla bir dev yarattı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe ve iş dünyasının acı günü",
+     "quote": "[takvim · 10:01] Abdullah Kiğılı hayatını kaybetti! Sultanhamam'dan Fenerbahçe'ye uzanan hayat hikayesi: \"AK Parti ile Türkiye 50 yıl ileri gitti\"",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,11 +41,10 @@
      ]
     }
    ],
-   "mechanism": "Ölüm haberinde Sözcü girişimcilik öyküsünü, Takvim Kiğılı'nın siyasi sözünü, Mynet spor bağını öne alıyor.",
-   "alternative_explanation": "Takvim'deki ifade Kiğılı'ya ait bir alıntı; farklar biyografik ayrıntı seçimi olabilir.",
+   "mechanism": "Türkiye Gazetesi 'hayatını kaybetti' fiiliyle ölümü veriyor; Sözcü ve Takvim aynı fiili koruyup biyografi ayrıntısı ekliyor; Takvim'in öne çıkardığı söz tırnak içinde aktarılmış. Tüm başlıkların ana iddiası aynı.",
+   "alternative_explanation": "Eklenen bilgiler biyografik arka plandır; vurgu farkı oluşturmaz.",
    "missing_context": [
-    "Alıntının bağlamı ve tarihi",
-    "Ölüm haberlerinde biyografi seçiminin olağan biçimi"
+    "Haberlerin tam metinleri"
    ]
   },
   {

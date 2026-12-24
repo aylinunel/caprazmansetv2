@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Merkez Bankası'nın 9 ay sonra ilk kez faiz indirmesi ne anlama geliyor?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Merkez Bankası faiz kararını açıkladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "9 ay sonra bir ilk: Merkez Bankası faizi indirdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merkez Bankası, faizi 1 puan indirdi",
      "kind": "behavioral"
     }
    ],
@@ -27,22 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı faiz kararında bir başlık kararın anlamını sorgularken diğerleri kararın açıklanmasını ya da indirimi konu ediyor.",
-   "alternative_explanation": "Anlam sorusu bir açıklayıcı haber biçimi olabilir; başlığın konusu yine indirim.",
+   "mechanism": "Karar ve Tele1 'indirdi' ile aynı kararı verir. Karar 9 ay sonraki ilk indirim bağlamını, Tele1 indirim büyüklüğünü öne alır; ikisi de tarih/sayı ayrıntısı sayılabilir.",
+   "alternative_explanation": "Bağlam ve büyüklük aynı kararın standart ayrıntılarıdır; beklenti başlıkları önceki aşamadır.",
    "missing_context": [
-    "Açıklayıcı haberdeki değerlendirmenin tamamı"
+    "PPK metni yok."
    ]
   },
   {

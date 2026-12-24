@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "HABAŞ'taki işçi katliamında can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "HABAŞ'ta kayıp işçinin kimliği belirlendi, can kaybı 18'e yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "sol 'yükseldi', haberturk 'yükseldi': aynı sayı. sol olayı 'işçi katliamı' olarak adlandırıyor, haberturk kayıp işçinin kimliğini öne alıyor; ayrı boyut mu ayrıntı mı belirsiz.",
+   "alternative_explanation": "Adlandırma farkı boyut değil üslup farkı olabilir.",
+   "missing_context": [
+    "Patlamanın nedeni"
+   ]
+  }
+ ]
+}

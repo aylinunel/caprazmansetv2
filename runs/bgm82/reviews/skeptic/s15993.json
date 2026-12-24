@@ -52,12 +52,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "quote": "[turkiyegz · 17:23] İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
      "kind": "behavioral"
     }
    ],
@@ -65,24 +65,18 @@
     {
      "condition_index": 0,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "evidence_indices": []
     },
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Bir başlık AK Parti üyelerini, diğeri üye vermeyen partileri öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar komisyonun farklı parçalarını (bir partinin listesi ile genel tablo) aktarıyor olabilir; bu farklı olgu.",
+   "mechanism": "turkiyegz 'üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi', star 'AK Parti'nin ... üyeleri belli oldu! 9 milletvekili görevlendirildi' diyor.",
+   "alternative_explanation": "turkiyegz genel komisyon bileşimini, star yalnızca AK Parti listesini veriyor olabilir; bunlar farklı olgular olabilir. DEM Parti listesi ayrı olay.",
    "missing_context": [
-    "AK Parti listesi ile komisyonun genel durumunun aynı olgu sayılıp sayılmayacağı."
+    "Tüm partilerin listelerinin aynı anda açıklanıp açıklanmadığı"
    ]
   },
   {

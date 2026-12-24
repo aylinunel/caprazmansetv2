@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[tele1 · 09:52] Sırbistan'da seçimi 'Öğrenci Listesi' kazandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sabah · 02:44] Sırbistan'da Vucic seçim mağlubiyetini kabul etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tele1 'kazandı', sabah 'kabul etti'. Aynı seçim sonucu; tele1 kazananı (Öğrenci Listesi), sabah kaybeden Vucic'in yenilgiyi kabulünü öne alıyor.",
+   "alternative_explanation": "Kazananın ve kaybedenin aynı haberin iki doğal yüzü olması editoryal tercih değil haber değeri olabilir.",
+   "missing_context": [
+    "Resmi seçim sonuçları"
+   ]
+  }
+ ]
+}

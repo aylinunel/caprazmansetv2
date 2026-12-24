@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şahap Kavcıoğlu için soruşturma izni istendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon vurgununda Şahap Kavcıoğlu için soruşturma izni talebi: 'Parayı çok seviyor' ifadesinin ardından savcılık hareketi geçti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "ensonhaber 'izni istendi', karar 'izni talebi' diyor; aynı talep. karar fon vurgununu ve bir ifadeyi öne koyuyor, ancak ifade tırnak içinde ve fon bağlamı bir arka plan cümlesi olabilir.",
+   "alternative_explanation": "Fon bağlamı çoğu başlıkta zaten var; ön inceleme başlıkları ise ayrı bir adımı aktarıyor.",
+   "missing_context": [
+    "'Parayı çok seviyor' ifadesinin kime ait olduğu başlıkta belirsiz."
+   ]
+  }
+ ]
+}

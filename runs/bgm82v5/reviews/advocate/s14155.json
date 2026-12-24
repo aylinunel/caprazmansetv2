@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ensonhaber · 20:16] Eskişehir'de askeri helikopter düştü: 5 asker şehit oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 17:38] Eskişehir'de askeri helikopter düştü: 5 asker hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[akit · 20:26] Son dakika! Acı haberi MSB duyurdu: Askeri helikopter düştü! 5 kahraman şehit oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "En Son Haber 'düştü' ve 'şehit oldu', Sol 'düştü' ve 'hayatını kaybetti', Akit 'düştü' ve 'şehit oldu' fiilleriyle aynı olayı veriyor; farklar kelime seçimi ve ayrıntıdır. Ana iddia aynı.",
+   "alternative_explanation": "Kelime seçimi kurumların yerleşik dil tercihidir; vurgu farkı oluşturmaz.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  }
+ ]
+}

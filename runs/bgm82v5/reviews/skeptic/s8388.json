@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[aksam · 11:08] İşte tutuklanma gerekçesi! Kaya'nın hakimlik ifadesi ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[tgrt · 10:53] Fatma Betül Sayan Kaya'nın ifadesi ortaya çıktı: Aylık geliri dikkat çekti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam 'ifadesi ortaya çıktı', tgrt 'ifadesi ortaya çıktı'. Aynı ifade haberi; aksam kendi sözleriyle tutuklanma gerekçesini, tgrt aylık geliri öne alıyor.",
+   "alternative_explanation": "İfade uzun olduğu için kurumlar farklı bölümleri seçmiş olabilir.",
+   "missing_context": [
+    "İfadenin tam metni"
+   ]
+  }
+ ]
+}

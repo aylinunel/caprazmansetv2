@@ -99,12 +99,17 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "Fon tasfiyesinde 161 milyar TL ödeme yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fon vurgunu: 161 milyar lira ödeme yapıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "333 bini aşkın yatırımcı tamamını aldı",
+     "quote": "SON DAKİKA! Fon tasfiyesinde 161 milyar TL ödeme: 333 bini aşkın yatırımcı tamamını aldı",
      "kind": "behavioral"
     }
    ],
@@ -114,7 +119,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -122,15 +128,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı ödeme açıklamasını diken fon vurgunu çerçevesinde, sabah yatırımcıların paralarını alması üzerinden veriyor.",
-   "alternative_explanation": "'Fon vurgunu' diken'in bu konudaki sürekli etiket başlığı olabilir.",
+   "mechanism": "bianet 'Fon tasfiyesinde 161 milyar TL ödeme yapıldı', diken 'Fon vurgunu: 161 milyar lira ödeme yapıldı', sabah '161 milyar TL ödeme: 333 bini aşkın yatırımcı tamamını aldı' diyor; aynı ödeme. bianet tasfiye sürecini, diken kendi sözüyle 'vurgun' skandalını, sabah parasını tam alanları öne alıyor.",
+   "alternative_explanation": "'Fon vurgunu' olayın kamuoyunda yerleşmiş adı olabilir.",
    "missing_context": [
-    "Diken'in dosya etiketi kullanımı",
-    "Yatırımcı kayıplarının toplamı"
+    "Toplam zarar ve ödenmeyen tutar",
+    "Kurul açıklamasının tam metni"
    ]
   },
   {

@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[sol · 08:41] Sayıştay kontenjanıyla girdi, Anayasa Mahkemesi'nin başına geçti: Muhterem İnce kimdir?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aa · 10:21] Anayasa Mahkemesi Başkanlığına Muhterem İnce seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 10:23] Seçim ilk turda bitti: Anayasa Mahkemesi'nde Muhterem İnce dönemi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sol 'başına geçti' fiiliyle İnce'nin Sayıştay kontenjanıyla geldiğini öne koyuyor; AA 'seçildi' fiiliyle yalnızca seçimi veriyor; Takvim 'Seçim ilk turda bitti' diyor. Sol'un eklediği bir arka plan bilgisi mi yoksa ayrı bir boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Sayıştay kontenjanı bilgisi biyografik arka plan/açıklayıcı olarak eklenmiş olabilir.",
+   "missing_context": [
+    "Sol haberinin tam metni",
+    "Diğer kurumların biyografi haberleri"
+   ]
+  }
+ ]
+}

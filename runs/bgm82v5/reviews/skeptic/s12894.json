@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında aranan Serdar Altınbaş Çekya'da yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kara para aklama suçundan aranan Serdar Altınbaş Çekya’da yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklarda ana fiil 'yakalandı'. Farklar suç tanımı, unvan veya iade ayrıntısı; kart bunları ayrıntı sayıyor.",
+   "alternative_explanation": "Suçlama ifadesindeki farklar aynı dosyanın farklı tanımları.",
+   "missing_context": []
+  }
+ ]
+}

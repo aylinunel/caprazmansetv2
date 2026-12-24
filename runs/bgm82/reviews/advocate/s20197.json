@@ -195,7 +195,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -204,12 +204,7 @@
     },
     {
      "source": "text",
-     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[takvim · 12:08] Başkan Erdoğan G20 Liderler Zirvesi için ABD'ye hareket etti: Trump ile görüşme yarın",
+     "quote": "[birgun · 11:30] Erdoğan, G20 Zirvesi'ne katılmak üzere ABD'ye gitti",
      "kind": "behavioral"
     }
    ],
@@ -219,21 +214,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Bir başlık zirvenin 'F-35 düğümünü' çözeceğini öne çıkarıyor, diğerleri yalnızca yolculuğu veriyor.",
-   "alternative_explanation": "Beklenen sonuç ek bir bağlam cümlesi olabilir; kaynağı başlıkta görünmüyor.",
+   "mechanism": "star 'F-35 düğümünü çözecek! ... ABD'ye gitti' ile beklenen sonucu, birgun 'G20 Zirvesi'ne katılmak üzere ABD'ye gitti' ile zirveyi öne çıkarır.",
+   "alternative_explanation": "F-35 beklentisi önceki resmi açıklamalara dayanıyor olabilir.",
    "missing_context": [
-    "F-35 beklentisinin kaynağı",
-    "Haberlerin tam metni"
+    "Ziyaret programı",
+    "F-35 beklentisinin kaynağı"
    ]
   },
   {

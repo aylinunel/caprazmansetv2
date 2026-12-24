@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde hareketli anlar: Silahıyla aracın üzerine çıkan şahıs gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İsrail karşıtı protesto: Silahıyla aracın üzerine çıktı, şüpheli gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "cumhuriyet 'gözaltına alındı' ile olayı ve gözaltını veriyor; karar 'gözaltında' demeden önce 'İsrail karşıtı protesto' ile eylemin nedenini başa koyuyor.",
+   "alternative_explanation": "karar'ın bilgisi şahsın attığı sloganlardan çıkarılmış olabilir; diğerleri doğrulanmamış motivasyonu yazmamayı seçmiş olabilir.",
+   "missing_context": [
+    "Şahsın sloganlarının içeriği",
+    "Polis açıklaması"
+   ]
+  }
+ ]
+}

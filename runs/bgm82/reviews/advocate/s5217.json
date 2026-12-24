@@ -163,16 +163,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Tüp yüklü kamyonla ticari araç çarpıştı: 2 ölü, 12 yaralı",
+     "quote": "Diyarbakır’da tüp yüklü kamyon ile hafif ticari araç çarpıştı: 2 ölü, 12 yaralı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Araca 12 kişi binmişler... 2 kardeş vefat etti",
+     "quote": "Diyarbakır'da tüp yüklü kamyon hafif ticari araçla çarpıştı: 2 ölü, 12 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -187,18 +187,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı Diyarbakır kazasında bir başlık ölü-yaralı sayısını, diğeri ölenlerin kardeş olmasını ve araca binen kişi sayısını (sayı ve kişi) öne çıkarıyor.",
-   "alternative_explanation": "Kardeşlik bilgisi sonradan öğrenilmiş ve insani ayrıntı olarak eklenmiş olabilir; metindeki öteki başlıklar farklı kazalara ait.",
+   "mechanism": "İki başlık da 'çarpıştı' diyor; aynı kaza, aynı ana iddia ve aynı sayılar.",
+   "alternative_explanation": "Diğer başlıkların çoğu farklı illerdeki ayrı kazalara ait.",
    "missing_context": [
-    "Kazanın resmi raporu",
-    "Bilginin hangi saatte öğrenildiği"
+    "Kazanın nedeni",
+    "Resmi kaza raporu"
    ]
   },
   {

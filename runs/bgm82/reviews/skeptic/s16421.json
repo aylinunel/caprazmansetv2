@@ -46,16 +46,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
+     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Trump: Türkiye'ye F-35'leri vereceğiz",
+     "quote": "Trump: Türkiye S-400'lerden vazgeçmeyi kabul etti, F-35 savaş uçaklarını vereceğiz",
      "kind": "behavioral"
     }
    ],
@@ -70,19 +70,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Bir başlık S-400 koşulunu da öne alıyor, diğeri yalnızca F-35 vaadini veriyor.",
-   "alternative_explanation": "Her iki ifade Trump'a ait; S-400 kısmı aynı açıklamadan eklenmiş bir ayrıntı olabilir.",
-   "missing_context": [
-    "Açıklamanın tam metni",
-    "Türk tarafının teyidi"
-   ]
+   "mechanism": "Başlıklarda ana fiil 'vereceğiz'; hepsi Trump'ın sözünü aktarıyor. S-400 ve Hegseth noktaları da konuşmacılara atfedilen sözler, kurumun kendi sözü değil.",
+   "alternative_explanation": "Fark, konuşmacının sözünün hangi kısmının alıntılandığından kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

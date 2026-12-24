@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "quote": "[aa · 07:17] HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
+     "quote": "[sol · 18:12] 957 hakim ve savcının görev yeri değişti, 9 ile yeni başsavcı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği! 957 hakim ve savcı atandı, 9 ilin başsavcısı değişti",
      "kind": "behavioral"
     }
    ],
@@ -22,22 +27,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı kararnamede T24 başlığı belirli bir davanın savcısını, AA başlığı toplam sayıyı haberin konusu yapıyor (kişi ve sayı).",
-   "alternative_explanation": "T24 kamuoyunun ilgilendiği bir ismi ek ayrıntı olarak vermiş olabilir.",
+   "mechanism": "AA, Sol ve Takvim aynı kararnameyi '957 hakim ve savcının görev yeri değişti' ya da 'atandı' fiilleriyle veriyor; eklenenler başsavcı sayısı gibi ayrıntılardır.",
+   "alternative_explanation": "Farklar ayrıntı düzeyindedir.",
    "missing_context": [
-    "Savcının görev değişikliğinin gerekçesi"
+    "Kararnamenin tam listesi"
    ]
   },
   {

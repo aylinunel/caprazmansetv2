@@ -30,7 +30,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -39,12 +39,7 @@
     },
     {
      "source": "text",
-     "quote": "İspanya Ulaştırma Bakanı Puente, 69 kişinin öldüğü kazanın ardından istifa etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İspanya'da 74 kişinin hayatına mal olan hızlı tren kazasının ardından Ulaştırma Bakanı Oscar Puente istifa etti",
+     "quote": "İspanya'da 69 kişinin öldüğü tren kazası sonrası Ulaştırma Bakanı Puente istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -59,16 +54,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı istifa haberinde bir başlık istifanın zamanlamasını (altı gün sonra), diğerleri ölü sayısını öne çıkarıyor.",
-   "alternative_explanation": "Zamanlama bilgisi başlığın noktasını değiştirmeyen ek bir ayrıntı olabilir.",
+   "mechanism": "Evrensel ve Hürriyet 'istifa etti' fiiliyle aynı istifayı verir. Fark yalnızca süre ve ölü sayısı gibi ayrıntılarda; ana iddia aynı.",
+   "alternative_explanation": "Süre ve ölü sayısı haberin standart ayrıntılarıdır.",
    "missing_context": [
-    "İstifanın gecikmeli sayılıp sayılmadığına dair tartışma"
+    "Ek bağlam yok; yalnızca başlık ve spotlar incelendi."
    ]
   },
   {

@@ -69,22 +69,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[haber7 · 12:40] Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "quote": "Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[10haber · 14:36] Erdoğan Azerbaycan’da: Aliyev havalimanında karşıladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[evrensel · 11:37] Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 13:04] Pistte kol kola yürüdüler... Erdoğan Azerbaycan'da: Aliyev, havalimanında karşıladı",
+     "quote": "Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
      "kind": "behavioral"
     }
    ],
@@ -100,16 +90,13 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Varış aşamasında evrensel ziyareti iki ülke arasındaki gerilim bağlamında, cumhuriyet ise yakınlık görüntüsüyle veriyor.",
-   "alternative_explanation": "Gerilim ifadesi ana noktası varış olan başlığa eklenmiş arka plan olabilir; başlıklar gidiş öncesi, varış ve yemek gibi farklı anlara ait.",
+   "mechanism": "evrensel 'Azerbaycan'da/karşıladı', haber7 'Azerbaycan'da/karşıladı': aynı varış. evrensel 'gerilim sonrası' bağlamını ekliyor; bunun arka plan cümlesi mi ayrı boyut mu olduğu belirsiz.",
+   "alternative_explanation": "Gerilim ifadesi arka plan ayrıntısı olabilir.",
    "missing_context": [
-    "Gerilimin kaynağına dair bağlam"
+    "İki ülke arasındaki gerilimin niteliği"
    ]
   },
   {

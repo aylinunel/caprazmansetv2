@@ -54,7 +54,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -63,17 +63,7 @@
     },
     {
      "source": "text",
-     "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Yunanistan Cumhurbaşkanı Tasulas Heybeliada’da: Ayine katıldı, Ruhban Okulu’nu gezdi",
+     "quote": "Atina'dan İstanbul'a kritik ziyaret: Tasulas, Cumhurbaşkanı Erdoğan ile görüşecek",
      "kind": "behavioral"
     }
    ],
@@ -82,26 +72,24 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      1,
-      2
+      0,
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Görüşme sonrası başlıklar aynı görüşmeyi veriyor; biri Erdoğan'ın mesajını ekliyor. Diğer farklar görüşme öncesi ve sonrası başlıklardan ve ziyaretin ayrı programlarından geliyor.",
-   "alternative_explanation": "Ege mesajı eklenmiş bir ayrıntı; Heybeliada ve sergi haberleri ayrı olgular; \"görüşecek\" başlıkları önceki aşama.",
+   "mechanism": "aa ve haber7 ikisi de 'görüşecek' der; aa öznesi Erdoğan, haber7 öznesi Tasulas ve 'kritik ziyaret'. Özne değişimi ve sıfat ayrı bir boyut mu yoksa ayrıntı mı belirsiz; görüşme sonrası başlıklar farklı aşamadadır.",
+   "alternative_explanation": "Ziyaret eden tarafı özne yapmak sıradan bir yazım tercihi olabilir.",
    "missing_context": [
-    "Görüşmenin resmi açıklaması",
-    "Ziyaret programının tamamı"
+    "Görüşmenin gündemi",
+    "Resmi açıklamanın dili"
    ]
   },
   {

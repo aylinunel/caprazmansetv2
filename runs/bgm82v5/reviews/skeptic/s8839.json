@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu! Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aa 'iddianamesi kabul edildi' ile usul adımını veriyor; aksam aynı 'kabul edildi' fiilinden önce '72 telefon görüşmesi ve planlı eylem ifşa oldu' bulgusunu başa koyuyor.",
+   "alternative_explanation": "aksam iddianamenin içeriğini öne çıkararak okura daha somut bilgi vermeyi seçmiş olabilir.",
+   "missing_context": [
+    "İddianamenin bulgular bölümü",
+    "Sanık sayısındaki farkın nedeni"
+   ]
+  }
+ ]
+}

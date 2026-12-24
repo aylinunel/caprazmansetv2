@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkezefendi Belediye Başkanı Şeniz Doğan görevden uzaklaştırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Parti Yeni vurgun eski: Merkezefendi Belediye Başkanı Şeniz Doğan uzaklaştırıldı... Rüşvet ve ihaleye fesattan tutuklanmıştı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun 'görevden uzaklaştırıldı' diyerek yalnızca kararı veriyor; takvim aynı 'uzaklaştırıldı' kararını 'Parti Yeni vurgun eski' ile partiye ve rüşvet suçlamasına bağlayarak başa koyuyor.",
+   "alternative_explanation": "Tutuklamanın ve partinin bilinmesi haber değeri açısından olağan bir bağlam olabilir.",
+   "missing_context": [
+    "Başkanın tutuklanma gerekçesinin resmi metni",
+    "İçişleri Bakanlığı açıklaması"
+   ]
+  }
+ ]
+}

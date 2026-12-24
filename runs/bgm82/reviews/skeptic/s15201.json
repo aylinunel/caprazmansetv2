@@ -7,28 +7,13 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ömer Çelik'in fotoğrafını paylaşmışlardı: Mustafa Balcı'ya beraat, Şaban Sevinç'e hapis cezası",
+     "quote": "Şaban Sevinç 1 yıl 3 ay hapse çarptırıldı ve tahliye edildi, Balcı beraat etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 12:35] Şaban Sevinç ve Mustafa Balcı tahliye edildi",
+     "quote": "Gazeteciler Mustafa Balcı ve Şaban Sevinç tahliye edildi",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mahkeme Şaban Sevinç'e 1 yıl 3 ay hapis verip tahliyesine hükmetti; Balcı beraat etti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[evrensel · 10:17] Gazeteciler Şaban Sevinç ve Mustafa Balcı tahliye edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mahkeme, Şaban Sevinç'e 1 yıl 3 ay hapis cezası vererek tahliyesine hükmederken Mustafa Balcı'nın tüm suçlardan beraatine karar verdi.",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -37,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      4
+      1
      ]
     },
     {
@@ -46,17 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı karar duruşmasını bir grup başlık serbest kalma (tahliye) olarak, başka bir grup mahkûmiyet ve beraat olarak öne çıkarıyor.",
-   "alternative_explanation": "Tahliye başlıkları ilk gelen bilgiye ya da gazetecilerin tutukluluğunu izleyen bir habercilik alışkanlığına dayanabilir; karar hem cezayı hem tahliyeyi içeriyor.",
+   "mechanism": "sondakika 'çarptırıldı', 'tahliye edildi', 'beraat etti' der; birgun 'tahliye edildi' der. Aynı karar; sondakika başa hapis cezasını, birgun tahliyeyi koyar.",
+   "alternative_explanation": "Mahkumiyet ve tahliye aynı kararın parçalarıdır; seçim zamanlamaya bağlı olabilir.",
    "missing_context": [
-    "Gerekçeli karar",
-    "Cezanın ertelenip ertelenmediği"
+    "Kararın saati ve sabah verilen ara kararlar"
    ]
   },
   {

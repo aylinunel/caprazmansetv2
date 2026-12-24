@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
+     "quote": "[karar · 17:42] CHP kurultay davasında karar: Ekrem İmamoğlu'na hapis, Cemil Tugay'a beraat",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
+     "quote": "[haberler · 17:37] CHP kurultay davasında karar açıklandı! Ekrem İmamoğlu'na siyasi yasak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "CHP Kurultay davasında karar: Ekrem İmamoğlu'na hapis cezası verildi",
+     "quote": "[evrensel · 17:51] CHP'nin kurultay davasında karar: Ekrem İmamoğlu dahil 9 kişiye 2 yıl 1'er ay hapis cezası",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
       1,
@@ -41,11 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı kararda başlıklar hapis cezasını, siyasi yasağı ya da bir sanığın beraatini öne alıyor.",
-   "alternative_explanation": "Bunlar aynı hükmün farklı bileşenleri; seçim yer darlığından kaynaklanabilir.",
+   "mechanism": "Karar 'karar' haberini 'İmamoğlu'na hapis, Cemil Tugay'a beraat' ile veriyor; Haberler aynı kararı 'İmamoğlu'na siyasi yasak' ile veriyor; Evrensel '9 kişiye 2 yıl 1'er ay hapis cezası'nı öne koyuyor. Her biri kararın farklı bir bölümünü öne çıkarıyor.",
+   "alternative_explanation": "Kararın birden çok bölümü olduğundan başlık uzunluğu sınırı farklı bölümlerin seçilmesine yol açmış olabilir.",
    "missing_context": [
     "Kararın tam metni",
-    "Hapis ve yasağın hukuki ilişkisi"
+    "Haberlerin tam metni"
    ]
   },
   {

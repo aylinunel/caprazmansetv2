@@ -70,22 +70,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[hurriyet · 09:04] Cafer Mahiroğlu soruşturmasında 2. dalga operasyon: 7 şüpheli gözaltına alındı",
+     "quote": "Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha: Şüphelilerin isimleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[star · 09:29] Cafer Mahiroğlu soruşturmasında ikinci dalga operasyon: 7 şüpheli gözaltına alındı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[ahaber · 10:00] Milyonlarca liralık rüşvet iddiası! Cafer Mahiroğlu soruşturmasında 7 gözaltı daha: Şüphelilerin isimleri belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[anka · 09:33] Kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturmada 8 kişi hakkında gözaltı kararı verildi",
+     "quote": "Halk TV dahil şirketlerine kayyım atanan Cafer Mahiroğlu'na yönelik soruşturmada 7 gözaltı daha",
      "kind": "behavioral"
     }
    ],
@@ -101,16 +91,13 @@
     {
      "condition_index": 1,
      "status": "unknown",
-     "evidence_indices": [
-      2,
-      3
-     ]
+     "evidence_indices": []
     }
    ],
-   "mechanism": "ahaber başlığı rüşvet iddiasını, anka ise Halk TV'ye kayyum atanmasını öne alıyor; ikisi de aynı gözaltıyı veriyor.",
-   "alternative_explanation": "Her iki öğe de ana noktası gözaltı olan başlığa eklenmiş arka plan bilgisi olabilir; 7/8 sayı farkı gözaltı kararı ile gözaltı sayısı farkından kaynaklanıyor.",
+   "mechanism": "ahaber 'gözaltı', t24 'gözaltı': aynı ikinci dalga. ahaber rüşvet iddiasını, t24 kayyum atanmasını öne alıyor; bunların ayrı boyut mu yoksa suçlama/kimlik ayrıntısı mı olduğu belirsiz.",
+   "alternative_explanation": "Eklemeler suçlama ve kimlik tanıtımı niteliğinde olabilir.",
    "missing_context": [
-    "Ek bilgilerin başlığın ana noktasını değiştirip değiştirmediği"
+    "Soruşturmanın konusu ve resmi suçlamalar"
    ]
   },
   {

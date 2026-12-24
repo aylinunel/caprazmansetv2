@@ -1,0 +1,41 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merkez Bankası Kredi Freninde Gevşemeye Gitti: İhtiyaç ve Taşıt Kredilerinde Sınır Yüzde 3,5'e Çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TCMB kredi büyüme sınırlarını yükseltti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "onedio 'gevşemeye gitti/çıktı', aa 'yükseltti': aynı karar. onedio kararı kredi freninde gevşeme olarak yorumluyor ve oranı veriyor; bunun ayrı boyut mu yoksa yeniden ifade mi olduğu belirsiz.",
+   "alternative_explanation": "Gevşeme ifadesi kararın teknik anlamının açıklaması olabilir.",
+   "missing_context": [
+    "Kararın ekonomik etkisine ilişkin veriler"
+   ]
+  }
+ ]
+}

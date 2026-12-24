@@ -7,17 +7,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 10:37] Ekrem İmamoğlu'nun diploma iptali kesinleşti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[hurriyet · 10:58] Danıştay, Ekrem İmamoğlu'nun diplomasının iptalini onadı",
+     "quote": "[kisadalga · 12:01] Danıştay, Ekrem İmamoğlu’nun diploma iptali kararını onadı: Diploma iptali kesinleşti, dosya AYM'ye taşınacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[aksam · 11:27] Karar UYAP'a yüklendi! İmamoğlu'nun diploma iptali kesinleşti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[bianet · 11:18] Danıştay, Ekrem İmamoğlu’nun diploma iptalini oy birliğiyle onadı",
      "kind": "behavioral"
     }
    ],
@@ -41,9 +41,11 @@
      ]
     }
    ],
-   "mechanism": "Tüm başlıkların noktası diploma iptalinin kesinleşmesi; UYAP gibi farklar ayrıntı.",
-   "alternative_explanation": "Farklar yalnızca ayrıntı düzeyinde.",
-   "missing_context": []
+   "mechanism": "kisadalga 'onadı: ... kesinleşti', aksam 'yüklendi! ... kesinleşti', bianet 'oy birliğiyle onadı' diyor; AYM, UYAP ve oy birliği ayrıntı.",
+   "alternative_explanation": "Tüm başlıklar Danıştay'ın iptali onadığı aynı ana iddiayı taşıyor; eklenenler süreç ayrıntısı.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
   },
   {
    "card_id": "consequence-framing",

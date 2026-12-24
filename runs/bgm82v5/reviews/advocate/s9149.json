@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[diken · 18:36] Fırtına: İstanbul dahil 11 ile sarı kodlu uyarı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[memurlar · 17:55] İstanbul dahil 11 il için sarı kodlu uyarı: Sağanak yağış geliyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "diken 'sarı kodlu uyarı' haberini 'Fırtına' ile, memurlar aynı uyarıyı 'Sağanak yağış geliyor' ile veriyor. Bunun farklı boyut mu uyarının ayrıntısı mı olduğu net değil.",
+   "alternative_explanation": "Uyarı hem fırtına hem yağışı kapsıyor olabilir.",
+   "missing_context": [
+    "Meteoroloji uyarısının tam metni"
+   ]
+  }
+ ]
+}

@@ -137,17 +137,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Fransa’da hükümet gösterilere karşı sokağa çıkma yasaklarına başladı",
+     "quote": "Fransa’da protestolar büyüyor! Sokağa çıkma yasağı talimatı verildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Protestolar kontrolden çıktı! Fransa'da sokağa çıkma yasağı ilan edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fransa'dan sokağa çıkma yasağı hamlesi",
+     "quote": "Fransa’da kısmi sokağa çıkma yasağı talimatı: OHAL de masada",
      "kind": "behavioral"
     }
    ],
@@ -157,8 +152,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -170,11 +164,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı sokağa çıkma yasağı kararında bir başlık hükümetin gösterilere karşı attığı adımı, diğeri protestoların kontrolden çıkmasını haberin konusu yapıyor.",
-   "alternative_explanation": "Fark, kurumların olayın farklı saatlerdeki gelişimini (önce talimat, sonra ilan) izlemesinden kaynaklanabilir.",
+   "mechanism": "Milli Gazete 'talimatı verildi', Sözcü 'talimatı' ile aynı hükümet talimatını verir. Milli Gazete büyüyen protestoları (nedeni), Sözcü OHAL olasılığını (sonrası) öne çıkarır; her biri diğerinin yer vermediği noktayla açılır.",
+   "alternative_explanation": "Kurumlar farklı ajans geçişlerini ve farklı saatlerdeki bilgiyi kullanmış olabilir.",
    "missing_context": [
-    "Yasak kararının resmi metni",
-    "Başlıkların yazıldığı andaki saha bilgisi"
+    "Talimatın resmi metni ve OHAL tartışmasının kaynağı yok."
    ]
   },
   {

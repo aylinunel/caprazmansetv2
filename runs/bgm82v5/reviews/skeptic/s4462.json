@@ -1,0 +1,45 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "25 yıl sonra kazanan ilk İngiliz! Ballon d'Or'un sahibi Harry Kane",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ballon d'Or 2026 kazananı Harry Kane oldu, Mbappe ikinci",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "aksam 'sahibi Harry Kane' (kazandı) ve dirilis 'kazananı Harry Kane oldu' aynı ödülü veriyor; aksam 25 yıl sonraki ilk İngiliz kazananı (bağlam), dirilis Mbappe'nin ikinciliğini (kaybeden) öne alıyor.",
+   "alternative_explanation": "Mbappe bilgisi sıralama ayrıntısı, 25 yıl bilgisi tarih ayrıntısı olarak da okunabilir.",
+   "missing_context": [
+    "Tam sıralama",
+    "Tören ayrıntıları"
+   ]
+  }
+ ]
+}

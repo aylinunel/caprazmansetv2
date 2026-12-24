@@ -1,0 +1,44 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Emlak Katılım'ın Katılımevim, Birevim ve İktisat Katılım Bankası'nı satın alma süreci tamamlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da 'satın alma süreci tamamlandı' diyor; aynı ana iddia, farklı boyut yok.",
+   "alternative_explanation": "Kurumlar KAP bildirimini benzer biçimde aktarmış.",
+   "missing_context": [
+    "KAP bildiriminin tam metni"
+   ]
+  }
+ ]
+}

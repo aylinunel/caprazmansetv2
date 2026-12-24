@@ -1,0 +1,52 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı: Meclis üyeleri görevlerini DEM Parti çatısı altında sürdürecek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "DEM Parti'den 'Kent Uzlaşısı' kararı! İBB'de dengeler değişti; olası seçimde belediye el değiştirebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kent uzlaşısı dağıldı! CHP listelerinden seçilenler DEM Parti'ye geçiyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "sol 'kararı: üyeler görevlerini DEM Parti çatısı altında sürdürecek', mynet 'kararı! İBB'de dengeler değişti; belediye el değiştirebilir', turkiyegz 'Kent uzlaşısı dağıldı!' diyor; aynı karar. sol üyelerin yeni konumunu, mynet İBB için olası sonucu, turkiyegz ittifakın dağılmasını kendi sözleriyle öne alıyor.",
+   "alternative_explanation": "Sonuç vurgusu, kararın İBB meclisindeki sayısal dengeye etkisinin haber değeri taşımasından kaynaklanabilir.",
+   "missing_context": [
+    "İBB meclisindeki sandalye dağılımı",
+    "DEM Parti açıklamasının tam metni"
+   ]
+  }
+ ]
+}

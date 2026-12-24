@@ -1,0 +1,51 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[karar · 23:42] İki gün önce tehdit edilmişti: ABD'de cuma namazı sırasında camiye silahlı saldırı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberler · 23:24] ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[turkiyegz · 23:32] ABD'de camiye silahlı saldırı! Müslümanları hedef alan saldırgan öldürüldü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "karar 'İki gün önce tehdit edilmişti: ... silahlı saldırı' ile önceki tehdidi, haberler 'silahlı saldırı: 1 ölü, 1 yaralı' ile kaybı, turkiyegz 'Müslümanları hedef alan saldırgan öldürüldü' ile saldırganı öne çıkarır.",
+   "alternative_explanation": "Erken saatlerde farklı ajans bilgileri kullanılmış olabilir.",
+   "missing_context": [
+    "Polis açıklamasının tamamı"
+   ]
+  }
+ ]
+}

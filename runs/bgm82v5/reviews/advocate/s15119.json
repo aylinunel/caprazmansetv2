@@ -1,0 +1,45 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[ahaber · 11:46] Talimat Başkan Erdoğan'dan! Diplomatik girişimler sonuç verdi: Gözaltına alınan 16 Beşiktaş taraftarı serbest",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 09:30] Filistin bayrağı açtıkları için saldırıya maruz kalmışlardı: Gürcistan'da gözaltına alınan 16 Beşiktaşlı taraftar serbest",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da taraftarların 'serbest' bırakıldığını bildiriyor; ahaber 'Talimat Başkan Erdoğan'dan' ile hükümetin rolünü, sol 'Filistin bayrağı açtıkları için' bağlamını öne alıyor.",
+   "alternative_explanation": "Diplomatik süreç bilgisi resmi açıklamalardan alınmış olabilir.",
+   "missing_context": [
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
+   ]
+  }
+ ]
+}

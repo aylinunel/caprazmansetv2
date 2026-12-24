@@ -115,22 +115,12 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde hareketli anlar: Silahıyla aracın üzerine çıkan şahıs gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "15 Temmuz Şehitler Köprüsü'nde İsrail karşıtı protesto: Silahıyla aracın üzerine çıktı, şüpheli gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü trafiğe kapatıldı: Silahlı kişi aracının üzerine çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü'nde silahlı şahıs alarmı: Elinde bayraklarla aracının üzerine çıktı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "15 Temmuz Şehitler Köprüsü'nde İstanbul trafiğini kilitleyen eylem",
      "kind": "behavioral"
     }
    ],
@@ -140,8 +130,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -149,17 +138,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayda bir başlık eylemin siyasi protesto niteliğini, diğerleri trafik kapanmasını ya da güvenlik alarmını öne çıkarıyor.",
-   "alternative_explanation": "Protesto niteliği olay yerindeki sloganlardan gelen ek bilgi olabilir; trafik vurgusu okur hizmeti olabilir.",
+   "mechanism": "cumhuriyet 'gözaltına alındı' ile olayı ve gözaltını veriyor; karar 'gözaltında' demeden önce 'İsrail karşıtı protesto' ile eylemin nedenini başa koyuyor.",
+   "alternative_explanation": "karar'ın bilgisi şahsın attığı sloganlardan çıkarılmış olabilir; diğerleri doğrulanmamış motivasyonu yazmamayı seçmiş olabilir.",
    "missing_context": [
-    "Şahsın attığı sloganların içeriği",
-    "Resmi emniyet açıklaması"
+    "Şahsın sloganlarının içeriği",
+    "Polis açıklaması"
    ]
   },
   {

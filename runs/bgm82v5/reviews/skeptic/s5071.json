@@ -1,0 +1,44 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan Güney Kore'ye gidiyor: Nükleer santral inşası, savunma sanayii gündemde",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Seul'den davet: Başkan Erdoğan, Güney Kore'ye gidecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili 'gidiyor/gidecek'. haberturk ziyaretin gündemini (nükleer santral, savunma) öne alıyor; aksam ise ziyaretin davet üzerine yapıldığını öne çıkarıyor.",
+   "alternative_explanation": "Ziyaret duyurusunun farklı bölümleri başlığa taşınmış olabilir.",
+   "missing_context": [
+    "Resmî duyurunun tam metni"
+   ]
+  }
+ ]
+}

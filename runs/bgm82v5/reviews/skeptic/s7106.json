@@ -1,0 +1,51 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li eski bakan Fatma Betül Sayan Kaya tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "SPK soruşturması: Fatma Betül Sayan Kaya tutuklandı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatma Betül Sayan Kaya tutuklandı! 2 isim şartlı serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "agos 'tutuklandı', vatan 'tutuklandı', haber7 'tutuklandı': aynı aşama. Farklar 'AKP'li eski bakan' ve 'SPK soruşturması' gibi tanımlayıcı/etiket önekleri; ayrı bir boyut olup olmadığı belirsiz.",
+   "alternative_explanation": "Parti ve soruşturma adı, kişiyi ve dosyayı tanıtan rutin tanımlayıcılar olabilir; ana iddia her başlıkta aynı.",
+   "missing_context": [
+    "Kurumların bu dosyada etiketleri ne sıklıkla kullandığı",
+    "Tam haber metinleri"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "[trthaber · 21:41] Cumhurbaşkanı Erdoğan'dan COP31'de yoğun diplomasi trafiği",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[milliyet · 09:48] Erdoğan'dan COP31'de yoğun diplomasi trafiği! Peş peşe kritik görüşmeler gerçekleştirdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "trthaber 'diplomasi trafiği', milliyet 'diplomasi trafiği/görüşmeler gerçekleştirdi'. Aynı ana iddia; farklar yer, isim ve 'peş peşe' gibi ayrıntılar.",
+   "alternative_explanation": "Farklı günlerin görüşmeleri ayrı aşamalar olabilir.",
+   "missing_context": []
+  }
+ ]
+}

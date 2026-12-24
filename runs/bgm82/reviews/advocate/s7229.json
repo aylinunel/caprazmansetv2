@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "SON DAKİKA | Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası! İran'dan ABD'ye sert uyarı",
+     "quote": "Hürmüz Boğazı'nda alarm: 2 petrol tankeri deniz mayınlarına çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Devrim Muhafızları: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İran: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
+     "quote": "İran duyurdu: Hürmüz’de iki petrol tankeri mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +22,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
      "status": "unknown",
      "evidence_indices": [
-      0
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Aynı İran açıklamasında bir başlık olayı iddia olarak sunup ABD'ye yönelik uyarıyı öne çıkarıyor, diğerleri çarpmanın kendisini veriyor.",
-   "alternative_explanation": "ABD'ye uyarı ayrı bir açıklama olabilir; fark farklı bir olgunun eklenmesinden kaynaklanabilir.",
+   "mechanism": "Akit ve Sözcü 'çarptı' fiiliyle aynı iki tanker olayını verir. Akit 'alarm' vurgusuyla, Sözcü kaynağı (İran) öne alarak açılır; 'alarm'ın ayrı bir boyut mu üslup mu olduğu net değil.",
+   "alternative_explanation": "Kaynak belirtme haber pratiği, 'alarm' ise başlık üslubu olabilir; bazı başlıklar tek tankerli ayrı bir anı veriyor.",
    "missing_context": [
-    "İran açıklamasının tam metni",
-    "ABD'ye uyarının aynı açıklamada olup olmadığı"
+    "Olayın bağımsız doğrulaması ve tanker sayısındaki farkın nedeni yok."
    ]
   },
   {

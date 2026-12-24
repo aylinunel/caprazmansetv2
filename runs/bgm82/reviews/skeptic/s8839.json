@@ -88,7 +88,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "not_supported",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
@@ -97,17 +97,7 @@
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda iddianame kabul edildi: 72 telefon görüşmesi, çelişkili ifadeler ve yeni bulgular",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fenerbahçe otobüsüne saldırıda yeni gelişme: 7 kişi hakkında hazırlanan iddianame kabul edildi",
+     "quote": "72 telefon görüşmesi ve planlı eylem ifşa oldu! Fenerbahçe takım otobüsüne saldırı iddianamesi kabul edildi",
      "kind": "behavioral"
     }
    ],
@@ -122,18 +112,18 @@
     },
     {
      "condition_index": 1,
-     "status": "contradicted",
+     "status": "satisfied",
      "evidence_indices": [
-      1,
-      2,
-      3
+      0,
+      1
      ]
     }
    ],
-   "mechanism": "Başlıklar iddianamenin kabulünü öne çıkarıyor; telefon görüşmesi gibi unsurlar ek ayrıntı.",
-   "alternative_explanation": "Farklılık iddianame içeriğinden seçilen ayrıntı ve sanık sayısındaki rakam farkından ibaret.",
+   "mechanism": "aa 'iddianamesi kabul edildi' ile usul adımını veriyor; aksam aynı 'kabul edildi' fiilinden önce '72 telefon görüşmesi ve planlı eylem ifşa oldu' bulgusunu başa koyuyor.",
+   "alternative_explanation": "aksam iddianamenin içeriğini öne çıkararak okura daha somut bilgi vermeyi seçmiş olabilir.",
    "missing_context": [
-    "İddianamenin tam içeriği"
+    "İddianamenin bulgular bölümü",
+    "Sanık sayısındaki farkın nedeni"
    ]
   },
   {

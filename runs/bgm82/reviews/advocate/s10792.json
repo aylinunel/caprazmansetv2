@@ -200,21 +200,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Devlet unutmadı! Şehit Binbaşı Arslan Kulaksız'ın firari faillerinden biri yakalandı",
+     "quote": "[karar · 18:53] Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Şehidimizin kanı yerde kalmadı: Şehit Binbaşı Arslan Kulaksız'ın faili yakalandı!",
+     "quote": "[birgun · 18:43] 2015'te öldürülen Binbaşı Arslan Kulaksız'ın firari şüphelisi yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -224,24 +219,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Bazı başlıklar devletin kararlılığını ('Devlet unutmadı!') öne çıkarıyor; birgün ise yalnızca şüphelinin yakalanmasını veriyor.",
-   "alternative_explanation": "Fark ayrı bir boyuttan çok duygusal ton farkı olabilir; ifade Bakan'a da atfediliyor.",
+   "mechanism": "İki başlık da 'yakalandı' fiilini kullanıyor; karar kendi sözleriyle 'Şehidimizin kanı yerde kalmadı' diyerek hesap sorma boyutunu, birgun 2015'teki öldürülme bağlamını öne alıyor.",
+   "alternative_explanation": "Karar'ın ifadesi duygusal ton tercihi olup ayrı bir boyut olmayabilir.",
    "missing_context": [
-    "Bakanın açıklamasının tam metni"
+    "Başlıkların çevresindeki tam haber metinleri",
+    "Editoryal kararların gerekçesi"
    ]
   },
   {
