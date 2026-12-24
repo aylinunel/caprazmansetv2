@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 07:36] ABD'de Pete Hegseth görevden alınmaktan kurtuldu!",
+     "quote": "ABD'de Pete Hegseth görevden alınmaktan kurtuldu! Temsilciler Meclisi'nden azil tasarısına ret",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[dwturkce · 10:46] ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
+     "quote": "ABD Savunma Bakanı Hegseth hakkındaki azil girişimini Cumhuriyetçiler engelledi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ABD Temsilciler Meclisi, Savunma Bakanı Hegseth'e yönelik azil girişimini engelledi",
      "kind": "behavioral"
     }
    ],
@@ -22,22 +27,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı oylamada A Haber sonucu Hegseth'in kazancı olarak, DW Türkçe ise girişimi engelleyen tarafın Cumhuriyetçiler olduğunu öne çıkararak veriyor.",
-   "alternative_explanation": "Özne seçimi başlık kısalığından kaynaklanabilir; her iki boyut da olgusal.",
+   "mechanism": "Bir başlık Hegseth'in kurtulmasını, bir diğeri engelleyen partiyi, çoğunluk kurumu öne çıkarıyor.",
+   "alternative_explanation": "Aynı oylama sonucunun farklı özneyle anlatımı olabilir; partiyi belirtmek ek ayrıntıdır.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Oylamanın parti dağılımı",
+    "Kurumların sonraki haberleri"
    ]
   },
   {

@@ -195,21 +195,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ABD'ye gidiyor. Erdoğan-Trump görüşmesi pazartesi günü",
+     "quote": "[star · 11:41] Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
+     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Erdoğan, G20 Zirvesi'ne katılmak üzere ABD'ye gitti",
+     "quote": "[takvim · 12:08] Başkan Erdoğan G20 Liderler Zirvesi için ABD'ye hareket etti: Trump ile görüşme yarın",
      "kind": "behavioral"
     }
    ],
@@ -225,18 +225,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ziyaret olgusunu bir başlık Trump görüşmesi, biri F-35 sorunu, biri zirveye katılım üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Trump görüşmesi bilgisi Beyaz Saray açıklamasıyla sonradan ortaya çıkmış olabilir; kurumlar farklı anları aktarıyor olabilir.",
+   "mechanism": "Bir başlık zirvenin 'F-35 düğümünü' çözeceğini öne çıkarıyor, diğerleri yalnızca yolculuğu veriyor.",
+   "alternative_explanation": "Beklenen sonuç ek bir bağlam cümlesi olabilir; kaynağı başlıkta görünmüyor.",
    "missing_context": [
-    "Görüşme açıklamasının saati"
+    "F-35 beklentisinin kaynağı",
+    "Haberlerin tam metni"
    ]
   },
   {

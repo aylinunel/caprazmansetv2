@@ -65,8 +65,18 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[haber7 · 12:40] Cumhurbaşkanı Erdoğan Azerbaycan'da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[10haber · 14:36] Erdoğan Azerbaycan’da: Aliyev havalimanında karşıladı",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[evrensel · 11:37] Erdoğan gerilim sonrası Azerbaycan'da: Aliyev havalimanında karşıladı",
@@ -74,12 +84,7 @@
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 18:57] Kardeşlik sofrası: Cumhurbaşkanı Erdoğan, Azerbaycan'da onuruna verilen yemeğe katıldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yeniasya · 08:49] Aliyev gelmedi ama Erdoğan Azerbaycan'a gidiyor",
+     "quote": "[cumhuriyet · 13:04] Pistte kol kola yürüdüler... Erdoğan Azerbaycan'da: Aliyev, havalimanında karşıladı",
      "kind": "behavioral"
     }
    ],
@@ -89,25 +94,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı ziyareti veren başlıklardan biri önceki gerilimi, biri ziyaretin dostane yönünü, biri Aliyev'in daha önceki katılmamasıyla kurulan karşıtlığı öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar ziyaretin farklı aşamalarında (gidiş, karşılama, yemek) yayımlandığı için farklı boyutları öne çıkarıyor olabilir.",
+   "mechanism": "Varış aşamasında evrensel ziyareti iki ülke arasındaki gerilim bağlamında, cumhuriyet ise yakınlık görüntüsüyle veriyor.",
+   "alternative_explanation": "Gerilim ifadesi ana noktası varış olan başlığa eklenmiş arka plan olabilir; başlıklar gidiş öncesi, varış ve yemek gibi farklı anlara ait.",
    "missing_context": [
-    "Her kuruluşun ziyaret boyunca yayımladığı tüm haberler",
-    "Başlıkların yayımlandığı aşamadaki mevcut bilgiler"
+    "Gerilimin kaynağına dair bağlam"
    ]
   },
   {

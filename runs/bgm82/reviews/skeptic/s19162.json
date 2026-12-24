@@ -138,21 +138,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ulusal ölçekte tarama başlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
+     "quote": "Microsoft yazılımında dev tehlike alarmı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Siber Güvenlik Başkanlığından kritik ASP.NET güvenlik açığı uyarısı",
      "kind": "behavioral"
     }
    ],
@@ -162,23 +167,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı uyarıda t24 açığın kendisini, ntv devletin tarama işlemini, onedio olası saldırı sonucunu başlığa taşıyor.",
-   "alternative_explanation": "Vurgular okur kitlesine göre açıklayıcılık tercihlerinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Başlıkların tamamı aynı uyarıyı ve açığı konu ediyor; farklar açığın teknik etkisi veya tarama ayrıntısı gibi eklerle sınırlı.",
+   "alternative_explanation": "Açığın ne yapabileceğini ya da taramayı belirtmek ek ayrıntıdır; ana nokta aynı uyarıdır.",
+   "missing_context": [
+    "Uyarının resmi metni",
+    "Etkilenen sistemlerin kapsamı"
+   ]
   },
   {
    "card_id": "labeling",

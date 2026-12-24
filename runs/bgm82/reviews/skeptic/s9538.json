@@ -132,21 +132,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İstanbul'da lodos alarmı: Metro seferleri aksadı, bazı vapur seferleri iptal edildi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "İstanbul'da fırtına nedeniyle yeşil alanlar kapatıldı, vapur seferleri iptal edildi",
+     "quote": "İstanbul'da lodos etkili: Bazı vapur seferleri iptal edildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "İstanbul'da bazı vapur seferleri lodos nedeniyle iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul'da fırtına: 74 ihbar, 12 park ve koru kapatıldı, vapur seferleri iptal edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Megakenti lodos vurdu! Vapur seferleri iptal, metroda aksama",
      "kind": "behavioral"
     }
    ],
@@ -156,24 +161,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı fırtına olgusunu T24 metro aksamasını, AA yeşil alanların kapatılmasını, Evrensel ve Yeni Şafak yalnız vapur iptallerini öne çıkararak veriyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde fırtınanın farklı etkilerini öğrenmiş olabilir; etkiler birbirini tamamlıyor.",
+   "mechanism": "Başlıklar aynı sefer iptallerini veriyor; park kapanışı ve metro aksaması ek ayrıntı.",
+   "alternative_explanation": "Farklılık farklı günlere ve ek ayrıntılara ait haberlerden kaynaklanıyor.",
    "missing_context": [
-    "Etkilerin hangi saatlerde ortaya çıktığı"
+    "Hangi başlığın hangi güne ait olduğu"
    ]
   },
   {

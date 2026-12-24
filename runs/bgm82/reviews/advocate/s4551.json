@@ -144,21 +144,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "30’u çocuk yaşta 85 şüpheli gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Sosyal medyadan tetikçi ağı kuran suç örgütüne operasyon: 85 gözaltı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "30 ilde Daltonlar'a operasyon. 30'u çocuk 85 şüpheli gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Daltonlar suç örgütüne büyük operasyon! 30 ilde 85 gözaltı var",
      "kind": "behavioral"
     }
    ],
@@ -168,24 +163,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı operasyon kimi başlıkta örgütün yöntemi, kimisinde çocuk şüpheliler, kimisinde operasyonun ölçeği öne alınarak veriliyor.",
-   "alternative_explanation": "Kurumlar farklı haber değerlerini öne almış olabilir.",
+   "mechanism": "Karar gözaltındaki çocuk sayısını, TRT Haber örgütün sosyal medya üzerinden tetikçi bulma yöntemini öne çıkarıyor.",
+   "alternative_explanation": "İki başlık da aynı operasyona ek ayrıntı ekliyor olabilir.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi"
+    "Emniyet açıklamasının tam metni"
    ]
   },
   {

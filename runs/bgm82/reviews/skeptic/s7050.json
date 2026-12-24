@@ -114,16 +114,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İki metrobüs çarpıştı! 6 yaralı",
+     "quote": "Esenyurt'ta iki metrobüs çarpıştı: 6 yaralı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul Esenyurt'ta metrobüs kazası: Yolcu alan araca arkadan çarptı",
+     "quote": "Esenyurt'ta metrobüs kazası: Yaralılar var",
      "kind": "behavioral"
     }
    ],
@@ -138,18 +138,16 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "haberturk yaralı sayısını, dirilis kazanın oluş biçimini (arkadan çarpma) öne çıkarıyor.",
-   "alternative_explanation": "İki başlık da aynı kazanın olgusal unsurlarını veriyor; fark başlık uzunluğu ve bilgi akışından kaynaklanabilir.",
-   "missing_context": [
-    "Başlıkların güncellenme zamanları"
-   ]
+   "mechanism": "Başlıklar aynı kazayı aynı boyutla veriyor; sayı ayrıntısı farkı var.",
+   "alternative_explanation": "Bilginin zamanla netleşmesi.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

@@ -91,7 +91,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -105,7 +105,7 @@
     },
     {
      "source": "text",
-     "quote": "Seul'den davet: Başkan Erdoğan, Güney Kore'ye gidecek",
+     "quote": "Cumhurbaşkanı Erdoğan, Güney Kore'ye gidiyor",
      "kind": "behavioral"
     }
    ],
@@ -121,7 +121,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -129,10 +129,10 @@
      ]
     }
    ],
-   "mechanism": "Aynı ziyaret bir kurumda gündem konuları, bir başkasında aradan geçen süre, bir diğerinde davetin kaynağı üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Tüm vurgular resmi açıklamadaki olgusal bilgilerdir.",
+   "mechanism": "Başlıklar aynı ziyareti duyuruyor; gündem maddeleri ve '8 yıl sonra' ek ayrıntı.",
+   "alternative_explanation": "Ayrıntı ekleme farkı; başlıkların konusu aynı ziyaret.",
    "missing_context": [
-    "İletişim Başkanlığı açıklamasının tam metni"
+    "Ziyaretin resmi programı"
    ]
   },
   {

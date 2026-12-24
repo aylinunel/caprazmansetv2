@@ -3,11 +3,11 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Süleymancılar soruşturması... Arif Ahmet Denizolgun'un Adli Tıp raporu çıktı: Ölüm nedeni belli oldu",
+     "quote": "Şüphe bulutları dağıldı, Adli Tıp son sözü söyledi: Arif Ahmet Denizolgun'un ölüm sebebi kesinleşti",
      "kind": "behavioral"
     },
     {
@@ -17,14 +17,14 @@
     },
     {
      "source": "text",
-     "quote": "Arif Ahmet Denizolgun'un fethi kabir raporu ortaya çıktı: İşte ölüm nedeni",
+     "quote": "Arif Ahmet Denizolgun'un ölümüne ilişkin Adli Tıp raporu çıktı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -33,18 +33,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı rapor gelişmesini bir kurum Süleymancılar soruşturması bağlamında, bir başkası başsavcılığın ek rapor talebiyle, bir diğeri mezar açma işlemiyle başlığa taşıyor.",
-   "alternative_explanation": "Ek rapor talebi ayrı bir gelişme olarak sonradan ortaya çıkmış olabilir.",
+   "mechanism": "Bir başlık raporu meselenin kapanışı olarak, bir diğeri ek rapor talebiyle sürecin devamı olarak sunuyor.",
+   "alternative_explanation": "Ek rapor talebi ayrı bir gelişme olabilir; bu durumda fark aynı olgunun boyutu değil, farklı olgulardan kaynaklanır.",
    "missing_context": [
-    "Ek rapor talebinin gerekçesi"
+    "Başsavcılığın ek rapor açıklamasının zamanı",
+    "Raporun tam içeriği"
    ]
   },
   {

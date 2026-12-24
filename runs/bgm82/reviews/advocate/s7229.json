@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "takip sistemlerini kapatıp Hürmüz Boğazı'ndan geçmeye çalışan iki petrol tankerinin",
+     "quote": "SON DAKİKA | Hürmüz Boğazı'nda iki petrol tankeri için mayın iddiası! İran'dan ABD'ye sert uyarı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dünya enerji ticaretinin en kritik geçiş noktalarından",
+     "quote": "Devrim Muhafızları: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "ABD'nin sorumluluğuna işaret etti",
+     "quote": "İran: Hürmüz Boğazı'nda 2 petrol tankeri mayına çarptı",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      0
      ]
     }
    ],
-   "mechanism": "Aynı mayın olayını NTV tankerlerin takip sistemini kapatması, Akit küresel enerji ticareti, Sol ise ABD'nin sorumluluğu boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı resmi açıklamaları aktarmış olabilir.",
+   "mechanism": "Aynı İran açıklamasında bir başlık olayı iddia olarak sunup ABD'ye yönelik uyarıyı öne çıkarıyor, diğerleri çarpmanın kendisini veriyor.",
+   "alternative_explanation": "ABD'ye uyarı ayrı bir açıklama olabilir; fark farklı bir olgunun eklenmesinden kaynaklanabilir.",
    "missing_context": [
-    "İran açıklamasının tam metni"
+    "İran açıklamasının tam metni",
+    "ABD'ye uyarının aynı açıklamada olup olmadığı"
    ]
   },
   {

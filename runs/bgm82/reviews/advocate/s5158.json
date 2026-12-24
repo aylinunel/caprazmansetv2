@@ -3,56 +3,37 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 11:38] Fenerbahçe, Göztepe'ye 2-1 yenildikten sonra Liverpool maçının hazırlıklarına başladı",
+     "quote": "Fenerbahçe Liverpool maçının hazırlıklarına başladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 14:37] Fenerbahçe, Liverpool maçı hazırlıklarına başladı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberturk · 12:21] Fenerbahçe - Liverpool maçına Fransız hakem!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 12:22] Fenerbahçe - Liverpool maçının hakemi belli oldu",
+     "quote": "Fenerbahçe-Liverpool maçına Fransız hakem",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2,
-      3
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı hazırlık olgusu bir başlıkta önceki yenilgiyle birlikte, diğerinde yalnızca hazırlık olarak veriliyor; hakem ataması da bir başlıkta uyruk, diğerinde duyuru boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Yenilgi bilgisi bağlam vermek için eklenmiş olabilir; uyruk bilgisi Avrupa maçlarında standart bir ayrıntıdır.",
-   "missing_context": [
-    "Haberlerin tam metni"
-   ]
+   "mechanism": "Başlıklar hazırlık ve hakem ataması gibi ayrı olguları veriyor; hakem haberleri aynı noktada.",
+   "alternative_explanation": "Farklar farklı olgulardan kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

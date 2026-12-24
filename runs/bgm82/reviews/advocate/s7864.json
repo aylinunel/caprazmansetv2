@@ -59,11 +59,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Tümgeneral oğlu Dorukhan Büyükışık davasında 22 saatlik duruşma!",
+     "quote": "Duruşma 20 saat sürdü! Dorukhan Büyükışık davasında yeni gelişme",
      "kind": "behavioral"
     },
     {
@@ -73,7 +73,7 @@
     },
     {
      "source": "text",
-     "quote": "Duruşma 20 saat sürdü! Dorukhan Büyükışık davasında yeni gelişme",
+     "quote": "Tümgeneral oğlu Dorukhan Büyükışık davasında 22 saatlik duruşma! Tutuklu 25 sanıktan 12'si tahliye edildi",
      "kind": "behavioral"
     }
    ],
@@ -89,18 +89,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ara kararı bir başlık maktulün babasının rütbesi ve duruşma süresiyle, bir başlık tahliye sayısıyla, bir başka başlık ise yalnızca duruşma süresiyle öne çıkarıyor.",
-   "alternative_explanation": "Duruşmanın olağandışı uzunluğu ve ailenin kimliği haber değeri taşıyan olgusal ayrıntılardır.",
+   "mechanism": "Aynı ara kararda bir başlık duruşmanın süresini, diğeri tahliye kararını konu ediyor.",
+   "alternative_explanation": "Duruşma süresi başlığın asıl noktasını değiştirmeyen bir ayrıntı olabilir.",
    "missing_context": [
-    "Kararın tam içeriği"
+    "Ara kararın tam metni"
    ]
   },
   {

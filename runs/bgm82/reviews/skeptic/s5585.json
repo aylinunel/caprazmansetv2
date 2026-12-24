@@ -49,21 +49,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[birgun · 13:38] Özgür Özel'den Bahçeli'ye taziye ziyareti",
+     "quote": "Kılıçdaroğlu'ndan Bahçeli'ye taziye ziyareti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 13:23] Kemal Kılıçdaroğlu'ndan Devlet Bahçeli'ye taziye ziyareti",
+     "quote": "Özgür Özel’den Devlet Bahçeli’ye taziye ziyareti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "AK Parti, CHP ve Yeni Parti'den Bahçeli'ye taziye ziyareti",
+     "quote": "AK Parti, Yeni Parti ve CHP'den Bahçeli'ye taziye ziyareti",
      "kind": "behavioral"
     }
    ],
@@ -73,25 +73,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
       2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Üç ziyaretin yapıldığı aynı olguyu BirGün yalnızca Özel'in, Yeni Şafak yalnızca Kılıçdaroğlu'nun ziyaretiyle, Hürriyet üçünü birden vererek başlığa taşıyor; başlıklar 'kim ziyaret etti' boyutunda ayrışıyor.",
-   "alternative_explanation": "Ziyaretler farklı saatlerde yapılmış ve kurumlar ilk öğrendikleri ziyareti haberleştirmiş olabilir.",
+   "mechanism": "Başlıklar farklı liderlerin ayrı ziyaretlerini veriyor; aynı ziyaretin farklı boyutu değil.",
+   "alternative_explanation": "Farklılık ayrı ziyaretlerin ayrı haberlerle verilmesinden kaynaklanıyor.",
    "missing_context": [
-    "Ziyaretlerin saatleri",
-    "Kurumların sonradan başlık güncelleyip güncellemediği"
+    "Ziyaretlerin saatleri"
    ]
   },
   {

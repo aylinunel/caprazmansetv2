@@ -85,42 +85,47 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturmasında 3 tutuklama 4 ev hapsi talebi",
+     "quote": "Fon soruşturmasında 4 kişi daha tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Üç kişi tutuklandı",
+     "quote": "Fon soruşturmasında 2 şüpheli daha tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında 3 tutuklama daha",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "tgrt savcılık talebini, haber7 hakimlik kararını öne çıkarıyor.",
-   "alternative_explanation": "İki başlık farklı aşamaları (talep ve karar) aktarıyor olabilir; aynı olgunun farklı boyutları değil, farklı saatlerdeki gelişmeler.",
-   "missing_context": [
-    "Talep ve kararın zaman sırası"
-   ]
+   "mechanism": "Başlıklar ayrı tutuklama dalgalarını veriyor; aynı olgunun farklı boyutları değil.",
+   "alternative_explanation": "Farklı günlerin gelişmelerinin aynı gruba girmesi.",
+   "missing_context": []
   },
   {
    "card_id": "episodic-framing",

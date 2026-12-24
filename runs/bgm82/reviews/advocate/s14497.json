@@ -7,17 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 19:20] HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
+     "quote": "HSK kararnamesiyle 957 hâkim ve savcının görev yeri değişti: İstanbul Anadolu, Bakırköy ve İzmir'e yeni başsavcılar atandı; Yenidoğan Çetesi savcısı Yavuz Engin'in görev yeri değişti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 19:57] HSK'den yargıda kapsamlı görev değişikliği! 957 hakim ve savcı atandı, 9 ilin başsavcısı değişti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 20:45] Hakim Savcı Atamaları Son Dakika! HSK Görev Yeri Değişen Hakim ve Savcıların İsim Listesi ve Yeni Görev Yerleri",
+     "quote": "HSK'nin mazeret kararnamesiyle 957 hakim ve savcının görev yeri değişti",
      "kind": "behavioral"
     }
    ],
@@ -27,8 +22,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -36,16 +30,14 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı kararnameyi T24 başlığında Yenidoğan Çetesi savcısının yer değişikliğiyle, Takvim kapsam ve başsavcı değişimiyle, Yeni Şafak isim listesiyle öne çıkarıyor; başlıklar aynı olgunun farklı boyutlarını öne alıyor.",
-   "alternative_explanation": "Kurumlar farklı okur ilgilerine göre farklı ayrıntıyı başlığa taşımış olabilir; tümü olgusal olarak doğru ayrıntılar.",
+   "mechanism": "Aynı kararnamede T24 başlığı belirli bir davanın savcısını, AA başlığı toplam sayıyı haberin konusu yapıyor (kişi ve sayı).",
+   "alternative_explanation": "T24 kamuoyunun ilgilendiği bir ismi ek ayrıntı olarak vermiş olabilir.",
    "missing_context": [
-    "Kararnamenin tam listesi",
-    "Kurumların haber metinlerinin tamamı"
+    "Savcının görev değişikliğinin gerekçesi"
    ]
   },
   {

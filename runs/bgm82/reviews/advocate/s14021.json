@@ -105,17 +105,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 00:23] Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
+     "quote": "Yeniden değerlenme oranı belli oldu: Vergi, harç ve cezalara ne kadar zam gelecek?",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[bloomberght · 00:13] Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Milyonlarca vatandaşı ilgilendiren yeniden değerleme oranı belli oldu.",
+     "quote": "Yeniden değerleme oranı yüzde 27,83 olarak belirlendi",
      "kind": "behavioral"
     }
    ],
@@ -125,8 +120,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -134,14 +128,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı oranı T24 vatandaşa gelecek zamla, Bloomberg HT sayısal oranla, Takvim etkilenen kişi sayısıyla öne çıkarıyor.",
-   "alternative_explanation": "Farklı okur kitlelerine yönelik farklı hizmet vurguları.",
-   "missing_context": []
+   "mechanism": "Aynı oran haberinde T24 başlığı vatandaşa yansıyacak zammı, diğer başlık ise oranın kendisini haberin konusu yapıyor (ölçü ve maliyet).",
+   "alternative_explanation": "Okur ilgisini çekmek için oranın pratik sonucu vurgulanmış olabilir.",
+   "missing_context": [
+    "Oranın uygulanacağı kalemler"
+   ]
   },
   {
    "card_id": "loaded-language",

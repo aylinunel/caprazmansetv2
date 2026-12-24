@@ -126,23 +126,23 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Son 4 resmi maçını kazanan sarı-kırmızılılar",
+     "quote": "Galatasaray, Stuttgart maçı hazırlıklarını tamamladı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Galatasaray-Stuttgart maçı TRT 1'de",
+     "quote": "Galatasaray-Stuttgart maçı hangi kanalda? İşte 11'ler",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
@@ -150,15 +150,15 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı maç bir kurumda form durumu, başka kurumda yayın kanalı üzerinden veriliyor; ancak bu farklar bir olgunun kazanç/kayıp gibi karşıt boyutları değil, farklı bilgi türleri.",
-   "alternative_explanation": "Maç öncesi haberler farklı okur ihtiyaçlarına (yayın, kadro, form) yanıt veriyor.",
-   "missing_context": [
-    "Haberlerin tam metinleri"
-   ]
+   "mechanism": "Başlıklar maç öncesinin farklı anlarına (hazırlık, yayın bilgisi, kadro) ait; aynı olgunun farklı boyutları değil.",
+   "alternative_explanation": "Maç önü hizmet haberleri farklı okur sorularına yanıt veriyor.",
+   "missing_context": []
   },
   {
    "card_id": "causal-overclaim",

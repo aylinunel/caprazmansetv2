@@ -57,26 +57,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 23:37] Partizan ve Galatasaray'ın efsane futbolcularından Cevad Prekazi, yaşamını yitirdi!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[kisadalga · 08:27] “Kalbim sol tarafta, ben de sol taraftayım” diyen Cevad Prekazi hayatını kaybetti",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cnnturk · 02:58] Cevad Prekazi neden öldü, hastalığı neydi?",
+     "quote": "[sondakika · 20:38] Galatasaray efsanesi Cevad Prekazi, hayatını kaybetti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[ahaber · 23:32] Galatasaray efsanesi Cevad Prekazi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[birgun · 23:34] Futbolun efsanesi Yugoslav Cevad Prekazi hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[t24 · 23:37] Partizan ve Galatasaray'ın efsane futbolcularından Cevad Prekazi, yaşamını yitirdi!",
      "kind": "behavioral"
     }
    ],
@@ -86,27 +86,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı ölüm için A Haber Galatasaray kimliğini, T24 Partizan'ı da ekleyerek iki kulüp kariyerini, Kısa Dalga siyasi görüşünü, CNN Türk ölüm nedenini öne çıkarıyor.",
-   "alternative_explanation": "Kısa Dalga'nın başlığı Prekazi'nin kendi sözünü aktarıyor; vurgu seçimi kurumun, ifade ise konuşanın.",
-   "missing_context": [
-    "Başlıkların türü (son dakika, biyografi, arama odaklı)."
-   ]
+   "mechanism": "Başlıklar aynı ölüm haberini veriyor; farklar kulüp, uyruk ya da yaş gibi ek ayrıntılar.",
+   "alternative_explanation": "Farklılıklar ayrıntı düzeyinden kaynaklanıyor; kisadalga'daki söz Prekazi'ye ait bir alıntı.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

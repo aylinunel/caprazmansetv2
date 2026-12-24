@@ -176,21 +176,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan ABD'ye gidiyor. Erdoğan-Trump görüşmesi pazartesi günü",
+     "quote": "[hurriyet · 11:00] Cumhurbaşkanı Erdoğan ABD'ye gitti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Miami'deki liderler zirvesi F-35 düğümünü çözecek!",
+     "quote": "[star · 11:41] Miami'deki liderler zirvesi F-35 düğümünü çözecek! Cumhurbaşkanı Erdoğan ABD'ye gitti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, G20 Liderler Zirvesi için ABD'ye gidecek",
+     "quote": "[trthaber · 12:20] Cumhurbaşkanı Erdoğan ABD'ye gidecek",
      "kind": "behavioral"
     }
    ],
@@ -200,25 +200,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ziyaret bir başlıkta Trump görüşmesi, bir başkasında F-35 sorunu, çoğunda yalnızca zirveye katılım boyutuyla öne çıkarılıyor.",
-   "alternative_explanation": "Trump görüşmesi Beyaz Saray açıklamasıyla sonradan netleştiği için başlığa eklenmiş olabilir; fark zamanlamadan kaynaklanabilir.",
-   "missing_context": [
-    "Beyaz Saray açıklamasının saati"
-   ]
+   "mechanism": "Gidişi veren başlıklar aynı noktayı veriyor; F-35 beklentisi ek ayrıntı, \"gidecek\" başlıkları önceki aşama.",
+   "alternative_explanation": "Farklar aşama ve ayrıntı farkı.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

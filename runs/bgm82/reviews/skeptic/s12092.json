@@ -3,8 +3,13 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "Cambridge Sözlüğü 2026 yılının kelimesini açıkladı",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "Yapay zeka çağında yılın kelimesi belli oldu! Cambridge Sözlüğü 'human' (insan) dedi",
@@ -14,11 +19,6 @@
      "source": "text",
      "quote": "Cambridge 2026 yılının kelimesini açıkladı: Bill Gates'ten dikkat çeken yorum",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[yenisafak · 08:27] Cambridge Sözlüğü 2026 yılının kelimesini duyurdu",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,13 +27,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +40,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı seçimi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: yapay zeka bağlamı, Bill Gates yorumu, yalnızca açıklama.",
-   "alternative_explanation": "Farklar haber kısalığı ve tıklanma odaklı başlık geleneğinden kaynaklanabilir; değerlendirme yükü düşük.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı seçimi veriyor; bazıları kelimeyi ve yapay zeka bağlamını ekliyor, biri ayrı bir yorumu öne çıkarıyor.",
+   "alternative_explanation": "Kelimenin ve bağlamın eklenmesi ayrıntı; Bill Gates yorumu ayrı bir olgu.",
+   "missing_context": [
+    "Sözlüğün seçim gerekçesi"
+   ]
   },
   {
    "card_id": "thematic-framing",

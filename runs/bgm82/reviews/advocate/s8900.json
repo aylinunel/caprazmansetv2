@@ -3,16 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Dirk Kuyt ile yollar ayrıldı!",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dirk Kuyt'ın Fenerbahçe'deki yeni görevi ne olacak?",
+     "quote": "Kulüpten Duygusal Veda Mesajı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı gelişmeyi veren kurumlardan biri başlıkta ayrılığı, diğeri Kuyt'ın kulüpte alabileceği olası yeni görevi öne çıkarıyor; ayrılık ile süreklilik boyutları farklı biçimde ön plana alınıyor.",
-   "alternative_explanation": "Soru biçimli başlık, açıklama yapılmadan önce yazılmış ve sonradan güncellenmemiş bir haber olabilir.",
+   "mechanism": "Başlıkların çoğu ayrılık kararını verirken onedio kulübün veda mesajının duygusal yönünü öne çıkarıyor.",
+   "alternative_explanation": "Veda mesajını öne çıkarmak, aynı ayrılık haberine eklenmiş bir ayrıntı olabilir; başlıkların noktası aynı kalıyor.",
    "missing_context": [
-    "Haberlerin tam metni ve görsel yerleşimi",
-    "Başlıkların yayın ve güncellenme saatleri"
+    "Haberlerin tam metni",
+    "Veda mesajının içeriği"
    ]
   },
   {

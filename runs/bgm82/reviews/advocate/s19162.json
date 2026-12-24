@@ -152,17 +152,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
+     "quote": "Siber Güvenlik Başkanlığı'ndan Kritik Uyarı: Microsoft Açığı Web Sitelerini Şifre Sormadan Ele Geçirtebilir",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Siber Güvenlik Başkanlığı'ndan kritik uyarı: Ülke genelinde tarama başlatıldı",
+     "quote": "Siber Güvenlik Başkanlığından kritik uyarı: Güvenlik taramaları başlatıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı",
+     "quote": "Microsoft tabanlı internet uygulamalarında güvenlik açığı: Siber Güvenlik Başkanlığı ülke genelinde tarama başlattı",
      "kind": "behavioral"
     }
    ],
@@ -181,14 +181,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı uyarıyı bir başlık saldırganın ne yapabileceğiyle (zarar), bir başkası devletin başlattığı taramayla (önlem), bir diğeri açığın kendisiyle öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar okurlarının teknik düzeyine göre farklı açıklama düzeyleri seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı uyarıyı onedio açığın saldırganlara sağlayabileceği sonuç (tehdit) üzerinden, trthaber ve t24 ise Başkanlığın başlattığı tarama (yanıt ölçüsü) üzerinden başlığa taşıyor.",
+   "alternative_explanation": "Onedio genel okura açığın ne anlama geldiğini açıklamayı seçmiş olabilir; iki boyut da aynı resmi açıklamada yer alıyor.",
+   "missing_context": [
+    "Başkanlığın açıklamasının tam metni",
+    "Açığın Türkiye'deki etkisine dair veri"
+   ]
   },
   {
    "card_id": "labeling",

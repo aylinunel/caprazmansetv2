@@ -68,21 +68,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Sarıyer'de karaya oturan gemide 10 personel mahsur kaldı: Vali Gül'den açıklama geldi",
+     "quote": "Sarıyer’de karaya oturan gemideki 10 kişilik mürettebat kurtarılmayı bekliyor",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Vali Gül: Sarıyer'de karaya oturan gemideki 10 mürettebatın hayati tehlikesi yok",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Vali Gül, Sarıyer'de karaya oturan gemide 10 mürettebatın yarın kurtarılacağını söyledi",
+     "quote": "Sarıyer'de karaya oturan gemideki 10 kişilik mürettebatı tahliye etmek için çalışma başlatıldı",
      "kind": "behavioral"
     }
    ],
@@ -92,23 +87,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Vali'nin aynı açıklamasında sözcü mahsur kalmayı, memurlar hayati tehlike olmadığını, sondakika ertesi gün kurtarılacaklarını başlığa taşıyor.",
-   "alternative_explanation": "Farklı vurgular açıklamanın farklı cümlelerinin seçilmesinden kaynaklanıyor; hepsi olgusal.",
-   "missing_context": []
+   "mechanism": "Aynı saatlerde bazı başlıklar mahsur mürettebatın beklemesini, bazıları tahliye çalışmasını öne çıkarıyor; bu fark açıkça ayrı boyutlar sayılamayabilir.",
+   "alternative_explanation": "Başlık farkları büyük ölçüde gelişen olayın farklı anlarını (tahliye başladı, ara verildi, kurtarıldı) yansıtıyor; bekleyiş ve çalışma aynı durumun iki yüzü olabilir.",
+   "missing_context": [
+    "Haberlerin yayın anındaki resmi bilgi",
+    "Mürettebatın sağlık durumu"
+   ]
   },
   {
    "card_id": "word-choice",

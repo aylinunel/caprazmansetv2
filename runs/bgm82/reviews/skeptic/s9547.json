@@ -87,16 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Uzman isim CNN Türk'te açıkladı: İşte 4 askerin şehit olduğu kazaya neden olan ihtimaller",
+     "quote": "[tgrt · 19:09] Malatya'da askeri helikopter düştü: 4 askerimiz şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Malatya'da helikopter düştü: Bölgede yangın çıktı; 4 asker şehit oldu!",
+     "quote": "[birgun · 19:19] Malatya'da askeri helikopter düştü: 4 asker yaşamını yitirdi",
      "kind": "behavioral"
     }
    ],
@@ -111,17 +111,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı kazada bir kurum olası nedenleri, diğeri çıkan yangını başlığa taşıyor.",
-   "alternative_explanation": "Haberin farklı saatlerde güncellenmesi farklı vurguya yol açmış olabilir.",
+   "mechanism": "Başlıkların hepsi kaza ve can kaybını konu ediyor; fark \"şehit\" ve \"yaşamını yitirdi\" gibi sözcük seçiminde.",
+   "alternative_explanation": "Sözcük farkı yerleşik kurum dili olabilir; vurgulanan boyut değişmiyor.",
    "missing_context": [
-    "Kurumların yayın saatindeki bilgi durumu"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

@@ -105,21 +105,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[tgrt · 10:50] 28 bin 75 lira olan asgari ücret değişiyor! 2027 zammı için ilk toplantı tarihi netleşti",
+     "quote": "Asgari ücrette ilk toplantı 9 Aralık'ta yapılacak",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[birgun · 10:23] Asgari ücret pazarlığı başlıyor: İlk toplantı için tarih belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sabah · 10:35] SON DAKİKA: Milyonlarca kişi merakla bekliyordu: Asgari ücrette ilk toplantı tarihi belli oldu!",
+     "quote": "Asgari ücret için ilk toplantı 9 Aralık'ta",
      "kind": "behavioral"
     }
    ],
@@ -129,22 +124,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı toplantı tarihini veren kurumlar başlıkta farklı boyutları öne çıkarıyor: mevcut ücret ve zam, işçi-işveren pazarlığı, kamuoyu beklentisi.",
-   "alternative_explanation": "Kurumlar okur kitlelerinin ilgisine göre farklı yönleri seçmiş olabilir.",
+   "mechanism": "Asgari ücret başlıkları aynı toplantı tarihini veriyor.",
+   "alternative_explanation": "Metindeki İzleme Komisyonu başlıkları ayrı bir olaya ait.",
    "missing_context": []
   },
   {

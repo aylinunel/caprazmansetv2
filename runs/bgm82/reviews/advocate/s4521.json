@@ -43,8 +43,18 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 01:33] Antalya'da hortum faciası: 4 işçi hayatını kaybetti, 1 işçi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[star · 01:33] Antalya'da hortum faciası: 2 konteyner savruldu, 4 işçi hayatını kaybetti",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[ahaber · 01:33] Antalya'da sarı kodlu uyarı verilmişti! Şantiyeyi aniden hortum vurdu: 4 işçi hayatını kaybetti",
@@ -54,11 +64,6 @@
      "source": "text",
      "quote": "[takvim · 04:03] Antalya'da hortum faciası: 4 kişi hayatını kaybetti! 4 şüpheli gözaltına alındı",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[10haber · 07:25] Antalya’da facia: Hortum konteynerleri parçaladı, 4 işçi öldü",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -67,24 +72,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı can kaybını veren başlıklardan biri önceden verilen uyarıyı, biri gözaltıları, biri olayın fiziksel seyrini öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde ortaya çıkan yeni bilgileri yansıtıyor olabilir.",
+   "mechanism": "ahaber başlığı önceden verilen sarı kodlu uyarıyı öne alıyor; takvim gözaltıları ekliyor; diğerleri can kaybını veriyor.",
+   "alternative_explanation": "Uyarı bilgisi ana noktası can kaybı olan başlığa eklenmiş arka plan olabilir; gözaltılar sonraki bir gelişme.",
    "missing_context": [
-    "Gözaltıların ve uyarının yayımlanma zamanları"
+    "Gözaltıların gerekçesi",
+    "Uyarının şantiyeye ulaşıp ulaşmadığı"
    ]
   },
   {

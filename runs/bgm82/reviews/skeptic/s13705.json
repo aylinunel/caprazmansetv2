@@ -118,21 +118,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
+     "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: 11 kişi yaralandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatih'te tramvay, otobüsle çarpıştı: 15 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Fatih'te tramvay ile İETT otobüsü çarpıştı: Yaralılar var, ulaşım durdu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tramvay ile İETT otobüsünün çarpıştığı kaza anı kamerada: 14 yaralı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Fatih'te tramvay ile otobüs çarpıştı: 14 yaralı",
      "kind": "behavioral"
     }
    ],
@@ -148,7 +148,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -156,10 +156,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı kazayı veren kurumlardan Karar ulaşımın durmasını, Haber7 kaza anı görüntüsünü, Sabah yaralı sayısını başlığa taşıyor.",
-   "alternative_explanation": "Farklı vurgular haberin farklı saatlerde ve farklı bilgi düzeyinde yayımlanmasından kaynaklanabilir.",
+   "mechanism": "Başlıklar aynı kazayı veriyor; farklar yaralı sayısı ve ulaşımın durması gibi ayrıntılarda.",
+   "alternative_explanation": "Sayı farkları farklı saatlerdeki bilgilerden geliyor; ayrı bir boyut yok.",
    "missing_context": [
-    "Başlıkların yayın saatine göre mevcut bilgi"
+    "Kesin yaralı sayısı",
+    "Kazanın nedeni"
    ]
   },
   {

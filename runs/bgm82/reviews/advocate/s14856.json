@@ -154,17 +154,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[karar · 09:05] Fon soruşturması bürokrasinin tepesine uzandı",
+     "quote": "Fon soruşturması bürokrasinin tepesine uzandı: Şahap Kavcıoğlu hakkında soruşturma izni",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[aksam · 09:06] Ön inceleme tamamlandı: Kavcıoğlu hakkında soruşturma izni",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sol · 06:22] Mehmet Şimşek onayladı:",
+     "quote": "Maliye Bakanı Şimşek, eski BDDK Başkanı Kavcıoğlu hakkında soruşturma izni verdi",
      "kind": "behavioral"
     }
    ],
@@ -174,8 +169,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -183,15 +177,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı izin kararını bir başlık soruşturmanın üst bürokrasiye ulaşması, biri usul aşamasının tamamlanması, biri bakanın onayı üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgular kurumların farklı okur ilgilerine göre seçilmiş olabilir.",
+   "mechanism": "Aynı soruşturma izni haberinde Karar başlığı soruşturmanın bürokrasinin üst kademesine ulaşmasını, haberler başlığı ise izni veren bakanı öne çıkarıyor.",
+   "alternative_explanation": "Karar başlığı yalnızca dosyanın kapsamına dair bağlam ekliyor olabilir; asıl olgu her iki başlıkta da aynı.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "Haber metinlerinin tamamı",
+    "Başlıkların hangi editoryal ölçütle seçildiği"
    ]
   },
   {

@@ -77,21 +77,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
+     "quote": "Ahlaksızlıkları, rezillikleri bir bir ayyuka çıkmıştı: Mustafa Sarıgül’ün dokunulmazlık fezlekesi Meclis’te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sol · 10:20] Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası Meclis'e ulaştı: 5 ayrı suçlama yer alıyor",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Sarıgül'ün fezlekesi yeni bir dönemin başlangıcı mı olacak?",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Mustafa Sarıgül'ün dokunulmazlık dosyası TBMM'de Karma Komisyona iletildi",
      "kind": "behavioral"
     }
    ],
@@ -101,12 +101,13 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
+      1,
       2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -114,10 +115,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı olguyu (fezlekenin Meclis'e ulaşması) veren kurumlar başlıkta farklı boyutları öne çıkarıyor: suçlama sayısı, siyasi dönem sorusu, komisyon süreci.",
-   "alternative_explanation": "Farklılıklar kısmen yayın saatine ve elde olan bilgiye bağlı olabilir; boyut seçimi kasıt ya da yanlılık göstermez.",
+   "mechanism": "Çoğu başlık fezlekenin Meclis'e ulaşmasını yalın veriyor; bir başlık vekilin iddia edilen davranışlarını ahlaki bir yargıyla öne koyuyor.",
+   "alternative_explanation": "Bu ek ayrı bir boyuttan çok yüklü bir arka plan cümlesi olabilir; asıl nokta yine fezlekenin Meclis'te olması. Suçlama sayısı eklenmiş bir ayrıntı.",
    "missing_context": [
-    "Başlıkların yayın sonrası güncellenip güncellenmediği bilinmiyor."
+    "Fezlekedeki suçlamaların içeriği",
+    "Sarıgül'ün yanıtı",
+    "İlgili haberin gövdesi"
    ]
   },
   {

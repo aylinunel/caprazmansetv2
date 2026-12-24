@@ -101,26 +101,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 11:19] İş insanı Cafer Mahiroğlu'na yönelik soruşturmada gözaltına alınan 5 şüpheli tutuklandı",
+     "quote": "[t24 · 22:44] Cafer Mahiroğlu soruşturmasında 5 kişi daha tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[yenisafak · 23:17] Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "14 Ekim'de kayyum atanan Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturmada",
+     "quote": "[tgrt · 23:10] Cafer Mahiroğlu soruşturmasında 5 kişi daha tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[takvim · 23:51] Halk TV sahibi Cafer Mahiroğlu soruşturmasında belediye ihaleleri ve milyonluk rüşvet pazarlığı! 5 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 23:17] Cafer Mahiroğlu soruşturmasında beş tutuklama: Eski İzmir Büyükşehir yöneticisi de aralarında",
      "kind": "behavioral"
     }
    ],
@@ -130,26 +130,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı tutuklamaları veren metinlerden biri tutuklama sayısını, biri tutuklananlar arasındaki eski belediye yöneticisini, biri Halk TV'ye kayyum atanmasını, biri rüşvet iddialarını öne çıkarıyor.",
-   "alternative_explanation": "Vurgu farkları kuruluşların erişebildiği ayrıntılara bağlı olabilir.",
+   "mechanism": "takvim başlığı rüşvet ve ihale iddialarını, yenisafak tutuklananlar arasındaki eski belediye yöneticisini öne alıyor; diğerleri tutuklama sayısını veriyor.",
+   "alternative_explanation": "Her iki öğe de ana noktası tutuklama olan başlığa eklenmiş ayrıntı olabilir.",
    "missing_context": [
-    "Tutuklananların tam listesi"
+    "İddiaların iddianame ya da savcılık açıklamasındaki karşılığı"
    ]
   },
   {

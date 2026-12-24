@@ -90,21 +90,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "'AKP Somali'ye 15 bin asker gönderecek' iddiası: Suriye'deki cihatçılar da mı listede?",
+     "quote": "MSB'den \"Somali'ye 15 bin asker gönderilecek\" iddiasına yalanlama",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 12:10] Milli Savunma Bakanlığı Somali’ye 15 bin asker gönderileceği iddiasını yalanladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "MSB iddiaları yalanladı! Yılkı Gözükara Sistemi envantere girdi",
+     "quote": "Somali'ye 15 bin asker gönderilecek mi? MSB'den açıklama geldi",
      "kind": "behavioral"
     }
    ],
@@ -114,24 +109,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı 15 bin asker iddiası sol'da iddianın içeriği ve olası katılımcılar, Sabah'ta yalanlama, Takvim'de yalanlama ile bir savunma sistemi haberi birlikte öne çıkarılarak veriliyor.",
-   "alternative_explanation": "Haberlerin farklı saatlerde yayımlanması farklı bilgi düzeylerini yansıtabilir.",
+   "mechanism": "Başlıklar aynı yalanlamayı veriyor; soru biçimi ya da yalanlama sözcüğü aynı noktanın farklı sunuluşu, ayrı bir boyut değil.",
+   "alternative_explanation": "Soru biçimli başlıklar arama trafiğine yönelik standart bir kalıp olabilir; iddiayı aktaran haber daha önceki aşamaya ait.",
    "missing_context": [
-    "İddianın ilk yayımlandığı kaynak ve saat"
+    "İddiayı ilk ortaya atan kaynak"
    ]
   },
   {

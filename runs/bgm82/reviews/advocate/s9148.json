@@ -58,49 +58,39 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "İş yeri ve araçları kurşunladılar! İstanbul'da suç örgütüne operasyon: 22 gözaltı",
+     "quote": "İstanbul'da suç örgütüne operasyon: 23 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "İstanbul'da suç örgütüne 36 adreste baskın! 23 şüpheli gözaltında",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[birgun · 09:04] İstanbul'da 'silahlı suç örgütü' operasyonu: 22 gözaltı",
+     "quote": "İstanbul'da silahlı suç örgütüne operasyon: 22 gözaltı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Operasyon haberleri bir başlıkta şüphelilerin eylemleri, birinde operasyonun ölçeği, bir diğerinde yalnızca gözaltı sayısı üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Metinde iki ayrı operasyon kümelenmiş olabilir; vurgu farkı farklı olaylardan kaynaklanabilir.",
-   "missing_context": [
-    "Operasyonların ayrı resmi açıklamaları"
-   ]
+   "mechanism": "Başlıklar farklı operasyonlara ait; aynı operasyonu verenler aynı noktayı ayrıntı farkıyla aktarıyor.",
+   "alternative_explanation": "Farklı sayılar ayrı soruşturmalardan kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "false-dilemma",

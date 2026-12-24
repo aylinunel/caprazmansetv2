@@ -131,26 +131,26 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 15:39] AFAD duyurdu: Adana'da 4,6 büyüklüğünde deprem",
+     "quote": "[birgun · 15:32] Adana'da 4.6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[star · 16:56] Adana'da 4.6 büyüklüğünde deprem! Çevre illerde de hissedildi",
+     "quote": "[haberler · 15:40] Adana'da 4.6 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[karar · 15:35] Adana'da korkutan deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "[takvim · 15:38] Adana'nın Kozan ilçesinde 4,6 büyüklüğünde deprem! AFAD sarsıntının derinliğini açıkladı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 15:38] Son dakika: Adana'da korkutan deprem!",
      "kind": "behavioral"
     }
    ],
@@ -160,27 +160,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
       2,
       3
      ]
     }
    ],
-   "mechanism": "Aynı depremi veren başlıklar sırasıyla kaynağı, etkinin yayıldığı alanı, derinliği ve duygusal etkiyi öne çıkarıyor.",
-   "alternative_explanation": "Başlıklar farklı saatlerde eldeki bilgiye göre biçimlenmiş olabilir.",
-   "missing_context": [
-    "Başlıkların yayımlandığı saatte mevcut olan AFAD verileri"
-   ]
+   "mechanism": "Başlıklar aynı depremi büyüklük ve yer bilgisiyle veriyor; 'korkutan' ya da derinlik bilgisi ek nitelendirme ve ayrıntı.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; metinde farklı depremlere ait başlıklar da var.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

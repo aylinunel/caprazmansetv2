@@ -51,17 +51,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "[karar · 14:57] Fon soruşturması AK Parti'nin üst yönetimine uzandı",
+     "quote": "Fon soruşturması AK Parti'nin üst yönetimine uzandı: Hayati Yazıcı'nın oğlu Mustafa Yazıcı ifadeye çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 14:57] Mustafa Yazıcı ifadeye çağırıldı!",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[akit · 15:04] AK Parti Grup toplantısına bu yüzden mi katılmadı?",
+     "quote": "Mustafa Yazıcı ifadeye çağırıldı!",
      "kind": "behavioral"
     }
    ],
@@ -71,8 +66,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -80,14 +74,16 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı ifadeye çağrılmayı bir başlık soruşturmanın parti yönetimine uzanması, biri yalnızca kişinin çağrılması, biri babanın toplantıya katılmaması üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar olayın farklı gerçek boyutlarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı ifadeye çağrılma olgusunda Karar başlığı soruşturmanın parti yönetimine uzanmasını, Sabah başlığı yalnızca bireysel işlemi öne alıyor.",
+   "alternative_explanation": "Sabah başlığı kısa bir son dakika başlığı olabilir; baba bağlantısı metinde verilmiş olabilir.",
+   "missing_context": [
+    "Sabah haberinin tam metni",
+    "Mustafa Yazıcı'nın parti ile resmi bağı"
+   ]
   },
   {
    "card_id": "word-choice",

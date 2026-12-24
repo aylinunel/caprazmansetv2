@@ -19,6 +19,11 @@
      "source": "text",
      "quote": "[ntv · 11:43] Gürcistan'da gözaltına alınan 16 Beşiktaş taraftarı serbest bırakıldı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Fidan devreye girdi, Gürcistan'da gözaltına alınan vatandaşlarımız serbest bırakıldı",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -37,13 +42,17 @@
      "evidence_indices": [
       0,
       1,
-      2
+      3
      ]
     }
    ],
-   "mechanism": "Aynı serbest bırakmayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: Erdoğan'ın talimatı, Filistin bayrağı ve saldırı, yalın serbest bırakma.",
-   "alternative_explanation": "Farklar kurumların farklı kaynak ve bilgi parçalarına erişmesinden kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Aynı serbest bırakılmayı bir grup başlık hükümetin diplomatik başarısı olarak, bir başlık taraftarların maruz kaldığı saldırı ve gözaltı nedeni üzerinden öne çıkarıyor.",
+   "alternative_explanation": "Diplomasi vurgusu resmi açıklamaların kaynak olmasından, saldırı vurgusu olayın önceki gün haberleştirilen kısmından gelebilir; serbest bırakma olgusu her başlıkta aynı.",
+   "missing_context": [
+    "Serbest bırakmada hangi girişimin belirleyici olduğu",
+    "Gürcistan makamlarının açıklaması",
+    "Gözaltının resmi gerekçesi"
+   ]
   },
   {
    "card_id": "causal-overclaim",

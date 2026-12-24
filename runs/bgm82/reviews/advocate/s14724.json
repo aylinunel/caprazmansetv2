@@ -58,16 +58,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "quote": "[hurriyet · 09:24] Kepez Belediyesi'ne yönelik rüşvet operasyonu: 21 kişi tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kepez Belediyesi operasyonu: 21 kişi tutuklandı",
+     "quote": "[tgrt · 09:14] Kepez Belediyesine rüşvet operasyonu: Eski başkan dahil 21 tutuklama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[haberturk · 17:23] Kepez Belediyesi'ne yönelik 'rüşvet' operasyonunda 24 şüpheli adliyede",
      "kind": "behavioral"
     }
    ],
@@ -77,22 +82,24 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama olgusunu bir başlık eski belediye başkanının dahil olmasıyla kişiye, diğeri yalnızca sayıya odaklanarak veriyor.",
-   "alternative_explanation": "Eski başkanın kimliği haber değeri yüksek bir bilgi olarak öne alınmış olabilir.",
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; 'eski başkan dahil' ek ayrıntı. Adliyeye sevk önceki aşama.",
+   "alternative_explanation": "Ek ayrıntı ve farklı aşamalar.",
    "missing_context": [
-    "Tutuklananların kimlik ve görev bilgileri"
+    "Haberlerin tam metni"
    ]
   },
   {

@@ -75,22 +75,27 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fenerbahçe'de Galatasaray mağlubiyeti sonrası deprem! İsmail Kartal istifa etti",
+     "quote": "[evrensel · 19:58] Fenerbahçe'de İsmail Kartal dönemi sona erdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de İsmail Kartal ile yollar ayrıldı: En güçlü aday açıklandı!",
+     "quote": "[tgrt · 20:33] Fenerbahçe'de İsmail Kartal istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'de 4. İsmail Kartal dönemi sona erdi",
+     "quote": "[takvim · 22:09] Fenerbahçe'de derbi mağlubiyetinin ardından teknik direktör İsmail Kartal gönderildi",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kartalın görevden ayrılma isteğinin kabul edildiği bildirildi",
+     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -105,18 +110,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "A Haber ayrılığı derbi mağlubiyetine bağlı bir 'deprem' olarak, Yeni Şafak halef adayı üzerinden, Sözcü ise yalnızca dönemin bitişi olarak veriyor; aynı olgunun farklı boyutları öne çıkıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
+   "mechanism": "Başlıkların çoğu ayrılığı aynı noktadan veriyor; takvim 'gönderildi', tgrt 'istifa etti' diyor.",
+   "alternative_explanation": "Bu fark vurgu değil, ayrılığın kimin kararı olduğuna dair olgusal bir uyuşmazlık olabilir.",
    "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
+    "Ayrılığın istifa mı görevden alma mı olduğuna dair resmi metin",
+    "Takvim haberinin tam metni"
    ]
   },
   {

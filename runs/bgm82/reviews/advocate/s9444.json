@@ -93,16 +93,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Rize Çayeli'nde kamyonet çay bahçesinden dereye yuvarlandı, 3 kişi öldü",
+     "quote": "Rize'de kamyonet dereye yuvarlandı; 3 ölü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Rize'de kamyonet dereye yuvarlandı; 3 ölü",
+     "quote": "Rize'de kamyonet dereye devrildi: 3 kişi hayatını kaybetti",
      "kind": "behavioral"
     }
    ],
@@ -117,15 +117,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Aynı kazada bir başlık çay bahçesi ayrıntısını, diğeri yalnızca ölü sayısını veriyor; ancak bu fark zıt değerlendirme boyutları oluşturmuyor.",
-   "alternative_explanation": "Fark yalnızca ayrıntı düzeyinden kaynaklanabilir.",
-   "missing_context": [
-    "Başlıkların farklı bir değerlendirme boyutu kurduğunu gösteren ifade"
-   ]
+   "mechanism": "Başlıklar kazayı aynı boyutla veriyor; farklar sözcük ve ayrıntı düzeyinde.",
+   "alternative_explanation": "Kurban isimleri ya da 'feci kaza' ifadesi ek ayrıntı ve vurgu biçimi.",
+   "missing_context": []
   },
   {
    "card_id": "episodic-framing",

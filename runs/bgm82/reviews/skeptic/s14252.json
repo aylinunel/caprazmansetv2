@@ -7,12 +7,12 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Ünlülere uyuşturucu operasyonu: 3 isim tutuklandı!",
+     "quote": "[10haber · 16:28] Ünlülere yönelik uyuşturucu operasyonu: 1 kişi tutuklandı, 9 kişi serbest",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ünlülere uyuşturucu soruşturmasında 3 tutuklama! Burak Yeter ve 9 kişi serbest bırakıldı",
+     "quote": "[turkiyegz · 09:21] Ünlülere yönelik uyuşturucu soruşturmasında Ceylan Kaya tutuklandı! 9 isme yurt dışı yasağı",
      "kind": "behavioral"
     }
    ],
@@ -34,9 +34,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı karar bir başlıkta tutuklananlar, diğerinde serbest bırakılanlar öne çıkarılarak veriliyor.",
-   "alternative_explanation": "Kurumlar okur ilgisine göre farklı isimleri öne almış olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı mahkeme kararında bir başlık 9 kişinin serbest kalmasını, diğeri aynı 9 kişiye getirilen yurt dışı yasağını öne çıkarıyor.",
+   "alternative_explanation": "Adli kontrolle serbest bırakma tek bir kararın iki yüzü; başlık uzunluğu nedeniyle biri seçilmiş olabilir.",
+   "missing_context": [
+    "Adli kontrol kararının tam içeriği."
+   ]
   },
   {
    "card_id": "word-choice",

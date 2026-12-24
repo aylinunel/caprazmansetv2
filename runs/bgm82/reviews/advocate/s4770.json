@@ -46,21 +46,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "39 kişi tutuklandı, başkanın babasına ev hapsi",
+     "quote": "Bakırköy Belediyesi'nde ihale vurgunu: 39 şüpheli tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesi soruşturması: Beş başkan yardımcısı dahil 39 tutuklama",
+     "quote": "SON DAKİKA... Bakırköy Belediyesi soruşturmasında karar çıktı! 39 kişi tutuklandı, başkanın babasına ev hapsi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Bakırköy Belediyesi soruşturmasında 39 kişiye tutuklama kararı, Ovalıoğlu'nu üzdü",
+     "quote": "Bakırköy Belediyesine yönelik soruşturmada 39 şüpheli tutuklandı",
      "kind": "behavioral"
     }
    ],
@@ -76,19 +76,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı tutuklama kararını bir kurum başkanın yakınları, biri tutuklananların unvanı, biri ise başkanın tepkisi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Bir başlık iddia edilen suçu, bir başlık başkanın ailesini öne çıkarıyor; bu farkın boyut mu ek ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Ek bilgiler mahkeme kararının içeriğinden seçilmiş ayrıntılar olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "Tutuklama kararının tam listesi"
    ]
   },
   {

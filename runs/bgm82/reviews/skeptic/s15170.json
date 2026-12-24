@@ -58,21 +58,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beşiktaş taraftarına saldırı sonrası Gürcistan Büyükelçisi Dışişleri'ne çağrıldı — Filistin bayrağı ve pankartı açtıkları için",
+     "quote": "[sondakika · 17:32] Gürcistan’ın Ankara Büyükelçisi, Dışişleri Bakanlığı’na çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dışişleri'nden 'Gürcistan' hamlesi! Bakanlığa çağrıldı",
+     "quote": "[haberler · 17:31] Gürcistan'ın Ankara Büyükelçisi, Beşiktaş olayları nedeniyle Dışişleri'ne çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -88,7 +88,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -96,9 +96,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı çağrı bir kurumda kulüp taraftarı ve Filistin bağlamıyla, bir başkasında ulusal kimlik ('Türk taraftarlar') üzerinden, bir diğerinde Dışişleri'nin diplomatik hamlesi olarak öne çıkarılıyor.",
-   "alternative_explanation": "Vurgu farkları kurumların erişebildiği kaynaklara ve okur ilgisine göre değişebilir.",
-   "missing_context": []
+   "mechanism": "Başlıkların noktası büyükelçinin çağrılması; Batum olayları neden olarak arka plan cümlesinde.",
+   "alternative_explanation": "Arka plan cümlesi çağrının nedenini açıklıyor; aynı nokta.",
+   "missing_context": [
+    "Batum olaylarının ayrıntıları."
+   ]
   },
   {
    "card_id": "loaded-language",

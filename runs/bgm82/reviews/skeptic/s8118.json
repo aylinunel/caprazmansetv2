@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sondakika · 09:22] Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
+     "quote": "Çatalca'da eğitim uçağı pistten çıktı! Pilot yara almadan kurtuldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 11:33] İstanbul'da eğitim uçağı pistten çıktı! Çok sayıda ekip sevk edildi",
+     "quote": "Hezarfen Havalimanı'nda eğitim uçağı pistten çıktı: Pilot hastaneye kaldırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hezarfen Havalimanı’nda eğitim uçağı pistten çıktı... Pilottan hayati manevra",
      "kind": "behavioral"
     }
    ],
@@ -27,17 +32,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı olayda Sondakika pilotun durumunu, Mynet müdahale eden ekipleri öne çıkarıyor.",
-   "alternative_explanation": "Her iki ayrıntı da olgusal; seçim eldeki bilgiye bağlı olabilir.",
+   "mechanism": "Başlıklar aynı kazayı veriyor; pilotun durumuna dair farklar olgusal ayrıntı farkı.",
+   "alternative_explanation": "Pilotun durumu hakkındaki farklı bilgiler farklı kaynak ya da saatten geliyor olabilir; ayrı bir boyut değil.",
    "missing_context": [
-    "Haber gövdelerinde diğer boyutların da yer alıp almadığı"
+    "Pilotun sağlık durumu hakkında resmi bilgi"
    ]
   },
   {

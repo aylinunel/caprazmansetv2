@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Süper Lig'de haftanın hakemleri açıklandı! Zorlu maça sürpriz atama",
+     "quote": "Süper Lig'de 11. haftanın hakemleri belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[cumhuriyet · 12:12] Süper Lig'de 11. haftanın hakemleri belli oldu",
+     "quote": "Süper Lig'de 11. haftanın hakemleri açıklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süper Lig'de 11. hafta heyecanı! İşte maç takvimi",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +32,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Hakem atamaları olgusunu Takvim tek bir maçın atamasını öne çıkararak, Cumhuriyet genel duyuru olarak veriyor; fark karşıt boyutlardan çok odak ayrıntısında.",
-   "alternative_explanation": "Zirve maçının hakemi okur için en çok ilgi gören bilgi olabilir; diğer başlıkların bir kısmı ise hafta programı gibi farklı bir olguya ait.",
-   "missing_context": [
-    "Diğer kurumların spotlarında aynı maç atamasının öne çıkıp çıkmadığı"
-   ]
+   "mechanism": "Hakem başlıkları aynı noktayı veriyor; maç takvimi haberleri ayrı bir olgu.",
+   "alternative_explanation": "Farklılık ayrı haberlerin kümelenmesinden kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

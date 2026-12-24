@@ -115,12 +115,22 @@
    "evidence": [
     {
      "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İsrail karşıtı protesto: Silahıyla aracın üzerine çıktı, şüpheli gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
      "quote": "15 Temmuz Şehitler Köprüsü trafiğe kapatıldı: Silahlı kişi aracının üzerine çıktı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sondakika · 09:29] 15 Temmuz Şehitler Köprüsü'nde elinde tabancayla aracının üzerine çıkan kişi ikna edildi",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde silahlı şahıs alarmı: Elinde bayraklarla aracının üzerine çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "15 Temmuz Şehitler Köprüsü'nde İstanbul trafiğini kilitleyen eylem",
      "kind": "behavioral"
     }
    ],
@@ -130,7 +140,8 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
@@ -138,14 +149,17 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      1,
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Evrensel olayın trafik etkisini, Son Dakika ikna ile sona ermesini başlığa taşıyor; aynı olgunun farklı boyutları öne çıkıyor.",
-   "alternative_explanation": "Haberler farklı aşamalarda yazılmış; Evrensel olay sürerken, Son Dakika sonrasında yayımlamış olabilir.",
+   "mechanism": "Aynı olayda bir başlık eylemin siyasi protesto niteliğini, diğerleri trafik kapanmasını ya da güvenlik alarmını öne çıkarıyor.",
+   "alternative_explanation": "Protesto niteliği olay yerindeki sloganlardan gelen ek bilgi olabilir; trafik vurgusu okur hizmeti olabilir.",
    "missing_context": [
-    "Haberlerin güncellenme saatleri"
+    "Şahsın attığı sloganların içeriği",
+    "Resmi emniyet açıklaması"
    ]
   },
   {

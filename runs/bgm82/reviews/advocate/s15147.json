@@ -3,21 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[t24 · 01:49] Şahap Kavcıoğlu hakkında soruşturma izni verilmişti: BDDK Başkanlığı'na Yusuf Kenan Bağır atandı",
+     "quote": "Fon vurgununun ardından BDDK’da yeni dönem: Şahap Kavcıoğlu’nun yerine Yusuf Kenan Bağır atandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[takvim · 01:48] BDDK'nın zirvesinde görev değişimi! Yeni başkan Yusuf Kenan Bağır oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[cumhuriyet · 09:36] Yusuf Kenan Bağır kimdir? BDDK Başkanı Yusuf Kenan Bağır kaç yaşında, nereli?",
+     "quote": "BDDK Başkanlığına Yusuf Kenan Bağır atandı",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +22,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı atamayı T24 selefin soruşturma izniyle, Takvim kurumdaki görev değişimiyle, Cumhuriyet atanan kişinin biyografisiyle başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar okur ilgisine göre farklı yönleri seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Karar başlığı atamayı fon vurgunu bağlamına yerleştiriyor; diğerleri yalnızca atamayı veriyor.",
+   "alternative_explanation": "Bu bir geçmiş bilgisi eklemesi olabilir; haberin noktası aynı.",
+   "missing_context": [
+    "Atamanın gerekçesi"
+   ]
   },
   {
    "card_id": "labeling",

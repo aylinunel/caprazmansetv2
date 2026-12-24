@@ -92,7 +92,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -101,12 +101,7 @@
     },
     {
      "source": "text",
-     "quote": "Akdeniz'de 5,1 büyüklüğünde deprem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "AFAD duyurdu: Datça açıklarında 5,1 büyüklüğünde deprem",
+     "quote": "Datça açıklarında 5,1 büyüklüğünde deprem: AFAD duyurdu",
      "kind": "behavioral"
     }
    ],
@@ -116,25 +111,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı deprem bir başlıkta Muğla kıyısına yakınlık, bir başlıkta açık deniz konumu, bir başlıkta resmi kaynak üzerinden öne çıkarılıyor.",
-   "alternative_explanation": "Konum seçimi AFAD duyurusundaki en yakın yerleşim ifadesine dayanıyor olabilir.",
-   "missing_context": [
-    "Haberlerin tam metinleri"
-   ]
+   "mechanism": "Başlıklar aynı depremi aynı noktayla veriyor; konum ya da kaynak ayrıntısı boyut farkı değil. Diğerleri farklı depremler.",
+   "alternative_explanation": "Deprem haberleri AFAD verisini standart kalıpla aktarıyor.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

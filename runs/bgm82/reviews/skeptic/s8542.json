@@ -145,7 +145,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -154,33 +154,38 @@
     },
     {
      "source": "text",
-     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
+     "quote": "Eski Takasbank Genel Müdürü dahil 3 kişiye tutuklama talebi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında eski Takasbank Genel Müdürü de tutuklandı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "bloomberght istifayı kurumsal bir yönetim değişikliği olarak, birgun soruşturma ve gözaltı bağlamıyla öne çıkarıyor.",
-   "alternative_explanation": "bloomberght'nin şirket bildirimine dayanan ekonomi haberciliği formatı soruşturmayı başlıkta anmamayı açıklayabilir.",
-   "missing_context": [
-    "Türk Telekom'un KAP bildiriminin içeriği"
-   ]
+   "mechanism": "Başlıklar istifa, tutuklama talebi ve tutuklama gibi farklı aşamaları veriyor.",
+   "alternative_explanation": "Hikâyenin aşamalı ilerlemesi.",
+   "missing_context": []
   },
   {
    "card_id": "selective-statistics",

@@ -87,16 +87,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski Borsa İstanbul Genel Müdürü Ergun, rüşvet iddiasıyla adliyeye sevk edildi",
+     "quote": "[sozcu · 17:27] Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun'a tutuklama istemi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturması Borsa İstanbul'un yönetimine uzandı",
+     "quote": "[mynet · 08:07] Eski Borsa İstanbul Genel Müdürü Korkmaz Enes Ergun tutuklandı!",
      "kind": "behavioral"
     }
    ],
@@ -111,17 +111,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı sevk bir kurumda kişinin suçlaması, diğerinde soruşturmanın kurumsal genişliği açısından öne çıkarılıyor.",
-   "alternative_explanation": "—",
+   "mechanism": "Başlıklar adliyeye sevk, tutuklama talebi ve tutuklama aşamalarını veriyor; aynı aşamada boyut farkı yok.",
+   "alternative_explanation": "Farklılıklar gelişen hikâyenin farklı anlarından kaynaklanıyor.",
    "missing_context": [
-    "—"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

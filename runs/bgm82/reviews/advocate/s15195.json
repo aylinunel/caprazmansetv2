@@ -89,21 +89,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Milli Park Müdürü görevden alındı, yavruların sağlık durumu açıklandı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Tarım ve Orman Bakanlığı, iki bozayı vurulunca Soğuksu Park Müdürü'nü görevden aldı",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
      "quote": "Anne ve yavru bozayı katledildi: Soğuksu Milli Park Müdürü görevden alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tarım Bakanlığı'ndan ayıların vurulmasıyla ilgili açıklama: Soğuksu Milli Parkı müdürü görevden alındı",
      "kind": "behavioral"
     }
    ],
@@ -113,25 +108,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görevden almayı Mynet yavruların sağlık durumu, Haberler Bakanlığın işlemi, Sol ise öldürülen anne ve yavru boyutuyla öne çıkarıyor.",
-   "alternative_explanation": "Bakanlık açıklamasının farklı bölümleri farklı kurumlarca öne çıkarılmış olabilir.",
-   "missing_context": [
-    "Bakanlık açıklamasının tam metni"
-   ]
+   "mechanism": "Başlıklar aynı görevden almayı veriyor; fark kelime seçiminde.",
+   "alternative_explanation": "Farklılıklar kelime seçimi ve kaynak belirtme düzeyinde.",
+   "missing_context": []
   },
   {
    "card_id": "responsibility-framing",

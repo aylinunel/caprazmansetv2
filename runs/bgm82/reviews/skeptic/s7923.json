@@ -126,16 +126,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
+     "quote": "[haberler · 14:24] BDDK 3. Daire Başkanı Bilal Soysal tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında tutuklanan Bilal Soysal kim? BDDK Daire Başkanı'nın eğitimi, yaşı ve memleketi",
+     "quote": "[dwturkce · 11:04] Fon soruşturması: BDDK daire başkanı tutuklandı, tutuklu sayısı 118'e yükseldi",
      "kind": "behavioral"
     }
    ],
@@ -150,17 +150,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama bir kurumda soruşturmanın ölçeği (sayı), diğerinde kişinin kimliği (kişi) açısından öne çıkarılıyor.",
-   "alternative_explanation": "Biyografi haberleri arama trafiğine yönelik bir format olabilir.",
+   "mechanism": "Başlıklar aynı tutuklamayı veriyor; toplam tutuklu sayısı ek rakam, farklı bir boyut değil.",
+   "alternative_explanation": "Ek sayı arka plan bilgisi olarak eklenmiş olabilir.",
    "missing_context": [
-    "—"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

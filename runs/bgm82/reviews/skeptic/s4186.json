@@ -153,38 +153,46 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fon soruşturması: AKP'li eski vekil Ertan Aydın tutuklandı",
+     "quote": "Eski AKP milletvekili Ertan Aydın yeniden gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ertan Aydın kimdir, kaç yaşında ve nereli? Ertan Aydın gözaltın alındı mı?",
+     "quote": "Fon soruşturmasında Ertan Aydın hakkında tutuklama istendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fon soruşturmasında Ertan Aydın tutuklandı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      2
+     ]
     }
    ],
-   "mechanism": "Bir kurum siyasi bağlantıyı, diğeri biyografik bilgiyi öne çıkarıyor.",
-   "alternative_explanation": "Fark, haber türünden (son dakika / arama motoruna yönelik biyografi) kaynaklanıyor olabilir; kartın tanımladığı kazanç-kayıp ya da sayı-kişi türünden boyut farkı açık değil.",
+   "mechanism": "Başlıklar gözaltı, talep ve tutuklama gibi farklı aşamaları veriyor; aynı aşamadakiler aynı noktayı taşıyor.",
+   "alternative_explanation": "Farklı yayın saatleri ve hikâyenin ilerlemesi.",
    "missing_context": [
-    "Haber türlerine göre başlık stratejileri"
+    "Her başlığın yayın anındaki son durum"
    ]
   },
   {

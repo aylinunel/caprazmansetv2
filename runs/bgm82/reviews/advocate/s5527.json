@@ -131,11 +131,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Yapay zeka destekli AVCI projesiyle 39 ilde yasa dışı bahis operasyonu!",
+     "quote": "Yasa dışı bahis çetesini AVCI yakaladı!",
      "kind": "behavioral"
     },
     {
@@ -155,17 +155,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı 39 illik operasyon bir başlıkta yapay zeka yöntemiyle, diğerinde yalnızca gözaltı sayısıyla öne çıkarılıyor.",
-   "alternative_explanation": "Bakanlık açıklamasında yöntemin vurgulanmış olması farklı başlıkları açıklayabilir.",
+   "mechanism": "Aynı operasyonda bir başlık yapay zeka destekli AVCI aracını cümlenin öznesi yaparken diğeri yakalanan sayısını veriyor; bu yöntem ayrıntısı da olabilir.",
+   "alternative_explanation": "AVCI bilgisi İçişleri Bakanlığı açıklamasında yer aldığı için başlıklara taşınmış olabilir.",
    "missing_context": [
-    "Haberlerin tam metinleri"
+    "İçişleri Bakanlığı açıklamasının tam metni"
    ]
   },
   {

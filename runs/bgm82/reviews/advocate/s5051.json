@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -12,7 +12,7 @@
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında yeni gelişme: Umut Güner gözaltına alındı",
+     "quote": "Fon soruşturmasında Umut Güner gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,18 +27,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı gözaltıda bir başlık kişinin medya sahipliğini, diğeri fon soruşturmasını öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Bazı başlıklar gözaltına alınanı gazete sahibi olarak, bazıları yalnızca fon soruşturmasının bir şüphelisi olarak sunuyor; bu bir boyut farkı mı yoksa kimlik ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Kurumlar kişiyi en tanınır sıfatıyla tanıtmayı seçmiş olabilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Gözaltı gerekçesi",
+    "Güner'in Dünya Holding'deki payı"
    ]
   },
   {

@@ -63,21 +63,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Terörsüz Türkiye sürecinde kritik gelişme: AK Parti'nin \"izleme komisyonu\" üyeleri belli oldu",
+     "quote": "[milligazete · 18:05] AK Parti'nin İzleme Komisyonu üyeleri belli oldu: İşte 9 isim",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
+     "quote": "[yeniyasam · 23:15] DEM Parti’nin izleme komisyonu üyeleri belli oldu",
      "kind": "behavioral"
     }
    ],
@@ -93,18 +93,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Üye listelerinin bildirilmesi olgusu başlıklarda farklı boyutlarıyla öne çıkıyor: bir başlık katılmayan partileri, biri sürecin 'kritik gelişme'sini, biri AK Parti'nin milletvekili sayısını öne koyuyor.",
-   "alternative_explanation": "Kurumlar farklı anlara ait farklı bilgileri (yalnız AK Parti listesi ya da tüm partilerin bildirimi) aktarıyor olabilir.",
+   "mechanism": "Bir başlık üye vermeyen partileri, diğeri AK Parti'nin 9 ismini öne çıkarıyor.",
+   "alternative_explanation": "Bunlar aynı sürecin farklı olguları (farklı partilerin bildirimleri) olabilir.",
    "missing_context": [
-    "Başlıkların hangi bildirime ve hangi saate ait olduğu"
+    "Komisyon üye listesinin tamamı",
+    "Haberlerin tam metni"
    ]
   },
   {

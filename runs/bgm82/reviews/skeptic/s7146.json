@@ -3,41 +3,48 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Fatma Betül Sayan Kaya’nın adliyeye gelirken taktığı gözlük olay oldu! Fiyatı ağızları açık bıraktı",
+     "quote": "Adliyeye gelen Fatma Betül Sayan Kaya'nın gözlükleri dikkat çekti!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fatma Betül Sayan Kaya hakkında suç duyurusunu SPK yapmış: Tutuklama sevk yazısında ortaya çıktı",
+     "quote": "Fatma Betül Sayan Kaya'nın tutukluluğa sevk yazısı ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fatma Betül Sayan Kaya'nın tutuklama talebinin ardından Akın Gürlek'ten dikkat çeken paylaşım",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı tutuklama sürecinde Akit kişisel bir ayrıntıyı (gözlüğün fiyatı), Karar ise suçlamanın dayanağını öne çıkarıyor.",
-   "alternative_explanation": "Gözlük haberleri sosyal medyadaki ilgiye yanıt veren ayrı bir haber türü olabilir; kurum tutuklama haberini ayrıca vermiş olabilir.",
+   "mechanism": "Başlıklar gözlük, sevk yazısı ve paylaşım gibi ayrı olguları veriyor; aynı olgunun farklı boyutları değil.",
+   "alternative_explanation": "Farklı olguların ayrı haberleştirilmesi.",
    "missing_context": [
-    "Akit'in aynı gün tutuklamanın esasına ilişkin haberi olup olmadığı"
+    "Haberlerin aynı habere mi ayrı gelişmelere mi bağlı olduğu"
    ]
   },
   {

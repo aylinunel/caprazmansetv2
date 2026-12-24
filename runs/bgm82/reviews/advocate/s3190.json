@@ -57,21 +57,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
+     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kayyım yönetimindeki Esenyurt Belediyesi'ne yolsuzluk iddiasıyla düzenlenen operasyonda 17 kişi gözaltına alındı.",
-     "kind": "statement"
+     "quote": "SON DAKİKA | Esenyurt Belediyesi'ne rüşvet operasyonu: 17 gözaltı",
+     "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Esenyurt Belediyesi'ne operasyon: 17 gözaltı",
+     "quote": "Esenyurt Belediyesi'ne yolsuzluk operasyonu: Başkan yardımcısı dahil 17 gözaltı",
      "kind": "behavioral"
     }
    ],
@@ -87,18 +87,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
-      0,
       1,
       2
      ]
     }
    ],
-   "mechanism": "Aynı operasyonu bir başlık başkan yardımcısının gözaltısıyla, bir kurumun girişi belediyenin kayyım yönetiminde olmasıyla, bir başka başlık yalnızca sayıyla öne çıkarıyor.",
-   "alternative_explanation": "Kayyım bilgisi belediyenin yönetim durumunu açıklayan olgusal bir bağlam olabilir.",
+   "mechanism": "Aynı Esenyurt operasyonunda başlıklar sayıyı, suç türünü ya da başkan yardımcısını öne çıkarıyor.",
+   "alternative_explanation": "Suç türü ve kimlik bilgisi başlığın noktasını değiştirmeyen ayrıntılar olabilir; metinde başka belediyelere ait ayrı olaylar da var.",
    "missing_context": [
-    "Gözaltına alınanların görev dönemleri"
+    "Başsavcılık açıklamasının tam metni"
    ]
   },
   {

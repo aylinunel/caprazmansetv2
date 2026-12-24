@@ -87,7 +87,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
@@ -96,12 +96,17 @@
     },
     {
      "source": "text",
-     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
+     "quote": "İlim adamı Prof. Dr. Yusuf Ziya Kavakçı vefat etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
      "quote": "Merve Kavakçı'nın babası Yusuf Ziya Kavakçı kimdir",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Prof. Dr. Yusuf Ziya Kavakçı'nın cenaze törenine katıldı",
      "kind": "behavioral"
     }
    ],
@@ -111,23 +116,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı vefatta star merhumun kendisini, aa Cumhurbaşkanının katılımını, milligazete aile bağını başlığa taşıyor.",
-   "alternative_explanation": "Haberler farklı aşamalarda (vefat, taziye, cenaze) yayımlandı; vurgu farkı kısmen zamanlamadan kaynaklanıyor.",
-   "missing_context": []
+   "mechanism": "Vefat haberleri aynı noktayı veriyor; diğer başlıklar taziye mesajları ve cenaze gibi farklı olguları ya da açıklayıcı biyografiyi konu ediyor.",
+   "alternative_explanation": "Farklılıklar farklı olguların ve anların (vefat, taziyeler, cenaze) haberleştirilmesinden kaynaklanıyor; biyografi bir açıklayıcı içeriktir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
   },
   {
    "card_id": "word-choice",

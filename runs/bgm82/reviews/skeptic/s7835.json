@@ -145,17 +145,22 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Mersin'de kırmızı bültenle aranan uyuşturucu baronu yakalandı! Seraların arasında gizleniyordu",
+     "quote": "[ntv · 08:37] Kırmızı bültenle aranan uyuşturucu baronu Mersin'de yakalandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Mersin'de uluslararası operasyon: Kırmızı bültenli uyuşturucu baronu yakalandı",
+     "quote": "[sabah · 08:50] Kırmızı bültenle aranan uyuşturucu baronu Mersin'de yakalandı",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Seraların arasında gizleniyordu",
+     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -169,15 +174,16 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Bir başlık kişinin saklanma biçimini, başka biri operasyonun uluslararası niteliğini öne çıkarıyor.",
-   "alternative_explanation": "Fark, aynı haberin farklı ayrıntılarının seçilmesinden ibaret; karşıt boyutlar (kazanan/kaybeden, maliyet/fayda) öne çıkarılmıyor olabilir.",
+   "mechanism": "Başlıklar yakalanmayı aynı biçimde veriyor; bazıları saklanma yerini ekliyor.",
+   "alternative_explanation": "Saklanma yeri eklenen bir ayrıntı; başlığın noktası aynı.",
    "missing_context": []
   },
   {

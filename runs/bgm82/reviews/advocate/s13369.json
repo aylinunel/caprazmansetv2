@@ -58,21 +58,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 12:43] Şırnak'ta silah kazası sonucu bir asker şehit oldu",
+     "quote": "MSB acı haberi duyurdu: Astsubay Çavuş Yalın Gergün silah kazası sonucu şehit oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[haber7 · 00:38] Şırnak'tan acı haber: Astsubay Yalın Gergün şehit oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[t24 · 00:36] MSB: Şırnak'ta silah kazasında yaralanan Astsubay Yalın Gergün şehit oldu",
+     "quote": "MSB: Şırnak'ta silah kazasında yaralanan Astsubay Yalın Gergün şehit oldu",
      "kind": "behavioral"
     }
    ],
@@ -82,22 +77,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı olayı veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kimliksiz 'bir asker', adı verilen kişi, ya da resmi kaynak (MSB).",
-   "alternative_explanation": "Kimliğin açıklanma zamanı ve kurumların başlık uzunluğu kuralları farkı açıklayabilir.",
+   "mechanism": "Başlıklar aynı şehadet haberini aynı biçimde veriyor.",
+   "alternative_explanation": "Fark yok denecek kadar az.",
    "missing_context": []
   },
   {

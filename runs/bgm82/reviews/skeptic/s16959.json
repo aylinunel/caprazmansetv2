@@ -44,19 +44,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İETT otobüsü ile servis aracı çarpıştı: Çok sayıda yaralı var",
+     "quote": "[haberler · 17:44] Mecidiyeköy'de İETT otobüsü ile otomobil çarpıştı: 10 kişi yaralandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 kişi yaralandı",
+     "quote": "[dha · 08:41] Gaziosmanpaşa’da İETT otobüsü ile servis aracı çarpıştı: 7 yaralı",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
@@ -71,8 +71,8 @@
      ]
     }
    ],
-   "mechanism": "Başlıklar aynı kazayı veriyor ve farklar yaralı sayısının kesinliğinde; farklı bir boyut (maliyet/fayda, kazanan/kaybeden, sayı/kişi) öne çıkarılmıyor.",
-   "alternative_explanation": "Farklar ilk saatlerde bilginin eksik olmasından ve hız önceliğinden kaynaklanıyor.",
+   "mechanism": "Metin iki ayrı kazayı (Mecidiyeköy ve Gaziosmanpaşa) içeriyor; her kaza içindeki başlıklar aynı noktayı veriyor.",
+   "alternative_explanation": "Farklar farklı olaylardan geliyor.",
    "missing_context": []
   },
   {

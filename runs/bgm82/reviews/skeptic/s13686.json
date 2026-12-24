@@ -90,21 +90,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Bodrum'da 4.2 büyüklüğünde deprem!",
+     "quote": "Muğla'da 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ege Denizi'nde 4,2 büyüklüğünde deprem",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Muğla Bodrum açıklarında 4,2 büyüklüğünde deprem! AFAD sarsıntının detaylarını paylaştı",
+     "quote": "Muğla-Milas'ta 4,6 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -114,20 +109,22 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
     }
    ],
-   "mechanism": "Kurumlar aynı Ege depremini ya merkez üssü (Ege Denizi) ya da en yakın kent (Bodrum) üzerinden veriyor; bu, maliyet/fayda ya da kazanan/kaybeden gibi farklı boyutların öne çıkarılmasından çok yer tanımlama farkı.",
-   "alternative_explanation": "Bodrum'un anılması okurun depremin yerini tanıması için kullanılan bir referans noktası olabilir.",
+   "mechanism": "Muğla depremi başlıkları büyüklük ve konumu aynı şekilde veriyor; kümedeki diğer başlıklar başka depremler.",
+   "alternative_explanation": "Teknik afet bildirimi; farklı olaylar aynı kümeye düşmüş.",
    "missing_context": [
-    "Depremin Bodrum'da hissedilip hissedilmediği"
+    "Hasar bilgisi"
    ]
   },
   {

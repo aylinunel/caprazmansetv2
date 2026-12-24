@@ -45,27 +45,17 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 10:10] Ev sahibi ve kiracılar dikkat! 2026 Kasım ayı kira artış oranı belli oldu",
+     "quote": "Kasım ayı kira zam oranı belli oldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 10:13] Milyonlarca kişi açıklanmasını bekliyordu! Kasım ayı kira artış oranları belli oldu",
+     "quote": "Ev sahibi ve kiracılar dikkat!",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[onedio · 10:05] Ekim Ayı Enflasyonu Açıklandı, Kasım Ayı Kira Zam Oranı Belli Oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "kasım ayı kira artış tavanı yüzde 31,23 oldu",
-     "kind": "statement"
     }
    ],
    "necessary_conditions": [
@@ -73,28 +63,21 @@
      "condition_index": 0,
      "status": "satisfied",
      "evidence_indices": [
-      0,
-      1,
-      2,
-      3
+      0
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2,
-      3
+      1
      ]
     }
    ],
-   "mechanism": "Aynı oran duyurusu bir başlıkta etkilenen taraflar (ev sahibi ve kiracılar), bir diğerinde bekleyen kişi sayısı, başka birinde veri kaynağı (enflasyon) öne çıkarılarak veriliyor; rakam ise yalnızca bazı spotlarda yer alıyor.",
-   "alternative_explanation": "Farklı kurumlar farklı okur gruplarına hitap ediyor olabilir.",
-   "missing_context": [
-    "Başlıklarda rakamın neden yer almadığına dair editoryal bilgi"
-   ]
+   "mechanism": "Açıklama sonrası başlıklar aynı oranın belli olduğunu veriyor; öncekiler açıklama zamanını soruyor.",
+   "alternative_explanation": "Farklar açıklama öncesi ve sonrası aşamalardan kaynaklanıyor.",
+   "missing_context": []
   },
   {
    "card_id": "loaded-language",

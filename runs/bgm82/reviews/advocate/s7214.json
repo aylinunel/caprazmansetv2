@@ -41,21 +41,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Ronaldo, Portekiz formasıyla çıktığı 234 maç ve attığı 146 golle, bir milli takım formasını en çok giyen ve milli takımda en çok gol atan erkek oyuncu rekorlarını elinde tutuyor.",
+     "quote": "Cristiano Ronaldo veda etti: O olay sonu getirdi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ronaldo'nun son dönemde Portekiz Teknik Direktörü Jorge Jesus'la yaşadığı kriz, ayrılıkta önemli rol oynadığı ifade ediliyor.",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "Ronaldo Kimdir, Kaç yaşında, Hangi Takımlarda Oynadı?",
+     "quote": "Bir devrin sonu: Ronaldo milli takımı bıraktı",
      "kind": "behavioral"
     }
    ],
@@ -65,25 +60,20 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı ayrılığı veren kurumlardan biri rekorları, biri teknik direktörle krizi, biri ise biyografik soruları öne çıkarıyor.",
-   "alternative_explanation": "Farklı boyutların öne çıkması kurumların erişilen bilgi, yayın saati ve okur ilgisi farkından kaynaklanabilir.",
+   "mechanism": "Bir başlık ayrılığın nedenine (bir olay), diğeri kariyerin tarihsel kapanışına odaklanıyor; neden iddiası metinde açık değil.",
+   "alternative_explanation": "'O olay' teknik direktörle yaşanan krize dair haberlere dayanıyor olabilir; çoğu başlık yalnızca vedayı veriyor.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Kurumların aynı saatte erişebildiği bilgi"
+    "'O olay'ın ne olduğu",
+    "Ronaldo'nun açıklamasının tamamı"
    ]
   },
   {

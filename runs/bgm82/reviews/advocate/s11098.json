@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Robert Pattinson yeni James Bond oldu: Alacakaranlık'ın vampiri smokini giydi",
+     "quote": "[diken · 18:43] Robert Pattinson yeni James Bond",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
+     "quote": "[posta · 07:00] ​Hem Batman hem James Bond olacak! Robert Pattinson kararı sinemaseverleri ikiye böldü",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yeni James Bond resmen açıklandı: Denis Villeneuve imzalı \"Bond 26\"nın başrolü Robert Pattinson'un oldu",
+     "quote": "[sabah · 18:49] Dua Lipa’nın eşi Callum Turner’la yarışıyordu! Robert Pattinson resmi olarak yeni James Bond oldu",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,15 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı seçim olgusunu bir başlık oyuncunun vampir rolü, biri rakibinin magazin kimliği, biri yönetmen ve film üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Farklı kurumlar farklı okur kitlelerine yönelik olarak farklı bağlam bilgilerini seçmiş olabilir.",
+   "mechanism": "Bir başlık seçimi, bir diğeri kararın 'sinemaseverleri ikiye böldüğünü' öne çıkarıyor.",
+   "alternative_explanation": "Tepki haberi sonraki bir anı yansıtıyor olabilir; rakip adayı ek ayrıntıdır.",
    "missing_context": [
-    "Kurumların okur profili"
+    "Tepkilerin kaynağı",
+    "Haberlerin tam metni"
    ]
   },
   {

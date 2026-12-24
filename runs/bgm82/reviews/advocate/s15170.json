@@ -59,21 +59,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Beşiktaş taraftarına saldırı sonrası Gürcistan Büyükelçisi Dışişleri'ne çağrıldı",
+     "quote": "[star · 17:58] Türk taraftarlara saldırı... Gürcistan büyükelçisi bakanlığa çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Beşiktaş-Hapoel Beer Sheva maçı krizi: Gürcistan'ın Ankara Büyükelçisi, Dışişleri Bakanlığı'na çağrıldı",
+     "quote": "[haberturk · 17:38] Gürcistan Büyükelçisi, Dışişleri Bakanlığı'na çağrıldı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Gürcistan Büyükelçisi Dışişleri Bakanlığı'na çağrıldı: Gereken hukuki işlemlerin yapılması talep edilmiştir",
+     "quote": "[aksam · 19:39] Batum'daki polis şiddeti: Gürcistan büyükelçisi Dışişleri'ne çağrıldı",
      "kind": "behavioral"
     }
    ],
@@ -89,18 +89,14 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1,
-      2
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı çağrılma olgusunu bir başlık taraftarlara saldırı, biri maç 'krizi', biri Türkiye'nin hukuki talebi üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar aynı Bakanlık açıklamasının farklı unsurlarını seçmiş olabilir.",
+   "mechanism": "Bazı başlıklar nedeni 'Türk taraftarlara saldırı' veya 'polis şiddeti' olarak, bazıları yalnızca çağırmayı veriyor.",
+   "alternative_explanation": "Neden cümlesi arka plan bilgisi olabilir; başlığın asıl noktası her yerde büyükelçinin çağrılması.",
    "missing_context": [
-    "Bakanlık açıklamasının tam metni"
+    "Dışişleri açıklamasının tam metni"
    ]
   },
   {

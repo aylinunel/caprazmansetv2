@@ -137,16 +137,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
+     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon vurgunu: Gözaltındaki eski Takasbank Genel Müdürü Yunus Arıncı, Türk Telekom'dan da istifa etti",
+     "quote": "Eski Takasbank genel müdürü Türk Telekom'dan istifa etti",
      "kind": "behavioral"
     }
    ],
@@ -161,17 +161,17 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı istifayı bir başlık kurumsal bir yönetim değişikliği olarak, diğeri gözaltı durumu ve soruşturma adıyla birlikte öne çıkarıyor.",
-   "alternative_explanation": "Ekonomi odaklı ve genel gündem odaklı kurumların okur kitlesi farklı olabilir.",
+   "mechanism": "Aynı istifada bir başlık istifayı fon soruşturması ve gözaltıyla ilişkilendirirken diğeri kurumsal istifa olarak veriyor.",
+   "alternative_explanation": "Gözaltı bilgisi istifanın bağlamını veren bir ayrıntı olabilir; başlığın noktası istifa.",
    "missing_context": [
-    "Şirketin kamuyu aydınlatma açıklaması"
+    "Türk Telekom duyurusunun tam metni"
    ]
   },
   {

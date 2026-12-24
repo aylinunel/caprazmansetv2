@@ -3,11 +3,16 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[aa · 11:14] Fenerbahçe, Dirk Kuyt ile yollarını ayırdı",
+     "quote": "Fenerbahçe, Dirk Kuyt ile yollarını ayırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Dirk Kuyt ile yollar ayrıldı!",
      "kind": "behavioral"
     },
     {
@@ -17,7 +22,7 @@
     },
     {
      "source": "text",
-     "quote": "Fenerbahçe'den beklenen açıklama geldi: Dirk Kuyt düğümü çözüldü",
+     "quote": "Dirk Kuyt Fenerbahçe'den ayrıldı mı, kaldı mı?",
      "kind": "behavioral"
     }
    ],
@@ -27,23 +32,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Kurumlar aynı ayrılık olgusunu veriyor; onedio veda mesajının duygusal tonunu, turkiyegz belirsizliğin sona ermesini öne çıkarıyor. Ancak bu farklar maliyet/fayda veya kazanan/kaybeden gibi ayrı boyutlar değil, aynı olgunun anlatım çeşitlemesi.",
-   "alternative_explanation": "Başlık farkları kulübün resmi paylaşımının farklı bölümlerinin ve haberin yayın saatinin yansıması olabilir.",
+   "mechanism": "Başlıkların hepsi aynı noktayı, Kuyt ile yolların ayrıldığını öne çıkarıyor; veda mesajı ek ayrıntı.",
+   "alternative_explanation": "Farklar resmi açıklamanın aktarım biçimi ve ek ayrıntı; soru başlıkları açıklama öncesi bir aşamaya ait olabilir.",
    "missing_context": [
-    "Başlıkların olgunun farklı bir boyutunu (ör. kulüp açısından sonuç, Kuyt'un yeni görevi) öne çıkardığını gösteren daha belirgin karşıtlık"
+    "Soru biçimli başlıkların açıklamadan önce mi sonra mı yazıldığı",
+    "Kulüp açıklamasının tam metni"
    ]
   },
   {

@@ -48,12 +48,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Afyonkarahisar Dinar'da 4,1 büyüklüğündeki deprem 7,02 kilometre derinlikte oldu",
+     "quote": "[trthaber · 03:50] Afyonkarahisar'da 4,1 büyüklüğünde deprem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "AFAD duyurdu! Afyonkarahisar'da 4,1 büyüklüğünde deprem",
+     "quote": "[yenisafak · 04:09] Afyonkarahisar'da 4.1 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[aksam · 08:52] AFAD duyurdu! Afyonkarahisar'da 4,1 büyüklüğünde deprem",
      "kind": "behavioral"
     }
    ],
@@ -68,16 +73,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
-     "evidence_indices": []
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
     }
    ],
-   "mechanism": "Son Dakika derinliği, Akşam kaynağı (AFAD) öne çıkarıyor; bunlar rakip boyutlar değil teknik ayrıntı farkı.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
-   "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
-   ]
+   "mechanism": "Afyonkarahisar başlıkları neredeyse aynı.",
+   "alternative_explanation": "Tek fark kaynak adı gibi ayrıntılar; diğer satırlar başka depremler.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

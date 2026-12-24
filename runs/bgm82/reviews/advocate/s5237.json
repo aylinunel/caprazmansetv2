@@ -206,16 +206,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[sabah · 23:07] Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı'na suikast hazırlığı! Hücre evine operasyon: Uzun namlulu silah, 200 fişek...",
+     "quote": "Daltonlar’dan Fenerbahçe tribün lideri Cem Gölbaşı’na suikast planı!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[akit · 23:25] “Daltonlar” operasyonunda 5 gözaltı!",
+     "quote": "Fenerbahçe tribün liderine saldırı hazırlığı. Daltonlar çetesi üyesi 5 şüpheli yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -230,16 +230,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı operasyon bir başlıkta ele geçirilen silah ve fişek ayrıntısıyla, diğerinde gözaltı sayısıyla öne çıkarılıyor.",
-   "alternative_explanation": "Ayrıntı farkı kaynağa erişimden doğabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı saldırı hazırlığını aynı boyutla veriyor; fark kelime seçiminde.",
+   "alternative_explanation": "'Suikast' ile 'saldırı' aynı boyutun farklı ifadeleri.",
+   "missing_context": [
+    "Emniyet açıklamasının dili"
+   ]
   },
   {
    "card_id": "fear-appeal",

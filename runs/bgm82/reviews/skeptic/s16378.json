@@ -76,11 +76,11 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
+     "quote": "Oxford 2026'nın kelimesini seçti: Slopaganda",
      "kind": "behavioral"
     },
     {
@@ -90,7 +90,7 @@
     },
     {
      "source": "text",
-     "quote": "[diken · 09:45] Oxford yılın kelimesini duyurdu: Slopaganda",
+     "quote": "Oxford 2026 yılının kelimesini açıkladı! Kullanımı bir yılda yüzde 1.300 arttı",
      "kind": "behavioral"
     }
    ],
@@ -106,7 +106,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -114,9 +114,11 @@
      ]
     }
    ],
-   "mechanism": "Aynı seçimi veren kurumlar başlıkta farklı boyutları öne çıkarıyor: kullanım artışı, yapay zekanın olumsuz yönü, yalnızca kelime.",
-   "alternative_explanation": "Farklar haber açısı seçiminden ve tıklama kalıplarından kaynaklanabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar aynı seçimi veriyor; farklar kelimenin anlamı, kullanım artışı gibi ayrıntılarda.",
+   "alternative_explanation": "Açıklama ve rakam ekleri aynı noktaya ayrıntı katıyor; ayrı bir boyut yok.",
+   "missing_context": [
+    "Oxford'un seçim gerekçesi"
+   ]
   },
   {
    "card_id": "selective-statistics",

@@ -87,17 +87,17 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "Yargıtay’dan ‘mutlak butlan’ kararı: Kılıçdaroğlu yönetimi devam edecek",
+     "quote": "[aksam · 14:06] CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Yargıtay'dan 'mutlak butlan' kararı! 'Lütfü Savaş' detayı",
+     "quote": "[birgun · 11:23] Yargıtay'dan \"mutlak butlan\" kararı: Kılıçdaroğlu yönetimi devam edecek",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "CHP'ye ret! Yargıtay'dan \"mutlak butlan\" kararı",
+     "quote": "[star · 14:12] CHP'nin şaibeli kurultay davası! Yargıtay'dan \"mutlak butlan\" kararı",
      "kind": "behavioral"
     }
    ],
@@ -107,8 +107,7 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
@@ -116,14 +115,15 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı karar başlıklarda farklı boyutlarla öne çıkıyor: kimin görevde kaldığı, Lütfü Savaş yönündeki bozma, CHP'nin kaybı.",
-   "alternative_explanation": "Kararın birden fazla hukuki sonucu var; kurumlar farklı sonuçları seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Aynı Yargıtay kararında bir başlık reddedilen tarafı (CHP), diğeri devam eden tarafı (Kılıçdaroğlu yönetimi) haberin noktası yapıyor.",
+   "alternative_explanation": "Kılıçdaroğlu yönetiminin devamı kararın doğrudan sonucu; başlık bunu bilgi olarak eklemiş olabilir.",
+   "missing_context": [
+    "Kararın taraflar açısından hukuki sonucunun tam metni."
+   ]
   },
   {
    "card_id": "labeling",

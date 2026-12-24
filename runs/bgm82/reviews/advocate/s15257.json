@@ -57,21 +57,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[ahaber · 20:49] Başkan Erdoğan Yunanistan Cumhurbaşkanı Tasulas'ı kabul etti! Ege ve Doğu Akdeniz mesajı: İstikrar ve refah havzası olmalı",
+     "quote": "Başkan Erdoğan, Yunanistan Cumhurbaşkanı Tasulas ile görüştü: Ege ve Doğu Akdeniz mesajı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[karar · 17:46] Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Tasulas’la bir araya geldi — Cumhurbaşkanı Erdoğan, Yunanistan Cumhurbaşkanı Konstantinos Tasulas ile Cumhurbaşkanlığı Dolmabahçe Çalışma Ofisi’nde bir araya geldi.",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[haberturk · 17:21] Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
+     "quote": "Son dakika: Cumhurbaşkanı Erdoğan ile Tasulas'ın görüşmesi sona erdi",
      "kind": "behavioral"
     }
    ],
@@ -81,23 +76,23 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Aynı görüşmede ahaber Erdoğan'ın 'Ege ve Doğu Akdeniz mesajı'nı ve 'kabul etti' ilişkisini, karar buluşmanın yerini, haberturk görüşmenin bittiğini başlığa taşıyor. Başlıklar mesaj, mekân ve süreç gibi farklı boyutları öne çıkarıyor.",
-   "alternative_explanation": "Fark, kurumların haberi farklı saatlerde ve farklı bilgi düzeyiyle güncellemesinden kaynaklanıyor olabilir.",
-   "missing_context": []
+   "mechanism": "Görüşme sonrası başlıklar aynı görüşmeyi veriyor; mesaj ayrıntısı ek bilgi.",
+   "alternative_explanation": "Farklılıklar görüşme öncesi ve sonrası aşamalardan kaynaklanıyor.",
+   "missing_context": [
+    "Görüşmenin resmi açıklaması"
+   ]
   },
   {
    "card_id": "word-choice",

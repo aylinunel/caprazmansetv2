@@ -86,16 +86,16 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "90 kurşunlama, 164 tehdit, 1 cinayet... Kırmızı bültenle aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
+     "quote": "[ensonhaber · 12:38] 116 suçtan aranan suç örgütü elebaşı Sercan Sayal Türkiye'ye getirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Kırmızı bültenle aranan Sercan Sayal Yunanistan'dan Türkiye'ye getirildi",
+     "quote": "[aa · 12:41] Kırmızı bültenle aranan \"yeni nesil suç örgütü\" elebaşı Sayal, Yunanistan'da yakalandı",
      "kind": "behavioral"
     }
    ],
@@ -110,17 +110,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1
      ]
     }
    ],
-   "mechanism": "Aynı iade bir kurumda suç kayıtları, diğerinde usul açısından öne çıkarılıyor.",
-   "alternative_explanation": "—",
+   "mechanism": "Başlıklar yakalanma, getirilme, adliyeye sevk ve tutuklama aşamalarını veriyor; suç kaydı sayıları ek ayrıntı.",
+   "alternative_explanation": "Farklılıklar operasyonun farklı aşamalarından ve resmi açıklamalardan geliyor; Gürlek başlıkları bakanın sözü.",
    "missing_context": [
-    "—"
+    "Başlık dışındaki haber gövdeleri",
+    "Kurumların yayın politikası ve editoryal süreç bilgisi"
    ]
   },
   {

@@ -79,7 +79,7 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -89,6 +89,11 @@
     {
      "source": "text",
      "quote": "SON DAKİKA! Fon tasfiyesinde 161 milyar TL ödeme: 333 bini aşkın yatırımcı tamamını aldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tasfiye edilen 119 fonda yatırımcılara 161 milyar TL ödeme yapıldı",
      "kind": "behavioral"
     },
     {
@@ -109,18 +114,19 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
-      2
+      3
      ]
     }
    ],
-   "mechanism": "Aynı ödeme açıklaması için diken olayın 'vurgun' boyutunu, sabah tam ödeme alanları, evrensel ise ödeme dışında bırakılanları öne çıkarıyor; kazananlar ile dışarıda kalanlar boyutu ayrışıyor.",
-   "alternative_explanation": "Vurgular aynı resmi açıklamanın farklı cümlelerinin seçilmesinden kaynaklanabilir.",
+   "mechanism": "Aynı ödeme rakamı bir başlıkta 'vurgun' etiketiyle, bir başlıkta tam ödeme alan yatırımcılarla veriliyor.",
+   "alternative_explanation": "'Fon vurgunu' bir dosya/konu etiketi olabilir; başlıkların asıl noktası yine 161 milyar TL ödeme.",
    "missing_context": [
-    "Resmi açıklamanın tam metni"
+    "Ödeme almayan yatırımcı sayısı",
+    "Diken'in etiketi sürekli kullanıp kullanmadığı"
    ]
   },
   {

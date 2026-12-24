@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
-     "quote": "[star · 07:54] 234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
+     "quote": "234 parmak izi, 138 DNA örneği! Çağla Tuğaltay cinayetinde 26 yıl sonra 5 gözaltı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[mynet · 07:21] Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
+     "quote": "26 yıllık sır cinayet! Çağla Tuğaltay dosyası açıldı: 5 şüpheli gözaltına alındı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[sabah · 07:53] SON DAKİKA: Çağla Tuğaltay Şişli'deki evinde katledilmişti!",
+     "quote": "Bakan Gürlek duyurdu! Çağla Tuğaltay soruşturmasında yeni gözaltılar",
      "kind": "behavioral"
     }
    ],
@@ -33,7 +33,7 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1,
@@ -41,9 +41,12 @@
      ]
     }
    ],
-   "mechanism": "Aynı gözaltı haberini bir başlık adli delil sayıları, biri bakanın duyurusu, biri kurbanın öldürülüşü üzerinden öne çıkarıyor.",
-   "alternative_explanation": "Kurumlar olayın farklı gerçek ayrıntılarını seçmiş olabilir.",
-   "missing_context": []
+   "mechanism": "Başlıklar adli inceleme rakamlarını, dosyanın 26 yıllık sırrını ya da açıklamayı yapan bakanı öne alıyor; ancak hepsinin konusu aynı gözaltı.",
+   "alternative_explanation": "Farklar, aynı olgu için ek ayrıntı veya kaynak belirtme düzeyinde kalıyor olabilir.",
+   "missing_context": [
+    "Gözaltı sayısının 5'ten 7'ye çıktığı anın zamanı",
+    "Haberlerin tam metni"
+   ]
   },
   {
    "card_id": "loaded-language",

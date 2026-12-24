@@ -3,7 +3,7 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "uncertain",
    "evidence": [
     {
      "source": "text",
@@ -14,6 +14,11 @@
      "source": "text",
      "quote": "Başsavcılık, 'Süleymancılar'ın eski lideri Arif Ahmet Denizolgun'un ölümüne ilişkin ek rapor talep edecek",
      "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Süleymancılar soruşturması... Arif Ahmet Denizolgun'un Adli Tıp raporu çıktı: Ölüm nedeni belli oldu",
+     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -22,23 +27,19 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1
+      2
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
-     "evidence_indices": [
-      0,
-      1
-     ]
+     "status": "unknown",
+     "evidence_indices": []
     }
    ],
-   "mechanism": "Aynı rapor olgusunda bir başlık kesinliği, diğeri ek rapor talebini öne çıkarıyor.",
-   "alternative_explanation": "Farklı vurgu, kurumların başlık uzunluğu ya da habere eriştikleri bilgi düzeyindeki farkla açıklanabilir.",
+   "mechanism": "Bir başlık raporu meselenin kapanışı, bir diğeri savcılığın ek rapor talebiyle açık kalan soru olarak sunuyor; ancak ek rapor talebi ayrı bir gelişme olabilir.",
+   "alternative_explanation": "Ek rapor talebi aynı günün sonraki bir gelişmesi; farklı olgular farklı vurgu üretebilir.",
    "missing_context": [
-    "Haberlerin tam metni",
-    "Kurumların erişebildiği kaynak bilgisi"
+    "Ek rapor talebinin saati ve gerekçesi"
    ]
   },
   {

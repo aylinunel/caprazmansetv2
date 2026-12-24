@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Geçen sene kayyım atanmıştı… Merkez Bankası o kuruluşun faaliyet iznini iptal etti",
+     "quote": "[ntv · 08:07] Merkez Bankası iki elektronik para kuruluşunun faaliyet iznini iptal etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Ozan Elektronik Para'nın sahibi Ozan Özerk kimdir? Faaliyet izni Merkez Bankası tarafından resmen iptal edildi",
+     "quote": "[aa · 09:33] TCMB, iki ödeme kuruluşunun faaliyet iznini iptal etti",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "TCMB, iki ödeme kuruluşunun faaliyet iznini iptal etti",
+     "quote": "[sozcu · 08:16] Geçen sene kayyım atanmıştı… Merkez Bankası o kuruluşun faaliyet iznini iptal etti",
      "kind": "behavioral"
     }
    ],
@@ -27,13 +27,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -41,12 +40,9 @@
      ]
     }
    ],
-   "mechanism": "Sözcü önceki kayyım atamasını, Karar şirket sahibini (kişi), AA yalnızca idari kararı öne çıkarıyor.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
-   "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
-   ]
+   "mechanism": "Başlıklar aynı iptali veriyor; sozcu kayyım geçmişini ekliyor.",
+   "alternative_explanation": "Kayyım bilgisi eklenen bir arka plan cümlesi; başlığın amacı aynı.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

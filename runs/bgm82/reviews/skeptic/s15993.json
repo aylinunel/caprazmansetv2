@@ -52,24 +52,19 @@
    "evidence": [
     {
      "source": "text",
-     "quote": "İzleme Komisyonu üyeleri belli oldu! YENİ Parti ve İyi Parti üye vermedi",
+     "quote": "[star · 17:13] AK Parti'nin İzleme Komisyonu üyeleri belli oldu! 9 milletvekili görevlendirildi",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Terörsüz Türkiye süreci: İzleme Komisyonu'nun üyeleri belli oldu",
-     "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "AK Parti'nin İzleme Komisyonu üyeleri belli oldu: İşte 9 isim",
+     "quote": "[diken · 18:18] İzleme komisyonu belli oldu: YENİ Parti ve İYİ Parti üye vermedi",
      "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
     {
      "condition_index": 0,
-     "status": "satisfied",
+     "status": "unknown",
      "evidence_indices": [
       0,
       1
@@ -80,14 +75,14 @@
      "status": "unknown",
      "evidence_indices": [
       0,
-      2
+      1
      ]
     }
    ],
-   "mechanism": "Komisyon üyelerinin belirlenmesi olgusunu bir kurum üye vermeyen partiler üzerinden, diğerleri süreç adı veya AK Parti listesi üzerinden veriyor; ancak bu farkların büyük kısmı farklı alt olguların (hangi partinin listesi) aktarılmasından kaynaklanıyor.",
-   "alternative_explanation": "Kurumlar farklı saatlerde farklı partilerin bildirimini haberleştirdi; fark çerçeveleme değil, hangi bildirimin haber konusu yapıldığı olabilir.",
+   "mechanism": "Bir başlık AK Parti üyelerini, diğeri üye vermeyen partileri öne çıkarıyor.",
+   "alternative_explanation": "Başlıklar komisyonun farklı parçalarını (bir partinin listesi ile genel tablo) aktarıyor olabilir; bu farklı olgu.",
    "missing_context": [
-    "Tüm partilerin bildirimlerinin zaman çizelgesi"
+    "AK Parti listesi ile komisyonun genel durumunun aynı olgu sayılıp sayılmayacağı."
    ]
   },
   {

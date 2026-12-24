@@ -3,8 +3,18 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
+    {
+     "source": "text",
+     "quote": "[sozcu · 23:12] Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[yenisafak · 23:14] Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
+     "kind": "behavioral"
+    },
     {
      "source": "text",
      "quote": "[turkiyegz · 23:24] Kanser tedavisi görüyordu! İş adamı Ahmet Nazif Zorlu hayatını kaybetti",
@@ -14,11 +24,6 @@
      "source": "text",
      "quote": "[karar · 23:23] İş dünyasının acı kaybı: Ahmet Nazif Zorlu vefat etti",
      "kind": "behavioral"
-    },
-    {
-     "source": "text",
-     "quote": "[sozcu · 23:12] Zorlu Holding Yönetim Kurulu Başkanı Ahmet Nazif Zorlu hayatını kaybetti",
-     "kind": "behavioral"
     }
    ],
    "necessary_conditions": [
@@ -27,25 +32,21 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
-      0,
-      1,
-      2
+      2,
+      3
      ]
     }
    ],
-   "mechanism": "Aynı ölüm için Türkiye Gazetesi hastalığı, Karar iş dünyası açısından kaybı, Sözcü ise kişinin holdingteki unvanını öne çıkarıyor.",
-   "alternative_explanation": "Hastalık bilgisi okurun en çok merak ettiği soru olabilir; vurgu farkı ilgi odaklı bir seçimdir.",
-   "missing_context": [
-    "Hastalık bilgisinin kaynağı."
-   ]
+   "mechanism": "Başlıklar aynı ölümü veriyor; kanser tedavisi ya da 'iş dünyasının kaybı' ifadeleri ek ayrıntı ve nitelendirme.",
+   "alternative_explanation": "Farklar ayrıntı düzeyinden kaynaklanıyor; ana nokta her başlıkta ölüm haberi.",
+   "missing_context": []
   },
   {
    "card_id": "word-choice",

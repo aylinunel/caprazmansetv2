@@ -91,21 +91,21 @@
   },
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
+     "quote": "[haberturk · 21:33] SPK, Tera ve Pusula'nın faaliyetlerini geçici olarak durdurdu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında Tera ve Pusula Portföy şirketlerinin faaliyetleri durduruldu",
+     "quote": "[birgun · 22:28] Tera Portföy ve Pusula Portföy'ün sermaye piyasası faaliyetleri geçici olarak durduruldu",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "SPK'dan Tera ve Pusula kararı! Geçici olarak durduruldu",
+     "quote": "[karar · 22:14] SPK'dan Tera ve Pusula Portföy kararı: Faaliyetler durdu, bütün fonlar tasfiye kapsamına alındı",
      "kind": "behavioral"
     }
    ],
@@ -115,13 +115,12 @@
      "status": "satisfied",
      "evidence_indices": [
       0,
-      1,
-      2
+      1
      ]
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
       1,
@@ -129,11 +128,9 @@
      ]
     }
    ],
-   "mechanism": "Aynı SPK kararında bazı başlıklar fonların tasfiyesini, bazıları soruşturma bağlantısını, bazıları kararın kendisini öne alıyor.",
-   "alternative_explanation": "Farklılıklar aynı kararın ek ayrıntılarından ibaret; kazanan/kaybeden ya da maliyet/fayda gibi karşıt boyutların öne çıkarıldığı açık değil.",
-   "missing_context": [
-    "Yatırımcılar açısından kararın sonuçlarına ilişkin kurumların ayrıntılı haber metinleri"
-   ]
+   "mechanism": "Başlıklar aynı SPK kararını veriyor; karar tasfiye ayrıntısını ekliyor.",
+   "alternative_explanation": "Tasfiye bilgisi eklenen bir ayrıntı; başlığın noktası aynı.",
+   "missing_context": []
   },
   {
    "card_id": "thematic-framing",

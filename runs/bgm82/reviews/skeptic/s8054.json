@@ -3,16 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "uncertain",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "BDDK Başkan Yardımcısı gözaltına alındı! Fon soruşturmasında gözaltı sayısı 4'e çıktı",
+     "quote": "[birgun · 10:12] Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "Fon soruşturmasında BDDK Başkan Yardımcısı Muhammet Erişen gözaltına alındı",
+     "quote": "[yeniyasam · 10:56] Fon soruşturması: BDDK Başkan Yardımcısı Erişen tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "[sondakika · 17:27] Fon soruşturmasında BDDK Başkan Yardımcısı Muhammet Erişen gözaltına alındı",
      "kind": "behavioral"
     }
    ],
@@ -27,19 +32,17 @@
     },
     {
      "condition_index": 1,
-     "status": "unknown",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Mynet gözaltı sayısını da veriyor, Haberler yalnızca kişiyi; ancak iki başlık da kişiyi öne çıkardığı için boyut farkı zayıf.",
-   "alternative_explanation": "Boyut farkları yayın saatindeki bilgi düzeyine, hedef okur kitlesine ve başlık uzunluğuna bağlı olabilir.",
-   "missing_context": [
-    "Her kurumun tam metni",
-    "Başlıkların güncellenme geçmişi"
-   ]
+   "mechanism": "Tutuklama başlıkları aynı noktayı veriyor; gözaltı başlıkları önceki aşama.",
+   "alternative_explanation": "Farklar gözaltı ve tutuklama aşamalarından geliyor.",
+   "missing_context": []
   },
   {
    "card_id": "labeling",

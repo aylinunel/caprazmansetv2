@@ -3,21 +3,21 @@
  "assessments": [
   {
    "card_id": "emphasis-framing",
-   "verdict": "supported",
+   "verdict": "not_supported",
    "evidence": [
     {
      "source": "text",
-     "quote": "[anka · 23:39] Galatasaray, Aston Villa'yı 1-0 mağlup ederek Şampiyonlar Ligi'nde seriyi sürdürdü",
+     "quote": "[sabah · 12:15] Galatasaray - Aston Villa maçına Alman hakem!",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[hurriyet · 00:09] Galatasaray-Aston Villa maçı sonrası Emery'den itiraf! 'Durduramadık'",
+     "quote": "[sozcu · 12:17] Galatasaray-Aston Villa maçına Alman hakem",
      "kind": "behavioral"
     },
     {
      "source": "text",
-     "quote": "[bbcturkce · 22:59] Galatasaray, Aston Villa'yı 1-0 yendi",
+     "quote": "[posta · 22:39] Galatasaray evinde Aston Villa'yı mağlup etti",
      "kind": "behavioral"
     }
    ],
@@ -33,18 +33,18 @@
     },
     {
      "condition_index": 1,
-     "status": "satisfied",
+     "status": "contradicted",
      "evidence_indices": [
       0,
-      1
+      1,
+      2
      ]
     }
    ],
-   "mechanism": "Aynı 1-0 sonucunu anka kazanan tarafın serisi üzerinden, hurriyet kaybeden teknik direktörün sözleri üzerinden, bbcturkce yalnızca skorla başlığa taşıyor.",
-   "alternative_explanation": "Kurumlar maçtan sonra farklı saatlerde ve farklı ek bilgilerle yayın yapmış olabilir; farklı boyutlar haber değeri farklılığından kaynaklanabilir.",
+   "mechanism": "Hakem haberi veren başlıklar aynı unsuru öne çıkarıyor; diğer başlıklar maçın farklı aşamalarını (hazırlık, yayın, sonuç) veriyor.",
+   "alternative_explanation": "Farklı başlıklar farklı anlarda yayımlandı; aynı aşamada ayrışan bir boyut yok.",
    "missing_context": [
-    "Haberlerin tam metinleri",
-    "Başlıkların yayın saatine göre güncellenip güncellenmediği"
+    "Haberlerin tam metni"
    ]
   },
   {
