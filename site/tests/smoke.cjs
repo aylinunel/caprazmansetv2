@@ -596,7 +596,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const bad = await page.evaluate(() => [...document.querySelectorAll(".sz-led a")].filter((a) => {
         const f = document.getElementById(new URLSearchParams(a.getAttribute("href").split("?")[1]).get("f")), bars = [...a.querySelectorAll(".sz-pb")];
         return !f || bars.length !== 2 || a.offsetHeight < 44 || bars.some((b) => Math.abs(parseFloat(b.querySelector("u").style.width) - +b.querySelector("b").textContent.slice(1)) > .51);
-      }).map((a) => a.textContent).concat(document.querySelectorAll(".sz-led a").length === document.querySelectorAll(".v7-find").length ? [] : ["one row per finding"]));
+      }).map((a) => a.textContent).concat(document.querySelectorAll(".sz-led a").length === document.querySelectorAll('.v7-find[id^="sozcuk-"]').length ? [] : ["one row per finding"]));
       if (bad.length) fails.push(`${tag}: word-choice summary ${JSON.stringify(bad)}`);
     }
     if (route === "#/kurumlar?t=siyaset" || route === "#/kurumlar?t=partiler") { /* Partiler: five findings, a table twin for every chart, heatmap scrolls inside its own box */
