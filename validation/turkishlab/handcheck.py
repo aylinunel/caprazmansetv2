@@ -54,11 +54,11 @@ def load(core: dict, packs: list[dict]) -> list[dict]:
     event = {a: k for k, e in enumerate(core["E"]) for a in e["a"]}
     rows = []
     for p in packs:
-        for i, s, t in zip(p["i"], p["s"], p["t"]):
+        for i, s, t, d in zip(p["i"], p["s"], p["t"], p.get("d") or [None] * len(p["i"])):
             low = tr_lower(t).replace("’", "'")
             if not is_kurmanji(low):
                 rows.append({"id": i, "outlet": src[s], "bloc": _bloc(lean.get(src[s])) or "unplaced", "text": t,
-                             "key": low, "tags": tags(low) | choices.tags(low), "event": event.get(i)})
+                             "key": low, "tags": tags(low) | choices.tags(low, d), "event": event.get(i)})
     return rows
 
 

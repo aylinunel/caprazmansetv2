@@ -365,7 +365,7 @@ flowchart TB
 
 | Module | Responsibility |
 |---|---|
-| `logic.js` | pure, unit-tested functions: redirects, the home page's stories (`homeStories`), "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
+| `logic.js` | pure, unit-tested functions: redirects, the home page's stories (`homeStories`, without service pages: `serviceEvent`), the words event cards mark (`tellingWords`), "what differs", outlet summaries, Turkish suffixes, glossary, `pNums` (numbers in a sentence), `pSplitPoints` (points of difference), party distance and name matching |
 | `core.js` | navigation, the **finding block** (claim → chart → *Nasıl ölçtük?* → table), glossary popovers |
 | `graph.js` | G6 networks: agenda similarity, who follows whom, blame |
 | `viz.js` | dot, interval and dumbbell rows, distributions, line charts and data tables, drawn as LED dots |

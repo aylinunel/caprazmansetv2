@@ -6,6 +6,7 @@ play in a headline, 5 how a headline is edited after publication. Writes aggrega
 validation/reference/headline-choices.json: no headline text and no person's name.
 """
 import argparse
+import csv
 import json
 import re
 import sys
@@ -20,10 +21,18 @@ OUT = REPO / "validation" / "reference" / "headline-choices.json"
 DATA = Path(__file__).parent / "data"
 VERSION = "1"
 
-# 13. An investigation headline about a listed municipality; who governs it comes from data/municipalities.json,
-# never from headlines.
+# 13. An investigation headline about a listed municipality. Who won it comes from data/municipalities.json and who
+# governed it on the headline's day from data/municipality_changes.tsv.
 _M = json.loads((DATA / "municipalities.json").read_text(encoding="utf-8"))
-TOWNS = {name: side for side in ("opposition", "ak") for name in _M[side]}
+TOWNS = {name: won for won in ("opposition", "ak") for name in _M[won]}
+SHARED = {name for names in _M["left_out"].values() for name in names}
+with (DATA / "municipality_changes.tsv").open(encoding="utf-8", newline="") as _f:
+    CHANGES = sorted(csv.DictReader(_f, delimiter="\t"), key=lambda r: r["date"])
+# A belde (small town) is left out: its bare name often belongs to a better known district as well.
+MOVES = {}
+for _r in CHANGES:
+    if _r["type"] != "belde" and _r["municipality"] not in SHARED:
+        MOVES.setdefault(_r["municipality"], []).append((_r["date"], _r["side_after"]))
 PROBE = re.compile(r"soruşturma|operasyon|gözaltı|tutukla|rüşvet|yolsuzluk|kayyum|görevden (?:al|uzak)|iddianame|zimmet|irtikap")
 TOWN = re.compile(r"([a-zçğıöşüâîû]+)(?:'[a-zçğıöşü]+)? (?:(?:büyükşehir|ilçe|il) )?(?:eski )?beledi?ye")
 CAPITALS = {"istanbul": re.compile(r"\bibb\b"), "ankara": re.compile(r"\babb\b")}
@@ -80,16 +89,31 @@ def office_holders(t: str) -> list[tuple[str, bool]]:
 
 def town(t: str) -> str | None:
     """The one listed municipality this headline names, or None when it names none or several."""
-    found = {re.sub(r"'.*", "", m.group(1)) for m in TOWN.finditer(t)} & TOWNS.keys() | {k for k, r in CAPITALS.items() if r.search(t)}
+    found = {re.sub(r"'.*", "", m.group(1)) for m in TOWN.finditer(t)} & (TOWNS.keys() | MOVES.keys()) | {k for k, r in CAPITALS.items() if r.search(t)}
     return found.pop() if len(found) == 1 else None
 
 
-def tags(t: str) -> set[str]:
-    """Features of one tr_lower()ed Turkish headline (’ already ')."""
+def side(name: str, day: str | None) -> str | None:
+    """Who governed this municipality on that day (ISO date or time), or None when neither side did or it is not known.
+
+    None on the day of a change itself, and for an undated headline about a municipality that changed."""
+    now, moves = TOWNS.get(name), MOVES.get(name, ())
+    if moves and not day:
+        return None
+    for date, after in moves:
+        if day[:len(date)] < date:
+            break
+        after = None if after == "none" else after
+        now = after if day[:len(date)] > date or after == now else None
+    return now
+
+
+def tags(t: str, day: str | None = None) -> set[str]:
+    """Features of one tr_lower()ed Turkish headline (’ already ') published on that day."""
     out = set()
-    if PROBE.search(t) and (name := town(t)) and (side := TOWNS.get(name)) in PARTY:
-        out.add(f"party:{side}")
-        if PARTY[side].search(t):
+    if PROBE.search(t) and (name := town(t)) and (gov := side(name, day)):
+        out.add(f"party:{gov}")
+        if PARTY[gov].search(t):
             out.add("party:named")
     if PROBE.search(t):  # with or without a town's name: "CHP'li belediyeye operasyon"
         out |= {f"label:{k}" for k, r in PARTY.items() if r.search(t)}
@@ -133,19 +157,19 @@ def voices(arts: dict[str, dict]) -> dict:
 
 def run(core: dict, packs: list[dict], versions: dict | None = None) -> dict:
     arts = articles(core, packs)
-    row = {i: (a["bloc"], a["s"], tags(a["t"])) for i, a in arts.items()}
+    row = {i: (a["bloc"], a["s"], tags(a["t"], a["d"])) for i, a in arts.items()}
     events = [[row[i] for i in ids] for ids in event_ids(core, arts)]
     rows = list(row.values())
     days = sorted(a["d"][:10] for a in arts.values() if a["d"])
     m = lambda f, cond=None: measure(rows, events, f, cond, outlets=True)  # noqa: E731
     probes = Counter(k for ev in events for k in PARTY if any(f"party:{k}" in r[2] for r in ev))
-    unknown = sum(bool(PROBE.search(a["t"]) and "beledi" in a["t"] and not town(a["t"])) for a in arts.values())
+    unknown = sum(bool(PROBE.search(a["t"]) and "beledi" in a["t"] and not ((n := town(a["t"])) and side(n, a["d"]))) for a in arts.values())
     lean = {o: b for b, o, _ in rows}
     out = {
         "version": VERSION,
         "corpus": {"turkish_headlines": len(rows), "events": len(events), "from": days[0] if days else None,
                    "to": days[-1] if days else None, "outlets_by_bloc": dict(Counter(lean.values()))},
-        "13_party": {"events": dict(probes), "headlines_without_a_listed_town": unknown,
+        "13_party": {"events": dict(probes), "headlines_without_a_known_side": unknown,
                      **{k: m("party:named", f"party:{k}") for k in PARTY}, **{f"label_{k}": m(f"label:{k}") for k in PARTY}},
         "15_economy": {"price": m("price"), "opening": m("opening"), **{k: m(f"price:{k}", "price") for k in ("zam", "rise", "soft")}},
         "9_excuse": {"excuse": m("excuse", "femicide"), "stated": m("excuse:stated", "femicide"),

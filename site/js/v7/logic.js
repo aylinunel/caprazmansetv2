@@ -331,6 +331,35 @@ function recentSplits(events, s, opt) {
   return out;
 }
 
+/* The words an event card marks as the difference between two outlets: words of one headline whose root is missing from the other,
+   without those most of the event's outlets use (opt.common), those in more than MARK_MAX of all headlines (opt.share) and MARK_WEAK.
+   Loaded words (opt.loaded) first, then the rarest; at most two, often none. The same rule for both sides. t: a htoks() token. */
+var MARK_MAX = .005;
+var MARK_WEAK = new RegExp("^(" + [
+  "başkan|bakan(?!s)|vali(?!z)|müdür|sekreter|vekil|milletvekil|yardımcı|sözcüsü|üye(si|leri)?$|genel$|içişleri|dışişleri", /* titles and offices */
+  "edil|edin|ediy|edec|edebil|ede(n|r|rek)$|etm|etti|ol(ac|an$|ab|du|m[au]|un|uy|ur$|uş)|yap(a[cn]|ar$|ıl(d|ac|an(lar)?$|ı|m)|ıy|ma|tı(?!r))|ver(d|e[cn]|il(d|en$|ec|iy|m)|iy|m)|al(ın(d|a|ı|m)|an$|dı|ıyor|mış)|bul(du|un)", /* helper and light verbs */
+  "getir|geti|geç(ir|ti|en$)|gel(d|ec|en(ler)?$|iy|m)|gi(tt|de|di)|gir(d|e[cn]|i[ly])|kal(dı$|an$|ac|ıy)|çık(t|a[cn]|ıy|arıl|ardı)|çek(t|en$|i[ly])|başl|bitt|bitiy|erdi$|sür(ü[yn]|dü|ec|en$)|söyle[dny]|konuştu|dedi$|diyo|diyer|bekle[nd]|belirlen|gerçekleş|göster(d|i[ly])|düzenlen|devam",
+  "dahil|yönelik|ilgili|ilişkin|hakkında|karşı(sında|sına)?$|ardından|nedeniyle|neden|dolayı|üzer|sonra(sı|ki|dan)?$|önce(si|ki|den)?$|sırasında|ara(sı|ların|ya$)|rağmen|birlikte|tam$|hiç|bazı|böyle|şöyle|yine|yeniden|tekrar|artık|h[aâ]l[aâ]$|şimdi|neler|nere|hangi|kim(ler|in|e)?$|farklı|önemli|güncel|haber(i|ler|leri)?$|detay|gözler$|herkes|başka$|beri$|şey(i|e|ler|leri)?$|yakın$|son(uc|uç)|son$|sona$|yeni$|eski$", /* function and filler words */
+  "bugün|dün$|yarın$|gün(ü|de|lü|lük|ler)|yıl(ı|lı|da)|saat|yaklaşık|sayı(da|sı)|dört$|beş$|altı$|yedi$|sekiz|dokuz|yüz(de)?$|bin(lerce|i)?$|mily(on|ar)(l[ıu]k|larca)?$|ikinci|üçüncü" /* time and number */
+].join("|") + ")");
+function tellingWords(mine, other, opt) {
+  var seen = {};
+  other.forEach(function (t) { if (t.content) seen[t.stem] = 1; });
+  return mine.filter(function (t) {
+    if (!t.content || seen[t.stem]) return false;
+    seen[t.stem] = 1;
+    return !opt.common[t.stem] && !MARK_WEAK.test(t.norm) && opt.share(t.stem) <= MARK_MAX;
+  }).map(function (t) { return { w: t.core, l: opt.loaded(t) ? 1 : 0, f: opt.share(t.stem) }; })
+    .sort(function (x, y) { return y.l - x.l || x.f - y.f; }).slice(0, 2).map(function (x) { return x.w; });
+}
+
+/* Service pages (when is the match, how to apply, who is hiring, what does gold cost): kept off the home page only. A headline is one when it asks such a
+   question or names such a page. An event is one when half of its outlets' headlines are, or a third and the title the reader would see. */
+var SERVICE_ASK = /ne zaman|saat kaçta|hangi (kanal|gün|tarih)|nereden izle|nasıl (yapılır|alınır|izlenir|başvurulur|öğrenilir)|ne kadar|kaç (tl|lira|para|gün)|(belli oldu|açıklandı|yattı|tatil) m[ıi]/;
+var SERVICE_PAGE = /canlı izle|muhtemel (ilk )?11|sorgulama ekran|başvuru (sayfa|ekran|şart|form|kılavuz)|(personel|işçi|memur|erbaş|subay) al(ım|acak)/;
+function serviceHead(t) { t = String(t || "").toLocaleLowerCase("tr"); return SERVICE_PAGE.test(t) || t.indexOf("?") >= 0 && SERVICE_ASK.test(t); }
+function serviceEvent(title, heads) { return heads.filter(serviceHead).length >= heads.length / (serviceHead(title) ? 3 : 2); }
+
 var HOME_HOURS = 12; /* headlines written further apart are not compared */
 /* A headline's words without case, punctuation at the edges or suffix marks, for comparing two whole sentences. */
 function headWords(t) {
@@ -348,7 +377,7 @@ function headDiff(a, b) {
   }
   return { same: at(0, 0), a: only[0], b: only[1], share: A.length + B.length ? 2 * at(0, 0) / (A.length + B.length) : 0 };
 }
-/* What the home page shows of the 7 days ending lastDay. firsts(e): each outlet's first headline {i,s,t,d,v}; bloc(s): "left"|"mid"|"right"|"none".
+/* What the home page shows of the 7 days ending lastDay, service pages left out (n counts every event). firsts(e): each outlet's first headline {i,s,t,d,v}; bloc(s): "left"|"mid"|"right"|"none".
    twin   the pair that says almost the same sentence with the largest score gap (one word apart first); without one, the closest sentences. twins: how many such pairs
    say    the event told in the most ways: its headlines grouped by their last two words (Turkish puts the verb last)
    top    the ten most covered events, each with its left-right pair of the largest score gap, or null
@@ -357,7 +386,7 @@ function homeStories(events, lastDay, firsts, bloc) {
   var from = new Date(Date.parse(lastDay + "T00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
   var week = events.filter(function (e) { var d = (e.f || "").slice(0, 10); return d >= from && d <= lastDay; });
   var rows = week.filter(function (e) { return e.s.length >= 6; }).sort(function (a, b) { return b.s.length - a.s.length || (a.i < b.i ? -1 : 1); })
-    .map(function (e) { return { e: e, h: firsts(e) }; }).filter(function (r) { return r.h.length >= 6; });
+    .map(function (e) { return { e: e, h: firsts(e) }; }).filter(function (r) { return r.h.length >= 6 && !serviceEvent(r.e.t, r.h.map(function (x) { return x.t; })); });
   var near = function (a, b) { return Math.abs(Date.parse(a.d.slice(0, 16) + "Z") - Date.parse(b.d.slice(0, 16) + "Z")) <= HOME_HOURS * 36e5; };
   var twins = [], close = null, gaps = {};
   rows.forEach(function (r) {
@@ -1134,15 +1163,26 @@ function sameStory(w) {
   if (!w || !w.events || !w.ci95 || w.ci95[0] == null) return "none";
   return w.ci95[0] > 0 || w.ci95[1] < 0 ? "yes" : "open";
 }
+/* The dated municipality changes (D.MC.rows, oldest first) as the counts the "belediye" tab states. */
+function muniFacts(rows) {
+  var ak = rows.filter(function (r) { return r.to_party === "AK Parti"; }), days = {}, last = {};
+  var part = function (v) { return { n: v.length, chp: v.filter(function (r) { return r.elected_as === "CHP"; }).length }; };
+  ak.forEach(function (r) { days[r.date] = (days[r.date] || 0) + 1; });
+  rows.forEach(function (r) { last[r.province + "|" + r.municipality + "|" + r.type] = r; });
+  var big = Object.keys(days).filter(function (d) { return days[d] >= 7; });
+  return { ak: ak, joined: ak.filter(function (r) { return r.kind === "joined"; }).length, last: Object.keys(last).map(function (k) { return last[k]; }),
+    early: part(ak.filter(function (r) { return r.date < "2025-08-14"; })), late: part(ak.filter(function (r) { return r.date >= "2025-08-14"; })),
+    big: { days: big.length, n: big.reduce(function (n, d) { return n + days[d]; }, 0) } };
+}
 function cleanQuote(q, names) {
   var t = String(q || "").replace(/^\[[^\]]+\]\s*/, "").trim();
   names.forEach(function (n) { if (t.indexOf(n) === 0 && /^[A-ZÇĞİÖŞÜ]/.test(t.slice(n.length))) t = t.slice(n.length); });
   return t;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { cleanQuote: cleanQuote, placeLabels: placeLabels, dotsOf: dotsOf, sameStory: sameStory, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { muniFacts: muniFacts, cleanQuote: cleanQuote, placeLabels: placeLabels, dotsOf: dotsOf, sameStory: sameStory, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
-    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
+    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, serviceEvent: serviceEvent, tellingWords: tellingWords, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
     feedFrom: feedFrom, feedRoute: feedRoute, feedWeek: feedWeek, feedKeepWeek: feedKeepWeek, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };

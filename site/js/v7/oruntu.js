@@ -701,6 +701,7 @@ function pgOruntu(q) {
   if (k === "anlati") return orAnlati();
   if (k === "hiz") return orHiz();
   if (k === "sozcuk") return orSozcuk();
+  if (k === "belediye") return orBelediye();
   return orSecim();
 }
 
@@ -744,6 +745,7 @@ function wireOruntu(q, f) {
   q = OR_PAGES[q] ? q : "genel";
   aiMount(root);
   if (q === "hiz") orLabels(root);
+  if (q === "belediye") beWire(root);
   if (q === "secim") {
     orPut("adv-a", advHeat());
   }

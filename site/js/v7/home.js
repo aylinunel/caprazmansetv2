@@ -77,7 +77,7 @@ function hmWeek(H) {
     (lead ? '<h3 class="hm-sub">En çok kurumun haber yaptığı ' + H.top.length + " olay</h3>" + hmLegend() + '<div class="hm-week"><div class="hm-lead"><p class="hm-big">' + lead.s.length + " <span>kurum</span></p>" + hmUnits(lead) + "<h4><a href=\"#" + olayRoute(lead) + '">' + esc(storyLabel(lead)) + "</a></h4>" + (top[1] ? hmPair(lead, top[1]) : "") + hmLink(lead, top[1]) + "</div>" +
       (ge ? '<div class="hm-gapst"><p class="hm-meta">Yukarıdakiler dışında en büyük puan farkı</p><p class="hm-big">' + g.gap + " <span>puan</span></p>" + hmPair(ge, g) + hmLink(ge, g) + "</div>" : "") +
       (H.top.length > 1 ? '<ol class="hm-rest" start="2">' + H.top.slice(1).map(row).join("") + "</ol>" : "") + "</div>" : '<p class="hm-note">Bu hafta en az 6 kurumun verdiği olay yok.</p>') +
-    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
+    '<p class="hm-note">Daha çok başvuru, sınav, maç saati ya da fiyat rehberi olarak verilen olaylar burada yok; Olaylar sayfasında duruyor.</p><p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
 }
 function hmSeason(H) {
   var c = D.meta.counts, T = ADV && ADV.topics, P = D.AIX && D.AIX.profile, h = "";
@@ -97,13 +97,11 @@ function hmSeason(H) {
 }
 function pgHome7() {
   var H = D.T.home, day = DAYS[DAYS.length - 1], w = new Date(day + "T00:00Z").toLocaleDateString("tr", { weekday: "long", timeZone: "UTC" });
-  var news = [D.W82 && ["/yeni82", "8.2’de yeni"], D.W82 && ["/oruntu?q=yz", "AI ne buldu"], D.W81 && ["/yenilikler", "8.1’de yeni"]].filter(Boolean);
   return '<div class="hm"><header class="hm-mast"><p class="wrap hm-date"><span><b>' + hmDay(day) + " " + day.slice(0, 4) + " " + w + "</b> günü güncellendi</span><span>Bu hafta <b>" + orN(H.n) + "</b> yeni olay</span><span><b>" + D.meta.sources.length + "</b> kurum</span><span>Hüküm vermiyoruz; farkı ölçüyoruz.</span></p>" +
     '<h1><span class="l1"><span class="iw">Aynı</span> <span class="iw">olay,</span></span> <span class="y"><span class="iw">farklı</span> <span class="iw">manşet.</span></span></h1></header>' +
     hmWord(H) + hmLadder(H) + hmEvent(H) + hmWeek(H) + hmSeason(H) +
     '<section class="wrap hm-step hm-end"><h2>Bir kelimeyle başladık. Sıradaki olayı siz seçin.</h2><p>Aynı olayın başlıklarını yan yana koyuyoruz, ayrışan kelimeleri işaretliyoruz, farkın haftalar boyunca tekrar edip etmediğini sayıyoruz.</p>' +
-    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a></p>' +
-    (news.length ? '<nav class="hm-act hm-news" aria-label="Yenilikler"><span class="hm-meta">Yenilikler</span>' + news.map(function (n) { return '<a class="lnk hm-more" href="#' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" : "") + "</section></div>";
+    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/oruntu?q=yz">AI ne buldu</a>' : "") + "</p></section></div>";
 }
 
 /* One square per event. On a phone the archive draws one square per ten, so the marks stay visible. */
