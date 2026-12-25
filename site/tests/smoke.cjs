@@ -592,6 +592,13 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (zero !== "2|0|Bu hafta en az 6 kurumun verdiği olay yok.") fails.push(`${tag}: empty week wrong: ${zero}`);
     }
     for (const [er, js] of evals) if (er === route && !(await page.evaluate(js))) fails.push(`${tag}: eval false: ${js}`);
+    if (route === "#/oruntu?q=sozcuk") { /* the summary: every row leads to its finding, and each bar is as long as its figure says */
+      const bad = await page.evaluate(() => [...document.querySelectorAll(".sz-led a")].filter((a) => {
+        const f = document.getElementById(new URLSearchParams(a.getAttribute("href").split("?")[1]).get("f")), bars = [...a.querySelectorAll(".sz-pb")];
+        return !f || bars.length !== 2 || a.offsetHeight < 44 || bars.some((b) => Math.abs(parseFloat(b.querySelector("u").style.width) - +b.querySelector("b").textContent.slice(1)) > .51);
+      }).map((a) => a.textContent).concat(document.querySelectorAll(".sz-led a").length === document.querySelectorAll(".v7-find").length ? [] : ["one row per finding"]));
+      if (bad.length) fails.push(`${tag}: word-choice summary ${JSON.stringify(bad)}`);
+    }
     if (route === "#/kurumlar?t=siyaset" || route === "#/kurumlar?t=partiler") { /* Partiler: five findings, a table twin for every chart, heatmap scrolls inside its own box */
       const r = await page.evaluate(() => {
         const ids = ["parti-yakin", "parti-eksen", "parti-anma", "parti-ton", "parti-sahip"], f = ids.map((i) => document.getElementById(i));

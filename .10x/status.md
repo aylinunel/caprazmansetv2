@@ -3,6 +3,7 @@
 ## siyaset-tab (2026-12-25)
 Phase: **Built on `claude/upbeat-fermat-nea4bw`; no pull request yet** (`.10x/decisions/senior-engineer/siyaset-tab.md`)
 - [x] Kurumlar › Siyaset with Partiler and Belediyeler; old addresses redirect
+- [x] Word-choice summary redesigned: answer, two bars, whole row opens the finding
 - [ ] Pull request, merge and CM_Final_v2: all wait for the owner
 
 ## audit-round-2 (2026-12-25)

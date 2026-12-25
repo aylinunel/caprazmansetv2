@@ -93,7 +93,7 @@ function beHowTo(lines) {
 function beIntro() {
   var F = muniFacts(D.MC.rows), won = function (p) { return F.last.filter(function (r) { return r.elected_as === p; }).length; };
   var P = D.HC && szParty();
-  return "<section>" + pHead("Kısaca", P ? "Beş soru, beş kısa yanıt" : "Dört soru, dört kısa yanıt") + '<ol class="sz-sum be-sum">' + [
+  return "<section>" + pHead("Kısaca", P ? "Beş soru, beş kısa yanıt" : "Dört soru, dört kısa yanıt") + '<ol class="sz-sum">' + [
     ["zaman", "Ne zaman geçtiler?", "AK Parti’ye " + F.ak.length + " geçişin " + orNS(F.big.n) + " yalnız " + F.big.days + " günde."],
     ["akis", "Kimden kime geçtiler?", "En çok CHP’nin (" + won("CHP") + ") ve YRP’nin (" + won("YRP") + ") kazandığı belediyeler el değiştirdi."],
     ["harita", "Nerede geçtiler?", "AK Parti’ye geçiş " + Object.keys(beCount(F.ak, function (r) { return r.province; })).length + " ilde görüldü."],
