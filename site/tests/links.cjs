@@ -54,11 +54,15 @@ const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/kon
           if (s.length >= 30 && T.has(s.slice(0, 30)) && !n.parentElement.closest("a")) plain.push(s.slice(0, 40));
         }
       });
-      return { n: as.length, dead: [...new Set(dead)], under, plain };
+      /* outlet names that lead to no page: comparison lines and tables (an outlet without headlines has none, and its own page does not link to itself) */
+      const O = new Set([...S].filter((s) => !location.hash.endsWith("s=" + s)).map((s) => (CM.data.S.find((o) => o.s === s) || {}).n || (CM.data.SN || {})[s]));
+      const names = [...V.querySelectorAll(".cm3-diff-s b, .v7-dt td:first-child")].map((el) => !el.querySelector("a") && el.textContent.trim()).filter((t) => O.has(t));
+      return { names, n: as.length, dead: [...new Set(dead)], under, plain };
     });
     checked += x.n;
     if (x.dead.length) fails.push(`${r}: links to nothing: ${x.dead.slice(0, 5).join(" ")}`);
     if (x.under.length) fails.push(`${r}: covered links: ${x.under.slice(0, 5).join("; ")}`);
+    if (x.names.length) fails.push(`${r}: ${x.names.length} outlet names without a link, e.g. ${x.names[0]}`);
     if (x.plain.length) fails.push(`${r}: ${x.plain.length} event names without a link, e.g. ${x.plain[0]}`);
   }
   await browser.close(); srv.close();

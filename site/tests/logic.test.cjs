@@ -846,6 +846,10 @@ test("reader-facing counts are written the Turkish way", () => {
   assert.match(L.lensSentence("Sabah", "loaded", { n: 1274, rr: 2.1, lo: 1.5, hi: 2.8, strong: true }), /1\.274 haber/);
   assert.match(L.outletKisaca({ name: "Takvim", events: 3887, total: 21229 })[0], /3\.887 olayı/);
 });
+test("cleanQuote drops the outlet mark and a name stuck to the quote, and nothing else", () => {
+  const q = (s) => L.cleanQuote(s, ["Diken"]);
+  assert.deepEqual(["[diken · 09:05]", "DikenFon vurgunu", "[diken · 09:05] Fon krizi", "Diken yazdı", "Dikenli tel", ""].map(q), ["", "Fon vurgunu", "Fon krizi", "Diken yazdı", "Dikenli tel", ""]);
+});
 test("dotsOf: a rare headline keeps its dot, a near-total one keeps its gap", () => {
   assert.deepEqual([[11, 29], [0, 30], [1, 725], [724, 725], [30, 30], [0, 0]].map((x) => L.dotsOf(...x)), [38, 0, 1, 99, 100, 0]);
 });

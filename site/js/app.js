@@ -5183,7 +5183,7 @@ function v3diffLine(e) {
   if (!v3on("attention")) return "";
   var d = e.x ? e.x.df : diffOf(e); if (!d) return "";
   var side = function (s, marks) {
-    return '<span class="cm3-diff-s"><b>' + esc(srcName(s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
+    return '<span class="cm3-diff-s"><b>' + srcA(s) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
   };
   return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(d[0], d[1]) + side(d[2], d[3]) + "</p>";
 }
@@ -5592,8 +5592,8 @@ function bg7tag(st) {
     st === "not_attempted" ? "stNotRun" : "stUnknown") + '">' + esc(BG7ST[st] || st) + "</span>";
 }
 function bg7finding(f, ev0) {
-  var ev = (f.evidence || []).map(function (x) {
-    return "<li>“" + esc(x.q) + "”" + ((x.o || []).length ? " — " + x.o.map(function (o) { return esc(srcName(o)); }).join(", ") : "") +
+  var ev = (f.evidence || []).filter(aiQuote).map(function (x) {
+    return "<li>“" + esc(aiQuote(x)) + "”" + ((x.o || []).length ? " — " + x.o.map(function (o) { return esc(srcName(o)); }).join(", ") : "") +
       (x.kind === "behavioral" ? ' <span class="yz-badge">karşılaştırmalı</span>' : "") + "</li>";
   }).join("");
   var mech = (f.mechanisms || []).map(function (m) {

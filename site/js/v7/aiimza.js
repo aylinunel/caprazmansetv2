@@ -44,15 +44,16 @@ function aiConceptText(f, media) {
 /* owner: behavioural concept names stay in English; the explanation is Turkish */
 function aiConceptName(f, media) { return media ? MEDIA_NAME[f.id] || f.name : f.name.replace(/\s*\(.*\)$/, ""); }
 /* "[cumhuriyet · 17:34] 'Fon' vurgununda…" → "'Fon' vurgununda…": the outlet is named beside the quote. */
-function aiQuote(q) { return String(q || "").replace(/^\[[^\]]+\]\s*/, ""); }
+/* An evidence quote without the "[outlet · time]" mark or the outlet's name stuck to its first word; "" when nothing is left. */
+function aiQuote(x) { return cleanQuote(x.q, (x.o || []).map(srcName)); }
 function aiTopic(k) { var t = TPX[k]; return t && (t.n || t.l) || k; }
 
 /* ---- one finding as an evidence card (event pages and concept pages) ---- */
 function aiCard(it, media, withEvent) {
   var f = it.f, x = it.x, e = EV[x.event], t = yzText(f, rev7For(x, f)) || {};
-  var qs = (f.evidence || []).slice(0, 3).map(function (q) {
+  var qs = (f.evidence || []).filter(aiQuote).slice(0, 3).map(function (q) {
     var who = (q.o || []).map(srcA).join(", ");
-    return "<li><q>" + esc(aiQuote(q.q)) + "</q>" + (who ? '<span class="ai-who">' + who + "</span>" : "") + "</li>";
+    return "<li><q>" + esc(aiQuote(q)) + "</q>" + (who ? '<span class="ai-who">' + who + "</span>" : "") + "</li>";
   }).join("");
   return '<article class="ai-card">' +
     '<header class="ai-card-h"><span class="ai-kind">' + esc(aiConceptName(f, media)) + "</span>" + yzBadge() + "</header>" +
