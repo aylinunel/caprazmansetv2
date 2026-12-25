@@ -2,7 +2,7 @@ import unittest
 
 from collections import Counter
 
-from capraz_pipeline.events import binom_cdf, blind_spot, build_events, keywords, near_duplicates, stable_ids
+from capraz_pipeline.events import binom_cdf, blind_spot, build_events, keywords, near_duplicates, retired, stable_ids
 
 
 class EventsTest(unittest.TestCase):
@@ -45,6 +45,15 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(ids[0], "s7")       # Jaccard 3/5 = 0.6
         self.assertEqual(ids[1], "s10")      # new: next free number after s9
         self.assertEqual(ids[2], "s11")      # Jaccard 1/6 < 0.5: not a continuation
+
+    def test_retired_ids_lead_to_the_event_that_took_their_headlines(self):
+        E = [{"i": "s1", "a": ["a", "b", "c"]}, {"i": "s4", "a": ["d", "e"]}]
+        known = {"s1": ["Yaşıyor", ["a"]], "s2": ["Taşındı", ["b", "c", "x"]], "s3": ["Dağıldı", ["d", "x", "y"]], "s5": ["Yok", ["z"]]}
+        gone, page = retired(known, E)
+        self.assertEqual(page, {"s2": "s1", "s3": ["Dağıldı"], "s5": ["Yok"]})
+        self.assertEqual(sorted(gone), ["s2", "s3", "s5"])
+        # The target is worked out again on every build, so a link follows when its event is retired too.
+        self.assertEqual(retired(gone, [{"i": "s9", "a": ["b", "c"]}])[1]["s2"], "s9")
 
     def test_stable_ids_never_go_below_the_high_water_mark(self):
         # s2 existed two builds ago and dropped out last build: a new story must not take s2.

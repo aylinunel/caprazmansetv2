@@ -3,13 +3,15 @@
 Accepts any directory holding ``articles.jsonl.gz`` / ``*.jsonl`` files in the collector's
 format (``source, url, title, summary, published_at, method``) — the ``backfill-data`` branch of
 ``aylinunel/turkish-news-scraper``, a ``live.py`` export, or an older backfill. Records outside
-``[since, until]``, without a parseable time, or without an http(s) URL are counted, not kept.
+``[since, until]``, without a parseable time or an http(s) URL, or whose title lost letters (U+FFFD) are
+counted, not kept.
 """
 from __future__ import annotations
 
 import gzip
 import json
 from collections import Counter, defaultdict
+from html import unescape
 from pathlib import Path
 
 from .store import Store, article_id, local_day
@@ -46,6 +48,9 @@ def ingest(store: Store, root: Path, since: str | None = None, until: str | None
             if any(not raw.get(k) for k in REQUIRED) or not str(raw["url"]).startswith(("http://", "https://")):
                 stats["incomplete"] += 1
                 continue
+            if "\ufffd" in str(raw["title"]):
+                stats["garbled"] += 1
+                continue
             try:
                 day = local_day(raw["published_at"])
             except ValueError:
@@ -65,7 +70,7 @@ def ingest(store: Store, root: Path, since: str | None = None, until: str | None
                 "id": rid,
                 "source": str(raw["source"]).strip().lower(),
                 "url": str(raw["url"]).strip(),
-                "title": " ".join(str(raw["title"]).split()),
+                "title": " ".join(unescape(str(raw["title"])).split()),
                 "summary": " ".join(str(raw.get("summary") or "").split()),
                 "published_at": raw["published_at"],
                 "day": day,

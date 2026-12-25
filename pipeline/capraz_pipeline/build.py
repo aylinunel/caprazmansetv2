@@ -5,6 +5,7 @@ out/
   a-YYYY-MM.bin         articles of one month, columnar, gzip
   l-YYYY-MM.bin         ledes of one month (loaded on demand), gzip
   events-members.json   event id -> member ids, read by the next build so event ids stay stable
+  events-gone.json      retired event id -> [title, member ids], so old links still lead somewhere
   report.json           validation figures shown on Yöntem
 """
 from __future__ import annotations
@@ -178,6 +179,12 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
     E = ev.build_events(by_i, [pub(g) for g in groups], hand, previous_pub, lean, act, act_set, df, len(arts),
                          id_high)
 
+    gone_path = out / "events-gone.json"
+    gone_from = gone_path if gone_path.exists() else ref / "events-gone.json"  # the seed: ids retired before 25 Dec 2026
+    prev_titles = {e["i"]: e["t"] for e in prev_core.get("E", [])}
+    gone, moved = ev.retired({**(json.loads(gone_from.read_text()) if gone_from.exists() else {}),
+                              **{i: [prev_titles.get(i, ""), ms] for i, ms in previous_pub.items()}}, E)
+
     # event topics (hand events keep supplied topics)
     tr_docs = [" ".join(by_store[m]["t"] for m in t["members"] if m in by_store) for t in refev["topics"]]
     tr_tp = [t["tp"] for t in refev["topics"]]
@@ -249,7 +256,7 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
         "packs": {"months": sorted(months), "sources": sources, "cats": cats, "keys": keys, "bands": BANDS,
                   "bytes": sizes},
     }
-    core = {"meta": meta, "E": E, "FD": an.feed_table(editorial["_feeds"], arts), "OM": om, "ADV": ADV,
+    core = {"meta": meta, "E": E, "GONE": moved, "FD": an.feed_table(editorial["_feeds"], arts), "OM": om, "ADV": ADV,
             "TP": an.topic_list(E, editorial["_topicNames"], lean), "V5": V5,
             **{k: v for k, v in editorial.items() if not k.startswith("_")}}
     # 7.0: BiasGuard event reviews (python -m biasguard.news apply --out <out>/biasguard.json), plus the
@@ -263,5 +270,6 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
     meta["rules"] = report["score"]
     report["sizes"]["core.bin"] = _gz(out / "core.bin", core)
     prev_path.write_bytes(_json({e["i"]: e["a"] for e in E}))
+    gone_path.write_bytes(_json(gone))
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     return report

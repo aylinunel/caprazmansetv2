@@ -13,6 +13,9 @@ VALID = "10000000146"  # checksum-valid test number, not a real person
 TODAY = date(2026, 12, 13)
 
 
+VALIDATION = {"classify": {"section": {"accuracy": .99}, "political": {"accuracy": .99}}, "cluster": {"pair_f1": .85}, "eventTopics": {"microF1": .76}}
+
+
 def per_day(counts):
     """counts for consecutive days ending today (today is the partial day)."""
     return {(TODAY - timedelta(days=len(counts) - 1 - i)).isoformat(): n for i, n in enumerate(counts)}
@@ -21,7 +24,7 @@ def per_day(counts):
 def write_build(d: Path, days, members, title="Haber", lede="Spot"):
     d.mkdir(parents=True, exist_ok=True)
     newest = max(days)
-    core = {"meta": {"perDay": days, "v2": {"activeSet": ["aa", "sabah"]}},
+    core = {"meta": {"perDay": days, "v2": {"activeSet": ["aa", "sabah"]}, "validation": VALIDATION},
             "FD": [{"s": "aa", "l": newest}, {"s": "sabah", "l": newest}]}
     (d / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
     (d / "a-2026-12.bin").write_bytes(gzip.compress(json.dumps({"t": [title]}).encode()))
@@ -147,6 +150,11 @@ class PublishChecksTest(unittest.TestCase):
         (self.tmp / "data").mkdir()
         (self.tmp / "data" / "start.bin").write_bytes(b"x" * 1_500_001)
         self.assertIn("size: start.bin", pc.sizes(self.tmp)[0])
+
+    def test_a_build_without_its_accuracy_figures_fails(self):
+        self.assertEqual(pc.validation({"meta": {"validation": VALIDATION}}), [])
+        self.assertIn("event pair F1", pc.validation({"meta": {"validation": {**VALIDATION, "cluster": {}}}})[0])
+        self.assertIn("section accuracy", pc.validation({"meta": {}})[0])
 
     def test_oversized_file_fails(self):
         out = self.tmp / "out"

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from capraz_pipeline.ingest import ingest
-from capraz_pipeline.store import Store, canonical_url, local_day, tr_lower, tr_words
+from capraz_pipeline.store import Store, article_id, canonical_url, local_day, tr_lower, tr_words
 
 
 class StoreTest(unittest.TestCase):
@@ -41,6 +41,22 @@ class StoreTest(unittest.TestCase):
                 ingest(store, src)
             [r] = store.read_day("2026-09-01")
             self.assertEqual((r["title"], r["summary"]), ("Harita", "Spot."))  # first copy kept, its gap filled once
+
+
+    def test_garbled_titles_are_refused_and_stored_ones_dropped_or_repaired(self):
+        row = '{"source":"memurlar","url":"https://memurlar.net/%s","title":"%s","published_at":"2026-09-01T10:00:00+03:00"}'
+        with tempfile.TemporaryDirectory() as tmp:
+            store, src = Store(Path(tmp, "store")), Path(tmp, "a"); src.mkdir()
+            old = {"source": "memurlar", "summary": "", "published_at": "2026-09-01T10:00:00+03:00", "day": "2026-09-01", "method": ""}
+            store.merge_day("2026-09-01", [{**old, "id": article_id("https://memurlar.net/x"), "url": "https://memurlar.net/x", "title": "\ufffdifa"},
+                                           {**old, "id": article_id("https://memurlar.net/y"), "url": "https://memurlar.net/y", "title": "&quot;İyi&quot;"},
+                                           {**old, "id": article_id("https://memurlar.net/w"), "url": "https://memurlar.net/w", "title": "\ufffd"}])
+            Path(src, "articles.jsonl").write_text("\n".join([row % ("x", "\ufffdifa"), row % ("x", "Şifa"), row % ("z", "\ufffd")]))
+            self.assertEqual(ingest(store, src)["garbled"], 2)
+            self.assertEqual({r["url"][-1]: r["title"] for r in store.read_day("2026-09-01")}, {"x": "Şifa", "y": '"İyi"'})
+            Path(src, "articles.jsonl").write_text(row % ("x", "Başka"))
+            ingest(store, src)
+            self.assertIn("Şifa", [r["title"] for r in store.read_day("2026-09-01")])  # a clean title is never replaced
 
 
 class CrossDayTest(unittest.TestCase):

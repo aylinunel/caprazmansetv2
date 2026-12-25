@@ -715,7 +715,7 @@ function reviewSets(D, marker) {
     var k = a.s + "|" + n.byArt[a.i]; (groups[k] = groups[k] || []).push(a);
   });
   var pickF = [], keys = Object.keys(groups).sort();
-  while (pickF.length < 100) keys.forEach(function (k) { if (pickF.length < 100 && groups[k].length) pickF.push(groups[k].shift()); });
+  while (pickF.length < 100 && keys.some(function (k) { return groups[k].length; })) keys.forEach(function (k) { if (pickF.length < 100 && groups[k].length) pickF.push(groups[k].shift()); });
   var pickU = shuffle(D.A.filter(function (a) { return !n.byArt[a.i]; }), r).slice(0, 100);
   out.ilan = shuffle(pickF.map(function (a) { return [a, 1]; }).concat(pickU.map(function (a) { return [a, 0]; })), r)
     .map(function (x, i) { return { id: "n" + (i + 1), a: x[0], flagged: x[1], rule: x[1] ? n.byArt[x[0].i] : "" }; });

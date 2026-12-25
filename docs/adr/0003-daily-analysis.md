@@ -53,7 +53,8 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
   the provenance tests (decision 4); the job never writes to `main`.
 - **State is split by whether it can be rebuilt.**
   - *Durable, small, not derivable:* the last checked `core.bin` and `events-members.json`
-    (they keep event ids, and therefore links and reviews, stable) and the carried-forward
+    (they keep event ids, and therefore links and reviews, stable), `events-gone.json` (retired ids and their headlines,
+    so an old link leads to the event that took them; first filled from `data/reference/events-gone.json`) and the carried-forward
     BiasGuard results. They live on the private `pipeline-state` branch as one force-pushed
     commit (≈7 MB), written only after every check passed, so each run compares against a good
     build.
@@ -71,6 +72,8 @@ Actions cache ──┘   (ingest new days,      (all must pass)                
   - event ids: under 2 % of the last checked build's ids disappear. The first run, against the frozen 8.2 seed, allows
     10 %: moving from 8.2's corpus to the full backfill dissolved 287 borderline 5-outlet events and
     re-identified 268 grown ones (555 of 9,230, 6.0 %; none had a BiasGuard review);
+  - validation: the section, political, event-grouping and event-topic accuracy figures are present (since 25 Dec 2026 the job
+    no longer passes `--no-validate`; the classifier's cross-validation runs once per model and is cached with it);
   - sizes: every file ≤ 24 MiB (32 MiB once base64-encoded for the artifact), the site ≤ 250 MiB;
   - privacy: no checksum-valid national ID number in any title or lede;
   - smoke render of the built page (the CI smoke test).

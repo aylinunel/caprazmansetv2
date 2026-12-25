@@ -87,6 +87,6 @@ Object.keys(spots).sort().forEach((n) => write(n, spots[n]));
 const all = core.E.map((e, n) => n), recent = all.filter((n) => built.recent[n]);
 /* large blocks the home page does not read travel with the index */
 const { E, ...small } = core, later = {};
-["BGM", "BLIND", "LENS"].forEach((k) => { if (small[k]) later[k] = small[k]; delete small[k]; });
+["BGM", "BLIND", "LENS", "GONE"].forEach((k) => { if (small[k]) later[k] = small[k]; delete small[k]; });
 write("index", { D: later, R: rowsOf(all), T: built.index, P: pick(built.indexArts, true), U: pickUrls(built.indexArts) });
 Promise.all(jobs).then(() => write("start", { ...small, ST: { files, later: Object.keys(later), nE: E.length, T: built.start, R: rowsOf(recent), M: membersOf(recent), P: pick(idsOf(recent).concat(built.startArts), true) } }));
