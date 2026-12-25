@@ -159,7 +159,7 @@ function czFindings() {
   /* opens on the clearest finding that rests on ten or more events and has an example */
   var best = rows.filter(function (r) { return r.k >= 10 && r.ev.length; }).sort(function (a, b) { return b.z - a.z; })[0], first = best ? best.i : 0;
   var px = function (xa, xb, p) { return xa + (xb - xa) * p / 100; };
-  var who = function (s) { return "<strong>" + esc(srcName(s)) + "</strong>"; };
+  var who = function (s) { return "<strong>" + srcA(s) + "</strong>"; };
   var noEv = { up: "", m2: "", lo: "<p>Bu bulgu için yan yana gösterilebilecek uygun bir başlık çifti yok; sayılar yine de geçerli.</p>" };
   return { rows: rows, first: first, open: 0, LY: 78, Y2: 106, pick: "Bir bulgu seçin",
     key: czLineKey([czDot("left") + "sol", czDot("right") + "sağ", czDot("mid") + "merkez", czDot("none") + "yerleşimsiz", '<i class="key-l"></i>her çizgi bir bulgu', '<i class="key-t"></i>aynı olaylarda öteki kurumlar',
@@ -173,7 +173,7 @@ function czFindings() {
         dt: function (r, op, ph, k) {
           var e = r.ev[k], m = r.ev.length; if (!e) return op ? noEv : { up: "", m2: "", lo: "Örnek başlık yok" };
           return op ? { up: czP("se", esc(e.hl)), md: who(r.s) + " (" + V7_BL[r.side] + ")", m2: czP("se", esc(e.vs.hl)),
-              lo: who(e.vs.s) + " (" + V7_BL[bloc(e.vs.s)] + '), aynı olay<div class="pg"><span>' + esc(e.week) + ' <span class="cz-yz">' + (e.ai ? "YZ kodladı" : "elle kodlandı") + "</span></span>" +
+              lo: who(e.vs.s) + " (" + V7_BL[bloc(e.vs.s)] + '), ' + nameA(D.N[e.key].ev && "#/olay?e=" + D.N[e.key].ev, "aynı olay") + '<div class="pg"><span>' + esc(e.week) + ' <span class="cz-yz">' + (e.ai ? "YZ kodladı" : "elle kodlandı") + "</span></span>" +
                 (m > 1 ? '<button type="button" class="cz-go" data-k="-1" aria-label="Önceki örnek">←</button><span>' + (k + 1) + "/" + m + '</span><button type="button" class="cz-go" data-k="1" aria-label="Sonraki örnek">→</button>' : "") + "</div>" } :
             { up: '<span class="cl">' + esc(e.hl) + "</span>", m2: '<span class="cl">' + esc(e.vs.hl) + "</span>", lo: esc(srcName(e.vs.s)) + ", aynı olay" };
         } },

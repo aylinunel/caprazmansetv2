@@ -6,10 +6,12 @@
    Tooltips use data-vtip (delegated below), so they work on any page; every value is also printed or in a list. */
 var VZ = {};
 
-/* Data table twin of a chart: headers: string[], rows: (string|number)[][]; φ in headers gets a glossary popover. */
+/* Data table twin of a chart: headers: string[], rows: (string|number)[][]; φ in headers gets a glossary popover.
+   A cell holding an event object prints its linked name; an outlet name links in the columns that name outlets. */
 function vzTable(headers, rows) {
   return '<div class="scroller"><table class="v7-dt"><thead><tr>' + headers.map(function (h) { return '<th scope="col">' + glossTerms(esc(h)) + "</th>"; }).join("") +
-    "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + esc(typeof c === "number" ? orN(c) : String(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+    "</tr></thead><tbody>" + rows.map(function (r) { return "<tr>" + r.map(function (c, i) {
+      return "<td>" + (c && c.i ? evA(c) : /^(Kurum|Önce veren$|Sonra veren$)/.test(headers[i]) && srcOf(c) ? srcA(srcOf(c)) : esc(typeof c === "number" ? orN(c) : String(c))) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
 }
 /* 95 % Wilson interval for k of n. */
 function vzWilson(k, n) {
@@ -62,8 +64,9 @@ function vzRows(rows, o) {
         return (p.lo != null ? '<i class="vz-ci" style="left:' + pc(p.lo) + ";width:calc(" + pc(p.hi) + " - " + pc(p.lo) + ");--c:" + (p.c || "var(--ink2)") + '"></i>' : "") +
           '<b class="vz-d' + (p.hollow ? " o" : "") + (p.big ? " big" : "") + '" style="left:' + pc(p.v) + ";--x0:" + x0 + ";--c:" + (p.c || "var(--ink)") + '"></b>';
       }).join("");
-    return '<div class="vz-r" data-k="' + esc(r.k || r.label) + '"' + (r.tip ? vzTipAttr(r.tip, [esc(r.label), esc(r.sub || ""), r.val].filter(Boolean).join(" ")) : "") + (r.go ? ' data-go="' + r.go + '" role="link"' : "") + ' tabindex="0">' +
-      '<span class="vz-l">' + (r.sw ? '<em style="background:' + r.sw + '"></em>' : "") + esc(r.label) + (r.sub ? ' <small>' + esc(r.sub) + "</small>" : "") + "</span> " +
+    var href = r.go || (srcName(r.k) === r.label ? srcHref(r.k) : ""); /* the name is the link, and the row's one tab stop */
+    return '<div class="vz-r" data-k="' + esc(r.k || r.label) + '"' + (r.tip ? vzTipAttr(r.tip, [esc(r.label), esc(r.sub || ""), r.val].filter(Boolean).join(" ")) : "") + (r.go ? ' data-go="' + r.go + '"' : "") + (href ? ' role="group">' : ' tabindex="0">') +
+      '<span class="vz-l">' + (r.sw ? '<em style="background:' + r.sw + '"></em>' : "") + nameA(href, r.label) + (r.sub ? ' <small>' + esc(r.sub) + "</small>" : "") + "</span> " +
       '<span class="vz-t">' + grid + marks + '</span> <span class="vz-v">' + (r.val || "") + "</span></div>";
   }).join("");
   var axis = '<div class="vz-r vz-ax" aria-hidden="true"><span class="vz-l">' + esc(o.axisL || "") + '</span><span class="vz-t">' +

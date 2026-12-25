@@ -99,11 +99,11 @@ function anSeason() {
   return '<section class="an-sec" id="an-season">' + pHead("Sezon özeti", "Kim neyi tekrarlıyor, neyi atlıyor?") +
     '<p class="an-sub">' + S.keys.length + " kodlanmış olay, " + S.weeks.filter(function (w) { return w.keys.length; }).length + " hafta. Her kurum kendi olaylarında, aynı olayları veren öteki kurumlarla karşılaştırıldı.</p>" +
     '<div class="an-kbox">' + anFindings() + "</div>" +
-    findingBlock({ id: "an-rep", claim: fRep ? esc(srcName(fRep.s)) + " en belirgin tekrarı yapıyor: " + esc(anDim(fRep.d).toLocaleLowerCase("tr")) + " olarak “" + esc(fRep.val) + "”, " + anPct(fRep.k / fRep.n) + " (aynı olaylarda öteki kurumlarda " + anPct(fRep.e / fRep.n) + ")." : "Hiçbir kurumun tekrarı öteki kurumlardan belirgin biçimde ayrılmıyor.",
+    findingBlock({ id: "an-rep", claim: fRep ? srcA(fRep.s) + " en belirgin tekrarı yapıyor: " + esc(anDim(fRep.d).toLocaleLowerCase("tr")) + " olarak “" + esc(fRep.val) + "”, " + anPct(fRep.k / fRep.n) + " (aynı olaylarda öteki kurumlarda " + anPct(fRep.e / fRep.n) + ")." : "Hiçbir kurumun tekrarı öteki kurumlardan belirgin biçimde ayrılmıyor.",
       viz: key + vzRows(rRows, axis), read: "Farkı en büyük " + Math.min(TOP, rep.length) + " kurum (hepsi tabloda). Her satır bir kurum ve en çok tekrarladığı seçim. Dolu nokta boş noktadan ne kadar sağdaysa kurum o seçimi öteki kurumlardan o kadar sık yapıyor.",
       means: "Bir kurumun aynı olay türünde hep aynı çerçeveyi ya da aynı aktörü seçmesi, okurun o tür olayları hep aynı hikâyeyle görmesi demektir.", how: how,
       table: tbl(rep, "Tekrar", function (x) { return anDim(x.d) + ": " + x.o.val; }) }) +
-    findingBlock({ id: "an-skip", claim: fSkip ? esc(srcName(fSkip.s)) + " başlıklarında “" + esc(anDim(fSkip.d)) + "” öteki kurumlardan en belirgin biçimde " + (fSkip.kind === "skip" ? "daha sık boş kalıyor: " + anPct(fSkip.k / fSkip.n) + " (aynı olaylarda öteki kurumlarda " + anPct(fSkip.e / fSkip.n) + ")." : "daha sık dolu: " + anPct(1 - fSkip.k / fSkip.n) + " (aynı olaylarda öteki kurumlarda " + anPct(1 - fSkip.e / fSkip.n) + ").") : "Hiçbir kurumun boş bıraktığı boyutlar öteki kurumlardan belirgin biçimde ayrılmıyor.",
+    findingBlock({ id: "an-skip", claim: fSkip ? srcA(fSkip.s) + " başlıklarında “" + esc(anDim(fSkip.d)) + "” öteki kurumlardan en belirgin biçimde " + (fSkip.kind === "skip" ? "daha sık boş kalıyor: " + anPct(fSkip.k / fSkip.n) + " (aynı olaylarda öteki kurumlarda " + anPct(fSkip.e / fSkip.n) + ")." : "daha sık dolu: " + anPct(1 - fSkip.k / fSkip.n) + " (aynı olaylarda öteki kurumlarda " + anPct(1 - fSkip.e / fSkip.n) + ").") : "Hiçbir kurumun boş bıraktığı boyutlar öteki kurumlardan belirgin biçimde ayrılmıyor.",
       viz: key + vzRows(sRows, axis), read: "Farkı en büyük " + Math.min(TOP, skp.length) + " kurum (hepsi tabloda). Her satır bir kurum ve öteki kurumlardan en çok ayrıldığı boyut. Dolu nokta sağdaysa kurum o soruyu daha sık boş bırakıyor; soldaysa daha sık yanıtlıyor.",
       means: "Başlıkta sorumlu ya da neden söylenmemesi okuru yorumsuz bırakır; sürekli boş kalan bir soru, kurumun o konuda konuşmamayı seçtiğini gösterebilir.", how: how,
       table: tbl(skp, "Boyut", function (x) { return anDim(x.d); }) }) + "</section>";
@@ -210,7 +210,7 @@ function anSankey(key) {
   var tbl = vzTable(["Kurum", "Yerleşim"].concat(dims.map(anDim)), orderOutlets(n.rows, v7Lean).map(function (r) {
     return [srcName(r.s), SIDE[bloc(r.s)]].concat(dims.map(function (d) { return lab(anVal(r, d)); }));
   }));
-  return findingBlock({ id: "an-flow", nopin: true, claim: claim,
+  return findingBlock({ id: "an-flow", claim: claim,
     viz: vzKey([{ t: "sola yerleşik", c: "var(--left)" }, { t: "merkez", c: "var(--mid)" }, { t: "sağa yerleşik", c: "var(--right)" }].concat(noneKey(n.rows.map(function (r) { return r.s; })))) + '<div class="an-skbox" tabindex="0" role="region" aria-label="Akış şeması, yatay kaydırılabilir">' + s + "</div>",
     read: "Soldan sağa: " + esc(dims.map(anDim).join(" → ")) + ". Şerit kalınlığı o yolu izleyen kurum sayısı, rengi kurumların yerleşimi. Bir şeride " + orTap() + ": kurumlar görünür." + (swap ? " " + swap : ""),
     means: "Aynı çerçeveden çıkıp farklı sorumlulara giden şeritler, olayın aynı türden bir hikâye sayılsa bile başka bir adrese bağlandığını gösterir.",
@@ -227,7 +227,7 @@ function anMatrix(key) {
   }).join("") + '<th scope="col" class="an-ma"><b>Yalnız</b><span>tek başına</span></th></tr>';
   var mx = Math.max.apply(null, rows.map(function (r) { return M.alone[r.s]; })) || 1;
   var body = rows.map(function (r) {
-    return '<tr><th scope="row" class="an-mo">' + anSide(r.s) + esc(srcName(r.s)) + "</th>" + NORD.map(function (d) {
+    return '<tr><th scope="row" class="an-mo">' + anSide(r.s) + srcA(r.s) + "</th>" + NORD.map(function (d) {
       var v = anVal(r, d);
       if (!v) return '<td><span class="an-cell an-no" title="başlıkta yok">—</span><span class="an-vh">başlıkta yok</span></td>';
       var sl = M.slot[d][v], lbl = srcName(r.s) + ": " + anDim(d) + " — " + v + (sl == null ? " (yalnız bu kurum)" : " (" + M.cnt[d][v] + " kurum)");
@@ -236,9 +236,9 @@ function anMatrix(key) {
     }).join("") + '<td class="an-ma"><span class="an-al" style="--w:' + (M.alone[r.s] / mx) + '"><i></i>' + M.alone[r.s] + "</span></td></tr>";
   }).join("");
   var far = rows.slice().sort(function (a, b) { return M.alone[b.s] - M.alone[a.s] || trCmp(srcName(a.s), srcName(b.s)); })[0];
-  var claim = M.alone[far.s] ? esc(srcName(far.s)) + " bu olayı en farklı anlatan kurum: dokuz boyutun " + M.alone[far.s] + " tanesinde seçimini başka hiçbir kurum yapmadı." :
+  var claim = M.alone[far.s] ? srcA(far.s) + " bu olayı en farklı anlatan kurum: dokuz boyutun " + M.alone[far.s] + " tanesinde seçimini başka hiçbir kurum yapmadı." :
     "Bu olayda hiçbir kurum tek başına kalan bir seçim yapmadı.";
-  return '<section class="v7-find an-mxf" data-m="scene" data-nopin id="an-matrix"><p class="v7-claim">' + claim + '</p><div class="v7-viz">' +
+  return '<section class="v7-find an-mxf" data-m="scene" id="an-matrix"><p class="v7-claim">' + claim + '</p><div class="v7-viz">' +
     '<p class="an-mleg"><span class="an-cell" style="--c:' + NPAL[0] + '">aynı renk</span> aynı seçim (en az iki kurum) <span class="an-cell an-solo">kesik çerçeve</span> yalnız bu kurum <span class="an-cell an-no">—</span> başlıkta yok</p>' +
     '<div class="an-mbox" tabindex="0" role="region" aria-label="Kurum ve dokuz boyut tablosu, yatay kaydırılabilir"><table class="an-mx"><caption class="an-vh">Her kurumun bu olaydaki dokuz boyut kodu</caption><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></div>" +
     '<p class="v7-read">Satırlar yerleşim sırasında (soldan sağa), sütunlar dokuz boyut; “odak” işaretli sütunlar olayın kurumları ayıran boyutlarıdır. Bir hücreye ' + orTap() + ": aynı seçimi yapan kurumlar parlar. “Yalnız” sütunu, kurumun kimsenin paylaşmadığı seçim sayısıdır.</p></section>";
