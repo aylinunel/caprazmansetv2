@@ -29,7 +29,7 @@ class PartyTest(unittest.TestCase):
         for day, want in (("2026-09-28T23:00:00Z", {"party:opposition"}), ("2026-09-29T08:00:00Z", set()),
                           ("2026-09-30T00:00:00Z", {"party:ak"}), (None, set())):
             self.assertEqual(tags(t, day), want, day)
-        self.assertEqual(tags("Bolu Belediyesi'ne operasyon"), {"party:opposition"})  # never changed: no date needed
+        self.assertEqual(tags("Bolu Belediyesi'ne operasyon"), {"party:opposition"})  # CHP to Yeni Parti stays opposition: no date needed
 
     def test_a_move_inside_the_same_side_changes_nothing_that_day(self):
         self.assertEqual(C.side("bakırköy", "2026-10-27"), "opposition")  # CHP to Yeni Parti
@@ -139,6 +139,14 @@ class RunTest(unittest.TestCase):
         self.assertLess(len(won), len(rest))  # "ötekiler daha çok ile dağılıyor"
         yrp = [r for r in C.CHANGES if r["elected_as"] == "YRP"]
         self.assertGreater(sum(r["to_party"] == "AK Parti" for r in yrp) / len(yrp), 0.9)  # "neredeyse tamamı"
+        last = {(r["province"], r["municipality"], r["type"]): r for r in C.CHANGES}.values()
+        chp_won = Counter(r["to_party"] for r in last if r["elected_as"] == "CHP")
+        self.assertEqual([p for p, _ in chp_won.most_common(3)], ["Yeni Parti", "AK Parti", "independent"])  # "en kalın bant"
+        yeni = [r for r in last if r["to_party"] == "Yeni Parti"]
+        self.assertLess(sum(r["type"] == "belde" for r in yeni), 50)  # "Eksik kalanlar çoğunlukla küçük beldeler"
+        self.assertFalse([r for r in C.CHANGES if r["to_party"] == "Yeni Parti" and r["date"] < "2026-07"])  # founded 24 July 2026
+        moves = Counter((r["province"], r["municipality"], r["type"], r["to_party"], r["date"]) for r in C.CHANGES)
+        self.assertEqual(max(moves.values()), 1)  # no move listed twice
         self.assertEqual(sum(r["kind"] == "joined" for r in ak), 117)  # "Evrensel’in … 117 sayısıyla aynı"
         for r in C.CHANGES:  # the wording of beHow() and the links of beLinks()
             self.assertIn(r["kind"], ("joined", "left", "trustee", "council", "court"))

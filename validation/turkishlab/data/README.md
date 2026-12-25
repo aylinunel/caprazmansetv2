@@ -28,7 +28,8 @@ sources. `choices.py` gives a headline the side that governed on its day. Report
 - `side_after`: `ak` or `opposition` (CHP and Yeni Parti) when the elected mayor moved there; `none` for an independent, a
   trustee, or an acting mayor from another party, because later headlines are often still about the elected mayor.
 - `type` `belde`: listed for completeness, not used by the measure (its bare name can belong to a better known district).
-- Moves from CHP to Yeni Parti are far from complete: both count as `opposition`, so they do not change the measure.
+- Moves from CHP to Yeni Parti: provinces and districts come mostly from Doğruluk Payı's maps of 20 November 2026, often with
+  only a latest possible date (`by`); about 30 towns are missing. Both parties count as `opposition`, so this does not change the measure.
 
 To add a move: add a row, then rerun `python -m validation.turkishlab.choices`.
 
