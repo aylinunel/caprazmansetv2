@@ -288,6 +288,16 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       });
       if (bad) fails.push(`${tag}: ${bad}`);
     }
+    if (route === "#/kurumlar") {   // the picker lists only outlets with a page, and names the rest in one line
+      const bad = await page.evaluate(() => {
+        const picked = [...document.querySelectorAll("#kp-liste a")].map((a) => a.getAttribute("href").split("s=")[1]), note = (document.querySelector(".kp-yok") || {}).textContent || "";
+        const rest = +(note.match(/(\d+) yerleşimsiz kurum/) || [])[1];
+        if (picked.some((s) => !window.CM.data.S.some((x) => x.s === s))) return "picker links an outlet without a page";
+        if (picked.length + rest !== Object.keys(window.CM.data.T.STAT).length) return `picker ${picked.length} + ${rest} left out does not add up`;
+        return /bianet/.test(note) && /Evrensel/.test(note) ? "" : "left-out outlets are not named: " + note;
+      });
+      if (bad) fails.push(`${tag}: ${bad}`);
+    }
     if (route.startsWith("#/oruntu?q=")) {
       const bad = await page.evaluate(() => {
         const fs = [...document.querySelectorAll(".v7-find")];
@@ -355,6 +365,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("Bu veriyle ölçülemiyor") && document.body.textContent.includes("niyet hakkında bir şey söylemez")))) fails.push(`${tag}: method page lacks the Medyanın oyunları lists`);
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("bütün AI bulguları hipotez olarak gösterilir")))) fails.push(`${tag}: method page lacks the 8.2 explanation of how AI findings are shown`);
+    if (route === "#/yontem") {
+      const l = await page.evaluate(() => [...document.querySelectorAll('[data-ch="veri"] a[href^="#/yeni"]')].map((a) => a.getAttribute("href")).join());
+      if (l !== "#/yeni82,#/yenilikler") fails.push(`${tag}: release notes links under Veri: "${l}"`);
+    }
     if (route === "#/yok" || route === "#/git?a=yok") {
       /* R8: its own page inside the shell, with search and a way home, and no nav item marked current */
       const want = route === "#/yok" ? "Sayfa bulunamadı" : "Haber bulunamadı";
@@ -547,12 +561,13 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         return { l: b.left, r: innerWidth - b.right, h1: document.querySelector(".hm-mast h1").textContent, over: document.documentElement.scrollWidth > innerWidth,
           steps: [...document.querySelectorAll("[data-hm-go]")].map((a) => a.dataset.hmGo).join(), there: [...document.querySelectorAll("[data-hm-go]")].every((a) => document.getElementById(a.dataset.hmGo)),
           fields: [...document.querySelectorAll(".hm-field")].map((c) => c.width > 0 && c.clientHeight > 20).join(), top: document.querySelectorAll(".hm-lead,.hm-rest li").length,
-          news: [...document.querySelectorAll(".hm-news a")].map((a) => a.getAttribute("href")).join(), text: document.querySelector(".hm").innerText }; });
+          news: [...document.querySelectorAll(".hm-end a")].map((a) => a.getAttribute("href")).join(), foot: (document.querySelector(".xfoot-b .mono") || {}).textContent, text: document.querySelector(".hm").innerText }; });
       if (m.l < 0 || m.r < 0 || w > 860 && m.l + m.r > w * .08) fails.push(`${tag}: masthead does not fill the window: left ${m.l}, right ${m.r}`);
       if (m.h1 !== "Aynı olay, farklı manşet.") fails.push(`${tag}: masthead reads "${m.h1}"`);
       if (m.over) fails.push(`${tag}: home horizontal scroll`);
       if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.fields !== "true,true" || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
-      if (m.news !== "#/yeni82,#/oruntu?q=yz,#/yenilikler") fails.push(`${tag}: news links wrong: ${m.news}`);
+      if (m.news !== "#/olaylar,#/yontem,#/oruntu?q=yz") fails.push(`${tag}: home end links wrong: ${m.news}`);
+      if (!/^statik anlık görüntü · \d{4}-\d\d-\d\d$/.test(m.foot)) fails.push(`${tag}: footer shows a version or no build date: ${m.foot}`);
       if (/NaN|undefined|\[object|" \+ /.test(m.text)) fails.push(`${tag}: homepage text shows leaked code`);
       /* the two sentences: one shown at a time, the button names it, nothing moves */
       const st = () => q(() => ({ on: [...document.querySelectorAll(".hm-s")].map((x) => getComputedStyle(x).visibility === "visible").join(), press: [...document.querySelectorAll("[data-hm-read]")].map((b) => b.getAttribute("aria-pressed")).join(),
@@ -793,6 +808,22 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (ux[1]) fails.push(`ux audit: ${ux[1]} element(s) with tabindex=1 come before the skip link`);
     const found = async (q) => { await page.evaluate((x) => { location.hash = "#/ara?q=" + encodeURIComponent(x); }, q); await sleep(1500); return page.evaluate(() => (document.querySelector("#sres h2 .num") || {}).textContent); };
     const s1 = await found("Erdoğan"), s2 = await found("erdogan"); if (!(+s1 > 0) || s1 !== s2) fails.push(`ux audit: search "Erdoğan" ${s1}, "erdogan" ${s2}`);
+    /* an empty search offers places to browse before any download; with data saver on, each large download says so */
+    await found("zzqxwv");
+    const none = () => page.evaluate(() => { const n = document.getElementById("snone"), l = document.getElementById("slede"), b = document.getElementById("sallb");
+      return { links: n ? [...n.querySelectorAll("a")].map((a) => a.getAttribute("href")).join() : "", order: !!(n && b && n.nextElementSibling === l && n.compareDocumentPosition(b) & 4), warn: document.querySelectorAll(".saver").length }; });
+    const e1 = await none();
+    if (e1.links !== "#/olaylar?t=liste&f=konu,#/kurumlar" || !e1.order || e1.warn) fails.push(`ux audit: empty search ${JSON.stringify(e1)}`);
+    await found("Erdoğan");
+    if (!(await page.evaluate(() => !document.getElementById("snone") && document.getElementById("slede").nextElementSibling.id === "sres"))) fails.push("ux audit: a search with results keeps the empty-search layout");
+    {
+      const sc = await browser.newContext(), sp = await sc.newPage();
+      await sp.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
+      await sp.goto(url("#/ara?q=zzqxwv")); await until(sp, () => document.querySelector("#sallb"), null, 60000);
+      const w = await sp.evaluate(() => ["#slede [data-ledes5]", "#sallb"].map((q) => { const b = document.querySelector(q); return !b || !!(b.nextElementSibling && b.nextElementSibling.matches(".saver")); }).join());
+      if (w !== "true,true") fails.push(`ux audit: data saver warning missing beside a download: ${w}`);
+      await sc.close();
+    }
     await page.evaluate(() => { location.hash = "#/benim"; }); await until(page, () => document.querySelector("[data-fk=t]"));
     await page.click("[data-fk=t]");
     if (!(await page.evaluate(() => /^1 konu/.test(document.getElementById("mcount").textContent) && document.getElementById("mshow")))) fails.push("ux audit: Benim does not acknowledge a follow");
