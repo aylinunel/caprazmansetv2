@@ -855,9 +855,27 @@ tbody tr:hover td{background:var(--sunk)}
 .navbar,.xnav{position:sticky;top:0}
 .xnav .navrow{display:flex;align-items:center;gap:24px}
 .brand{display:flex;align-items:center}
-.xlogo{height:30px;width:auto;display:block}
-.xlogo-d{display:none}
-:root[data-theme="dark"] .xlogo-l{display:none}:root[data-theme="dark"] .xlogo-d{display:block}
+/* The logo's look and motion adapt these elements; each is under the MIT License.
+   From Uiverse.io by doniaskima - https://uiverse.io/doniaskima/wise-goat-6 - MIT License, Copyright (c) doniaskima (doniaskima)
+   From Uiverse.io by dopekid_9309 - https://uiverse.io/dopekid_9309/tiny-dog-80 - MIT License, Copyright (c) dopekid_9309 (Brian Mutugi)
+   From Uiverse.io by EcheverriaJesus - https://uiverse.io/EcheverriaJesus/chilly-donkey-13 - MIT License, Copyright (c) EcheverriaJesus (Jesus)
+   From Uiverse.io by Wlidha09 - https://uiverse.io/Wlidha09/slimy-newt-90 - MIT License, Copyright (c) Wlidha09
+   From Uiverse.io by muhammad_2418 - https://uiverse.io/muhammad_2418/good-sloth-53 - MIT License, Copyright (c) faizanullah1999 (Faizan Ullah), muhammad_2418 (Muhammad Hashim)
+   From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/smart-termite-74 - MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
+:root{--lg-plate:#FFFDF7;--lg-name:#1B1813}
+:root[data-theme="dark"]{--lg-plate:#F5F0E3;--lg-name:#F5F0E3}
+.lg-plate{fill:var(--lg-plate)}
+.lg-name{fill:var(--lg-name)}
+.lg-up,.lg-lo{transform-box:fill-box;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.lg-up{transform-origin:0 100%}
+.lg-lo{transform-origin:0 0}
+.lg-hl{opacity:.26;transform:translate(110%,110%);transform-box:fill-box;transition:transform .2s ease}
+.xlogo svg{display:block;width:205px;max-width:none;height:auto;overflow:visible}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .brand:hover .lg-up{transform:translate(5px,-2px) rotate(-3deg)}
+  .brand:hover .lg-lo{transform:translate(-5px,2px) rotate(1.5deg)}
+  .brand:hover .lg-hl{transform:none}
+}
 .xnav-l{list-style:none;display:flex;gap:4px;margin:0;padding:0}
 .xnav-a{display:block;padding:8px 12px;text-decoration:none}
 .navtools{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -1070,6 +1088,10 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xh1{font-size:var(--fs-h1);max-width:32ch}
 .xsp-bl{white-space:nowrap}
 @media (max-width:760px){.wrap,.navrow,.subrow{padding-left:16px;padding-right:16px}}
+@media (min-width:1081px) and (max-width:1120px){.xnav .navrow{gap:10px}} /* keeps the menu on one line */
+/* phones: tighter gaps so the name fits; under 390px the logo is the block alone */
+@media (max-width:480px){.xnav .navrow{gap:10px}.xnav .navtools{gap:4px}.xnav .xutil.xnav-pill{padding-left:12px;padding-right:12px}}
+@media (max-width:389px){.xlogo{width:46px;overflow:hidden}.brand .lg-name{display:none}}
 /* =========================================== 2.0 · contrast + print textures
    Newsprint grain on the paper, halftone dot screens on ink, page heads set
    as full-width ink bands, darker secondary ink and firmer edges. Cards stay

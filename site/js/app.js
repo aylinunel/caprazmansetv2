@@ -3800,8 +3800,7 @@ function navHTML(path, over, tab) {
     '<a href="#/benim" class="' + (g === "/benim" ? "is-active" : "") + '"><span>Benim</span></a><a href="#/ara"><span>Ara</span></a>' +
     '<button type="button" class="mobtheme theme-t" aria-label="Açık/koyu tema">Açık / koyu tema</button>';
   var h = '<header class="navbar xnav" id="nav"><div class="navrow">' +
-    '<a class="brand" href="#/" aria-label="Çapraz Manşet, giriş"><img class="xlogo xlogo-l" src="' + (LOGO.h || "") + '" alt="Çapraz Manşet">' +
-    '<img class="xlogo xlogo-d" src="' + (LOGO.hd || "") + '" alt="" aria-hidden="true"></a>' +
+    '<a class="brand" href="#/" aria-label="Çapraz Manşet, giriş"><span class="xlogo" aria-hidden="true">' + (LOGO.b1 || "") + '</span></a>' +
     '<nav class="pill-nav" aria-label="Ana gezinme"><ul class="xnav-l">' + items + "</ul></nav>" +
     '<div class="navtools">' +
       '<a class="navq" href="#/ara" data-qs aria-haspopup="dialog" aria-keyshortcuts="' + (MAC ? "Meta" : "Control") + '+K">Olay, kurum, konu ara<kbd aria-hidden="true">' + (MAC ? "⌘K" : "Ctrl K") + "</kbd></a>" +
