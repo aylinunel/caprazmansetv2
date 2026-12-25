@@ -701,7 +701,6 @@ function pgOruntu(q) {
   if (k === "anlati") return orAnlati();
   if (k === "hiz") return orHiz();
   if (k === "sozcuk") return orSozcuk();
-  if (k === "belediye") return orBelediye();
   return orSecim();
 }
 

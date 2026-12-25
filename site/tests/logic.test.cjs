@@ -99,6 +99,12 @@ test("redirectRoute v8 table", () => {
   assert.equal(R("/ilan", {}), "/olaylar?t=ilan");
   assert.equal(R("/yontem", { s: "9" }), null);
   assert.equal(R("/bulgular", {}), "/oruntu?q=secim");
+  assert.equal(R("/kurumlar", { t: "partiler" }), "/kurumlar?t=siyaset");
+  assert.equal(R("/kurumlar", { t: "siyaset", v: "belediye" }), null);
+  assert.equal(R("/oruntu", { q: "belediye" }), "/kurumlar?t=siyaset&v=belediye");
+  assert.equal(R("/oruntu", { q: "belediye", f: "belediye-harita" }), "/kurumlar?t=siyaset&v=belediye&f=belediye-harita");
+  assert.equal(R("/oruntu", { q: "sozcuk", f: "sozcuk-parti" }), "/kurumlar?t=siyaset&v=belediye&f=belediye-parti");
+  assert.equal(R("/oruntu", { q: "sozcuk" }), null);
   assert.equal(L.NAV_SUB["/yontem"], "Yöntem, sözlük ve sınırlar");
 });
 test("trFold", () => assert.equal(L.trFold("İSTANBUL IŞIK çğöü"), "istanbul isik cgou"));

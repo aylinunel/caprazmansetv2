@@ -1,4 +1,4 @@
-/* Örüntüler › Hangi sözcüğü seçiyor: five word choices, from D.HC (validation/turkishlab/choices.py). The tab exists only when
+/* Örüntüler › Hangi sözcüğü seçiyor: four word choices, from D.HC (validation/turkishlab/choices.py). The tab exists only when
    the build carries D.HC. Raw counts: each finding says whether its hand check is done (D.WG).
    The sentences state directions ("solda daha sık"); validation/tests/test_choices.py fails when refreshed numbers stop supporting them. */
 var SZ_BLOCS = [["left", "Sol"], ["mid", "Orta"], ["right", "Sağ"]];
@@ -60,11 +60,11 @@ function szHow(lines, key) {
 }
 function szCells(m) { return SZ_BLOCS.map(function (b) { return { t: b[1], k: m[b[0]].k, n: m[b[0]].n, c: "var(--" + b[0] + ")" }; }); }
 
-/* ------------------------------------------------------------------ the five findings */
+/* ------------------------------------------------------------------ the findings; szParty is shown under Kurumlar › Siyaset › Belediyeler */
 function szParty() {
   var P = D.HC["13_party"], O = P && P.opposition, A = P && P.ak; if (!P || !szHas(O.blocs) || !szHas(A.blocs)) return null;
   var a = A.blocs, cell = function (m, b) { return orN(m.blocs[b].k); };
-  return { id: "sozcuk-parti",
+  return { id: "belediye-parti",
     q: "Soruşturulan belediyenin partisi yazılıyor mu?", a: "Belediye AK Partiliyse solda sık, sağda neredeyse hiç. Muhalefetteyse iki tarafta da seyrek.", w: A.within_event,
     claim: "Soruşturulan belediye AK Partiliyse sol kurumlar partinin adını sık yazıyor (<b>" + orN(a.left.n) + "</b> başlığın <b>" + orNS(a.left.k) + "</b>), sağ kurumlar neredeyse hiç (<b>" + orN(a.right.n) + "</b> başlığın <b>" + orNS(a.right.k) + "</b>).",
     viz: szEx("“Karşıdere Belediyesi’ne operasyon” partiyi yazmıyor; “<mark>X Partili</mark> Karşıdere Belediyesi’ne operasyon” yazıyor.") +
@@ -75,7 +75,7 @@ function szParty() {
       ") ve partinin neden yazıldığını. Küçük bir ilçenin partisi, okur bilmediği için yazılmış olabilir.",
     table: szTable([{ t: "AK Parti yönetiyor", m: a }, { t: "Muhalefet yönetiyor", m: O.blocs }]) +
       vzTable(["Belediyenin adı geçmese de partiyi yazan başlık", "Sol", "Orta", "Sağ"], [["AK Parti", P.label_ak], ["Muhalefet partisi", P.label_opposition]].map(function (r) { return [r[0], cell(r[1], "left"), cell(r[1], "mid"), cell(r[1], "right")]; })),
-    how: szHow(["Her belediyenin partisi haberlerden değil, 31 Mart 2024 seçim sonuçlarından alındı (Anadolu Ajansı verisi, Mynet) ve başkanların parti değişiklikleri tarihleriyle işlendi: başlık, yayımlandığı gün belediyeyi hangi taraf yönetiyorsa ona yazıldı" + (D.MC ? " (<a class=\"lnk\" href=\"#/oruntu?q=belediye\">değişikliklerin listesi</a>)" : "") + ". CHP’den seçilen pek çok başkan 2026’da Yeni Parti’ye geçtiği için iki ad da muhalefet sayıldı. Seçilen başkanın yerine başka partiden biri geçen, kayyum atanan, başkanı bağımsız kalan ya da adı başka ilçeyle karışan belediyeler sayılmadı.",
+    how: szHow(["Her belediyenin partisi haberlerden değil, 31 Mart 2024 seçim sonuçlarından alındı (Anadolu Ajansı verisi, Mynet) ve başkanların parti değişiklikleri tarihleriyle işlendi: başlık, yayımlandığı gün belediyeyi hangi taraf yönetiyorsa ona yazıldı" + (D.MC ? " (<a class=\"lnk\" href=\"#/kurumlar?t=siyaset&v=belediye&f=belediye-liste\">değişikliklerin listesi</a>)" : "") + ". CHP’den seçilen pek çok başkan 2026’da Yeni Parti’ye geçtiği için iki ad da muhalefet sayıldı. Seçilen başkanın yerine başka partiden biri geçen, kayyum atanan, başkanı bağımsız kalan ya da adı başka ilçeyle karışan belediyeler sayılmadı.",
       "Birim: listedeki tek bir belediyeyi ve soruşturma, gözaltı, tutuklama, görevden alma gibi bir sözcüğü birlikte içeren başlık. Parti adı belediyeye ya da başkanına bağlı olmalı; tepki veren siyasetçinin partisi sayılmaz."], "party") };
 }
 function szEconomy() {
@@ -206,15 +206,15 @@ AI_DRAW.field = function (box) {
 };
 
 /* ------------------------------------------------------------------ page */
-/* Five questions, five short answers, and how sure each one is, before the detail. */
+/* The questions, their short answers, and how sure each one is, before the detail. */
 function szIntro(finds) {
-  var g = D.WG && D.WG.measures, open = g ? Object.keys(SZ_GATE).filter(function (k) { return g[SZ_GATE[k]] && g[SZ_GATE[k]].public; }).length : 0;
-  return "<section>" + pHead("Kısaca", finds.length === 5 ? "Beş soru, beş kısa yanıt" : "Sorular ve kısa yanıtlar") + '<ol class="sz-sum">' + finds.map(function (f) {
+  var g = D.WG && D.WG.measures, open = g ? Object.keys(SZ_GATE).filter(function (k) { return k !== "party" && g[SZ_GATE[k]] && g[SZ_GATE[k]].public; }).length : 0;
+  return "<section>" + pHead("Kısaca", finds.length === 4 ? "Dört soru, dört kısa yanıt" : "Sorular ve kısa yanıtlar") + '<ol class="sz-sum">' + finds.map(function (f) {
     return '<li><span><a class="lnk" href="#/oruntu?q=sozcuk&f=' + f.id + '">' + f.q + "</a></span><span>" + f.a + "</span>" + (f.w ? "<span><small>Aynı haberde de:</small> " + szChip(f.w) + (f.w.events ? " <small>(" + orN(f.w.events) + " olay)</small>" : "") + "</span>" : "<span><small>" + esc(f.s) + "</small></span>") + "</li>";
   }).join("") + '</ol><p class="sz-cap">“Aynı haberde de”: sol ve sağ kurumlar aynı olayı verdiğinde fark sürüyor mu? “Belli değil” ise fark, iki tarafın farklı haberleri seçmesinden gelebilir. ' +
-    (open ? "" : "Beş ölçünün hiçbiri henüz elle denetlenmedi: ") + (open ? "Elle denetlenen ölçü: " + open + " / 5. Ötekiler " : "sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p></section>';
+    (open ? "" : "Dört ölçünün hiçbiri henüz elle denetlenmedi: ") + (open ? "Elle denetlenen ölçü: " + open + " / 4. Ötekiler " : "sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p>' + (D.MC ? '<p class="sz-cap">Soruşturulan belediyenin partisi yazılıyor mu? Yanıtı <a class="lnk" href="#/kurumlar?t=siyaset&v=belediye&f=belediye-parti">Kurumlar › Siyaset</a> sayfasında.</p>' : "") + '</section>';
 }
 function orSozcuk() {
-  var finds = [szParty(), szEconomy(), szExcuse(), szWomen(), szEdits()].filter(Boolean);
+  var finds = [szEconomy(), szExcuse(), szWomen(), szEdits()].filter(Boolean);
   return orPage("sozcuk", finds, [], szIntro(finds));
 }
