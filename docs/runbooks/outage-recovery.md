@@ -55,8 +55,8 @@ Final CM is frozen; the slug and address of CM_Final_v2 are in `CLAUDE.md` and `
    `index.html` and `start.bin.txt` come last, once the files they name are live (ADR 0005). Keep the live-only files.
    The preview images `thumb-light.png` and `thumb-dark.png` are copied from `site/thumb/`. Redraw them with
    `node scripts/make_thumb.cjs` only when the logo or the tagline changes.
-   Then copy the light one to `docs/thumb.png`: `docs/index.html` is the link to share, because claude.ai shows its own card in link
-   previews (GitHub Pages, branch `main`, folder `/docs`).
+   The link to share is https://aylinunel.github.io/caprazmansetv2/ (`index.html` in the repository root, GitHub Pages from `main`, `/ (root)`),
+   because claude.ai shows its own card in link previews.
 4. Run `node site/tests/lint-page.cjs <out>` and `node site/tests/smoke.cjs <out> <smokeDir>` (about 6 minutes), then `node site/tests/links.cjs <out>`.
 5. Publish each batch with `base_version` set to the version `list_files` gave, `shared_live="public"` and
    `artifact_title="CM_Final_v2"`. If the answer is a conflict, someone else published: run `list_files` again,
