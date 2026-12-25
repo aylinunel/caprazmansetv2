@@ -125,10 +125,26 @@ async function footerStill(browser, why, opts, before) {
   await page.context().close();
 }
 
+async function compare(browser) {
+  const page = await open(browser, { viewport: { width: 390, height: 844 } }, "#/kurumlar?t=karsilastir&a=takvim&b=birgun");
+  await page.waitForSelector(".xcmp-mark");
+  for (const t of ["light", "dark"]) {
+    await theme(page, t);
+    const r = await page.evaluate(async () => { const e = document.querySelector(".xcmp-mark"); await e.decode().catch(() => {});
+      e.scrollIntoView({ block: "center" }); return { n: e.naturalWidth, src: decodeURIComponent(e.src), alt: e.alt }; });
+    /* Takvim is on the right (blue) and BirGün on the left (red), so the drawing's own red and blue must have swapped */
+    if (!r.n) fails.push("compare mark does not load");
+    const top = r.src.indexOf("#4586EE"), low = r.src.indexOf("#E8556B");
+    if (top < 0 || low < top) fails.push("compare mark: outlet colours are not top blue, bottom red");
+    await page.waitForTimeout(200); await page.screenshot({ path: path.join(outDir, `compare-390-${t}.png`) });
+  }
+  await page.context().close();
+}
+
 (async () => {
   const browser = await chromium.launch();
   await Promise.all([sizes(browser, [1280, 1081, 768], false), sizes(browser, [390, 375, 360, 320], true), headerSlice(browser),
-    footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
+    compare(browser), footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
   await browser.close(); srv.close();
   console.log(fails.length ? fails.map((f) => "FAIL " + f).join("\n") : "logo: all checks passed");
   process.exit(fails.length ? 1 : 0);

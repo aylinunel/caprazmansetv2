@@ -28,6 +28,14 @@ class LogoTest(unittest.TestCase):
                 self.assertIn("#4586EE", svg)
         self.assertIn("lg-name", LOGO["b1"])
 
+    def test_compare_mark_is_the_block_with_only_the_two_swappable_colours(self):
+        svg = LOGO["cmp"]
+        root = ET.fromstring(svg)
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")  # shown as an image, so it needs its namespace
+        self.assertEqual(root.get("viewBox"), ET.fromstring((REF / "mark-light.svg").read_text(encoding="utf-8")).get("viewBox"))
+        self.assertEqual(set(re.findall(r"#[0-9A-Fa-f]{6}", svg)), {"#E8556B", "#4586EE", "#1B1813", "#FFFDF7"})
+        self.assertNotIn("class=", svg)  # page CSS does not reach an image
+
     def test_no_old_drawings_are_left(self):
         self.assertEqual(set(LOGO), {"b1", "c", "cmp"})
 
