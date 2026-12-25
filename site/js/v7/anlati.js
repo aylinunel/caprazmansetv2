@@ -192,10 +192,33 @@ function v7ViewBar(w, key, tab) {
     '<a class="chip" href="' + u + '&v=ag" aria-pressed="' + (V7VIEW === "ag") + '">Ağ</a>' +
     '<a class="chip" href="' + u + '&v=tablo" aria-pressed="' + tab + '">Tablo</a></div>';
 }
+/* Week and event rows scroll sideways. Open on the pressed chip (as .subrow does in route(): not scrollIntoView, which in
+   Chrome 153 moves the first Tab past the skip link), fade only an edge that hides chips, and keep a focused chip out of the fade. */
+var V7FADE = 40;
+function v7ChipRows(root) {
+  [].forEach.call(root.querySelectorAll(".v7-weeks,.v7-events"), function (row) {
+    var edge = function () {
+      row.classList.toggle("is-l", row.scrollLeft > 2);
+      row.classList.toggle("is-r", row.scrollLeft < row.scrollWidth - row.clientWidth - 2);
+    };
+    var bring = function (el, center) {
+      var r = row.getBoundingClientRect(), b = el.getBoundingClientRect();
+      if (center) row.scrollLeft += b.left + b.width / 2 - r.left - r.width / 2;
+      else if (b.left < r.left + V7FADE) row.scrollLeft -= r.left + V7FADE - b.left;
+      else if (b.right > r.right - V7FADE) row.scrollLeft += b.right - r.right + V7FADE;
+    };
+    var on = row.querySelector('[aria-pressed="true"]');
+    if (on) bring(on, true);
+    edge();
+    row.addEventListener("scroll", edge, { passive: true });
+    row.addEventListener("focusin", function (ev) { if (ev.target !== row) bring(ev.target, false); });
+  });
+}
 function wireAnlati(root) {
   if (!root) return;
   anWire(root);
   czMount(root);
+  v7ChipRows(root);
   var fl = root.querySelector("#v7-flow");
   if (fl && !fl.firstChild) {
     var nf = D.N[fl.getAttribute("data-key")], keep = NFOC;
