@@ -21,7 +21,8 @@ Phase: **Merged (PR 68, 2ed6071) and in CM_Final_v2; Final CM still shows the ol
 - [x] Card v5: names the headlines' main verbs and excludes quoted speakers; lab run media-1224 found 16 of 16 positive cases and no finding on any of the 32 controls
 - [x] Re-review of the 250 events (`runs/bgm82v5`): 75 emphasis findings, 353 media findings in 187 events
 - [x] README table brought up to the 250-event runs (PR 70)
-- [ ] Owner: have a person check a sample; every label so far is AI-only, and s19259 is a likely false positive
+- [x] Second AI check of the 75 findings: 54 real, 13 not, 8 split; rate published (README, method page)
+- [ ] Owner: review all 75 on the desk with `docs/validation/emphasis-review-2026-12.md`; every label so far is AI-only
 - [ ] Owner: decide where the cards' public "Kaynak" link should point (`source_url` still names `caprazmansetfinal`)
 - Branch `claude/fix-emphasis-card` is superseded by PR 65 and PR 68 and can be deleted
 

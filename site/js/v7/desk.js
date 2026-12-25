@@ -148,7 +148,7 @@ function pgDesk(q) {
   if (DESK.g === "kor") return pgBlind();
   var items = deskItems(DESK.g), rev = deskReviews(items), st = deskStats(items, rev, DESK_MIN);
   var queue = deskQueue(items, rev, { state: DESK.state, card: DESK.card, outlet: DESK.outlet });
-  if (q.k && !DESK.key) DESK.key = q.k;
+  if (q.k && q.k !== DESK.lk) { DESK.key = q.k; DESK.lk = q.k; }   /* each new ?k= link opens its finding once; re-renders on the same link keep the desk's own place */
   var cur = queue.filter(function (i) { return i.key === DESK.key; })[0] || items.filter(function (i) { return i.key === DESK.key && DESK.state !== "todo"; })[0] || queue[0];
   if (!cur || cur.key !== DESK.form_key) deskOpen(cur, cur && rev[cur.key]);
   var pct = st.total ? Math.round(100 * st.done / st.total) : 0;
