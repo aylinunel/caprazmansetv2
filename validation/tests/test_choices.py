@@ -6,8 +6,8 @@ from validation.turkishlab import choices as C
 from validation.turkishlab import edits as X
 
 
-def tags(text):
-    return C.tags(C.tr_lower(text).replace("’", "'"))
+def tags(text, day=None):
+    return C.tags(C.tr_lower(text).replace("’", "'"), day)
 
 
 class PartyTest(unittest.TestCase):
@@ -22,6 +22,33 @@ class PartyTest(unittest.TestCase):
         for t in ("Belgrad belediye başkanı gözaltında", "Yenişehir Belediyesi'ne operasyon", "Bolu Belediyesi park açtı",
                   "Bolu Belediyesi ve Yahşihan Belediyesi'ne operasyon"):
             self.assertFalse({"party:ak", "party:opposition"} & tags(t), t)
+
+    def test_a_headline_gets_the_side_that_governed_on_its_day(self):
+        t = "Çiğli Belediyesi'ne operasyon"  # the mayor joined AK Parti on 29 September 2026
+        for day, want in (("2026-09-28T23:00:00Z", {"party:opposition"}), ("2026-09-29T08:00:00Z", set()),
+                          ("2026-09-30T00:00:00Z", {"party:ak"}), (None, set())):
+            self.assertEqual(tags(t, day), want, day)
+        self.assertEqual(tags("Bolu Belediyesi'ne operasyon"), {"party:opposition"})  # never changed: no date needed
+
+    def test_a_move_inside_the_same_side_changes_nothing_that_day(self):
+        self.assertEqual(C.side("bakırköy", "2026-10-27"), "opposition")  # CHP to Yeni Parti
+
+    def test_no_side_once_somebody_else_governs_for_the_arrested_mayor(self):
+        t = "Üsküdar Belediyesi'ne operasyon"  # council vote of 8 September 2026
+        self.assertEqual(tags(t, "2026-09-07"), {"party:opposition"})
+        self.assertEqual(tags(t, "2026-10-01"), set())
+
+    def test_a_small_town_does_not_change_its_namesake(self):
+        self.assertEqual(C.side("yeşilova", "2026-10-01"), "opposition")  # Burdur; the move was Muş's Yeşilova
+        self.assertIsNone(C.side("gölbaşı", "2026-10-01"))  # Ankara's and Adıyaman's differ
+
+    def test_every_change_has_a_source_a_date_and_a_known_side(self):
+        for r in C.CHANGES:
+            self.assertRegex(r["date"], r"^202[4-6]-\d\d(-\d\d)?$", r)
+            self.assertIn(r["date_is"], ("day", "month", "by"), r)
+            self.assertIn(r["side_after"], ("ak", "opposition", "none"), r)
+            self.assertTrue(r["sources"].startswith("http"), r)
+            self.assertIn(r["type"], ("metropolitan", "province", "district", "belde"), r)
 
     def test_no_municipality_is_on_both_sides_or_also_left_out(self):
         m = json.loads((C.DATA / "municipalities.json").read_text(encoding="utf-8"))

@@ -75,7 +75,7 @@ function szParty() {
       ") ve partinin neden yazıldığını. Küçük bir ilçenin partisi, okur bilmediği için yazılmış olabilir.",
     table: szTable([{ t: "AK Parti yönetiyor", m: a }, { t: "Muhalefet yönetiyor", m: O.blocs }]) +
       vzTable(["Belediyenin adı geçmese de partiyi yazan başlık", "Sol", "Orta", "Sağ"], [["AK Parti", P.label_ak], ["Muhalefet partisi", P.label_opposition]].map(function (r) { return [r[0], cell(r[1], "left"), cell(r[1], "mid"), cell(r[1], "right")]; })),
-    how: szHow(["Her belediyenin partisi haberlerden değil, 31 Mart 2024 seçim sonuçlarından alındı (Anadolu Ajansı verisi, Mynet) ve bilinen parti değişiklikleri işlendi. CHP’den seçilen pek çok başkan 2026’da Yeni Parti’ye geçtiği için iki ad da muhalefet sayıldı. Dönem içinde parti değiştiren ya da adı başka ilçeyle karışan belediyeler çıkarıldı.",
+    how: szHow(["Her belediyenin partisi haberlerden değil, 31 Mart 2024 seçim sonuçlarından alındı (Anadolu Ajansı verisi, Mynet) ve başkanların parti değişiklikleri tarihleriyle işlendi: başlık, yayımlandığı gün belediyeyi hangi taraf yönetiyorsa ona yazıldı. CHP’den seçilen pek çok başkan 2026’da Yeni Parti’ye geçtiği için iki ad da muhalefet sayıldı. Seçilen başkanın yerine başka partiden biri geçen, kayyum atanan, başkanı bağımsız kalan ya da adı başka ilçeyle karışan belediyeler sayılmadı.",
       "Birim: listedeki tek bir belediyeyi ve soruşturma, gözaltı, tutuklama, görevden alma gibi bir sözcüğü birlikte içeren başlık. Parti adı belediyeye ya da başkanına bağlı olmalı; tepki veren siyasetçinin partisi sayılmaz."], "party") };
 }
 function szEconomy() {

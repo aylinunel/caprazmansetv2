@@ -13,7 +13,8 @@ Phase: **Merged (PR 72, b1d18fc) and live in CM_Final_v2 (version 1798156614-6a0
 - [x] Redesign for readers (2026-12-24): summary of five short answers, invented example lines, 100-dot grids, one-scale bars, "does it hold for the same story?" line; `test_choices.py` fails when refreshed numbers stop supporting the page's fixed sentences
 - [ ] Hand check by two coders (`handcheck sample --measure 9|11|13|15`): the gates of all five are closed
 - [ ] The numbers are a snapshot (1 September to 23 December 2026): rerun `choices` to refresh, no schedule does it
-- [ ] Complete the list of mayors who changed party (`validation/turkishlab/data/README.md`)
+- [x] List of mayors who changed party completed and dated (2026-12-25, on `claude/nice-noether-khtexa`): `validation/turkishlab/data/municipality_changes.tsv`, report `docs/validation/mayor-party-changes-2024-2026.md`; `13_party` recounted by the side governing on the headline's day
+- [ ] CM_Final_v2 still shows the counts from before that recount
 
 ## emphasis-framing-v5 (2026-12-24)
 Phase: **Merged (PR 68, 2ed6071) and in CM_Final_v2; Final CM still shows the older 25 findings**
