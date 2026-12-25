@@ -58,7 +58,7 @@ function ptHeat(o) {
   });
   o.rows.forEach(function (r, ri) {
     var y = top + ri * rh;
-    g += '<text x="' + (lw - 16) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" font-size="13" fill="var(--ink)">' + esc(r.label) + "</text>" +
+    g += '<a class="lnk" href="' + srcHref(r.s) + '"><text x="' + (lw - 16) + '" y="' + (y + rh / 2 + 4) + '" text-anchor="end" font-size="13" fill="var(--ink)">' + esc(r.label) + "</text></a>" +
       '<circle cx="' + (lw - 7) + '" cy="' + (y + rh / 2) + '" r="3.2" fill="' + lean(r.lean) + '"/>';
     o.cols.forEach(function (c, ci) {
       var x = lw + ci * cw, cell = o.cell(ri, ci);
@@ -68,7 +68,7 @@ function ptHeat(o) {
         '<text x="' + (x + (cw - 2) / 2) + '" y="' + (y + rh / 2 + 3.5) + '" text-anchor="middle" font-size="13" font-family="var(--ff-m)" fill="var(--ink)" stroke="var(--paper)" stroke-width="2.4" paint-order="stroke">' + esc(cell.txt) + "</text></g>";
     });
   });
-  return '<div class="pt-scroll" tabindex="0" role="region" aria-label="' + esc(o.label) + '"><svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(o.label) + '">' + g + "</svg></div>" +
+  return '<div class="pt-scroll" tabindex="0" role="region" aria-label="' + esc(o.label) + '"><svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="' + esc(o.label) + '">' + g + "</svg></div>" +
     '<p class="pt-hint">Tablo yatay kaydırılır →</p>';
 }
 
@@ -85,7 +85,7 @@ function ptClose(d) {
       pts: [{ v: o.lean, c: lean(o.lean) }, { v: n.p.lean, c: lean(n.p.lean), hollow: true }],
       tip: "<span class='k'>" + esc(o.n) + "</span>En yakın partiler (altı eksende mesafe):<br>" + rk.slice(0, 3).map(function (x, i) { return (i + 1) + ". " + esc(x.p.n) + " · " + dec(x.d, 1); }).join("<br>") };
   });
-  var heat = ptHeat({ label: "Kurum ve parti arasındaki altı eksenli mesafe; koyu hücre yakın demektir", rows: d.outs.map(function (o) { return { label: o.n, lean: o.lean }; }),
+  var heat = ptHeat({ label: "Kurum ve parti arasındaki altı eksenli mesafe; koyu hücre yakın demektir", rows: d.outs.map(function (o) { return { s: o.s, label: o.n, lean: o.lean }; }),
     cols: d.parties.map(function (p) { return { label: p.n, lean: p.lean }; }),
     cell: function (ri, ci) {
       var o = d.outs[ri], p = d.parties[ci], v = d.dist[o.s][p.s], nr = d.near[o.s][0];
@@ -102,7 +102,7 @@ function ptClose(d) {
     return [o.n].concat(d.parties.map(function (p) { return dec(d.dist[o.s][p.s], 1); }));
   }));
   return { top: top, cnt: cnt, best: best, find: findingBlock({ id: "parti-yakin",
-    claim: "Altı eksende " + d.outs.length + " kurumun " + cnt[top] + " tanesine en yakın parti " + esc(ptName(top)) + "; en yakın kurum–parti çifti " + esc(best.o.n) + " ile " + esc(best.p.n) + " (mesafe " + dec(best.d, 1) + ").",
+    claim: "Altı eksende " + d.outs.length + " kurumun " + cnt[top] + " tanesine en yakın parti " + esc(ptName(top)) + "; en yakın kurum–parti çifti " + srcA(best.o.s) + " ile " + esc(best.p.n) + " (mesafe " + dec(best.d, 1) + ").",
     viz: viz,
     read: "<b>Nasıl okunur.</b> Mesafe, bir kurumun ve bir partinin altı eksendeki (ekonomik, toplumsal, laik–dindar, devlet rolü, milliyetçi–çoğulcu, gelenek–kozmopolit) konumları arasındaki düz çizgi uzaklığıdır; küçük sayı benzer profil demektir. Satırlar sola yerleşikten sağa yerleşiğe, sütunlar sol partiden sağ partiye dizilir.",
     how: ptHow(["Mesafe = √(Σ (kurum − parti)²), altı eksen, her eksen 0–100. Mümkün en büyük değer 245.", "Parti konumları ideolojik tanımlardan türetilmiştir, oy davranışından değil; kurum konumları sağlanan kayıt defterinden gelir. Hiçbiri bu sitede bağımsız doğrulanmadı.",
@@ -117,7 +117,7 @@ function ptAxes(d) {
   };
   var so = spread(d.outs), sp = spread(d.parties), L = function (x) { return x.a[1] + " (" + x.r + " puan)"; };
   var all = d.outs.concat(d.parties.map(function (p) { return Object.assign({ isP: 1 }, p); }));
-  var tbl = vzTable(["", "Tür", "Yerleşim"].concat(PCAX.map(function (a) { return a[1]; })), all.map(function (m) {
+  var tbl = vzTable(["Kurum ya da parti", "Tür", "Yerleşim"].concat(PCAX.map(function (a) { return a[1]; })), all.map(function (m) {
     return [m.n, m.isP ? "parti" : "kurum", m.lean].concat(PCAX.map(function (a) { return m[a[0]]; }));
   }));
   return findingBlock({ id: "parti-eksen",
@@ -172,7 +172,7 @@ function ptTone(d) {
   if (!vals.length) return findingBlock({ id: "parti-ton", claim: "Her hücrede en az " + PT_MIN + " başlık gerektiği için bu dönemde gösterilecek ton verisi yok.", viz: "" });
   var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
   var pooled = cols.map(function (p) { var t = toneCell(d.tot[p.s], 30); return { p: p, m: t.mean, n: t.n }; }).filter(function (x) { return x.m !== null; }).sort(function (a, b) { return b.m - a.m; });
-  var heat = ptHeat({ label: "Parti adı geçen başlıklarda ortalama yüklü dil puanı, kurum ve parti başına", rows: rows.map(function (o) { return { label: o.n, lean: o.lean }; }),
+  var heat = ptHeat({ label: "Parti adı geçen başlıklarda ortalama yüklü dil puanı, kurum ve parti başına", rows: rows.map(function (o) { return { s: o.s, label: o.n, lean: o.lean }; }),
     cols: cols.map(function (p) { return { label: p.n, lean: p.lean }; }),
     cell: function (ri, ci) {
       var o = rows[ri], p = cols[ci], t = toneCell(d.stats[o.s].m[p.s], PT_MIN);

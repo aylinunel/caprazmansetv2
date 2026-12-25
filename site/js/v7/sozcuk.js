@@ -64,7 +64,7 @@ function szCells(m) { return SZ_BLOCS.map(function (b) { return { t: b[1], k: m[
 function szParty() {
   var P = D.HC["13_party"], O = P && P.opposition, A = P && P.ak; if (!P || !szHas(O.blocs) || !szHas(A.blocs)) return null;
   var a = A.blocs, cell = function (m, b) { return orN(m.blocs[b].k); };
-  return { id: "sozcuk-parti", nopin: true,
+  return { id: "sozcuk-parti",
     q: "Soruşturulan belediyenin partisi yazılıyor mu?", a: "Belediye AK Partiliyse solda sık, sağda neredeyse hiç. Muhalefetteyse iki tarafta da seyrek.", w: A.within_event,
     claim: "Soruşturulan belediye AK Partiliyse sol kurumlar partinin adını sık yazıyor (<b>" + orN(a.left.n) + "</b> başlığın <b>" + orNS(a.left.k) + "</b>), sağ kurumlar neredeyse hiç (<b>" + orN(a.right.n) + "</b> başlığın <b>" + orNS(a.right.k) + "</b>).",
     viz: szEx("“Karşıdere Belediyesi’ne operasyon” partiyi yazmıyor; “<mark>X Partili</mark> Karşıdere Belediyesi’ne operasyon” yazıyor.") +
@@ -81,7 +81,7 @@ function szParty() {
 function szEconomy() {
   var X = D.HC["15_economy"]; if (!X || !szHas(X.price.blocs) || !szHas(X.opening.blocs) || !szHas(X.zam.blocs)) return null;
   var z = X.zam.blocs, W = [["zam", "“zam”", 1], ["rise", "“arttı”, “yükseldi”", 2], ["soft", "“yeni tarife”, “düzenleme”", 3]];
-  return { id: "sozcuk-zam", nopin: true,
+  return { id: "sozcuk-zam",
     q: "Fiyat artışına “zam” deniyor mu?", a: "Solda 10 başlığın " + orNS(Math.round(10 * z.left.rate)) + ", sağda " + orNS(Math.round(10 * z.right.rate)) + " “zam” diyor.", w: X.zam.within_event,
     claim: "Sol kurumlar fiyat artışını daha sık haber yapıyor ve daha çok “zam” diyor: fiyat artışı başlıklarının solda <b>" + orPcS(z.left.rate, "de") + "</b>, sağda <b>" + orPcS(z.right.rate, "de") + "</b> bu sözcük var.",
     viz: szEx("Üçü de aynı haberi verebilir: “Akaryakıta <mark>zam</mark>”, “Akaryakıt fiyatı <mark>arttı</mark>”, “Akaryakıtta <mark>yeni tarife</mark>”.") +
@@ -97,7 +97,7 @@ function szEconomy() {
 function szExcuse() {
   var X = D.HC["9_excuse"]; if (!X || !szHas(X.excuse.blocs)) return null;
   var all = szSum(X.excuse.blocs), own = szSum(X.stated.blocs).k, b = X.excuse.blocs;
-  return { id: "sozcuk-bahane", nopin: true,
+  return { id: "sozcuk-bahane",
     q: "Kadın cinayeti ve saldırısı başlığı olaya gerekçe yazıyor mu?", a: "100 başlıktan " + orNS(dotsOf(all.k, all.n)) + " yazıyor; çoğu gerekçeyi kimseye dayandırmıyor.", s: "Sol ve sağ neredeyse aynı",
     claim: "Her 100 kadın cinayeti ve saldırısı başlığından <b>" + orNS(dotsOf(all.k, all.n)) + "</b> olaya kıskançlık, tartışma ya da cinnet gibi bir gerekçe yazıyor. Bu <b>" + orN(all.k) + "</b> başlığın <b>" + orNS(own) + "</b> gerekçeyi kimseye dayandırmıyor.",
     viz: szEx("“<mark>Kıskançlık</mark> cinayeti” gerekçeyi kurumun kendi sözü yapıyor; “Zanlı: ‘<mark>Kıskandım</mark>’” onu zanlıya bırakıyor.") +
@@ -128,7 +128,7 @@ function szWomen() {
   var X = D.HC["11_women"], V = X && X.speaks_when_named; if (!X || !szHas(X.victim.blocs) || !szHas(V.women.all) || !szHas(V.men.all)) return null;
   var c = function (s, m) { var x = szSum(V[s][m]); return { t: s === "women" ? "Kadın siyasetçi" : "Erkek siyasetçi", k: x.k, n: x.n, c: "var(--ink)" }; };
   var w = c("women", "without_top_person"), m = c("men", "without_top_person"), w0 = c("women", "all"), m0 = c("men", "all");
-  return { id: "sozcuk-kadin", nopin: true,
+  return { id: "sozcuk-kadin",
     q: "Başlıktaki kadın siyasetçi konuşuyor mu?", a: "Erkek siyasetçiden daha seyrek: 100 başlıkta " + dotsOf(w.k, w.n) + ", erkekte " + dotsOf(m.k, m.n) + " (en çok anılan birer kişi sayılmadan).", s: "Kadın–erkek karşılaştırması",
     claim: "En çok anılan birer kişi sayılmadığında, başlıkta adı geçen siyasetçi erkekse 100 başlığın <b>" + orNS(dotsOf(m.k, m.n), "de") + "</b> konuşan kişi o; kadınsa <b>" + orNS(dotsOf(w.k, w.n), "de") + "</b>.",
     viz: szEx("“Bakan Ayşe Örnek<mark>: Bütçe yeterli</mark>” başlığında kadın konuşuyor; “Bakan Ayşe Örnek’e tepki” başlığında onun hakkında konuşuluyor.") +
@@ -146,7 +146,7 @@ var SZ_KIND = { format: "yalnız biçim ya da site adı", reworded: "başka söz
 function szEdits() {
   var X = D.HC["5_edits"]; if (!X || !X.compared) return null;
   var up = szSum(X.harder.blocs).k / X.compared, down = szSum(X.softer.blocs).k / X.compared, part = function (t, v, i) { return { t: t, c: "var(--" + v + ")", ink: "var(--" + (i || "raise") + ")" }; };
-  return { id: "sozcuk-duzeltme", nopin: true,
+  return { id: "sozcuk-duzeltme",
     q: "Başlıklar yayımlandıktan sonra değişiyor mu?", a: "Sözü değişen az. Yumuşayanla sertleşen neredeyse aynı sayıda.", s: "Taraf karşılaştırması değil",
     claim: "Başlığın sözü sonradan değiştiğinde yumuşayan ile sertleşen neredeyse eşit: <b>" + orN(X.compared) + "</b> haberin <b>" + orPcS(down) + "</b> yumuşadı, <b>" + orPcS(up) + "</b> sertleşti.",
     viz: szEx("“<mark>Skandal</mark> karar!” sonradan “Kurul kararını açıkladı” olursa başlık yumuşamış sayılır.") +

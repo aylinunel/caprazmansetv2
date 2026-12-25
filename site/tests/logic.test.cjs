@@ -175,6 +175,8 @@ test("outletKisaca: placed, band edges, unplaced, empty nb", () => {
   assert.ok(k({ events: 40, total: 200 })[0].includes("%20’si"));
   assert.ok(k({ nb: ["Birgün", "Hürriyet"] })[2].endsWith("Birgün ve Hürriyet’e benziyor."));
   assert.ok(k({ nb: ["Sabah"] })[2].includes("Sabah’a benziyor"));
+  assert.equal(k({ events: 13, total: 21229 })[0], "Takvim bu dönemde 13 olayı verdi (olayların %1’inden azı).");
+  assert.equal(k({ events: 0 })[0], "Takvim bu dönemde hiçbir olayda yer almadı.");
 });
 test("recentSplits: recency, opposite bloc only, <=5, min 5 outlets", () => {
   const bl = { a: "left", b: "left", c: "right", d: "right", m: "mid", z: "none" };
@@ -831,9 +833,22 @@ test("shareName/shareRoute round-trip through a plain #name", () => {
   assert.equal(L.shareName("/yontem?s=veri"), ""); assert.equal(L.shareName(""), ""); assert.equal(L.shareName("view"), "");
 });
 
+test("placeLabels keeps scatter names apart, off other dots and inside the box, and hides what has no room", () => {
+  const dots = [[100, 100], [108, 100], [104, 108], [100, 92], [300, 100]].map(([x, y]) => ({ x, y, w: 60, h: 16 }));
+  const at = L.placeLabels(dots, [0, 0, 340, 200]), r = at.map((p) => p && [p.x, p.y, p.x + 60, p.y + 16]).filter(Boolean);
+  const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+  r.forEach((a, i) => { assert.ok(a[0] >= 0 && a[2] <= 340); r.forEach((b, j) => i === j || assert.ok(!hit(a, b)));
+    assert.ok(dots.every((d) => !hit(a, [d.x - 8, d.y - 8, d.x + 8, d.y + 8]))); });
+  assert.ok(at[4] && at[4].x < 300); /* no room on the right: goes left */
+  assert.deepEqual(L.placeLabels([{ x: 5, y: 5, w: 60, h: 16 }], [0, 0, 20, 20]), [null]);
+});
 test("reader-facing counts are written the Turkish way", () => {
   assert.match(L.lensSentence("Sabah", "loaded", { n: 1274, rr: 2.1, lo: 1.5, hi: 2.8, strong: true }), /1\.274 haber/);
   assert.match(L.outletKisaca({ name: "Takvim", events: 3887, total: 21229 })[0], /3\.887 olayı/);
+});
+test("cleanQuote drops the outlet mark and a name stuck to the quote, and nothing else", () => {
+  const q = (s) => L.cleanQuote(s, ["Diken"]);
+  assert.deepEqual(["[diken · 09:05]", "DikenFon vurgunu", "[diken · 09:05] Fon krizi", "Diken yazdı", "Dikenli tel", ""].map(q), ["", "Fon vurgunu", "Fon krizi", "Diken yazdı", "Dikenli tel", ""]);
 });
 test("dotsOf: a rare headline keeps its dot, a near-total one keeps its gap", () => {
   assert.deepEqual([[11, 29], [0, 30], [1, 725], [724, 725], [30, 30], [0, 0]].map((x) => L.dotsOf(...x)), [38, 0, 1, 99, 100, 0]);

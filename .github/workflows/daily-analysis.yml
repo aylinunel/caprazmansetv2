@@ -109,6 +109,8 @@ jobs:
         run: npm ci && npx playwright install --with-deps chromium
       - name: Smoke render
         run: node site/tests/smoke.cjs build-site /tmp/smoke
+      - name: Link check (every outlet page opens, no dead or covered links)
+        run: node site/tests/links.cjs build-site
       - name: Keep the checked site
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

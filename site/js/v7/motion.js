@@ -150,16 +150,11 @@ MOTION_K.cascade = function (el, first) {
     c.addEventListener("pointerleave", function () { rx(0); ry(0); gsap.to(g, { opacity: 0, duration: .5, overwrite: "auto" }); });
   });
 };
-/* Finding scene: on desktop the claim pins under the nav while its chart scrolls up beneath it; chart rows (and their bars) draw in
-   sequence with scroll. The claim's figures stay exact throughout. A G6 network scales in instead. */
+/* Finding scene: chart rows (and their bars) draw in sequence with scroll. The claim's figures stay exact throughout.
+   A G6 network scales in instead. */
 MOTION_K.scene = function (el, first) {
-  var claim = el.querySelector(".v7-claim"), viz = el.querySelector(".v7-viz"), g6 = viz && viz.querySelector(".g6-box");
-  if (!claim || !viz) return;
-  /* below the sticky nav and the sticky section tabs (.subnav) */
-  var top = function () { var b = 64; [].forEach.call(document.querySelectorAll(".navbar,.subnav"), function (n) { b = Math.max(b, n.getBoundingClientRect().bottom); }); return b + 16; };
-  /* big tables/diagrams opt out (data-nopin): a pinned claim would cover their header rows */
-  if (innerWidth >= 901 && !el.hasAttribute("data-nopin")) ScrollTrigger.create({ trigger: claim, start: function () { return "top " + top() + "px"; }, endTrigger: viz,
-    end: function () { return "bottom " + (top() + claim.offsetHeight + 24) + "px"; }, pin: claim, pinSpacing: false, toggleClass: "is-pin" });
+  var viz = el.querySelector(".v7-viz"), g6 = viz && viz.querySelector(".g6-box");
+  if (!viz) return;
   if (g6 && !(first && motionInView(g6))) gsap.from(g6, { scale: .86, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: g6, start: "top 85%" } });
   var rows = g6 ? [] : [].slice.call(viz.querySelectorAll(".vz-r:not(.vz-ax),.or-bar")), bars = viz.querySelectorAll(".vz-span,.or-bt i");
   /* data-nocount: the block brings its own D3 motion, so the row fade does not apply */

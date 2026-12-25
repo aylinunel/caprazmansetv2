@@ -60,7 +60,7 @@ function hmEvent(H) {
   var e = EV[S.e], all = hmHeads(S).sort(function (a, b) { return a.d < b.d ? -1 : 1; }), on = S.groups[1][1][0], first = S.groups[0][0], key = function (i) { var s = ART[i].s; return bloc(s) === "none" ? 999 : SRC[s].lean; };
   var chips = function (ids) { return '<div class="hm-chips">' + ids.slice().sort(function (a, b) { return key(a) - key(b); }).map(function (i) { return '<button type="button" class="chip" data-hm-say="' + i + '" aria-pressed="' + (i === on) + '">' + hmSq(bloc(ART[i].s)) + esc(srcName(ART[i].s)) + "</button>"; }).join("") + "</div>"; };
   var a0 = all[0], a1 = all[all.length - 1];
-  return '<section class="wrap hm-step" id="hm-olay"><div class="hm-sh"><h2>Bir olay: ' + all.length + " kurum, " + S.groups.length + " ortak söyleyiş</h2><p>" + esc(storyLabel(e)) +
+  return '<section class="wrap hm-step" id="hm-olay"><div class="hm-sh"><h2>Bir olay: ' + all.length + " kurum, " + S.groups.length + " ortak söyleyiş</h2><p>" + evA(e) +
     ". Başlıkları son iki kelimelerine göre grupladık; Türkçede cümlenin yükü sonda toplanır. Bir kuruma " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ', başlığını okuyun.</p></div><div class="hm-ev"><div class="hm-panel"><div class="hm-pin" id="hm-say" aria-live="polite" data-first="' + esc(first) + '">' + hmPanel(on, first) +
     '</div></div><div class="hm-says">' + S.groups.map(function (g) { return '<div class="hm-say"><h3>… ' + esc(hmEnd(ART[g[1][0]].t)) + ' <span class="hm-meta">' + g[1].length + " kurum</span></h3>" + chips(g[1]) + "</div>"; }).join("") +
     (S.rest.length ? '<div class="hm-say"><h3>Kendi söyleyişiyle <span class="hm-meta">' + S.rest.length + " kurum</span></h3>" + chips(S.rest) + "</div>" : "") + hmLegend() + "</div></div>" +
