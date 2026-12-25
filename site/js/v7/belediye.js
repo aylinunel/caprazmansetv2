@@ -39,7 +39,7 @@ function beFlow() {
   var L = muniFacts(D.MC.rows).last, to = function (e, t) { return L.filter(function (r) { return r.elected_as === e && (!t || r.to_party === t); }).length; };
   var seen = beCount(L, function (r) { return r.elected_as + "|" + r.to_party; });
   var yeni = L.filter(function (r) { return r.to_party === "Yeni Parti"; });
-  return { id: "belediye-akis",
+  return { id: "belediye-akis", guess: { q: "CHP’nin kazanıp sonra el değiştiren belediyelerin yüzde kaçı AK Parti’ye geçti?", v: to("CHP", BE_AK) / to("CHP") },
     claim: "CHP’nin kazanıp sonra el değiştiren <b>" + orN(to("CHP")) + "</b> belediyenin <b>" + orNS(to("CHP", "Yeni Parti")) + "</b> Yeni Parti’ye, <b>" + orNS(to("CHP", BE_AK)) + "</b> AK Parti’ye geçti, <b>" + orNS(to("CHP", "independent")) +
       "</b> bağımsız kaldı. Listedeki YRP belediyelerinin ise neredeyse tamamı AK Parti’ye geçti (<b>" + orN(to("YRP")) + "</b> belediyenin <b>" + orNS(to("YRP", BE_AK)) + "</b>).",
     viz: aiBox("be-flow", "2024’te kazanan partiden son kayıtlı değişikliğe akış, " + L.length + " belediye. Aynı veri tabloda"),

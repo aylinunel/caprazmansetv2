@@ -145,6 +145,7 @@ function stageBuild() {
   v3scrub();
   var home = D.T.home = homeStories(D.E, DAYS[DAYS.length - 1], function (e) { return v3isIlanEvent(e) ? [] : e.s.map(function (s) { return artOf(e, s); }).filter(Boolean); }, bloc);
   home.blind = ["left", "right"].map(function (s) { return orEvents().filter(function (e) { return e.bs === s; }).length; });
+  home.days = topByDay(orEvents(), DAYS).map(function (e) { return e && { i: e.i, t: storyLabel(e), s: e.s }; }); /* the strip of days, readable without the index */
   var week = {}; home.top.map(function (t) { return t[0]; }).concat([home.twin, home.say, home.gap].map(function (x) { return x && x.e; })).forEach(function (i) { week[i] = 1; }); /* what the home page shows */
   var X = D.E.map(function (e) { /* what lists and cards say about an event without its headlines */
     var v = evx(e);

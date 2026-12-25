@@ -102,7 +102,7 @@ function orFindCoverage() {
         (ev.length ? orEvList(ev.slice(0, 8)) : '<p class="or-hint">Bu aralıkta olay yok.</p>'); } });
   var tb = []; for (var i = 0; i < 10; i++) tb.push([i * 10, i * 10 + 10, 0]);
   C.pts.forEach(function (p) { tb[Math.min(9, Math.floor(p.v / 10))][2]++; });
-  return { id: "secim-kapsama",
+  return { id: "secim-kapsama", guess: { q: "Olayların yüzde kaçını soldaki hiçbir kurum vermedi?", v: C.zl / C.n },
     claim: "<b>" + orN(C.n) + "</b> olayın <b>" + orNS(C.zl, "i") + "</b> (" + orPc(C.zl / (C.n || 1)) + ") solda yer alan hiçbir kurum vermedi; sağdaki hiçbir kurumun vermediği olay yalnızca <b>" + orN(C.zr) + "</b>.",
     viz: cols,
     read: "Soldan sağa: olayı veren kurumlar içinde solda yer alanların payı; yükselti o paydaki olay sayısı. Turuncu çizgi, solun bütün kurumlar içindeki payı.",
@@ -261,7 +261,7 @@ function orFindRange() {
       var es = ev.filter(function (e) { var p = e.p || 0; return p >= a && p < b; }).sort(function (x, y) { return y.p - x.p || y.s.length - x.s.length; });
       return "<p><b>Aralık " + Math.round(a) + "–" + Math.min(100, Math.round(b)) + " puan</b> olan " + orN(es.length) + " olay. En geniş " + Math.min(8, es.length) + ":</p>" +
         (es.length ? orEvList(es.slice(0, 8), function (e) { return "aralık " + e.p; }) : '<p class="or-hint">Bu aralıkta olay yok.</p>'); } });
-  return { id: "dil-aralik",
+  return { id: "dil-aralik", guess: { q: "Olayların yüzde kaçında kurumların başlıkları benzer tonda?", v: low / n },
     claim: "Olayların <b>" + orPcS(low / n, "de") + "</b> kurumların başlıkları benzer tonda; <b>" + orN(hi4) + "</b> olayda en sakin ve en yüklü başlık arasında 40 puan ya da daha fazla fark var.",
     viz: cols,
     read: "Soldan sağa: aynı olaydaki en sakin ve en yüklü başlığın puan farkı; yükselti o farktaki olay sayısı.",
@@ -631,7 +631,7 @@ function orFindBlocLag() {
         ticks: (function () { var m = Math.ceil(Math.max.apply(null, rows.map(function (r) { return B[r[0]].medLag; })) / 60) * 60, t = []; for (var v = 0; v <= m; v += 60) t.push(v); return t; })(),
         fmt: function (v) { return v ? orN(v / 60) + " sa" : "0"; }, lw: 130, vw: 64, axis: "Pay satırlarındaki yatay çizgi %95 güven aralığıdır (Wilson, 1927); olay sayısı az olan yönde aralık geniştir." });
   var lr = B["left>right"], rl = B["right>left"];
-  return { id: "hiz-blok",
+  return { id: "hiz-blok", guess: lr && rl && { q: "Soldaki bir kurumun ilk verdiği olayların yüzde kaçını sağdan en az bir kurum da verdi?", v: lr.coveredShare },
     claim: lr && rl ? "Soldaki bir kurumun ilk verdiği olayların <b>" + orPcS(lr.coveredShare, "i") + "</b> sağdan en az bir kurum da verdi; sağın ilk verdiklerinin <b>" + orPcS(rl.coveredShare, "i") + "</b> soldan biri verdi." : "Blok geçişi verisi yok.",
     viz: viz,
     read: "Her satır bir yön; üstte karşı bloktan en az bir kurumun da verdiği olayların payı, altta karşı bloğun ne kadar sonra yetiştiği.",

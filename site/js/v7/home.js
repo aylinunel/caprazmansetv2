@@ -73,12 +73,43 @@ function hmWeek(H) {
     (p ? hmPair(e, p) : '<p class="hm-note">Sol ve sağ bloktan birbirine yakın saatte yazılmış iki başlık yok.</p>') + hmLink(e, p) + "</details></li>"; };
   var top = H.top[0], lead = top && EV[top[0]], g = H.gap, ge = g && EV[g.e];
   return '<section class="wrap hm-step" id="bu-hafta"><div class="hm-sh"><h2>Bir hafta: ' + orN(H.n) + " yeni olay</h2><p>" + (same ? +H.from.slice(8, 10) + "–" : hmDay(H.from) + " – ") + hmDay(day) + ". Her kare bir olay. " + ([H.twin, H.say].filter(Boolean).length > 1 ? "Belirgin iki kare, yukarıda okuduğunuz iki olay; yerleri temsilî." : "") +
-    '</p></div><canvas class="hm-field" data-n="' + H.n + '" data-k="week" role="img" aria-label="' + orN(H.n) + ' kare, her biri bir olay"></canvas>' +
+    '</p></div><canvas class="hm-field" data-n="' + H.n + '" role="img" aria-label="' + orN(H.n) + ' kare, her biri bir olay"></canvas>' +
     (lead ? '<h3 class="hm-sub">En çok kurumun haber yaptığı ' + H.top.length + " olay</h3>" + hmLegend() + '<div class="hm-week"><div class="hm-lead"><p class="hm-big">' + lead.s.length + " <span>kurum</span></p>" + hmUnits(lead) + "<h4><a href=\"#" + olayRoute(lead) + '">' + esc(storyLabel(lead)) + "</a></h4>" + (top[1] ? hmPair(lead, top[1]) : "") + hmLink(lead, top[1]) + "</div>" +
       (ge ? '<div class="hm-gapst"><p class="hm-meta">Yukarıdakiler dışında en büyük puan farkı</p><p class="hm-big">' + g.gap + " <span>puan</span></p>" + hmPair(ge, g) + hmLink(ge, g) + "</div>" : "") +
       (H.top.length > 1 ? '<ol class="hm-rest" start="2">' + H.top.slice(1).map(row).join("") + "</ol>" : "") + "</div>" : '<p class="hm-note">Bu hafta en az 6 kurumun verdiği olay yok.</p>') +
     '<p class="hm-note">Daha çok başvuru, sınav, maç saati ya da fiyat rehberi olarak verilen olaylar burada yok; Olaylar sayfasında duruyor.</p><p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
 }
+/* The season as a strip of days. Every line has the same height: event counts also grow with our own collecting, so height would mislead. */
+function hmDays() {
+  var HMD = D.T.home.days;
+  var at = HMD.reduce(function (m, e, i) { return e && (!HMD[m] || e.s.length > HMD[m].s.length) ? i : m; }, 0), months = {};
+  DAYS.forEach(function (d) { months[d.slice(0, 7)] = (months[d.slice(0, 7)] || 0) + 1; });
+  return '<div class="hm-days"><div class="hm-day">' + hmDayPanel(at) + '</div><div class="hm-strip"><input type="range" min="0" max="' + (DAYS.length - 1) + '" value="' + at + '" aria-label="Gün seçin" aria-valuetext="' + esc(hmDayText(at)) + '"><div class="hm-bars" aria-hidden="true">' +
+    DAYS.map(function (d, i) { return i === at ? '<i class="on"></i>' : "<i></i>"; }).join("") + '</div></div><div class="hm-months" aria-hidden="true">' +
+    Object.keys(months).map(function (m) { return '<span style="flex:' + months[m] + ' 1 0">' + V3MONTH[m.slice(5) - 1] + "</span>"; }).join("") +
+    '</div><p class="hm-act"><button type="button" class="chip" data-hm-day="-1">← Önceki gün</button><button type="button" class="chip" data-hm-day="1">Sonraki gün →</button></p></div>';
+}
+function hmDayText(i) { var e = D.T.home.days[i]; return hmDay(DAYS[i]) + (e ? ": " + e.t + ", " + e.s.length + " kurum" : ": olay yok"); }
+function hmDayPanel(i) {
+  var e = D.T.home.days[i];
+  return '<p class="hm-big">' + hmDay(DAYS[i]) + "</p><div>" + (e ? '<h3><a href="#/olay?e=' + e.i + '">' + esc(e.t) + '</a></h3><p class="hm-meta">Günün en çok verilen olayı: ' + e.s.length + " kurum</p>" + hmUnits(e) + hmLegend() : '<p class="hm-note">Bu gün için olay yok.</p>') + "</div>";
+}
+function hmDaySet(i) {
+  var r = document.querySelector(".hm-strip input"); i = Math.max(0, Math.min(DAYS.length - 1, i));
+  r.value = i; r.setAttribute("aria-valuetext", hmDayText(i));
+  document.querySelector(".hm-day").innerHTML = hmDayPanel(i);
+  var bars = document.querySelector(".hm-bars"); bars.querySelector(".on").classList.remove("on"); bars.children[i].classList.add("on");
+}
+/* The strip follows the finger itself: a range thumb one day wide is too thin to grab. The input stays for the keyboard. */
+function hmDrag(ev) {
+  var s = ev.target.closest && ev.target.closest(".hm-strip"); if (!s || ev.type === "pointermove" && !ev.buttons) return;
+  if (ev.type === "pointerdown") s.setPointerCapture(ev.pointerId);
+  var b = s.getBoundingClientRect(), i = Math.floor((ev.clientX - b.left) / b.width * DAYS.length);
+  if (i !== +s.querySelector("input").value) hmDaySet(i);
+}
+document.addEventListener("pointerdown", hmDrag);
+document.addEventListener("pointermove", hmDrag);
+document.addEventListener("input", function (ev) { if (ev.target.matches(".hm-strip input")) hmDaySet(+ev.target.value); });
 function hmSeason(H) {
   var c = D.meta.counts, T = ADV && ADV.topics, P = D.AIX && D.AIX.profile, h = "";
   if (T) {
@@ -91,8 +122,7 @@ function hmSeason(H) {
     var tested = P.matrix.filter(function (x) { return x.rho != null; }), sig = tested.filter(proSig), k = proKey()[0];
     if (k) two += "<div><h3>Kurum ölçüleri arasındaki " + tested.length + " ilişkiden " + sig.length + ' tanesi şansla açıklanamayacak kadar güçlü.</h3><div class="hm-rel" aria-hidden="true">' + '<i class="on"></i>'.repeat(sig.length) + "<i></i>".repeat(tested.length - sig.length) + "</div><p>Kurumları " + P.measures.length + " ölçüde karşılaştırdık. En güçlüsü: " + esc(proPlain(k)) + ". " + yzBadge() + '</p><a class="lnk hm-more" href="#/oruntu">Örüntülere bak</a></div>';
   }
-  return '<section class="wrap hm-step" id="hm-donem"><div class="hm-sh"><h2><span class="hm-nw">' + hmDay(DAYS[0]) + " – " + hmDay(DAYS[DAYS.length - 1]) + ":</span> " + orN(c.articles) + " başlık</h2><p>" + D.meta.sources.length + " kurum, " + orN(D.nE) + ' olay. <span class="hm-wide">Her nokta bir olay;</span><span class="hm-slim">Bu kez her kare yaklaşık on olay;</span> en alttaki belirgin şerit, bu hafta eklenenler.</p></div>' +
-    '<canvas class="hm-field" data-n="' + D.nE + '" data-w="' + H.n + '" role="img" aria-label="' + orN(D.nE) + " olay; bu hafta eklenen " + orN(H.n) + ' tanesi belirgin"></canvas>' + h + '<div class="hm-find2">' + two + "</div></section>";
+  return '<section class="wrap hm-step" id="hm-donem"><div class="hm-sh"><h2><span class="hm-nw">' + hmDay(DAYS[0]) + " – " + hmDay(DAYS[DAYS.length - 1]) + ":</span> " + orN(c.articles) + " başlık</h2><p>" + D.meta.sources.length + " kurum, " + orN(D.nE) + ' olay. Her çizgi bir gün; birini seçin, o gün en çok kurumun verdiği olayı görün.</p></div>' + hmDays() + h + '<div class="hm-find2">' + two + "</div></section>";
 }
 function pgHome7() {
   var H = D.T.home, day = DAYS[DAYS.length - 1], w = new Date(day + "T00:00Z").toLocaleDateString("tr", { weekday: "long", timeZone: "UTC" });
@@ -103,15 +133,14 @@ function pgHome7() {
     '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/oruntu?q=yz">AI ne buldu</a>' : "") + "</p></section></div>";
 }
 
-/* One square per event. On a phone the archive draws one square per ten, so the marks stay visible. */
+/* One square per event of the week. */
 function hmDraw(c) {
   var w = c.clientWidth; if (!w) return;
-  var sm = innerWidth < 861, n = +c.dataset.n, week = c.dataset.k, on = +c.dataset.w || 0, r = Math.max(2, devicePixelRatio || 1);
-  if (!week && sm) { n = Math.round(n / 10); on = Math.round(on / 10); }
-  var pitch = week ? (sm ? 7 : 13) : sm ? 6 : 4, gap = week ? (sm ? 1.6 : 3) : sm ? 1.5 : 1.3, cols = Math.floor((w + gap) / pitch), p = (w + gap) / cols, h = Math.ceil(n / cols) * p, g = c.getContext("2d"), css = getComputedStyle(c);
+  var sm = innerWidth < 861, n = +c.dataset.n, r = Math.max(2, devicePixelRatio || 1), pitch = sm ? 7 : 13, gap = sm ? 1.6 : 3;
+  var cols = Math.floor((w + gap) / pitch), p = (w + gap) / cols, h = Math.ceil(n / cols) * p, g = c.getContext("2d"), css = getComputedStyle(c);
   c.style.height = h + "px"; c.width = w * r; c.height = h * r; g.scale(r, r);
   for (var i = 0; i < n; i++) {
-    g.fillStyle = css.getPropertyValue((week ? i === cols * 2 + 4 || i === cols * 4 + 9 : i >= n - on) ? "--ink" : "--mist");
+    g.fillStyle = css.getPropertyValue(i === cols * 2 + 4 || i === cols * 4 + 9 ? "--ink" : "--mist");
     g.fillRect(i % cols * p, Math.floor(i / cols) * p, p - gap, p - gap);
   }
 }
@@ -129,13 +158,14 @@ function homeMount(root) {
   HM = [ro, mo, io];
 }
 document.addEventListener("click", function (ev) {
-  var t = ev.target.closest && ev.target.closest("[data-hm-go],[data-hm-read],[data-hm-say]"); if (!t) return;
+  var t = ev.target.closest && ev.target.closest("[data-hm-go],[data-hm-read],[data-hm-say],[data-hm-day]"); if (!t) return;
   if (t.dataset.hmGo) { /* the address stays "#/": a plain anchor would leave the page */
     ev.preventDefault();
     var to = document.getElementById(t.dataset.hmGo);
     if (MOTION.lenis) MOTION.lenis.scrollTo(to, { offset: -parseFloat(getComputedStyle(to).scrollMarginTop) });
     else to.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  } else if (t.dataset.hmRead) {
+  } else if (t.dataset.hmDay) hmDaySet(+document.querySelector(".hm-strip input").value + +t.dataset.hmDay);
+  else if (t.dataset.hmRead) {
     var box = t.closest(".hm-word");
     box.classList.remove("play"); void box.offsetWidth; box.classList.add("play"); /* plays the arrival again */
     [].forEach.call(box.querySelectorAll("[data-hm-read]"), function (b) { b.setAttribute("aria-pressed", b === t); });

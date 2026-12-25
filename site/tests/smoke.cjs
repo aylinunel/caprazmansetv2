@@ -287,6 +287,13 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
       if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
     }
+    if (["#/oruntu?q=secim", "#/oruntu?q=dil", "#/oruntu?q=hiz", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye"].includes(route)) { /* guess first: the answer waits, one press shows it, and the question is asked once */
+      const look = () => page.evaluate(() => { const s = document.querySelector(".v7-find:has(.gs)"), c = s && s.querySelector(".v7-claim"); return !s ? "none" : [!!s.querySelector(".gs-ask"), getComputedStyle(c).visibility, c.offsetHeight > 0, (s.querySelector(".gs-a") || {}).textContent || "", document.querySelectorAll(".gs-ask").length].join("|"); });
+      const ask = await look();
+      if (await page.$(".gs-ask")) { await page.focus(".gs-ask input"); await page.keyboard.press("ArrowRight"); await page.click("[data-gs-go]"); }
+      const ans = await look(); await page.reload(); await until(page, () => document.querySelector(".v7-find .v7-claim")); await sleep(1500); const again = await look();
+      if (ask !== "true|hidden|false||1" || !/^false\|visible\|true\|Tahmininiz %51, yanıt %\d+\.\|0$/.test(ans) || again !== ans) fails.push(`${tag}: guess first: ${ask} / ${ans} / ${again}`);
+    }
     if (route === "#/kurumlar") {   // an outlet without a placement never looks like the centre, and the legend names its look
       const bad = await page.evaluate(() => {
         const row = (k) => document.querySelector(`.vz-r[data-k="${k}"] .vz-d`), key = (document.querySelector("#cmean .vz-key") || {}).textContent || "";
@@ -582,7 +589,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (m.l < 0 || m.r < 0 || w > 860 && m.l + m.r > w * .08) fails.push(`${tag}: masthead does not fill the window: left ${m.l}, right ${m.r}`);
       if (m.h1 !== "Aynı olay, farklı manşet.") fails.push(`${tag}: masthead reads "${m.h1}"`);
       if (m.over) fails.push(`${tag}: home horizontal scroll`);
-      if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.fields !== "true,true" || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
+      if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.fields !== "true" || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
       if (m.news !== "#/olaylar,#/yontem,#/oruntu?q=yz") fails.push(`${tag}: home end links wrong: ${m.news}`);
       if (!/^\d\.\d · statik anlık görüntü · \d{4}-\d\d-\d\d$/.test(m.foot)) fails.push(`${tag}: footer lacks the version or the build date: ${m.foot}`);
       if (/NaN|undefined|\[object|" \+ /.test(m.text)) fails.push(`${tag}: homepage text shows leaked code`);
@@ -602,6 +609,11 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         const go = await q(() => [Math.round(document.getElementById("bu-hafta").getBoundingClientRect().top), location.hash, document.documentElement.classList.contains("lenis")]);
         if (Math.abs(go[0]) > 90 || go[1] !== "#/" || !go[2]) fails.push(`${tag}: ladder did not glide to the week with Lenis (top, hash, lenis): ${go}`);
       }
+      /* the day strip: a press picks its day, the keys and the button move one day, the panel and the spoken text follow */
+      const strip = await page.$(".hm-strip"); await strip.scrollIntoViewIfNeeded(); await sleep(400);
+      const box = await strip.boundingBox(), day = () => q(() => { const r = document.querySelector(".hm-strip input"), b = [...document.querySelectorAll(".hm-bars i")]; return [r.value, b.findIndex((x) => x.classList.contains("on")), r.getAttribute("aria-valuetext").startsWith(document.querySelector(".hm-day .hm-big").textContent + ":"), b.length === Object.keys(CM.data.meta.perDay).length].join(); });
+      await page.mouse.click(box.x + 1, box.y + 30); const d0 = await day(); await page.focus(".hm-strip input"); await page.keyboard.press("ArrowRight"); const d1 = await day(); await page.click('[data-hm-day="1"]'); const d2 = await day();
+      if ([d0, d1, d2].join(" ") !== "0,0,true,true 1,1,true,true 2,2,true,true") fails.push(`${tag}: day strip ${d0} / ${d1} / ${d2}`);
       /* a week with no stories still draws */
       await q(() => { window.__H = CM.data.T.home; CM.data.T.home = { ...window.__H, n: 0, twin: null, twins: 0, say: null, top: [], gap: null }; location.hash = "#/yontem"; });
       await sleep(600); await q(() => { location.hash = "#/"; }); await until(page, () => document.querySelector(".hm-mast"));
