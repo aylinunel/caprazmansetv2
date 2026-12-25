@@ -1,8 +1,8 @@
 # 117 Turkish mayors joined AK Parti
 
-**117 mayors or acting mayors joined AK Parti between 31 March 2024 and 25 December 2026.** Of these, 4 run metropolitan cities, 2 run provincial centres, 78 run districts and 33 run towns. That total and split match the figures Evrensel published on 19 November 2026 ([Evrensel](https://www.evrensel.net/haber/6010285/4-u-buyuksehir-117-belediye-transferlerle-akp-ye-gecti-isim-isim-akp-ye-gecen-belediye-baskanlari)). **Another 10 municipalities passed to AK Parti without the elected mayor switching:** 8 by council vote and 2 by court order. So 127 municipalities moved to AK Parti in all, and 56 of them were won by CHP in 2024. The state also put trustees in 13 municipalities, 10 won by DEM and 3 by CHP. Traffic the other way was small: we found 3 mayors who joined CHP, 1 who joined MHP and 4 who left AK Parti. The big gap is Yeni Parti. It claimed 232 to 252 mayors, and we recorded only 18. The last ceremony we found was on 19 November 2026; the only later change to AK Parti we found was Eyüpsultan, on 4 December.
+**117 mayors or acting mayors joined AK Parti between 31 March 2024 and 25 December 2026.** Of these, 4 run metropolitan cities, 2 run provincial centres, 78 run districts and 33 run towns. That total and split match the figures Evrensel published on 19 November 2026 ([Evrensel](https://www.evrensel.net/haber/6010285/4-u-buyuksehir-117-belediye-transferlerle-akp-ye-gecti-isim-isim-akp-ye-gecen-belediye-baskanlari)). **Another 10 municipalities passed to AK Parti without the elected mayor switching:** 8 by council vote and 2 by court order. So 127 municipalities moved to AK Parti in all, and 56 of them were won by CHP in 2024. The state also put trustees in 13 municipalities, 10 won by DEM and 3 by CHP. Traffic the other way was small: we found 3 mayors who joined CHP, 1 who joined MHP and 4 who left AK Parti. The largest move of all was from CHP to Yeni Parti, a party founded in July 2026: we recorded 213 municipalities, most of them from a single list, and about 30 towns are still missing.
 
-**How to read this report.** All our counts come from a script run on the project table `validation/turkishlab/data/municipality_changes.tsv` (204 rows, 188 municipalities). "Elected as" means the party that won on 31 March 2024. Many mayors sat as independents before joining a new party. † marks a row we hold with medium confidence. "Acting" means a mayor put in place by a council vote or a court order, not by voters. YRP is Yeniden Refah, and DP is Demokrat Parti. Yeni Parti is an opposition party that many CHP mayors joined in 2026. An arrest or suspension is not a finding of guilt.
+**How to read this report.** All our counts come from a script run on the project table `validation/turkishlab/data/municipality_changes.tsv` (400 rows, 381 municipalities). "Elected as" means the party that won on 31 March 2024. Many mayors sat as independents before joining a new party. † marks a row we hold with medium confidence. "Acting" means a mayor put in place by a council vote or a court order, not by voters. YRP is Yeniden Refah, and DP is Demokrat Parti. Yeni Parti is an opposition party that many CHP mayors joined in 2026. An arrest or suspension is not a finding of guilt.
 
 ## Most joiners came from CHP and YRP
 
@@ -187,9 +187,9 @@ A trustee (*kayyum*) is appointed by the state. This is not a party switch, but 
 
 Some papers give 5 June for Hakkari and 30 October for Esenyurt. One paper reports that Mardin and Siirt were since handed back, which would leave 11 trustees ([Yeni Birlik](https://www.gazetebirlik.com/gundem/kayyum-atanan-belediyelerde-gozler-yeni-kararlarda-iade-sinyali-geldi/1128177)). We saw that only in a search result and did not confirm it.
 
-## 21 mayors left a party and stayed outside
+## 22 mayors left a party and stayed outside
 
-**21 mayors left the party they stood for, or a later one, and had joined no other when last seen.** The largest group is Ankara: the metropolitan mayor and 8 district mayors left CHP on 23 September 2026. "When leaving" in the table means we found no later report. It does not prove that the mayor is still independent today. Sources conflict on Bartın: a local paper calls the mayor independent on 16 December, but Doğruluk Payı's list of 20 November names only Ankara, Kilis and Muğla among CHP-won provincial centres ([Doğruluk Payı](https://www.dogrulukpayi.com/bulten/2024-yerel-secimlerinden-bu-yana-turkiye-de-belediye-yonetimlerinin-degisimi)).
+**22 mayors or acting mayors left the party they stood for, or a later one, and had joined no other when last seen.** The largest group is Ankara: the metropolitan mayor and 8 district mayors left CHP on 23 September 2026. "When leaving" in the table means we found no later report. It does not prove that the mayor is still independent today. Sources conflict on Bartın: a local paper calls the mayor independent on 16 December, but Doğruluk Payı's list of 20 November names only Ankara, Kilis and Muğla among CHP-won provincial centres ([Doğruluk Payı](https://www.dogrulukpayi.com/bulten/2024-yerel-secimlerinden-bu-yana-turkiye-de-belediye-yonetimlerinin-degisimi)).
 
 | Left on | Municipality | Province | Mayor | Left party | Last seen without a party | Source |
 |---|---|---|---|---|---|---|
@@ -207,6 +207,7 @@ Some papers give 5 June for Hakkari and 30 October for Esenyurt. One paper repor
 | 2026-09-23 | Şereflikoçhisar† | Ankara | Mustafa Koçak | CHP | when leaving; status not stated | [Milli Gazete](https://www.milligazete.com.tr/ankarada-chpden-istifa-eden-belediye-baskanlari-kimler-kac-baskan-ayrildi-hangi-ilceler-bagimsiz-oldu) |
 | 2026-10-01 | Alanya | Antalya | Osman Tarık Özçelik | CHP | 13 Oct 2026 | [Yeni Alanya](https://www.yenialanya.com/alanya-belediye-baskani-ozcelikten-parti-degisikligi-aciklamasi) |
 | 2026-10-02 | Çiftlik | Niğde | Arif Çakıl | CHP | when leaving | [Sözcü](https://www.sozcu.com.tr/bir-belediye-baskani-daha-chp-den-istifa-etti-p365549) |
+| by 2026-10-10 | Giresun† | Giresun | Alptuğ Kaan Kara (acting) | Yeni Parti | when leaving | [12punto](https://12punto.com.tr/gundem/giresun-belediye-baskanvekili-kara-yeni-partiden-istifa-etti-155165) |
 | 2026-10-16 | Muğla | Muğla | Ahmet Aras | CHP | 20 Nov 2026 | [Milli Gazete](https://www.milligazete.com.tr/ahmet-aras-chpden-istifa-etti-gorevine-bagimsiz-devam-edecek) |
 | 2026-10-18 | Kasrik† | Şırnak | Sadun Şanlı | CHP | when leaving; independence "expected" | [Karar](https://www.karar.com/guncel-haberler/sirnakta-kasrik-belediye-baskani-sadun-sanli-chpden-istifa-etti-2079186) |
 | 2026-10-19 | Karaburun | İzmir | İlkay Girgin Erdoğan | Yeni Parti | when leaving | [Kısa Dalga](https://kisadalga.net/haber/gundem/karaburun-belediye-baskani-erdogan-yeni-partiden-istifa-etti-bagimsiz-devam-edecegim-141037) |
@@ -226,7 +227,7 @@ We found no case where one of them joined another party. The mayors of Adapazar�
 | 2026-04-04 | Köşk | Aydın | Nuri Güler | stayed mayor; nothing found after April 2026 | [Karar](https://www.karar.com/guncel-haberler/kosk-belediye-baskani-nuri-guler-ak-partiden-istifa-etti-2040207) |
 | 2026-07-06 | Gebeceler | Afyonkarahisar | İsa Atay | left the office too; successor not found | [Türkiye](https://www.turkiyegazetesi.com.tr/politika/afyonkarahisarda-ak-partili-belediye-baskani-istifa-etti-1801599) |
 
-## Moves to CHP and MHP were few; Yeni Parti is undercounted
+## Moves to CHP and MHP were few; most of CHP’s went to Yeni Parti
 
 ### CHP gained 3 mayors
 
@@ -244,9 +245,17 @@ This rests on one social media post by a news outlet.
 |---|---|---|---|---|---|---|
 | 2024-09 (month only) | Görümlü† | Şırnak | town | Şükrü Bakış | İYİ | [Habertürk on X](https://x.com/Haberturk/status/1840075934340186176) |
 
-### Yeni Parti: only 18 recorded, far from complete
+### Yeni Parti: 213 moves recorded, about 30 towns missing
 
-**Do not read this table as a list of Yeni Parti mayors.** The party claimed 232 mayors on 7 August 2026 ([Türkiye](https://www.turkiyegazetesi.com.tr/gundem/chpnin-28-sehirde-belediyesi-kalmadi-232-baskan-yeni-partiye-gecti-1807891)), seen only in a search result. It claimed 252 in early September ([Cumhuriyet](https://www.cumhuriyet.com.tr/turkiye/butlan-krizinde-14-baskan-akp-ye-gecti-2536554)). Headlines of 27 October in our project data said 242. We found no December figure and no public list of names. All 18 rows are medium confidence, and some rest on a headline alone.
+**213 moves to Yeni Parti are in the table, and 212 of those places were still with the party at the last change we know of.** They are 3 metropolitan cities, 16 provincial centres, 184 districts and 9 towns. The exception is Giresun: its acting mayor, Alptuğ Kaan Kara, left the party in October 2026.
+
+**Most of these rows rest on one list.** Doğruluk Payı, a fact-checking site, published maps of every province and district with the party in charge, updated on 20 November 2026 ([Doğruluk Payı](https://www.dogrulukpayi.com/bulten/2024-yerel-secimlerinden-bu-yana-turkiye-de-belediye-yonetimlerinin-degisimi)). It gives Yeni Parti 203 places and covers no towns. That list agreed with ours on 127 of the 138 places both had before this update. We looked for separate reports on 10 of its undated rows picked at random. Five were confirmed (Karabağlar, Çınarcık, Borçka, Konak and Balya), and for five we found nothing. None was contradicted.
+
+**Many dates are only "no later than".** For 91 rows the list says only "July to September 2026", so the table has "by 2026-09-30". Where a news report gave a day or an earlier limit, we used that. All Yeni Parti rows are medium confidence.
+
+**What is missing is mostly towns.** On 7 August 2026 the party counted 232 mayors, 50 of them in towns ([TR Haberleri](https://www.trtv.net/2026/08/09/232-belediye-baskani-yeni-partiye-katildi/)). Elips Haber gave 242 on 4 December ([Elips Haber](https://www.elipshaber.com/chpnin-yerel-secim-zaferi-eridi-395-belediye-baskanindan-kaci-ayrildi)). We could name 9 towns, and found no list of the rest.
+
+These 18 moves were already in the table:
 
 | Date | Municipality | Province | Type | Mayor | Elected as | Source |
 |---|---|---|---|---|---|---|
@@ -268,6 +277,57 @@ This rests on one social media post by a news outlet.
 | 2026-12-08 | Alaplı† | Zonguldak | district | Nuri Tekin | CHP | [Habertürk](https://yerel-haberler.haberturk.com/zonguldak-haberleri/alapli-belediye-baskani-nuri-tekin-ve-9-meclis-uyesi-yeni-partiye-katildi-119545840) |
 | 2026-12-09 | Lalapaşa† | Edirne | district | Zafer Sezgin Geldi | CHP | [ANKA](https://ankahaber.net/haber/lalapasa-belediye-baskani-zafer-sezgin-geldi-yeni-parti-ye-katildi-d5ddbedc) |
 | 2026-12-10 | Nazilli† | Aydın | district | Ertuğrul Tetik | CHP | [ANKA](https://ankahaber.net/haber/nazilli-belediye-baskani-tetik-in-yeni-parti-ye-katildigi-aciklandi-b100dcf2) |
+
+These 195 were added from the list and from news reports. The sources of each are in the project table.
+
+| Province | Municipalities, with the elected or acting mayor in charge |
+|---|---|
+| Adana | Ceyhan: Kadir Aydar, by 2026-07-27; İmamoğlu: Kasım Karaköse, by 2026-09-30 |
+| Afyonkarahisar | Başmakçı: Selçuk Gönüllü, by 2026-09-30; Evciler: Berrin Uğurlu, by 2026-09-30 |
+| Amasya | provincial centre: Turgay Sevindi, 2026-07-29; Taşova: Ömer Özalp, by 2026-09-30 |
+| Ankara | Mamak: Veli Gündüz Şahin, by 2026-09-30; Çankaya: Haldun Güler (acting), by 2026-11-20 |
+| Antalya | Akseki: İlkay Akca, by 2026-09-30; Döşemealtı: Menderes Dal, by 2026-09-30 |
+| Ardahan | provincial centre: Faruk Demir, 2026-07 (month only); Damal: Önder Yolalan (acting), 2026-10-22; Posof: Erdem Demirci, by 2026-09-30 |
+| Artvin | provincial centre: Bilgehan Erdem, 2026-07-30; Borçka: Ercan Orhan, 2026-07-30; Hopa: Utku Cihan, 2026-07-30; Kemalpaşa: Erhan Yılmaz, 2026-07-30; Murgul: Mehmet Yıldırım, 2026-07-30; Yusufeli: Barış Demirci, 2026-07-30 |
+| Aydın | Bozdoğan: Mustafa Galip Özel, by 2026-09-30; Didim: Hatice Gençay, by 2026-09-30; Efeler: Anıl Yetişkin, by 2026-09-30; Germencik: Burak Zencirci, by 2026-09-30; Karacasu: Mustafa Büyükyapıcı, by 2026-09-30; Koçarlı: Özgür Arıcı, by 2026-09-30; Kuyucak: Uğur Doğanca, by 2026-09-30; Kuşadası: Tahsin Demirtaş (acting), by 2026-11-20; Çine: Mehmet Kıvrak, by 2026-09-30 |
+| Balıkesir | Ayvalık: Mesut Ergin, by 2026-07-29; Balya: Orhan Gaga, by 2026-07-29; Bandırma: Dursun Mirza, by 2026-07-27; Burhaniye: Ali Kemal Deveciler, by 2026-07-29; Edremit: Mehmet Ertaş, by 2026-07-29; Erdek: Burhan Karışık, by 2026-07-29; Gömeç: Melih Bağcı, by 2026-07-29; Gönen: İbrahim Palaz, by 2026-07-29; Manyas: Ahmet Duru, by 2026-07-29; Susurluk: Hakan Yıldırım Semizel, by 2026-07-29; Sındırgı: Serkan Sak, by 2026-07-27 |
+| Bilecik | provincial centre: Melek Mızrak Subaşı, 2026-07-28; Bozüyük: Mehmet Talat Bakkalcıoğlu, by 2026-07-27 |
+| Bolu | provincial centre: Mehmet Tuna Özcan (acting), 2026-07-29; Göynük: Ali Oral, by 2026-09-30; Kıbrıscık: Emin Tekemen, by 2026-09-30; Mudurnu: Doğan Onurlu, by 2026-09-30; Seben: Uygar Oturakdaş, by 2026-09-30 |
+| Burdur | provincial centre: Ali Orkun Ercengiz, 2026-07-29; Bucak: Hülya Gümüş, by 2026-09-30; Yeşilova: Okan Kurd, by 2026-09-30 |
+| Bursa | Gemlik: Şükrü Deviren, by 2026-08-04; Harmancık: Haşim Ali Arıkan, by 2026-08-04; Mudanya: Deniz Dalgıç, by 2026-08-04; Mustafakemalpaşa: Şükrü Erdem, by 2026-08-04; Nilüfer: Şadi Özdemir, by 2026-08-04; Osmangazi: Erkan Aydın, by 2026-08-04 |
+| Çanakkale | provincial centre: Muharrem Erkek, 2026-07 (month only); Ayvacık: Mesut Bayram, by 2026-09-30; Bayramiç: Hasan Cem Atılgan, by 2026-09-30; Biga: Alper Şen, by 2026-09-30; Bozcaada: Yahya Göztepe, by 2026-09-30; Gökçeada: Bülent Ecevit Atalay, by 2026-09-30; Çan: Harun Arslan, by 2026-09-30; Kepez (town): Birol Arslan, by 2026-08-05; Çardak (town): Metin Semerci, by 2026-11-04 |
+| Çorum | Kargı: Hamit Dereli, by 2026-09-30; Mecitözü: Veli Aylar, by 2026-09-30 |
+| Denizli | metropolitan city: Bülent Nuri Çavuşoğlu, 2026-07-28; Acıpayam: Levent Yıldırım, by 2026-09-30; Bekilli: Önder Demir, by 2026-09-30; Bozkurt: Birsen Çelik, by 2026-09-30; Buldan: Mehmet Ali Orpak, by 2026-09-30; Güney: Mehmet Ali Eraydın, by 2026-09-30; Kale: Erkan Hayla, by 2026-09-30; Merkezefendi: Osman Bartal (acting), by 2026-11-12; Pamukkale: Ali Rıza Ertemür, by 2026-09-30; Sarayköy: Mehmet Salih Konya, by 2026-09-30; Serinhisar: Osman Kılıç, by 2026-09-30; Tavas: Kadir Tatık, by 2026-09-30; Çal: Ahmet Hakan, by 2026-09-30; Çardak: Ali Altıner, by 2026-09-30; Çivril: Semih Dere, by 2026-09-30 |
+| Edirne | provincial centre: Filiz Gencan Akın, 2026-07-28; Havsa: Hüseyin Özden, by 2026-08-04; Süloğlu: Mehmet Ormankıran, by 2026-09-30; Uzunköprü: Ediz Martin, by 2026-08-04 |
+| Eskişehir | metropolitan city: Ayşe Ünlüce, 2026-08-21; Alpu: Gürbüz Güller, 2026-08-25; Beylikova: Hakan Karabacak, 2026-08 (month only); Mahmudiye: İshak Gündoğan, by 2026-09-30; Odunpazarı: Kazım Kurt, by 2026-07-27; Seyitgazi: Uğur Tepe, 2026-08-25; Tepebaşı: Ahmet Ataç, 2026-08-25; Çifteler: Zehra Konakcı, 2026-08-25 |
+| Giresun | Soğukpınar (town): Mustafa Eyice, by 2026-07-29 |
+| Hatay | Arsuz: Sami Üstün, by 2026-09-30; Defne: Halil İbrahim Özgün, by 2026-07-29; Dörtyol: Bahadır Amaç, by 2026-09-30; Erzin: Ökkeş Elmasoğlu, by 2026-07-27 |
+| İzmir | Bayındır: Davut Sakarsu, by 2026-07-27; Bergama: Tanju Çelik, by 2026-07-27; Beydağ: Şakir Başaran, by 2026-07-27; Bornova: Ömer Eşki, by 2026-07-27; Dikili: Adil Kırgöz, by 2026-07-27; Gaziemir: Ünal Işık, by 2026-07-27; Güzelbahçe: Ayşe Akın (acting), by 2026-07-27; Karabağlar: Helil Kınay, by 2026-07-27; Kemalpaşa: Mehmet Türkmen, by 2026-07-27; Kiraz: Nasuh Coşkun, by 2026-07-27; Konak: Nilüfer Çınarlı Mutlu, by 2026-07-27; Kınık: Sema Bodur, by 2026-07-27; Seferihisar: Fuat Gümüş (acting), by 2026-07-27; Selçuk: Filiz Ceritoğlu Sengel, by 2026-07-27; Tire: Hayati Okuroğlu, by 2026-07-27; Torbalı: Övünç Demir, by 2026-07-27; Urla: Selçuk Balkan, by 2026-07-27; Çeşme: Lal Denizli, by 2026-07-27; Ödemiş: Mustafa Turan, by 2026-07-27 |
+| Kahramanmaraş | Pazarcık: Haydar İkizer, by 2026-09-30 |
+| Karabük | Safranbolu: Elif Köse, by 2026-09-30 |
+| Kars | Selim: İlyas Barış Koç, by 2026-09-30; Susuz: Oğuz Yantemur, by 2026-07-27 |
+| Kastamonu | provincial centre: Hasan Baltacı, 2026-07 (month only); Daday: Selahattin Yanık, by 2026-09-30 |
+| Kırıkkale | provincial centre: Ahmet Önal, 2026-08-01 |
+| Kırklareli | Vize: Ercan Özalp, by 2026-09-30 |
+| Kırşehir | provincial centre: Selahattin Ekicioğlu, 2026-07-29; Akpınar: Şükrü Turgut, by 2026-09-30 |
+| Kocaeli | Derince: Sertif Gökçe, by 2026-09-30; İzmit: Lütfü Obuz (acting), by 2026-11-20; Karamürsel: Ahmet Çalık, by 2026-09-30 |
+| Kütahya | provincial centre: Eyüp Kahveci, 2026-07-29; Dumlupınar: Zekeriya Yılmaz, by 2026-09-30; Şaphane: Lütfi Mutlu, by 2026-09-30 |
+| Malatya | Arapgir: Haluk Cömertoğlu, by 2026-09-30; Arguvan: Ersoy Eren, by 2026-09-30; Doğanşehir: Memet Bayram, by 2026-09-30; Hekimhan: Mehmet Şerif Yıldırım, by 2026-07-27 |
+| Manisa | metropolitan city: Besim Dutlulu, 2026-07-29; Ahmetli: Fuat Mintaş, by 2026-09-30; Akhisar: Ekrem Kayserili, by 2026-11-20; Alaşehir: Ahmet Öküzcüoğlu, by 2026-09-30; Gölmarmara: Cem Aykan, by 2026-09-30; Gördes: İbrahim Büke, by 2026-09-30; Kula: Hikmet Dönmez, by 2026-09-30; Köprübaşı: Fatih Taşlı, by 2026-09-30; Kırkağaç: Üstün Dönmez, by 2026-09-30; Salihli: Mazlum Nurlu, by 2026-09-30; Sarıgöl: Tahsin Akdeniz, by 2026-09-30; Soma: Sercan Okur, by 2026-07-27; Turgutlu: Çetin Akın, by 2026-09-30; Yunusemre: Musa Semih Balaban, by 2026-09-30; Şehzadeler: Hakan Şimşek, by 2026-11-20 |
+| Mersin | Anamur: Durmuş Deniz, by 2026-09-30 |
+| Muğla | Dalaman: Sezer Durmuş, by 2026-09-30; Datça: Aytaç Kurt, by 2026-09-30; Köyceğiz: Ali Erdoğan, 2026-09-14; Menteşe: Gonca Köksal, 2026-08 (month only); Milas: Barbaros Gezgin (acting), 2026-11-03; Ortaca: Evren Tezcan, 2026-08 (month only); Ula: Mehmet Caner, 2026-08 (month only); Yatağan: Mesut Günay, by 2026-09-30 |
+| Nevşehir | Derinkuyu: Taner İnce, by 2026-09-30; Ürgüp: Ali Ertuğrul Bul, by 2026-09-30 |
+| Ordu | Altınordu: Ulaş Tepe, by 2026-09-30; Gürgentepe: Cemil Çoşkun, by 2026-09-30; Kabataş: Bülent Güney, by 2026-09-30; Çamaş: Leyla Çıtır, by 2026-09-30 |
+| Osmaniye | Kadirli: Mustafa Mert Olcar, by 2026-09-30 |
+| Rize | Ardeşen: Enver Atagün, by 2026-09-30; Fındıklı: Ercüment Şahin Çervatoğlu, by 2026-07-27; Pazar: Neşet Çakır, by 2026-09-30 |
+| Samsun | Atakum: Serhat Türkel, by 2026-09-30 |
+| Sinop | provincial centre: Metin Gürbüz, 2026-07-30; Gerze: Osman Belovacıklı, by 2026-09-30 |
+| Sivas | Divriği: Cihan Deniz Akbaş, by 2026-09-30 |
+| Tekirdağ | Malkara: Nergiz Karaağaçlı Öztürk, 2026-08-24; Süleymanpaşa: Volkan Nallar, 2026-08-24; Çorlu: Ahmet Sarıkurt, 2026-08-24; Şarköy: Alpay Var, 2026-08-24 |
+| Trabzon | Beşikdüzü: Burhan Cahit Erdem, by 2026-09-30; Ortahisar: Ahmet Kaya, by 2026-07-27; Yomra: Mustafa Bıyık, by 2026-09-30 |
+| Uşak | provincial centre: Hatice Terekeci Özkan (acting), 2026-07-29; Eşme: Zeki Işık (acting), by 2026-11-20 |
+| Yalova | provincial centre: Mehmet Gürel, 2026-07-30; Çiftlikköy: Adil Yele, 2026-07-30; Çınarcık: Avni Kurt, 2026-07-30; Kadıköy (town): Yılmaz Tavşan, 2026-07-30; Koru (town): Kamil Yaman, 2026-07-30; Subaşı (town): Turan Canbay, 2026-07-30 |
+| Zonguldak | provincial centre: Tahsin Erdem, 2026-07-29; Gökçebey: Vedat Öztürk, by 2026-09-30; Kozlu: Altuğ Dökmeci, by 2026-09-30; Gelik (town): Burhan Sezgin, 2026-10-06; Muslu (town): Fırat Kabadayı, 2026-10-06 |
 
 The table also misses moves we know happened. Karaburun and Tekirdağ had gone from CHP to Yeni Parti before their mayors left it. Çukurova and Eyüpsultan were held by Yeni Parti before they changed hands.
 
@@ -296,11 +356,11 @@ What follows is inference, not reported fact. The CHP spokesman's 53 lies betwee
 
 **Towns are the weakest point.** Köprülü's mayor joined at a provincial congress in February 2025, and the national lists we checked missed it into 2026. Another town could have slipped through the same way. Matching the published totals makes a missed ceremony unlikely. It does not rule out a missed town.
 
-**We do not know every acting mayor's party in December.** We found no move to AK Parti or MHP in Çankaya, İzmit, Manavgat, Kuşadası, Seyhan, Avcılar, Etimesgut, Buca, Güzelbahçe, Seferihisar, Silifke, Silivri, Eşme, Görele, Mezitli or Mersin's Yenişehir. Most of those checks end months before December. For Avcılar we found no 2026 source at all. For Yenişehir, sources disagree on CHP or Yeni Parti. Görele's council still had to elect a full mayor on 1 October ([12punto](https://12punto.com.tr/yerel-haberler/gorelede-belediye-baskanligi-icin-meclis-secimi-bekleniyor-154090)). We found no result.
+**We do not know every acting mayor's party in December.** Doğruluk Payı had Çankaya, İzmit, Kuşadası, Güzelbahçe, Seferihisar and Eşme under Yeni Parti acting mayors on 20 November. We found no move to AK Parti or MHP there, nor in Manavgat, Seyhan, Avcılar, Etimesgut, Buca, Silifke, Silivri, Görele, Mezitli or Mersin's Yenişehir. Most of those checks end months before December. For Avcılar we found no 2026 source at all. For Yenişehir, sources disagree on CHP or Yeni Parti. Görele's council still had to elect a full mayor on 1 October ([12punto](https://12punto.com.tr/yerel-haberler/gorelede-belediye-baskanligi-icin-meclis-secimi-bekleniyor-154090)). We found no result.
 
-**39 of the 204 rows are medium confidence.** They are 18 moves to Yeni Parti, 13 departures, 4 moves to AK Parti, 2 trustees, 1 move to MHP and 1 court order.
+**235 of the 400 rows are medium confidence.** They are 213 moves to Yeni Parti, 14 departures, 4 moves to AK Parti, 2 trustees, 1 move to MHP and 1 court order.
 
-**Some leads are not in the table.** Search results showed that the mayor of Sorgun (Yozgat) left MHP in September 2025 ([Gazete Oksijen](https://gazeteoksijen.com/turkiye/mhp-listeden-dusurduk-dedi-sorgun-belediye-baskani-ekinci-partisinden-istifa-etti-252271)). A local Bartın paper says the mayors of Amasra and Kurucaşile left CHP. Our notes also put the mayor of Menteşe (Muğla) in Yeni Parti from 21 August 2026. We did not confirm these. Departures from İYİ and MHP are probably undercounted, because lists track only moves to AK Parti.
+**Some leads are not in the table.** Search results showed that the mayor of Sorgun (Yozgat) left MHP in September 2025 ([Gazete Oksijen](https://gazeteoksijen.com/turkiye/mhp-listeden-dusurduk-dedi-sorgun-belediye-baskani-ekinci-partisinden-istifa-etti-252271)). A local Bartın paper says the mayors of Amasra and Kurucaşile left CHP. Doğruluk Payı’s maps also show Kaş, Tufanbeyli, Sarıyer and Sancaktepe as no longer with CHP. We did not confirm these. Departures from İYİ and MHP are probably undercounted, because lists track only moves to AK Parti.
 
 **Some pages refused access.** These include pages at Medyascope, Aydınlık, Yeni Ankara, Ekonomim, Tunceli Emek, Dünya, Memurlar and Halk TV. T24 and some İşçi Haber pages also refused us on later checks, so T24's list was not re-checked. Some rows therefore rest on search results or headlines, not on a page we read in full.
 
@@ -310,4 +370,4 @@ One name in the ANKA list, an İdil town mayor called Mehmet Salih İnan, matche
 
 The 117 is a sound count of mayors who changed party. The named lists we could read agree with it once their known gaps are filled. It is too small as a measure of who governs. For that, use 127, and count the 13 trustee appointments separately. For CHP-won places alone, the figure is 56 under AK Parti, plus 3 under trustees.
 
-The weak side is the opposition. We found no list of names for the hundreds of mayors Yeni Parti claims. Until one appears, nobody can use this table to say which CHP-won places are still run by CHP.
+The opposition side is less certain. Of the 278 CHP-won places in the table that changed hands, 200 last went to Yeni Parti, but most of those rows rest on one list and many have only a latest possible date. For towns, the table still cannot say which CHP-won places are run by CHP.
