@@ -82,9 +82,53 @@ async function headerSlice(browser) {
   await page.context().close();
 }
 
+/* counts every time the footer logo opens, across page changes */
+const watch = (page) => page.addInitScript(() => { window.opens = 0;
+  new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(".xfoot-lg.lg-open") && !/lg-open/.test(m.oldValue || "")) window.opens++; }))
+    .observe(document, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true }); });
+const toFoot = (page) => page.evaluate(async () => { for (let i = 0; i < 12; i++) { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 100)); } });
+const footState = (page) => page.evaluate(() => { const e = document.querySelector(".xfoot-lg"), g = e.querySelector("svg"), u = e.querySelector(".lg-up"); if (!u) return null;
+  const q = g.getBoundingClientRect(); let o = 1; for (let n = g; n; n = n.parentElement) o *= +getComputedStyle(n).opacity;
+  return { w: q.width, r: q.right, o, open: getComputedStyle(u).transform !== "none", plate: getComputedStyle(e.querySelector(".lg-plate")).fill, role: g.getAttribute("role"), name: g.getAttribute("aria-label"), svgs: e.querySelectorAll("svg").length,
+    dup: [...document.querySelectorAll("[id^=lg]")].map((x) => x.id).filter((x, i, a) => a.indexOf(x) !== i), scroll: document.documentElement.scrollWidth, win: innerWidth }; });
+
+async function footer(browser) {
+  const bad = (m) => fails.push(`footer: ${m}`), page = await open(browser, { viewport: { width: 1280, height: 800 } }, "#/yontem", watch);
+  if (!(await footState(page))) { bad("no drawn logo"); return page.context().close(); }
+  await page.waitForFunction(() => window.ScrollTrigger && window.Lenis, null, { timeout: 15000 }).catch(() => bad("motion library did not start"));
+  await toFoot(page);
+  await page.waitForFunction(() => window.opens === 1, null, { timeout: 5000 }).catch(() => bad("does not open when it scrolls into view"));
+  await page.waitForTimeout(300); await page.screenshot({ path: path.join(outDir, "footer-open.png") });
+  await page.waitForFunction(() => !document.querySelector(".xfoot-lg.lg-open"), null, { timeout: 5000 }).catch(() => bad("still open after 5 s"));
+  await page.evaluate(() => { location.hash = "#/kurumlar"; }); await page.waitForTimeout(1500); await toFoot(page); await page.waitForTimeout(1000);
+  const n = await page.evaluate(() => window.opens); if (n !== 1) bad(`opened ${n} times in one visit`);
+  for (const w of [1280, 390, 320]) for (const t of ["light", "dark"]) {
+    await page.setViewportSize({ width: w, height: 800 }); await theme(page, t); await toFoot(page);
+    const r = await footState(page);
+    if (r.w < 287.5 || (w > 320 && r.w < 300)) bad(`${w}px: ${r.w} px wide`);
+    if (r.r > r.win || r.scroll > r.win) bad(`${w}px: wider than the window`);
+    if (r.plate !== CREAM) bad(`${t}: plate ${r.plate}`);
+    if (r.role !== "img" || r.name !== "Çapraz Manşet" || r.svgs !== 1) bad(`accessible name or leftover drawing: ${JSON.stringify([r.role, r.name, r.svgs])}`);
+    if (r.dup.length) bad(`repeated ids ${r.dup}`);
+    await page.evaluate(() => scrollBy(0, document.querySelector(".xfoot-lg").getBoundingClientRect().top - 200)); await page.waitForTimeout(150);
+    await page.screenshot({ path: path.join(outDir, `footer-${w}-${t}.png`) });
+  }
+  await page.context().close();
+}
+
+/* the logo must be there, closed, when nothing may or can move */
+async function footerStill(browser, why, opts, before) {
+  const page = await open(browser, { viewport: { width: 1280, height: 800 }, ...opts }, "#/yontem", async (p) => { await watch(p); if (before) await before(p); });
+  await toFoot(page); await page.waitForTimeout(1500);
+  const r = await footState(page);
+  if (!r || r.o !== 1 || r.open) fails.push(`footer, ${why}: ${JSON.stringify(r && [r.o, r.open])}`);
+  await page.context().close();
+}
+
 (async () => {
   const browser = await chromium.launch();
-  await Promise.all([sizes(browser, [1280, 1081, 768], false), sizes(browser, [390, 375, 360, 320], true), headerSlice(browser)]);
+  await Promise.all([sizes(browser, [1280, 1081, 768], false), sizes(browser, [390, 375, 360, 320], true), headerSlice(browser),
+    footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
   await browser.close(); srv.close();
   console.log(fails.length ? fails.map((f) => "FAIL " + f).join("\n") : "logo: all checks passed");
   process.exit(fails.length ? 1 : 0);

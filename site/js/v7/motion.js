@@ -164,16 +164,14 @@ MOTION_K.scene = function (el, first) {
   if (bars.length) tl.from(bars, { scaleX: 0, transformOrigin: "0 50%", duration: .4, stagger: .08, ease: "power2.out" }, .1);
 };
 
-/* Footer mark: three dots bounce and merge on the centre of the real logo mark, the logo scales in, the ring draws around it.
-   The logo is hidden only here, so without the libraries it stays visible. */
-MOTION_K.foot = function (el, first) {
-  var d = [].slice.call(el.querySelectorAll(".fm-dots circle")), logo = el.querySelector(".xfoot-logo"), ring = el.querySelector(".fm-ring");
-  gsap.set(el.querySelector(".fm-dots"), { opacity: 1 }); gsap.set(d, { transformOrigin: "50% 50%" });
-  gsap.set(ring, { strokeDasharray: 1, strokeDashoffset: 1 }); gsap.set(logo, { opacity: 0, scale: .6, transformOrigin: "17px 50%" });
-  gsap.timeline({ scrollTrigger: { trigger: el, start: "top 95%" } })
-    .to(d, { y: -14, duration: .28, ease: "power2.out", stagger: .12, yoyo: true, repeat: 3 })
-    .to(d, { x: function (i) { return [28, 0, -28][i]; }, duration: .5, ease: "power3.inOut" })
-    .to(d, { scale: 0, opacity: 0, duration: .25 }, ">-.1")
-    .to(logo, { opacity: 1, scale: 1, duration: .7, ease: "back.out(1.6)" }, "<")
-    .to(ring, { strokeDashoffset: 0, duration: 1, ease: "power2.inOut" }, ">-.2");
+/* Footer logo: the sliced nameplate opens once per visit when it scrolls into view, then closes. CSS does the moving,
+   so without the libraries, or with reduced motion, the logo simply stays closed. */
+var footPlayed = false; /* the footer is redrawn on every page change */
+MOTION_K.foot = function (el) {
+  if (footPlayed) return;
+  ScrollTrigger.create({ trigger: el, start: "top 95%", once: true, onEnter: function () {
+    footPlayed = true;
+    el.classList.add("lg-open");
+    setTimeout(function () { el.classList.remove("lg-open"); }, 900);
+  } });
 };

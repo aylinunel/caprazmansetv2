@@ -1066,11 +1066,13 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xfoot a{text-decoration:none;display:block;padding:3px 0}
 .xfoot a:hover{text-decoration:underline}
 .xfoot p{font-size:var(--fs-m);line-height:1.55}
-.xfoot-logo{height:34px;width:auto;margin-bottom:12px}
-.xfoot-lg{position:relative;display:inline-block;margin-bottom:12px}
-.xfoot-lg .xfoot-logo{display:block;margin:0}
-.xfoot-fx{position:absolute;left:-4px;top:-4px;width:42px;height:42px;overflow:visible;pointer-events:none}
-.xfoot-fx .fm-dots{opacity:0}
+.xfoot-lg{--lg-plate:#F5F0E3;margin:-10px 0 2px -14px} /* the band is dark in both themes; the drawing has its own margin */
+.xfoot-lg svg{display:block;width:min(400px,100%);height:auto;overflow:visible}
+@media (prefers-reduced-motion:no-preference){
+  .xfoot-lg.lg-open .lg-up{transform:translate(9px,-2px) rotate(-1.8deg)}
+  .xfoot-lg.lg-open .lg-lo{transform:translate(-9px,2px) rotate(1deg)}
+  .xfoot-lg.lg-open .lg-hl{transform:none}
+}
 .xfoot-d{font-family:var(--ff-d);font-size:var(--fs-l)}
 .xfoot .xwm{margin-top:16px}
 .xv1{display:inline-block!important;margin-top:14px;padding:8px 16px!important;border:1px solid #BDB4A0;border-radius:var(--pill);font-size:var(--fs-m)}
@@ -1124,7 +1126,6 @@ th{color:var(--ink);border-bottom-width:3px}
 /* ---- halftone on the other ink surfaces */
 .xsp-band{background-size:6px 6px}
 
-.foot.xfoot{background-size:7px 7px}
 /* a light screen on newsprint for rules and empty triangles of the seam */
 .xsplit{background-size:8px 8px}
 .xsp-p{background:transparent}
@@ -1516,7 +1517,7 @@ h4,.card h3,.xcard h3,.spec-card h3,.v7-fc-t,.v7-wc b,.yn-card h2{font:500 var(-
 .xsp-band{background:var(--band);background-image:none}
 :root[data-theme="dark"] .xsp-band{background:var(--band)}
 
-.foot.xfoot{background:var(--band);background-image:none;color:var(--band-mute)}
+.foot.xfoot{background:radial-gradient(circle,rgba(245,240,227,.09) 1px,transparent 1.5px) 0 0/14px 14px var(--band);color:var(--band-mute)}
 .xfoot h2,.xfoot a,.xfoot .num,.xfoot-d,.xfoot .xwm,.xfoot .xfixlink{color:var(--band-ink)!important}
 .xfoot p{color:var(--band-mute)}
 .xfoot-b{border-top-color:var(--band-line)}

@@ -424,7 +424,7 @@ kind in a registry (`MOTION_K`) and runs them inside one context per page.
 | `scene` | findings | claim pins while its chart draws |
 | `cascade` | cards (outlets, notices, glossary) | staggered rise and 3D tilt under the pointer |
 | `glass` | atmosphere | frosted squares that flicker |
-| `foot` | footer | three dots merge into the logo and a ring draws round it |
+| `foot` | footer | the nameplate logo slices open once per visit, then closes |
 
 The *Nasıl çalışır* page opts out
 of all of this on purpose: it is a quiet methodology page.

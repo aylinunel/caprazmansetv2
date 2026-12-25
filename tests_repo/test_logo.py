@@ -28,6 +28,9 @@ class LogoTest(unittest.TestCase):
                 self.assertIn("#4586EE", svg)
         self.assertIn("lg-name", LOGO["b1"])
 
+    def test_no_old_drawings_are_left(self):
+        self.assertEqual(set(LOGO), {"b1", "c", "cmp"})
+
     def test_plate_and_name_colours_come_from_css(self):
         self.assertNotRegex(LOGO["b1"] + LOGO["c"], r"#FFFDF7|#F5F0E3")
 
