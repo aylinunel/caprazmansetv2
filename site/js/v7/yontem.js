@@ -66,8 +66,8 @@ function turkiyeBlocks() {
   var nStop = Object.keys(TRSTOP).length;
   out.push(trBlock("durak", "Durak sözcükler: “son dakika”, “flaş”",
     "Türk haber başlıkları " + trQ("SON DAKİKA") + ", " + trQ("FLAŞ") + ", " + trQ("İŞTE") + " gibi her kurumda aynı biçimde dönen kalıplarla açılır. Bunlar sözcük ortaklığı sayılırsa iki başlık olduğundan daha benzer görünür; ortak olmayan sayılırsa olmayan bir fark uydurulur.",
-    "Karşılaştırma kartı, " + nStop + " sözcüklük bir durak listesini (örneğin " + ["son", "dakika", "flaş", "işte", "canlı", "izle", "video"].map(trQ).join(", ") + ") ve üç harften kısa sözcükleri “ortak” ve “farklı” listelerinin dışında tutar. Başlık kısaltılmaz, sözcük silinmez; yalnızca karşılaştırmaya girmez.",
-    "Liste elle yazılmıştır ve doğrulanmamıştır. " + trQ("son") + ", " + trQ("ilk") + ", " + trQ("büyük") + " ve " + trQ("yeni") + " gibi sözcükler gerçek içerik de taşıyabilir (“son seçim”); onlar da karşılaştırmadan düşer. Yüklü dil puanlayıcısı bu listeyi kullanmaz."));
+    "Karşılaştırma kartı, " + nStop + " sözcüklük bir durak listesini (örneğin " + ["son", "dakika", "flaş", "işte", "canlı", "izle", "video"].map(trQ).join(", ") + ") ve üç harften kısa sözcükleri “ortak” ve “farklı” listelerinin dışında tutar. Başlık kısaltılmaz, sözcük silinmez; yalnızca karşılaştırmaya girmez. Olay kartlarındaki " + trQ("ayrışan kelimeler") + " satırında kural daha sıkıdır. Olayı veren kurumların çoğunun kullandığı sözcükler, bütün başlıklar içindeki payı binde " + MARK_MAX * 1000 + " sınırını aşanlar, unvan ve makam adları, yardımcı fiiller ve dolgu sözcükler işaretlenmez. Kalanlardan önce yüklü olanlar, sonra en seyrek olanlar seçilir; kurum başına en çok iki. Uygun sözcük yoksa o kurumun satırı gösterilmez. Olay sayfasındaki karşılaştırma kartı bu ek elemeyi kullanmaz.",
+    "Liste elle yazılmıştır ve doğrulanmamıştır. " + trQ("son") + ", " + trQ("ilk") + ", " + trQ("büyük") + " ve " + trQ("yeni") + " gibi sözcükler gerçek içerik de taşıyabilir (“son seçim”); onlar da karşılaştırmadan düşer. Seyrek sözcük her zaman anlamlı sözcük değildir: kartta bir yer ya da kişi adı da öne çıkabilir. Yüklü dil puanlayıcısı bu listeyi kullanmaz."));
 
   /* 4 · negation and modality */
   var cn = calc("turkish_negation"), cm = calc("modality");
@@ -240,6 +240,11 @@ function kaynakHtml(refs) {
     "<h3>Yöntemin dayandığı yazın</h3>" + '<ul class="refs" id="sref">' + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>";
 }
 
+/* Release notes, newest first; each page exists only when the build carries its comparison. */
+function ymNotes() {
+  var l = [D.W82 && ["/yeni82", "8.2’de yeni"], D.W81 && ["/yenilikler", "8.1’de yeni"]].filter(Boolean);
+  return l.length ? "<h3>Sürüm notları</h3><p>" + l.map(function (n) { return '<a class="lnk" href="#' + n[0] + '">' + n[1] + "</a>"; }).join(" · ") + "</p>" : "";
+}
 function pgYontem7(params) {
   var M = methodSecs(), X = methodExtras(), n = 0;
   /* Plain numbered section heading; ids stay the deep-link anchors. */
@@ -248,7 +253,7 @@ function pgYontem7(params) {
     '<p class="sub">Çapraz Manşet’in veri toplama, olay tespiti, ölçüm ve çözümleme adımlarının, Türkiye’ye uyarlamaların ve yapay zekâ ile üretilen her parçanın dökümü.</p></div>' +
     '<nav class="ym-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol>' + [["cm3method", "İşlem hattı ve durum"]].concat(YM_TOC).map(function (t, i) { return '<li' + (i ? "" : ' value="0" class="x0"') + '><a href="#/yontem?s=' + t[0] + '">' + t[1] + "</a></li>"; }).join("") + "</ol></nav>" +
     '<article class="xpaper">' + M.intro + X.walk +
-    h2("veri", "Veri") + M.veri + h2("olay", "Olay tespiti") + M.olay + lensMethod() + h2("dil", "Yüklü dil puanlayıcısı") + M.dil + h2("anlati", "Anlatı kodlaması") + M.anlati +
+    h2("veri", "Veri") + M.veri + ymNotes() + h2("olay", "Olay tespiti") + M.olay + lensMethod() + h2("dil", "Yüklü dil puanlayıcısı") + M.dil + h2("anlati", "Anlatı kodlaması") + M.anlati +
     h2("yz", "Bilişsel inceleme", 1) + yzBlock(yzMethodHtml()) + h2("yzicerik", "Yapay zekâ ile üretilen içerik", 1) + yzBlock(yzIcerikHtml()) +
     h2("turkiye", "Türkiye bağlamı") + '<p>Başlık analizi için İngilizce dünyada geliştirilmiş birçok varsayım Türkçede çalışmaz. Her uyarlama için sorunu, ne yaptığımızı ve sınırını yazdık; rakamlar kodun ve verinin kendisinden okunur.</p>' +
     '<div class="v7-tr">' + turkiyeBlocks() + "</div>" +

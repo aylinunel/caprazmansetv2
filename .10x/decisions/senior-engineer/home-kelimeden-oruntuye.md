@@ -6,6 +6,7 @@
 | Pairs only from headlines at most 12 hours apart, each outlet's first | Later headlines describe a later state of the event, so the difference would not be the outlet's |
 | The twin pair prefers one-word differences; the copy changes when none exists (`one`, `share`) | Most weeks have none, and the page must not claim one |
 | Headlines grouped by their last two words | Turkish puts the verb last; no model is needed, and the reader can check it |
+| Service pages (match times, applications, exam results, prices) are left out by `serviceEvent()`: half of the outlets' headlines, or a third and the event's title | A title test alone also drops real matches and deaths whose title happens to be a guide; the notice rule (`isIlan`) covers official notices only |
 | Steps scroll by script; the address stays `#/` | Hashes are routes in this site |
 | Removed: `fog.js`, the weekly feed, the foil strip and their CSS | The new page replaces them |
 
