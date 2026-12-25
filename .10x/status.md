@@ -1,5 +1,10 @@
 # Status
 
+## logo (2026-12-25)
+Phase: **Built on `claude/confident-hamilton-lqe39q`; not published, no pull request** (spec and plan: `docs/superpowers/*/2026-12-25-logo*`)
+- [x] Header, footer, compare mark, tab icon and two thumbnails; `site/tests/logo.cjs` checks them in a browser
+- [ ] Merge, then refresh CM_Final_v2: both wait for the owner
+
 ## audit-round-1 (2026-12-24)
 Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/decisions/senior-engineer/audit-round-1.md`)
 - [x] A2 + S3, A5, B2, A3, B5 and the polish list of the 24 Dec audit

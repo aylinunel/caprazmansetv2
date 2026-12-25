@@ -1,5 +1,10 @@
 # Handoff
 
+## Current handoff — new logo (2026-12-25)
+Read `docs/superpowers/specs/2026-12-25-logo-design.md` before changing the logo. The drawings are SVG text in `site/logo.json` (`b1` header,
+`c` footer, `cmp` compare mark); plate and name colours come from CSS. Redraw the thumbnails with `node scripts/make_thumb.cjs` if the
+logo or tagline changes. CM_Final_v2 still shows the old logo.
+
 ## Current handoff — senior engineer → next session (2026-12-24, UI audit round 1)
 Read `.10x/decisions/senior-engineer/audit-round-1.md` before changing outlet colours, focus after a page change, Olaylar's default period or
 number formats. CM_Final_v2 does not have these changes yet.

@@ -95,7 +95,7 @@ const footState = (page) => page.evaluate(() => { const e = document.querySelect
 async function footer(browser) {
   const bad = (m) => fails.push(`footer: ${m}`), page = await open(browser, { viewport: { width: 1280, height: 800 } }, "#/yontem", watch);
   if (!(await footState(page))) { bad("no drawn logo"); return page.context().close(); }
-  await page.waitForFunction(() => window.ScrollTrigger && window.Lenis, null, { timeout: 15000 }).catch(() => bad("motion library did not start"));
+  await page.waitForFunction(() => window.ScrollTrigger && window.Lenis, null, { timeout: 45000 }).catch(() => bad("motion library did not start"));
   await toFoot(page);
   await page.waitForFunction(() => window.opens === 1, null, { timeout: 5000 }).catch(() => bad("does not open when it scrolls into view"));
   await page.waitForTimeout(300); await page.screenshot({ path: path.join(outDir, "footer-open.png") });

@@ -34,6 +34,7 @@ node site/tests/logic.test.cjs
 ruff check --no-cache . && actionlint
 # page: assemble into a scratch dir, then
 node site/tests/lint-page.cjs <dir> && node site/tests/smoke.cjs <dir> <outDir>   # smoke ≈ 6 min
+node site/tests/logo.cjs <dir> <outDir>   # header, footer and compare logos ≈ 35 s
 node site/tests/links.cjs <dir>   # outlet pages, dead and covered links ≈ 35 s; public/ (frozen 8.2) fails it
 ```
 To see whether a change moved a number: `node site/tests/parity.cjs <oldSite> <newSite> [route ...]`.
