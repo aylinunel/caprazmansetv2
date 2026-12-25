@@ -169,7 +169,7 @@ MOTION_K.scene = function (el, first) {
 var footPlayed = false; /* the footer is redrawn on every page change */
 MOTION_K.foot = function (el) {
   if (footPlayed) return;
-  ScrollTrigger.create({ trigger: el, start: "top 95%", once: true, onEnter: function () {
+  ScrollTrigger.create({ trigger: el, start: "bottom 95%", once: true, onEnter: function () {
     footPlayed = true;
     el.classList.add("lg-open");
     setTimeout(function () { el.classList.remove("lg-open"); }, 900);

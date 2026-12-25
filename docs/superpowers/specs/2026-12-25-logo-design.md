@@ -59,7 +59,7 @@ What they share:
 | Top half | moves 9 right, 4 up; turns 5° anticlockwise | moves 9 right, 2 up; turns 1.8° anticlockwise |
 | Bottom half | moves 9 left, 3 down; turns 2.5° clockwise | moves 9 left, 2 down; turns 1° clockwise |
 
-- Distances are in drawing units. Both halves pivot at the left end of the cut.
+- Distances are in drawing units. Both halves pivot at the left edge of their own drawing box, level with the cut, as in the approved mockup.
 - The halves take 0.16 s, `cubic-bezier(.23,1,.32,1)`. A faint blue-to-pink highlight sweeps in with them over 0.2 s.
 - **Header:** plays when a mouse is over the logo, with a smaller opening so it never touches the menu. It does not play on
   touch screens, where a tap goes to the home page.

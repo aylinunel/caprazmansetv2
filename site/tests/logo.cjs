@@ -84,7 +84,7 @@ async function headerSlice(browser) {
 
 /* counts every time the footer logo opens, across page changes */
 const watch = (page) => page.addInitScript(() => { window.opens = 0;
-  new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(".xfoot-lg.lg-open") && !/lg-open/.test(m.oldValue || "")) window.opens++; }))
+  new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(".xfoot-lg.lg-open") && !/lg-open/.test(m.oldValue || "")) { window.opens++; window.seen = innerHeight - m.target.getBoundingClientRect().bottom; } }))
     .observe(document, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true }); });
 const toFoot = (page) => page.evaluate(async () => { for (let i = 0; i < 12; i++) { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 100)); } });
 const footState = (page) => page.evaluate(() => { const e = document.querySelector(".xfoot-lg"), g = e.querySelector("svg"), u = e.querySelector(".lg-up"); if (!u) return null;
@@ -96,13 +96,16 @@ async function footer(browser) {
   const bad = (m) => fails.push(`footer: ${m}`), page = await open(browser, { viewport: { width: 1280, height: 800 } }, "#/yontem", watch);
   if (!(await footState(page))) { bad("no drawn logo"); return page.context().close(); }
   await page.waitForFunction(() => window.ScrollTrigger && window.Lenis, null, { timeout: 45000 }).catch(() => bad("motion library did not start"));
-  await toFoot(page);
+  /* down slowly, like a reader: the one opening must not start before the whole logo is on screen */
+  await page.evaluate(async () => { const e = document.querySelector(".xfoot-lg"); scrollBy({ top: e.getBoundingClientRect().top - innerHeight - 40, behavior: "instant" });
+    for (let i = 0; i < 60 && !window.opens; i++) { scrollBy({ top: 10, behavior: "instant" }); await new Promise((r) => setTimeout(r, 40)); } });
   await page.waitForFunction(() => window.opens === 1, null, { timeout: 5000 }).catch(() => bad("does not open when it scrolls into view"));
+  const seen = await page.evaluate(() => window.seen); if (!(seen >= 0)) bad(`opens with ${Math.round(-seen)} px of the logo still below the window`);
   await page.waitForTimeout(300); await page.screenshot({ path: path.join(outDir, "footer-open.png") });
   await page.waitForFunction(() => !document.querySelector(".xfoot-lg.lg-open"), null, { timeout: 5000 }).catch(() => bad("still open after 5 s"));
   await page.evaluate(() => { location.hash = "#/kurumlar"; }); await page.waitForTimeout(1500); await toFoot(page); await page.waitForTimeout(1000);
   const n = await page.evaluate(() => window.opens); if (n !== 1) bad(`opened ${n} times in one visit`);
-  for (const w of [1280, 390, 320]) for (const t of ["light", "dark"]) {
+  for (const w of [1280, 768, 390, 320]) for (const t of ["light", "dark"]) {
     await page.setViewportSize({ width: w, height: 800 }); await theme(page, t); await toFoot(page);
     const r = await footState(page);
     if (r.w < 287.5 || (w > 320 && r.w < 300)) bad(`${w}px: ${r.w} px wide`);
@@ -125,6 +128,18 @@ async function footerStill(browser, why, opts, before) {
   await page.context().close();
 }
 
+/* high contrast swaps the page background, so the name must take the system's text colour; print has no side padding to hang into */
+async function modes(browser) {
+  const page = await open(browser, { viewport: { width: 1280, height: 800 }, forcedColors: "active", colorScheme: "dark" });
+  await theme(page, "light");
+  const c = await page.evaluate(() => { const p = document.createElement("i"); p.style.color = "CanvasText"; document.body.append(p); return [getComputedStyle(document.querySelector(".xlogo .lg-name")).fill, getComputedStyle(p).color]; });
+  if (c[0] !== c[1]) fails.push(`high contrast: name is ${c[0]}, text is ${c[1]}`);
+  await page.emulateMedia({ media: "print", forcedColors: "none" });
+  const left = await page.evaluate(() => getComputedStyle(document.querySelector(".xfoot-lg")).marginLeft);
+  if (left !== "0px") fails.push(`print: footer logo hangs ${left}`);
+  await page.context().close();
+}
+
 async function compare(browser) {
   const page = await open(browser, { viewport: { width: 390, height: 844 } }, "#/kurumlar?t=karsilastir&a=takvim&b=birgun");
   await page.waitForSelector(".xcmp-mark");
@@ -144,7 +159,7 @@ async function compare(browser) {
 (async () => {
   const browser = await chromium.launch();
   await Promise.all([sizes(browser, [1280, 1081, 768], false), sizes(browser, [390, 375, 360, 320], true), headerSlice(browser),
-    compare(browser), footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
+    modes(browser), compare(browser), footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
   await browser.close(); srv.close();
   console.log(fails.length ? fails.map((f) => "FAIL " + f).join("\n") : "logo: all checks passed");
   process.exit(fails.length ? 1 : 0);

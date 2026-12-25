@@ -1067,7 +1067,9 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xfoot a:hover{text-decoration:underline}
 .xfoot p{font-size:var(--fs-m);line-height:1.55}
 .xfoot-lg{--lg-plate:#F5F0E3;margin:-10px 0 2px -14px} /* the band is dark in both themes; the drawing has its own margin */
-.xfoot-lg svg{display:block;width:min(400px,100%);height:auto;overflow:visible}
+.xfoot-lg svg{display:block;width:min(400px,100%);min-width:300px;height:auto;overflow:visible}
+@media print{.xfoot-lg{margin-left:0}}
+@media (forced-colors:active){.lg-name{fill:CanvasText}}
 @media (prefers-reduced-motion:no-preference){
   .xfoot-lg.lg-open .lg-up{transform:translate(9px,-2px) rotate(-1.8deg)}
   .xfoot-lg.lg-open .lg-lo{transform:translate(-9px,2px) rotate(1deg)}
