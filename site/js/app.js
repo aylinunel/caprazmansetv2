@@ -327,7 +327,7 @@ var SECTIONS = [
     ["akis", "Size özel"], ["denge", "Haber dengem"], ["takip", "Takip ettiklerim"]] },
   { p: "/anlati", label: "Anlatı", fn: pgAnlati },
   { p: "/kurumlar", label: "Kurumlar", fn: pgSources, tabs: [
-    ["liste", "Kurumlar"], ["karsilastir", "Karşılaştır"], ["partiler", "Partiler"], ["kayit", "Kayıt ve güven"]] },
+    ["liste", "Kurumlar"], ["karsilastir", "Karşılaştır"], ["siyaset", "Siyaset"], ["kayit", "Kayıt ve güven"]] },
   { p: "/yontem", label: "Yöntem", fn: pgYontem7 }
 ];
 var DETAIL = { "/olay": { fn: pgOlay7, of: "/olaylar" }, "/kurum": { fn: pgSource, of: "/kurumlar" },
@@ -753,7 +753,7 @@ function pgSources(q) {
       function (m, t, l) { return '<h2 class="v7-subh">' + t + "</h2>" + (l || ""); });
   };
   if (tab === "liste" && q.v === "harita") return h + pgMap(q, kurumSwitch("harita")) + "</div>";
-  if (tab === "partiler") return pgParti();
+  if (tab === "siyaset") return siMuni(q) ? orBelediye() : pgParti();
 
   if (tab === "liste") {
     h += '<div class="phead"><div class="eyebrow">Genel bakış</div>' +
@@ -3788,7 +3788,7 @@ function svgURI(s) { return "data:image/svg+xml;charset=utf-8," + encodeURICompo
 var NAV; /* defined in v7/core.js */
 var SUB = {
   "/olaylar": [["/olaylar", "liste", "Tüm olaylar"], ["/olaylar", "kor", "Kör noktalar"], ["/olaylar", "ilan", "Resmî ilanlar"]],
-  "/kurumlar": [["/kurumlar", "liste", "Kurumlar"], ["/kurumlar", "karsilastir", "Karşılaştır"], ["/kurumlar", "partiler", "Partiler"], ["/kurumlar", "kayit", "Kayıt ve güven"]],
+  "/kurumlar": [["/kurumlar", "liste", "Kurumlar"], ["/kurumlar", "karsilastir", "Karşılaştır"], ["/kurumlar", "siyaset", "Siyaset"], ["/kurumlar", "kayit", "Kayıt ve güven"]],
   "/benim": [["/benim", "akis", "Size özel"], ["/benim", "denge", "Haber dengem"], ["/benim", "takip", "Takip ettiklerim"]]
 };
 var DETAILP = ["/olay", "/kurum", "/konu", "/ara"];
@@ -5535,7 +5535,7 @@ function drawRoute() {
   if (path === "/olay") { var vw = $("#view"); if (vw) wireDevices(vw); }
 
   if (path === "/kurumlar" && tab === "liste" && params.v === "harita") renderAtlas();
-  if (path === "/kurumlar" && tab === "partiler") wireParti();
+  if (path === "/kurumlar" && tab === "siyaset") { if (siMuni(params)) wireOruntu("belediye", params.f); else wireParti(); }
   if (path === "/anlati") {
     var keysN = narrWeekKeys(params);
     var cur = params.n && D.N[params.n] ? params.n : keysN[0];

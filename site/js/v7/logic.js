@@ -427,7 +427,7 @@ function blameDiffers(narr) {
   ((narr && narr.rows) || []).forEach(function (r) { if (r.blame) seen[r.blame] = 1; });
   return Object.keys(seen).length > 1;
 }
-var KURUM_TABS = { liste: 1, karsilastir: 1, partiler: 1, kayit: 1 };
+var KURUM_TABS = { liste: 1, karsilastir: 1, siyaset: 1, kayit: 1 };
 
 /* decodeURIComponent that never throws: a malformed escape ("#/ara?q=100%") stays as typed. */
 function safeDecode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
@@ -436,6 +436,8 @@ function redirectRoute(path, params) {
   if (path.indexOf("/bulgular") === 0) return "/oruntu?q=secim";
   if (path === "/yz") return params.k ? "/oruntu?q=yz&g=" + encodeURIComponent(params.g || "medya") + "&k=" + encodeURIComponent(params.k) : "/oruntu?q=dil&f=dil-yz-kavram";
   if (path === "/oruntu" && params.q === "yz" && !params.k) return "/oruntu?q=dil&f=dil-yz-kavram";
+  if (path === "/oruntu" && (params.q === "belediye" || params.f === "sozcuk-parti")) /* the political findings moved to Kurumlar › Siyaset */
+    return "/kurumlar?t=siyaset&v=belediye" + (params.f ? "&f=" + encodeURIComponent(params.f.replace("sozcuk-", "belediye-")) : "");
   if (path.indexOf("/yanlilik") === 0) return params.t === "kutuphane" ? "/yontem?s=kavramlar" : "/oruntu?q=dil";
   if (path === "/harita") return "/kurumlar?t=liste&v=harita";
   if (path === "/karsilastir") return "/kurumlar?t=karsilastir";
@@ -446,6 +448,7 @@ function redirectRoute(path, params) {
   }
   if (path === "/kurumlar" && params.t !== undefined) {
     if (params.t === "guven") return "/kurumlar?t=kayit";
+    if (params.t === "partiler") return "/kurumlar?t=siyaset";
     if (!Object.prototype.hasOwnProperty.call(KURUM_TABS, params.t)) return "/kurumlar?t=liste";
   }
   return null;

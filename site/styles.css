@@ -2574,8 +2574,23 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .sz-chip{display:inline-block;font:500 var(--fs-s)/1.5 var(--ff-m);padding:0 8px;border:1px solid var(--ink2);border-radius:var(--pill);color:var(--ink);white-space:nowrap}
 .sz-chip.yes{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .sz-sum{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
-.sz-sum li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr) 290px;gap:4px 24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
-.sz-sum li>:last-child{justify-self:end}
+.sz-sum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.sz-led{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.sz-led li{border-bottom:1px solid var(--line2)}
+.sz-led a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;gap:16px 48px;align-items:center;padding:24px 12px;margin:0 -12px;border-radius:var(--r);color:var(--ink);text-decoration:none;transition:background-color .15s ease}
+.sz-qa{display:grid;gap:8px;justify-items:start}
+.sz-qa>span{font-size:var(--fs-m);line-height:1.45;color:var(--ink2)}
+.sz-qa strong{font:500 var(--fs-t)/1.2 var(--ff-d);text-wrap:balance}
+.sz-led small{font-size:var(--fs-s);line-height:1.45;color:var(--ink2)}
+.sz-qa .sz-chip{margin-left:4px}
+.sz-pair{display:grid;gap:8px}
+.sz-pb{display:grid;grid-template-columns:68px minmax(0,1fr) 58px;gap:12px;align-items:center;font-size:var(--fs-s)}
+.sz-pb i{height:14px;border-radius:0 4px 4px 0;background:var(--line)}
+.sz-pb u{display:block;height:100%;border-radius:inherit}
+.sz-pb b{font:500 var(--fs-t)/1 var(--ff-d);font-variant-numeric:tabular-nums;text-align:right}
+.sz-go{font-size:20px;color:var(--ink2);transition:transform .2s ease-out}
+@media (hover:hover){.sz-led a:hover{background:var(--raise)}.sz-led a:hover .sz-go{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.sz-led a,.sz-go{transition:none}}
 .sz-grid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,170px));gap:10px clamp(16px,5vw,56px)}
 .sz-dg{margin:0;border-radius:4px}
 .sz-dg svg{display:block;width:100%;height:auto;margin:6px 0 0}
@@ -2596,7 +2611,7 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .sz-role>:first-child{grid-column:1/3}
 .sz-role i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--mist)}
 .sz-role em{font:inherit;font-family:var(--ff-m);text-align:right}
-@media (max-width:640px){.sz-two,.sz-roles{grid-template-columns:minmax(0,1fr)}.sz-sum li{grid-template-columns:minmax(0,1fr);gap:4px}.sz-sum li>:last-child{justify-self:start}}
+@media (max-width:640px){.sz-two,.sz-roles{grid-template-columns:minmax(0,1fr)}.sz-sum li{grid-template-columns:minmax(0,1fr);gap:4px}.sz-led a{grid-template-columns:minmax(0,1fr) 20px;gap:16px 12px;padding:20px 12px}.sz-pair{grid-area:2/1/3/3}}
 /* Örüntüler › Hangi belediye el değiştirdi (belediye.js): the colours news outlets use for the parties
    (docs/validation/party-colours-2026.md), shaded for contrast. Not the outlet colours (--left, --right), which mean lean. */
 .or{--be-chp:#C8102E;--be-yrp:#007F66;--be-iyi:#2B96DB;--be-dem:#6B2F91;--be-ak:#E06C00;--be-yeni:#E8351C;--be-mhp:#14518A;--be-kay:var(--ink);--be-oth:#A8A294}
@@ -2608,4 +2623,3 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .be-t tbody th{font:600 var(--fs-s) var(--ff-b);text-transform:none;letter-spacing:0;color:var(--ink)}.be-more{margin-top:12px}
 #belediye-harita .vz-key i{box-shadow:0 0 0 1px var(--muted)}
 .be-t td{font-family:var(--ff-b)}
-@media(min-width:700px){.be-sum li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.be-sum li>:last-child{justify-self:start}}

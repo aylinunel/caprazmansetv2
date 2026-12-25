@@ -1,4 +1,4 @@
-/* v7 Partiler (Kurumlar › Partiler): outlet × party closeness, who names whom, tone, ownership. Pure maths lives in logic.js.
+/* v7 Partiler (Kurumlar › Siyaset, first view): outlet × party closeness, who names whom, tone, ownership. Pure maths lives in logic.js.
    Both sides carry lean + six axes (eco soc sec st nat cul). Party positions come from ideological descriptions, not votes;
    outlet positions come from the supplied register. Closeness is not affiliation. */
 var PT = null, PT_SEL = null, PT_MIN = 10;
@@ -230,10 +230,16 @@ function ptLate(d) {
     pHead("5 · Sahiplik", "Sahiplik ve en yakın parti", "parti-5") + ptOwn(d) +
     '<div class="note pt-note">' + PT_NOTE + "</div>";
 }
+/* Kurumlar › Siyaset: two views. The second needs the municipality list (D.MC). */
+function siMuni(q) { return D.MC && q.v === "belediye"; }
+function siSwitch(v) {
+  return D.MC ? '<div class="v7-vsw" role="group" aria-label="Görünüm">' + [["partiler", "", "Partiler"], ["belediye", "&v=belediye", "Belediyeler"]].map(function (x) {
+    return '<a class="chip" href="#/kurumlar?t=siyaset' + x[1] + '"' + (x[0] === v ? ' aria-current="page"' : "") + ">" + x[2] + "</a>"; }).join("") + "</div>" : "";
+}
 function pgParti() {
   var d = ptData(), c = ptClose(d);
-  var h = '<div class="wrap page or"><div class="phead"><div class="eyebrow">Kurumlar › Partiler</div><h1>Kurumlar ve partiler: yakınlık, anma, ton</h1>' +
-    '<p class="lede">Kurumların ve ' + d.parties.length + ' partinin aynı altı eksendeki yerleşimlerini yan yana koyuyor, sonra siyasi başlıklarda hangi partinin ne sıklıkla ve hangi dille anıldığına bakıyoruz.</p></div>';
+  var h = '<div class="wrap page or"><div class="phead"><div class="eyebrow">Kurumlar › Siyaset</div><h1>Kurumlar ve partiler: yakınlık, anma, ton</h1>' +
+    '<p class="lede">Kurumların ve ' + d.parties.length + ' partinin aynı altı eksendeki yerleşimlerini yan yana koyuyor, sonra siyasi başlıklarda hangi partinin ne sıklıkla ve hangi dille anıldığına bakıyoruz.</p></div>' + siSwitch("partiler");
   h += '<div class="pt-sec">' + pLead("Hiçbiri bir kurumun bir partiyle bağlantılı olduğunu göstermez: parti konumları ideolojik tanımlardan, kurum konumları sağlanan kayıt defterinden gelir ve ikisi de bu sitede doğrulanmadı. Yakın olmak, bağlı olmak değildir.") +
     pTickets([{ n: d.outs.length, label: "kurum, altı eksende yerleşik" }, { n: d.parties.length, label: "parti" }]) + "</div>";
   h += pHead("1 · Yakınlık", "Hangi kurum hangi partiye yakın", "parti-1") + c.find;

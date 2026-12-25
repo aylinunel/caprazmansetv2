@@ -168,7 +168,8 @@ answers plain questions with numbers:
 | How is it told? How loaded is the language, and where do outlets diverge? | Örüntüler › *Nasıl anlatıyor* |
 | Whom do the headlines hold responsible? | Örüntüler › *Kimi sorumlu tutuyor* |
 | Who reports first, and is the headline harsher than the story's own lede? | Örüntüler › *Kim önce veriyor* |
-| How close is each outlet to each party, and how does it write about them? | Kurumlar › *Partiler* |
+| How close is each outlet to each party, and how does it write about them? | Kurumlar › *Siyaset* › *Partiler* |
+| Which municipalities changed hands, and do investigation headlines name the party? | Kurumlar › *Siyaset* › *Belediyeler* |
 
 It is written for three kinds of readers at once:
 
@@ -208,7 +209,7 @@ flowchart LR
     OR --> OR4[Kim önce veriyor]
     KU --> KU1[Kurumlar list]
     KU --> KU2[Karşılaştır]
-    KU --> KU3[Partiler]
+    KU --> KU3["Siyaset: Partiler, Belediyeler"]
     KU --> KU4[Kayıt ve güven]
     KU1 --> OP[Outlet page]
 ```
@@ -219,7 +220,7 @@ flowchart LR
 | **Olaylar** | Every event with search and filters; the **Anlatı haritası** (how outlets framed one event: which actor, which cause, which solution, as a flow, a network or a table, with a full explainer); events one side barely covered (*kör noktalar*); a finder for official notices (*resmî ilanlar*). |
 | **Event page** | Every headline about the event, a short summary (*Kısaca*), the numbers in it, what all outlets agree on, where they split, who was first. |
 | **Örüntüler** | Four questions, each answered by a few findings. Every finding reads in three layers: a claim, a chart, then *Nasıl ölçtük?* with the statistics and the data table. |
-| **Kurumlar** | Pick an outlet for its summary and patterns; compare any two; **Partiler** for outlets ↔ parties (closeness on six axes, who mentions which party, tone, ownership). |
+| **Kurumlar** | Pick an outlet for its summary and patterns; compare any two; **Siyaset** gathers the political analyses: *Partiler* (closeness on six axes, who mentions which party, tone, ownership) and *Belediyeler* (municipalities that changed hands, and whether investigation headlines name the party). |
 | **Nasıl çalışır** | A plain methodology paper: data, event detection, loaded language, narrative coding, AI review, Türkiye context, glossary, coverage, limits and references. |
 
 ---
@@ -433,7 +434,7 @@ of all of this on purpose: it is a quiet methodology page.
 
 ## Outlets and parties analysis
 
-The *Kurumlar › Partiler* tab combines the outlet and party placements with every political headline.
+The *Kurumlar › Siyaset › Partiler* view combines the outlet and party placements with every political headline.
 
 ```mermaid
 flowchart LR
