@@ -103,11 +103,11 @@ function szExcuse() {
     of: "Olaya gerekçe yazan başlıklar", bars: szSides(b),
     claim: "Her 100 kadın cinayeti ve saldırısı başlığından <b>" + orNS(dotsOf(all.k, all.n)) + "</b> olaya kıskançlık, tartışma ya da cinnet gibi bir gerekçe yazıyor. Bu <b>" + orN(all.k) + "</b> başlığın <b>" + orNS(own) + "</b> gerekçeyi kimseye dayandırmıyor.",
     viz: szEx("“<mark>Kıskançlık</mark> cinayeti” gerekçeyi kurumun kendi sözü yapıyor; “Zanlı: ‘<mark>Kıskandım</mark>’” onu zanlıya bırakıyor.") +
-      '<h4 class="sz-h">' + orN(all.n) + " başlığın her biri bir nokta</h4>" + aiBox("field", orN(all.n) + " kadın cinayeti ve saldırısı başlığı: " + orN(own) + " gerekçe dayanaksız, " + orN(all.k - own) + " gerekçe aktarılmış, " + orN(all.n - all.k) + " gerekçe yok") +
-      vzKey([{ c: "var(--sz-warm)", t: "gerekçe var, kimseye dayandırılmıyor: " + orN(own) }, { c: "var(--sz-warm)", kind: "o", t: "gerekçe var, bir ifadeye ya da iddiaya bağlı: " + orN(all.k - own) }, { c: "var(--line2)", t: "gerekçe yok: " + orN(all.n - all.k) }]) +
+      '<h4 class="sz-h">Gerekçe yazan ' + orN(all.k) + ' başlık</h4><div class="sz-bar" aria-hidden="true"><i style="flex:' + own + ' 1 0;background:var(--sz-warm)"></i><i style="flex:' + (all.k - own) + ' 1 0;box-shadow:inset 0 0 0 2px var(--sz-warm)"></i></div>' +
+      vzKey([{ c: "var(--sz-warm)", t: "kimseye dayandırılmıyor: " + orN(own) }, { c: "var(--sz-warm)", kind: "o", t: "bir ifadeye ya da iddiaya bağlı: " + orN(all.k - own) }]) +
       '<h4 class="sz-h">Gerekçe yazan başlıkların payı</h4>' + vzRows(szCells(b).map(function (x) {
         var ci = vzWilson(x.k, x.n); return { k: x.t, label: x.t, sw: x.c, pts: [{ v: 100 * x.k / x.n, lo: 100 * ci[0], hi: 100 * ci[1], c: x.c }], val: orPc(x.k / x.n), tip: "<span class='k'>" + x.t + "</span>" + orN(x.n) + " başlıkta " + orN(x.k) + "<br>%95 aralık " + orP(ci[0]) + " – " + orP(ci[1]) };
-      }), { min: 0, lw: 64, fmt: function (v) { return "%" + v; } }) + '<p class="sz-sure"><b>Sol ile sağ arasında fark var mı?</b> Görünmüyor: ikisinin oranı neredeyse aynı. ' + (X.excuse.within_event.events ? orN(X.excuse.within_event.events) + " ortak olayda da fark saptanmadı." : "") + "</p>",
+      }), { min: 0, lw: 64, fmt: function (v) { return "%" + v; } }) + '<p class="sz-sure"><b>Sol ile sağ arasında fark var mı?</b> Görünmüyor: ikisinin oranı neredeyse aynı. ' + (X.excuse.within_event.events ? orN(X.excuse.within_event.events) + " ortak olayda da fark saptanmadı." : "") + (b.mid && b.mid.n ? " Ortadaki kurumlarda oran " + orPc(b.mid.k / b.mid.n) + "." : "") + "</p>",
     read: "Son grafikte nokta oranı, çizgi %95 aralığı gösterir. Çizgiler üst üste biniyorsa aradaki fark rastlantı olabilir.",
     means: "“Kıskançlık cinayeti” gibi bir söz, olayı failin gözünden açıklar ve sorumluluğu hafifletir. “Boşanma aşamasındaki eşi” ise çoğu zaman yalnızca ilişkiyi anlatır; bu yüzden gerekçe sayılmadı, tabloda ayrı duruyor.",
     table: szTable([{ t: "Gerekçe var", m: b }, { t: "– kimseye dayandırılmıyor", m: X.stated.blocs }, { t: "– ifadeye ya da iddiaya bağlı", m: X.said.blocs }, { t: "Kadının ayrılma kararı", m: X.leaving.blocs }]),
@@ -199,16 +199,6 @@ AI_DRAW.price = function (box, T) {
   var X = D.HC["15_economy"], ten = function (v) { return dec(1e4 * v, 0); }, tip = function (t, x) { return t + ": " + orN(x.k) + " başlık, 10 binde " + ten(x.rate) + " (%95 aralık " + ten(x.ci95[0]) + "–" + ten(x.ci95[1]) + ")"; };
   szMirror(box, T, SZ_BLOCS.map(function (b) { var o = X.opening.blocs[b[0]], p = X.price.blocs[b[0]]; return { label: b[1], l: o.rate, r: p.rate, tip: tip("Açılış", o) + "<br>" + tip("Fiyat artışı", p) }; }), ["açılış, temel atma", "fiyat artışı"], ten);
 };
-/* Every femicide headline as one dot: excuse in the outlet's own words, excuse attributed, none. */
-AI_DRAW.field = function (box) {
-  var X = D.HC["9_excuse"], all = szSum(X.excuse.blocs), own = szSum(X.stated.blocs).k, W = Math.max(300, Math.min(1100, box.clientWidth || 720)), s = W < 520 ? 10 : 15, cols = Math.floor(W / s), H = Math.ceil(all.n / cols) * s;
-  var svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("class", "ai-svg");
-  svg.selectAll("circle").data(d3.range(all.n)).join("circle").attr("cx", function (i) { return (i % cols + .5) * s; }).attr("cy", function (i) { return (Math.floor(i / cols) + .5) * s; })
-    .attr("r", function (i) { return s * (i >= own && i < all.k ? .3 : .37); }).attr("stroke-width", s * .14)
-    .style("fill", function (i) { return i < own ? "var(--sz-warm)" : i < all.k ? "none" : "var(--line2)"; }).style("stroke", function (i) { return i >= own && i < all.k ? "var(--sz-warm)" : "none"; });
-  box.append(svg.node());
-};
-
 /* ------------------------------------------------------------------ page */
 function szSides(m) { return szCells(m).filter(function (c) { return c.t !== "Orta"; }); }
 /* The two compared shares, all rows on one 0–100 % scale; without both counts the row keeps only its answer. */

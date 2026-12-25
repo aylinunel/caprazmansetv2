@@ -91,15 +91,42 @@ function yzBlock(innerHtml, title) {
 }
 
 /* One finding (a broadsheet finding scene, MOTION_K.scene): claim, picture, how to read it, why it matters, how it was measured.
-   f = {id, claim, viz, read, means, example (event id|null), how, table}; all html except example. Missing parts are omitted. */
+   f = {id, claim, viz, read, means, example (event id|null), how, table,
+   guess ({q: question, v: the true share, 0–1})}; all html except example. Missing parts are omitted. */
 function findingBlock(f) {
   var why = f.means || f.example ? '<details class="v7-why"><summary>Neden önemli?</summary>' + (f.means ? '<p class="v7-means">' + glossTerms(f.means) + "</p>" : "") +
     (f.example ? '<p><a href="#/olay?e=' + encodeURIComponent(f.example) + '">Bir örnek olay →</a></p>' : "") + "</details>" : "";
   var tbl = f.table ? '<details class="v7-tbl"><summary>Tabloyu göster</summary>' + f.table + "</details>" : "";
-  return '<section class="v7-find" data-m="scene"' + (f.nocount ? " data-nocount" : "") + ' id="' + esc(f.id || "") + '"><p class="v7-claim">' + glossTerms(f.claim || "") + "</p>" +
+  return '<section class="v7-find" data-m="scene"' + (f.nocount ? " data-nocount" : "") + ' id="' + esc(f.id || "") + '">' + guessBlock(f) + '<p class="v7-claim">' + glossTerms(f.claim || "") + "</p>" +
     '<div class="v7-viz">' + (f.viz || "") + "</div>" + (f.read ? '<p class="v7-read">' + f.read + "</p>" : "") + why +
     (f.how || tbl ? '<details class="v7-how"><summary>Nasıl ölçtük?</summary>' + (f.how || "") + tbl + "</details>" : "") + "</section>";
 }
+
+/* Guess first: the reader answers before the finding shows (.v7-find:has(.gs-ask) hides the rest). The answer is kept, so it is asked once;
+   an address that names the finding skips the question. */
+function guessBlock(f) {
+  var g = f.guess; if (!g || !(g.v >= 0 && g.v <= 1) || new RegExp("[?&]f=" + f.id + "(&|$)").test(location.hash)) return "";
+  var mine = lsGet("cm-guess", {})[f.id], v = Math.round(100 * g.v);
+  if (mine !== undefined) return guessAnswer(v, mine);
+  return '<div class="gs gs-ask" data-gs="' + f.id + '" data-v="' + v + '"><p class="gs-k">Önce tahmin edin</p><label class="gs-q" for="gs-' + f.id + '">' + g.q + "</label>" +
+    '<div class="gs-row"><input type="range" id="gs-' + f.id + '" min="0" max="100" value="50" aria-valuetext="henüz seçilmedi"><output for="gs-' + f.id + '">%?</output><p class="gs-ax" aria-hidden="true"><span>%0</span><span>%100</span></p></div><button type="button" class="xbtn" data-gs-go>Tahmin etmeden göster</button></div>';
+}
+/* mine: the guess in percent, null when the reader skipped it */
+function guessAnswer(v, mine) {
+  return mine == null ? "" : '<div class="gs"><p class="gs-a" tabindex="-1">Tahmininiz %' + mine + ", yanıt <b>%" + v + '</b>.</p><div class="gs-t" aria-hidden="true"><u style="width:' + v + '%"></u><i style="left:' + mine + '%"></i></div></div>';
+}
+document.addEventListener("input", function (ev) {
+  var r = ev.target, b = r.closest && r.closest(".gs-ask"); if (!b) return;
+  b.dataset.mine = r.value; r.style.setProperty("--v", r.value + "%"); r.setAttribute("aria-valuetext", "yüzde " + r.value);
+  b.querySelector("output").textContent = "%" + r.value; b.querySelector("[data-gs-go]").textContent = "Yanıtı göster";
+});
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest && ev.target.closest("[data-gs-go]"); if (!b) return;
+  var box = b.closest(".gs-ask"), sec = box.parentNode, mine = box.dataset.mine === undefined ? null : +box.dataset.mine, all = lsGet("cm-guess", {});
+  all[box.dataset.gs] = mine; lsSet("cm-guess", all);
+  box.outerHTML = guessAnswer(+box.dataset.v, mine);
+  var to = sec.querySelector(".gs-a") || sec.querySelector(".v7-claim"); to.tabIndex = -1; to.focus({ preventScroll: true });
+});
 
 /* Glossary popover: click/focus on .gl shows the definition right after the term in the DOM (so Tab reaches "Sözlük →");
    Esc, a click elsewhere, focus leaving both, or navigation closes it. */
