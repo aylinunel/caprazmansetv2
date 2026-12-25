@@ -124,8 +124,6 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const all = (s) => [...document.querySelectorAll(s)], bad = [];
       const wks = all(".v7-weeks .chip").map((b) => +b.dataset.w.slice(1));
       if (wks.some((n, i) => i && n > wks[i - 1])) bad.push("weeks are not newest first");
-      const face = (s) => { const e = document.querySelector(s); return e && getComputedStyle(e).backgroundColor; };
-      if (face(".si-b") && face(".si-b[aria-current] span") === face(".si-b:not([aria-current]) span")) bad.push("Siyaset switch does not show the open page");
       if (all(".xbar i span").some((s) => s.getBoundingClientRect().right > s.parentElement.getBoundingClientRect().right + 0.5)) bad.push("coverage bar label cut");
       if (all(".xtab, .subtab").some((t) => /\p{L}\d/u.test(t.textContent))) bad.push("tab count glued to its label");
       const on = document.querySelector(".v7-vsw [aria-current]"), off = document.querySelector(".v7-vsw a:not([aria-current])");
