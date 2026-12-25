@@ -99,6 +99,22 @@ def stable_ids(groups: list[list[str]], previous: dict[str, list[str]], taken: s
     return ids  # type: ignore[return-value]
 
 
+def retired(known: dict[str, list], E: list[dict]) -> tuple[dict[str, list], dict[str, str | list[str]]]:
+    """Ids that no longer name an event, so their links still lead somewhere. known: id -> [title, members].
+
+    Returns the ones to remember for the next build, and what the page needs: id -> the event that now
+    holds at least half of its headlines, or [title] when none does.
+    shortcut: remembered for good, about 120 ids a day; drop the oldest if index.bin outgrows its use."""
+    live = {e["i"] for e in E}
+    at = {m: e["i"] for e in E for m in e["a"]}
+    gone = {i: v for i, v in known.items() if i not in live}
+    page: dict[str, str | list[str]] = {}
+    for i, (title, members) in gone.items():
+        top = Counter(at[m] for m in members if m in at).most_common(1)
+        page[i] = top[0][0] if top and 2 * top[0][1] >= len(members) else [title]
+    return gone, page
+
+
 def build_events(arts: dict[str, dict], groups: list[list[str]], hand: list[dict],
                  previous: dict[str, list[str]], lean: dict[str, float], active: dict[str, int],
                  active_set: set[str], df: Counter, n_docs: int, high: int = 0) -> list[dict]:

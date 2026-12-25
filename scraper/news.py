@@ -214,7 +214,7 @@ class Article:
 
 
 def parse_feed(body: bytes, source: dict, base: str) -> list[Article]:
-    parser = etree.XMLParser(resolve_entities=False, no_network=True, recover=True)
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, recover=True, encoding=xml_encoding(body))
     root = etree.fromstring(body, parser)
     if root is None or etree.QName(root).localname not in {"rss", "feed", "RDF"}:
         return []
@@ -304,6 +304,17 @@ def parse_article(body: bytes, source: dict, url: str) -> Article | None:
     return Article(source["slug"], source["name"], url, method="html", **fields)
 
 
+def xml_encoding(body: bytes) -> str | None:
+    """windows-1254 for a file that says UTF-8 but is not (memurlar's sitemap): libxml2 would turn each such
+    letter into U+FFFD. None: trust the file. One broken byte in real UTF-8 stays one broken letter."""
+    declared = re.match(rb"\s*<\?xml[^>]*\bencoding=[\"']([\w-]+)", body)
+    if body[:2] in (b"\xff\xfe", b"\xfe\xff") or declared and declared[1].lower() not in (b"utf-8", b"utf8"):
+        return None
+    text = body.decode("utf-8", "replace")
+    broken = text.count("\ufffd")
+    return "windows-1254" if broken > sum(c > "\x7f" for c in text) - broken else None
+
+
 def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
     """Return ("index"|"urlset"|"", entries) with loc, lastmod and Google News fields."""
     if body.startswith(b"\x1f\x8b"):
@@ -312,7 +323,7 @@ def parse_sitemap(body: bytes, base: str) -> tuple[str, list[dict]]:
         if len(body) > 40 * 1024 * 1024:
             raise ValueError("Decompressed sitemap exceeds 40 MiB")
     root = etree.fromstring(body, etree.XMLParser(resolve_entities=False, no_network=True, recover=True,
-                                                  huge_tree=True))
+                                                  huge_tree=True, encoding=xml_encoding(body)))
     kind = etree.QName(root).localname if root is not None else ""
     if kind not in {"sitemapindex", "urlset"}:
         return "", []

@@ -86,7 +86,9 @@ def train(store: Store, ref: Path, models: Path, validate: bool = True) -> dict:
     target = models / f"classify-{key}.pkl"
     report_path = models / f"classify-{key}.json"
     if target.exists() and report_path.exists():
-        return json.loads(report_path.read_text())
+        report = json.loads(report_path.read_text())
+        if not validate or "section" in report:  # a model trained with --no-validate has no figures yet
+            return report
     labels = load_labels(ref)
     rows = [r for r in store.iter() if r["id"] in labels]
     docs = [doc(r) for r in rows]

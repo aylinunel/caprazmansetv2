@@ -4322,10 +4322,11 @@ document.addEventListener("click", function (ev) {
 });
 
 /* -------------------------------------------------------------- method */
-function exampleEvent() {
+function exampleEvent() { return EV[wholeTotal("example", pickExample)]; }
+function pickExample() {
   var c = D.E.filter(function (e) { var v = covOf(e); return v[0] >= 3 && v[2] >= 3 && e.sum && defaultPair(e); })
     .sort(function (a, b) { return b.p - a.p; });
-  return c[0] || leadEvent();
+  return (c[0] || leadEvent()).i;
 }
 function methodExtras() {
   var e = exampleEvent(), c = covOf(e), pair = defaultPair(e);
@@ -4464,7 +4465,7 @@ function v5Method() {
     pc5((C.political || {}).accuracy) + "</b>. Referans etiketler de bir sınıflandırıcının çıktısı olduğu için bağımsız insan etiketi değildir; etiketli başlıklar kendi etiketlerini korur.</p>" +
     "<p><b>Olaylar.</b> Başlıklar karakter ve kelime n-gramlarının kosinüs benzerliğiyle kümelenir (eşik " + dec(P.cluster_threshold, 2) + ", " + P.cluster_window_hours + " saat, %" + Math.round(100 * P.cluster_merge_link_share) + " bağ koşulu, en çok " + P.cluster_max_size +
     " başlık, en az " + P.event_min_outlets + " kurum). Elle denetlenen " + c.eventsHand + " olay girdi olarak olduğu gibi korundu; " + c.eventsAuto.toLocaleString("tr") + " olay otomatik. Kural, elle denetlenmiş referans olaylarla çift düzeyinde doğrulandı: kesinlik " +
-    dec(K.pair_precision, 3) + ", duyarlılık " + dec(K.pair_recall, 3) + ", F1 <b>" + dec(K.pair_f1, 3) + "</b>. Veri güncellendiğinde, önceki derlemedeki bir olayın en az yarısını sürdüren olay onun kimliğini taşır; bağlantılar bu yüzden kırılmaz. " +
+    dec(K.pair_precision, 3) + ", duyarlılık " + dec(K.pair_recall, 3) + ", F1 <b>" + dec(K.pair_f1, 3) + "</b>. Veri güncellendiğinde, önceki derlemedeki bir olayın en az yarısını sürdüren olay onun kimliğini taşır; dağılan bir olayın bağlantısı, başlıklarının en az yarısını alan olaya gider. " +
     "Olay konuları, referans olayların konularıyla eğitilen sınıflandırıcıyla atandı (mikro F1 " + dec(T.microF1, 3) + ").</p>" +
     "<p><b>Hız.</b> Her olayda kurumun ilk başlığının saati; ilk yayınlayan kurum ve diğerlerinin ilk habere göre gecikmesi. Blok geçişi: bir bloğun açtığı olayı öbür bloktan en az bir kurumun vermesi.</p>" +
     "<p><b>Başlık–spot farkı.</b> Başlık puanı eksi aynı haberin spot puanı; ≥ 15 puan “başlık spotundan sert” sayıldı. Spotu olmayan ya da başlıkla aynı olan haberler dışarıda. Örnek listesi yalnızca bir olaya giren haberlerden seçilir.</p>" +
@@ -4914,7 +4915,12 @@ function v3sets(withMarks) {
 }
 function v3answers(k) { var m = {}, st = V3.store[k]; Object.keys(st).forEach(function (id) { m[id] = k === "isaret" ? st[id] : st[id].answer; }); return m; }
 function v3gates() {
-  var sets = v3sets(), ilan = CM3.scoreIlan(sets.ilan, v3answers("ilan")), yanki = CM3.scoreYanki(sets.yanki, v3answers("yanki"));
+  /* scoring needs only which items the rule flagged; the items themselves need every headline */
+  var sets = wholeTotal("gates", function () {
+    var s = v3sets(), flags = function (it) { return { id: it.id, flagged: it.flagged }; };
+    return { ilan: s.ilan.map(flags), yanki: s.yanki.map(flags) };
+  });
+  var ilan = CM3.scoreIlan(sets.ilan, v3answers("ilan")), yanki = CM3.scoreYanki(sets.yanki, v3answers("yanki"));
   var isaret = Object.keys(V3.store.isaret).length ? CM3.scoreIsaret(v3sets(true).isaret, v3answers("isaret")) : { total: 100, done: 0, pass: false };
   return { ilan: ilan, yanki: yanki, isaret: isaret };
 }
@@ -5133,11 +5139,12 @@ function v3adminTabs(tabs) { return v3on("reviewDesk") ? tabs.concat([["dogrulam
 function v3tabsOf(sec) { return sec === ADMIN ? v3adminTabs(sec.tabs) : sec.tabs; }
 
 /* -------------------------------------------- Yöntem: verification status */
+function panelFlips() { return wholeTotal("flips", function () { return CM3.sensitivity(D).flips.length; }); }
 function v3statusTable() {
   var g = v3gates(), known = V3.storeState === "ok";
   var aud = CM3.registryAudit(D).filter(function (r) { return r.agrees === false; });
   var regDone = aud.filter(function (r) { return V3.store.registry[r.slug]; }).length;
-  var flips = CM3.sensitivity(D).flips.length;
+  var flips = panelFlips();
   var row = function (chk, line, word, res) {
     return "<tr><td>" + esc(chk) + '</td><td class="xsmall">' + esc(line) + '</td><td><span class="cm3-state ' + word + '">' + esc(t3(word)) + "</span></td><td class=\"num\">" + esc(res || "") + "</td></tr>";
   };
@@ -5399,7 +5406,7 @@ function drawRoute() {
     stageUrlOf(params.a, params.b).then(function (u) { if (u) location.replace(u); else { STAGE.lost = params.a; route(); } }, gone);
     return;
   }
-  var rd = redirectRoute(path, params);
+  var rd = redirectRoute(path, params) || movedEvent(path, params);
   if (rd) { REDIR = true; location.replace("#" + rd); return; }
   var det = DETAIL[path];
   /* a name without a slash (#view, #bu-hafta) is an anchor inside a page, not an address: it keeps showing the home page */

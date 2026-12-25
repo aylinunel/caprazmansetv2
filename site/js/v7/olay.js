@@ -190,9 +190,16 @@ function olaySilence(e) {
     "Kurum bu olayı, olaya bağlayamadığımız bir başlıkla ya da okumadığımız kaynaklarda vermiş olabilir.</p></section>";
 }
 
+/* D.GONE: a retired event id -> the event that now holds most of its headlines, or [its title] when none does (pipeline events.retired). */
+function movedEvent(path, q) {
+  var to = path === "/olay" && STAGE.got.index && !EV[q.e] && (D.GONE || {})[q.e];
+  return typeof to === "string" ? "/olay?e=" + to : null;
+}
 function pgOlay7(q) {
-  var e = EV[q.e];
-  if (!e) return '<div class="wrap page"><div class="phead"><h1>Olay bulunamadı</h1><p class="lede"><a class="lnk" href="#/olaylar">Olay listesine dön</a></p></div></div>';
+  var e = EV[q.e], was = !e && (D.GONE || {})[q.e], t = Array.isArray(was) && was[0];
+  if (!e) return '<div class="wrap page"><div class="phead"><h1>' + (t ? "Bu olay artık listede yok" : "Olay bulunamadı") + '</h1><p class="lede">' +
+    (t ? "“" + esc(t) + "” başlıkları, yeni veriyle yeniden gruplanınca ayrı bir olay oluşturmadı. " +
+      '<a class="lnk" href="#/ara?q=' + encodeURIComponent(t) + '">Bu başlığı ara</a> · ' : "") + '<a class="lnk" href="#/olaylar">Olay listesine dön</a></p></div></div>';
   logStory(e.i);
   /* a pair in the address wins; without one the reader's own choice from this visit stays, and the address says so */
   var outs = vsOutlets(e), ok = function (s) { return outs.indexOf(s) >= 0; };
