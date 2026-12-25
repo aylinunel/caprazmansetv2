@@ -564,7 +564,7 @@ function orFindTrend() {
 }
 
 function orAnlati() {
-  return orPage("anlati", [orFindDims(), orFindBlame(), orFindYZBlame(), orFindTrend()], orExamples("anlati"));
+  return orPage("anlati", [orFindDims(), orFindBlame(), orFindTrend()], orExamples("anlati"));
 }
 
 /* ======================================================= hiz */

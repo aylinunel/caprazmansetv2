@@ -426,26 +426,6 @@ function orFindYZHeat() {
     table: vzTable(["Teknik", "Olay", "Sol", "Merkez", "Sağ"], rows.map(function (r) { return [aiConceptName(r, true), r.events].concat(B.map(function (b) { return orP(r[b].rate) + " (" + orN(r[b].k) + "/" + orN(r[b].n) + ")"; })); })),
     how: orHow(["Birim: kurum-olay; incelenen olayda olayı veren her kurum bir kez sayılır. Pay = AI’nin o teknik için kurumun başlığını alıntıladığı kurum-olay / bloktaki kurum-olay.", "Yerleşimsiz kurumlar bu tabloda yok."], "yz") };
 }
-function orFindYZBlame() {
-  var b = D.AIX && D.AIX.blame; if (!b || !b.events || b.kappa == null) return null;
-  var n = b.both + b.rule + b.ai + b.neither, ruleN = b.both + b.rule, aiN = b.both + b.ai, k = b.kappa;
-  var word = k < .2 ? "<b>neredeyse hiç örtüşmüyor</b>" : k < .4 ? "<b>az örtüşüyor</b>" : k < .6 ? "<b>orta düzeyde örtüşüyor</b>" : "<b>büyük ölçüde örtüşüyor</b>";
-  var cell = function (v, cls) { return '<div class="ai-x ' + cls + '"><b>' + orN(v) + "</b><span>" + orP(v / (n || 1)) + "</span></div>"; };
-  var viz = '<div class="ai-2x2" role="table" aria-label="Anlatı haritası ile AI sorumluluk bulgularının karşılaştırması">' +
-    '<span></span><span class="ai-ch" role="columnheader">AI sorumluluk çerçevesi buldu</span><span class="ai-ch" role="columnheader">AI bulmadı</span>' +
-    '<span class="ai-rh" role="rowheader">Anlatı haritası birini sorumlu tutuyor</span>' + cell(b.both, "on") + cell(b.rule, "") +
-    '<span class="ai-rh" role="rowheader">Kimseyi sorumlu tutmuyor</span>' + cell(b.ai, "") + cell(b.neither, "") + "</div>";
-  return { id: "anlati-yz-sorumlu", nocount: true,
-    claim: "Anlatı haritasının “sorumlu tutulan” kodlaması ile AI’nin sorumluluk çerçevesi bulguları " + word + ": " + orN(b.events) + " olayda iki yöntemin uyumu " + (k < .2 ? "şans düzeyine yakın" : "şansın üstünde") + ". " + yzBadge(),
-    viz: viz,
-    read: "Her hücre bir kurum-olay satırı. Sol üst, iki yöntemin de sorumluluk gördüğü başlıklar; köşegen dışı hücreler ayrıştıkları yer.",
-    means: "Anlatı haritası " + orN(ruleN) + " satırda başlığın birini sorumlu tuttuğunu kodladı; AI ise " + orN(aiN) + " satırda sorumluluk çerçevesi gördü ve bunların " + orN(b.both) + " tanesi ortak. " +
-      "Uyum ölçüsü Cohen κ = " + dec(k, 2) + " (0 şans düzeyi, 1 tam uyum). İki yöntem farklı soru soruyor: anlatı kodu her başlıkta ‘kim sorumlu gösteriliyor’ diye sorar, AI ise yalnızca kurumların sorumluluğu farklı dağıttığı olayları işaretler. Düşük örtüşme birinin yanlış olduğunu göstermez; sorumluluk atfını ölçmenin tek bir yolu olmadığını gösterir.",
-    table: vzTable(["", "AI buldu", "AI bulmadı"], [["Anlatı: sorumlu var", b.both, b.rule], ["Anlatı: sorumlu yok", b.ai, b.neither]]),
-    how: orHow(["Birim: hem anlatı haritasında kodlanmış hem medya incelemesi tamamlanmış " + orN(b.events) + " olaydaki kurum satırları (" + orN(n) + ").",
-      "Anlatı tarafı: ‘sorumlu tutulan’ boyutu boş değil ve ‘belirtilmiyor’ değil. AI tarafı: kurumun başlığı, sorumluluk atfı çerçevelemesi bulgusunun kanıtında alıntılanmış.",
-      "κ: Cohen kappa (Cohen, 1960); 0 şans düzeyinde uyum, 1 tam uyum."], "anlati") };
-}
 function orFindYZWhere() {
   var W = D.AIX && D.AIX.where; if (!W || !W.topic.length) return null;
   var t = W.topic.slice().sort(function (a, b) { return b.mean - a.mean; }), sp = W.spread, all = [].concat(W.topic, W.week).map(function (r) { return r.mean; });

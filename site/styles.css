@@ -2509,20 +2509,6 @@ body{background:var(--paper);color:var(--ink);font-family:var(--ff-b)}
 .ai-svg [tabindex]:focus{outline:none}.ai-svg [tabindex]:focus circle,.ai-svg [tabindex]:focus rect{stroke:var(--ink);stroke-width:2}
 .ai-wait,.ai-fail{font:var(--fs-s) var(--ff-m);color:var(--muted);padding:40px 0;text-align:center}
 
-/* 2x2 agreement table */
-.ai-x{background:var(--np);border:1px solid var(--np-line);border-radius:var(--r-s);padding:14px 16px}
-.ai-x b{display:block;font:500 var(--fs-h2)/1 var(--ff-d);color:var(--ink)}
-.ai-x span{font:500 var(--fs-s) var(--ff-m);color:var(--muted)}
-.ai-x.on{border:2px solid var(--ink)}
-.ai-x.on span{color:var(--hot)}
-@media (max-width:600px){.ai-x b{font-size:var(--fs-h2)}.ai-x{padding:10px}}
-/* 2x2 agreement grid */
-.ai-2x2{display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;max-width:680px;margin:4px 0 10px}
-.ai-ch,.ai-rh{font:500 var(--fs-s)/1.4 var(--ff-m);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
-.ai-ch{align-self:end;padding:0 4px 6px;border-bottom:2px solid var(--ink)}
-.ai-rh{align-self:center;text-align:right;padding-right:12px;border-right:2px solid var(--ink);min-height:100%;display:flex;align-items:center;justify-content:flex-end}
-@media (max-width:600px){.ai-2x2{grid-template-columns:96px 1fr 1fr}.ai-ch,.ai-rh{font-size:var(--fs-s);letter-spacing:.02em}}
-
 /* Genel bakış: correlation matrix beside the pair it selects; outlet strips under a picker */
 .ai-mxwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
 .ai-mxc{cursor:pointer}.ai-mxc rect{transition:stroke .15s}
