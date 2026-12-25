@@ -72,13 +72,72 @@ function hmWeek(H) {
   var row = function (t) { var e = EV[t[0]], p = t[1]; return '<li><details><summary><span class="hm-cnt">' + e.s.length + '</span><span class="hm-st"><span class="hm-hl">' + esc(storyLabel(e)) + "</span>" + hmUnits(e) + '</span><i class="hm-pm" aria-hidden="true"></i></summary>' +
     (p ? hmPair(e, p) : '<p class="hm-note">Sol ve sağ bloktan birbirine yakın saatte yazılmış iki başlık yok.</p>') + hmLink(e, p) + "</details></li>"; };
   var top = H.top[0], lead = top && EV[top[0]], g = H.gap, ge = g && EV[g.e];
-  return '<section class="wrap hm-step" id="bu-hafta"><div class="hm-sh"><h2>Bir hafta: ' + orN(H.n) + " yeni olay</h2><p>" + (same ? +H.from.slice(8, 10) + "–" : hmDay(H.from) + " – ") + hmDay(day) + ". Her kare bir olay. " + ([H.twin, H.say].filter(Boolean).length > 1 ? "Belirgin iki kare, yukarıda okuduğunuz iki olay; yerleri temsilî." : "") +
-    '</p></div><canvas class="hm-field" data-n="' + H.n + '" role="img" aria-label="' + orN(H.n) + ' kare, her biri bir olay"></canvas>' +
+  return '<section class="wrap hm-step" id="bu-hafta"><div class="hm-sh"><h2>Bir hafta: ' + orN(H.n) + " yeni olay</h2><p>" + (same ? +H.from.slice(8, 10) + "–" : hmDay(H.from) + " – ") + hmDay(day) + ". " + (lead ? "Her nokta bir olay: soldan sağa ilk haberin zamanı, yukarı doğru haberi veren kurum sayısı. " + hmWeekSum(H) : "") + "</p></div>" + (lead ? hmWeekChart(H, lead) : "") +
     (lead ? '<h3 class="hm-sub">En çok kurumun haber yaptığı ' + H.top.length + " olay</h3>" + hmLegend() + '<div class="hm-week"><div class="hm-lead"><p class="hm-big">' + lead.s.length + " <span>kurum</span></p>" + hmUnits(lead) + "<h4><a href=\"#" + olayRoute(lead) + '">' + esc(storyLabel(lead)) + "</a></h4>" + (top[1] ? hmPair(lead, top[1]) : "") + hmLink(lead, top[1]) + "</div>" +
       (ge ? '<div class="hm-gapst"><p class="hm-meta">Yukarıdakiler dışında en büyük puan farkı</p><p class="hm-big">' + g.gap + " <span>puan</span></p>" + hmPair(ge, g) + hmLink(ge, g) + "</div>" : "") +
       (H.top.length > 1 ? '<ol class="hm-rest" start="2">' + H.top.slice(1).map(row).join("") + "</ol>" : "") + "</div>" : '<p class="hm-note">Bu hafta en az 6 kurumun verdiği olay yok.</p>') +
     '<p class="hm-note">Daha çok başvuru, sınav, maç saati ya da fiyat rehberi olarak verilen olaylar burada yok; Olaylar sayfasında duruyor.</p><p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
 }
+function hmWeekSum(H) {
+  var low = Math.min.apply(null, H.week.n), few = H.week.n.filter(function (n) { return n <= low + 1; }).length, many = H.week.n.filter(function (n) { return n >= 20; }).length;
+  return orNS(few) + " en çok " + (low + 1) + " kurumda kaldı" + (many ? ", " + orNS(many) + " 20 ve üstüne çıktı." : ".");
+}
+/* The week over time. Drawn with D3 when the reader comes near; every other event's name is in the index, which loads behind the home page. */
+function hmWeekChart(H, lead) {
+  return '<div class="hm-wk"><div class="hm-day" aria-live="polite">' + hmWeekPanel(H.week.i.indexOf(lead.i)) + '</div><div class="hm-wkc"><input type="range" min="0" max="' + (H.n - 1) + '" value="0" aria-label="Haftanın olayları, en çok kurumdan en aza"><div class="hm-wks" aria-hidden="true"><p class="ai-wait">Grafik çiziliyor…</p></div></div>' +
+    '<p class="hm-note">Büyük noktalar aşağıdaki listede. Yoğun saatlerde noktalar gün içinde yana kayar; tam saat seçince görünür. Dikey aralıklar yukarı doğru daralır. Son olaylar hâlâ yayılıyor olabilir.</p></div>';
+}
+function hmWeekPanel(k) {
+  var W = D.T.home.week, e = EV[W.i[k]], f = W.f[k];
+  return '<p class="hm-big">' + W.n[k] + " <span>kurum</span></p><div>" + (e ? '<h3><a href="#/olay?e=' + e.i + '">' + esc(storyLabel(e)) + "</a></h3>" : '<h3 role="status">Olayın adı yükleniyor…</h3>') +
+    '<p class="hm-meta">İlk haber: ' + hmTime({ d: f }) + "</p>" + (e ? hmUnits(e) : "") + "</div>";
+}
+var HMW = null; /* the drawn week: the points, the chosen one, the order by outlets */
+function hmWeekDraw(box) {
+  var H = D.T.home, W = H.week, w = box.clientWidth; if (!w || !window.d3) return;
+  var sm = w < 700, r = sm ? 1.5 : 2.2, step = 2 * r + (sm ? .4 : .8), h = sm ? 376 : 400, m = { l: 34, r: 8, t: 22, b: sm ? 46 : 30 };
+  var day = 864e5, t0 = Date.parse(H.from + "T00:00Z"), at = function (f) { return Date.parse(f.slice(0, 16) + "Z"); }, low = d3.min(W.n), high = d3.max(W.n);
+  var x = d3.scaleUtc([t0, t0 + 7 * day], [m.l, w - m.r]), y = d3.scaleLog([low * (sm ? .87 : .92), high * 1.08], [h - m.b, m.t]), half = function (a, b) { return Math.abs(y(a) - y(b)) / 2 - r; };
+  var dayOf = function (k) { return Date.parse(W.f[k].slice(0, 10) + "T00:00Z"); };
+  var top = {}; H.top.forEach(function (t) { top[t[0]] = 1; });
+  var P = weekDots(W.f.map(function (f) { return x(at(f)); }), W.n, y, function (n) { return half(n, n + 1); }, function (n) { return n === low ? h - m.b - y(n) - r : half(n, n - 1); }, step, function (k) { return x(dayOf(k)) + r; }, function (k) { return x(dayOf(k) + day) - r; });
+  var s = d3.create("svg").attr("viewBox", [0, 0, w, h]).attr("width", w).attr("height", h);
+  s.append("g").selectAll("line").data(d3.range(1, 7)).join("line").attr("class", "hm-wkd").attr("x1", function (d) { return x(t0 + d * day); }).attr("x2", function (d) { return x(t0 + d * day); }).attr("y1", m.t).attr("y2", h - m.b);
+  s.append("g").selectAll("text").data(d3.range(7)).join("text").attr("x", function (d) { return x(t0 + (d + .5) * day); }).attr("y", h - m.b + 20).attr("text-anchor", "middle").each(function (d) {
+    var u = new Date(t0 + d * day), wd = u.toLocaleDateString("tr", { weekday: sm ? "short" : "long", timeZone: "UTC" }), t = d3.select(this);
+    if (sm) { t.append("tspan").text(u.getUTCDate()); t.append("tspan").attr("x", t.attr("x")).attr("dy", 17).text(wd); } else t.text(u.getUTCDate() + " " + wd); });
+  var tick = s.append("g").selectAll("g").data([5, 10, 20, 30, 50, 100].filter(function (n) { return n >= low && n <= high; })).join("g").attr("transform", function (n) { return "translate(0," + y(n) + ")"; });
+  tick.append("line").attr("class", "hm-wkg").attr("x1", m.l).attr("x2", w - m.r); tick.append("text").attr("x", m.l - 8).attr("dy", ".32em").attr("text-anchor", "end").text(String);
+  s.append("text").attr("y", 11).text("kurum");
+  var dots = s.append("g").selectAll("circle").data(d3.range(H.n)).join("circle").attr("cx", function (k) { return P[k][0]; }).attr("cy", function (k) { return P[k][1]; })
+    .attr("r", function (k) { return top[W.i[k]] ? r + 2 : r; }).attr("class", function (k) { return top[W.i[k]] ? "on" : null; });
+  dots.filter(function (k) { return top[W.i[k]]; }).raise();
+  var ring = s.append("circle").attr("class", "hm-wkr").attr("r", r + 5);
+  if (!HMW || HMW.W !== W) HMW = { W: W, k: W.i.indexOf(H.top[0][0]), order: d3.range(H.n).sort(function (a, b) { return W.n[b] - W.n[a] || a - b; }) };
+  HMW.box = box; HMW.near = d3.quadtree(d3.range(H.n), function (k) { return P[k][0]; }, function (k) { return P[k][1]; });
+  HMW.ring = function () { ring.attr("cx", P[HMW.k][0]).attr("cy", P[HMW.k][1]); };
+  box.replaceChildren(s.node()); hmWeekSet(HMW.k, true);
+}
+function hmWeekSet(k, same) {
+  if (k == null || k === HMW.k && !same) return;
+  HMW.k = k; HMW.ring();
+  var wrap = HMW.box.closest(".hm-wk"), input = wrap.querySelector("input"), e = EV[HMW.W.i[k]];
+  input.value = HMW.order.indexOf(k); input.setAttribute("aria-valuetext", (e ? storyLabel(e) + ", " : "") + HMW.W.n[k] + " kurum, " + hmTime({ d: HMW.W.f[k] }));
+  wrap.querySelector(".hm-day").innerHTML = hmWeekPanel(k); /* also after the page was drawn again: the ring and the panel agree */
+  if (!e) stageLoad(["index"]).then(function () { if (HMW.k === k && document.body.contains(wrap)) hmWeekSet(k, true); }, function () {
+    if (HMW.k === k) wrap.querySelector(".hm-day h3").textContent = "Olayın adına şu anda erişilemiyor."; });
+}
+/* A press or a drag chooses the nearest event; a mouse that only passes over names it, so the way to the link in the panel changes nothing. */
+function hmWeekPoint(ev) {
+  var c = ev.target.closest && ev.target.closest(".hm-wks"); if (!c || !HMW || c !== HMW.box) return;
+  var b = c.getBoundingClientRect(), k = HMW.near.find(ev.clientX - b.left, ev.clientY - b.top, 28), e = k != null && EV[HMW.W.i[k]];
+  if (ev.type === "pointerdown" || ev.buttons) { tipOff(); if (ev.type === "pointerdown") c.setPointerCapture(ev.pointerId); hmWeekSet(k); }
+  else if (ev.pointerType === "mouse") { if (e) tipOn(ev, "<span class='k'>" + esc(storyLabel(e)) + "</span>" + HMW.W.n[k] + " kurum · " + hmTime({ d: HMW.W.f[k] })); else tipOff(); }
+}
+document.addEventListener("pointerdown", hmWeekPoint);
+document.addEventListener("pointermove", hmWeekPoint);
+document.addEventListener("pointerout", function (ev) { if (ev.target.closest && ev.target.closest(".hm-wks") && !(ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest(".hm-wks"))) tipOff(); });
+document.addEventListener("input", function (ev) { if (HMW && ev.target.matches(".hm-wkc input")) hmWeekSet(HMW.order[+ev.target.value]); });
 /* The season as a strip of days. Every line has the same height: event counts also grow with our own collecting, so height would mislead. */
 function hmDays() {
   var HMD = D.T.home.days;
@@ -97,7 +156,7 @@ function hmDayPanel(i) {
 function hmDaySet(i) {
   var r = document.querySelector(".hm-strip input"); i = Math.max(0, Math.min(DAYS.length - 1, i));
   r.value = i; r.setAttribute("aria-valuetext", hmDayText(i));
-  document.querySelector(".hm-day").innerHTML = hmDayPanel(i);
+  document.querySelector(".hm-days .hm-day").innerHTML = hmDayPanel(i);
   var bars = document.querySelector(".hm-bars"); bars.querySelector(".on").classList.remove("on"); bars.children[i].classList.add("on");
 }
 /* The strip follows the finger itself: a range thumb one day wide is too thin to grab. The input stays for the keyboard. */
@@ -133,29 +192,18 @@ function pgHome7() {
     '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/oruntu?q=yz">AI ne buldu</a>' : "") + "</p></section></div>";
 }
 
-/* One square per event of the week. */
-function hmDraw(c) {
-  var w = c.clientWidth; if (!w) return;
-  var sm = innerWidth < 861, n = +c.dataset.n, r = Math.max(2, devicePixelRatio || 1), pitch = sm ? 7 : 13, gap = sm ? 1.6 : 3;
-  var cols = Math.floor((w + gap) / pitch), p = (w + gap) / cols, h = Math.ceil(n / cols) * p, g = c.getContext("2d"), css = getComputedStyle(c);
-  c.style.height = h + "px"; c.width = w * r; c.height = h * r; g.scale(r, r);
-  for (var i = 0; i < n; i++) {
-    g.fillStyle = css.getPropertyValue(i === cols * 2 + 4 || i === cols * 4 + 9 ? "--ink" : "--mist");
-    g.fillRect(i % cols * p, Math.floor(i / cols) * p, p - gap, p - gap);
-  }
-}
 var HM = null; /* what the mounted home page listens with */
 function homeMount(root) {
   if (HM) { HM.forEach(function (o) { o.disconnect(); }); HM = null; }
   var el = root.querySelector(".hm"); if (!el) return;
-  var cs = [].slice.call(el.querySelectorAll(".hm-field")), W = 0, all = function () { cs.forEach(hmDraw); };
-  var ro = new ResizeObserver(function () { if (el.clientWidth !== W) { W = el.clientWidth; all(); } }), mo = new MutationObserver(all);
+  var wk = el.querySelector(".hm-wks"), W = 0, ro = new ResizeObserver(function () { if (wk.clientWidth !== W) { W = wk.clientWidth; hmWeekDraw(wk); } });
+  var near = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { near.disconnect(); d3Load(function () { if (document.body.contains(wk)) ro.observe(wk); }); } }, { rootMargin: "800px 0px" });
   var links = [].slice.call(el.querySelectorAll("[data-hm-go]")), io = new IntersectionObserver(function (es) {
     es.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { if (a.dataset.hmGo === x.target.id) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); }); });
   }, { rootMargin: "-30% 0px -65% 0px" });
-  ro.observe(el); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (wk) near.observe(wk);
   links.forEach(function (a) { io.observe(document.getElementById(a.dataset.hmGo)); });
-  HM = [ro, mo, io];
+  HM = [ro, near, io];
 }
 document.addEventListener("click", function (ev) {
   var t = ev.target.closest && ev.target.closest("[data-hm-go],[data-hm-read],[data-hm-say],[data-hm-day]"); if (!t) return;
