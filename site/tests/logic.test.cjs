@@ -58,6 +58,17 @@ test("blameByBloc", () => {
   const bloc = (s) => ({ l: "left", n: "none", r: "right" })[s];
   assert.deepEqual(L.blameByBloc(N, ["a"], bloc), [{ value: "X", left: 1, mid: 0, right: 0, none: 1 }]);
 });
+test("blameWithin", () => {
+  const N = { a: { rows: [{ s: "l", blame: "X" }, { s: "n", blame: " X " }, { s: "r", blame: "" }, { s: "r", blame: "Y" }] }, b: { rows: [{ s: "l", blame: "Y" }] }, c: {} };
+  const bloc = (s) => ({ l: "left", n: "none", r: "right" })[s];
+  assert.deepEqual(L.blameWithin(N, ["a", "b", "c", "yok"], bloc, "X"), { keys: ["a"], left: [1, 1], mid: [0, 0], right: [0, 2], none: [1, 1] });
+  assert.deepEqual(L.blameWithin(N, ["b"], bloc, "X").keys, []);
+});
+test("topByDay", () => {
+  const e = (i, f, n) => ({ i, f, s: Array(n).fill("x") });
+  const r = L.topByDay([e("a", "2026-09-01T05:00", 3), e("b", "2026-09-01T09:00", 5), e("c", "2026-09-01T10:00", 5), e("d", "2026-09-03T01:00", 1)], ["2026-09-01", "2026-09-02", "2026-09-03"]);
+  assert.deepEqual(r.map((x) => x && x.i), ["b", null, "d"]);
+});
 test("yzText", () => {
   const f = { mechanisms: [{ role: "advocate", text: "Birinci. İkinci." }], alternatives: [{ role: "skeptic", text: "Şüphe bir. Şüphe iki." }] };
   assert.equal(L.yzText(f, { status: "rejected" }), null);

@@ -154,7 +154,7 @@ function ptMention(d) {
     return [o.n, orN(d.stats[o.s].n)].concat(tcols.map(function (p) { var c = d.shares[o.s][p.s]; return orN(c.c) + " (" + ptPc(c.rate) + ")"; }));
   }));
   var excl = D.P.filter(function (p) { return !PARTI_ALIAS[p.s]; }).map(function (p) { return p.n; });
-  return findingBlock({ id: "parti-anma",
+  return findingBlock({ id: "parti-anma", guess: { q: "Siyasi başlıkların yüzde kaçı bir partiyi adıyla anıyor?", v: d.any / d.pn },
     claim: "Siyasi başlıkların " + ptPc(d.any / d.pn) + " kadarı (" + orN(d.any) + " / " + orN(d.pn) + ") bir partiyi adıyla anıyor; en sık anılan " + esc(top.n) + " (" + orN(d.tot[top.s].c) + " başlık). Siyasi başlıklardaki payı: sola yerleşik kurumlarda " + ptPc(rate("left")) + ", sağa yerleşiklerde " + ptPc(rate("right")) + ".",
     viz: ctl + '<div id="pt-mrows">' + ptMRows(d, PT_SEL) + "</div>" + vzKey([{ c: "var(--ink)", t: "kurum" }, { kind: "t", t: "kendi bloğunun toplu oranı" }]),
     read: "<b>Nasıl okunur.</b> Bir parti seçin; her satır bir kurum, nokta o kurumun siyasi başlıklarında partinin adının geçme oranıdır. Dikey çizgi kurumun kendi bloğunun (sol, merkez, sağ) toplu oranıdır: nokta çizginin sağındaysa kurum bu partiyi bloğundan daha sık anıyor. Anmak ne olumlu ne olumsuz bir tutumdur; yalnızca adın başlıkta geçtiğini gösterir.",

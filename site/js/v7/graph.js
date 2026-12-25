@@ -32,7 +32,7 @@ function g6Bloc(t, s) { var b = bloc(s); return b === "left" ? t.left : b === "r
 /* Build every unmounted box under root; drop graphs whose box left the page. */
 function g6Mount(root) {
   G6S = G6S.filter(function (g) { if (document.body.contains(g.el)) return true; try { g.graph.destroy(); } catch (e) {} return false; });
-  var boxes = [].filter.call((root || document).querySelectorAll(".g6-box"), function (b) { return !b._g6 && G6K[b.getAttribute("data-g6")]; });
+  var boxes = [].filter.call((root || document).querySelectorAll(".g6-box"), function (b) { return !b._g6 && G6K[b.getAttribute("data-g6")] && !b.closest("details:not([open])"); });
   if (!boxes.length) return;
   boxes.forEach(function (b) {
     b._g6 = 1;
@@ -42,6 +42,8 @@ function g6Mount(root) {
   });
   g6Load(function () { boxes.forEach(g6Build); });
 }
+/* A graph inside a closed <details> is drawn, and the library loaded, when it opens. */
+document.addEventListener("toggle", function (ev) { if (ev.target.open && ev.target.querySelector(".g6-box")) g6Mount(ev.target); }, true);
 function g6Build(el) {
   var old = G6S.filter(function (g) { return g.el === el; })[0];
   if (old) { try { old.graph.destroy(); } catch (e) {} G6S.splice(G6S.indexOf(old), 1); }
