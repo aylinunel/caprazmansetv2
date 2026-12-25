@@ -14,6 +14,7 @@ Phase: **Merged (PR 72, b1d18fc) and live in CM_Final_v2 (version 1798156614-6a0
 - [ ] Hand check by two coders (`handcheck sample --measure 9|11|13|15`): the gates of all five are closed
 - [ ] The numbers are a snapshot (1 September to 23 December 2026): rerun `choices` to refresh, no schedule does it
 - [x] List of mayors who changed party completed and dated (2026-12-25, on `claude/nice-noether-khtexa`): `validation/turkishlab/data/municipality_changes.tsv`, report `docs/validation/mayor-party-changes-2024-2026.md`; `13_party` recounted by the side governing on the headline's day
+- [x] New tab Örüntüler › Hangi belediye el değiştirdi (`#/oruntu?q=belediye`, `site/js/v7/belediye.js`): timeline, flow, province map and searchable list, from build key `MC` (`municipality_changes.tsv`; its check date is `changes_checked` in `municipalities.json`, set it when the list is refreshed)
 - [ ] CM_Final_v2 still shows the counts from before that recount
 
 ## emphasis-framing-v5 (2026-12-24)

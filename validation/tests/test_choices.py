@@ -120,6 +120,24 @@ class RunTest(unittest.TestCase):
         self.assertFalse([n for n in C.WOMEN | C.MEN if n in text])
         self.assertLess(max(map(len, json.loads(text)["5_edits"]["outlets"])), 20)
 
+    def test_the_change_list_still_supports_the_municipality_tab(self):
+        """site/js/v7/belediye.js writes these directions as fixed text."""
+        ak = [r for r in C.CHANGES if r["to_party"] == "AK Parti"]
+
+        def chp(rows):
+            return sum(r["elected_as"] == "CHP" for r in rows) / len(rows)
+
+        self.assertLess(chp([r for r in ak if r["date"] < "2025-08-14"]), 0.2)  # "İlk dalga küçük partilerden"
+        self.assertGreater(chp([r for r in ak if r["date"] >= "2025-08-14"]), 0.5)  # "ikincisi CHP’den"
+        yrp = [r for r in C.CHANGES if r["elected_as"] == "YRP"]
+        self.assertGreater(sum(r["to_party"] == "AK Parti" for r in yrp) / len(yrp), 0.9)  # "neredeyse tamamı"
+        self.assertEqual(sum(r["kind"] == "joined" for r in ak), 117)  # "Evrensel’in … 117 sayısıyla aynı"
+        for r in C.CHANGES:  # the wording of beHow() and the links of beLinks()
+            self.assertIn(r["kind"], ("joined", "left", "trustee", "council", "court"))
+            self.assertTrue(r["kind"] != "left" or r["to_party"] == "independent", r)
+            self.assertTrue(r["kind"] in ("left", "trustee") or r["to_party"] in ("AK Parti", "Yeni Parti", "CHP", "MHP"), r)
+            self.assertTrue(r["sources"] and all(u.startswith(("https://", "http://")) for u in r["sources"].split()), r)
+
     def test_committed_numbers_still_support_the_sentences_on_the_page(self):
         """site/js/v7/sozcuk.js writes these directions as fixed text; a refresh that breaks one must fail here."""
         d = json.loads(C.OUT.read_text(encoding="utf-8"))

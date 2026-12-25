@@ -36,3 +36,6 @@ To add a move: add a row, then rerun `python -m validation.turkishlab.choices`.
 
 Turkish office holders and their sex as recorded in Wikidata (CC0). Used by measure `11_women`, so that nobody's sex is
 guessed from a first name. `left_out` names the rows removed and why.
+
+`municipality_changes.tsv` is also published on the site (build key `MC`, Örüntüler › Hangi belediye el değiştirdi). When you refresh it, set
+`changes_checked` in `municipalities.json` to the day the search was done.
