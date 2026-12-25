@@ -1,4 +1,4 @@
-# Runbook: recover from a collection outage and refresh Final CM
+# Runbook: recover from a collection outage and refresh CM_Final_v2
 
 Use this when `scripts/freshness.sh` reports a stale branch, or the workflows have stopped (the December 2026
 billing outage stopped every job from 14 to 22 Dec).
@@ -40,17 +40,20 @@ gh api -X POST repos/aylinunel/caprazmansetv2/actions/workflows/daily-analysis.y
 If it fails only on the volume check because the backfilled days are thin, rerun it with
 `-F "inputs[skip_volume]=true"`. Every other check still runs.
 
-## 5. Refresh Final CM
+## 5. Refresh CM_Final_v2
+Final CM is frozen; the slug and address of CM_Final_v2 are in `CLAUDE.md` and `.10x/handoff.md`.
 1. Run `scripts/freshness.sh`; both branches should be `ok`.
 2. Download the run's `data` artifact (runs before 24 Dec 2026: the `data` folder of `site`) into a new, empty directory.
+   If files under `data/reference/` or `validation/reference/` changed after that run, its `core.bin` lacks them: update it with
+   `build.review_keys(Path("data/reference"))` and then `narratives.merge(core)`, as the daily run does. Leaving out `merge` puts old AI charts back.
 3. Save the artifact's `list_files` answer as `live.json`, then build from current `main`:
    ```
-   python scripts/final_cm.py <data> <out> --live live.json
+   python scripts/final_cm.py <data> <out> --live live.json --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ
    ```
    It always assembles the page from this checkout, never from the run, so newer page changes are kept. It prints
    only the files that differ from the live version, in batches that each fit one `publish_files` call (64 MiB). Send the batches in order:
    `index.html` and `start.bin.txt` come last, once the files they name are live (ADR 0005). Keep the live-only files.
 4. Run `node site/tests/lint-page.cjs <out>` and `node site/tests/smoke.cjs <out> <smokeDir>` (about 6 minutes), then `node site/tests/links.cjs <out>`.
 5. Publish each batch with `base_version` set to the version `list_files` gave, `shared_live="public"` and
-   `artifact_title="Final CM"`. If the answer is a conflict, someone else published: run `list_files` again,
+   `artifact_title="CM_Final_v2"`. If the answer is a conflict, someone else published: run `list_files` again,
    rerun step 3 against the new answer, and send only what still differs.

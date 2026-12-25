@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Is the data fresh? Run before refreshing Final CM (ADR 0004). Works when GitHub Actions does not,
+# Is the data fresh? Run before refreshing CM_Final_v2 (ADR 0004). Works when GitHub Actions does not,
 # which is exactly when the workflows' own failure alerts cannot fire.
 #   scripts/freshness.sh      exit 0 fresh, 1 stale, 2 could not check
 set -uo pipefail

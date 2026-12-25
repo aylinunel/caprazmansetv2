@@ -7,7 +7,7 @@ Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/deci
 - [ ] Rest of the audit's first step (S1, S2, A4, B7, B9, empty word rows): not approved
 
 ## headline-choices (2026-12-24)
-Phase: **Built on `claude/nice-noether-khtexa`, PR 72; not merged, not published**
+Phase: **Merged (PR 72, b1d18fc) and live in CM_Final_v2 (version 1798156614-6a0e)**
 - [x] Ideas 13, 15, 9, 11 and 5 from the owner's list: `validation/turkishlab/choices.py` and `edits.py`, `reference/headline-choices.json`
 - [x] Site: Örüntüler › Hangi sözcüğü seçiyor (`site/js/v7/sozcuk.js`), shown as raw counts; the tab appears when the build has `D.HC`
 - [x] Redesign for readers (2026-12-24): summary of five short answers, invented example lines, 100-dot grids, one-scale bars, "does it hold for the same story?" line; `test_choices.py` fails when refreshed numbers stop supporting the page's fixed sentences
@@ -21,7 +21,8 @@ Phase: **Merged (PR 68, 2ed6071) and in CM_Final_v2; Final CM still shows the ol
 - [x] Card v5: names the headlines' main verbs and excludes quoted speakers; lab run media-1224 found 16 of 16 positive cases and no finding on any of the 32 controls
 - [x] Re-review of the 250 events (`runs/bgm82v5`): 75 emphasis findings, 353 media findings in 187 events
 - [x] README table brought up to the 250-event runs (PR 70)
-- [ ] Owner: have a person check a sample; every label so far is AI-only, and s19259 is a likely false positive
+- [x] Second AI check of the 75 findings: 54 real, 13 not, 8 split; rate published (README, method page)
+- [ ] Owner: review all 75 on the desk with `docs/validation/emphasis-review-2026-12.md`; every label so far is AI-only
 - [ ] Owner: decide where the cards' public "Kaynak" link should point (`source_url` still names `caprazmansetfinal`)
 - Branch `claude/fix-emphasis-card` is superseded by PR 65 and PR 68 and can be deleted
 

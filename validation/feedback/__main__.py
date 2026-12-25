@@ -8,7 +8,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from biasguard.catalog import load_cards
+from biasguard.catalog import load_cards, load_media_cards
 
 from .labels import append, import_export, read
 from .stats import card_stats, card_status
@@ -20,7 +20,7 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m validation.feedback")
     p.add_argument("cmd", choices=["import", "status"])
     p.add_argument("export", nargs="?", type=Path)
-    p.add_argument("--results", type=Path)
+    p.add_argument("--results", type=Path, action="append", help="repeat for the behavioural and the media results")
     p.add_argument("--pack", default="")
     p.add_argument("--labels", type=Path, default=REFERENCE / "labels.jsonl")
     a = p.parse_args(argv)
@@ -28,7 +28,8 @@ def main(argv: list[str] | None = None) -> int:
         if not (a.export and a.results):
             p.error("import needs the export file and --results")
         labels = import_export(json.loads(a.export.read_text(encoding="utf-8")),
-                               json.loads(a.results.read_text(encoding="utf-8")), {c["id"] for c in load_cards()})
+                               [json.loads(r.read_text(encoding="utf-8")) for r in a.results],
+                               {c["id"] for c in load_cards() + load_media_cards()})
         print(f"{append(a.labels, labels)} new labels ({len(labels)} in the export)")
         return 0
     gates = json.loads((REFERENCE / "gates.json").read_text(encoding="utf-8"))
