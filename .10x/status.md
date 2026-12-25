@@ -1,10 +1,14 @@
 # Status
 
+## audit-round-2 (2026-12-25)
+Phase: **Built on `claude/upbeat-fermat-nea4bw`; no pull request yet** (`.10x/decisions/senior-engineer/audit-round-2.md`)
+- [x] B1, B6, B10, B11 and the empty word rows; B4 came with PR 77
+- [ ] Pull request, merge and CM_Final_v2: all wait for the owner
+- [ ] Not started: A1 (measure on 100 events first), S1, S2, A4, B7, B9, B3 with S4, B8
+
 ## audit-round-1 (2026-12-24)
-Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/decisions/senior-engineer/audit-round-1.md`)
+Phase: **Merged (PR 74)** (`.10x/decisions/senior-engineer/audit-round-1.md`)
 - [x] A2 + S3, A5, B2, A3, B5 and the polish list of the 24 Dec audit
-- [ ] Merge, then update CM_Final_v2: both wait for the owner
-- [ ] Rest of the audit's first step (S1, S2, A4, B7, B9, empty word rows): not approved
 
 ## headline-choices (2026-12-24)
 Phase: **Merged (PR 72, b1d18fc) and live in CM_Final_v2 (version 1798156614-6a0e)**
