@@ -1075,9 +1075,15 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 @media print{.xfoot-lg{margin-left:0}}
 @media (forced-colors:active){.lg-name{fill:CanvasText}}
 @media (prefers-reduced-motion:no-preference){
+  .xfoot-lg :is(.lg-up,.lg-lo,.lg-hl){transition-duration:.4s} /* twice the header's size, so slower */
   .xfoot-lg.lg-open .lg-up{transform:translate(9px,-2px) rotate(-1.8deg)}
   .xfoot-lg.lg-open .lg-lo{transform:translate(-9px,2px) rotate(1deg)}
   .xfoot-lg.lg-open .lg-hl{transform:none}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .xfoot-lg svg:hover .lg-up{transform:translate(9px,-2px) rotate(-1.8deg)}
+  .xfoot-lg svg:hover .lg-lo{transform:translate(-9px,2px) rotate(1deg)}
+  .xfoot-lg svg:hover .lg-hl{transform:none}
 }
 .xfoot-d{font-family:var(--ff-d);font-size:var(--fs-l)}
 .xfoot .xwm{margin-top:16px}
