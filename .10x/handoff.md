@@ -1,12 +1,17 @@
 # Handoff
 
+## Current handoff — new logo (2026-12-25)
+Read `docs/superpowers/specs/2026-12-25-logo-design.md` before changing the logo. The drawings are SVG text in `site/logo.json` (`b1` header,
+`c` footer, `cmp` compare mark); plate and name colours come from CSS. Redraw the thumbnails with `node scripts/make_thumb.cjs` if the
+logo or tagline changes.
+
 ## Current handoff — senior engineer → next session (2026-12-24, UI audit round 1)
 Read `.10x/decisions/senior-engineer/audit-round-1.md` before changing outlet colours, focus after a page change, Olaylar's default period or
 number formats. CM_Final_v2 does not have these changes yet.
 
 ## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
 Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
-`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798172953-328f` (main at `c07e686`, PRs 78 and 79; Siyaset and the new word-choice summary are not in it). The owner made it
+`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798174966-10e6` (main at `c07e686` plus the logo of PR 82; Siyaset, the new word-choice summary (PR 80) and narrative week w16 (PR 81) are not in it). The owner made it
 public, so every publish needs `shared_live="public"` and `artifact_title="CM_Final_v2"`; it declares `downloads`, as Final CM does. Build it with
 `python scripts/final_cm.py <data> <out> --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ`
 (`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with the committed review and lab files put into `core.bin` (runbook, section 5, step 2);
