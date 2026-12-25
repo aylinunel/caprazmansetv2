@@ -126,8 +126,9 @@ function v7Body(n) {
   return h;
 }
 
+/* Newest week first; NW itself stays oldest first for the season charts. */
 function v7WeekBar(weeks, cur) {
-  return '<div class="v7-weeks" role="group" aria-label="Hafta">' + weeks.map(function (w) {
+  return '<div class="v7-weeks" role="group" aria-label="Hafta">' + weeks.slice().reverse().map(function (w) {
     return '<button type="button" class="chip" data-w="' + w.k + '" aria-pressed="' + (w.k === cur) + '"' + (w.keys.length ? "" : " disabled") + ">" +
       esc(w.l) + ' <span class="v7-cnt">' + w.keys.length + "</span></button>";
   }).join("") + "</div>";
@@ -156,13 +157,16 @@ function pgAnlatiOlay(q) {
       (coded ? "Bu haftanın kodlanmış olaylarının hepsi editör incelemesinde kaldırıldı." : "Bu hafta için kodlanmış olay yok.") + "</p>" +
       v7WeekBar(weeks, wk.k) + "</div>";
   }
-  var key = q.n && wk.keys.indexOf(q.n) >= 0 ? q.n : wk.keys[0], n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
+  /* events by the time of their first headline, newest first; an event no longer in the data has no time and goes last */
+  var first = function (k) { return (EV[D.N[k].ev] || {}).f || ""; };
+  var evs = wk.keys.slice().sort(function (a, b) { return first(a) < first(b) ? 1 : first(a) > first(b) ? -1 : 0; });
+  var key = q.n && evs.indexOf(q.n) >= 0 ? q.n : evs[0], n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
   V7VIEW = tab ? "tablo" : net ? "ag" : "";
   var title = narrName(key), ai = n.status === "agent_coded";
   var h = '<div class="wrap page v7-an">' + purpose +
     '<section class="an-sec an-evs" id="an-event">' + pHead("Olay olay", "Bir olay seçin, kurumları yan yana okuyun") + '<h2 class="v7-evt">' + nameA(e && "#/olay?e=" + e.i, title) + "</h2>";
   h += v7WeekBar(weeks, wk.k);
-  h += '<div class="v7-events" role="group" aria-label="Olay">' + wk.keys.map(function (k) {
+  h += '<div class="v7-events" role="group" aria-label="Olay">' + evs.map(function (k) {
     return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k)) + "</button>";
   }).join("") + "</div>";
   var pair = introPair(e, n);

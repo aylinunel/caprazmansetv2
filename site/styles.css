@@ -1575,6 +1575,21 @@ h4,.card h3,.xcard h3,.spec-card h3,.v7-fc-t,.v7-wc b,.yn-card h2{font:500 var(-
 @media (max-width:1080px){.navq{display:none}.navqi{display:inline-grid}.xutil:not(.xnav-pill){display:none}}
 .mobmenu a .msub{display:block;margin-top:2px;font-size:var(--fs-s);font-weight:400;color:var(--muted);line-height:1.35}
 .v7-vsw{display:flex;gap:6px;margin:0 0 22px}
+/* From Uiverse.io by Codecite - https://uiverse.io/Codecite/fluffy-bear-28
+   MIT License, Copyright (c) Codecite ( Codecite)
+   Kept: blue-to-red pill, dark face inset 5px that clears in .3s on hover, white heavy capitals.
+   Added: a thick lower edge for depth; the open page's button is pressed in with its face cleared. Deeper blue and red keep white text readable. */
+.si-sw{display:flex;gap:14px;margin:0 0 40px}
+.si-b{--lip:8px;position:relative;display:block;border-radius:var(--pill);background:linear-gradient(90deg,#1F4FD8,#C81E45);color:#fff;text-decoration:none;
+  font:700 var(--fs-m)/1 var(--ff-b);letter-spacing:.04em;text-transform:uppercase;text-align:center;
+  box-shadow:inset 0 calc(-1*var(--lip)) 0 rgba(0,0,0,.38),0 10px 18px -8px rgba(0,0,0,.45);transition:transform .12s ease-out,box-shadow .12s ease-out}
+.si-b span{display:grid;place-items:center;min-height:46px;margin:5px 5px calc(var(--lip) + 5px);padding:0 34px;border-radius:var(--pill);background:#1E293B;transition:background .3s}
+.si-b[aria-current] span{background:transparent}
+.si-b[aria-current],.si-b:active{transform:translateY(5px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.38),0 3px 6px -3px rgba(0,0,0,.45)}
+@media (hover:hover){.si-b:hover span{background:transparent}}
+@media (max-width:480px){.si-sw{gap:10px}.si-b{flex:1}.si-b span{padding:0 8px;font-size:var(--fs-s)}}
+@media (prefers-reduced-motion:reduce){.si-b,.si-b span{transition:none}}
+@media (forced-colors:active){.si-b{border:1px solid LinkText}.si-b[aria-current]{border:3px solid Highlight}}
 .v7-subh{margin:56px 0 12px}
 
 /* 7.0 · homepage feed, steps, go-deeper */
