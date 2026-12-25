@@ -96,10 +96,10 @@ def town(t: str) -> str | None:
 def side(name: str, day: str | None) -> str | None:
     """Who governed this municipality on that day (ISO date or time), or None when neither side did or it is not known.
 
-    None on the day of a change itself, and for an undated headline about a municipality that changed."""
+    None on the day of a change itself, and for an undated headline about a municipality that changed side."""
     now, moves = TOWNS.get(name), MOVES.get(name, ())
-    if moves and not day:
-        return None
+    if not day:
+        return now if all(after == now for _, after in moves) else None
     for date, after in moves:
         if day[:len(date)] < date:
             break
