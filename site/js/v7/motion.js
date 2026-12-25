@@ -171,14 +171,17 @@ MOTION_K.scene = function (el, first) {
   if (bars.length) tl.from(bars, { scaleX: 0, transformOrigin: "0 50%", duration: .4, stagger: .08, ease: "power2.out" }, .1);
 };
 
-/* Footer logo: the sliced nameplate opens once per visit when it scrolls into view, then closes. CSS does the moving,
+/* Footer logo: the sliced nameplate opens once per visit, when the page stops scrolling with the whole logo on screen, then closes. CSS does the moving,
    so without the libraries, or with reduced motion, the logo simply stays closed. */
 var footPlayed = false; /* the footer is redrawn on every page change */
 MOTION_K.foot = function (el) {
-  if (footPlayed) return;
-  ScrollTrigger.create({ trigger: el, start: "bottom 95%", once: true, onEnter: function () {
+  function play() {
+    if (footPlayed || !el.isConnected) { ScrollTrigger.removeEventListener("scrollEnd", play); return; }
+    var r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) return;
     footPlayed = true;
     el.classList.add("lg-open");
-    setTimeout(function () { el.classList.remove("lg-open"); }, 900);
-  } });
+    setTimeout(function () { el.classList.remove("lg-open"); }, 1200);
+  }
+  ScrollTrigger.addEventListener("scrollEnd", play);
+  play(); /* a page short enough to show the footer without scrolling */
 };

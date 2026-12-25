@@ -63,7 +63,7 @@ What they share:
 - The halves take 0.16 s, `cubic-bezier(.23,1,.32,1)`. A faint blue-to-pink highlight sweeps in with them over 0.2 s.
 - **Header:** plays when a mouse is over the logo, with a smaller opening so it never touches the menu. It does not play on
   touch screens, where a tap goes to the home page.
-- **Footer:** plays once, opening and closing, when the footer first scrolls into view.
+- **Footer:** plays once, opening and closing, when the page stops scrolling with the whole logo on screen. It also opens under a mouse.
 - **Reduced motion:** the logo stays still.
 - **If scripts or libraries fail:** every logo is still visible, at rest.
 
