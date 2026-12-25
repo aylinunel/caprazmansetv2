@@ -109,6 +109,13 @@ test("redirectRoute v8 table", () => {
 });
 test("trFold", () => assert.equal(L.trFold("İSTANBUL IŞIK çğöü"), "istanbul isik cgou"));
 
+test("leadEvent: differently told by many outlets beats either alone", () => {
+  const rows = (n) => Array(n).fill({});
+  const N = { few: { score: 1.06, rows: rows(16) }, both: { score: 0.68, rows: rows(30) }, alike: { score: 0.35, rows: rows(36) }, none: {} };
+  assert.equal(L.leadEvent(N, ["none", "few", "both", "alike"]), "both");
+  assert.equal(L.leadEvent(N, ["none"]), "none");
+});
+
 test("pickWeek: existing-but-empty stays; unknown and v1 fall back to latest non-empty", () => {
   const { pickWeek } = require("../js/v7/logic.js");
   const NW = [{ k: "v1", keys: ["a"] }, { k: "w1", keys: ["b"] }, { k: "w2", keys: ["c"] }, { k: "w3", keys: [] }];
