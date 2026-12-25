@@ -160,7 +160,7 @@ function pgAnlatiOlay(q) {
   /* events by the time of their first headline, newest first; an event no longer in the data has no time and goes last */
   var first = function (k) { return (EV[D.N[k].ev] || {}).f || ""; };
   var evs = wk.keys.slice().sort(function (a, b) { return first(a) < first(b) ? 1 : first(a) > first(b) ? -1 : 0; });
-  var key = q.n && evs.indexOf(q.n) >= 0 ? q.n : evs[0], n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
+  var key = q.n && evs.indexOf(q.n) >= 0 ? q.n : leadEvent(D.N, evs), n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
   V7VIEW = tab ? "tablo" : net ? "ag" : "";
   var title = narrName(key), ai = n.status === "agent_coded";
   var h = '<div class="wrap page v7-an">' + purpose +
