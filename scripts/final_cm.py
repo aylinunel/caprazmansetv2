@@ -23,6 +23,8 @@ SEARCH = ('<meta name="claude:search" content="Çapraz Manşet compares how Turk
           'events. Readers browse events, outlets, parties and patterns of loaded language, see each outlet side by '
           'side, and read the method behind every finding. A newspaper-style media-monitoring site with charts, '
           'network maps and AI-reviewed findings marked as hypotheses.">')
+THUMB = ('<link rel="artifact-thumbnail" href="thumb-light.png">\n'
+         '<link rel="artifact-thumbnail" href="thumb-dark.png" media="(prefers-color-scheme: dark)">')
 LOADER = "<script>/* Çapraz Manşet data loader"
 BATCH_MAX = 60 * 2**20  # publish_files takes at most 64 MiB in one call
 
@@ -40,9 +42,11 @@ def build(data_dir: Path, out: Path, title: str = TITLE, public: str = "") -> Pa
     s = idx.read_text(encoding="utf-8")
     for marker in (f"<title>{title}</title>", LOADER):
         assert s.count(marker) == 1, f"page lost its marker: {marker}"
-    s = s.replace(f"<title>{title}</title>", f"<title>{title}</title>\n{SEARCH}")
+    s = s.replace(f"<title>{title}</title>", f"<title>{title}</title>\n{THUMB}\n{SEARCH}")
     s = s.replace(LOADER, '<script>window.CM_PACK_SUFFIX = ".txt";' + (f"window.CM_PUBLIC = {json.dumps(public)};" if public else "") + "</script>\n" + LOADER)
     idx.write_text(s, encoding="utf-8")
+    for f in sorted((site.SITE / "thumb").glob("*.png")):  # drawn by scripts/make_thumb.cjs
+        shutil.copyfile(f, out / f.name)
     for f in sorted((out / "data").glob("*.bin")):  # the artifact serves text files only
         f.with_name(f.name + ".txt").write_text(base64.b64encode(f.read_bytes()).decode())
         f.unlink()

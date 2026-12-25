@@ -40,6 +40,15 @@ class FinalCmTest(unittest.TestCase):
         self.assertEqual(base64.b64decode((out / "data" / "w-2026-W51.bin.txt").read_text()), self.pack)
         self.assertFalse(list((out / "data").glob("*.bin")))
 
+    def test_the_page_names_both_thumbnails(self):
+        out = fc.build(self.data, self.tmp / "out", title="CM_Final_v2")
+        start = (out / "index.html").read_bytes()[:8192].decode("utf-8", "ignore")  # claude.ai looks no further
+        for tag in ('<link rel="artifact-thumbnail" href="thumb-light.png">',
+                    '<link rel="artifact-thumbnail" href="thumb-dark.png" media="(prefers-color-scheme: dark)">'):
+            self.assertEqual(start.count(tag), 1)
+        for name in ("thumb-light.png", "thumb-dark.png"):
+            self.assertEqual((out / name).read_bytes(), (fc.site.SITE / "thumb" / name).read_bytes())
+
     def test_only_files_that_differ_from_live_are_listed(self):
         out = fc.build(self.data, self.tmp / "out")
         sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()

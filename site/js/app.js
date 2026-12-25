@@ -3806,8 +3806,7 @@ function navHTML(path, over, tab) {
     '<a href="#/benim" class="' + (g === "/benim" ? "is-active" : "") + '"><span>Benim</span></a><a href="#/ara"><span>Ara</span></a>' +
     '<button type="button" class="mobtheme theme-t" aria-label="Açık/koyu tema">Açık / koyu tema</button>';
   var h = '<header class="navbar xnav" id="nav"><div class="navrow">' +
-    '<a class="brand" href="#/" aria-label="Çapraz Manşet, giriş"><img class="xlogo xlogo-l" src="' + (LOGO.h || "") + '" alt="Çapraz Manşet">' +
-    '<img class="xlogo xlogo-d" src="' + (LOGO.hd || "") + '" alt="" aria-hidden="true"></a>' +
+    '<a class="brand" href="#/" aria-label="Çapraz Manşet, giriş"><span class="xlogo" aria-hidden="true">' + (LOGO.b1 || "") + '</span></a>' +
     '<nav class="pill-nav" aria-label="Ana gezinme"><ul class="xnav-l">' + items + "</ul></nav>" +
     '<div class="navtools">' +
       '<a class="navq" href="#/ara" data-qs aria-haspopup="dialog" aria-keyshortcuts="' + (MAC ? "Meta" : "Control") + '+K">Olay, kurum, konu ara<kbd aria-hidden="true">' + (MAC ? "⌘K" : "Ctrl K") + "</kbd></a>" +
@@ -4474,9 +4473,7 @@ function v5Method() {
 function footer2() {
   var m = D.meta.counts;
   return '<footer class="foot xfoot"><div class="wrap"><div class="xfoot-g">' +
-    '<div><div class="xfoot-lg" data-m="foot"><img class="xfoot-logo" src="' + (LOGO.hd || "") + '" alt="Çapraz Manşet">' +
-    '<svg class="xfoot-fx" viewBox="0 0 100 100" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">' +
-    '<circle class="fm-ring" cx="50" cy="50" r="47" pathLength="1"/><g class="fm-dots" fill="currentColor" stroke="none"><circle cx="22" cy="50" r="7"/><circle cx="50" cy="50" r="7"/><circle cx="78" cy="50" r="7"/></g></svg></div><p class="xfoot-d">Aynı olay, farklı manşet.</p>' +
+    '<div><div class="xfoot-lg" data-m="foot">' + (LOGO.c || "") + '</div><p class="xfoot-d">Aynı olay, farklı manşet.</p>' +
     '<p class="xwm">Manşet bütün kalır.</p><p class="xsmall">Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p>' +
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
     '<div><h2>Site</h2><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı haritası</a><a href="#/kurumlar">Kurumlar</a>' +
