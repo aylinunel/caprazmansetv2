@@ -63,6 +63,16 @@ def id_churn(prev_members: dict, new_members: dict, limit: float = ID_CHURN_MAX)
     return []
 
 
+def validation(core: dict) -> list[str]:
+    """Yöntem prints these figures; without them it shows dashes."""
+    v = core["meta"].get("validation") or {}
+    c = v.get("classify") or {}
+    need = {"section accuracy": (c.get("section") or {}).get("accuracy"), "political accuracy": (c.get("political") or {}).get("accuracy"),
+            "event pair F1": (v.get("cluster") or {}).get("pair_f1"), "event topic F1": (v.get("eventTopics") or {}).get("microF1")}
+    missing = [k for k, x in need.items() if x is None]
+    return [f"validation: no figure for {', '.join(missing)} (built with --no-validate?)"] if missing else []
+
+
 def sizes(site: Path) -> list[str]:
     files = [p for p in site.rglob("*") if p.is_file()]
     out = [f"size: {p.relative_to(site)} is {p.stat().st_size} bytes" for p in files if p.stat().st_size > PACK_MAX]
@@ -105,7 +115,7 @@ def run(out: Path, prev: Path | None, site: Path, today: date, skip_volume: bool
     elif prev and (prev / "core.bin").exists():   # seeded from the frozen site: ids are in core.bin
         prev_members, limit = {e["i"]: e["a"] for e in _load(prev / "core.bin")["E"]}, ID_CHURN_MAX_SEED
     new_members = json.loads((out / "events-members.json").read_text())
-    return (freshness(per_day, today) + ([] if skip_volume else volume(per_day)) + outlets(core)
+    return (freshness(per_day, today) + ([] if skip_volume else volume(per_day)) + outlets(core) + validation(core)
             + id_churn(prev_members, new_members, limit) + sizes(site) + privacy(out, site))
 
 

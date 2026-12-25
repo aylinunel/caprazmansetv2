@@ -29,6 +29,13 @@ const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/kon
     const h1 = await page.evaluate(() => (document.querySelector("#view h1") || {}).textContent);
     if (h1 !== n) fails.push(`#/kurum?s=${s}: heading "${h1}", expected "${n}"`);
   }
+  /* a retired event's link leads to the event that took its headlines, or says what happened (D.GONE) */
+  const gone = Object.entries(await page.evaluate(() => CM.data.GONE || {}));
+  for (const [id, to] of [gone.find((g) => typeof g[1] === "string"), gone.find((g) => g[1][0] && typeof g[1] !== "string")].filter(Boolean)) {
+    await go("#/olay?e=" + id); await page.waitForTimeout(500);
+    const [hash, h1] = await page.evaluate(() => [location.hash, (document.querySelector("#view h1") || {}).textContent]);
+    if (typeof to === "string" ? !hash.startsWith("#/olay?e=" + to) || /bulunamadı/.test(h1) : h1 !== "Bu olay artık listede yok") fails.push(`#/olay?e=${id}: retired link shows "${h1}" at ${hash}`);
+  }
   let checked = 0;
   for (const r of ROUTES) {
     await go(r);

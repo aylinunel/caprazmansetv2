@@ -70,6 +70,12 @@ class BuildTest(unittest.TestCase):
             build(tmp / "root", ref, out, validate=False)
             core2 = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
             self.assertEqual(sorted(e["i"] for e in core2["E"]), ids1)
+            # A model trained without validation is measured by the next validated build, not left blank.
+            self.assertNotIn("section", core2["meta"]["validation"]["classify"])
+            build(tmp / "root", ref, tmp / "valid", validate=True)
+            valid = json.loads(gzip.decompress((tmp / "valid" / "core.bin").read_bytes()))["meta"]["validation"]
+            self.assertIn("accuracy", valid["classify"]["section"])
+            self.assertIn("pair_f1", valid["cluster"])
             # Without events-members.json (fresh checkout of the build dir) the previous core.bin
             # seeds the ids, and the high-water mark keeps new ids above every id ever issued.
             auto1 = sorted((e["i"] for e in core2["E"] if e.get("auto")), key=lambda i: int(i[1:]))

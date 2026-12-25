@@ -99,15 +99,15 @@ function stageDo(box, draw, alive) {
       });
   }
 }
-/* An event page needs its own week. A page that misses any other week goes through many events, so it gets every week at once. */
+/* An event page needs its own week, the method page its example's. A page that misses any other week goes through many events, so it gets every week at once. */
 function stageWiden(need) {
-  return /^#\/olay\?/.test(location.hash) || !need.some(function (n) { return /^w-/.test(n); }) ? need : ["index"].concat(stageNames(/^w-/), need.filter(function (n) { return /^r-/.test(n); }));
+  return /^#\/(olay\?|yontem)/.test(location.hash) || !need.some(function (n) { return /^w-/.test(n); }) ? need : ["index"].concat(stageNames(/^w-/), need.filter(function (n) { return /^r-/.test(n); }));
 }
 /* What an address needs before it is drawn. A page that needs more than this list says misses it, loads it and draws again. */
 function stageFor(path, tab, q) {
   if (path === "/" || path.charAt(0) !== "/" || path !== "/olay" && !secFor(path) && !DETAIL[path]) return [];
   if (path === "/olay") return ["index"].concat(EV[q.e] ? ["w-" + EV[q.e].x.w] : []);
-  return ["index"].concat(/^\/(olaylar|konu|ara|benim|yenilikler|yeni82)$/.test(path) ? [] : stageNames(/^w-/));
+  return ["index"].concat(/^\/(olaylar|konu|ara|benim|yenilikler|yeni82|yontem)$/.test(path) ? [] : stageNames(/^w-/));
 }
 /* A miss outside drawing (a click on something that needs more data): load it and draw the page again. */
 ["error", "unhandledrejection"].forEach(function (type) {
@@ -151,7 +151,7 @@ function stageBuild() {
     return { w: isoWeek(e.f), sd: storyDay(e), il: v3isIlanEvent(e) ? 1 : 0, sec: v.sec, keys: Object.keys(v.keys), df: diffOf(e) };
   });
   CM3.panel(D); ptMent(); if ((D.ADV || {}).agenda) sharedCounts();
-  [keyCounts, fpCounts, topicCells, deviceStats, respectTot, grammarTot, batchTot, corpusExamples, loadedTop, latestNews].forEach(function (f) { f(); });
+  [keyCounts, fpCounts, topicCells, deviceStats, respectTot, grammarTot, batchTot, corpusExamples, loadedTop, latestNews, exampleEvent, v3gates, panelFlips].forEach(function (f) { f(); });
   var T = D.T, start = {}, index = {}, ids = {}, n = v3N(), add = function (i) { ids[i] = 1; };
   delete n.events; /* read from the rows above */
   Object.keys(T).forEach(function (k) { if (!/^(index|clusters|storedView)$/.test(k)) (/^(STAT|examples|shared|panel:|home)/.test(k) ? start : index)[k] = T[k]; });

@@ -367,6 +367,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       });
       if (bad) fails.push(`${tag}: kurum ${bad}`);
     }
+    if (route === "#/yontem") {   /* it once loaded the whole archive, 54 MB: one week file, its example's, is enough */
+      const packs = await page.evaluate(() => performance.getEntriesByType("resource").map((r) => r.name).filter((n) => /\/[wr]-20/.test(n)).length);
+      if (packs > 1) fails.push(`${tag}: the method page loaded ${packs} headline files`);
+    }
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("Bu veriyle ölçülemiyor") && document.body.textContent.includes("niyet hakkında bir şey söylemez")))) fails.push(`${tag}: method page lacks the Medyanın oyunları lists`);
     if (route === "#/yontem" && !(await page.evaluate(() => document.body.textContent.includes("bütün AI bulguları hipotez olarak gösterilir")))) fails.push(`${tag}: method page lacks the 8.2 explanation of how AI findings are shown`);
     if (route === "#/yontem") {

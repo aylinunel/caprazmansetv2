@@ -10,6 +10,11 @@
 **Effort scale**: 1 = easy, 3 = medium, 5 = very hard; 2 and 4 are in between. Findings per effort level: 1: 28 · 2: 17 · 3: 25 · 4: 6 · 5: 1.
 Effort is separate from importance: several critical items are easy.
 
+> **Update, 25 December 2026.** C1, C3, C4 and C9 are fixed on this branch; the text below is the audit as first written.
+> **C6 is withdrawn:** the owner confirmed that “çapa etkisi” is meant to mark a headline that anchors its claim to a value.
+> **C9 had another cause than stated:** memurlar.net's sitemap says it is UTF-8 but is windows-1254, so the XML parser lost the letters
+> (`scraper/news.py`, not `scraper/extract.py`). The 3,964 damaged news rows all have a clean copy in the data; the other 721 are forum topics and albums.
+
 ---
 
 ## Master Verdict: NEEDS REWORK

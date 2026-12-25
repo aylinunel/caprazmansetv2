@@ -12,6 +12,7 @@ import json
 import os
 import re
 from datetime import datetime
+from html import unescape
 from pathlib import Path
 from typing import Iterable, Iterator
 from urllib.parse import urlsplit, urlunsplit
@@ -85,9 +86,15 @@ class Store:
 
     def merge_day(self, day: str, records: Iterable[dict]) -> tuple[int, int]:
         """Add records to a day; existing ids win (first collection is kept), except that a stored record
-        without a lede takes the lede of a later copy. Returns (added, total)."""
-        current = {r["id"]: r for r in self.read_day(day)}
-        added = changed = 0
+        without a lede takes the lede of a later copy. Stored titles that lost letters (U+FFFD) are dropped and leftover
+        HTML entities decoded, as ingest does for new ones. Returns (added, total)."""
+        stored = self.read_day(day)
+        current = {r["id"]: r for r in stored if "\ufffd" not in r["title"]}
+        added, changed = 0, len(stored) - len(current)
+        for r in current.values():
+            if (title := unescape(r["title"])) != r["title"]:
+                r["title"] = title
+                changed += 1
         for r in records:
             old = current.get(r["id"])
             if old is None:

@@ -79,6 +79,27 @@ class ParsingTests(unittest.TestCase):
         self.assertEqual(news.normalize('KAYIT DEFTERİ'), 'kayit defteri')
 
 
+class EncodingTests(unittest.TestCase):
+    MAP = ('<?xml version="1.0" encoding="%s"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:n="http://www.google.com/schemas/sitemap-news/0.9"><url><loc>https://example.com/a</loc>'
+           '<n:news><n:title>%s</n:title></n:news></url></urlset>')
+    TITLE = "Şifa Ararken Organlarınızdan Olmayın! Çığ, İğdır’da"
+
+    def title(self, body):
+        return news.parse_sitemap(body, "https://example.com/")[1][0]["title"]
+
+    def test_a_file_that_wrongly_says_utf8_keeps_its_letters(self):
+        for said, real in (("utf-8", "windows-1254"), ("utf-8", "utf-8"), ("windows-1254", "windows-1254"), ("utf-16", "utf-16")):
+            self.assertEqual(self.title((self.MAP % (said, self.TITLE)).encode(real)), self.TITLE, (said, real))
+        rss = f'<rss><channel><item><title>{self.TITLE}</title><link>https://example.com/a</link></item></channel></rss>'
+        for real in ("windows-1254", "utf-8"):
+            self.assertEqual(news.parse_feed(rss.encode(real), {"slug": "x", "name": "X", "url": "https://example.com"}, "https://example.com/")[0].title, self.TITLE)
+
+    def test_one_broken_byte_does_not_spoil_a_utf8_file(self):
+        body = (self.MAP % ("utf-8", self.TITLE + " @")).encode().replace(b"@", b"\xfe")
+        self.assertEqual(self.title(body), self.TITLE + " \ufffd")
+
+
 class ClosedOutletTests(unittest.TestCase):
     def test_closed_outlet_is_kept_for_older_days_only(self):
         from datetime import date

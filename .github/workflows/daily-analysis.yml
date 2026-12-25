@@ -92,7 +92,7 @@ jobs:
       - name: Ingest new days and rebuild
         working-directory: pipeline
         run: |
-          python -m capraz_pipeline run --from ../collected/data --since 2026-09-01 --no-validate \
+          python -m capraz_pipeline run --from ../collected/data --since 2026-09-01 \
             --root ../pipeline-root --out ../state --site ../build-site
       - name: Save the day store
         if: "!cancelled() && hashFiles('pipeline-root/store/**') != ''"
@@ -100,7 +100,7 @@ jobs:
         with:
           path: pipeline-root
           key: pipeline-root-${{ github.run_id }}
-      - name: Publish checks (volume, freshness, outlets, event ids, sizes, privacy)
+      - name: Publish checks (volume, freshness, outlets, validation, event ids, sizes, privacy)
         working-directory: pipeline
         env:
           SKIP_VOLUME: ${{ inputs.skip_volume && '--skip-volume' || '' }}  # scheduled runs have no inputs: never skipped

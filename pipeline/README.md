@@ -49,9 +49,9 @@ Serve `dist/capraz-5/site/` with any static server (the page fetches `data/*.bin
 - **Older dates:** collect them (the collector's backfill workflow takes `start`/`end`), then
   `python -m capraz_pipeline run --from <export> --since 2026-08-01`. Only the new days are scored
   and labelled; clustering, topics and analyses are recomputed over the whole window.
-- **Live:** a scheduled job runs the collector, then `run --from <new export> --no-validate` and
+- **Live:** a scheduled job runs the collector, then `run --from <new export>` and
   publishes `dist/capraz-5/site/`. Event ids stay stable between runs (`events-members.json` in the
-  build folder must be kept between runs).
+  build folder must be kept between runs), and links to retired events are redirected (`events-gone.json`, kept the same way).
 - **Scale limits** (`shortcut:` notes in code): clustering and the topic model are recomputed over
   the whole window on each build (~2 min and ~6 min at 140k articles). Past ~500k articles, cluster
   per month with a 48 h seam and load the browser's headline packs per month on demand (ADR-0002).
