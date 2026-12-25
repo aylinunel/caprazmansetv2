@@ -7,6 +7,8 @@ Before you start, a second check by two AI judges, who saw only the headlines, g
 ## How to review
 
 1. Open CM_Final_v2 and add a link's address (from `#/` on) to the page address. The desk opens on that finding.
+   A finding you have already reviewed is not in the default "İncelenmedi" queue: a link to it opens the next open finding instead.
+   To see or change an earlier verdict, switch the desk's filter to "İncelendi" or "Tümü" first.
 2. Approve, correct or reject it. Review **all 75**, not only the doubtful ones, so the card's measured precision is not skewed.
 3. When you are done, press **İncelemeleri indir** on the desk and hand the file over.
 
