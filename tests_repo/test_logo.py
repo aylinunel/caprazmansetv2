@@ -44,6 +44,15 @@ class LogoTest(unittest.TestCase):
             self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
             self.assertLess(len(data), 1_000_000)
 
+    def test_share_page_shows_the_current_thumbnail_and_opens_the_site(self):
+        page = (REPO / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('property="og:image" content="https://aylinunel.github.io/caprazmansetv2/thumb.png"', page)
+        self.assertEqual(page.count("https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ"), 2)  # the redirect and the link
+        self.assertTrue((REPO / "docs" / ".nojekyll").is_file())
+        # after make_thumb.cjs: cp site/thumb/thumb-light.png docs/thumb.png
+        self.assertEqual((REPO / "docs" / "thumb.png").read_bytes(), (REPO / "site" / "thumb" / "thumb-light.png").read_bytes())
+        self.assertTrue((REF / "icon.svg").is_file())  # the page's tab icon
+
     def test_no_old_drawings_are_left(self):
         self.assertEqual(set(LOGO), {"b1", "c", "cmp"})
 
