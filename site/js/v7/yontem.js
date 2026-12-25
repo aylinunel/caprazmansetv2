@@ -99,7 +99,7 @@ function turkiyeBlocks() {
   var bs = D.E.filter(function (e) { return e.bs; }), bsl = bs.filter(function (e) { return e.bs === "left"; }).length;
   var raw = D.E.filter(function (e) { var c = evCoverage(e); return e.s.length >= 4 && (!c.left || !c.right); }).length;
   out.push(trBlock("sag", "Sağa yatık kurum kümesi",
-    "Veri alınabilen etkin kurumların " + act.right + " tanesi sağ, " + act.mid + " tanesi merkez, " + act.left + " tanesi sol yerleşimli. Bir olayda “solda hiç kurum yok” görmek bu dengesizlikle de açıklanabilir; ham sayım sistematik olarak solu eksik gösterir. Ham ölçüt " + raw + " olayı işaretler.",
+    "Veri alınabilen etkin kurumların " + act.right + " tanesi sağ, " + act.mid + " tanesi merkez, " + act.left + " tanesi sol yerleşimli. Bir olayda “solda hiç kurum yok” görmek bu dengesizlikle de açıklanabilir; ham sayım sistematik olarak solu eksik gösterir. Ham ölçüt " + trN(raw) + " olayı işaretler.",
     "Her tarafın kendi etkin kurumlarının olayı verme oranı hesaplanır, paylar bu oranlardan alınır (taraf normalleştirmesi). Ground News kuralının eşikleri korunur: kör nokta sayılan tarafın kaynak sayısı " + P.bs_max_side_outlets + "’dan az, öbür tarafların payı en az " + pc(P.bs_min_other_share) +
     ". Üstüne, eksikliğin şansla açıklanamadığını gösteren binom testi gelir: p &lt; " + dec(P.bs_binom_p, 2) + ". Kurum, dönemin en az " + pc(P.active_day_share) + "’ini kapsıyorsa etkindir. Sonuç: " + bs.length + " kör nokta (" + bsl + " solun, " + (bs.length - bsl) + " sağın).",
     "Solda yalnızca " + act.left + " etkin kurum var; bu az sayıyla test gücü düşüktür ve solun gerçek eksikliklerinin bir kısmı eşiğe takılmayabilir. Yerleşimler sağlanmış veridir (aşağıya bakın). Etkin sayılmayan kurumlar (arşivine ulaşılamayan " + (V2.missing || []).length + " kurum dahil) karşılaştırmalara girmez."));
@@ -205,7 +205,8 @@ function yzMethodHtml() {
 }
 /* Yayın kapısı: which lab measures may be shown as findings. Nothing without D.WG (the frozen build has none). */
 var WG_NAME = { "1_wording": "Sözcük seçimi", "2_agency": "Fail ve kanıt bildirimi", "3_quotes": "Tırnak içi söz", "4_groups": "Anılan gruplar", "4_groups_classifier": "Gruplara düşmanlık (sınıflandırıcı)",
-  "6_languages_matched": "Aynı haberin iki dildeki başlığı", "16_spread": "İfadelerin yayılması", "5_grief": "Kimin ölümü, hangi çerçeve", "6_languages": "İki dil", "7_parliament": "Meclis dili", "8_deference": "Unvan kullanımı" };
+  "6_languages_matched": "Aynı haberin iki dildeki başlığı", "16_spread": "İfadelerin yayılması", "5_grief": "Kimin ölümü, hangi çerçeve", "6_languages": "İki dil", "7_parliament": "Meclis dili", "8_deference": "Unvan kullanımı",
+  "13_party": "Soruşturmada belediyenin partisi", "15_economy": "Zam ve açılış haberleri", "9_excuse": "Kadın cinayetinde gerekçe", "11_women": "Başlıkta kadının rolü", "5_edits": "Sonradan değişen başlık" };
 var WG_WHY = { no_handcheck: "elle denetim yok", ci_includes_zero: "olay içi fark sıfırdan ayrılmıyor", no_within_event_ci: "olay içi fark ölçülmüyor",
   kappa_low: "kodlayıcı uyumu düşük", precision_low: "etiket kesinliği düşük", too_few_coded: "kodlanan başlık az" };
 function gateHtml() {

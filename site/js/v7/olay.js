@@ -3,11 +3,12 @@
 function olayHead(e) {
   var c = covOf(e), side = e.bs === "left" ? "Sol" : "Sağ";
   var bs = e.bs ? '<span class="xbs ' + e.bs + '">' + side + " kurumların çoğu bu olayı vermedi</span>" : "";
-  return '<nav class="xcrumb" aria-label="Konum"><a href="#' + feedNow() + '">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">' + esc(storyLabel(e, 40)) + "</span></nav>" +
+  return '<nav class="xcrumb" aria-label="Konum"><a href="#' + feedNow() + '">Olaylar</a><span aria-hidden="true">›</span><span aria-current="page">Bu olay</span></nav>' +
     '<h1 class="xh1">' + esc(e.t) + "</h1>" +
     '<div class="xmeta" style="margin-top:8px">' + tpChips(e, 4) + "</div>" +
     '<div class="xmeta" style="margin-top:10px"><span>' + e.s.length + " kurum verdi · " + c[0] + " sol, " + c[1] + " merkez, " + c[2] + " sağ" + (e.s.length > c[0] + c[1] + c[2] ? ", " + (e.s.length - c[0] - c[1] - c[2]) + " yerleşimsiz" : "") + " · " +
-    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + (introPair(e) ? "" : shareBtn(olayRoute(e))) + "</div>" + bbar(e, true);
+    '<span class="xdt">' + fmtDT(e.f) + " – " + fmtDT(e.l) + "</span></span>" + bs + (introPair(e) ? "" : shareBtn(olayRoute(e))) + "</div>" + bbar(e, true) +
+    (covBase(e) ? '<p class="xsmall xbar-n">' + covBase(e) + "</p>" : "");
 }
 
 /* Content words (stemmed, as compareHeads) that more than half of the outlets' first headlines share; one display form each. */
@@ -28,7 +29,7 @@ function olayKisaca(e) {
   var nk = NBYEV[e.i], n = nk && narrOk(nk) && D.N[nk], q = (n && n.q) || {};
   if (q.happened || q.agree || q.differ) {
     var side = function (c) { return e.s.filter(function (s) { return bloc(s) === c; }).map(srcName).join(", "); };
-    var outs = e.s.map(function (s) { var c = bloc(s); return { s: s, name: srcName(s), bloc: c === "none" ? "mid" : c }; });
+    var outs = e.s.map(function (s) { return { s: s, name: srcName(s), bloc: bloc(s) }; });
     var inner = pGlass(6) +
       (q.happened ? '<div class="p-ne">' + pHead("Kısaca", "Ne oldu") + pLead(q.happened) + pTickets(pNums(q.happened)) + "</div>" : "") +
       (q.agree ? pHead("Kısaca", "Ortak nokta") + pCommon(side("left"), q.agree, side("right")) : "") +
@@ -68,7 +69,7 @@ function olayHeadlines(e) {
   return '<section class="sec"><div class="xsec-h"><h2>Bütün başlıklar</h2></div>' +
     '<div class="xtabs" id="atabs">' + [["all", "Hepsi"], ["left", "Sol"], ["mid", "Merkez"], ["right", "Sağ"], ["none", "Yerleşimsiz"]].map(function (t) {
       var n = t[0] === "all" ? arts.length : arts.filter(function (a) { return sideOf(a.s) === t[0]; }).length;
-      return '<button class="xtab' + (t[0] === ARTSIDE ? " on" : "") + '" data-as="' + t[0] + '"' + (n ? "" : " disabled") + ">" + t[1] + '&nbsp;<span class="num">' + n + "</span></button>";
+      return '<button class="xtab' + (t[0] === ARTSIDE ? " on" : "") + '" data-as="' + t[0] + '"' + (n ? "" : " disabled") + ">" + t[1] + '&nbsp;<span class="num">' + orN(n) + "</span></button>";
     }).join("") + '<select id="asort" aria-label="Sırala" style="margin-left:auto"><option value="lean">Yerleşime göre (sol → sağ)</option>' +
     '<option value="time">Zamana göre</option><option value="load">Yüklü dile göre</option></select></div>' +
     '<p class="xsmall">' + glossTerms("Başlıkların altındaki etiketlerde sayı, 100 üzerinden yüklü dil puanıdır (en düşük " + runScore("", []) + "). Etiketin adı puan aralığını anlatır, haberin kaynağını değil; “spot” ayrıca puanlanır.") + "</p>" +
@@ -109,7 +110,7 @@ function olayAA(e) {
   var ch = r.changed.sort(function (x, y) { return ld(x) - ld(y); });
   return '<section class="sec v7-aa"><h2>AA başlığıyla karşılaştırma</h2><p>Anadolu Ajansı: <b>' + esc(r.aa.t) + "</b></p>" +
     (r.same.length ? "<p>" + r.same.length + " kurum aynı başlığı attı: " + r.same.map(function (a) { return srcA(a.s); }).join(", ") + ".</p>" : "") +
-    (ch.length ? '<h4 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h4>" + ch.slice(0, 8).map(function (a) {
+    (ch.length ? '<h3 class="v7-grp-h">' + ch.length + " kurum farklı başlık attı</h3>" + ch.slice(0, 8).map(function (a) {
       return '<p class="rv-line"><b>' + srcA(a.s) + "</b>: " + markText(a.t, compareHeads(r.aa, a).markB) + "</p>"; }).join("") +
       '<p class="xsmall">' + (ch.length > 8 ? "Ve " + (ch.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler AA'nın başlığında yok. Aynı başlık kopyalama demek değildir; kurum AA'dan önce de yayımlamış olabilir.</p>" : "") + "</section>";
 }
@@ -124,7 +125,7 @@ function olayWording(e) {
   if (!(sw && (sw.left.length || sw.right.length)) && !marked.length) return "";
   var ws = function (side, label) { return sw && sw[side].length ? "<p><b>" + label + "</b> kurumların yalnızca kendi başlıklarında geçen: " + sw[side].map(esc).join(", ") + ".</p>" : ""; };
   return '<section class="sec v7-wording"><h2>Kelime seçimi</h2>' + ws("left", "Sol") + ws("right", "Sağ") +
-    (marked.length ? '<h4 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h4>' + marked.slice(0, 12).map(function (x) {
+    (marked.length ? '<h3 class="v7-grp-h">Her kurumun ilk başlığındaki söz işaretleri</h3>' + marked.slice(0, 12).map(function (x) {
       return '<p class="rv-line"><b>' + srcA(x.a.s) + "</b>: " + esc(x.a.t) + " " + x.tags.map(function (t) { return '<span class="v7-wtag">' + TAG_TR[t] + "</span>"; }).join(" ") + "</p>"; }).join("") : "") +
     '<p class="xsmall">Kelimeler her kurumun bu olaydaki ilk başlığından alınır; bir kelimenin geçmesi niyet göstermez. İşaretler: “fail belirsiz” ölümde kimin yaptığı yazılmamış, “fail belli” yazılmış; “anma dili” şehit, vefat gibi sözler; “duyuma dayalı” iddia, “göre” gibi aktarım kalıpları; “kendi tırnağı” kaynağı belirtilmeden tırnağa alınan söz; “aktarılan tırnak” konuşana verilen söz; “kaynak belirtilmiş” başlıkta bir konuşan ya da kaynak var.</p></section>';
 }
@@ -159,14 +160,15 @@ function olayTiming(e) {
     var mine = arts.filter(function (a) { return a.s === f.s; }), last = mine[mine.length - 1];
     if (last.t !== f.t) reps.push({ a: f, b: last, gap: Math.round((Date.parse(last.d + ":00Z") - Date.parse(f.d + ":00Z")) / 60000) });
   });
-  if (reps.length) h += '<h4 class="v7-grp-h">Aynı kurumun sonraki başlığı</h4>' + reps.sort(function (x, y) { return y.gap - x.gap; }).slice(0, 8).map(function (r) {
+  if (reps.length) h += '<h3 class="v7-grp-h">Aynı kurumun sonraki başlığı</h3>' + reps.sort(function (x, y) { return y.gap - x.gap; }).slice(0, 8).map(function (r) {
     var c = compareHeads(r.a, r.b);
     return '<p class="rv-line"><b>' + srcA(r.a.s) + "</b>: " + markText(r.a.t, c.markA) + " (" + fmtDT(r.a.d) + ") → " + markText(r.b.t, c.markB) +
       " (" + dur5(r.gap) + " sonra; yüklü dil " + r.a.v + " → " + r.b.v + ")</p>";
   }).join("") + '<p class="xsmall">' + (reps.length > 8 ? "Ve " + (reps.length - 8) + " kurum daha. " : "") + "İşaretli kelimeler yalnızca o başlıkta geçiyor.</p>";
+  var loose = noneKey(tf.map(function (a) { return a.s; }));
   if (tf.length >= 3) h += '<div class="v7-scroll g6-spread">' + g6Box("spread", e.i, "Kurumların bu olaydaki ilk başlıklarının zaman sırası") + "</div>" +
-    legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }], "Yayılım") +
-    '<p class="v7-note">Soldan sağa: ilk başlıktan sonra geçen süre (karekök ölçek, ilk saatler geniş). Yukarıdan aşağıya: kurumun yerleşimi, sol üstte. Her düğüm kurumun bu olaydaki ilk başlığıdır.</p>';
+    legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(loose), "Yayılım") +
+    '<p class="v7-note">Soldan sağa: ilk başlıktan sonra geçen süre (karekök ölçek, ilk saatler geniş). Yukarıdan aşağıya: kurumun yerleşimi, sol üstte' + (loose.length ? "; yerleşimsiz kurumlar ortada durur" : "") + '. Her düğüm kurumun bu olaydaki ilk başlığıdır.</p>';
   return h ? '<section class="sec v7-time"><h2>Kim önce verdi</h2>' + h + "</section>" : "";
 }
 

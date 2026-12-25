@@ -30,7 +30,7 @@ function czBox(kind, table) {
 var CZ_EX = { key: "girne", h: "Aynı gemi, dokuz soru, on iki hikâye", fact: "8 ölü, 20 kayıp", more: "Enkaz 550 metrede.", first: "sabah" };
 function czExampleData() {
   var key = D.N[CZ_EX.key] ? CZ_EX.key : Object.keys(D.N)[0], n = D.N[key];
-  return n && (n.rows || []).length > 1 ? { key: key, n: n, x: key === CZ_EX.key ? CZ_EX : { h: narrName(key, 90), fact: "Tek olay", more: "", first: "" } } : null;
+  return n && (n.rows || []).length > 1 ? { key: key, n: n, x: key === CZ_EX.key ? CZ_EX : { h: narrName(key), fact: "Tek olay", more: "", first: "" } } : null;
 }
 function anExample() {
   var E = czExampleData(); if (!E) return "";
@@ -143,7 +143,7 @@ function czMonths(weeks) {
 }
 function czFindings() {
   var S = anSeasonData(), KO = { fill: 0, rep: 1, skip: 2 };
-  var title = function (k) { var t = narrName(k, 110); return /^w\d+-s\d+$/i.test(t) ? "" : t; };
+  var title = function (k) { var t = narrName(k); return /^w\d+-s\d+$/i.test(t) ? "" : t; };
   var gk = function (f) { return f.kind + f.d + f.val; }, top = {};
   var F = S.find.slice(0, CZ_MAX); F.forEach(function (f) { top[gk(f)] = Math.max(top[gk(f)] || 0, Math.abs(f.z)); });
   /* the same answer side by side, so lines that meet do not cross the others */
@@ -364,7 +364,7 @@ function czBuild(el, P) {
       lbs[i].forEach(function (l, j) {
         var q = P.rows[j], k = kf(q), h = t.lb ? t.lb(q, o, ph) : "", no = !!t.no && t.no(q), hide = !h || k === kf(sel) || seen[k] || (ph && !o && !/^\d$/.test(h));
         seen[k] = true; l.classList.toggle("off", !!hide); l.classList.toggle("no", no); if (hide) return;
-        l.firstChild.innerHTML = h; l.lastChild.textContent = !i || t.all ? "" : t.em ? t.em(q) : no ? "" : q.name; l.style.width = x[1] - x[0] + (o || ph ? 0 : 17) + "px";
+        l.firstChild.innerHTML = h; l.title = l.firstChild.textContent; l.lastChild.textContent = !i || t.all ? "" : t.em ? t.em(q) : no ? "" : q.name; l.style.width = x[1] - x[0] + (o || ph ? 0 : 17) + "px";
       });
     });
     rows.classed("on", function (q) { return q === sel; }).filter(function (q) { return q === sel; }).raise();

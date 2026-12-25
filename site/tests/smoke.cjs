@@ -10,7 +10,7 @@ for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { 
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
 const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/yok", "#/git?a=yok"];
+  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -120,6 +120,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await until(page, () => !document.querySelector("[data-cm-wait]"), null, 30000);
     await page.waitForFunction(() => !document.getElementById("app").classList.contains("intro"), null, { timeout: 6000 }).catch(() => {}); /* measure after the intro zoom */
     if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll`);
+    const polish = await page.evaluate(() => {
+      const all = (s) => [...document.querySelectorAll(s)], bad = [];
+      if (all(".xbar i span").some((s) => s.getBoundingClientRect().right > s.parentElement.getBoundingClientRect().right + 0.5)) bad.push("coverage bar label cut");
+      if (all(".xtab, .subtab").some((t) => /\p{L}\d/u.test(t.textContent))) bad.push("tab count glued to its label");
+      const on = document.querySelector(".v7-vsw [aria-current]"), off = document.querySelector(".v7-vsw a:not([aria-current])");
+      if (on && off && getComputedStyle(on).backgroundColor === getComputedStyle(off).backgroundColor) bad.push("view switch does not show the active view");
+      const n = document.querySelector("#mnote + .xtopics");
+      if (n && n.getBoundingClientRect().top - n.previousElementSibling.getBoundingClientRect().bottom < 8) bad.push("notice touches the first card");
+      return bad;
+    });
+    if (polish.length) fails.push(`${tag}: ${polish.join(", ")}`);
     /* a pin-spacer around most of the page goes stale when late sections grow it (footer overlapped content on Partiler) */
     if (w === 1280 && await page.evaluate(() => [...document.querySelectorAll(".pin-spacer")].some((e) => e.offsetHeight > 0.6 * document.documentElement.scrollHeight))) fails.push(`${tag}: a pin spans most of the page`);
     /* links that leave the site carry "↗" (styles.css); in-site ones do not. textContent never sees it, so headlines compare and copy as before */
@@ -161,6 +172,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
     if (route === "#/olaylar" && w === 1280 && theme === "light") {
+      /* the bare address opens on the last 7 days behind a removable chip; one tap shows the whole period */
+      const def = () => page.evaluate(() => [location.hash, +document.querySelector("#fcount").textContent.replace(/\D/g, ""), document.querySelectorAll("#fchips .xfchip").length, (document.querySelector('#fchips [data-fx=""]') || {}).textContent || ""]);
+      const d0 = await def(); await page.click('#fchips [data-fx=""]'); const d1 = await def();
+      if (d0[0] !== "#/olaylar" || d0[2] !== 1 || d0[3] !== "Bütün dönem" || d1[0] !== "#/olaylar?t=liste" || d1[2] !== 0 || !(d1[1] > d0[1])) fails.push(`${tag}: default week: ${d0} then ${d1}`);
+      await page.evaluate(() => { location.hash = "#/yontem"; }); await until(page, () => !document.querySelector("#fcount"));
+      await page.evaluate(() => { location.hash = "#/olaylar"; }); await until(page, () => document.querySelector("#fcount") && document.querySelector("#fcount").textContent);
       /* filters live in the address: they survive a reload, and the plain #name a shared link carries restores the same view */
       const view = () => page.evaluate(() => [location.hash, document.querySelector("#fcount").textContent, document.querySelector("#fq").value, document.querySelector("#fmin").value, document.querySelector('[data-fv2="table"]').getAttribute("aria-pressed")].join("|"));
       const n0 = await page.evaluate(() => history.length);
@@ -236,6 +253,10 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           const a = sp.getBoundingClientRect(), b = i.getBoundingClientRect();
           if (a.left < b.left - 0.5 || a.right > b.right + 0.5) return "coverage bar label clipped: " + sp.textContent;
         }
+        /* the bar shares cover placed outlets only: the note and the bar's name say so exactly when some have no placement */
+        const m = q(".xstory").textContent.match(/kurum verdi · (\d+) sol, (\d+) merkez, (\d+) sağ(, \d+ yerleşimsiz)?/), note = (q(".xbar-n") || {}).textContent || "";
+        if (m && note !== (m[4] ? `yerleşimi bilinen ${+m[1] + +m[2] + +m[3]} kurum içinde` : "")) return "coverage bar note: " + note;
+        if (!q(".xbar.big").getAttribute("aria-label").endsWith(note || "kurum")) return "coverage bar name";
         const sh = q(".xspwrap h2"), coded = !!q(".xspwrap .xvs-n");
         if (!sh || sh.textContent.trim() !== (coded ? "En uzak iki anlatı" : "En soldaki ve en sağdaki kurum")) return "split block title";
         if (document.querySelectorAll(".xspwrap .xvs-t").length !== 2) return "side-by-side panel needs two headlines";
@@ -255,6 +276,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       });
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
       if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
+    }
+    if (route === "#/kurumlar") {   // an outlet without a placement never looks like the centre, and the legend names its look
+      const bad = await page.evaluate(() => {
+        const row = (k) => document.querySelector(`.vz-r[data-k="${k}"] .vz-d`), key = (document.querySelector("#cmean .vz-key") || {}).textContent || "";
+        const css = getComputedStyle(document.documentElement), col = (k) => css.getPropertyValue(k).trim();
+        if (!row("aksam") || !row("mynet")) return "no row for aksam (unplaced) or mynet (centre)";
+        if (!row("aksam").classList.contains("o") || row("mynet").classList.contains("o")) return "unplaced outlet is not a hollow dot";
+        if (!col("--none") || col("--none") === col("--mid")) return "unplaced colour equals the centre";
+        return key.includes("yerleşimsiz") ? "" : "legend lacks yerleşimsiz: " + key;
+      });
+      if (bad) fails.push(`${tag}: ${bad}`);
     }
     if (route.startsWith("#/oruntu?q=")) {
       const bad = await page.evaluate(() => {
@@ -931,6 +963,54 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       await show(); s = await st(); if (s.v !== "") bad(`${name}: draft kept after saving`);
       await page.keyboard.press("Escape");
     }
+    await ctx.close();
+  }
+  /* Keyboard focus: a page the reader opens takes it to its heading; loading, typing and filtering leave it alone; the skip link comes first. */
+  {
+    const url = (r) => `http://127.0.0.1:${port}/index.html${r}`, ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), bad = (m, o) => fails.push(`focus: ${m} ${JSON.stringify(o || "")}`);
+    page.on("pageerror", (e) => bad(`pageerror ${e.message}`));
+    await ctx.addInitScript(() => { window.__tab = 0; setInterval(() => document.querySelectorAll("canvas").forEach((c) => { window.__tab = Math.max(window.__tab, c.tabIndex); }), 4); });
+    /* act, then wait for a page drawn after it: the address changes before the old page is replaced */
+    const open = async (act, h) => {
+      await page.evaluate(() => { document.querySelector("#view").firstElementChild._old = 1; }); await act();
+      await until(page, (x) => { const v = document.querySelector("#view"); return location.hash === x && v && v.querySelector("h1") && !v.firstElementChild._old && !v.querySelector("[data-cm-wait]"); }, h, 30000);
+      await sleep(900);
+    };
+    const go = (h) => open(() => page.evaluate((x) => { location.hash = x; }, h), h);
+    const at = () => page.evaluate(() => { const e = document.activeElement, c = getComputedStyle(e); return { el: e.id || e.localName, h1: e === document.querySelector("#view h1"), href: e.getAttribute("href"), cur: e.getAttribute("aria-current"), v: e.value, text: e.textContent.slice(0, 200), ring: c.outlineStyle, y: scrollY, h: location.hash }; });
+    const enter = async (sel, h) => { await page.focus(sel); await open(() => page.keyboard.press("Enter"), h); return at(); };
+    let o;
+    /* no move on load, also when the address is an old one that we redirect */
+    for (const [from, to] of [["#/bulgular", null], ["#/olaylar", "#/olaylar"]]) {
+      await page.goto("about:blank"); await page.goto(url(from));
+      await until(page, () => document.querySelector("#view h1") && !document.querySelector("[data-cm-wait]") && location.hash !== "#/bulgular", null, 30000); await sleep(1500);
+      o = await at(); if (o.el !== "body" || to && o.h !== to) bad(`${from}: focus moved on load`, o);
+    }
+    /* a filter keeps its focus while it changes the list and the address */
+    await page.focus("#fq"); await page.keyboard.type("deprem"); await until(page, () => /deprem/.test(location.hash)); await sleep(500);
+    o = await at(); if (o.el !== "fq" || o.v !== "deprem" || !/deprem/.test(o.h)) bad("typing in the filter", o);
+    await page.focus("#fsort"); await page.selectOption("#fsort", "l"); await sleep(500); o = await at(); if (o.el !== "fsort") bad("sort menu", o);
+    /* Enter on a card: focus on the new heading, without a ring, and Tab goes on from there. Back: heading again, old scroll position. */
+    const card = "#flist .xcard:nth-child(9) a.xstretch"; await page.focus(card); await sleep(700);
+    const y = (await at()).y, list = (await at()).h, href = await page.getAttribute(card, "href");
+    o = await enter(card, href); const title = await page.evaluate(() => document.title);
+    if (!o.h1 || !title.startsWith(o.text.slice(0, 40)) || o.ring !== "none" || o.y) bad("Enter on a card", { ...o, title });
+    await page.keyboard.press("Tab"); if (!(await page.evaluate(() => !!document.activeElement.closest("#view") && getComputedStyle(document.activeElement).outlineStyle !== "none"))) bad("Tab after the heading", await at());
+    await open(() => page.goBack(), list); o = await at(); if (!o.h1 || !y || Math.abs(o.y - y) > 2) bad(`Back: want y ${y}`, o);
+    /* a tab of the same page stays under the reader's finger; the main menu opens a page */
+    o = await enter('.subtab[href="#/olaylar?t=kor"]', "#/olaylar?t=kor"); if (o.href !== "#/olaylar?t=kor" || o.cur !== "page") bad("sub-tab", o);
+    await open(() => page.goBack(), list); o = await at(); if (!o.h1) bad("Back from a sub-tab", o);
+    o = await enter('#nav a[href^="#/kurumlar"]', await page.getAttribute('#nav a[href^="#/kurumlar"]', "href")); if (!o.h1) bad("main menu", o);
+    /* an address that scrolls to a chapter puts the focus there, not at the top */
+    await go("#/yontem?s=kavramlar");
+    if (!(await page.evaluate(() => document.activeElement.matches(".ym-panel:not([hidden]) h2")))) bad("chapter address", await at());
+    /* the page's own redraw of the same address gives the control its focus back */
+    await go("#/benim?t=denge"); await page.focus("#clearread"); await page.keyboard.press("Enter"); await sleep(600);
+    o = await at(); if (o.el !== "clearread") bad("redraw of the same address", o);
+    /* the charts never come before the skip link, not even while they are drawn */
+    await page.goto("about:blank"); await page.goto(url("#/oruntu?q=secim")); await until(page, () => document.querySelector(".g6-box canvas"), null, 30000); await sleep(1500);
+    if (!(await page.$(".g6-box canvas")) || await page.evaluate(() => window.__tab) > 0) bad("a chart canvas has a positive tabindex");
+    await page.keyboard.press("Tab"); if (!(await page.evaluate(() => document.activeElement.matches(".skip")))) bad("first Tab is not the skip link", await at());
     await ctx.close();
   }
   await browser.close(); srv.close();

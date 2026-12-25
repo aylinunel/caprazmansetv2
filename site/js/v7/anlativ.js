@@ -1,6 +1,6 @@
 /* v7 Anlatı haritası, part two: the reading-room explainer (its worked example and the key findings are in cizgi.js), the season overview (repeats and skips per outlet), the narrative
    timeline, and two per-event views (frame → blame → solution ribbons, outlet × nine-dimension matrix). Aggregation is in logic.js. */
-var AN_SC = { left: "var(--left)", mid: "var(--mid)", right: "var(--right)", none: "var(--mist)" };
+var AN_SC = { left: "var(--left)", mid: "var(--mid)", right: "var(--right)", none: "var(--none)" };
 var AN_MIN = 15; /* events an outlet needs before the season overview says anything about it */
 function anPct(x) { return "%" + Math.round(100 * x); }
 function anDim(d) { return NDL[d] || d; }
@@ -211,7 +211,7 @@ function anSankey(key) {
     return [srcName(r.s), SIDE[bloc(r.s)]].concat(dims.map(function (d) { return lab(anVal(r, d)); }));
   }));
   return findingBlock({ id: "an-flow", claim: claim,
-    viz: vzKey([{ t: "sola yerleşik", c: "var(--left)" }, { t: "merkez", c: "var(--mid)" }, { t: "sağa yerleşik", c: "var(--right)" }]) + '<div class="an-skbox" tabindex="0" role="region" aria-label="Akış şeması, yatay kaydırılabilir">' + s + "</div>",
+    viz: vzKey([{ t: "sola yerleşik", c: "var(--left)" }, { t: "merkez", c: "var(--mid)" }, { t: "sağa yerleşik", c: "var(--right)" }].concat(noneKey(n.rows.map(function (r) { return r.s; })))) + '<div class="an-skbox" tabindex="0" role="region" aria-label="Akış şeması, yatay kaydırılabilir">' + s + "</div>",
     read: "Soldan sağa: " + esc(dims.map(anDim).join(" → ")) + ". Şerit kalınlığı o yolu izleyen kurum sayısı, rengi kurumların yerleşimi. Bir şeride " + orTap() + ": kurumlar görünür." + (swap ? " " + swap : ""),
     means: "Aynı çerçeveden çıkıp farklı sorumlulara giden şeritler, olayın aynı türden bir hikâye sayılsa bile başka bir adrese bağlandığını gösterir.",
     how: "<p>Her kurumun bu olaydaki tek başlığının üç boyuttaki kodu. Boş kodlar “başlıkta yok” düğümünde toplanır. Değerler serbest metindir; yalnız birebir aynı yazılanlar aynı düğüme gider.</p>", table: tbl });

@@ -5,7 +5,7 @@
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
 const ROUTES = ["#/", "#/olaylar", "#/olaylar?s=genis", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/konu?k=siyaset", "#/ara?q=deprem",
   "#/anlati", "#/anlati?v=ag", "#/oruntu", "#/oruntu?q=secim", "#/oruntu?q=dil", "#/oruntu?q=dil&f=dil-yz-kavram", "#/oruntu?q=anlati",
-  "#/oruntu?q=hiz", "#/kurumlar", "#/kurumlar?t=liste&v=harita", "#/kurumlar?t=partiler", "#/kurumlar?t=kayit",
+  "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurumlar?t=liste&v=harita", "#/kurumlar?t=partiler", "#/kurumlar?t=kayit",
   "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurum?s=cumhuriyet", "#/benim",
   "#/yontem", "#/yontem?s=veri", "#/yontem?s=kavramlar", "#/yontem?s=sinirlar", "#/yeni82", "#/yenilikler", "#/yonetim", "#/yok"];
 const serve = (dir) => new Promise((ok) => { const s = http.createServer((q, r) => {
