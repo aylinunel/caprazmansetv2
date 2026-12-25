@@ -77,7 +77,7 @@ function hmWeek(H) {
     (lead ? '<h3 class="hm-sub">En çok kurumun haber yaptığı ' + H.top.length + " olay</h3>" + hmLegend() + '<div class="hm-week"><div class="hm-lead"><p class="hm-big">' + lead.s.length + " <span>kurum</span></p>" + hmUnits(lead) + "<h4><a href=\"#" + olayRoute(lead) + '">' + esc(storyLabel(lead)) + "</a></h4>" + (top[1] ? hmPair(lead, top[1]) : "") + hmLink(lead, top[1]) + "</div>" +
       (ge ? '<div class="hm-gapst"><p class="hm-meta">Yukarıdakiler dışında en büyük puan farkı</p><p class="hm-big">' + g.gap + " <span>puan</span></p>" + hmPair(ge, g) + hmLink(ge, g) + "</div>" : "") +
       (H.top.length > 1 ? '<ol class="hm-rest" start="2">' + H.top.slice(1).map(row).join("") + "</ol>" : "") + "</div>" : '<p class="hm-note">Bu hafta en az 6 kurumun verdiği olay yok.</p>') +
-    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
+    '<p class="hm-note">Daha çok başvuru, sınav, maç saati ya da fiyat rehberi olarak verilen olaylar burada yok; Olaylar sayfasında duruyor.</p><p class="hm-act"><a class="xbtn" href="#/olaylar">Haftanın olaylarını aç</a></p></section>';
 }
 function hmSeason(H) {
   var c = D.meta.counts, T = ADV && ADV.topics, P = D.AIX && D.AIX.profile, h = "";

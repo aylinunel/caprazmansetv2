@@ -3829,6 +3829,11 @@ function htoks(t) {
       content: norm.length >= 3 && /[a-zçğıöşü]/.test(norm) && !TRSTOP[norm] };
   }).filter(function (t) { return t.core; });
 }
+/* Whether a token is among the words the scorer matched in this headline. */
+function loadedIn(a) {
+  var w = {}; (a.e || []).forEach(function (e) { String(e[1] || "").split(/,\s*/).forEach(function (s) { w[trLow(s).trim()] = 1; }); });
+  return function (t) { return Object.keys(w).some(function (s) { return s && (trLow(t.core).indexOf(s) >= 0 || s.indexOf(t.norm) >= 0); }); };
+}
 /* Shared words and the words that differ, suffix-aware: an apostrophe suffix
    is stripped (İspanya’da = İspanya’nın) and words are compared on a
    five-letter stem, so case endings do not count as framing. */
@@ -3839,13 +3844,11 @@ function compareHeads(a, b) {
   B.forEach(function (t) { if (t.content) sb[t.stem] = 1; });
   var shared = [], seen = {};
   A.forEach(function (t) { if (t.content && sb[t.stem] && !seen[t.stem]) { seen[t.stem] = 1; shared.push(t.core); } });
-  var ev = function (x) { var w = {}; (x.e || []).forEach(function (e) { String(e[1] || "").split(/,\s*/).forEach(function (s) { w[trLow(s).trim()] = 1; }); }); return w; };
   var pick = function (T, other, src) {
-    var evw = ev(src), seenS = {};
+    var loaded = loadedIn(src), seenS = {};
     return T.filter(function (t) { if (!t.content || other[t.stem] || seenS[t.stem]) return false; seenS[t.stem] = 1; return true; })
       .map(function (t) {
-        var isEv = Object.keys(evw).some(function (w) { return w && (trLow(t.core).indexOf(w) >= 0 || w.indexOf(t.norm) >= 0); });
-        return { t: t, s: (isEv ? 100 : 0) + t.norm.length };
+        return { t: t, s: (loaded(t) ? 100 : 0) + t.norm.length };
       }).sort(function (x, y) { return y.s - x.s; }).slice(0, 2).map(function (x) { return x.t.core; });
   };
   return { shared: shared.slice(0, 5), markA: pick(A, sb, a), markB: pick(B, sa, b) };
@@ -5165,17 +5168,36 @@ function v3coverage() {
 /* ------------------------------------------- attention: home hero */
 
 /* ------------------------------------------- attention: differing words on event cards */
-/* The words that differ between an event's default pair: [outlet, words, outlet, words], or 0. */
+/* The share of all headlines that hold a word (by its root). Needs the whole archive, so only the build asks: rows carry the answer (e.x.df). */
+var WORDN;
+function wordShare(stem) {
+  if (!WORDN) {
+    var known = new Map(), n = WORDN = new Map(); /* each spelling is read once */
+    D.A.forEach(function (a) {
+      var seen = new Set();
+      a.t.split(/\s+/).forEach(function (raw) {
+        if (!known.has(raw)) { var t = htoks(raw)[0]; known.set(raw, t && t.content ? t.stem : ""); }
+        if (known.get(raw)) seen.add(known.get(raw));
+      });
+      seen.forEach(function (s) { n.set(s, (n.get(s) || 0) + 1); });
+    });
+  }
+  return (WORDN.get(stem) || 0) / D.A.length;
+}
+/* The telling words that differ between an event's default pair: [outlet, words, outlet, words], or 0. */
 function diffOf(e) {
   var pair = defaultPair(e); if (!pair) return 0;
-  var c = compareHeads(artOf(e, pair[0]), artOf(e, pair[1]));
-  return c.markA.length || c.markB.length ? [pair[0], c.markA, pair[1], c.markB] : 0;
+  var a = artOf(e, pair[0]), b = artOf(e, pair[1]), A = htoks(a.t), B = htoks(b.t), common = {};
+  olayCommon(e).forEach(function (w) { common[htoks(w)[0].stem] = 1; });
+  var pick = function (x, mine, other) { return tellingWords(mine, other, { common: common, share: wordShare, loaded: loadedIn(x) }); };
+  var ma = pick(a, A, B), mb = pick(b, B, A);
+  return ma.length || mb.length ? [pair[0], ma, pair[1], mb] : 0;
 }
 function v3diffLine(e) {
   if (!v3on("attention")) return "";
   var d = e.x ? e.x.df : diffOf(e); if (!d) return "";
   var side = function (s, marks) {
-    return '<span class="cm3-diff-s"><b>' + esc(srcName(s)) + "</b> " + (marks.length ? marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") : "—") + "</span>";
+    return marks.length ? '<span class="cm3-diff-s"><b>' + esc(srcName(s)) + "</b> " + marks.map(function (w) { return '<mark class="mw">' + esc(w) + "</mark>"; }).join(" ") + "</span>" : "";
   };
   return '<p class="cm3-diff" aria-label="' + esc(t3("diffLabel")) + '">' + side(d[0], d[1]) + side(d[2], d[3]) + "</p>";
 }

@@ -171,6 +171,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const got = (await page.$$eval(".xnav-l a", (as) => as.map((a) => a.textContent.trim()))).join(",");
       if (got !== expectNav) fails.push(`${tag}: nav "${got}" != "${expectNav}"`);
     }
+    if (route === "#/olaylar") {
+      /* marked words: a row for each outlet that has one, never an empty row; whole words of at most two per outlet */
+      const d = await page.evaluate(() => ({ cards: document.querySelectorAll(".xcard:not(.compact)").length, two: [...document.querySelectorAll(".cm3-diff")].filter((p) => p.children.length === 2).length,
+        bad: [...document.querySelectorAll(".cm3-diff")].filter((p) => !p.children.length || [...p.children].some((s) => { const n = s.querySelectorAll("mark.mw").length; return n < 1 || n > 2 || /—/.test(s.textContent); })).length }));
+      if (!d.cards || !d.two || d.bad) fails.push(`${tag}: marked-word rows: ${JSON.stringify(d)}`);
+    }
     if (route === "#/olaylar" && w === 1280 && theme === "light") {
       /* the bare address opens on the last 7 days behind a removable chip; one tap shows the whole period */
       const def = () => page.evaluate(() => [location.hash, +document.querySelector("#fcount").textContent.replace(/\D/g, ""), document.querySelectorAll("#fchips .xfchip").length, (document.querySelector('#fchips [data-fx=""]') || {}).textContent || ""]);

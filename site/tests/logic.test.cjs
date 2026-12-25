@@ -142,6 +142,39 @@ test("homeStories: window, 12 hours, near-twin first, endings, unplaced outlets,
   assert.deepEqual([none.n, none.twin, none.say, none.top, none.gap], [0, null, null, [], null]);
 });
 
+test("serviceEvent: guides by half of the headlines, or a third with a guide title; news stays", () => {
+  const guide = "Galatasaray maçı ne zaman, saat kaçta, hangi kanalda?", apply = "SAĞLIK BAKANLIĞI İŞÇİ ALIMI BAŞVURU SAYFASI 2026", news = "Asgari ücret 36 bin lira oldu";
+  assert.equal(L.serviceEvent(news, [guide, apply, news, news]), true);
+  assert.equal(L.serviceEvent(news, [guide, news, news]), false);
+  assert.equal(L.serviceEvent(apply, [apply, news, news]), true);
+  assert.equal(L.serviceEvent(guide, [guide, news, news, news]), false);
+  assert.equal(L.serviceEvent(apply, ["Sağlık Bakanlığı 8 bin 939 sürekli işçi alacak", "Sağlık Bakanlığı işçi alımı yapacak", news]), true);
+  for (const t of [news, "İşçiler alacakları için eylemde", "Maç sonucu olay çıktı", "Trump: Savaşın ne zaman biteceğine ben karar veririm", "Canlı yayında kavga", "KPSS sonuçları açıklandı", "Ünlü oyuncu neden öldü?", "Bakanlığa başvuru yapıldı"])
+    assert.equal(L.serviceEvent(t, [t, t]), false, t);
+});
+test("homeStories: a service event is not a story but still counts; a week of only service events has none", () => {
+  const side = ["left", "left", "right", "right", "mid", "mid"], s = ["0", "1", "2", "3", "4", "5"], bloc = (x) => side[x];
+  const text = { g: "Maç saat kaçta, hangi kanalda?", n: "Kentte patlama oldu" }, ev = (i) => ({ i, t: text[i], f: "2026-12-20T10:00", s });
+  const firsts = (e) => s.map((x) => ({ i: e.i + x, s: x, t: text[e.i], d: "2026-12-20T10:0" + x, v: +x * 10 }));
+  const h = L.homeStories([ev("g"), ev("n")], "2026-12-24", firsts, bloc);
+  assert.deepEqual([h.n, h.top.map((t) => t[0]), h.twin.e], [2, ["n"], "n"]);
+  const g = L.homeStories([ev("g")], "2026-12-24", firsts, bloc);
+  assert.deepEqual([g.n, g.twin, g.twins, g.say, g.top, g.gap], [1, null, 0, null, [], null]);
+});
+test("tellingWords: loaded first, then rare; weak, common and shared words never; none rather than a weak one", () => {
+  const tk = (s) => s.split(" ").map((w) => ({ core: w, norm: w.toLocaleLowerCase("tr"), stem: w.toLocaleLowerCase("tr"), content: w.length > 2 }));
+  const share = { vahşet: .001, dehşet: .002, facia: .0001, kaza: .02 }, opt = { common: { bolu: 1 }, share: (s) => share[s] || .003, loaded: (t) => t.norm === "dehşet" };
+  const w = (a, b) => L.tellingWords(tk(a), tk(b), opt);
+  assert.deepEqual(w("Bolu vahşet dehşet facia", "Bolu kaza"), ["dehşet", "facia"]);
+  assert.deepEqual(w("Bolu kaza", "Bolu vahşet"), []); /* no rare word */
+  assert.deepEqual(w("Başkanı Genel alındı hakkında edildi yılı Yardımcısı Bakanlığı yapılacak", "vahşet"), []); /* all weak */
+  assert.deepEqual(w("vahşet facia", "facia vahşet"), []);
+  assert.deepEqual(w("", "vahşet"), []);
+  assert.deepEqual(w("vahşet vahşet", ""), ["vahşet"]); /* once */
+  /* not caught by a prefix: names and words that only begin like a weak one */
+  for (const x of ["Edirne", "Eskişehir", "Yıldırım", "güneş", "yenilgi", "kimyasal", "yapılandırma", "sürücü", "olumsuz", "valiz", "başkent"]) assert.deepEqual(w(x, "kaza"), [x], x);
+});
+
 test("blameDiffers: two named parties, one, none", () => {
   assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "B" }] }), true);
   assert.equal(L.blameDiffers({ rows: [{ blame: "A" }, { blame: "A" }, { blame: "" }] }), false);
