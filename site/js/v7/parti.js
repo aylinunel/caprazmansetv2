@@ -233,8 +233,8 @@ function ptLate(d) {
 /* Kurumlar › Siyaset: two views. The second needs the municipality list (D.MC). */
 function siMuni(q) { return D.MC && q.v === "belediye"; }
 function siSwitch(v) {
-  return D.MC ? '<div class="v7-vsw" role="group" aria-label="Görünüm">' + [["partiler", "", "Partiler"], ["belediye", "&v=belediye", "Belediyeler"]].map(function (x) {
-    return '<a class="chip" href="#/kurumlar?t=siyaset' + x[1] + '"' + (x[0] === v ? ' aria-current="page"' : "") + ">" + x[2] + "</a>"; }).join("") + "</div>" : "";
+  return D.MC ? '<div class="si-sw" role="group" aria-label="Görünüm">' + [["partiler", "", "Partiler"], ["belediye", "&v=belediye", "Belediyeler"]].map(function (x) {
+    return '<a class="si-b" href="#/kurumlar?t=siyaset' + x[1] + '"' + (x[0] === v ? ' aria-current="page"' : "") + "><span>" + x[2] + "</span></a>"; }).join("") + "</div>" : "";
 }
 function pgParti() {
   var d = ptData(), c = ptClose(d);
