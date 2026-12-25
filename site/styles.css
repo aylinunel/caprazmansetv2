@@ -2570,9 +2570,10 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .sz-role i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--mist)}
 .sz-role em{font:inherit;font-family:var(--ff-m);text-align:right}
 @media (max-width:640px){.sz-two,.sz-roles{grid-template-columns:minmax(0,1fr)}.sz-sum li{grid-template-columns:minmax(0,1fr);gap:4px}.sz-sum li>:last-child{justify-self:start}}
-/* Örüntüler › Hangi belediye el değiştirdi (belediye.js): who won in 2024. Not the outlet colours (--left, --right), which mean lean. */
-.or{--be-chp:#6A4CE2;--be-yrp:#00907A;--be-oth:#D99400}
-:root[data-theme="dark"] .or{--be-chp:#9887EF;--be-yrp:#23A094;--be-oth:#D28E05}
+/* Örüntüler › Hangi belediye el değiştirdi (belediye.js): the colours news outlets use for the parties
+   (docs/validation/party-colours-2026.md), shaded for contrast. Not the outlet colours (--left, --right), which mean lean. */
+.or{--be-chp:#C8102E;--be-yrp:#007F66;--be-iyi:#2B96DB;--be-dem:#6B2F91;--be-ak:#E06C00;--be-yeni:#E8351C;--be-mhp:#14518A;--be-kay:var(--ink);--be-oth:#A8A294}
+:root[data-theme="dark"] .or{--be-chp:#E8505B;--be-yrp:#12A07E;--be-iyi:#45A5EC;--be-dem:#A06CD0;--be-ak:#F79A2B;--be-yeni:#FF6A4D;--be-mhp:#5478D8;--be-oth:#C9C3B4}
 .be-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.be-chips .chip,[data-be-all]{min-height:44px}
 .be-il{stroke:var(--line2);stroke-width:1}.be-il:hover{stroke:var(--ink);stroke-width:2.5}
 .be-lab{pointer-events:none}.be-lab text{paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
@@ -2580,3 +2581,4 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .be-t tbody th{font:600 var(--fs-s) var(--ff-b);text-transform:none;letter-spacing:0;color:var(--ink)}.be-more{margin-top:12px}
 #belediye-harita .vz-key i{box-shadow:0 0 0 1px var(--muted)}
 .be-t td{font-family:var(--ff-b)}
+@media(min-width:700px){.be-sum li{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.be-sum li>:last-child{justify-self:start}}

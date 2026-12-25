@@ -8,7 +8,11 @@ if (D.MC) {
   SUB["/oruntu"].push(["/oruntu", "belediye", "Hangi belediye el değiştirdi"]);
 }
 function beParty(p) { return { independent: "Bağımsız", trustee: "Kayyum", "": "Kayıtta yok" }[p] || p; }
-function beCol(p) { return "var(--be-" + (p === "CHP" ? "chp" : p === "YRP" ? "yrp" : "oth") + ")"; }
+/* The colours news outlets use for the parties (docs/validation/party-colours-2026.md). A party without one of its own is grey. */
+var BE_COL = { "CHP": "chp", "YRP": "yrp", "İYİ": "iyi", "DEM": "dem", "AK Parti": "ak", "Yeni Parti": "yeni", "MHP": "mhp", trustee: "kay" };
+var BE_WON = ["CHP", "YRP", "İYİ", "DEM", ""];
+function beCol(p) { return "var(--be-" + (BE_COL[p] || "oth") + ")"; }
+function beWon(r) { var i = BE_WON.indexOf(r.elected_as); return i < 0 ? 4 : i; }
 function beName(r) { return r.municipality.split(" ").map(function (w) { return w.charAt(0).toLocaleUpperCase("tr") + w.slice(1); }).join(" "); }
 function bePlace(r) { var n = beName(r); return n === r.province ? n : n + " (" + r.province + ")"; }
 function beDate(r) { var p = r.date.split("-"); return (r.date_is === "by" ? "en geç " : "") + (p[2] ? +p[2] + " " : "") + V3MONTH[+p[1] - 1] + " " + p[0]; }
@@ -19,19 +23,19 @@ function beHow(r) {
 }
 function beCount(rows, key) { var m = {}; rows.forEach(function (r) { var k = key(r); m[k] = (m[k] || 0) + 1; }); return m; }
 function beTop(m, n) { return Object.keys(m).sort(function (a, b) { return m[b] - m[a] || a.localeCompare(b, "tr"); }).slice(0, n); }
-function beKey() { return vzKey([{ t: "CHP", c: beCol("CHP") }, { t: "YRP (Yeniden Refah)", c: beCol("YRP") }, { t: "Öteki partiler ve bağımsızlar", c: beCol("") }]); }
+function beKey() { return vzKey(BE_WON.map(function (p) { return { t: p === "YRP" ? "YRP (Yeniden Refah)" : p || "Öteki partiler ve bağımsızlar", c: beCol(p) }; })); }
 
 /* ------------------------------------------------------------------ findings */
 function beTime() {
   var F = muniFacts(D.MC.rows), M = {};
-  F.ak.forEach(function (r) { var k = r.date.slice(0, 7), g = M[k] = M[k] || [0, 0, 0]; g[r.elected_as === "CHP" ? 0 : r.elected_as === "YRP" ? 1 : 2]++; });
+  F.ak.forEach(function (r) { var k = r.date.slice(0, 7), g = M[k] = M[k] || [0, 0, 0, 0, 0]; g[beWon(r)]++; });
   return { id: "belediye-zaman",
     claim: "31 Mart 2024’ten bu yana <b>" + orN(F.ak.length) + "</b> belediye AK Parti’ye geçti. İlk dalga küçük partilerden, ikincisi CHP’den geldi: 14 Ağustos 2025’ten önce geçen <b>" + orN(F.early.n) + "</b> belediyenin <b>" + orNS(F.early.chp, "i") +
       "</b> CHP kazanmıştı, sonraki <b>" + orN(F.late.n) + "</b> belediyenin <b>" + orNS(F.late.chp, "i") + "</b>.",
     viz: beKey() + aiBox("be-time", "AK Parti’ye geçen belediyeler aylara göre; renk 2024 seçimini kazanan parti. Aynı veri tabloda"),
     read: "Her nokta bir belediye, yeri AK Parti’ye geçtiği ay, rengi 2024’te kazanan parti. Sütunlar toplu törenler yüzünden yükseliyor: " + orN(F.ak.length) + " geçişin " + orNS(F.big.n) + " yalnız " + orN(F.big.days) + " günde oldu.",
     means: "Grafik geçişlerin zamanını gösterir, nedenini göstermez. 14 Ağustos, AK Parti’nin kuruluş yıl dönümüdür; toplu katılımların bir bölümü o güne denk geliyor.",
-    table: vzTable(["Ay", "CHP kazanmıştı", "YRP kazanmıştı", "Öteki", "Toplam"], Object.keys(M).sort().map(function (k) { var g = M[k]; return [V3MONTH[+k.slice(5) - 1] + " " + k.slice(0, 4), g[0], g[1], g[2], g[0] + g[1] + g[2]]; })),
+    table: vzTable(["Ay", "CHP kazanmıştı", "YRP", "İYİ", "DEM", "Öteki", "Toplam"], Object.keys(M).sort().map(function (k) { var g = M[k]; return [V3MONTH[+k.slice(5) - 1] + " " + k.slice(0, 4)].concat(g, g.reduce(function (a, b) { return a + b; })); })),
     how: beHowTo(["Sayı belediyedir, başkan değil: " + orN(F.joined) + " başkan AK Parti’ye katıldı, " + orN(F.ak.length - F.joined) + " yerde ise seçilen başkan parti değiştirmeden yönetim belediye meclisi oylaması ya da mahkeme kararıyla AK Parti’ye geçti."]) };
 }
 function beFlowRows() { return muniFacts(D.MC.rows).last; }
@@ -41,8 +45,8 @@ function beFlow() {
   return { id: "belediye-akis",
     claim: "Listedeki YRP belediyelerinin neredeyse tamamı AK Parti’ye geçti (<b>" + orN(to("YRP")) + "</b> belediyenin <b>" + orNS(to("YRP", BE_AK)) + "</b>). CHP’nin kazandığı <b>" + orN(to("CHP")) + "</b> belediye ise dağıldı: <b>" + orNS(to("CHP", BE_AK)) +
       "</b> AK Parti’ye geçti, <b>" + orNS(to("CHP", "independent")) + "</b> bağımsız kaldı, <b>" + orNS(to("CHP", "Yeni Parti")) + "</b> Yeni Parti’ye geçti.",
-    viz: beKey() + aiBox("be-flow", "2024’te kazanan partiden son kayıtlı değişikliğe akış, " + L.length + " belediye. Aynı veri tabloda"),
-    read: "Solda 2024’te kazanan, sağda belediyenin son kayıtlı değişikliği var; bant kalınlaştıkça belediye sayısı artar. Hiç değişmeyen belediyeler grafikte yok.",
+    viz: aiBox("be-flow", "2024’te kazanan partiden son kayıtlı değişikliğe akış, " + L.length + " belediye. Aynı veri tabloda"),
+    read: "Solda 2024’te kazanan, sağda belediyenin son kayıtlı değişikliği var; bant kalınlaştıkça belediye sayısı artar. Bant, belediyeyi 2024’te kazanan partinin renginde. Hiç değişmeyen belediyeler grafikte yok.",
     means: "<b>Yeni Parti’nin payı olduğundan çok küçük görünüyor.</b> Parti 7 Ağustos 2026’da 232, eylül başında 252 belediye başkanı olduğunu açıkladı, ama adların herkese açık bir listesi bulunamadı; burada yalnız " + orN(L.filter(function (r) { return r.to_party === "Yeni Parti"; }).length) + " belediye var.",
     table: vzTable(["2024’te kazanan", "Son değişiklik", "Belediye"], beTop(seen, 99).map(function (k) { var p = k.split("|"); return [beParty(p[0]), beParty(p[1]), seen[k]]; })),
     how: beHowTo(["Bir belediyede birden çok değişiklik olduysa sonuncusu sayılır."]) };
@@ -59,6 +63,7 @@ function beMap() {
     viz: '<div class="be-chips" role="group" aria-label="Haritada sayılan belediyeler">' + chip("all", "Tümü, " + ak.length) + chip("chp", "CHP’den, " + chp.length) + chip("rest", "Ötekilerden, " + oth.length) + "</div>" +
       aiBox("be-map", "AK Parti’ye geçen belediyeler illere göre harita. Aynı veri tabloda") + vzKey(BE_BINS.map(function (b) { return { t: b[1], c: b[2] }; })),
     read: "Renk ne kadar güçlüyse ilde AK Parti’ye geçen belediye o kadar çok. Harita yer sayar, nüfus saymaz: küçük bir belde ile bir büyükşehir aynı ağırlıkta.",
+    means: "Tek tek haberlerde ayrı ayrı görünen geçişler haritada bir araya geliyor: CHP’den geçenler birkaç ilde yoğunlaşıyor, ötekiler daha çok ile dağılıyor. Düğmelerle ikisini ayrı ayrı görebilirsiniz.",
     table: vzTable(["İl", "CHP’den", "Ötekilerden", "Toplam"], beTop(A, 99).map(function (p) { return [p, C[p] || 0, O[p] || 0, A[p]]; })),
     how: beHowTo(["İl sınırları Natural Earth verisinden, küçük bir harita için sadeleştirildi."]) };
 }
@@ -85,9 +90,19 @@ function beList() {
     how: beHowTo(["Kayıtlar haberlerden ve partilerin duyurularından tek tek derlendi. AK Parti’ye katılan başkanların toplamı, Evrensel’in 19 Kasım 2026’da yayımladığı 117 sayısıyla aynı."]) };
 }
 function beHowTo(lines) {
-  return orHow(lines.concat(["2024’te kazanan: 31 Mart 2024 seçim sonucu (Anadolu Ajansı verisi, Mynet). Değişiklikler " + beDate({ date: D.MC.checked }) + " tarihine kadar tarandı; liste kendiliğinden güncellenmez."]), "sinir");
+  return orHow(lines.concat(["2024’te kazanan: 31 Mart 2024 seçim sonucu (Anadolu Ajansı verisi, Mynet). Değişiklikler " + beDate({ date: D.MC.checked }) + " tarihine kadar tarandı; liste kendiliğinden güncellenmez.", "Parti renkleri haber sitelerinin seçim sayfalarındaki renklere göre seçildi, okunabilirlik için tonları ayarlandı. YRP’nin yerleşik bir rengi yok: siteler kırmızı, turkuaz ve gri kullanıyor; burada CHP ile karışmasın diye yeşil."]), "sinir");
 }
-function orBelediye() { return orPage("belediye", [beTime(), beFlow(), beMap(), beList()]); }
+/* The four questions with a short answer each, as on the word-choice tab (szIntro). */
+function beIntro() {
+  var F = muniFacts(D.MC.rows), won = function (p) { return F.last.filter(function (r) { return r.elected_as === p; }).length; };
+  return "<section>" + pHead("Kısaca", "Dört soru, dört kısa yanıt") + '<ol class="sz-sum be-sum">' + [
+    ["zaman", "Ne zaman geçtiler?", "AK Parti’ye " + F.ak.length + " geçişin " + orNS(F.big.n) + " yalnız " + F.big.days + " günde."],
+    ["akis", "Kimden kime geçtiler?", "En çok CHP’nin (" + won("CHP") + ") ve YRP’nin (" + won("YRP") + ") kazandığı belediyeler el değiştirdi."],
+    ["harita", "Nerede geçtiler?", "AK Parti’ye geçiş " + Object.keys(beCount(F.ak, function (r) { return r.province; })).length + " ilde görüldü."],
+    ["liste", "Hangi belediyeler, hangi kaynakla?", D.MC.rows.length + " değişikliğin tümü aranabilir."]
+  ].map(function (x) { return '<li><span><a class="lnk" href="#/oruntu?q=belediye&f=belediye-' + x[0] + '">' + x[1] + "</a></span><span>" + x[2] + "</span></li>"; }).join("") + "</ol></section>";
+}
+function orBelediye() { return orPage("belediye", [beTime(), beFlow(), beMap(), beList()], [], beIntro()); }
 
 /* ------------------------------------------------------------------ charts (drawn by aiMount, aiimza.js) */
 function beSvg(box, H) {
@@ -95,7 +110,7 @@ function beSvg(box, H) {
   box.append(s.node()); return { s: s, W: W, H: h };
 }
 AI_DRAW["be-time"] = function (box) {
-  var ak = muniFacts(D.MC.rows).ak, ord = function (r) { return r.elected_as === "CHP" ? 0 : r.elected_as === "YRP" ? 1 : 2; };
+  var ak = muniFacts(D.MC.rows).ak;
   var last = D.MC.checked.slice(0, 7), months = d3.utcMonths(new Date("2024-04-01"), new Date(last + "-02")).map(function (d) { return d.toISOString().slice(0, 7); });
   var by = d3.group(ak, function (r) { return r.date.slice(0, 7); }), most = d3.max(Array.from(by.values()), function (v) { return v.length; }), c;
   var g = beSvg(box, function (W) { c = Math.min(W / months.length, 22); return most * c + 66; }), s = g.s, base = g.H - 40, x = d3.scaleBand(months, [0, g.W]);
@@ -107,7 +122,7 @@ AI_DRAW["be-time"] = function (box) {
     if (year) s.append("text").attr("class", "ai-sv").attr("x", x(m) + 5).attr("y", base + 33).text(m.slice(0, 4));
   });
   by.forEach(function (v, m) {
-    s.append("g").selectAll("circle").data(d3.sort(v, ord)).join("circle").attr("cx", x(m) + x.bandwidth() / 2).attr("cy", function (r, i) { return base - c * (i + .5) - 1; }).attr("r", Math.max(3.4, c / 2 - 1.2)).style("fill", function (r) { return beCol(r.elected_as); })
+    s.append("g").selectAll("circle").data(d3.sort(v, beWon)).join("circle").attr("cx", x(m) + x.bandwidth() / 2).attr("cy", function (r, i) { return base - c * (i + .5) - 1; }).attr("r", Math.max(3.4, c / 2 - 1.2)).style("fill", function (r) { return beCol(r.elected_as); })
       .attr("data-tip", function (r) { return "<span class='k'>" + esc(bePlace(r)) + " · " + BE_TYPE[r.type] + "</span>" + beDate(r) + "<br>2024’te kazanan: " + esc(beParty(r.elected_as)) + "<br>" + esc(r.mayor) + (r.acting ? " (vekil)" : "") + ": " + esc(beHow(r)); });
     if (v.length === most) s.append("text").attr("class", "ai-lab").attr("x", x(m) + x.bandwidth()).attr("y", base - c * most - 8).attr("text-anchor", x(m) > g.W / 2 ? "end" : "start").text(V3MONTH[+m.slice(5) - 1] + " " + m.slice(0, 4) + ": " + most);
   });
@@ -127,7 +142,7 @@ AI_DRAW["be-flow"] = function (box) {
   }); });
   [[a, m, "end", -8], [b, g.W - m - 10, "start", 18]].forEach(function (e) { e[0].forEach(function (n) {
     if (!n.c) return;
-    s.append("rect").attr("x", e[1]).attr("y", n.y).attr("width", 10).attr("height", Math.max(2, n.c * k)).style("fill", e[2] === "end" ? beCol(n.n) : "var(--ink)");
+    s.append("rect").attr("x", e[1]).attr("y", n.y).attr("width", 10).attr("height", Math.max(2, n.c * k)).style("fill", beCol(n.n));
     var t = s.append("text").attr("class", "ai-lab").attr("x", e[1] + e[3]).attr("y", n.y + n.c * k / 2 + 4).attr("text-anchor", e[2]); t.append("tspan").text(beParty(n.n) + " "); t.append("tspan").attr("font-weight", 700).text(n.c);
   }); });
 };

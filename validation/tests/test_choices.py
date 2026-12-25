@@ -1,5 +1,6 @@
 import json
 import unittest
+from collections import Counter
 from unittest import mock
 
 from validation.turkishlab import choices as C
@@ -129,6 +130,13 @@ class RunTest(unittest.TestCase):
 
         self.assertLess(chp([r for r in ak if r["date"] < "2025-08-14"]), 0.2)  # "İlk dalga küçük partilerden"
         self.assertGreater(chp([r for r in ak if r["date"] >= "2025-08-14"]), 0.5)  # "ikincisi CHP’den"
+        won, rest = (Counter(r["province"] for r in ak if (r["elected_as"] == "CHP") == side) for side in (True, False))
+
+        def top5(c):
+            return sum(n for _, n in c.most_common(5)) / sum(c.values())
+
+        self.assertGreater(top5(won), top5(rest))  # "CHP’den geçenler birkaç ilde yoğunlaşıyor"
+        self.assertLess(len(won), len(rest))  # "ötekiler daha çok ile dağılıyor"
         yrp = [r for r in C.CHANGES if r["elected_as"] == "YRP"]
         self.assertGreater(sum(r["to_party"] == "AK Parti" for r in yrp) / len(yrp), 0.9)  # "neredeyse tamamı"
         self.assertEqual(sum(r["kind"] == "joined" for r in ak), 117)  # "Evrensel’in … 117 sayısıyla aynı"
