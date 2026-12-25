@@ -1,14 +1,14 @@
 # Status
 
 ## logo (2026-12-25)
-Phase: **PR 82; live in CM_Final_v2 (version 1798174966-10e6)** (spec and plan: `docs/superpowers/*/2026-12-25-logo*`)
+Phase: **Merged (PR 82); live in CM_Final_v2 (version 1798176826-512f)** (spec and plan: `docs/superpowers/*/2026-12-25-logo*`)
 - [x] Header, footer, compare mark, tab icon, clicked menu title and two thumbnails; `site/tests/logo.cjs` checks them in a browser
 
 ## siyaset-tab (2026-12-25)
 Phase: **Merged (PR 80)** (`.10x/decisions/senior-engineer/siyaset-tab.md`)
 - [x] Kurumlar › Siyaset with Partiler and Belediyeler; old addresses redirect
 - [x] Word-choice summary redesigned: answer, two bars, whole row opens the finding
-- [ ] CM_Final_v2: goes in with the update that waits for the logo (PR 82) or a new daily run
+- [x] Live in CM_Final_v2 (version 1798176826-512f)
 
 ## audit-round-2 (2026-12-25)
 Phase: **Merged (PR 79)** (`.10x/decisions/senior-engineer/audit-round-2.md`)
