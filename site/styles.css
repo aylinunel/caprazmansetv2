@@ -1186,6 +1186,20 @@ th{color:var(--ink);border-bottom-width:3px}
 .v7-an h2.v7-evt,.v7-emptyh{font-family:var(--ff-d);font-size:var(--fs-t);line-height:1.15;margin:0 0 18px;max-width:30ch}
 .v7-weeks,.v7-events{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
 .v7-weeks .chip,.v7-events .chip{flex:none;white-space:nowrap}
+/* From Uiverse.io by mymiamo - https://uiverse.io/mymiamo/yellow-rattlesnake-26
+   MIT License, Copyright (c) mymiamo (Eray Durupınar)
+   Kept: one pill tray holding the options, borderless pills, a soft lift on hover, press scale .98.
+   House look instead of the source's glass and blue: sunk paper tray, ink for the pressed week (.chip[aria-pressed]). */
+.v7-weeks{gap:6px;padding:6px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--pill)}
+.v7-weeks .chip{border-color:transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.v7-weeks .chip:hover:not([aria-pressed=true]):not(:disabled){background:var(--surface);border-color:var(--line)}
+.v7-weeks .chip:active:not(:disabled){transform:scale(.98)}
+.v7-weeks .chip:disabled{border-color:transparent}
+@media (prefers-reduced-motion:reduce){.v7-weeks .chip{transition:none}.v7-weeks .chip:active{transform:none}}
+/* edge fade only where chips are hidden (v7ChipRows sets is-l / is-r); 40px = V7FADE */
+.v7-weeks.is-r,.v7-events.is-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
+.v7-weeks.is-l,.v7-events.is-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent)}
+.v7-weeks.is-l.is-r,.v7-events.is-l.is-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .v7-events .chip{white-space:normal;border-radius:var(--r);max-width:min(32ch,85%);text-align:left;line-height:1.3}
 .v7-an .chip{gap:6px;text-align:left}
 .v7-an .chip:disabled{opacity:.4;cursor:not-allowed}
