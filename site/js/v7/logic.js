@@ -92,6 +92,16 @@ function dimShares(N, keys) {
   return out;
 }
 
+/* One blamed value inside the events where anybody blames it: [headlines that do, headlines], per bloc. */
+function blameWithin(N, keys, bloc, value) {
+  var out = { keys: [], left: [0, 0], mid: [0, 0], right: [0, 0], none: [0, 0] }, says = function (r) { return String(r.blame == null ? "" : r.blame).trim() === value; };
+  keys.forEach(function (k) {
+    var rows = (N[k] && N[k].rows) || []; if (!rows.some(says)) return;
+    out.keys.push(k);
+    rows.forEach(function (r) { var c = out[bloc(r.s)] || out.none; c[1]++; if (says(r)) c[0]++; });
+  });
+  return out;
+}
 function blameByBloc(N, keys, bloc) {
   var m = {};
   keys.forEach(function (k) {
@@ -1191,7 +1201,7 @@ function cleanQuote(q, names) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { muniFacts: muniFacts, cleanQuote: cleanQuote, placeLabels: placeLabels, dotsOf: dotsOf, sameStory: sameStory, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     leadEvent: leadEvent, deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
-    dimShares: dimShares, blameByBloc: blameByBloc, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, serviceEvent: serviceEvent, tellingWords: tellingWords, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
+    dimShares: dimShares, blameByBloc: blameByBloc, blameWithin: blameWithin, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, serviceEvent: serviceEvent, tellingWords: tellingWords, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,
     feedFrom: feedFrom, feedRoute: feedRoute, feedWeek: feedWeek, feedKeepWeek: feedKeepWeek, shareName: shareName, shareRoute: shareRoute, stepOutlet: stepOutlet,
     LENS_MEASURES: LENS_MEASURES, lensSentence: lensSentence, lensDistanceText: lensDistanceText };

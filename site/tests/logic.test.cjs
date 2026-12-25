@@ -58,6 +58,12 @@ test("blameByBloc", () => {
   const bloc = (s) => ({ l: "left", n: "none", r: "right" })[s];
   assert.deepEqual(L.blameByBloc(N, ["a"], bloc), [{ value: "X", left: 1, mid: 0, right: 0, none: 1 }]);
 });
+test("blameWithin", () => {
+  const N = { a: { rows: [{ s: "l", blame: "X" }, { s: "n", blame: " X " }, { s: "r", blame: "" }, { s: "r", blame: "Y" }] }, b: { rows: [{ s: "l", blame: "Y" }] }, c: {} };
+  const bloc = (s) => ({ l: "left", n: "none", r: "right" })[s];
+  assert.deepEqual(L.blameWithin(N, ["a", "b", "c", "yok"], bloc, "X"), { keys: ["a"], left: [1, 1], mid: [0, 0], right: [0, 2], none: [1, 1] });
+  assert.deepEqual(L.blameWithin(N, ["b"], bloc, "X").keys, []);
+});
 test("yzText", () => {
   const f = { mechanisms: [{ role: "advocate", text: "Birinci. İkinci." }], alternatives: [{ role: "skeptic", text: "Şüphe bir. Şüphe iki." }] };
   assert.equal(L.yzText(f, { status: "rejected" }), null);

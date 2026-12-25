@@ -609,6 +609,16 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (zero !== "2|0|Bu hafta en az 6 kurumun verdiği olay yok.") fails.push(`${tag}: empty week wrong: ${zero}`);
     }
     for (const [er, js] of evals) if (er === route && !(await page.evaluate(js))) fails.push(`${tag}: eval false: ${js}`);
+    if (route === "#/" || route === "#/oruntu?q=anlati") { /* shares on one baseline: every bar as long as its figure says, and nothing runs past the row */
+      const bad = await page.evaluate(() => { const rs = [...document.querySelectorAll(".or-sh")], w = rs.map((r) => r.querySelector("i").getBoundingClientRect().width), v = rs.map((r) => +r.querySelector("b").textContent.slice(1)), W = Math.max(...w), V = Math.max(...v);
+        return rs.length < 2 ? ["no share bars"] : rs.filter((r, i) => Math.abs(w[i] / W - v[i] / V) > .04 || r.lastElementChild.getBoundingClientRect().right > r.getBoundingClientRect().right + 1).map((r) => r.textContent); });
+      if (bad.length) fails.push(`${tag}: share bars ${JSON.stringify(bad)}`);
+    }
+    if (route === "#/oruntu?q=anlati") { /* the network waits, library included, until its box is opened */
+      const early = await page.evaluate(() => document.querySelectorAll(".or-net canvas").length);
+      await page.click(".or-net>summary"); await until(page, () => document.querySelector(".or-net canvas"));
+      if (early || !(await page.$(".or-net canvas"))) fails.push(`${tag}: blame network drawn early ${early}, or missing after opening`);
+    }
     if (route === "#/oruntu?q=sozcuk") { /* the summary: every row leads to its finding, and each bar is as long as its figure says */
       const bad = await page.evaluate(() => [...document.querySelectorAll(".sz-led a")].filter((a) => {
         const f = document.getElementById(new URLSearchParams(a.getAttribute("href").split("?")[1]).get("f")), bars = [...a.querySelectorAll(".sz-pb")];
