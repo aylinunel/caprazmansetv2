@@ -142,11 +142,10 @@ class RunTest(unittest.TestCase):
         last = {(r["province"], r["municipality"], r["type"]): r for r in C.CHANGES}.values()
         chp_won = Counter(r["to_party"] for r in last if r["elected_as"] == "CHP")
         self.assertEqual([p for p, _ in chp_won.most_common(3)], ["Yeni Parti", "AK Parti", "independent"])  # "en kalın bant"
-        yeni = [r for r in last if r["to_party"] == "Yeni Parti"]
-        self.assertLess(sum(r["type"] == "belde" for r in yeni), 50)  # "Eksik kalanlar çoğunlukla küçük beldeler"
+        self.assertLess(sum(r["to_party"] == "Yeni Parti" and r["type"] == "belde" for r in last), 50)  # "Eksik kalanlar çoğunlukla küçük beldeler"
         self.assertFalse([r for r in C.CHANGES if r["to_party"] == "Yeni Parti" and r["date"] < "2026-07"])  # founded 24 July 2026
-        moves = Counter((r["province"], r["municipality"], r["type"], r["to_party"], r["date"]) for r in C.CHANGES)
-        self.assertEqual(max(moves.values()), 1)  # no move listed twice
+        moves = {(r["province"], r["municipality"], r["type"], r["to_party"], r["date"]) for r in C.CHANGES}
+        self.assertEqual(len(moves), len(C.CHANGES))  # no move listed twice
         self.assertEqual(sum(r["kind"] == "joined" for r in ak), 117)  # "Evrensel’in … 117 sayısıyla aynı"
         for r in C.CHANGES:  # the wording of beHow() and the links of beLinks()
             self.assertIn(r["kind"], ("joined", "left", "trustee", "council", "court"))
