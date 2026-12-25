@@ -240,6 +240,11 @@ function kaynakHtml(refs) {
     "<h3>Yöntemin dayandığı yazın</h3>" + '<ul class="refs" id="sref">' + refs.map(function (r) { return "<li>" + r + "</li>"; }).join("") + "</ul>";
 }
 
+/* Release notes, newest first; each page exists only when the build carries its comparison. */
+function ymNotes() {
+  var l = [D.W82 && ["/yeni82", "8.2’de yeni"], D.W81 && ["/yenilikler", "8.1’de yeni"]].filter(Boolean);
+  return l.length ? "<h3>Sürüm notları</h3><p>" + l.map(function (n) { return '<a class="lnk" href="#' + n[0] + '">' + n[1] + "</a>"; }).join(" · ") + "</p>" : "";
+}
 function pgYontem7(params) {
   var M = methodSecs(), X = methodExtras(), n = 0;
   /* Plain numbered section heading; ids stay the deep-link anchors. */
@@ -248,7 +253,7 @@ function pgYontem7(params) {
     '<p class="sub">Çapraz Manşet’in veri toplama, olay tespiti, ölçüm ve çözümleme adımlarının, Türkiye’ye uyarlamaların ve yapay zekâ ile üretilen her parçanın dökümü.</p></div>' +
     '<nav class="ym-toc" aria-label="İçindekiler"><b>İçindekiler</b><ol>' + [["cm3method", "İşlem hattı ve durum"]].concat(YM_TOC).map(function (t, i) { return '<li' + (i ? "" : ' value="0" class="x0"') + '><a href="#/yontem?s=' + t[0] + '">' + t[1] + "</a></li>"; }).join("") + "</ol></nav>" +
     '<article class="xpaper">' + M.intro + X.walk +
-    h2("veri", "Veri") + M.veri + h2("olay", "Olay tespiti") + M.olay + lensMethod() + h2("dil", "Yüklü dil puanlayıcısı") + M.dil + h2("anlati", "Anlatı kodlaması") + M.anlati +
+    h2("veri", "Veri") + M.veri + ymNotes() + h2("olay", "Olay tespiti") + M.olay + lensMethod() + h2("dil", "Yüklü dil puanlayıcısı") + M.dil + h2("anlati", "Anlatı kodlaması") + M.anlati +
     h2("yz", "Bilişsel inceleme", 1) + yzBlock(yzMethodHtml()) + h2("yzicerik", "Yapay zekâ ile üretilen içerik", 1) + yzBlock(yzIcerikHtml()) +
     h2("turkiye", "Türkiye bağlamı") + '<p>Başlık analizi için İngilizce dünyada geliştirilmiş birçok varsayım Türkçede çalışmaz. Her uyarlama için sorunu, ne yaptığımızı ve sınırını yazdık; rakamlar kodun ve verinin kendisinden okunur.</p>' +
     '<div class="v7-tr">' + turkiyeBlocks() + "</div>" +

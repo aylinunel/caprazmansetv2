@@ -2887,7 +2887,7 @@ var LEDES5 = new Map();
 function ledeFiles(week) { return stageNames(week ? new RegExp("^wl-" + week + "$") : /^[wr]l-/); }
 function ledeButton5(week, label) {
   var left = stageLeft(ledeFiles(week)), size = stageSize(left);
-  return left.length ? '<button class="chip" type="button" data-ledes5="' + (week || "") + '" style="margin:6px 0 10px">' + label + (size && " · " + size) + "</button>" : "";
+  return left.length ? '<button class="chip" type="button" data-ledes5="' + (week || "") + '" style="margin:6px 0 10px">' + label + (size && " · " + size) + "</button>" + (week ? "" : saverNote()) : "";
 }
 document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-ledes5]");
@@ -3031,10 +3031,13 @@ document.addEventListener("click", function (ev) {
 });
 
 /* ================================================================ SEARCH */
+function saverNote() {
+  return navigator.connection && navigator.connection.saveData ? ' <span class="xsmall saver">Veri tasarrufu açık: bu büyük bir indirme.</span>' : "";
+}
 function pgSearch(q) {
   return '<div class="wrap page"><div class="phead"><div class="eyebrow">Arama</div><h1>Olay, kurum, konu, başlık</h1></div>' +
     '<input type="search" id="sq" class="xsearch" placeholder="Örn. Girne, Sözcü, enflasyon…" value="' + esc(q.q || "") + '" autofocus>' +
-    '<p class="xsmall" style="margin-top:8px">' + (ledeButton5("", "Spotlarda da ara") || "Başlıklarda ve spotlarda aranıyor.").replace(/^<button/, "Yalnızca başlıklarda aranıyor. $&") +
+    '<p class="xsmall" id="slede" style="margin-top:8px">' + (ledeButton5("", "Spotlarda da ara") || "Başlıklarda ve spotlarda aranıyor.").replace(/^<button/, "Yalnızca başlıklarda aranıyor. $&") +
     '</p><div id="sres"></div></div>';
 }
 /* Folded headlines, kept between keystrokes. Filled only as far as the newest-first scan reaches, so a common word stays
@@ -3063,6 +3066,7 @@ function searchHits(q) {
 }
 function renderSearch() {
   var box = $("#sres"); if (!box) return;
+  var lede = $("#slede"); box.before(lede); /* an empty result moves it below the suggestions; keep the same node, a load may be running */
   var q = (($("#sq") || {}).value || "").trim();
   if (q.length < 2) { box.innerHTML = '<p class="xsmall" style="margin-top:14px">En az iki harf yazın.</p>'; return; }
   if (q !== SQ) { SQ = q; SEN = 60; SAN = 40; }
@@ -3077,9 +3081,10 @@ function renderSearch() {
     ts.map(function (t) { return '<a class="xtp" href="#/konu?k=' + t.k + '">Konu · ' + esc(t.n) + "</a>"; }).join("") + "</div>";
   var tip = /\s/.test(q) ? " Daha az sözcükle deneyin." : "";
   h += '<section class="sec"><h2>Olaylar <span class="num xsmall">' + es.length + "</span></h2>" +
-    (es.length ? '<div class="xcards">' + cards(es.slice(0, SEN)) + "</div>" + moreBtn("semore", es.length, SEN, "olay") : '<p class="xempty">Eşleşen olay yok.' + tip + "</p>") + "</section>";
+    (es.length ? '<div class="xcards">' + cards(es.slice(0, SEN)) + "</div>" + moreBtn("semore", es.length, SEN, "olay") : '<p class="xempty">Eşleşen olay yok.' + tip + "</p>" + (ss.length || ts.length ? "" :
+      '<div class="xchips" id="snone"><a class="xtp" href="#/olaylar?t=liste&f=konu">Konulara göz at</a><a class="xtp" href="#/kurumlar">Kurumlara göz at</a></div>')) + "</section>";
   if (rest.length) h += '<section class="sec"><h2>Başlıklar</h2><div id="sall"><p class="xsmall">Tek tek haber başlıkları istendiğinde yüklenir.</p><button type="button" class="chip" id="sallb">Tüm başlıklarda ara' +
-    (stageSize(rest) && " (" + stageSize(rest) + ")") + "</button></div></section>";
+    (stageSize(rest) && " (" + stageSize(rest) + ")") + "</button>" + saverNote() + "</div></section>";
   else h += '<section class="sec"><h2>Başlıklar <span class="num xsmall">' + as.length + (more ? "+" : "") + "</span></h2>" +
     (as.length ? as.map(function (a) {
       return '<div class="xart"><div class="xart-h"><a class="xsrc" href="#/kurum?s=' + a.s + '">' + esc(srcName(a.s)) +
@@ -3088,6 +3093,7 @@ function renderSearch() {
         esc(artUrl(a)) + '" target="_blank" rel="noopener" data-a="' + a.i + '">') + esc(a.t) + "</a></div>";
     }).join("") + (more ? '<button type="button" class="chip xmore" id="samore">Daha eski başlıkları göster</button>' : "") : '<p class="xempty">Eşleşen başlık yok.</p>') + "</section>";
   box.innerHTML = h; wireGo(box);
+  var none = $("#snone"); if (none) none.after(lede);
   var em = $("#semore"), am = $("#samore");
   if (em) em.onclick = function () { SEN += 60; renderSearch(); };
   if (rest.length) { $("#sallb").onclick = function () { SALL = 1; renderSearch(); }; if (SALL) stageDo($("#sall"), function () { if (stageLeft(rest).length) throw new StageMiss(rest); renderSearch(); }); }

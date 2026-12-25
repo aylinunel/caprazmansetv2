@@ -97,13 +97,11 @@ function hmSeason(H) {
 }
 function pgHome7() {
   var H = D.T.home, day = DAYS[DAYS.length - 1], w = new Date(day + "T00:00Z").toLocaleDateString("tr", { weekday: "long", timeZone: "UTC" });
-  var news = [D.W82 && ["/yeni82", "8.2’de yeni"], D.W82 && ["/oruntu?q=yz", "AI ne buldu"], D.W81 && ["/yenilikler", "8.1’de yeni"]].filter(Boolean);
   return '<div class="hm"><header class="hm-mast"><p class="wrap hm-date"><span><b>' + hmDay(day) + " " + day.slice(0, 4) + " " + w + "</b> günü güncellendi</span><span>Bu hafta <b>" + orN(H.n) + "</b> yeni olay</span><span><b>" + D.meta.sources.length + "</b> kurum</span><span>Hüküm vermiyoruz; farkı ölçüyoruz.</span></p>" +
     '<h1><span class="l1"><span class="iw">Aynı</span> <span class="iw">olay,</span></span> <span class="y"><span class="iw">farklı</span> <span class="iw">manşet.</span></span></h1></header>' +
     hmWord(H) + hmLadder(H) + hmEvent(H) + hmWeek(H) + hmSeason(H) +
     '<section class="wrap hm-step hm-end"><h2>Bir kelimeyle başladık. Sıradaki olayı siz seçin.</h2><p>Aynı olayın başlıklarını yan yana koyuyoruz, ayrışan kelimeleri işaretliyoruz, farkın haftalar boyunca tekrar edip etmediğini sayıyoruz.</p>' +
-    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a></p>' +
-    (news.length ? '<nav class="hm-act hm-news" aria-label="Yenilikler"><span class="hm-meta">Yenilikler</span>' + news.map(function (n) { return '<a class="lnk hm-more" href="#' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</nav>" : "") + "</section></div>";
+    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/oruntu?q=yz">AI ne buldu</a>' : "") + "</p></section></div>";
 }
 
 /* One square per event. On a phone the archive draws one square per ten, so the marks stay visible. */
