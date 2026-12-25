@@ -1756,7 +1756,7 @@ function narrativeFlow(rows) {
       .map(function (v) { return { v: v, n: vals[v] }; });
   });
   var maxNodes = Math.max.apply(null, lanes.map(function (l) { return l.length; }));
-  var rowH = 34, h = padT + maxNodes * rowH + padB;
+  var rowH = 54, h = padT + maxNodes * rowH + padB;
   var s = svg(w, h);
   var iw = w - padL - padR;
   colGap = iw / (COLS.length - 1);
@@ -1772,7 +1772,7 @@ function narrativeFlow(rows) {
       var y = padT + off + j * rowH + rowH / 2;
       pos[c[0] + "||" + nd.v] = { x: X(i), y: y };
       var anchor = i === 0 ? "start" : i === COLS.length - 1 ? "end" : "middle";
-      var g = mk("g", {});
+      var g = mk("g", { "pointer-events": "none" });
       g.appendChild(mk("rect", {
         x: anchor === "start" ? X(i) - 4 : anchor === "end" ? X(i) - 4 : X(i) - 3,
         y: y - 12, width: 6, height: 24, rx: 3,
@@ -1783,7 +1783,7 @@ function narrativeFlow(rows) {
       var lab = mk("text", { x: anchor === "start" ? X(i) + 9 : anchor === "end" ? X(i) - 9 : X(i),
         y: anchor === "middle" ? y - 15 : y + 4, "text-anchor": anchor,
         fill: UNSET(nd.v) ? "var(--muted)" : "var(--ink)", "font-size": 13,
-        stroke: "var(--surface)", "stroke-width": 3.5, "paint-order": "stroke fill" });
+        stroke: "var(--surface)", "stroke-width": 9, "stroke-linejoin": "round", "paint-order": "stroke fill" });
       lab.textContent = nd.v.length > 30 ? nd.v.slice(0, 29) + "…" : nd.v;
       g.appendChild(lab);
       var cnt = mk("text", { x: anchor === "start" ? X(i) + 9 : anchor === "end" ? X(i) - 9 : X(i),
@@ -1794,7 +1794,7 @@ function narrativeFlow(rows) {
       s.appendChild(g);
     });
   });
-  var paths = [];
+  var paths = [], hits = [];
   rows.forEach(function (r) {
     var pf = SRC[r.s];
     var pts = COLS.map(function (c) { return pos[c[0] + "||" + ((r[c[0]] || "Belirtilmiyor").trim())]; })
@@ -1807,19 +1807,22 @@ function narrativeFlow(rows) {
     }
     var pth = mk("path", { d: d, class: "nflow-path", stroke: lean(pf ? pf.lean : null),
       "stroke-opacity": ".5" });
-    bindTip(pth, "<span class='k'>" + esc(pf ? pf.n : r.s) + "</span>" +
-      COLS.map(function (c) { return c[1] + ": " + esc(r[c[0]] || "—"); }).join("<br>"));
-    pth.addEventListener("pointerenter", function () {
-      paths.forEach(function (o) { if (o !== pth) o.classList.add("dim"); });
-      pth.setAttribute("stroke-opacity", "1");
+    /* a 2px line is hard to point at: a wide unseen twin answers for it, under every line so an exact hit still wins */
+    var hit = mk("path", { d: d, class: "nflow-hit" });
+    [pth, hit].forEach(function (el) {
+      bindTip(el, "<span class='k'>" + esc(pf ? pf.n : r.s) + "</span>" +
+        COLS.map(function (c) { return c[1] + ": " + esc(r[c[0]] || "—"); }).join("<br>"));
+      el.addEventListener("pointerenter", function () {
+        paths.forEach(function (o) { o.classList.toggle("dim", o !== pth); });
+        pth.classList.add("on");
+      });
+      el.addEventListener("pointerleave", function () {
+        paths.forEach(function (o) { o.classList.remove("dim", "on"); });
+      });
     });
-    pth.addEventListener("pointerleave", function () {
-      paths.forEach(function (o) { o.classList.remove("dim"); });
-      pth.setAttribute("stroke-opacity", ".5");
-    });
-    paths.push(pth); s.appendChild(pth);
+    paths.push(pth); hits.push(hit);
   });
-  paths.forEach(function (p) { s.insertBefore(p, s.firstChild); });
+  paths.concat(hits).forEach(function (p) { s.insertBefore(p, s.firstChild); });
   return s;
 }
 

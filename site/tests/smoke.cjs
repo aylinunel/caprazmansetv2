@@ -10,7 +10,7 @@ for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { 
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
 const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/yok", "#/git?a=yok"];
+  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/anlati?t=olay", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -461,7 +461,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (route.startsWith("#/anlati")) {
       await until(page, () => !document.querySelector(".cz .ai-wait"));
-      const bad = await page.evaluate(() => {
+      const bad = await page.evaluate(async () => {
         const q = (s) => document.querySelector(s);
         const ph = q(".phead"); if (!ph || ph.querySelector("p:not(.v7-period), details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow, h1 and the coded-weeks note";
         const page = new URLSearchParams(location.hash.split("?")[1] || "").get("t"), has = location.hash.match(/[?&](n|w|v)=/), kind = ["nasil", "sezon", "olay"].includes(page) ? page : has ? "olay" : "nasil";
@@ -494,6 +494,19 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
           if (!q("#an-flow svg .an-rb") || !q("#an-matrix table.an-mx td .an-cell")) return "chart marks missing";
           if (!q("#v7-flow svg, #v7-map table, .g6-box")) return "Akış/Ağ/Tablo view missing";
           if (!q("#an-flow .v7-tbl table")) return "#an-flow has no table twin";
+          const order = ["#an-event", ".an-brief", ".an-ix", "#an-cmp", ".an-vs", ".an-split", "#an-paths", "#v7-flow, #v7-map, .g6-box", "#an-flow", "#an-nine", "#an-matrix", "#an-week"].map((s) => q(s));
+          if (order.some((x, i) => !x || (i && !(order[i - 1].compareDocumentPosition(x) & 4)))) return "sections missing or out of order";
+          for (const x of document.querySelectorAll(".an-ix button")) if (!document.getElementById(x.dataset.goId)) return "index points nowhere: " + x.textContent;
+          if (!!q("#an-ai") !== !!q('.an-ix [data-go-id="an-ai"]')) return "AI review and its index entry disagree";
+          const dq = q(".an-q"); dq.open = true;
+          if (dq.querySelectorAll(".an-ans dd > span").length !== dq.querySelectorAll(".an-dts .an-dt").length) return "a question names other outlets than it draws";
+          dq.open = false;
+          const hit = q(".nflow-hit");
+          if (hit) { hit.dispatchEvent(new PointerEvent("pointerenter")); const on = document.querySelectorAll(".nflow-path.on").length; hit.dispatchEvent(new PointerEvent("pointerleave")); if (on !== 1 || q(".nflow-path.on, .nflow-path.dim")) return "line chart does not answer beside a line"; }
+          const mb = q(".an-mbox"), over = mb.scrollWidth > mb.clientWidth + 2;
+          if (mb.classList.contains("is-r") !== over) return "table edge fade wrong at rest";
+          mb.style.scrollBehavior = "auto"; mb.scrollLeft = mb.scrollWidth; await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          if (mb.classList.contains("is-r")) return "table edge fade hides the last column"; mb.scrollLeft = 0;
         }
         if (/NaN|undefined|\[object/.test(q("#view").textContent)) return "NaN/undefined on page";
         return "";
