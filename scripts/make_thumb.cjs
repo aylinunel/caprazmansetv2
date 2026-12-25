@@ -14,8 +14,7 @@ const page = (t) => `<!doctype html><meta charset="utf-8">${fonts}<style>
   p{margin:0;font:500 50px Newsreader;position:relative}</style>${logo}<p>Aynı olay, farklı manşet.</p>`;
 
 (async () => {
-  const browser = await chromium.launch(), tab = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch(), tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   for (const [name, t] of Object.entries(THEMES)) {
     await tab.setContent(page(t), { waitUntil: "networkidle" });
     /* the loaded faces, not fonts.check(): check() also says yes to a font nobody declared */

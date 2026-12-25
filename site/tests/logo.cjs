@@ -63,9 +63,8 @@ async function headerSlice(browser) {
   if (await moved(page, up) !== "none") bad("not closed at rest");
   await page.hover(".brand"); await page.waitForTimeout(400);
   if (["none", "missing"].includes(await moved(page, up))) bad("does not open under a mouse");
-  const gap = await page.evaluate(() => { const r = [...document.querySelectorAll(".brand svg *")].map((e) => e.getBoundingClientRect()).filter((q) => q.width);
-    return { top: Math.min(...r.map((q) => q.top)), nav: document.querySelector(".pill-nav").getBoundingClientRect().left - document.querySelector(".brand").getBoundingClientRect().right }; });
-  if (!(gap.nav > 0)) bad(`touches the menu (${gap.nav} px)`);
+  const gap = await page.evaluate(() => document.querySelector(".pill-nav").getBoundingClientRect().left - Math.max(...[...document.querySelectorAll(".brand svg *")].map((e) => e.getBoundingClientRect().right)));
+  if (!(gap > 0)) bad(`touches the menu (${gap} px)`);
   await page.screenshot({ path: path.join(outDir, "header-open.png"), clip: { x: 0, y: 0, width: 1280, height: 120 } });
   await page.mouse.move(640, 600); await page.waitForTimeout(400);
   if (await moved(page, up) !== "none") bad("does not close again");
