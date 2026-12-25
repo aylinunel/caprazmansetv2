@@ -84,8 +84,8 @@ async function headerSlice(browser) {
 }
 
 /* counts every time the footer logo opens, across page changes */
-const watch = (page) => page.addInitScript(() => { window.opens = 0;
-  new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(".xfoot-lg.lg-open") && !/lg-open/.test(m.oldValue || "")) { window.opens++; window.seen = innerHeight - m.target.getBoundingClientRect().bottom; } }))
+const watch = (page) => page.addInitScript(() => { window.opens = 0; addEventListener("scroll", () => { window.lastScroll = performance.now(); });
+  new MutationObserver((l) => l.forEach((m) => { if (m.target.matches(".xfoot-lg.lg-open") && !/lg-open/.test(m.oldValue || "")) { window.opens++; window.still = performance.now() - (window.lastScroll || 0); window.seen = innerHeight - m.target.getBoundingClientRect().bottom; } }))
     .observe(document, { subtree: true, attributes: true, attributeFilter: ["class"], attributeOldValue: true }); });
 const toFoot = (page) => page.evaluate(async () => { for (let i = 0; i < 12; i++) { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 100)); } });
 const footState = (page) => page.evaluate(() => { const e = document.querySelector(".xfoot-lg"), g = e.querySelector("svg"), u = e.querySelector(".lg-up"); if (!u) return null;
@@ -102,8 +102,11 @@ async function footer(browser) {
     for (let i = 0; i < 60 && !window.opens; i++) { scrollBy({ top: 10, behavior: "instant" }); await new Promise((r) => setTimeout(r, 40)); } });
   await page.waitForFunction(() => window.opens === 1, null, { timeout: 5000 }).catch(() => bad("does not open when it scrolls into view"));
   const seen = await page.evaluate(() => window.seen); if (!(seen >= 0)) bad(`opens with ${Math.round(-seen)} px of the logo still below the window`);
+  const still = await page.evaluate(() => window.still); if (!(still > 100)) bad(`opens ${Math.round(still)} ms after the last scroll, while the page still moves`);
   await page.waitForTimeout(300); await page.screenshot({ path: path.join(outDir, "footer-open.png") });
   await page.waitForFunction(() => !document.querySelector(".xfoot-lg.lg-open"), null, { timeout: 5000 }).catch(() => bad("still open after 5 s"));
+  await page.hover(".xfoot-lg svg"); await page.waitForTimeout(600); if (!(await footState(page)).open) bad("does not open under a mouse");
+  await page.mouse.move(5, 5); await page.waitForTimeout(600); if ((await footState(page)).open) bad("does not close when the mouse leaves");
   await page.evaluate(() => { location.hash = "#/kurumlar"; }); await page.waitForTimeout(1500); await toFoot(page); await page.waitForTimeout(1000);
   const n = await page.evaluate(() => window.opens); if (n !== 1) bad(`opened ${n} times in one visit`);
   for (const w of [1280, 768, 390, 320]) for (const t of ["light", "dark"]) {
