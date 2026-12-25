@@ -8,6 +8,14 @@ test("stepOutlet follows the list, wraps round and passes over the other side", 
   assert.deepEqual([s("d", "b", 1), s("a", "b", -1), s("c", "d", 1), s("b", "a", -1)], ["a", "d", "a", "d"]);
   assert.deepEqual([s("a", "c", 1, ["a", "b", "c"]), s("a", "c", -1, ["a", "b", "c"])], ["b", "b"]);
 });
+test("muniFacts: only moves to AK Parti count, the August 2025 split, big days, and a municipality's last change", () => {
+  const r = (date, municipality, elected_as, to_party, kind = "joined") => ({ date, municipality, province: "X", type: "district", elected_as, to_party, kind });
+  const seven = "abcdefg".split("").map((m) => r("2024-10-09", m, "YRP", "AK Parti"));
+  const F = L.muniFacts([...seven, r("2025-08-13", "h", "CHP", "AK Parti"), r("2025-08-14", "k", "CHP", "AK Parti", "council"), r("2026-01-01", "k", "CHP", "independent", "left"), r("2026-01-02", "m", "DEM", "trustee", "trustee")]);
+  assert.deepEqual([F.ak.length, F.joined, F.early, F.late, F.big], [9, 8, { n: 8, chp: 1 }, { n: 1, chp: 1 }, { days: 1, n: 7 }]);
+  assert.equal(F.last.length, 10);
+  assert.equal(F.last.find((x) => x.municipality === "k").to_party, "independent");
+});
 test("weekEvents filters, orders by score desc, unknown week", () => {
   const N = { a: { score: 0.2 }, b: { score: 0.9 }, c: { score: 0.5 }, d: {} };
   const NW = [{ k: "w8", keys: ["a", "b", "c", "d"] }];

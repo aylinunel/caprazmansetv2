@@ -156,3 +156,18 @@ class OptionalReviewKeysTest(unittest.TestCase):
                 self.assertNotIn("HC", build.review_keys(repo))
                 (g / "headline-choices.json").write_text(json.dumps({"version": "1"}))
                 self.assertEqual(build.review_keys(repo)["HC"], {"version": "1"})
+
+    def test_municipality_changes_are_published_oldest_first_without_unlisted_columns(self):
+        from unittest import mock
+        from capraz_pipeline import build
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(build, "REPO", Path(d)):
+            self.assertNotIn("MC", build.review_keys(Path(d)))
+            lab = Path(d) / "validation" / "turkishlab" / "data"
+            lab.mkdir(parents=True)
+            (lab / "municipalities.json").write_text(json.dumps({"changes_checked": "2026-12-25"}))
+            head = (*build.MC_FIELDS, "note")
+            rows = [["2026-01-02", *["b"] * 12, "private"], ["2025-01-02", *["a"] * 12, "private"]]
+            (lab / "municipality_changes.tsv").write_text("\n".join("\t".join(r) for r in [head, *rows]))
+            mc = build.review_keys(Path(d))["MC"]
+            self.assertEqual((mc["checked"], [r["date"] for r in mc["rows"]]), ("2026-12-25", ["2025-01-02", "2026-01-02"]))
+            self.assertNotIn("private", json.dumps(mc))

@@ -9,6 +9,7 @@ out/
 """
 from __future__ import annotations
 
+import csv
 import gzip
 import json
 import re
@@ -88,17 +89,35 @@ def pack_month(arts: list[dict], sources: list[str], cats: list[str], keys: list
     return {"hosts": hosts, **col}
 
 
+MC_FIELDS = ("date", "date_is", "province", "municipality", "type", "mayor", "acting", "kind", "from_party", "to_party",
+             "elected_as", "confidence", "sources")
+
+
+def municipality_changes() -> dict | None:
+    """MC: the lab's dated list of municipalities whose government changed; only the columns named above are published."""
+    lab = REPO / "validation" / "turkishlab" / "data"
+    if not (lab / "municipality_changes.tsv").exists():
+        return None
+    with open(lab / "municipality_changes.tsv", encoding="utf-8", newline="") as fh:
+        rows = sorted(csv.DictReader(fh, delimiter="\t"), key=lambda r: r["date"])
+    return {"checked": json.loads((lab / "municipalities.json").read_text(encoding="utf-8"))["changes_checked"],
+            "rows": [{k: r[k] for k in MC_FIELDS} for r in rows]}
+
+
 def review_keys(out: Path) -> dict:
     """Optional AI-review keys, each added only when its file exists, so a plain build still works.
 
     BG: behavioural review; BGM: media-technique review ("Medyanın oyunları"), same shape as BG;
-    BGS: the archived 2026-10-28 simulation metrics; WG: the lab's publication gates; HC: the lab's headline choices (validation/reference).
+    BGS: the archived 2026-10-28 simulation metrics; WG: the lab's publication gates; HC: the lab's headline choices (validation/reference);
+    MC: municipalities that changed hands (municipality_changes).
     """
     files = (("BG", out / "biasguard.json"), ("BGM", out / "biasguard-media.json"),
              ("BGS", REPO / "docs" / "biasguard-simulation" / "summary.json"),
              ("WG", REPO / "validation" / "reference" / "turkishlab-gates.json"),
              ("HC", REPO / "validation" / "reference" / "headline-choices.json"))
-    return {key: json.loads(path.read_text()) for key, path in files if path.exists()}
+    keys = {key: json.loads(path.read_text()) for key, path in files if path.exists()}
+    changes = municipality_changes()
+    return {**keys, "MC": changes} if changes else keys
 
 
 def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str | None = None,

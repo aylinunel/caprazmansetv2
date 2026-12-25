@@ -16,11 +16,26 @@ neighbour. Matching only counts words, so a wrong entry costs a match, not a cla
 # municipalities.json
 
 Municipalities won by CHP (`opposition`) or AK Parti (`ak`) on 31 March 2024, from Anadolu Agency's results as shown on
-Mynet's province pages, with known moves to AK Parti applied. Used by measure `13_party`. The list of moves is not complete:
-press reports count 44 mayors who left CHP for AK Parti by September 2026 and only the ones named in the sources are here.
-Names shared by municipalities of different sides, and those that changed side during the period, are in `left_out`.
+Mynet's province pages. Used by measure `13_party`. Names shared by municipalities of different sides are in `left_out`.
+
+# municipality_changes.tsv
+
+Every change of governing party found between the vote and 25 December 2026, one row per event, with date, mayor and
+sources. `choices.py` gives a headline the side that governed on its day. Report, totals and gaps:
+`docs/validation/mayor-party-changes-2024-2026.md`.
+
+- `date_is`: `day`, `month` (day unknown) or `by` (happened on or before that date).
+- `side_after`: `ak` or `opposition` (CHP and Yeni Parti) when the elected mayor moved there; `none` for an independent, a
+  trustee, or an acting mayor from another party, because later headlines are often still about the elected mayor.
+- `type` `belde`: listed for completeness, not used by the measure (its bare name can belong to a better known district).
+- Moves from CHP to Yeni Parti are far from complete: both count as `opposition`, so they do not change the measure.
+
+To add a move: add a row, then rerun `python -m validation.turkishlab.choices`.
 
 # office_holders.json
 
 Turkish office holders and their sex as recorded in Wikidata (CC0). Used by measure `11_women`, so that nobody's sex is
 guessed from a first name. `left_out` names the rows removed and why.
+
+`municipality_changes.tsv` is also published on the site (build key `MC`, Örüntüler › Hangi belediye el değiştirdi). When you refresh it, set
+`changes_checked` in `municipalities.json` to the day the search was done.

@@ -1,13 +1,14 @@
 import json
 import unittest
+from collections import Counter
 from unittest import mock
 
 from validation.turkishlab import choices as C
 from validation.turkishlab import edits as X
 
 
-def tags(text):
-    return C.tags(C.tr_lower(text).replace("’", "'"))
+def tags(text, day=None):
+    return C.tags(C.tr_lower(text).replace("’", "'"), day)
 
 
 class PartyTest(unittest.TestCase):
@@ -22,6 +23,33 @@ class PartyTest(unittest.TestCase):
         for t in ("Belgrad belediye başkanı gözaltında", "Yenişehir Belediyesi'ne operasyon", "Bolu Belediyesi park açtı",
                   "Bolu Belediyesi ve Yahşihan Belediyesi'ne operasyon"):
             self.assertFalse({"party:ak", "party:opposition"} & tags(t), t)
+
+    def test_a_headline_gets_the_side_that_governed_on_its_day(self):
+        t = "Çiğli Belediyesi'ne operasyon"  # the mayor joined AK Parti on 29 September 2026
+        for day, want in (("2026-09-28T23:00:00Z", {"party:opposition"}), ("2026-09-29T08:00:00Z", set()),
+                          ("2026-09-30T00:00:00Z", {"party:ak"}), (None, set())):
+            self.assertEqual(tags(t, day), want, day)
+        self.assertEqual(tags("Bolu Belediyesi'ne operasyon"), {"party:opposition"})  # never changed: no date needed
+
+    def test_a_move_inside_the_same_side_changes_nothing_that_day(self):
+        self.assertEqual(C.side("bakırköy", "2026-10-27"), "opposition")  # CHP to Yeni Parti
+
+    def test_no_side_once_somebody_else_governs_for_the_arrested_mayor(self):
+        t = "Üsküdar Belediyesi'ne operasyon"  # council vote of 8 September 2026
+        self.assertEqual(tags(t, "2026-09-07"), {"party:opposition"})
+        self.assertEqual(tags(t, "2026-10-01"), set())
+
+    def test_a_small_town_does_not_change_its_namesake(self):
+        self.assertEqual(C.side("yeşilova", "2026-10-01"), "opposition")  # Burdur; the move was Muş's Yeşilova
+        self.assertIsNone(C.side("gölbaşı", "2026-10-01"))  # Ankara's and Adıyaman's differ
+
+    def test_every_change_has_a_source_a_date_and_a_known_side(self):
+        for r in C.CHANGES:
+            self.assertRegex(r["date"], r"^202[4-6]-\d\d(-\d\d)?$", r)
+            self.assertIn(r["date_is"], ("day", "month", "by"), r)
+            self.assertIn(r["side_after"], ("ak", "opposition", "none"), r)
+            self.assertTrue(r["sources"].startswith("http"), r)
+            self.assertIn(r["type"], ("metropolitan", "province", "district", "belde"), r)
 
     def test_no_municipality_is_on_both_sides_or_also_left_out(self):
         m = json.loads((C.DATA / "municipalities.json").read_text(encoding="utf-8"))
@@ -92,6 +120,31 @@ class RunTest(unittest.TestCase):
         text = C.tr_lower(C.OUT.read_text(encoding="utf-8"))
         self.assertFalse([n for n in C.WOMEN | C.MEN if n in text])
         self.assertLess(max(map(len, json.loads(text)["5_edits"]["outlets"])), 20)
+
+    def test_the_change_list_still_supports_the_municipality_tab(self):
+        """site/js/v7/belediye.js writes these directions as fixed text."""
+        ak = [r for r in C.CHANGES if r["to_party"] == "AK Parti"]
+
+        def chp(rows):
+            return sum(r["elected_as"] == "CHP" for r in rows) / len(rows)
+
+        self.assertLess(chp([r for r in ak if r["date"] < "2025-08-14"]), 0.2)  # "İlk dalga küçük partilerden"
+        self.assertGreater(chp([r for r in ak if r["date"] >= "2025-08-14"]), 0.5)  # "ikincisi CHP’den"
+        won, rest = (Counter(r["province"] for r in ak if (r["elected_as"] == "CHP") == side) for side in (True, False))
+
+        def top5(c):
+            return sum(n for _, n in c.most_common(5)) / sum(c.values())
+
+        self.assertGreater(top5(won), top5(rest))  # "CHP’den geçenler birkaç ilde yoğunlaşıyor"
+        self.assertLess(len(won), len(rest))  # "ötekiler daha çok ile dağılıyor"
+        yrp = [r for r in C.CHANGES if r["elected_as"] == "YRP"]
+        self.assertGreater(sum(r["to_party"] == "AK Parti" for r in yrp) / len(yrp), 0.9)  # "neredeyse tamamı"
+        self.assertEqual(sum(r["kind"] == "joined" for r in ak), 117)  # "Evrensel’in … 117 sayısıyla aynı"
+        for r in C.CHANGES:  # the wording of beHow() and the links of beLinks()
+            self.assertIn(r["kind"], ("joined", "left", "trustee", "council", "court"))
+            self.assertTrue(r["kind"] != "left" or r["to_party"] == "independent", r)
+            self.assertTrue(r["kind"] in ("left", "trustee") or r["to_party"] in ("AK Parti", "Yeni Parti", "CHP", "MHP"), r)
+            self.assertTrue(r["sources"] and all(u.startswith(("https://", "http://")) for u in r["sources"].split()), r)
 
     def test_committed_numbers_still_support_the_sentences_on_the_page(self):
         """site/js/v7/sozcuk.js writes these directions as fixed text; a refresh that breaks one must fail here."""
