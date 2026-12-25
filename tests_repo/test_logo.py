@@ -1,6 +1,7 @@
 """The logo drawings in site/logo.json and the tab icon (docs/superpowers/specs/2026-12-25-logo-design.md)."""
 import json
 import re
+import struct
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -35,6 +36,13 @@ class LogoTest(unittest.TestCase):
         self.assertEqual(root.get("viewBox"), ET.fromstring((REF / "mark-light.svg").read_text(encoding="utf-8")).get("viewBox"))
         self.assertEqual(set(re.findall(r"#[0-9A-Fa-f]{6}", svg)), {"#E8556B", "#4586EE", "#1B1813", "#FFFDF7"})
         self.assertNotIn("class=", svg)  # page CSS does not reach an image
+
+    def test_thumbnails_have_the_size_claude_ai_shows(self):
+        for name in ("thumb-light.png", "thumb-dark.png"):
+            data = (REPO / "site" / "thumb" / name).read_bytes()
+            self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
+            self.assertLess(len(data), 1_000_000)
 
     def test_no_old_drawings_are_left(self):
         self.assertEqual(set(LOGO), {"b1", "c", "cmp"})
