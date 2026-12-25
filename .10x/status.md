@@ -1,9 +1,14 @@
 # Status
 
+## siyaset-tab (2026-12-25)
+Phase: **Built on `claude/upbeat-fermat-nea4bw`; no pull request yet** (`.10x/decisions/senior-engineer/siyaset-tab.md`)
+- [x] Kurumlar › Siyaset with Partiler and Belediyeler; old addresses redirect
+- [x] Word-choice summary redesigned: answer, two bars, whole row opens the finding
+- [ ] Pull request, merge and CM_Final_v2: all wait for the owner
+
 ## audit-round-2 (2026-12-25)
-Phase: **Built on `claude/upbeat-fermat-nea4bw`; pull request open** (`.10x/decisions/senior-engineer/audit-round-2.md`)
+Phase: **Merged (PR 79)** (`.10x/decisions/senior-engineer/audit-round-2.md`)
 - [x] B1, B6, B10, B11 and the empty word rows; B4 came with PR 77
-- [ ] Merge and CM_Final_v2: both wait for the owner
 - [ ] Not started: A1 (measure on 100 events first), S1, S2, A4, B7, B9, B3 with S4, B8
 
 ## audit-round-1 (2026-12-24)

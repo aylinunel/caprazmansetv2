@@ -6,10 +6,10 @@ number formats. CM_Final_v2 does not have these changes yet.
 
 ## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
 Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
-`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798156614-6a0e`. The owner made it
+`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798172953-328f` (main at `c07e686`, PRs 78 and 79; Siyaset and the new word-choice summary are not in it). The owner made it
 public, so every publish needs `shared_live="public"` and `artifact_title="CM_Final_v2"`; it declares `downloads`, as Final CM does. Build it with
 `python scripts/final_cm.py <data> <out> --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ`
-(`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with the committed review and lab files put into `core.bin` (runbook, section 5, step 2); the page is main at `b1d18fc`;
+(`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with the committed review and lab files put into `core.bin` (runbook, section 5, step 2);
 PR 67's small pipeline changes reach the data at the next daily run.
 
 ## Current handoff — senior engineer → next session (2026-12-24, Düz çizgi)

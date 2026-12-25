@@ -111,6 +111,13 @@ MOTION_K.tickets = function (el, first) {
   if (first && motionInView(el)) return;
   gsap.from(el.querySelectorAll(".tix"), { opacity: 0, duration: .5, stagger: .12, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%" } });
 };
+/* Summary bars grow from zero as their row scrolls in; their figures stay still, as on the tickets. */
+MOTION_K.led = function (el, first) {
+  [].forEach.call(el.children, function (row) {
+    if (first && motionInView(row)) return;
+    gsap.from(row.querySelectorAll(".sz-pb u"), { scaleX: 0, transformOrigin: "0 50%", duration: .7, stagger: .1, ease: "power3.out", scrollTrigger: { trigger: row, start: "top 88%" } });
+  });
+};
 MOTION_K.common = function (el, first) {
   if (first && motionInView(el)) return;
   var tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 80%" } }), l = el.querySelector(".pc-l"), r = el.querySelector(".pc-r");
