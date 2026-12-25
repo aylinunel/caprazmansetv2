@@ -11,7 +11,7 @@ number formats. CM_Final_v2 does not have these changes yet.
 
 ## Current handoff — senior engineer → next session (2026-12-24, CM_Final_v2)
 Final CM is frozen by the owner's decision: do not publish to it. The current site is **CM_Final_v2**, slug
-`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798185150-34bc` (main at `ff62ec5`, PRs 78–85, data of the 24 Dec run). Several sessions publish it: run `list_files` again right before publishing, and build from freshly fetched main. The owner made it
+`ea4c98cb-2c97-4b98-962d-61b2808e2503`, https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ, version `1798191473-da17` (main at `02a6be3`, PRs 78–88, data of the 25 Dec run plus the 400-row municipality list). Several sessions publish it: run `list_files` again right before publishing, and build from freshly fetched main. The owner made it
 public, so every publish needs `shared_live="public"` and `artifact_title="CM_Final_v2"`; it declares `downloads`, as Final CM does. Build it with
 `python scripts/final_cm.py <data> <out> --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ`
 (`--public` makes shared links point to it). Its data is run 51539801175 (24 Dec) with the committed review and lab files put into `core.bin` (runbook, section 5, step 2);
