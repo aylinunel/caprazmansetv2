@@ -1229,12 +1229,12 @@ th{color:var(--ink);border-bottom-width:3px}
    MIT License, Copyright (c) mymiamo (Eray Durupınar)
    Kept: one pill tray holding the options, borderless pills, a soft lift on hover, press scale .98.
    House look instead of the source's glass and blue: sunk paper tray, ink for the pressed week (.chip[aria-pressed]). */
-.v7-weeks{gap:6px;padding:6px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--pill)}
-.v7-weeks .chip{border-color:transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
-.v7-weeks .chip:hover:not([aria-pressed=true]):not(:disabled){background:var(--surface);border-color:var(--line)}
-.v7-weeks .chip:active:not(:disabled){transform:scale(.98)}
+.v7-weeks,.si-sw{gap:6px;padding:6px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--pill)}
+.v7-weeks .chip,.si-sw .chip{border-color:transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.v7-weeks .chip:hover:not([aria-pressed=true]):not(:disabled),.si-sw .chip:hover:not([aria-current]){background:var(--surface);border-color:var(--line)}
+.v7-weeks .chip:active:not(:disabled),.si-sw .chip:active{transform:scale(.98)}
 .v7-weeks .chip:disabled{border-color:transparent}
-@media (prefers-reduced-motion:reduce){.v7-weeks .chip{transition:none}.v7-weeks .chip:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.v7-weeks .chip,.si-sw .chip{transition:none}.v7-weeks .chip:active,.si-sw .chip:active{transform:none}}
 /* edge fade only where chips are hidden (v7ChipRows sets is-l / is-r); 40px = V7FADE */
 .v7-weeks.is-r,.v7-events.is-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
 .v7-weeks.is-l,.v7-events.is-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent)}
@@ -1643,21 +1643,10 @@ h4,.card h3,.xcard h3,.spec-card h3,.v7-fc-t,.v7-wc b,.yn-card h2{font:500 var(-
 @media (max-width:1080px){.navq{display:none}.navqi{display:inline-grid}.xutil:not(.xnav-pill){display:none}}
 .mobmenu a .msub{display:block;margin-top:2px;font-size:var(--fs-s);font-weight:400;color:var(--muted);line-height:1.35}
 .v7-vsw{display:flex;gap:6px;margin:0 0 22px}
-/* From Uiverse.io by Codecite - https://uiverse.io/Codecite/fluffy-bear-28
-   MIT License, Copyright (c) Codecite ( Codecite)
-   Kept: blue-to-red pill, dark face inset 5px that clears in .3s on hover, white heavy capitals.
-   Added: a thick lower edge for depth; the open page's button is pressed in with its face cleared. Deeper blue and red keep white text readable. */
-.si-sw{display:flex;gap:14px;margin:0 0 40px}
-.si-b{--lip:8px;position:relative;display:block;border-radius:var(--pill);background:linear-gradient(90deg,#1F4FD8,#C81E45);color:#fff;text-decoration:none;
-  font:700 var(--fs-m)/1 var(--ff-b);letter-spacing:.04em;text-transform:uppercase;text-align:center;
-  box-shadow:inset 0 calc(-1*var(--lip)) 0 rgba(0,0,0,.38),0 10px 18px -8px rgba(0,0,0,.45);transition:transform .12s ease-out,box-shadow .12s ease-out}
-.si-b span{display:grid;place-items:center;min-height:46px;margin:5px 5px calc(var(--lip) + 5px);padding:0 34px;border-radius:var(--pill);background:#1E293B;transition:background .3s}
-.si-b[aria-current] span{background:transparent}
-.si-b[aria-current],.si-b:active{transform:translateY(5px);box-shadow:inset 0 -3px 0 rgba(0,0,0,.38),0 3px 6px -3px rgba(0,0,0,.45)}
-@media (hover:hover){.si-b:hover span{background:transparent}}
-@media (max-width:480px){.si-sw{gap:10px}.si-b{flex:1}.si-b span{padding:0 8px;font-size:var(--fs-s)}}
-@media (prefers-reduced-motion:reduce){.si-b,.si-b span{transition:none}}
-@media (forced-colors:active){.si-b{border:1px solid LinkText}.si-b[aria-current]{border:3px solid Highlight}}
+/* Siyaset: Partiler / Belediyeler. The week row's tray and pills (.v7-weeks), larger because it opens a different page. */
+.si-sw{width:fit-content;margin-bottom:40px}
+.si-sw .chip{min-height:48px;padding:0 28px;font-size:var(--fs-b)}
+@media (max-width:480px){.si-sw{width:auto}.si-sw .chip{flex:1;justify-content:center;padding:0 8px}}
 .v7-subh{margin:56px 0 12px}
 
 /* 7.0 · homepage feed, steps, go-deeper */
