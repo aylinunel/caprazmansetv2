@@ -102,28 +102,38 @@ function v7BlocTxt(b) {
   return ["left", "mid", "right", "none"].filter(function (k) { return b[k]; })
     .map(function (k) { return b[k] + " " + V7_BL[k]; }).join(", ");
 }
-/* Main-body context: the coded summary (YZ when agent-made) and where outlets split. */
-function v7Body(n) {
-  var ai = n.status === "agent_coded", q = n.q || {}, dims = v7Dims(n), tot = n.rows.length;
-  var rows = [["Ne oldu", q.happened], ["Ortak nokta", q.agree], ["Ayrışan nokta", q.differ], ["Okuyucu için ne değişiyor", q.care]]
-    .filter(function (x) { return x[1]; });
-  var inner = rows.map(function (x) { return "<h3>" + x[0] + "</h3><p>" + esc(x[1]) + "</p>"; }).join("");
-  var h = '<section class="v7-ctx">' + (ai ? yzBlock(inner, "Kısaca") : "<h2>Kısaca</h2>" + inner) + "</section>";
-  var nql = ai ? narrQualityLine(D.NQ) : "";
-  if (nql) h += '<p class="v7-note">' + esc(nql) + "</p>";
-  var split = dims.map(function (d) {
-    var vs = v7Vals(n, d), filled = vs.reduce(function (a, x) { return a + x.n; }, 0);
+function v7Sub(t) { return '<div class="an-subh"><h3>' + t + "</h3></div>"; }
+/* First on the page: which event, the coded summary (AI mark when agent-made) and how sure the coding is. */
+function v7Brief(n, title, e) {
+  var ai = n.status === "agent_coded", q = n.q || {}, nql = ai ? narrQualityLine(D.NQ) : "";
+  var pts = [["Ortak nokta", q.agree], ["Ayrışan nokta", q.differ], ["Okuyucu için ne değişiyor", q.care]].filter(function (x) { return x[1]; });
+  return '<section class="an-brief"><div class="an-bk"><p class="an-h4">Kısaca</p>' + (ai ? yzBadge() : "") + '</div><h2 class="v7-evt">' + nameA(e && "#/olay?e=" + e.i, title) + "</h2>" +
+    (q.happened ? '<p class="an-lead">' + esc(q.happened) + "</p>" : "") +
+    (pts.length ? '<dl class="an-pts">' + pts.map(function (x) { return '<div><dt class="an-h4">' + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" : "") +
+    (nql ? '<p class="v7-note">' + esc(nql) + "</p>" : "") + "</section>";
+}
+/* Where outlets split: one question per dimension, one dot per outlet under each answer; a question opens to the outlets' names. */
+var V7_ASK = { frame: "Haber neyi öne çıkarıyor?", hero: "Merkezde kim var?", blame: "Kim sorumlu tutuluyor?", cause: "Neden olarak ne gösteriliyor?", cons: "Hangi sonuç öne çıkıyor?",
+  aff: "Kim etkileniyor?", sol: "Hangi çözüm haklı gösteriliyor?", moral: "Hangi ahlaki ölçü kullanılıyor?", start: "Hikâye nereden başlıyor?" };
+function v7Split(n) {
+  var dot = function (s) { return '<i class="an-dt ' + bloc(s) + '" aria-hidden="true"></i>'; };
+  var li = v7Dims(n).map(function (d) {
+    var vs = v7Vals(n, d), gap = n.rows.length;
     if (vs.length < 2) return "";
-    var li = vs.slice(0, 4).map(function (x) {
-      return "<li><b>“" + esc(x.v) + "”</b> — " + x.n + " kurum <span class=\"v7-cnt\">(" + v7BlocTxt(x.b) + ")</span><br><span class=\"v7-note\">" +
-        x.s.map(srcA).join(", ") + "</span></li>";
-    }).join("");
-    var gap = tot - filled;
-    return "<div class=\"v7-dim\"><h3>" + esc(NDL[d] || d) + " <span class=\"v7-cnt\">" + vs.length + " farklı yanıt</span></h3><ul>" + li + "</ul>" +
-      (gap ? '<p class="v7-note">' + gap + " kurumun başlığı bu konuda bir şey söylemiyor.</p>" : "") + "</div>";
+    vs.forEach(function (x) { gap -= x.n; x.s = orderOutlets(x.s.map(function (s) { return { s: s }; }), v7Lean).map(function (r) { return r.s; }); });
+    /* answers of three or more outlets get their own strip (two to four of them); the rest share the last one */
+    var k = vs.length <= 3 ? vs.length : Math.max(2, Math.min(4, vs.filter(function (x) { return x.n > 2; }).length));
+    var rest = orderOutlets([].concat.apply([], vs.slice(k).map(function (x) { return x.s; })).map(function (s) { return { s: s }; }), v7Lean).map(function (r) { return r.s; });
+    var strips = vs.slice(0, k).map(function (x) { return ["“" + x.v + "”", x.s]; }).concat(rest.length ? [[vs.length - k + " yanıt daha", rest]] : []);
+    return '<details class="an-q"><summary><span class="an-qh"><b>' + (V7_ASK[d] || esc(NDL[d] || d)) + '</b><span class="an-qn">Kurum adları</span></span><span class="an-seg">' +
+      strips.map(function (x) {
+        return '<span><b>' + esc(x[0]) + '</b> <span class="an-dts">' + x[1].map(dot).join("") + "</span> <small>" + x[1].length + " kurum</small></span>";
+      }).join("") + '</span></summary><dl class="an-ans">' + vs.map(function (x) {
+        return "<div><dt>“" + esc(x.v) + "”<small>" + v7BlocTxt(x.b) + "</small></dt><dd>" + x.s.map(function (s) { return "<span>" + dot(s) + srcA(s) + "</span>"; }).join("") + "</dd></div>";
+      }).join("") + "</dl>" + (gap ? '<p class="v7-note">' + gap + " kurumun başlığı bu konuda bir şey söylemiyor.</p>" : "") + "</details>";
   }).join("");
-  if (split) h += '<section class="v7-ctx"><h2>Kurumlar nerede ayrışıyor</h2><p class="v7-note">Her boyutta aynı olay için seçilen farklı yanıtlar; okuyucunun önce gördüğü şeyi bu seçimler belirler.</p><div class="v7-dims">' + split + "</div></section>";
-  return h;
+  return li && '<section class="an-split">' + v7Sub("Kurumlar nerede ayrışıyor") + '<p class="v7-leg an-key"><span class="left">sola yerleşik</span><span class="mid">merkez</span><span class="right">sağa yerleşik</span>' +
+    (n.rows.some(function (r) { return bloc(r.s) === "none"; }) ? '<span class="none">yerleşimsiz</span>' : "") + "</p>" + li + "</section>";
 }
 
 /* Newest week first; NW itself stays oldest first for the season charts. */
@@ -163,14 +173,21 @@ function pgAnlatiOlay(q) {
   var key = q.n && evs.indexOf(q.n) >= 0 ? q.n : leadEvent(D.N, evs), n = D.N[key], e = EV[n.ev], tab = q.v === "tablo", net = q.v === "ag";
   V7VIEW = tab ? "tablo" : net ? "ag" : "";
   var title = narrName(key), ai = n.status === "agent_coded";
-  var h = '<div class="wrap page v7-an">' + purpose +
-    '<section class="an-sec an-evs" id="an-event">' + pHead("Olay olay", "Bir olay seçin, kurumları yan yana okuyun") + '<h2 class="v7-evt">' + nameA(e && "#/olay?e=" + e.i, title) + "</h2>";
+  var h = '<div class="wrap page v7-an">' + purpose + '<section class="an-sec an-evs an-pick" id="an-event"><h2 class="an-h4">Hafta ve olay seçin</h2>';
   h += v7WeekBar(weeks, wk.k);
   h += '<div class="v7-events" role="group" aria-label="Olay">' + evs.map(function (k) {
     return '<button type="button" class="chip" data-w="' + wk.k + '" data-n="' + k + '" aria-pressed="' + (k === key) + '">' + esc(narrName(k)) + "</button>";
   }).join("") + "</div>";
+  h += "</section>" + v7Brief(n, title, e);
+  var asked = v7Dims(n).filter(function (d) { return v7Vals(n, d).length > 1; }).length, review = e ? olayReview(e) : "";
+  /* the index names only the sections this event has: most events have no AI review */
+  h += '<nav class="an-ix" aria-label="Bu olayda">' + [["an-cmp", "Karşılaştırma"], ["an-paths", "Anlatı yolları"], ["an-nine", "Dokuz boyut"], review && ["an-ai", "AI incelemesi"], ["an-week", "Bu hafta"]].filter(Boolean)
+    .map(function (x) { return '<button type="button" data-go-id="' + x[0] + '">' + x[1] + "</button>"; }).join("") + "</nav>";
+  h += pHead("Karşılaştırma", "Kim farklı söylüyor?", "an-cmp") + '<p class="an-sub">' + (asked ? n.rows.length + " kurum " + asked + " soruya farklı yanıtlar veriyor. " : "") + "Önce birbirine en uzak iki anlatı, sonra bütün kurumlar.</p>";
   var pair = introPair(e, n);
   if (pair) h += '<section class="an-vs">' + vsBlock(e, pair, n) + (e ? '<p><a class="lnk" href="#/olay?e=' + e.i + '">Olayın bütün başlıkları →</a></p>' : "") + "</section>";
+  h += v7Split(n);
+  h += '<section class="an-sec an-maps">' + pHead("Anlatı yolları", "Kurumlar hikâyeyi nasıl kuruyor?", "an-paths") + v7Sub("Kurum kurum");
   h += '<div class="v7-body"><div class="v7-mapbox"><p class="v7-meta">' + (ai ? yzBadge() + " Başlıklardan yapay zekâ ile kodlandı. " : "Başlıklardan elle kodlandı. ") +
     '<a class="lnk" href="#/yontem">Yöntem</a></p>' + v7ViewBar(wk.k, key, tab) +
     (tab ? '<div id="v7-map" data-key="' + esc(key) + '">' + narrMap(key) + "</div>" : net ? g6Box("narr", key, "Kurumlar ve seçtikleri anlatılar ağı") +
@@ -179,10 +196,10 @@ function pgAnlatiOlay(q) {
       '<div class="v7-scroll"><div id="v7-flow" data-key="' + esc(key) + '"></div></div><p class="v7-note">Her çizgi bir kurum; rengi kurumun yerleşimini gösterir. ' +
       "Aynı kutudan geçen çizgiler aynı seçimi yapmıştır. Bir çizgiye " + orTap() + ": kurumun seçimleri görünür.</p>" +
       v7Leg(n.rows)) +
-    "</div></div>" + anSankey(key) + anMatrix(key) + "</section>" + v7Body(n) + (e ? olayReview(e) : "");
+    "</div></div>" + v7Sub("Yerleşime göre") + anSankey(key) + pHead("Dokuz boyut", "Hangi kurum ne seçti?", "an-nine") + anMatrix(key) + "</section>" + (review && pHead("AI incelemesi", "Başlıklarda hangi teknikler var?", "an-ai") + review);
   var top = latest.keys.map(function (k) { return EV[D.N[k].ev]; }).filter(Boolean)
     .sort(function (a, b) { return b.s.length - a.s.length; }).slice(0, 3);
-  h += '<section class="v7-weekstrip"><h2>Bu hafta <span class="v7-cnt">' + esc(latest.l) + "</span></h2><div class=\"v7-wk\">" + top.map(function (x) {
+  h += '<section class="v7-weekstrip">' + pHead("Bu hafta · " + latest.l, "En çok kurumun verdiği olaylar", "an-week") + "<div class=\"v7-wk\">" + top.map(function (x) {
     return '<a class="v7-wc" href="#/olay?e=' + x.i + '"><b>' + esc(storyLabel(x)) + "</b><span>" + x.s.length + " kurum</span></a>";
   }).join("") + "</div></section>";
   return h + "</div>";
@@ -196,11 +213,12 @@ function v7ViewBar(w, key, tab) {
     '<a class="chip" href="' + u + '&v=ag" aria-pressed="' + (V7VIEW === "ag") + '">Ağ</a>' +
     '<a class="chip" href="' + u + '&v=tablo" aria-pressed="' + tab + '">Tablo</a></div>';
 }
-/* Week and event rows scroll sideways. Open on the pressed chip (as .subrow does in route(): not scrollIntoView, which in
-   Chrome 153 moves the first Tab past the skip link), fade only an edge that hides chips, and keep a focused chip out of the fade. */
+/* Week and event rows, the ribbon chart and the nine-dimension table scroll sideways. Open on the pressed chip (as .subrow
+   does in route(): not scrollIntoView, which in Chrome 153 moves the first Tab past the skip link), fade only an edge that
+   hides something, and keep a focused chip out of the fade. */
 var V7FADE = 40;
 function v7ChipRows(root) {
-  [].forEach.call(root.querySelectorAll(".v7-weeks,.v7-events"), function (row) {
+  [].forEach.call(root.querySelectorAll(".v7-weeks,.v7-events,.an-mbox,.an-skbox"), function (row) {
     var edge = function () {
       row.classList.toggle("is-l", row.scrollLeft > 2);
       row.classList.toggle("is-r", row.scrollLeft < row.scrollWidth - row.clientWidth - 2);
