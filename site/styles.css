@@ -862,7 +862,7 @@ tbody tr:hover td{background:var(--sunk)}
    From Uiverse.io by Wlidha09 - https://uiverse.io/Wlidha09/slimy-newt-90 - MIT License, Copyright (c) Wlidha09
    From Uiverse.io by muhammad_2418 - https://uiverse.io/muhammad_2418/good-sloth-53 - MIT License, Copyright (c) faizanullah1999 (Faizan Ullah), muhammad_2418 (Muhammad Hashim)
    From Uiverse.io by SelfMadeSystem - https://uiverse.io/SelfMadeSystem/smart-termite-74 - MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem) */
-:root{--lg-plate:#FFFDF7;--lg-name:#1B1813}
+:root{--lg-plate:#FFFDF7;--lg-name:#1B1813;--lg-red:#E8556B;--lg-blue:#4586EE}
 :root[data-theme="dark"]{--lg-plate:#F5F0E3;--lg-name:#F5F0E3}
 .lg-plate{fill:var(--lg-plate)}
 .lg-name{fill:var(--lg-name)}
@@ -870,6 +870,10 @@ tbody tr:hover td{background:var(--sunk)}
 .lg-up{transform-origin:0 100%}
 .lg-lo{transform-origin:0 0}
 .lg-hl{opacity:.26;transform:translate(110%,110%);transform-box:fill-box;transition:transform .2s ease}
+/* 3D letters after tiny-dog-80, on the title that was clicked: a paper-coloured gap keeps the ink crisp, red and blue edges sit behind it */
+.brand:active .lg-name{filter:drop-shadow(3px -1.5px 0 var(--lg-red)) drop-shadow(1.5px 4px 0 var(--lg-blue))}
+.xnav .xnav-a{color:var(--ink)}
+.xnav-a:active,.xnav-a.on{text-shadow:.5px .5px 0 var(--paper),-.5px -.5px 0 var(--paper),1px -.5px 0 var(--lg-red),1px 1px 0 var(--lg-blue)}
 .xlogo svg{display:block;width:205px;max-width:none;height:auto;overflow:visible}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .brand:hover .lg-up{transform:translate(5px,-2px) rotate(-3deg)}

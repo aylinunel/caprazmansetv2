@@ -21,6 +21,8 @@ async function open(browser, opts, hash = "#/yontem", before) {
   if (before) await before(page);
   page.on("pageerror", (e) => fails.push(`page error: ${e.message}`));
   await page.goto(url(hash)); await page.waitForSelector(".xfoot-lg", { state: "attached" });
+  /* the page opens with a short zoom (cm-intro); sizes measured during it are too small */
+  await page.waitForFunction(() => !document.getAnimations().some((x) => x.animationName === "cm-intro" && x.playState === "running"));
   return page;
 }
 
@@ -128,6 +130,21 @@ async function footerStill(browser, why, opts, before) {
   await page.context().close();
 }
 
+/* menu titles: plain ink letters (cream in dark); red and blue edges only on the clicked one, and on the name only while pressed */
+async function titles(browser) {
+  const page = await open(browser, { viewport: { width: 1280, height: 800 } });
+  const look = () => page.evaluate(() => { const hue = (v) => v === "none" ? "none" : v.includes("232, 85, 107") && v.includes("69, 134, 238") ? "both" : v;
+    const ink = getComputedStyle(document.body).color, name = getComputedStyle(document.querySelector(".xlogo .lg-name"));
+    return { plain: name.fill === ink && [...document.querySelectorAll(".xnav-a")].every((e) => getComputedStyle(e).color === ink), name: hue(name.filter),
+      hued: [...document.querySelectorAll(".xnav-a")].filter((e) => hue(getComputedStyle(e).textShadow) === "both").map((e) => e.textContent).join() }; });
+  const expect = async (when, name, hued) => { const r = await look(); if (!r.plain || r.name !== name || r.hued !== hued) fails.push(`titles, ${when}: ${JSON.stringify(r)}, expected name ${name}, hued "${hued}"`); };
+  for (const t of ["light", "dark"]) { await theme(page, t); await expect(`${t} at rest`, "none", "Nasıl çalışır"); }
+  await page.hover('.xnav-a[href="#/kurumlar"]'); await page.mouse.down(); await expect("Kurumlar pressed", "none", "Kurumlar,Nasıl çalışır");
+  await page.mouse.up(); await page.waitForSelector('.xnav-a.on[href="#/kurumlar"]'); await expect("Kurumlar opened", "none", "Kurumlar");
+  await page.hover(".brand"); await page.mouse.down(); await expect("logo pressed", "both", "Kurumlar"); await page.mouse.up();
+  await page.context().close();
+}
+
 /* high contrast swaps the page background, so the name must take the system's text colour; print has no side padding to hang into */
 async function modes(browser) {
   const page = await open(browser, { viewport: { width: 1280, height: 800 }, forcedColors: "active", colorScheme: "dark" });
@@ -159,7 +176,7 @@ async function compare(browser) {
 (async () => {
   const browser = await chromium.launch();
   await Promise.all([sizes(browser, [1280, 1081, 768], false), sizes(browser, [390, 375, 360, 320], true), headerSlice(browser),
-    modes(browser), compare(browser), footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
+    titles(browser), modes(browser), compare(browser), footer(browser), footerStill(browser, "libraries blocked", {}, (p) => p.route(/gsap|ScrollTrigger/, (r) => r.abort())), footerStill(browser, "reduced motion", { reducedMotion: "reduce" })]);
   await browser.close(); srv.close();
   console.log(fails.length ? fails.map((f) => "FAIL " + f).join("\n") : "logo: all checks passed");
   process.exit(fails.length ? 1 : 0);

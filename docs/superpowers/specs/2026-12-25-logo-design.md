@@ -124,3 +124,9 @@ Building this does not publish it. Refreshing CM_Final_v2, which is public, need
 - How long the footer logo stays open before it closes, as long as the whole motion ends within 5 seconds.
 - Known limit: at 16 px the icon shows the red cut and blue shadow, but the Ç is hard to read. Improve it if a simpler
   drawing helps.
+
+## Added by the owner, 2026-12-25: 3D menu titles
+
+The menu titles have plain letters, black in light and white (the site's cream) in dark. A clicked title gets a slight red edge above
+right and blue edge below right, after tiny-dog-80, and keeps it while its page is open. The name beside the block shows the same edges
+only while it is pressed. The letters keep full contrast; a paper-coloured gap keeps them crisp.
