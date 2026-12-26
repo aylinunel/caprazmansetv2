@@ -284,8 +284,8 @@ function yontemAnchor(s) {
   return Object.prototype.hasOwnProperty.call(YONTEM_OLD, s) ? YONTEM_OLD[s] : s;
 }
 
-var NAV_SUB = { "/olaylar": "Bütün olaylar, kör noktalar ve resmî ilanlar", "/anlati": "Kurumlar bir olayı nasıl çerçeveledi",
-  "/oruntu": "Haberlerde tekrar eden farklar", "/kurumlar": "Kim nasıl yazıyor, yan yana", "/yontem": "Yöntem, sözlük ve sınırlar" };
+var NAV_SUB = { "/olaylar": "Bütün olaylar, haritalar ve ilanlar", "/gundem": "Kim neyi, ne zaman veriyor", "/anlatim": "Aynı olay, farklı sözcükler",
+  "/siyaset": "Partiler ve belediyeler", "/kurumlar": "Kim yazıyor, kim güveniyor", "/yontem": "Yöntem, sözlük ve sınırlar" };
 /* Outlet page "Kısaca": up to three plain sentences. o = {name, events, total, mean, blocMean, placed, nb: [name, ...]}. */
 var KU_ONES = ["ı", "i", "si", "ü", "ü", "i", "sı", "si", "i", "u"];
 var KU_TENS = { 0: "ı", 10: "u", 20: "si", 30: "u", 40: "ı", 50: "si", 60: "ı", 70: "i", 80: "i", 90: "ı" };
@@ -443,28 +443,40 @@ function blameDiffers(narr) {
   ((narr && narr.rows) || []).forEach(function (r) { if (r.blame) seen[r.blame] = 1; });
   return Object.keys(seen).length > 1;
 }
-var KURUM_TABS = { liste: 1, karsilastir: 1, siyaset: 1, kayit: 1 };
+var KURUM_TABS = { liste: 1, karsilastir: 1, kayit: 1 };
+/* The former Örüntüler header (/oruntu?q=) and findings whose page or id changed. A finding's own entry wins over its old page. */
+var OLD_PAGE = { genel: "/kurumlar?t=karsilastir", secim: "/gundem?t=kor", dil: "/anlatim?t=yuklu", anlati: "/anlatim?t=sorumlu", hiz: "/gundem?t=once",
+  sozcuk: "/anlatim?t=sozcuk", belediye: "/siyaset?t=belediye", yz: "/anlatim?t=teknik" };
+var OLD_FIND = { "secim-gundem": "/gundem?t=ortak", "secim-konu": "/gundem?t=ortak", "secim-yz-nerede": "/anlatim?t=teknik", "dil-yapilar": "/anlatim?t=teknik", "dil-uslup": "/anlatim?t=teknik",
+  "dil-yz-kavram": "/anlatim?t=teknik", "dil-yz-kural": "/anlatim?t=teknik", "dil-yz-blok": "/anlatim?t=teknik", "hiz-spot": "/anlatim?t=yuklu", "kurum-ortalama": "/anlatim?t=yuklu", "belediye-parti": "/siyaset?t=belediye" };
+var OLD_ID = { "dil-yuklu": "kurum-ortalama", "kurum-yapilar": "dil-yapilar", "dil-yz": "dil-yz-kavram", "sozcuk-parti": "belediye-parti" };
+function ownVal(o, k) { return Object.prototype.hasOwnProperty.call(o, k) ? o[k] : ""; }
+/* page: where it goes when the finding f has no entry of its own */
+function movedTo(page, f) {
+  f = ownVal(OLD_ID, f) || f;
+  return (ownVal(OLD_FIND, f) || page) + (f ? "&f=" + encodeURIComponent(f) : "");
+}
 
 /* decodeURIComponent that never throws: a malformed escape ("#/ara?q=100%") stays as typed. */
 function safeDecode(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
 function redirectRoute(path, params) {
   params = params || {};
-  if (path.indexOf("/bulgular") === 0) return "/oruntu?q=secim";
-  if (path === "/yz") return params.k ? "/oruntu?q=yz&g=" + encodeURIComponent(params.g || "medya") + "&k=" + encodeURIComponent(params.k) : "/oruntu?q=dil&f=dil-yz-kavram";
-  if (path === "/oruntu" && params.q === "yz" && !params.k) return "/oruntu?q=dil&f=dil-yz-kavram";
-  if (path === "/oruntu" && (params.q === "belediye" || params.f === "sozcuk-parti")) /* the political findings moved to Kurumlar › Siyaset */
-    return "/kurumlar?t=siyaset&v=belediye" + (params.f ? "&f=" + encodeURIComponent(params.f.replace("sozcuk-", "belediye-")) : "");
-  if (path.indexOf("/yanlilik") === 0) return params.t === "kutuphane" ? "/yontem?s=kavramlar" : "/oruntu?q=dil";
+  if (path.indexOf("/bulgular") === 0) return "/gundem?t=kor";
+  if (path === "/yz" && params.k) return "/oruntu?q=yz&g=" + encodeURIComponent(params.g || "medya") + "&k=" + encodeURIComponent(params.k);
+  if (path === "/yz") return movedTo("", "dil-yz-kavram");
+  if (path === "/oruntu") return params.q !== "yz" ? movedTo(ownVal(OLD_PAGE, params.q) || OLD_PAGE.genel, params.f) : params.k ? null : movedTo(OLD_PAGE.yz, params.f || "dil-yz-kavram");
+  if (path.indexOf("/yanlilik") === 0) return params.t === "kutuphane" ? "/yontem?s=kavramlar" : "/anlatim?t=yuklu";
   if (path === "/harita") return "/kurumlar?t=liste&v=harita";
   if (path === "/karsilastir") return "/kurumlar?t=karsilastir";
   if (path === "/ilan") return "/olaylar?t=ilan";
   if (path === "/olaylar") {
     if (params.t === "konular") return "/olaylar?t=liste&f=konu";
     if (params.t === "kapsama") return "/yontem?s=kapsama";
+    if (params.t === "kor") return "/gundem?t=kor";
   }
   if (path === "/kurumlar" && params.t !== undefined) {
     if (params.t === "guven") return "/kurumlar?t=kayit";
-    if (params.t === "partiler") return "/kurumlar?t=siyaset";
+    if (params.t === "siyaset" || params.t === "partiler") return movedTo("/siyaset?t=" + (params.v === "belediye" ? "belediye" : "parti"), params.f);
     if (!Object.prototype.hasOwnProperty.call(KURUM_TABS, params.t)) return "/kurumlar?t=liste";
   }
   return null;
@@ -661,12 +673,8 @@ function biasBrief(k, reg, alias) {
   return r && r.df ? { name: r.tr || r.en || k, en: r.en || "", text: r.df } : null;
 }
 
-/* Anlatı haritası pages: nasil (explainer), sezon (season map), olay (one event). Old deep links carry n/w/v and mean the event page. */
-function anPage(q) {
-  q = q || {};
-  if (q.t === "nasil" || q.t === "sezon" || q.t === "olay") return q.t;
-  return !q.t && (q.n || q.w || q.v) ? "olay" : "nasil";
-}
+/* Anlatı haritası pages: olay (one event, the default), sezon (season map), nasil (how to read it). */
+function anPage(q) { return q && (q.t === "nasil" || q.t === "sezon") ? q.t : "olay"; }
 
 /* Review status of an AI finding. The reviewer is named AI (artificial intelligence, and the initials of
    Abdi İpekçi). The "Hipotez" label (tier ai_confident) is a rule, not a score: see biasguard/routing.py. A human review counts only on
@@ -741,7 +749,7 @@ function mediaRuleCounts(articles) {
   }).filter(function (c) { return c.n; });
 }
 
-/* Örüntüler › Genel bakış, pure parts (aiimza.js draws them). A matrix cell is significant when q < .05
+/* Kurumlar › Karşılaştırma, pure parts (aiimza.js draws them). A matrix cell is significant when q < .05
    (Benjamini-Hochberg, capraz_pipeline/aix.py). Key pairs: significant, not two AI measures (they share a source),
    strongest first. Distance: mean |z| over the measures an outlet has, plus its two most deviating measures. */
 function profileSig(c) { return !!(c && c.rho != null && c.q != null && c.q < .05); }
@@ -1116,7 +1124,7 @@ function feedRoute(F) {
 /* The claude.ai frame passes only a plain #name (ASCII letters, digits, hyphens) between its address and ours, so shared links use one:
    /olay?e=s4374&a=x&b=y <-> olay-s4374-a-x-b-y. Parts are joined with "-"; any other byte, and Z itself, becomes Z + two hex digits.
    SHARE_PATHS value: the parameter written right after the page name, without its key. shareRoute gives null for every other name (#view, #bu-hafta). */
-var SHARE_PATHS = { olay: "e", olaylar: "", kurumlar: "" };
+var SHARE_PATHS = { olay: "e", olaylar: "", gundem: "", anlatim: "", siyaset: "", kurumlar: "" };
 function shareName(route) {
   var m = /^\/([a-z]+)(?:\?([^]*))?$/.exec(route || "");
   if (!m || !Object.prototype.hasOwnProperty.call(SHARE_PATHS, m[1])) return "";

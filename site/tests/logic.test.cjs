@@ -91,8 +91,8 @@ test("safeDecode: a malformed escape falls back to the raw text instead of throw
 });
 test("redirectRoute", () => {
   assert.equal(L.redirectRoute("/yanlilik", { t: "kutuphane" }), "/yontem?s=kavramlar");
-  assert.equal(L.redirectRoute("/yanlilik", {}), "/oruntu?q=dil");
-  assert.equal(L.redirectRoute("/bulgular/x", {}), "/oruntu?q=secim");
+  assert.equal(L.redirectRoute("/yanlilik", {}), "/anlatim?t=yuklu");
+  assert.equal(L.redirectRoute("/bulgular/x", {}), "/gundem?t=kor");
   assert.equal(L.redirectRoute("/olaylar", {}), null);
   assert.equal(L.redirectRoute("/anlati", {}), null);
 });
@@ -106,17 +106,34 @@ test("redirectRoute v8 table", () => {
   assert.equal(R("/karsilastir", {}), "/kurumlar?t=karsilastir");
   assert.equal(R("/olaylar", { t: "konular" }), "/olaylar?t=liste&f=konu");
   assert.equal(R("/olaylar", { t: "kapsama" }), "/yontem?s=kapsama");
-  assert.equal(R("/olaylar", { t: "kor" }), null);
+  assert.equal(R("/olaylar", { t: "kor" }), "/gundem?t=kor");
   assert.equal(R("/ilan", {}), "/olaylar?t=ilan");
   assert.equal(R("/yontem", { s: "9" }), null);
-  assert.equal(R("/bulgular", {}), "/oruntu?q=secim");
-  assert.equal(R("/kurumlar", { t: "partiler" }), "/kurumlar?t=siyaset");
-  assert.equal(R("/kurumlar", { t: "siyaset", v: "belediye" }), null);
-  assert.equal(R("/oruntu", { q: "belediye" }), "/kurumlar?t=siyaset&v=belediye");
-  assert.equal(R("/oruntu", { q: "belediye", f: "belediye-harita" }), "/kurumlar?t=siyaset&v=belediye&f=belediye-harita");
-  assert.equal(R("/oruntu", { q: "sozcuk", f: "sozcuk-parti" }), "/kurumlar?t=siyaset&v=belediye&f=belediye-parti");
-  assert.equal(R("/oruntu", { q: "sozcuk" }), null);
+  assert.equal(R("/bulgular", {}), "/gundem?t=kor");
+  assert.equal(R("/kurumlar", { t: "partiler" }), "/siyaset?t=parti");
+  assert.equal(R("/kurumlar", { t: "siyaset", v: "belediye", f: "belediye-harita" }), "/siyaset?t=belediye&f=belediye-harita");
   assert.equal(L.NAV_SUB["/yontem"], "Yöntem, sözlük ve sınırlar");
+});
+test("redirectRoute: every old Örüntüler address opens the page that now holds it, in one step", () => {
+  const R = (q) => L.redirectRoute("/oruntu", q);
+  const pages = { genel: "/kurumlar?t=karsilastir", secim: "/gundem?t=kor", dil: "/anlatim?t=yuklu", anlati: "/anlatim?t=sorumlu", hiz: "/gundem?t=once", sozcuk: "/anlatim?t=sozcuk", belediye: "/siyaset?t=belediye" };
+  for (const q of Object.keys(pages)) assert.equal(R({ q }), pages[q]);
+  assert.equal(R({}), pages.genel);
+  assert.equal(R({ q: "secim", f: "secim-gundem" }), "/gundem?t=ortak&f=secim-gundem");
+  assert.equal(R({ q: "hiz", f: "hiz-spot" }), "/anlatim?t=yuklu&f=hiz-spot");
+  assert.equal(R({ q: "anlati", f: "anlati-hafta" }), "/anlatim?t=sorumlu&f=anlati-hafta");
+  /* findings whose id changed */
+  assert.equal(R({ q: "dil", f: "dil-yuklu" }), "/anlatim?t=yuklu&f=kurum-ortalama");
+  assert.equal(R({ q: "sozcuk", f: "sozcuk-parti" }), "/siyaset?t=belediye&f=belediye-parti");
+  /* one concept's page stays; the bare list went to its finding */
+  assert.equal(R({ q: "yz", g: "medya", k: "word-choice" }), null);
+  assert.equal(R({ q: "yz" }), "/anlatim?t=teknik&f=dil-yz-kavram");
+  assert.equal(L.redirectRoute("/yz", { g: "medya", k: "word-choice" }), "/oruntu?q=yz&g=medya&k=word-choice");
+  /* names from outside: unknown, inherited or hostile values */
+  assert.equal(R({ q: "constructor", f: "toString" }), "/kurumlar?t=karsilastir&f=toString");
+  assert.equal(R({ q: "dil", f: "x&t=sorumlu" }), "/anlatim?t=yuklu&f=x%26t%3Dsorumlu");
+  /* a new address is final */
+  for (const [p, q] of [["/gundem", { t: "kor" }], ["/anlatim", { t: "yuklu" }], ["/siyaset", { t: "belediye" }], ["/kurumlar", { t: "karsilastir" }]]) assert.equal(L.redirectRoute(p, q), null);
 });
 test("trFold", () => assert.equal(L.trFold("İSTANBUL IŞIK çğöü"), "istanbul isik cgou"));
 
@@ -500,11 +517,11 @@ test("biasBrief: Turkish one-liner, alias, missing, empty", () => {
   assert.equal(L.biasBrief("empty", reg, (x) => x), null);
 });
 test("anPage: which Anlatı page a query shows", () => {
-  assert.equal(L.anPage({}), "nasil");
+  assert.equal(L.anPage({}), "olay");
   assert.equal(L.anPage({ t: "sezon" }), "sezon");
   assert.equal(L.anPage({ n: "w9-s1" }), "olay");
   assert.equal(L.anPage({ w: "w9", v: "ag" }), "olay");
-  assert.equal(L.anPage({ t: "bogus" }), "nasil");
+  assert.equal(L.anPage({ t: "bogus" }), "olay");
   assert.equal(L.anPage({ t: "nasil", n: "x" }), "nasil");
 });
 
@@ -888,6 +905,7 @@ test("shareName/shareRoute round-trip through a plain #name", () => {
   const same = (a, b) => { const p = (r) => [r.split("?")[0], Object.fromEntries(new URLSearchParams(r.split("?")[1] || ""))]; assert.deepEqual(p(a), p(b)); };
   assert.equal(L.shareName("/olay?e=s4374"), "olay-s4374");
   assert.equal(L.shareRoute("olay-s4374"), "/olay?e=s4374");
+  assert.equal(L.shareName("/anlatim?t=yuklu&f=dil-aralik"), "anlatim-t-yuklu-f-dilZ2Daralik");
   assert.equal(L.shareName("/kurumlar?t=karsilastir&a=takvim&b=birgun"), "kurumlar-t-karsilastir-a-takvim-b-birgun");
   for (const r of ["/olaylar", "/olay?e=s4374&a=yeni_safak&b=t24", "/kurumlar?t=karsilastir&a=takvim&b=birgun",
     "/olaylar?t=liste&q=" + encodeURIComponent("Zonguldak’ta \"şehit\" - 50% & a=b 👍 (x)*!~'._") + "&from=2026-12-01&sort=l&view=table"]) {

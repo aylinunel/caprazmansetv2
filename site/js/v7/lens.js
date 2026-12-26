@@ -120,7 +120,7 @@ function lensRanking() {
   var rs = all.filter(function (s) { return dist(s) != null; }).sort(function (a, b) { return dist(b) - dist(a) || trCmp(srcName(a), srcName(b)); });
   if (!rs.length) return "";
   var max = Math.max(1.5, dist(rs[0]));
-  var h = '<section class="sec lens-rank"><h2>Kim bütün resimden ne kadar uzak</h2><p class="sub">Aynı haberlerde dört ölçüde (büyük olayı atlama, yüklü başlık, başlığı haberinden sert yazma, ilk verme) diğer kurumlardan ortalama kaç kat farklı davrandığı; 1 kat tam ortalamadır. Bütün sezon. Bir kuruma tıklayınca ölçüler açılır.</p><ol class="lens-rl">' +
+  var h = '<section class="lens-rank"><p class="sub">Aynı haberlerde dört ölçüde (büyük olayı atlama, yüklü başlık, başlığı haberinden sert yazma, ilk verme) diğer kurumlardan ortalama kaç kat farklı davrandığı; 1 kat tam ortalamadır. Bütün sezon. Bir kuruma tıklayınca ölçüler açılır.</p><ol class="lens-rl">' +
     rs.map(function (s) {
       var d = dist(s);
       return '<li><a href="#/kurum?s=' + encodeURIComponent(s) + '"><span class="lens-rn">' + esc(srcName(s)) + '</span><span class="lens-tr" aria-hidden="true"><i style="left:' + (100 * (d - 1) / (max * 1.04 - 1)).toFixed(1) + '%"></i></span><b class="num">' + lensDec(d) + "×</b></a></li>";

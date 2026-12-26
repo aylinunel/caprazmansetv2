@@ -322,12 +322,12 @@ function spreadChart(evs) {
 var SECTIONS = [
   { p: "/", label: "Giriş", fn: pgAnlati },
   { p: "/olaylar", label: "Olaylar", fn: pgEvents, tabs: [
-    ["liste", "Tüm olaylar"], ["kor", "Kör noktalar"], ["ilan", "Resmî ilanlar"]] },
+    ["liste", "Tüm olaylar"], ["ilan", "Resmî ilanlar"]] },
   { p: "/benim", label: "Benim", fn: pgMine, tabs: [
     ["akis", "Size özel"], ["denge", "Haber dengem"], ["takip", "Takip ettiklerim"]] },
-  { p: "/anlati", label: "Anlatı", fn: pgAnlati },
+  { p: "/anlati", label: "Olay haritası", fn: pgAnlati, tabs: [["olay", "Olay haritası"], ["sezon", "Sezon haritası"], ["nasil", "Harita nasıl okunur?"]] },
   { p: "/kurumlar", label: "Kurumlar", fn: pgSources, tabs: [
-    ["liste", "Kurumlar"], ["karsilastir", "Karşılaştır"], ["siyaset", "Siyaset"], ["kayit", "Kayıt ve güven"]] },
+    ["liste", "Tüm kurumlar"], ["karsilastir", "Karşılaştırma"], ["kayit", "Güven ve sahiplik"]] },
   { p: "/yontem", label: "Yöntem", fn: pgYontem7 }
 ];
 var DETAIL = { "/olay": { fn: pgOlay7, of: "/olaylar" }, "/kurum": { fn: pgSource, of: "/kurumlar" },
@@ -711,34 +711,34 @@ function kuKeys() {
   });
   return { rows: rows, bks: bks, rate: rate };
 }
-/* The two Kurumlar overview charts as finding blocks (claim, chart, caption, meaning, method, table). */
+/* Outlets' mean load and their load by news section, as findings of Anlatım › Yüklü dil. */
 function kuFindMean() {
-  var M = kuMean(), r = M.rows, hi = r[0], lo = r[r.length - 1];
-  if (!hi) return findingBlock({ id: "kurum-ortalama", claim: "Yeterli siyasi haberi olan kurum yok.", viz: fig("cmean", "kurum başına ortalama yoğunluk · 0–100") });
-  return findingBlock({ id: "kurum-ortalama",
+  var M = kuMean(), r = M.rows, hi = r[0], lo = r[r.length - 1], f = { id: "kurum-ortalama", t: "Kurumlar", q: "En yüklü dil kimde?" };
+  if (!hi) return Object.assign(f, { a: "Bu dönemde yeterli haber yok.", claim: "Yeterli siyasi haberi olan kurum yok." });
+  var B = {}; r.forEach(function (x) { var b = B[bloc(x.k)] = B[bloc(x.k)] || [0, 0]; b[0] += STAT[x.k].sum; b[1] += x.n; });
+  var bm = function (b) { return B[b] ? dec(B[b][0] / B[b][1], 1) : "—"; };
+  return Object.assign(f, {
+    a: esc(srcName(hi.k)) + " (" + dec(hi.pts[0].v, 1) + "). En sakini " + esc(srcName(lo.k)) + " (" + dec(lo.pts[0].v, 1) + ").",
     claim: "Siyasi haberlerde en yüklü dili <b>" + srcA(hi.k) + "</b> (ortalama " + dec(hi.pts[0].v, 1) + "), en sakinini <b>" + srcA(lo.k) + "</b> (" + dec(lo.pts[0].v, 1) + ") kullanıyor; bütün siyasi haberlerin ortalaması " + dec(M.all, 1) + ".",
     viz: fig("cmean", "kurum başına ortalama yoğunluk · 0–100", { right: scaleHTML(0, 100) }),
     read: "Her nokta bir kurum; sağa gittikçe daha yüklü dil. Kurumun adına " + orTap() + ": sayılar; tıklayınca kurum sayfası.",
     means: "Bu sıralama bir kalite sıralaması <b>değildir</b>. Üstteki kurum daha çok yanlış haber yapmıyor; olayı daha çok yeniden çerçeveleyen bir dil kuruyor. " +
-      "Düşük değer “yansız” demek değil; “başlık olayı yeniden çerçevelemeden bildiriyor” demektir.",
-    how: orHow(["0–100 ölçeği, yalnızca siyasi haberler; en az 20 siyasi haberi olan " + r.length + " kurum.",
-      "Noktanın iki yanındaki çizgi %95 güven aralığıdır (ortalama ± 1,96 standart hata); aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir."], "dil"),
-    table: vzTable(["Kurum", "Siyasi haber", "Ortalama", "%95 aralık"], r.map(function (x) { var p = x.pts[0]; return [x.label, orN(x.n), dec(p.v, 1), dec(p.lo, 1) + " – " + dec(p.hi, 1)]; })) });
+      "Düşük değer “yansız” demek değil; “başlık olayı yeniden çerçevelemeden bildiriyor” demektir. Kurumların yazdığı konular farklıdır (savaş ya da yargı haberi daha çok yüklü sözcük içerir), bu yüzden fark yalnızca üslup farkı değildir.",
+    how: orHow(["0–100 ölçeği, yalnızca siyasi haberler; en az 20 siyasi haberi olan " + r.length + " kurum. ‘Yüklü başlık’ = puan 25 ve üzeri.",
+      "Noktanın iki yanındaki çizgi %95 güven aralığıdır (ortalama ± 1,96 standart hata); aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir.",
+      "Blok ortalamaları (başlık sayısıyla ağırlıklı): sol " + bm("left") + ", merkez " + bm("mid") + ", sağ " + bm("right") + ". Yerleşim kayıt defterinden gelir, doğrulanmamıştır."], "dil"),
+    table: vzTable(["Kurum", "Blok", "Siyasi haber", "Ortalama", "%95 aralık", "Yüklü başlık payı"], r.map(function (x) { var p = x.pts[0]; return [x.label, SIDE[bloc(x.k)] || "yerleşimsiz", orN(x.n), dec(p.v, 1), dec(p.lo, 1) + " – " + dec(p.hi, 1), orP(STAT[x.k].hot / x.n)]; })) });
 }
-function kuFindKeys() {
-  var K = kuKeys(), r = K.rows, t = r[0];
-  if (!t) return findingBlock({ id: "kurum-yapilar", claim: "Bu dönemde saptanan yapı yok.", viz: fig("ckeys", "tüm haberlerde tetiklenme sayısı") });
-  var nm = function (x) { return x.sub ? x.sub + " (" + x.label + ")" : x.label; };
-  return findingBlock({ id: "kurum-yapilar",
-    claim: "Kural tarayıcısının en sık bulduğu yapı <b>" + esc(nm(t)) + "</b>: bu dönemde <b>" + orN(t.n) + "</b> başlıkta." + (r[1] ? " İkinci sırada " + esc(nm(r[1])) + ", " + orN(r[1].n) + " başlıkta." : ""),
-    viz: fig("ckeys", "tüm haberlerde tetiklenme sayısı"),
-    read: "Her satır bir yapı; renkli noktalar her bloğun 100 siyasi başlığında kaç kez görüldüğü. Uzun çizgi, bloklar arasında fark.",
-    means: "Bir yapının sık görülmesi, onun en <b>etkili</b> yapı olduğu anlamına gelmez — yalnızca kuralla saptanması en kolay olanların sık göründüğü anlamına gelir. " +
-      "Adlar özgün İngilizceleriyle; Türkçe karşılık ve örnek Nasıl çalışır bölümündedir.",
-    how: orHow(["Birim: bu dönemdeki bütün başlıklar (toplam sayı); blok değerleri yalnızca siyasi başlıklar üzerinden, 100 başlık başına.",
-      "Ölçek logaritmiktir: her çizgi bir öncekinin 10 katı."], "dil"),
-    table: vzTable(["Yapı", "Türkçesi", "Başlık"].concat(K.bks.map(function (b) { return SIDE[b] + " (100 siyasi başlıkta)"; })),
-      r.map(function (x) { return [x.label, x.sub || "—", orN(x.n)].concat(K.bks.map(function (b) { return dec(K.rate(b, x.k), 2); })); })) });
+function kuFindTopics() {
+  var cell = topicCells(), ks = LIVE.slice().sort(function (a, b) { return (STAT[b].mean || 0) - (STAT[a].mean || 0); });
+  return { id: "kurum-bolum", t: "Konular", q: "Bir kurumun dili konuya göre değişiyor mu?", a: "Her kurumu bölüm bölüm haritada izleyin.",
+    claim: "Tek bir ortalama, konular arasındaki farkı gizler: ekonomide ölçülü bir kurum dünya haberlerinde sert olabilir.",
+    viz: fig("cheat", "kurum × bölüm · ortalama yoğunluk", { right: scaleHTML(0, 30), legend: legendHTML([{ c: "var(--sunk)", ring: "var(--line)", t: "o bölümde haber yok" }]) }),
+    read: "Her satır bir kurum, her sütun bir bölüm; koyu hücre daha yüklü dil. Satır boyunca renk değişiyorsa kurum konuya göre dil değiştiriyor demektir.",
+    means: "Koyu hücre, kurumun o bölümde daha yüklü sözcükler kullandığını gösterir; bölümde az haber varsa birkaç başlık rengi değiştirebilir. Bölümlerin konuları farklı olduğu için hücreler bir kalite notu değildir.",
+    table: vzTable(["Kurum"].concat(HEATSEC.map(function (s) { return SECT[s] || s; })), ks.map(function (k) {
+      return [srcName(k)].concat(HEATSEC.map(function (s) { var c = cell[k + "|" + s]; return c ? dec(c.sum / c.n) + " (" + orN(c.n) + ")" : "—"; })); })) +
+      '<p class="xsmall">Ortalama yoğunluk, ayraç içinde haber sayısı.</p>' };
 }
 
 function pgSources(q) {
@@ -748,48 +748,11 @@ function pgSources(q) {
     return '<div class="v7-vsw" role="group" aria-label="Görünüm"><a class="chip" href="#/kurumlar?t=liste"' + (v !== "harita" ? ' aria-current="page"' : "") + '>Liste</a>' +
       '<a class="chip" href="#/kurumlar?t=liste&v=harita"' + (v === "harita" ? ' aria-current="page"' : "") + '>Harita</a></div>';
   };
-  var phToH2 = function (html) {
-    return html.replace(/<div class="phead"><div class="eyebrow">[^<]*<\/div><h1>([^<]*)<\/h1>(<p class="lede">[\s\S]*?<\/p>)?<\/div>/,
-      function (m, t, l) { return '<h2 class="v7-subh">' + t + "</h2>" + (l || ""); });
-  };
   if (tab === "liste" && q.v === "harita") return h + pgMap(q, kurumSwitch("harita")) + "</div>";
-  if (tab === "siyaset") return siMuni(q) ? orBelediye() : pgParti();
-
-  if (tab === "liste") {
-    h += '<div class="phead"><div class="eyebrow">Genel bakış</div>' +
-      "<h1>Hangi kurum ne kadar yüklü dil kullanıyor</h1>" +
-      '<p class="lede">Tekil habere değil dağılıma bakan görünüm. Bir kuruma tıklayarak ' +
-      "o kurumun dönem dökümüne geçebilirsiniz.</p></div>" + kurumSwitch("liste");
-    h += '<section class="sec v7-pick" style="margin-top:0"><h2>Bir kurum seç</h2>' +
-      '<input type="search" class="kp-q" id="kq" data-for="kp-liste" placeholder="Kurum ara…" aria-label="Kurum ara">' +
-      outletPicker("kp-liste", function (s) { return "#/kurum?s=" + s; }) + "</section>";
-    h += lensRanking();
-    h += '<section class="sec"><h2>Kurum başına ortalama yoğunluk</h2>' + kuFindMean() + "</section>";
-    h += '<section class="sec"><h2>Hangi yapılar ne sıklıkta tetikleniyor</h2>' + kuFindKeys() + "</section>";
-    h += '<section class="sec"><h2>Hangi kurum nerede sesini yükseltiyor</h2>' +
-      '<p class="sub">Bölüm başına ortalama yoğunluk. Tek bir kurum ortalaması bunu ' +
-      "tamamen gizler: bir yayın ekonomide ölçülü, dünya haberlerinde sert olabilir. " +
-      "Boş hücre o bölümde haber olmadığını gösterir.</p>" +
-      fig("cheat", "kurum × bölüm · ortalama yoğunluk", {
-        right: scaleHTML(0, 30),
-        legend: legendHTML([{c:"var(--sunk)",ring:"var(--line)",t:"o bölümde haber yok"}]),
-        take: "Satır boyunca renk değişiyorsa, kurum konuya göre dil değiştiriyor demektir." }) +
-      "</section>";
-    h += '<section class="sec"><h2>Olaylarda ayrışma aralığı</h2>' +
-      '<p class="sub">Her satır bir olaydır; nokta, o olayı veren bir kurumun yoğunluğu, ' +
-      "rengi kurumun yerleşimi. Uzun çizgi, aynı olayın çok farklı dillerle kurulduğu " +
-      "anlamına gelir. Satıra tıklayın.</p>" +
-      fig("cspread", "olay başına en düşük–en yüksek yoğunluk", {
-        legend: legendHTML([{c:"var(--left)",t:"sola yerleşik"},{c:"var(--mid)",t:"merkez"},{c:"var(--right)",t:"sağa yerleşik"}].concat(noneKey(spreadEvents().reduce(function (l, e) { return l.concat(e.s); }, [])))),
-        take: "Uzun çizgi, aynı olguyu bildiren başlıkların çok farklı dillerle kurulduğu " +
-          "yerdir — bu sitenin bakmaya değer bulduğu şey tam olarak orada." }) +
-      "</section>";
-  }
 
   if (tab === "karsilastir") {
     cmpState(q);
-    h += '<div class="phead"><div class="eyebrow">İkili karşılaştırma</div>' +
-      "<h1>İki kurumu yan yana koyun</h1>" +
+    h += '<div class="phead"><h1>İki kurum nerede ayrılıyor?</h1>' +
       '<p class="lede">İki kurum seçin: ikisinin de verdiği olaylarda başlıklar yan yana ' +
       "gelsin. Aynı olguyu bildiren iki cümle arasındaki farkı görmenin en doğrudan yolu budur.</p></div>";
     h += '<div class="cmp-pick">' + ["a", "b"].map(function (w) {
@@ -797,40 +760,46 @@ function pgSources(q) {
         '<input type="search" class="kp-q" data-for="kp-' + w + '" placeholder="Kurum ara…" aria-label="Kurum ' + w.toUpperCase() + ' ara">' + outletPicker("kp-" + w, null, w) + "</div></details>";
     }).join("") + "</div>";
     h += '<p id="cmpsay" class="visually-hidden" role="status"></p><div id="cmpbox"></div>';
+    var F = [orFindGenelOutliers(), orFindGenelMatrix(), orFindGenelStrips()].filter(Boolean);
+    ORD.at = "/kurumlar?t=karsilastir"; ORD.f = {};
+    if (F.length) h += '<div class="or">' + orList(F, "Bütün kurumlar birlikte") + orFinds(F) + orEnd(orExamples("genel")) + "</div>";
   }
 
   if (tab === "liste") {
+    h += '<div class="phead"><h1>Hangi kurum nasıl yazıyor?</h1><p class="lede">Bir kurum seçin ya da kurumları aynı haberler, yerleşim ve bütün ölçüler üzerinden karşılaştırın.</p></div>' + kurumSwitch("liste");
     var noData = D.S.filter(function (p) { return LIVE.indexOf(p.s) < 0; });
-    h += '<h2 class="v7-subh" id="kurumlistesi">Kim yayınlıyor, nasıl yerleşiyor</h2>' +
-      '<p class="lede">Bu dönemdeki akışlarda görünen ' + LIVE.length + ' kurum, siyasi ' +
+    var list = '<p class="lede">Bu dönemdeki akışlarda görünen ' + LIVE.length + ' kurum, siyasi ' +
       'yerleşim sırasına göre. Yerleşim ve sahiplik bilgileri sağlanan kayıt defterinden ' +
       'gelir ve bağımsız olarak doğrulanmamıştır; haftalık sayılar bu sitenin kendi ' +
       "toplamasıdır.</p>";
-    h += '<div class="ctl"><input type="search" id="ssearch" placeholder="Kurum ara…" style="min-width:200px">' +
+    list += '<div class="ctl"><input type="search" id="ssearch" placeholder="Kurum ara…" style="min-width:200px">' +
       '<label class="eyebrow" for="ssort">Sırala</label><select id="ssort">' +
       '<option value="lean">Siyasi yerleşim</option><option value="n">Haber sayısı</option>' +
       '<option value="mean">Ortalama yoğunluk</option><option value="days">Gün kapsamı</option></select></div>';
-    h += '<div class="scroller panel"><table id="stab"><thead><tr><th>Kurum</th>' +
+    list += '<div class="scroller panel"><table id="stab"><thead><tr><th>Kurum</th>' +
       '<th>Yerleşim</th><th class="r">0–100</th><th class="r">Haber</th><th class="r">Gün</th>' +
       '<th class="r">Ort. yoğunluk</th><th>Sahiplik</th></tr></thead><tbody></tbody></table></div>';
-    h += '<p style="margin-top:12px;font-size:var(--fs-s);color:var(--muted)">Satıra tıklayarak ' +
+    list += '<p style="margin-top:12px;font-size:var(--fs-s);color:var(--muted)">Satıra tıklayarak ' +
       "kurumun dönem dökümünü açın.</p>";
     if (noData.length) {
-      h += '<div class="note warn" style="margin-top:26px"><b>Kayıt defterinde olup bu dönem ' +
+      list += '<div class="note warn" style="margin-top:26px"><b>Kayıt defterinde olup bu dönem ' +
         "veri vermeyen " + noData.length + " kurum:</b> " +
         noData.map(function (p) { return srcA(p.s); }).join(", ") +
         ". Bunlar analiz dışıdır — yayın yapmadıkları anlamına gelmez, yalnızca sendikasyon " +
         "akışlarının bu pencerede kayıt döndürmediği anlamına gelir.</div>";
     }
-    h += phToH2(pgRanking5(q));
+    var pick = '<section class="v7-pick"><input type="search" class="kp-q" id="kq" data-for="kp-liste" placeholder="Kurum ara…" aria-label="Kurum ara">' +
+      outletPicker("kp-liste", function (s) { return "#/kurum?s=" + s; }) + "</section>";
+    h += [["Seçim", "Bir kurum seçin", pick], ["Fark", "Aynı haberlerde kim farklı davranıyor?", lensRanking()], ["Liste", "Kim yayınlıyor, nerede duruyor?", list, "kurumlistesi"],
+      ["Sıralama", "Bütün ölçülerde kim önde?", pgRanking5(q)]].filter(function (x) { return x[2]; }).map(function (x, n) { return pHead(n + 1 + " · " + x[0], x[1], x[3]) + x[2]; }).join("");
   }
 
   if (tab === "kayit") {
-    h += '<div class="phead"><div class="eyebrow">Kayıt defteri</div>' +
-      "<h1>Kayıtlı " + REG.length + " kurumun tamamı</h1>" +
+    h += '<div class="phead"><h1>Kurumların sahibi kim, kim güveniyor?</h1>' +
       '<p class="lede">Kayıt defteri projeye sağlanan veridir. Ziyaretçi rakamları tarih ' +
       "taşımaz ve güncel kabul edilmemelidir; etiketler de bu sitede doğrulanmamıştır. " +
-      "Son sütun, kurumun bu dönemdeki toplamaya veri verip vermediğini gösterir.</p></div>";
+      "Son sütun, kurumun bu dönemdeki toplamaya veri verip vermediğini gösterir.</p></div>" +
+      pHead("1 · Kayıt", "Kayıtlı " + REG.length + " kurum hangileri?");
     h += '<div class="scroller panel"><table><thead><tr><th>Kurum</th><th>Sağlanan etiket</th>' +
       '<th class="r">Ziyaretçi (sağlanan)</th><th class="r">Bu dönem</th><th>Durum</th>' +
       "</tr></thead><tbody>" +
@@ -847,7 +816,7 @@ function pgSources(q) {
   if (tab === "kayit") {
     var withT = D.S.filter(function (p) { return p.risj && p.risj.trustUsed != null; })
       .sort(function (a, b) { return b.risj.trustUsed - a.risj.trustUsed; });
-    h += '<h2 class="v7-subh" id="guven">Kim güveniyor, kim güvenmiyor</h2>' +
+    h += pHead("2 · Güven", "Kim güveniyor, kim güvenmiyor?", "guven") +
       '<p class="lede">Reuters Institute Digital News Report anket verisi. İki ayrı sayı ' +
       "var ve karıştırılmamaları önemli.</p>";
     h += '<div class="grid g2">' +
@@ -2634,7 +2603,7 @@ function pgEvents(q) {
   if (tab === "liste") {
     FEEDF = feedFrom(q, feedWeek(D.E.filter(function (e) { return !v3isIlanEvent(e); }).map(function (e) { return evx(e).d1; }), DAYS[DAYS.length - 1]));
     FEEDVIEW = FEEDF.view; if (!bg7()) FEEDF.bg = "";
-    h += '<div class="phead"><div class="eyebrow">Olaylar</div><h1>Aynı olayı kimler verdi</h1>' +
+    h += '<div class="phead"><h1>Aynı olayı kimler verdi?</h1>' +
       '<p class="lede">' + WIN.range + ' arasında en az beş kurumun verdiği ' + D.nE.toLocaleString("tr") + " olay. Kartı açınca özet, bütün başlıklar ve ayrıntılı analiz gelir.</p></div>" +
       '<div class="ctl fctl"><input type="search" id="fq" aria-label="Olay, kurum ya da konu ara" placeholder="Olay, kurum, konu ara…" value="' + esc(FEEDF.q) + '">' +
       fSel("ftopic", "Bütün konular", v3topicList().slice().sort(function (a, b) { return a.n.localeCompare(b.n, "tr"); })
@@ -2649,7 +2618,6 @@ function pgEvents(q) {
           (FEEDVIEW === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</span></div>" + feedFilters() +
       '<div class="ctl xfcount"><span id="fcount" class="mono" role="status"></span><span id="fchips"></span></div><h2 class="visually-hidden">Olay listesi</h2><div id="flist"></div>';
   }
-  if (tab === "kor") h += blindspotPage() + v5BlindTable();
   return h + "</div>";
 }
 function moreBtn(id, total, shown, noun) {
@@ -2805,15 +2773,6 @@ function feedClear(b) {
   (keys && left[Math.min(at, left.length - 1)] || $("#fbtn")).focus();
 }
 
-/* ---------- Kör noktalar ---------- */
-function blindspotPage() {
-  var all = D.E.filter(function (e) { return e.bs && !v3isIlanEvent(e); });
-  return '<div class="phead"><div class="eyebrow">Kör noktalar</div>' +
-    "<h1>Yelpazenin bir tarafının az verdiği olaylar</h1>" +
-    '<p class="lede">' + orN(D.nE) + " olaydan <b>" + orN(all.length) + "</b> tanesi kör nokta kuralına uyuyor. Kör nokta bir suçlama değildir: " +
-    "bir olayın bir tarafta az görünmesi editoryal tercihten, akış eksikliğinden ya da olayın bölgesel olmasından doğabilir. " +
-    '<a class="lnk" href="#/yontem?s=olay">Kuralın tamamı →</a></p></div>' + findingBlock(orFindBlind());
-}
 function topicsIndex() {
   var t = v3topicList().slice().sort(function (a, b) { return b.e.length - a.e.length; });
   return '<div class="phead"><div class="eyebrow">Konular</div><h1>Olayları konuya göre izleyin</h1>' +
@@ -3005,8 +2964,8 @@ function pgMine(q) {
     h += '<section class="sec"><h2>Kör noktalar</h2><p>Açtığınız ' + dc.st + " olaydan <b>" + dc.bs +
       "</b> tanesi kör nokta. " + {
       few: "Okumanızın bir tarafa ağırlık verip vermediğini söylemek için sol ve sağdaki kurumlardan en az " + DIET_MIN + " başlık gerekiyor; şu ana kadar " + (dc.c.left + dc.c.right) + ".",
-      left: "Okumanız sola ağırlıklı; sağın daha çok verdiği olaylara göz atmak için " + '<a class="lnk" href="#/olaylar?t=kor&y=left">solun az verdikleri</a>.',
-      right: "Okumanız sağa ağırlıklı; solun daha çok verdiği olaylar için " + '<a class="lnk" href="#/olaylar?t=kor&y=right">sağın az verdikleri</a>.',
+      left: "Okumanız sola ağırlıklı; sağın daha çok verdiği olaylara göz atmak için " + '<a class="lnk" href="#/gundem?t=kor">solun az verdikleri</a>.',
+      right: "Okumanız sağa ağırlıklı; solun daha çok verdiği olaylar için " + '<a class="lnk" href="#/gundem?t=kor">sağın az verdikleri</a>.',
       even: "Okumanız iki taraf arasında görece dengeli."
     }[dietLean(dc.c.left, dc.c.right)] + "</p></section>";
     h += '<button class="chip" id="clearread">Okuma geçmişini sil</button>';
@@ -3388,7 +3347,7 @@ function v2bAfter(path, tab, params) {
   if (path === "/olay") olayFitBar();
   g6Mount(document.getElementById("view"));
   dmHeads(document.getElementById("view")); dmMount(document.getElementById("view")); homeMount(document.getElementById("view")); dmFeedWatch(document.getElementById("view"));
-  if (path === "/oruntu") wireOruntu(params.q || "genel", params.f);
+  if (path === "/gundem" || path === "/anlatim" || path === "/siyaset" || path === "/oruntu" || path === "/kurumlar" && tab === "karsilastir") wireOruntu(params.f);
   if (path === "/olaylar" && tab === "ilan") wireIlan();
   /* Every page header names its section and says what the section is for (after dmHeads, which reads the old eyebrow). */
   var sg = navGroup(path), sn = sg && NAV_SUB[sg];
@@ -3615,16 +3574,16 @@ function methodSecs() {
     '<div class="eq">JSD(P‖Q) = ½ KL(P‖M) + ½ KL(Q‖M),   M = ½ (P + Q)</div>' +
     "<h3>7.4 İstatistiksel araçlar</h3><p>Sitedeki sayıların arkasındaki testler ve aralıklar, nerede ve nasıl kullanıldıklarıyla:</p><ul>" +
     "<li><b>Spearman sıra korelasyonu</b> (Spearman, 1904): iki ölçünün kurumlar arasındaki ilişkisi; yazma biçiminin birinci bileşeni ile yerleşim " +
-    "ve Örüntüler › Genel bakış’taki her ölçü çifti. Değerler sıraya çevrilir, eşit değerler ortalama sırayı alır.</li>" +
+    "ve Kurumlar › Karşılaştırma’daki her ölçü çifti. Değerler sıraya çevrilir, eşit değerler ortalama sırayı alır.</li>" +
     "<li><b>Permütasyon p-değeri</b> (Phipson ve Smyth, 2010): bir ilişkinin şansla açıklanıp açıklanamayacağı. Değerlerden biri rastgele karıştırılır " +
-    "(Mantel testi ve temel bileşen ilişkisi için 9.999, Genel bakış için 2.000 kez) ve p = (en az gözlenen kadar güçlü sonuç sayısı + 1) / (karıştırma sayısı + 1) olarak " +
+    "(Mantel testi ve temel bileşen ilişkisi için 9.999, Karşılaştırma için 2.000 kez) ve p = (en az gözlenen kadar güçlü sonuç sayısı + 1) / (karıştırma sayısı + 1) olarak " +
     "hesaplanır; böylece p hiçbir zaman sıfır çıkmaz.</li>" +
     "<li><b>Benjamini-Hochberg q-değeri</b> (Benjamini ve Hochberg, 1995): aynı anda çok sayıda test yapıldığında yanlış keşif oranını denetler. " +
-    "Genel bakış’taki ölçü çiftlerinde q &lt; 0,05, tek kaynak merceğindeki bütün kurum × ölçü testlerinde q &lt; 0,01 eşiği kullanılır.</li>" +
+    "Karşılaştırma’daki ölçü çiftlerinde q &lt; 0,05, tek kaynak merceğindeki bütün kurum × ölçü testlerinde q &lt; 0,01 eşiği kullanılır.</li>" +
     "<li><b>Wilson aralığı</b> (Wilson, 1927): bir payın (k / n) %95 güven aralığı; kör nokta ve anlatı paylarının çizgileri, AI bulgularının kurum ve " +
     "blok payları ve Yönetim’deki kart istatistikleri. Az olaylı paylarda da 0–1 dışına taşmaz.</li>" +
     "<li><b>Cohen kappa</b> (Cohen, 1960): AI incelemesinin sorumluluk çerçevelemesi ile Anlatı haritasındaki “sorumlu tutulan” kodunun aynı " +
-    "kurum-olay çiftlerinde şansın ötesinde ne kadar uyuştuğu (Kimi sorumlu tutuyor). 0 şans düzeyinde, 1 tam uyumdur.</li>" +
+    "kurum-olay çiftlerinde şansın ötesinde ne kadar uyuştuğu (8.2’de yeni). 0 şans düzeyinde, 1 tam uyumdur.</li>" +
     "<li><b>AUC</b> (Hanley ve McNeil, 1982): kural tabanlı yüklü dil puanının, AI’nin alıntıladığı başlıkları alıntılamadıklarından ne kadar ayırdığı; " +
     "Mann-Whitney U istatistiğinden hesaplanır, 0,50 şans düzeyidir. %95 aralığı 300 bootstrap örneklemesinden gelir (Efron ve Tibshirani, 1993).</li>" +
     "<li><b>Risk oranı ve güven aralığı</b>: tek kaynak merceğinde bir kurumun bir davranışı (olayı atlama, yüklü başlık, başlığı spottan sert yazma, " +
@@ -3790,8 +3749,8 @@ function svgURI(s) { return "data:image/svg+xml;charset=utf-8," + encodeURICompo
 /* ---------------------------------------------------------------- nav */
 var NAV; /* defined in v7/core.js */
 var SUB = {
-  "/olaylar": [["/olaylar", "liste", "Tüm olaylar"], ["/olaylar", "kor", "Kör noktalar"], ["/olaylar", "ilan", "Resmî ilanlar"]],
-  "/kurumlar": [["/kurumlar", "liste", "Kurumlar"], ["/kurumlar", "karsilastir", "Karşılaştır"], ["/kurumlar", "siyaset", "Siyaset"], ["/kurumlar", "kayit", "Kayıt ve güven"]],
+  "/olaylar": [["/olaylar", "liste", "Tüm olaylar"], ["/anlati", "olay", "Olay haritası"], ["/anlati", "sezon", "Sezon haritası"], ["/olaylar", "ilan", "Resmî ilanlar"]],
+  "/kurumlar": [["/kurumlar", "liste", "Tüm kurumlar"], ["/kurumlar", "karsilastir", "Karşılaştırma"], ["/kurumlar", "kayit", "Güven ve sahiplik"]],
   "/benim": [["/benim", "akis", "Size özel"], ["/benim", "denge", "Haber dengem"], ["/benim", "takip", "Takip ettiklerim"]]
 };
 var DETAILP = ["/olay", "/kurum", "/konu", "/ara"];
@@ -3822,7 +3781,7 @@ function navHTML(path, over, tab) {
   if (sub && DETAILP.indexOf(path) < 0) {
     h += '<div class="subnav"><div class="subrow">' + sub.map(function (s) {
       var on = s[0] === path && (s[1] === null || s[1] === tab);
-      return '<a class="subtab' + (on ? " on" : "") + '" href="#' + s[0] + (s[1] ? (s[0] === "/oruntu" ? "?q=" : "?t=") + s[1] : "") + '"' + (on ? ' aria-current="page"' : "") + ">" + s[2] + "</a>";
+      return '<a class="subtab' + (on ? " on" : "") + '" href="#' + s[0] + (s[1] ? "?t=" + s[1] : "") + '"' + (on ? ' aria-current="page"' : "") + ">" + s[2] + "</a>";
     }).join("") + "</div></div>";
   }
   return h;
@@ -4389,10 +4348,9 @@ var RANK5 = [
 function pgRanking5(q) {
   var key = (q && q.o) || "load", col = RANK5.filter(function (c) { return c[0] === key; })[0] || RANK5[0];
   var rows = rank5Rows().sort(function (a, b) { return (b[col[0]] == null ? -1e9 : b[col[0]]) - (a[col[0]] == null ? -1e9 : a[col[0]]); });
-  var h = '<div class="phead"><div class="eyebrow">Kurum sıralaması</div><h1>Bütün ölçüler, yan yana</h1>' +
-    '<p class="lede">Dönemin en az ' + WIN.half + " gününde verisi olan " + rows.length + " kurum, " + WIN.range +
+  var h = '<p class="lede">Dönemin en az ' + WIN.half + " gününde verisi olan " + rows.length + " kurum, " + WIN.range +
     ". Her sütun kurumun <b>kendi</b> haberlerinin payı ya da ortalamasıdır; toplanan haber sayısı kurumdan kuruma değiştiği için ham sayılar karşılaştırılmaz. " +
-    "Sıralama bir kalite sıralaması değildir.</p></div>";
+    "Sıralama bir kalite sıralaması değildir.</p>";
   h += '<div class="xtabs">' + RANK5.map(function (c) {
     return '<a class="xtab' + (c[0] === col[0] ? " on" : "") + '" href="#/kurumlar?t=liste&o=' + c[0] + '" title="' + esc(c[2]) + '">' + esc(c[1]) + "</a>"; }).join("") + "</div>";
   h += '<p class="xsmall" style="margin:8px 0 12px">Sıralayan ölçü: <b>' + esc(col[1]) + "</b> — " + esc(col[2]) + ".</p>";
@@ -4422,17 +4380,6 @@ function v5Profile(k) {
 }
 
 /* Bulgular › Hız, spot, benzerlik */
-
-/* Olaylar › Kör noktalar: which outlets break their own bloc's blind spots. */
-function v5BlindTable() {
-  var rows = rank5Rows().filter(function (r) { return r.bsOwn != null; }).sort(function (a, b) { return b.bsOwn - a.bsOwn; });
-  if (!rows.length) return "";
-  return '<section class="sec"><h2>Kendi bloğunun kör noktasını kim kırıyor</h2><p class="sub">Bir olay solun kör noktası sayıldığında sol kurumların çoğu onu vermemiştir. ' +
-    "Aşağıdaki pay, kurumun kendi bloğunun kör noktası sayılan olaylardan kaçını yine de verdiğidir.</p>" +
-    '<div class="scroller panel"><table><thead><tr><th>Kurum</th><th class="r">Blok</th><th class="r">Pay</th></tr></thead><tbody>' +
-    rows.map(function (r) { return '<tr><td><a class="lnk" href="#/kurum?s=' + r.s + '">' + esc(srcName(r.s)) + '</a></td><td class="r">' + SIDE[sideOf(r.s)] + '</td><td class="r num">' + pc5(r.bsOwn) + "</td></tr>"; }).join("") +
-    "</tbody></table></div></section>";
-}
 
 /* Anlatı › otomatik: per event, how differently the two blocs worded the same story. */
 
@@ -4480,8 +4427,7 @@ function footer2() {
     '<div><div class="xfoot-lg" data-m="foot">' + (LOGO.c || "") + '</div><p class="xfoot-d">Aynı olay, farklı manşet.</p>' +
     '<p class="xwm">Manşet bütün kalır.</p><p class="xsmall">Hiçbir başlık kısaltılmaz, hiçbir kelime silinmez.</p>' +
     '<a class="xv1" href="' + V1URL + '" target="_blank" rel="noopener">Çapraz Manşet v1 · değişmeden kalır →</a></div>' +
-    '<div><h2>Site</h2><a href="#/olaylar">Olaylar</a><a href="#/olaylar?t=kor">Kör noktalar</a><a href="#/anlati">Anlatı haritası</a><a href="#/kurumlar">Kurumlar</a>' +
-    '<a href="#/kurumlar?t=karsilastir">Karşılaştır</a><a href="#/oruntu?q=secim">Kim neyi haber yapıyor</a><a href="#/oruntu?q=dil">Nasıl anlatıyor</a><a href="#/yontem">Nasıl çalışır</a></div>' +
+    '<div><h2>Site</h2>' + NAV.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + "</a>"; }).join("") + "</div>" +
     '<div><h2>Veri</h2><p><span class="num">' + m.articles.toLocaleString("tr") + "</span> başlık · <span class=\"num\">" + D.nE.toLocaleString("tr") +
     '</span> olay · <span class="num">' + D.meta.sources.length + "</span> kurum<br>" + WIN.range + "</p>" +
     "<p>Yerleşim ve sahiplik: sağlanan kayıt defteri, doğrulanmamış. Site doğruluk denetimi yapmaz; çerçevelemeyi ölçer.</p>" +
@@ -4714,53 +4660,6 @@ function v3wireTabs(root) {
   });
 }
 
-/* ---------------------------------------------- F2 · panel health */
-var V3_BLOC_KEY = { left: "blocLeft", mid: "blocMid", right: "blocRight" };
-function v3chip(r, admitted) {
-  if (r.noData) {
-    return '<a class="cm3-chip ghost" href="' + v3ghostHref() + '"><span class="nm">' + esc(r.name) + '</span><span class="lb">' + esc(t3("noData")) + "</span></a>";
-  }
-  var w = Math.max(2, Math.round(r.eventShare * 100));
-  return '<span class="cm3-chip' + (admitted ? "" : " thin") + '" title="' + esc(t3("eventShareTip", { x: CM3.pct1(r.eventShare), days: r.days, n: r.headlines })) + '">' +
-    '<span class="nm">' + esc(r.name) + '</span><span class="bar" aria-hidden="true"><i style="width:' + w + '%"></i></span>' +
-    '<span class="lb">' + (admitted ? "%" + CM3.pct1(r.eventShare) : esc(t3("thinData"))) + "</span></span>";
-}
-// Register outlets the site has no profile for: a fourth row of ghost chips, no placement.
-function v3noneRow() {
-  if (!v3on("register")) return "";
-  var ex = CM3.registerExtras(D); if (!ex.length) return "";
-  return '<div class="cm3-ph-row none"><div class="cm3-ph-h"><span class="xlean mid">' + esc(t3("blocNone")) + "</span>" +
-    '<span class="num">' + esc(t3("activeOutlets", { a: 0, n: ex.length })) + '</span></div><div class="cm3-chips">' +
-    ex.map(function (r) { return v3chip({ noData: true, name: r.name }, false); }).join("") + "</div></div>";
-}
-function v3ghostHref() { return v3on("register") ? "#/yontem?s=kayit" : "#/yontem?s=veri"; }
-function v3panelRows(rule) {
-  var rows = CM3.panel(D), key = rule === "new" ? "admittedNew" : "admittedOld";
-  return ["left", "mid", "right"].map(function (b) {
-    var rs = rows.filter(function (r) { return r.bloc === b; })
-      .sort(function (x, y) { return (y[key] - x[key]) || (y.eventShare - x.eventShare) || (x.name < y.name ? -1 : 1); });
-    var adm = rs.filter(function (r) { return r[key]; }).length;
-    return '<div class="cm3-ph-row ' + b + '"><div class="cm3-ph-h"><span class="xlean ' + b + '">' + esc(t3(V3_BLOC_KEY[b])) + "</span>" +
-      '<span class="num">' + esc(t3("activeOutlets", { a: adm, n: rs.length })) + "</span></div>" +
-      '<div class="cm3-chips">' + rs.map(function (r) { return v3chip(r, r[key]); }).join("") + "</div></div>";
-  }).join("") + v3noneRow();
-}
-function v3criteria(rule) {
-  var P = CM3.PARAMS, o = { days: P.minDays, share: CM3.pct1(P.minEventShare), perDay: P.minPerDay };
-  return esc(t3(rule !== "new" ? "criteriaDays" : P.minPerDay == null ? "criteriaShare" : "criteriaAll", o));
-}
-function v3panelHealth() {
-  var adm = CM3.panel(D).filter(function (r) { return r.admittedOld; });
-  var low = adm.slice().sort(function (a, b) { return a.eventShare - b.eventShare; })[0];
-  var h = '<section class="cm3-ph" data-cm3 aria-labelledby="cm3ph-h"><div class="cm3-ph-top"><h2 id="cm3ph-h">' + esc(t3("panelHealth")) + "</h2>" +
-    '<p class="xsmall mono">' + v3criteria("old") + "</p></div>" + v3panelRows("old") +
-    (low ? '<p class="cm3-ph-low">' + esc(t3("lowestShare", { outlet: low.name, x: CM3.pct1(low.eventShare) })) + "</p>" : "");
-  if (V3.shadow) {
-    h += '<div class="cm3-ph-shadow"><div class="cm3-ph-top"><h3>' + esc(t3("shadowRule")) + '</h3><p class="xsmall mono">' + v3criteria("new") + "</p></div>" +
-      v3panelRows("new") + "</div>";
-  }
-  return h + "</section>";
-}
 function v3panelLine() {
   var c = { left: 0, right: 0 };
   CM3.panel(D).forEach(function (r) { if (r.admittedOld && c[r.bloc] != null) c[r.bloc]++; });
@@ -5286,7 +5185,6 @@ function v3After(path, tab, params) {
   function add(node, where, html) { if (node && html) node.insertAdjacentHTML(where, html); }
 
   if (v3on("panelHealth")) {
-    if (path === "/olaylar" && tab === "kor") add(view.querySelector(".note"), "afterend", v3panelHealth());
     if (path === "/") add(view.querySelector(".xink .sub"), "beforeend", " " + v3panelLine());
     if (path === "/olay" && EV[params.e]) add(view.querySelector(".xpanel .xsmall"), "beforeend", " " + v3panelLine());
     if (path === "/yontem") add(document.getElementById("s5"), "afterend", "<p>" + v3panelLine() + "</p>");
@@ -5422,7 +5320,7 @@ function drawRoute() {
   var frame = function (main) {
     document.getElementById("app").innerHTML = skip + (admin
       ? adminShell(tab) + '<main id="view" tabindex="-1">' + main + "</main>" + adminFoot()
-      : navHTML(path, home, tab || (path === "/oruntu" ? params.q || "genel" : path === "/anlati" ? anPage(params) : null)) + '<main id="view" tabindex="-1">' + main + "</main>" + footer2());
+      : navHTML(path, home, tab) + '<main id="view" tabindex="-1">' + main + "</main>" + footer2());
     closeModal(); wireHeader();
     if (MOTION.lenis) MOTION.lenis.scrollTo(0, { immediate: true, force: true }); else scrollTo(0, 0);
     if (!admin) layoutPills();
@@ -5452,18 +5350,20 @@ function drawRoute() {
     });
   }
 
-  if (path === "/kurumlar" && tab === "liste" && params.v !== "harita") {
+  if (path === "/anlatim" && tab === "yuklu") {
     var KM = kuMean(), cmRows = KM.rows;
-    vzPut("cmean", vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(noneKey(cmRows.map(function (r) { return r.k; })), [{ kind: "ci", t: "%95 aralık" }, { kind: "al", t: "bütün siyasi haberler" }])) +
+    if (cmRows.length) vzPut("cmean", vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(noneKey(cmRows.map(function (r) { return r.k; })), [{ kind: "ci", t: "%95 aralık" }, { kind: "al", t: "bütün siyasi haberler" }])) +
       vzRows(cmRows, { min: Math.floor(Math.min.apply(null, cmRows.map(function (r) { return r.pts[0].lo; })) * .9), max: Math.ceil(Math.max.apply(null, cmRows.map(function (r) { return r.pts[0].hi; })) * 1.1 / 5) * 5, refAll: { v: KM.all, label: "tümü " + dec(KM.all, 1) },
         lw: 140, vw: 48, fmt: orN, axis: "Aralıkları örtüşen kurumlar arasındaki fark şansla açıklanabilir; en az 20 siyasi haberi olan kurumlar." }));
+    put("cheat", topicHeat());
+    put("cspread", spreadChart(spreadEvents()));
+  }
+  if (path === "/anlatim" && tab === "teknik" && document.getElementById("ckeys")) {
     var KK = kuKeys(), kRows = KK.rows;
     vzPut("ckeys", vzKey(KK.bks.map(function (b) { return { c: "var(--" + b + ")", t: SIDE[b] + " bloğu" }; })) +
       vzRows(kRows, { log: true, min: .01, max: Math.max(1, Math.pow(10, Math.ceil(Math.log10(Math.max.apply(null, kRows.map(function (r) { return Math.max.apply(null, r.pts.map(function (p) { return p.v; })); })))))),
         ticks: null, fmt: function (v) { return v < 1 ? dec(v, 2) : orN(v); }, lw: 270, vw: 60,
         axis: "100 siyasi başlıkta görülme sayısı, bloklara göre (logaritmik ölçek: her çizgi bir öncekinin 10 katı). Sağdaki sayı bütün başlıklardaki toplam. Uzun çizgi, yapının bir blokta belirgin biçimde daha sık olduğunu gösterir." }));
-    put("cheat", topicHeat());
-    put("cspread", spreadChart(spreadEvents()));
   }
   /* The coverage matrix answers a collection question, not a framing one, so it
      sits with the rest of the collection evidence on the method page. */
@@ -5545,7 +5445,7 @@ function drawRoute() {
   if (path === "/olay") { var vw = $("#view"); if (vw) wireDevices(vw); }
 
   if (path === "/kurumlar" && tab === "liste" && params.v === "harita") renderAtlas();
-  if (path === "/kurumlar" && tab === "siyaset") { if (siMuni(params)) wireOruntu("belediye", params.f); else wireParti(); }
+  if (path === "/siyaset" && tab === "parti") wireParti(params.f);
   if (path === "/anlati") {
     var keysN = narrWeekKeys(params);
     var cur = params.n && D.N[params.n] ? params.n : keysN[0];
@@ -5862,7 +5762,7 @@ function bg7Concept(key) {
     " olayın " + n + bg7loc(n) + " seçti. Seçilmek, kavramın o olayda bulunduğu anlamına gelmez.</p>" +
     (r.ev.length ? "<ul>" + r.ev.slice(0, 6).map(function (i) { var e = EV[i];
       return e ? '<li><a class="lnk" href="#/olay?e=' + i + '">' + esc(storyLabel(e)) + "</a></li>" : ""; }).join("") + "</ul>" : "") +
-    '<p class="xsmall"><a class="lnk" href="#/oruntu?q=dil">YZ eğilimleri</a> · <a class="lnk" href="#/yontem?s=yz">Yöntem › Bilişsel inceleme</a></p></div>';
+    '<p class="xsmall"><a class="lnk" href="#/anlatim?t=teknik&f=dil-yz-kavram">YZ eğilimleri</a> · <a class="lnk" href="#/yontem?s=yz">Yöntem › Bilişsel inceleme</a></p></div>';
 }
 /* ---- 7.0 public views built on the reviews ---- */
 document.addEventListener("click", function (ev) {

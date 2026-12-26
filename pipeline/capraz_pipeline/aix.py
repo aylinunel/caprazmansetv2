@@ -1,4 +1,4 @@
-"""8.2 Örüntüler › AI imzalı: AI findings (core keys BG, BGM) set against the rule-based findings.
+"""AI findings of Anlatım › Teknikler and Kurumlar › Karşılaştırma: AI findings (core keys BG, BGM) set against the rule-based findings.
 
     python -m capraz_pipeline.aix --data ../public/data      # writes data/reference/aix-82.json
 

@@ -55,15 +55,29 @@ document.addEventListener("click", function (ev) {
   try { navigator.clipboard.writeText(url).then(done, refused); } catch (e) { refused(); }
 });
 
-/* Navigation: four sections (Anlatı haritası is a sub-tab of Olaylar); Bulgular and Çerçeveleme fold into Örüntüler/Yöntem via redirectRoute. */
-NAV = [["/olaylar", "Olaylar", ["/olay", "/konu"]], ["/anlati", "Anlatı haritası", []], ["/oruntu", "Örüntüler", []],
+/* Navigation: five headers and the method. Gündem, Anlatım and Siyaset hold question pages (orPage in oruntu.js); a tab is
+   [address key, menu name, the page's question, one line under it]. Old addresses: redirectRoute in logic.js. */
+NAV = [["/olaylar", "Olaylar", ["/olay", "/konu", "/anlati"]], ["/gundem", "Gündem", []], ["/anlatim", "Anlatım", ["/oruntu"]], ["/siyaset", "Siyaset", []],
   ["/kurumlar", "Kurumlar", ["/kurum"]], ["/yontem", "Nasıl çalışır", []]];
-SUB["/anlati"] = [["/anlati", "nasil", "Nasıl okunur"], ["/anlati", "olay", "Olay haritası"], ["/anlati", "sezon", "Sezon haritası"]];
-SUB["/oruntu"] = [["/oruntu", "secim", "Kim neyi haber yapıyor"], ["/oruntu", "dil", "Nasıl anlatıyor"],
-  ["/oruntu", "anlati", "Kimi sorumlu tutuyor"], ["/oruntu", "hiz", "Kim önce veriyor"]];
+[["/gundem", "Gündem", [
+  ["kor", "Kör noktalar", "Hangi olayları bir taraf az verdi?", "Sol ya da sağ kurumların, kendi sayılarına göre belirgin biçimde az haber yaptığı olaylar."],
+  ["ortak", "Ortak gündem", "Kimler aynı olayları seçiyor?", "Kurumların seçtiği konular ve olaylar ne kadar örtüşüyor?"],
+  ["once", "İlk verenler", "Bir olayı kim ilk veriyor?", "Kim önce haber yapıyor, kim ardından geliyor, karşı taraf ne zaman veriyor?"]]],
+["/anlatim", "Anlatım", [
+  ["yuklu", "Yüklü dil", "Kimin başlıkları daha yüklü?", "Aynı olay sakin ya da yüklü sözcüklerle anlatılabilir. Puan 0 ile 100 arasındadır."],
+  ["teknik", "Teknikler", "Başlıklarda hangi teknikler var?", "Sözcük kurallarının ve yapay zekânın bulduğu anlatım teknikleri. AI sonuçları hipotezdir."],
+  D.HC && ["sozcuk", "Sözcük seçimi", "Aynı şeye kim ne diyor?", "Aynı tür haberde sol ve sağ kurumlar hangi sözcüğü seçiyor?"],
+  ["sorumlu", "Sorumlu tutulanlar", "Başlıklar kimi sorumlu tutuyor?", "Aynı olayda kurumlar sorumluluğu kime yüklüyor, hikâyeyi nerede farklı kuruyor?"]]],
+["/siyaset", "Siyaset", [
+  ["parti", "Partiler", "Hangi kurum hangi partiye yakın?", "Kurumların ve partilerin yeri, partilerin başlıklarda anılışı. Yakın olmak, bağlı olmak değildir."],
+  D.MC && ["belediye", "Belediyeler", "Hangi belediyeler el değiştirdi?", "31 Mart 2024 seçiminden sonraki değişiklikler ve soruşturma haberlerinin dili."]]]
+].forEach(function (s) {
+  var tabs = s[2].filter(Boolean);
+  SUB[s[0]] = tabs.map(function (t) { return [s[0], t[0], t[1]]; });
+  SECTIONS.push({ p: s[0], label: s[1], tabs: tabs, fn: function (q) { return orPage(s[0], q); } });
+});
 SECTIONS[0].fn = pgHome7;
-SECTIONS.push({ p: "/oruntu", label: "Örüntüler", fn: pgOruntu });
-DETAIL["/oruntu"] = { fn: pgOruntu, of: "/oruntu" };
+DETAIL["/oruntu"] = { fn: orYZDetail, of: "/anlatim" }; /* one AI concept's findings; every other /oruntu address redirects */
 
 /* A bias the AI named: link to the concept library plus an optional short explanation that opens in place. */
 function biasChip(f) {
@@ -124,6 +138,7 @@ document.addEventListener("click", function (ev) {
   var b = ev.target.closest && ev.target.closest("[data-gs-go]"); if (!b) return;
   var box = b.closest(".gs-ask"), sec = box.parentNode, mine = box.dataset.mine === undefined ? null : +box.dataset.mine, all = lsGet("cm-guess", {});
   all[box.dataset.gs] = mine; lsSet("cm-guess", all);
+  orFill(box.dataset.gs);
   box.outerHTML = guessAnswer(+box.dataset.v, mine);
   var to = sec.querySelector(".gs-a") || sec.querySelector(".v7-claim"); to.tabIndex = -1; to.focus({ preventScroll: true });
 });

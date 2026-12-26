@@ -92,7 +92,7 @@ function turkiyeBlocks() {
     "Türk gazeteleri mahkeme, icra ve ihale ilanlarını haber sayfalarıyla aynı site haritasında, çoğunlukla büyük harfli başlıklarla yayımlar. Olay kümelemesine girerlerse aynı ilanı veren kurumlar “aynı olayı haber yapmış” görünür.",
     "Bir başlık iki kuraldan biriyle ilan sayılır: adresinde ilan yolu (<span class=\"mono\">/resmi-ilan/</span>, <span class=\"mono\">/ilan/</span>) bulunur ya da büyük harfle yazılmıştır ve " + kw.length + " kurum sözcüğünden birini içerir (" + kw.slice(0, 3).map(trQ).join(", ") + "…). " +
     trN(N.total) + " başlık (" + pc(N.total / D.meta.counts.articles) + ") ilan sayıldı; " + trN(N.rules.url) + " tanesi adres, " + trN(N.rules.keyword) + " tanesi sözcük kuralına uyuyor (kurallar örtüşür). Başlıkların en az " + pc(NP.ilanEventShare) + "’i ilan olan " + nIl +
-    " küme “ilan olayı” sayıldı: Örüntüler’e girmez, <a class=\"lnk\" href=\"#/olaylar?t=ilan\">Resmî ilanlar</a> sayfasında aranabilir.",
+    " küme “ilan olayı” sayıldı: karşılaştırmalara girmez, <a class=\"lnk\" href=\"#/olaylar?t=ilan\">Resmî ilanlar</a> sayfasında aranabilir.",
     "Kural 27 Ekim 2026’da, ilk sürümün haber adresleri içindeki “ilanlar” sözcüğünü de yakaladığı görüldükten sonra sıkılaştırıldı ve gömülü başlıklarda elle denetlendi; kesinlik oranı ölçülmüş bir değer olarak yayımlanmıyor. Sözcük kuralı yalnızca büyük harfli başlıkları görür: normal harfle yazılmış, ilan yolu olmayan bir ilan haber sayılır; kurum sözcüğü taşıyan büyük harfli bir haber başlığı ilan sayılabilir."));
 
   /* 7 · right-heavy set */
@@ -162,7 +162,7 @@ function yzMethodHtml() {
     "BiasGuard’ın bütün çıktısı yapay zekâ tarafından üretilir; kodla denetlenen tek şey alıntıların metinde geçip geçmediğidir.</p>" +
     "<h3>Sitede nerede kullanılır</h3><ul>" +
     "<li><b>Olay sayfası:</b> incelenen olayda “Bilişsel inceleme” bloğu; her kavram için iki cümle ve başlıklardan alıntılar.</li>" +
-    "<li><b>Örüntüler › Nasıl anlatıyor:</b> hangi blokların başlıklarının alıntılandığı.</li>" +
+    "<li><b>Anlatım › Teknikler:</b> hangi blokların başlıklarının alıntılandığı.</li>" +
     "<li><b>Kurum sayfaları:</b> kurumun başlığının kaç incelenen olayda alıntılandığı.</li>" +
     "<li><b>Anlatı:</b> yapay zekâ ile kodlanan haftalar “YZ” etiketiyle gösterilir.</li>" +
     "<li><b>Kavram kütüphanesi:</b> her kavramın kaç olayda seçildiği.</li></ul>" +

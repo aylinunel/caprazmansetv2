@@ -1,11 +1,12 @@
 /* v7 Anlatı: the homepage. A map of how outlets told one event: rows = outlets, columns = narrative dimensions. */
 /* Header of each /anlati page: the dotted band holds only eyebrow + title. */
 var AN_HEAD = {
-  nasil: ["Anlatı haritası", "Aynı olay, kurum kurum farklı anlatılıyor"],
-  sezon: ["Anlatı haritası · sezon", "Sezon haritası: kim hangi hikâyeyi tekrarlıyor?"],
-  olay: ["Anlatı haritası · olay", "Olay haritası: bir olay, kurum kurum"]
+  nasil: ["Anlatı haritası", "Harita nasıl okunur?"],
+  sezon: ["Anlatı haritası · sezon", "Kim hangi hikâyeyi tekrarlıyor?"],
+  olay: ["Anlatı haritası · olay", "Bir olayı kim nasıl anlattı?"]
 };
-function v7Head(page) { var h = AN_HEAD[page]; return '<div class="phead"><div class="eyebrow">' + h[0] + "</div><h1>" + h[1] + "</h1>" + v7CodedNote() + "</div>"; }
+function v7Head(page) { var h = AN_HEAD[page]; return '<div class="phead"><div class="eyebrow">' + h[0] + "</div><h1>" + h[1] + "</h1>" + v7CodedNote() +
+  (page === "nasil" ? "" : '<p class="an-help"><a class="lnk" href="#/anlati?t=nasil">Harita nasıl okunur? →</a></p>') + "</div>"; }
 // The coded weeks lag the headline data: say which period the narratives cover.
 function v7CodedNote() {
   var w = NW.filter(function (x) { return x.k !== "v1"; });

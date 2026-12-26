@@ -1,5 +1,12 @@
 # Status
 
+## five-headers (2026-12-25)
+Phase: **Built on `claude/cool-noether-183sai`; not merged, not in CM_Final_v2** (design: `docs/superpowers/specs/2026-12-25-five-headers-design.md`)
+- [x] Olaylar, Gündem, Anlatım, Siyaset, Kurumlar and the method; Örüntüler is gone, its addresses redirect
+- [x] One format for the question pages; duplicates merged
+- [ ] Try on a real phone and with a screen reader
+- [ ] The gated dataset analyses, once their hand checks pass (places are in the design)
+
 ## logo (2026-12-25)
 Phase: **Merged (PR 82); live in CM_Final_v2 (version 1798176826-512f)** (spec and plan: `docs/superpowers/*/2026-12-25-logo*`)
 - [x] Header, footer, compare mark, tab icon, clicked menu title and two thumbnails; `site/tests/logo.cjs` checks them in a browser

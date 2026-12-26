@@ -23,7 +23,7 @@ function pgIlan() {
     wk = last ? new Date(Date.parse(last + ":00Z") - 7 * 864e5).toISOString().slice(0, 16) : "",
     week = all.filter(function (i) { return i.d >= wk; }).length, q = ILAN.q;
   var srcs = {}; all.forEach(function (i) { srcs[i.s] = 1; });
-  return '<div class="wrap page v7-ilan"><div class="phead"><h1>Resmî ilan bul</h1>' +
+  return '<div class="wrap page v7-ilan"><div class="phead"><h1>Hangi resmî ilanlar yayımlandı?</h1>' +
     '<p class="lede">Resmî ilan; mahkeme, icra dairesi ya da bir kamu kurumunun yasa gereği gazetede yayımlattığı bildirimdir. Haber olmadığı için olay tespitinden ayrı tutulur. ' +
     "Burada, topladığımız başlıklar arasında ilan olarak ayrılanlar aranır: toplam <b>" + orN(all.length) + "</b>, son bir haftada <b>" + orN(week) + "</b>.</p></div>" +
     '<div class="p-ne">' + pHead("Resmî ilan bul", "Resmî ilanlar") + pTickets([{ n: all.length, label: "ilan" }, { n: week, label: "son bir haftada" }]) + "</div>" + v3ilanOverview() +

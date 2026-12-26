@@ -192,7 +192,7 @@ flowchart TB
 flowchart LR
     IDX["index.html<br/>inline CSS + scripts"] --> LD["loader.js<br/>fetch + gunzip start.bin"]
     LD --> APP["app.js router<br/>#/ hash routes"]
-    APP --> V["v7 views<br/>home, olaylar, olay, oruntu,<br/>kurumlar, yontem, ilan …"]
+    APP --> V["v7 views<br/>home, olaylar, olay, gündem,<br/>anlatım, siyaset, kurumlar, yontem …"]
     V -->|"on demand"| PK["index, weeks, months<br/>w-, r-, URLs, spots"]
     V -->|"first motion page"| VEN["vendor/ GSAP, ScrollTrigger,<br/>Lenis, G6, D3"]
     VEN -.->|"only if local fails"| CDN["pinned CDN copies"]

@@ -5,28 +5,6 @@
 .cm3-sub{color:var(--muted);font-size:var(--fs-s);white-space:nowrap}
 .cm3-n{display:inline-block;color:var(--ink2);white-space:nowrap}
 
-/* F2 panel health */
-.cm3-ph{margin:18px 0 6px}
-.cm3-ph h2{font-size:var(--fs-h3)}.cm3-ph h3{font-size:var(--fs-b)}
-.cm3-ph-top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
-.cm3-ph-row{padding:10px 0;border-top:1px solid var(--line)}
-.cm3-ph-h{display:flex;gap:10px;align-items:center;margin-bottom:8px;font-size:var(--fs-s)}
-.cm3-chips{display:flex;flex-wrap:wrap;gap:6px}
-.cm3-chip{display:inline-grid;grid-template-columns:auto;gap:3px;min-width:104px;max-width:100%;padding:7px 9px;border-radius:var(--r-s);
-  background:var(--raise);border:1px solid var(--line);font-size:var(--fs-s);line-height:1.25;text-decoration:none;color:var(--ink)}
-.cm3-ph-row.left .cm3-chip:not(.ghost){border-left:3px solid var(--left)}
-.cm3-ph-row.right .cm3-chip:not(.ghost){border-left:3px solid var(--right)}
-.cm3-ph-row.mid .cm3-chip:not(.ghost){border-left:3px solid var(--mid)}
-.cm3-chip .nm{font-weight:600}
-.cm3-chip .bar{display:block;height:3px;background:var(--sunk);border-radius:2px;overflow:hidden}
-.cm3-chip .bar i{display:block;height:100%;background:var(--ink2)}
-.cm3-chip .lb{font-family:var(--ff-m);font-size:var(--fs-s);color:var(--ink2)}
-.cm3-chip.thin .lb{color:var(--ink);font-weight:500}
-.cm3-chip.ghost{background:transparent;border:1px dashed var(--line2);color:var(--ink2);min-height:44px}
-.cm3-chip.ghost:hover{border-style:solid}
-.cm3-ph-low{margin-top:10px;font-size:var(--fs-s);color:var(--ink2)}
-.cm3-ph-shadow{margin-top:12px;padding-top:10px;border-top:2px dashed var(--line2)}
-
 /* F4 notices */
 .cm3-nt .xtabs{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .cm3-nt .xtab{min-height:44px}
@@ -138,7 +116,6 @@
 .cm3-ok{font-size:var(--fs-s);font-weight:600}
 
 /* Register outlets without a placement (Panel sağlığı) */
-.cm3-ph-row.none .cm3-ph-h .xlean{border-style:dashed}
 
 /* Phone first: the split card comes right after the headline */
 
@@ -826,8 +803,8 @@ p,li{font-family:inherit}
 /* ---- one card: every framed box on the page. Cards that hold text share the padding, cards that are links share the hover */
 .card,.panel,.xcard,.ncard,.xside-card,.spec-card,.xtopic,.v7-fc,.v7-wc,.v7-ilan-row,.yn-card,.v7-dd,.v7-gloss>div,.v7-concept,
 .v7-scroll,.g6-box,.or-panel,.vz-dist,.vz-line,.an-skbox,.an-mbox,.xfilters,.desk-box,
-.cm3-ph,.cm3-voices>div,.cm3-step,.cm3-score,.cm3-q,.cm3-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
-.card,.xcard,.ncard,.xside-card,.spec-card,.xtopic,.v7-fc,.v7-wc,.v7-ilan-row,.yn-card,.v7-gloss>div,.desk-box,.cm3-ph,.cm3-card{padding:var(--card)}
+.cm3-voices>div,.cm3-step,.cm3-score,.cm3-q,.cm3-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.card,.xcard,.ncard,.xside-card,.spec-card,.xtopic,.v7-fc,.v7-wc,.v7-ilan-row,.yn-card,.v7-gloss>div,.desk-box,.cm3-card{padding:var(--card)}
 .xcard:hover,.spec-card:hover,.v7-fc:hover,.v7-wc:hover{border-color:var(--ink2)}
 .ncard{border-top:3px solid}
 .note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 var(--r) var(--r) 0;box-shadow:none;color:var(--ink2)}
@@ -1102,7 +1079,7 @@ mark.mw,.mw{color:#1B1813;background-color:transparent;background-image:linear-g
 .xh1{font-size:var(--fs-h1);max-width:32ch}
 .xsp-bl{white-space:nowrap}
 @media (max-width:760px){.wrap,.navrow,.subrow{padding-left:16px;padding-right:16px}}
-@media (min-width:1081px) and (max-width:1120px){.xnav .navrow{gap:10px}} /* keeps the menu on one line */
+@media (min-width:1081px) and (max-width:1160px){.xnav .navrow{gap:10px}.xnav .xnav-a{padding:8px 9px}} /* keeps the menu on one line */
 /* phones: tighter gaps so the name fits; under 390px the logo is the block alone */
 @media (max-width:480px){.xnav .navrow{gap:10px}.xnav .navtools{gap:4px}.xnav .xutil.xnav-pill{padding-left:12px;padding-right:12px}}
 @media (max-width:389px){.xlogo{width:46px;overflow:hidden}.brand .lg-name{display:none}}
@@ -1235,12 +1212,12 @@ th{color:var(--ink);border-bottom-width:3px}
    MIT License, Copyright (c) mymiamo (Eray Durupınar)
    Kept: one pill tray holding the options, borderless pills, a soft lift on hover, press scale .98.
    House look instead of the source's glass and blue: sunk paper tray, ink for the pressed week (.chip[aria-pressed]). */
-.v7-weeks,.si-sw{gap:6px;padding:6px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--pill)}
-.v7-weeks .chip,.si-sw .chip{border-color:transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
-.v7-weeks .chip:hover:not([aria-pressed=true]):not(:disabled),.si-sw .chip:hover:not([aria-current]){background:var(--surface);border-color:var(--line)}
-.v7-weeks .chip:active:not(:disabled),.si-sw .chip:active{transform:scale(.98)}
+.v7-weeks{gap:6px;padding:6px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--pill)}
+.v7-weeks .chip{border-color:transparent;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.v7-weeks .chip:hover:not([aria-pressed=true]):not(:disabled){background:var(--surface);border-color:var(--line)}
+.v7-weeks .chip:active:not(:disabled){transform:scale(.98)}
 .v7-weeks .chip:disabled{border-color:transparent}
-@media (prefers-reduced-motion:reduce){.v7-weeks .chip,.si-sw .chip{transition:none}.v7-weeks .chip:active,.si-sw .chip:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.v7-weeks .chip{transition:none}.v7-weeks .chip:active{transform:none}}
 /* edge fade only where chips are hidden (v7ChipRows sets is-l / is-r); 40px = V7FADE */
 .v7-weeks.is-r,.v7-events.is-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent)}
 .v7-weeks.is-l,.v7-events.is-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent)}
@@ -1296,12 +1273,7 @@ ol.v7-read{margin:0;padding-left:20px;display:grid;gap:6px;font-size:var(--fs-m)
 
 /* 7.0 · Örüntüler */
 .or .phead{margin-bottom:4px}
-.or-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:152px;min-width:0;background:none;border:0;padding:0;cursor:pointer;color:var(--ink2);font:inherit}
-.or-col b{font-family:var(--ff-m);font-size:var(--fs-s);font-weight:400}
-.or-col i{display:block;width:100%;background:var(--left);border-radius:3px 3px 0 0}
-.or-col:hover i{filter:brightness(.88)}
-.or-col[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
-.or-col:focus-visible,.or-bar:focus-visible{outline:2px solid var(--right);outline-offset:2px}
+.or-bar:focus-visible{outline:2px solid var(--right);outline-offset:2px}
 .or-panel{margin-top:12px;padding:10px 14px;min-width:0}
 .or-panel p{margin:0}
 .or-hint{font-size:var(--fs-s);margin:8px 0 0}
@@ -1649,11 +1621,6 @@ h4,.card h3,.xcard h3,.spec-card h3,.v7-fc-t,.v7-wc b,.yn-card h2{font:500 var(-
 @media (max-width:1080px){.navq{display:none}.navqi{display:inline-grid}.xutil:not(.xnav-pill){display:none}}
 .mobmenu a .msub{display:block;margin-top:2px;font-size:var(--fs-s);font-weight:400;color:var(--muted);line-height:1.35}
 .v7-vsw{display:flex;gap:6px;margin:0 0 22px}
-/* Siyaset: Partiler / Belediyeler. The week row's tray and pills (.v7-weeks), larger because it opens a different page. */
-.si-sw{width:fit-content;margin-bottom:40px}
-.si-sw .chip{min-height:48px;padding:0 28px;font-size:var(--fs-b)}
-@media (max-width:480px){.si-sw{width:auto}.si-sw .chip{flex:1;justify-content:center;padding:0 8px}}
-.v7-subh{margin:56px 0 12px}
 
 /* 7.0 · homepage feed, steps, go-deeper */
 
@@ -2431,6 +2398,11 @@ body{background:var(--paper);color:var(--ink);font-family:var(--ff-b)}
 /* grouping with spacing: a finding is one group, ruled from the next; sections breathe */
 .or .v7-find{margin:0;padding:var(--gap-blk) 0;border-top:1px solid var(--line)}
 .or .v7-find:first-of-type{border-top:2px solid var(--ink)}
+/* question pages: each finding stands under its own question, whose rule replaces the finding's */
+.or .or-q .v7-find{border-top:0;padding-top:16px}
+.or-q,.p-head[id]{scroll-margin-top:124px}
+.or-sum{margin-bottom:44px}
+.v7-vsw+.p-head{margin-top:8px}
 .or .v7-claim{font-size:var(--fs-h2);line-height:1.3;max-width:42ch;margin-bottom:22px;text-wrap:pretty}
 .or .v7-viz{margin:8px 0 18px}
 .or-ex{margin-top:var(--gap-sec)}
@@ -2661,7 +2633,7 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 .sz-sure b{color:var(--ink)}
 .sz-chip{display:inline-block;font:500 var(--fs-s)/1.5 var(--ff-m);padding:0 8px;border:1px solid var(--ink2);border-radius:var(--pill);color:var(--ink);white-space:nowrap}
 .sz-chip.yes{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.sz-sum{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.sz-sum{font-size:var(--fs-b);list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
 .sz-sum li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 24px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
 .sz-led{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
 .sz-led li{border-bottom:1px solid var(--line2)}

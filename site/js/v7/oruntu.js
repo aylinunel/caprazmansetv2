@@ -1,9 +1,18 @@
-/* v7 Örüntüler: four question pages. Every number in a "Bu ne anlama geliyor" text is computed from the data. */
+/* v7 question pages (Gündem, Anlatım, Siyaset and the second half of Kurumlar › Karşılaştırma): one shape for all of them, orPage.
+   Every number in a "Neden önemli?" text is computed from the data. */
+/* A tab's findings in reading order (null: not in this build). ex: which example events close the page (orExamples); note: under the
+   lede; cap: under the summary; list: a summary of its own instead of orList; page: draws everything below the header itself.
+   A finding carries t (short name), q (the question it answers) and a (the answer in one line of html). */
 var OR_PAGES = {
-  secim: ["Kim neyi haber yapıyor", "Yelpazenin farklı yerlerindeki kurumlar aynı olayları mı haber yapıyor?"],
-  dil: ["Nasıl anlatıyor", "Aynı olayı veren kurumlar onu ne kadar farklı sözcüklerle anlatıyor?"],
-  anlati: ["Kimi sorumlu tutuyor", "Kodlanmış olaylarda kurumlar hangi boyutlarda ve kimi sorumlu göstererek ayrışıyor?"],
-  hiz: ["Kim önce veriyor", "Bir olayı kim ilk veriyor, başlık haberin kendi spotundan daha mı sert?"]
+  kor: { finds: function () { return [orFindBlind(), orFindCoverage(), orFindWeekly(), orFindBreakers()]; }, ex: "secim" },
+  ortak: { finds: function () { return [orFindTopics(), orFindAgenda()]; } },
+  once: { finds: function () { return [orFindLead(), orFindFollow(), orFindBlocLag()]; }, ex: "hiz" },
+  yuklu: { finds: function () { return [kuFindMean(), kuFindTopics(), orFindRange(), orFindWords(), orFindGap()]; }, ex: "dil" },
+  teknik: { finds: function () { return [orFindTop20(), orFindStyle(), orFindYZConcepts(), orFindYZWording(), orFindYZHeat(), orFindYZWhere()]; } },
+  sozcuk: { finds: function () { return [szEconomy(), szExcuse(), szWomen(), szEdits()]; }, list: szIntro },
+  sorumlu: { finds: function () { return [orFindBlame(), orFindDims(), orFindTrend()]; }, note: v7CodedNote, ex: "anlati" },
+  parti: { page: pgParti },
+  belediye: { finds: function () { return [beTime(), beFlow(), beMap(), beList(), D.HC && szParty()]; }, cap: beCap }
 };
 var ORD = {};
 
@@ -52,17 +61,47 @@ function orEvRow(e, extra) {
 function orEvList(list, extra) {
   return '<ul class="or-list">' + list.map(function (e) { return orEvRow(e, extra ? extra(e) : ""); }).join("") + "</ul>";
 }
-/* Horizontal bars, html so they can be sorted and clicked. rows: {label, v, disp, c, tip, go} */
+/* ---- the page: question, short answers, then each finding under its own question ---- */
+var OR_WAIT = "Önce tahmin edin, yanıt aşağıda.";
+/* The one-line answer; a finding that still asks for a guess keeps it back until orFill. */
+function orAnswer(f) { return guessBlock(f).indexOf("gs-ask") > 0 ? OR_WAIT : f.a || "…"; }
+function orFill(id) {
+  var s = document.querySelector('#view [data-or-a="' + id + '"]');
+  if (s && ORD.f[id]) s.innerHTML = orAnswer(ORD.f[id]);
+}
+function orCount(n) { var w = ["", "Bir", "İki", "Üç", "Dört", "Beş", "Altı", "Yedi", "Sekiz"][n]; return w + " soru, " + w.toLocaleLowerCase("tr") + " kısa yanıt"; }
+/* A link to a finding on the open page: the click only scrolls (below), a new tab opens the page at the finding. */
+function orGoAttr(id) { return ' data-or-go="' + id + '" href="#' + ORD.at + "&f=" + id + '"'; }
+function orList(finds, title, cap) {
+  return '<section class="or-sum">' + pHead("Kısaca", title || orCount(finds.length)) + '<ol class="sz-sum">' + finds.map(function (f) {
+    return '<li><span><a class="lnk"' + orGoAttr(f.id) + ">" + f.q + '</a></span><span data-or-a="' + f.id + '">' + orAnswer(f) + "</span></li>"; }).join("") + "</ol>" + (cap || "") + "</section>";
+}
+/* n: the number of the first finding; html: what stands under the question instead of the finding block */
+function orQuestion(f, n, html) { return '<div class="or-q">' + pHead(n + " · " + f.t, f.q) + (html || findingBlock(f)) + "</div>"; }
+function orFinds(finds) { return finds.map(function (f, i) { ORD.f[f.id] = f; return orQuestion(f, i + 1); }).join(""); }
 function orEnd(list) {
-  return '<section class="or-ex">' + pHead("Örüntüler", "Örnek olaylar") + '<p class="or-exs">Bu sayfadaki örüntülerden üçünü gösteren olaylar.</p><div class="xcards">' + cards(list) + "</div></section>";
+  return '<section class="or-ex">' + pHead("Örnekler", "Örnek olaylar") + '<p class="or-exs">Bu sayfadaki bulguları gösteren üç olay.</p><div class="xcards">' + cards(list) + "</div></section>";
 }
-/* intro: optional html between the page head and the findings. */
-function orPage(q, finds, ex, intro) {
-  var t = OR_PAGES[q];
-  return '<div class="wrap page or"><div class="phead"><div class="eyebrow">Örüntüler</div><h1>' + t[0] + '</h1><p class="lede">' + esc(t[1]) + "</p>" +
-    (q === "anlati" ? v7CodedNote() : "") + "</div>" + (intro || "") +
-    finds.filter(Boolean).map(findingBlock).join("") + (ex && ex.length ? orEnd(ex) : "") + "</div>";
+function orPage(p, q) {
+  var sec = secFor(p), t = tabOf(sec, q), tb = sec.tabs.filter(function (x) { return x[0] === t; })[0], g = OR_PAGES[t], F = g.finds ? g.finds().filter(Boolean) : [];
+  ORD.at = p + "?t=" + t; ORD.f = {};
+  return '<div class="wrap page or"><div class="phead"><h1>' + tb[2] + '</h1><p class="lede">' + tb[3] + "</p>" + (g.note ? g.note() : "") + "</div>" +
+    (g.page ? g.page() : (g.list || orList)(F, "", g.cap && g.cap()) + orFinds(F)) + (g.ex ? orEnd(orExamples(g.ex)) : "") + "</div>";
 }
+/* Bring a finding (its question first) to the top; also the target of an address with f=. */
+function orShow(id) {
+  var t = document.getElementById(id); if (!t) return null;
+  t = t.closest(".or-q") || t; t.scrollIntoView({ block: "start", behavior: "instant" }); return t;
+}
+document.addEventListener("click", function (ev) {
+  var a = ev.target.closest && ev.target.closest("[data-or-go]"); if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+  var t = orShow(a.getAttribute("data-or-go")); if (!t) return;
+  ev.preventDefault(); ev.stopPropagation();
+  /* the address keeps its other parts, such as the two compared outlets */
+  var r = location.hash.slice(1).replace(/&f=[^&]*/, "");
+  setRoute((r.indexOf("?") < 0 ? ORD.at : r) + "&f=" + a.getAttribute("data-or-go"));
+  var h = t.querySelector("h2"); if (h) { h.tabIndex = -1; h.setAttribute("data-land", ""); h.focus({ preventScroll: true }); }
+}, true);
 
 /* ======================================================= secim */
 function orMantelText(r, p, subject) {
@@ -87,7 +126,6 @@ function orCoverage() {
   bins.forEach(function (b) { b.ev.sort(function (x, y) { return y.s.length - x.s.length; }); });
   return { bins: bins, pts: pts, n: shares.length, zl: zl, zr: zr, med: shares.length ? shares[Math.floor((shares.length - 1) / 2)] : 0 };
 }
-/* Clickable column chart: sets the bins/detail renderer under ORD.cols[set]; the click handler is in wireOruntu. */
 function orFindCoverage() {
   var C = ORD.cov = orCoverage(), act = V2.active || {}, tot = (act.left || 0) + (act.mid || 0) + (act.right || 0) || 1;
   var exp = 100 * (act.left || 0) / tot;
@@ -102,13 +140,14 @@ function orFindCoverage() {
         (ev.length ? orEvList(ev.slice(0, 8)) : '<p class="or-hint">Bu aralıkta olay yok.</p>'); } });
   var tb = []; for (var i = 0; i < 10; i++) tb.push([i * 10, i * 10 + 10, 0]);
   C.pts.forEach(function (p) { tb[Math.min(9, Math.floor(p.v / 10))][2]++; });
-  return { id: "secim-kapsama", guess: { q: "Olayların yüzde kaçını soldaki hiçbir kurum vermedi?", v: C.zl / C.n },
+  return { id: "secim-kapsama", t: "Kapsama", q: "Kaç olayı bir taraf hiç vermedi?",
+    a: orN(C.n) + " olayın " + orNS(C.zl, "i") + " hiçbir sol kurum, " + orNS(C.zr, "i") + " hiçbir sağ kurum vermedi.", guess: { q: "Olayların yüzde kaçını soldaki hiçbir kurum vermedi?", v: C.zl / C.n },
     claim: "<b>" + orN(C.n) + "</b> olayın <b>" + orNS(C.zl, "i") + "</b> (" + orPc(C.zl / (C.n || 1)) + ") solda yer alan hiçbir kurum vermedi; sağdaki hiçbir kurumun vermediği olay yalnızca <b>" + orN(C.zr) + "</b>.",
     viz: cols,
     read: "Soldan sağa: olayı veren kurumlar içinde solda yer alanların payı; yükselti o paydaki olay sayısı. Turuncu çizgi, solun bütün kurumlar içindeki payı.",
     means: "Bu, solun bu olayları görmezden geldiği anlamına gelmez. İzlediğimiz etkin kurumların yalnızca " + orPcS((act.left || 0) / tot) + " solda, " + orPcS((act.right || 0) / tot) + " sağda: " +
       "sol kurum sayısı az olduğu için, olay seçiminde hiç fark olmasa da çoğu olayda solun payı düşük kalır. Olay seçiminde fark olmasaydı olaylar turuncu çizginin çevresinde toplanırdı. " +
-      "Bu şerit tek başına bir kurumun neyi seçtiğini göstermez; taraf sayısına göre düzeltilmiş okuma bir sonraki bulguda.",
+      "Bu şerit tek başına bir kurumun neyi seçtiğini göstermez; taraf sayısına göre düzeltilmiş okuma bir önceki bulguda.",
     table: vzTable(["Sol payı", "Olay", "Olayların payı"], tb.map(function (b) { return ["%" + b[0] + "–" + b[1], orN(b[2]), orP(b[2] / (C.n || 1))]; })),
     how: orHow(["Olayların ortanca sol payı " + orP(C.med) + "; etkin kurumların " + orP((act.left || 0) / tot) + " kadarı sola, " + orP((act.right || 0) / tot) + " kadarı sağa yerleşik.",
       "Birim: en az " + (D.meta.params && D.meta.params.event_min_outlets || 5) + " kurumun verdiği olay (resmî ilan olayları hariç), n = " + orN(C.n) + ".",
@@ -126,7 +165,7 @@ function orFindBlind() {
       (list.length ? orEvList(list.slice(0, 4)) : '<p class="or-hint">Bu tarafta kör nokta yok.</p>') + "</div>";
   };
   ORD.bs = { L: L, R: R };
-  return { id: "secim-kor",
+  return { id: "secim-kor", t: "Az verilenler", q: "Kaç olay kör noktada kaldı?", a: bs.length + " olay: " + orNS(L.length, "i") + " sol, " + orNS(R.length, "i") + " sağ kurumlar az verdi.",
     claim: "<b>" + bs.length + "</b> olay bir tarafın kör noktasında kaldı: <b>" + orNS(L.length, "i") + "</b> sol kurumlar, <b>" + orNS(R.length, "i") + "</b> sağ kurumlar kendi sayılarına göre belirgin biçimde az verdi.",
     viz: '<div class="or-two">' + col("Solun az verdiği olaylar", L, "left") + col("Sağın az verdiği olaylar", R, "right") + "</div>",
     read: "Her sütunda o tarafın az verdiği, en çok kurumun haber yaptığı dört olay; satıra " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ", olay açılır.",
@@ -166,7 +205,7 @@ function orFindAgenda() {
       { c: "var(--seq2)", t: "şanstan farksız" }, { c: "var(--seq1)", t: "φ < −0,05 · farklı" }]) }) +
     '<p class="or-hint">Bir kareye ' + orTap() + ': iki kurumun benzerliği ve birlikte verdikleri olay sayısı görünür.</p>';
   viz = g6Switch("gundem", net, viz, "Matris");
-  return { id: "secim-gundem",
+  return { id: "secim-gundem", t: "Örtüşme", q: "En çok kimler aynı olayları seçiyor?", a: esc(srcName(hi[0])) + " ile " + esc(srcName(hi[1])) + ".",
     claim: "Haber yaptıkları olaylar en çok <b>" + srcA(hi[0]) + "</b> ile <b>" + srcA(hi[1]) + "</b> arasında örtüşüyor, en az <b>" + srcA(lo[0]) + "</b> ile <b>" + srcA(lo[1]) + "</b> arasında.",
     viz: viz,
     read: "Her nokta bir kurum; birlikte çok olay seçen kurumlar birbirine yakın durur ve kalın çizgiyle bağlanır. Bir noktaya " + orTap() + ": en benzer üç kurum.",
@@ -200,7 +239,8 @@ function orFindTopics() {
           "<br>Bütün kurumlar: " + orP(T.pool[i]) + "<br>En uç iki blok arası " + dec(100 * gap(i), 1) + " puan" };
     }), { min: 0, max: Math.ceil(100 * mx * 1.08 / 5) * 5, fmt: function (v) { return "%" + orN(v); }, lw: 190, vw: 78,
       axis: "Temanın bloktaki başlıklar içindeki payı. Satırlar blokların en çok ayrıştığı temadan en az ayrıştığına sıralı; sağdaki sayı en uç iki blok arasındaki fark." });
-  return { id: "secim-konu",
+  return { id: "secim-konu", t: "Konular", q: "Sol ve sağ hangi konuda ayrılıyor?",
+    a: "En çok " + esc(th[diff.i].l) + " konusunda: başlıkların sağda " + orPcS(B.share.right[diff.i]) + ", solda " + orPcS(B.share.left[diff.i]) + ".",
     claim: "Sol ve sağ en çok <b>" + esc(th[diff.i].l) + "</b> konusunda ayrışıyor: sağ blok başlıklarının <b>" + orPcS(B.share.right[diff.i]) + "</b>, sol bloğunkilerin <b>" + orPcS(B.share.left[diff.i]) + "</b> bu konuda.",
     viz: viz,
     read: "Her satır bir konu; renkli noktalar blokların payı, siyah çentik bütün kurumlar. Üstteki konularda bloklar en çok ayrışıyor.",
@@ -231,7 +271,7 @@ function orFindWeekly() {
   var tot = W.reduce(function (t, w) { return t + w.l + w.r; }, 0);
   var peak = W.map(function (w, k) { return { k: k, n: w.l + w.r }; }).sort(function (a, b) { return b.n - a.n; })[0];
   var low = W.filter(function (w) { return w.days >= 7; }).map(function (w) { return w.l + w.r; });
-  return { id: "secim-hafta",
+  return { id: "secim-hafta", t: "Haftalar", q: "Kör noktalar ne zaman arttı?", a: "En çok " + lab(peak.k) + " haftasında: " + peak.n + " olay.",
     claim: "Kör noktalar en çok <b>" + lab(peak.k) + "</b> haftasında çıktı: <b>" + peak.n + "</b> olay. " + nW + " haftanın toplamı <b>" + tot + "</b>.",
     viz: viz,
     read: "Her çizgi bir taraf; yükseldikçe o hafta o tarafın az verdiği olay artıyor. Çizgiye " + orTap() + ": haftanın olay sayısı.",
@@ -240,7 +280,19 @@ function orFindWeekly() {
       "Haftalar arası fark, o haftanın olay sayısıyla birlikte oynayabilir; bu yüzden bir haftanın yüksek çıkması tek başına bir eğilim kanıtı değildir. " +
       "Son hafta kısmi olabilir (gün sayısı sütun ipucunda yazar).",
     how: orHow(["Birim: olayın ilk başlığının düştüğü hafta (pencerenin ilk gününden başlayan 7 günlük dilimler). Resmî ilan olayları hariç.",
-      "Kör nokta: önceki bulgudaki kural (taraf başına normalize, binom testi)."], "olay") };
+      "Kör nokta: “Az verilenler” bulgusundaki kural (taraf başına normalize, binom testi)."], "olay") };
+}
+
+/* Which outlets break their own bloc's blind spots. */
+function orFindBreakers() {
+  var rows = rank5Rows().filter(function (r) { return r.bsOwn != null; }).sort(function (a, b) { return b.bsOwn - a.bsOwn; }), hi = rows[0];
+  if (!hi) return null;
+  return { id: "secim-kiran", t: "Kıranlar", q: "Kendi bloğunun kör noktasını kim kırıyor?", a: "En çok " + esc(srcName(hi.s)) + ": bu olayların " + orPcS(hi.bsOwn, "i") + " verdi.",
+    claim: "Kendi bloğunun az verdiği olaylara en çok yer veren kurum <b>" + srcA(hi.s) + "</b>: bu olayların <b>" + orPcS(hi.bsOwn, "i") + "</b> verdi.",
+    viz: '<div class="scroller panel"><table><thead><tr><th>Kurum</th><th class="r">Blok</th><th class="r">Pay</th></tr></thead><tbody>' +
+      rows.map(function (r) { return "<tr><td>" + srcA(r.s) + '</td><td class="r">' + SIDE[sideOf(r.s)] + '</td><td class="r num">' + pc5(r.bsOwn) + "</td></tr>"; }).join("") + "</tbody></table></div>",
+    read: "Bir olay solun kör noktası sayıldığında sol kurumların çoğu onu vermemiştir. Pay, kurumun kendi bloğunun kör noktası sayılan olaylardan kaçını yine de verdiğidir.",
+    means: "Yüksek pay, kurumun kendi tarafının az verdiği olaylara da yer verdiğini gösterir. Çok haber yayımlayan kurumlar daha çok olaya rastladığı için öne çıkabilir; pay bir övgü ya da kusur değildir." };
 }
 
 /* ======================================================= dil */
@@ -261,10 +313,12 @@ function orFindRange() {
       var es = ev.filter(function (e) { var p = e.p || 0; return p >= a && p < b; }).sort(function (x, y) { return y.p - x.p || y.s.length - x.s.length; });
       return "<p><b>Aralık " + Math.round(a) + "–" + Math.min(100, Math.round(b)) + " puan</b> olan " + orN(es.length) + " olay. En geniş " + Math.min(8, es.length) + ":</p>" +
         (es.length ? orEvList(es.slice(0, 8), function (e) { return "aralık " + e.p; }) : '<p class="or-hint">Bu aralıkta olay yok.</p>'); } });
-  return { id: "dil-aralik", guess: { q: "Olayların yüzde kaçında kurumların başlıkları benzer tonda?", v: low / n },
+  return { id: "dil-aralik", t: "Aynı olay", q: "Aynı olayda ton ne kadar değişiyor?", a: "Olayların " + orPcS(low / n, "de") + " başlıklar benzer tonda; " + orN(hi4) + " olayda büyük fark var.", guess: { q: "Olayların yüzde kaçında kurumların başlıkları benzer tonda?", v: low / n },
     claim: "Olayların <b>" + orPcS(low / n, "de") + "</b> kurumların başlıkları benzer tonda; <b>" + orN(hi4) + "</b> olayda en sakin ve en yüklü başlık arasında 40 puan ya da daha fazla fark var.",
-    viz: cols,
-    read: "Soldan sağa: aynı olaydaki en sakin ve en yüklü başlığın puan farkı; yükselti o farktaki olay sayısı.",
+    viz: cols + '<h3 class="or-h4">En çok ayrışan olaylar, kurum kurum</h3>' + fig("cspread", "olay başına en düşük–en yüksek yoğunluk", {
+      legend: legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }].concat(noneKey(spreadEvents().reduce(function (l, e) { return l.concat(e.s); }, [])))),
+      take: "Her satır bir olay, her nokta onu veren bir kurum. Uzun çizgi, aynı olayın çok farklı dillerle anlatıldığını gösterir. Satıra tıklayın." }),
+    read: "Üstteki grafikte soldan sağa: aynı olaydaki en sakin ve en yüklü başlığın puan farkı; yükselti o farktaki olay sayısı.",
     example: widest ? widest.i : null,
     table: vzTable(["Puan farkı", "Olay", "Olayların payı"], bins.map(function (b) { return [b.lo + "–" + (b.hi === 100 ? 100 : b.hi - 1), orN(b.ev.length), orP(b.ev.length / (n || 1))]; })),
     means: "Aynı olay çoğunlukla benzer sözcüklerle anlatılıyor: tipik bir olayda en yüklü ve en sakin başlık arasındaki fark " + med + " puan. En geniş fark " + widest.p + " puan (örnek olay aşağıda). " +
@@ -273,71 +327,6 @@ function orFindRange() {
     how: orHow(["‘Benzer ton’: olaydaki en yüklü ve en sakin başlık arasındaki fark 10 puanın altında (" + orN(low) + " olay, " + orP(low / n) + "). En geniş fark " + widest.p + " puan.",
       "Her başlık kural tabanlı puanlayıcıyla 0–100 puanlanır (Yöntem › yüklü dil). Aralık = olaydaki en yüksek puan − en düşük puan.",
       "Birim: resmî ilan olayları hariç " + orN(n) + " olay. Alan 2 puanlık dilimlerdeki olay sayısıdır."], "dil") };
-}
-
-function orLangRows(metric) {
-  var out = [];
-  ACT5.forEach(function (s) {
-    var p = STAT[s]; if (!p || p.pol < 20 || !SRC[s]) return;
-    out.push({ s: s, n: p.pol, mean: p.mean, share: p.hot / p.pol, lean: SRC[s].lean == null ? 50 : SRC[s].lean, sum: p.sum, hot: p.hot });
-  });
-  return out;
-}
-function orLangBlocs(rows) {
-  var o = {};
-  rows.forEach(function (r) { var b = bloc(r.s); if (b === "none") return; var x = o[b] = o[b] || { n: 0, sum: 0, hot: 0, outlets: 0 }; x.n += r.n; x.sum += r.sum; x.hot += r.hot; x.outlets++; });
-  return o;
-}
-function orLangHtml() {
-  var st = ORD.lang, rows = ORD.langRows.slice(), key = st.metric === "share" ? "share" : "mean";
-  if (st.sort === "name") rows.sort(function (a, b) { return trCmp(srcName(a.s), srcName(b.s)); });
-  else if (st.sort === "lean") rows.sort(function (a, b) { return a.lean - b.lean; });
-  else rows.sort(function (a, b) { return b[key] - a[key]; });
-  var fmt = function (v) { return key === "share" ? orP(v) : dec(v, 1); };
-  var bl = orLangBlocs(ORD.langRows);
-  var bv = function (b) { return bl[b] ? (key === "share" ? bl[b].hot / bl[b].n : bl[b].sum / bl[b].n) : null; };
-  var mul = key === "share" ? 100 : 1, f2 = function (v) { return key === "share" ? "%" + dec(v, 0) : dec(v, 0); };
-  var tn = 0, ts = 0, th = 0; ORD.langRows.forEach(function (r) { tn += r.n; ts += r.sum; th += r.hot; });
-  var allv = key === "share" ? th / (tn || 1) : ts / (tn || 1);
-  if (st.sort === "dev") rows.sort(function (a, b) { return (b[key] - bv(bloc(b.s))) - (a[key] - bv(bloc(a.s))); });
-  var bk = ["left", "mid", "right"].filter(function (b) { return bl[b]; });
-  var chip = function (a, v, t, on) { return '<button type="button" class="chip" data-' + a + '="' + v + '" aria-pressed="' + on + '">' + t + "</button>"; };
-  var hiV = Math.max.apply(null, rows.map(function (r) { return r[key]; })) * mul;
-  var vr = [{ k: "blok", label: "Blok ortalamaları", span: "pts", val: dec(mul * (Math.max.apply(null, bk.map(bv)) - Math.min.apply(null, bk.map(bv))), 1) + " fark",
-    pts: bk.map(function (b) { return { v: mul * bv(b), c: "var(--" + b + ")", big: true }; }),
-    tip: "<span class='k'>Blok ortalamaları</span>" + bk.map(function (b) { return SIDE[b] + ": " + fmt(bv(b)) + " (" + bl[b].outlets + " kurum, " + orN(bl[b].n) + " başlık)"; }).join("<br>") }]
-    .concat(rows.map(function (r) {
-      var b = bloc(r.s), d = r[key] - (bv(b) || 0);
-      return { k: r.s, label: srcName(r.s), sw: lean(r.lean), go: "#/kurum?s=" + r.s, ref: bv(b) == null ? null : mul * bv(b), span: "ref", val: fmt(r[key]),
-        pts: [{ v: mul * r[key], c: lean(r.lean) }],
-        tip: "<span class='k'>" + esc(srcName(r.s)) + "</span>" + orN(r.n) + " siyasi başlık<br>Ortalama puan " + dec(r.mean, 1) + " · yüklü başlık payı " + orP(r.share) +
-          (bv(b) != null ? "<br>Kendi bloğunun ortalamasından " + (d >= 0 ? "+" : "−") + fmt(Math.abs(d)).replace("%", "") + (key === "share" ? " puan" : "") : "") + "<br>" + orGo() + ": kurum sayfası" };
-    }));
-  return '<div class="or-ctl"><span class="or-cl">Ölçü</span>' + chip("lm", "mean", "Ortalama puan", key === "mean") + chip("lm", "share", "Yüklü başlık payı", key === "share") +
-    '<span class="or-cl">Sıra</span>' + chip("ls", "val", "Değere göre", st.sort === "val") + chip("ls", "dev", "Bloğundan sapmaya göre", st.sort === "dev") + chip("ls", "lean", "Yerleşime göre", st.sort === "lean") + chip("ls", "name", "Ada göre", st.sort === "name") + "</div>" +
-    vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }, { kind: "t", t: "kurumun kendi bloğunun ortalaması" }, { kind: "al", t: "bütün siyasi başlıklar" }]) +
-    vzRows(vr, { min: Math.max(0, Math.floor(Math.min.apply(null, rows.map(function (r) { return r[key]; })) * mul * .85)), max: Math.ceil(hiV * 1.08), fmt: f2, refAll: { v: mul * allv, label: "tümü " + fmt(allv) }, lw: 170, vw: 64,
-      axis: "Çizgi, kurumun değerini kendi bloğunun ortalamasına bağlar: uzun çizgi, kurumun bloğundan ayrıştığını gösterir." });
-}
-function orFindLoaded() {
-  ORD.lang = ORD.lang || { metric: "mean", sort: "val" };
-  var rows = ORD.langRows = orLangRows(), bl = orLangBlocs(rows);
-  var by = rows.slice().sort(function (a, b) { return b.mean - a.mean; }), hi = by[0], lo = by[by.length - 1];
-  var bm = function (b) { return bl[b] ? bl[b].sum / bl[b].n : null; };
-  var bv = ["left", "mid", "right"].map(bm).filter(function (v) { return v != null; });
-  return { id: "dil-yuklu",
-    claim: "Siyasi başlıklarda en yüklü dili <b>" + srcA(hi.s) + "</b> (ortalama " + dec(hi.mean, 1) + "), en sakinini <b>" + srcA(lo.s) + "</b> (" + dec(lo.mean, 1) +
-      ") kullanıyor" + (bv.length ? "; sol, merkez ve sağ blokların ortalaması " + dec(Math.min.apply(null, bv), 1) + " ile " + dec(Math.max.apply(null, bv), 1) + " arasında." : "."),
-    viz: '<div id="or-lang">' + orLangHtml() + "</div>",
-    read: "Her nokta bir kurum; sağa gittikçe daha yüklü dil. Çizgi kurumu kendi bloğunun ortalamasına bağlar.",
-    table: vzTable(["Kurum", "Blok", "Siyasi başlık", "Ortalama puan", "Yüklü başlık payı", "Bloğunun ortalaması"], by.map(function (r) {
-      var b = bloc(r.s); return [srcName(r.s), SIDE[b] || "yerleşimsiz", orN(r.n), dec(r.mean, 1), orP(r.share), bm(b) == null ? "—" : dec(bm(b), 1)]; })),
-    means: "Kurumlar arasındaki fark " + dec(hi.mean - lo.mean, 1) + " puan; blok ortalamaları arasındaki en büyük fark " + (bv.length ? dec(Math.max.apply(null, bv) - Math.min.apply(null, bv), 1) : "0") + " puan. " +
-      "Puan, sözcük kurallarının saptadığı yüklü ifade yoğunluğudur; bir kurumun yazdığı konular farklı olduğundan (savaş ya da yargı haberi daha çok yüklü sözcük içerir) fark yalnızca üslup farkı değildir. " +
-      "Ölçüyü ve sırayı değiştirerek aynı verinin başka okumalarına bakabilirsiniz.",
-    how: orHow(["Başlıklar kural tabanlı puanlayıcıyla puanlanır; ‘yüklü başlık’ = puan 25 ve üzeri (tek yüklü unsur bandı ve üstü).",
-      "Blok ortalamaları: " + ["left", "mid", "right"].filter(function (x) { return bl[x]; }).map(function (x) { return SIDE[x].toLocaleLowerCase("tr") + " " + dec(bm(x), 1); }).join(", ") + ".",
-      "Birim: en az 20 siyasi başlığı olan etkin kurumlar (" + rows.length + " kurum). Blok değeri başlık sayısıyla ağırlıklıdır.", "Yerleşim kayıt defterinden gelir, doğrulanmamıştır."], "dil") };
 }
 
 function orTop20Rows(f) {
@@ -365,16 +354,21 @@ function orFindTop20() {
   var all = orTop20Rows(), chip = function (v, t, on) { return '<button type="button" class="chip" data-tf="' + v + '" aria-pressed="' + on + '">' + t + "</button>"; };
   var st = deviceStats(), top = Object.keys(st).sort(function (a, b) { return st[b].n - st[a].n; })[0];
   var nm = function (k) { var x = BREG[k] || BIA[k] || {}; return x.tr && x.en ? x.tr + " (" + x.en + ")" : x.en || k; };
-  return { id: "dil-yapilar",
+  var K = kuKeys();
+  return { id: "dil-yapilar", t: "En sık teknikler", q: "En sık hangi teknik görülüyor?", a: top ? esc(nm(top)) + ": " + orN(st[top].n) + " başlıkta." : "Bu dönemde saptanan yapı yok.",
     claim: (top ? "Sözcük kurallarının en sık bulduğu yapı <b>" + esc(nm(top)) + "</b>: <b>" + orN(st[top].n) + "</b> başlıkta. " : "") +
       "Listedeki " + (all.nr + all.na) + " yapının " + orNS(all.nr) + " sözcük kurallarıyla, " + orNS(all.na) + " yapay zekâ incelemesiyle bulundu.",
     viz: '<div class="or-ctl"><span class="or-cl">Kaynak</span>' + chip("hepsi", "Hepsi", true) + chip("kural", "Kural", false) + chip("yz", "YZ " + yzBadge(true), false) +
-      '</div><div id="or-t20">' + orTop20Html("hepsi") + "</div>",
-    read: "Her satır bir yapı; sayı kural satırlarında başlık, YZ satırlarında olay. Bir satıra " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ": tanım, örnekler ve ilgili olaylar.",
+      '</div><div id="or-t20">' + orTop20Html("hepsi") + "</div>" +
+      (K.rows.length ? '<h3 class="or-h4">Taraflara göre</h3>' + fig("ckeys", "100 siyasi başlıkta görülme, taraf taraf") : ""),
+    read: "Her satır bir yapı; sayı kural satırlarında başlık, YZ satırlarında olay. Bir satıra " + (orTap() === "dokunun" ? "dokunun" : "tıklayın") + ": tanım, örnekler ve ilgili olaylar. Alttaki grafikte renkli noktalar her bloğun 100 siyasi başlığında kaç kez görüldüğünü gösterir; uzun çizgi bloklar arasında fark demektir.",
+    table: K.rows.length ? vzTable(["Yapı", "Türkçesi", "Başlık"].concat(K.bks.map(function (b) { return SIDE[b] + " (100 siyasi başlıkta)"; })),
+      K.rows.map(function (x) { return [x.label, x.sub || "—", orN(x.n)].concat(K.bks.map(function (b) { return dec(K.rate(b, x.k), 2); })); })) : "",
     means: "Kural satırlarının sayısı başlık, YZ satırlarının sayısı olay birimindedir; iki sayı doğrudan karşılaştırılamaz. " +
-      "Kural saptaması aynı metinde her zaman aynı sonucu verir ama yalnızca yüzeydeki ifadeleri görür; YZ satırları bir okumadır ve insan incelemesinden geçmemiş olabilir. Bir yapının sık çıkması, o yapıyı kullanan başlığın hatalı ya da kasıtlı olduğunu göstermez.",
+      "Kural saptaması aynı metinde her zaman aynı sonucu verir ama yalnızca yüzeydeki ifadeleri görür; YZ satırları bir okumadır ve insan incelemesinden geçmemiş olabilir. Kuralla saptanması kolay yapılar daha sık çıkar; bir yapının sık çıkması, o yapıyı kullanan başlığın hatalı ya da kasıtlı olduğunu göstermez.",
     how: orHow(["Kural yapıları: başlık sayısı, resmî ilan dışı tüm başlıklar. YZ kavramları: incelenen olaylarda öne çıkan kavramlar, olay sayısı; editörün reddettikleri sayılmaz.",
-      "Liste 20 satırla sınırlıdır: önce kural yapıları, kalan yer YZ kavramlarına verilir."], "dil") };
+      "Liste 20 satırla sınırlıdır: önce kural yapıları, kalan yer YZ kavramlarına verilir.",
+      "Taraflara göre: siyasi başlıklar üzerinden, 100 başlık başına; ölçek logaritmiktir, her çizgi bir öncekinin 10 katı."], "dil") };
 }
 
 function orFindWords() {
@@ -383,7 +377,7 @@ function orFindWords() {
     return '<div class="or-sp"><p class="eyebrow"><a class="lnk" href="#/olay?e=' + e.i + '">' + esc(storyLabel(e)) + "</a> · " + e.s.length + " kurum · aralık " + e.p + " puan</p>" + splitCard(e) + "</div>";
   }).join("");
   var e0 = list[0];
-  return { id: "dil-sozcuk",
+  return { id: "dil-sozcuk", t: "Örnekler", q: "Hangi olayda ton en çok ayrıldı?", a: e0 ? "“" + esc(storyLabel(e0)) + "”" : "Karşılaştırılacak olay yok.",
     claim: e0 ? "Sekiz ya da daha çok kurumun verdiği olaylar içinde başlıkların tonu en çok “" + evA(e0) + "” olayında ayrıştı (" + e0.s.length + " kurum)." : "Karşılaştırılacak olay yok.",
     viz: viz || '<p class="or-hint">Bu ölçütte olay yok.</p>',
     read: "Her kartta yelpazenin en solundaki ve en sağındaki kurumun başlığı; sarı sözcükler ikisinde farklı olanlar.",
@@ -414,7 +408,8 @@ function orStyleAxes(P) {
 
 function orFindStyle() {
   var P = ADV.pca, pcSig = P.p1 < .05, side = P.rho1 > 0 ? "sağa" : "sola";
-  return { id: "dil-uslup",
+  return { id: "dil-uslup", t: "Yazma biçimi", q: "Yazma biçimi tarafa göre değişiyor mu?",
+    a: pcSig ? "Evet: " + side + " yerleşik kurumlar bu teknikleri daha sık kullanıyor." : "Belirgin bir fark görülmedi.",
     claim: pcSig ? "Kurumların başlık yazma biçimi yelpazedeki yerleriyle örtüşüyor: <b>" + side + " yerleşik</b> kurumlar çerçeveleme yapılarını daha sık kullananlar tarafında toplanıyor."
       : "Kurumların başlık yazma biçimi ile yelpazedeki yerleri arasında belirgin bir örtüşme görülmedi.",
     viz: fig("adv-b", "1. bileşen × 2. bileşen · nokta rengi yerleşim", { legend: legendHTML([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }]) }) +
@@ -437,10 +432,6 @@ function orQuoteOutlets(x, q) {
   if (!t || !e) return out;
   e.a.forEach(function (i) { var a = ART[i]; if (a && trFold(a.t).indexOf(t) >= 0 && out.indexOf(a.s) < 0) out.push(a.s); });
   return out;
-}
-function orDil() {
-  var fs = [orFindRange(), orFindLoaded(), orFindTop20(), orFindWords(), orFindStyle(), orFindYZConcepts(), orFindYZWording(), orFindYZHeat()];
-  return orPage("dil", fs, orExamples("dil"));
 }
 
 /* ======================================================= anlati */
@@ -473,7 +464,7 @@ function orFindDims() {
   var nAi = orAnKeys("ai").length, c0 = Math.round(sh[ord[0]] * n), cl = ord[ord.length - 1];
   var viz = '<div class="or-ctl"><span class="or-cl">Hafta</span>' + chip("all", "Hepsi", true) + chip("hand", "Elle kodlanan", false) + chip("ai", "YZ ile kodlanan " + yzBadge(true), false) +
     ws.map(function (w) { return chip(w.k, esc(w.l), false); }).join("") + '</div><div id="or-an">' + orAnBars("all") + "</div>";
-  return { id: "anlati-boyut",
+  return { id: "anlati-boyut", t: "Ayrışma", q: "Kurumlar hikâyenin neresinde ayrılıyor?", a: "En çok “" + esc(NDL[ord[0]]) + "” boyutunda: " + orN(n) + " olayın " + orNS(c0, "de") + ".",
     claim: "Kodlanan <b>" + orN(n) + "</b> olayın " + (c0 === n ? "hepsinde" : "<b>" + orNS(c0, "de") + "</b>") + " kurumlar “" + esc(NDL[ord[0]]) + "” boyutunda ayrıştı; “" + esc(NDL[cl]) + "” boyutunda ayrıştıkları olay yalnızca <b>" + orN(Math.round(sh[cl] * n)) + "</b>.",
     viz: viz,
     read: "Her satır bir boyut; nokta, kurumların o boyutta ayrıştığı olayların payı. Üstten bir hafta seçince o hafta bütün olaylarla karşılaştırılır.",
@@ -516,12 +507,15 @@ function orFindBlame() {
     '<p class="or-hint">Her çizgi bir kurumun başlığında o aktörü sorumlu tuttuğu olaylar; kalınlık olay sayısı. Aynı aktöre bağlanan kurumlar bir araya toplanır.</p>', viz, "Kurum başına");
   var t0 = top[0] || { value: "—", left: 0, mid: 0, right: 0, none: 0 };
   var claim = "Başlıklarda en sık sorumlu tutulan taraf “" + esc(t0.value) + "”: <b>" + tot(t0) + "</b> kurum başlığında; yerleşimli olanların " + orNS(t0.right) + " sağdaki, " + orNS(t0.mid) + " merkezdeki, " + orNS(t0.left) + " soldaki kurumlardan.";
+  var ask = "Başlıklar en sık kimi sorumlu tutuyor?", ans = esc(t0.value) + ": " + tot(t0) + " kurum başlığında.";
   var read = "Her çizgi bir kurumdan, başlığında sorumlu tuttuğu aktöre gider; kalın çizgi daha çok olay. Bir düğüme " + orTap() + ": bağlantıları öne çıkar.", how = [];
   /* The actor most events share: compared inside the same events, because a raw count mostly shows which event had the most outlets. */
   var W = blameWithin(D.N, keys, bloc, "Belediye yönetimi"), sh = function (b) { return W[b][0] / W[b][1]; };
   if (W.keys.length >= 5 && W.left[1] >= 10 && W.right[1] >= 10) {
     var nAi = W.keys.filter(function (k) { return D.N[k].status === "agent_coded"; }).length, nW = W.keys.length;
     claim = "Aynı <b>" + nW + "</b> belediye haberinde sağ kurumların başlıklarının <b>" + orPcS(sh("right")) + "</b>, sol kurumlarınkinin <b>" + orPcS(sh("left")) + "</b> belediye yönetimini sorumlu tutuyor.";
+    ask = "Belediye haberinde kim belediyeyi sorumlu tutuyor?";
+    ans = "Sağda başlıkların " + orPcS(sh("right")) + ", solda " + orPcS(sh("left")) + ". Az sayıda başlık.";
     viz = '<p class="or-cap">Belediye yönetimini sorumlu tutan başlıkların payı</p>' + orShares([["left", "Sol"], ["mid", "Merkez"], ["right", "Sağ"]].filter(function (b) { return W[b[0]][1]; }).map(function (b) {
       return { b: b[0], t: b[1], v: sh(b[0]), n: orN(W[b[0]][1]) + " başlıktan " + orNS(W[b[0]][0]) }; })) +
       '<p class="or-hint">Az sayıda başlık: bu bir işaret, kesin bulgu değil.' + (nAi ? " " + nW + " olayın " + orNS(nAi) + " yapay zekâ ile kodlandı " + yzBadge() + "." : "") + "</p>" +
@@ -530,7 +524,7 @@ function orFindBlame() {
     how = ["Karşılaştırma: en az bir kurumun “Belediye yönetimi”ni sorumlu tuttuğu " + nW + " olay (" + W.keys.map(function (k) { return '<a class="lnk" href="#/anlati?t=olay&n=' + encodeURIComponent(k) + '">' + esc(narrName(k)) + "</a>"; }).join("; ") + "). Pay = bunu yapan başlık / o tarafın bu olaylardaki bütün başlıkları. Yerleşimi olmayan kurumlar: " + W.none[0] + " / " + W.none[1] + ".",
       "Bu aktör, veriye bakıldıktan sonra, birden çok olayda geçtiği için seçildi. Belediyedeki bir kişiyi anan başlıklar (“başkan yardımcıları” gibi) sayılmadı."];
   }
-  return { id: "anlati-sorumlu",
+  return { id: "anlati-sorumlu", t: "Sorumluluk", q: ask, a: ans,
     claim: claim,
     viz: viz,
     read: read,
@@ -553,7 +547,7 @@ function orFindTrend() {
       return '<td class="or-hm" style="--v:' + Math.round(v * 100) + '%" tabindex="0"' + orTip("<span class='k'>" + esc(NDL[d]) + " · " + esc(w.l) + "</span>" + c + " / " + w.keys.length + " olay · " + orP(v) + (w.coded === "agent" ? "<br>YZ ile kodlandı" : "<br>Elle kodlandı")) + ">" + Math.round(v * 100) + "</td>"; }).join("") + "</tr>"; }).join("");
   var sz = ws.map(function (w) { return w.keys.length; }), ai = ws.filter(function (w) { return w.coded === "agent"; }).length;
   var mv = NORD.map(function (d) { var xs = shs.map(function (s) { return s[d]; }); return { d: d, r: Math.max.apply(null, xs) - Math.min.apply(null, xs) }; }).sort(function (a, b) { return b.r - a.r; })[0];
-  return { id: "anlati-hafta",
+  return { id: "anlati-hafta", t: "Haftalar", q: "Ayrışma haftadan haftaya değişiyor mu?", a: "En çok “" + esc(NDL[mv.d]) + "” değişiyor.",
     claim: "<b>" + ws.length + "</b> haftada en çok oynayan boyut “" + esc(NDL[mv.d]) + "”: kurumların bu boyutta ayrıştığı olayların payı, en düşük ve en yüksek hafta arasında <b>" + dec(100 * mv.r, 0) + "</b> puan değişti.",
     viz: '<div class="scroller"><table class="or-tbl"><thead>' + head + "</thead><tbody>" + body + '</tbody></table></div><p class="or-hint">Hücre: haftanın kodlanmış olaylarında o boyutun odak olduğu olayların yüzdesi; koyu hücre yüksek paydır. ' +
       '<a class="lnk" href="#/anlati?t=olay">Haftanın anlatı haritasını aç →</a></p>',
@@ -561,10 +555,6 @@ function orFindTrend() {
     means: "Haftalık olay sayısı " + Math.min.apply(null, sz) + " ile " + Math.max.apply(null, sz) + " arasında; " + ai + " hafta yapay zekâ ile kodlandı " + yzBadge() + ", kalanı elle. " +
       "Kodlama yöntemi değiştiği için bu iki grup arasındaki sıçramalar gerçek bir değişimden olduğu kadar kodlama farkından da gelebilir; haftalar arası eğilim olarak okunmamalıdır. Her hafta o haftanın en çok kurumun verdiği olaylarından seçildi.",
     how: orHow(["Birim: hafta başına editörce reddedilmemiş kodlanmış olaylar. Hücre = odak boyutu olarak işaretlenen olay / haftanın olayları.", "YZ rozeti taşıyan haftalar yapay zekâ ile kodlandı; elle kodlananlarda her kurumun en çok paylaşılan başlığı okundu."], "anlati") };
-}
-
-function orAnlati() {
-  return orPage("anlati", [orFindDims(), orFindBlame(), orFindTrend()], orExamples("anlati"));
 }
 
 /* ======================================================= hiz */
@@ -605,7 +595,7 @@ function orFindLead() {
   var fast = ks.slice().sort(function (a, b) { return LL[b].firstShare - LL[a].firstShare; })[0];
   var cor = (function () { var r = function (a) { var o = a.map(function (v, i) { return [v, i]; }).sort(function (p, q) { return p[0] - q[0]; }), x = []; o.forEach(function (p, i) { x[p[1]] = i; }); return x; };
     var a = r(xs), b = r(ys), n = a.length, d = 0; for (var i = 0; i < n; i++) d += Math.pow(a[i] - b[i], 2); return 1 - 6 * d / (n * (n * n - 1)); })();
-  return { id: "hiz-ilk",
+  return { id: "hiz-ilk", t: "İlk veren", q: "En sık kim ilk veriyor?", a: esc(srcName(fast)) + ": verdiği olayların " + orPcS(LL[fast].firstShare, "de") + " ilk oydu.",
     claim: "Olayları en sık ilk veren kurum <b>" + srcA(fast) + "</b>: verdiği olayların <b>" + orPcS(LL[fast].firstShare, "de") + "</b> ilk oydu; tipik bir kurumda bu oran %" + Math.round(mx) + ".",
     viz: viz,
     read: "Her nokta bir kurum; sağa gittikçe daha sık ilk veren, yukarı çıktıkça ilk olmadığında daha geç yetişen.",
@@ -631,7 +621,8 @@ function orFindBlocLag() {
         ticks: (function () { var m = Math.ceil(Math.max.apply(null, rows.map(function (r) { return B[r[0]].medLag; })) / 60) * 60, t = []; for (var v = 0; v <= m; v += 60) t.push(v); return t; })(),
         fmt: function (v) { return v ? orN(v / 60) + " sa" : "0"; }, lw: 130, vw: 64, axis: "Pay satırlarındaki yatay çizgi %95 güven aralığıdır (Wilson, 1927); olay sayısı az olan yönde aralık geniştir." });
   var lr = B["left>right"], rl = B["right>left"];
-  return { id: "hiz-blok", guess: lr && rl && { q: "Soldaki bir kurumun ilk verdiği olayların yüzde kaçını sağdan en az bir kurum da verdi?", v: lr.coveredShare },
+  return { id: "hiz-blok", t: "Karşı taraf", q: "Karşı taraf da haberi veriyor mu?",
+    a: lr && rl ? "Solun ilk verdiklerinin " + orPcS(lr.coveredShare, "i") + " sağ, sağınkilerin " + orPcS(rl.coveredShare, "i") + " sol da verdi." : "Bu dönemde veri yok.", guess: lr && rl && { q: "Soldaki bir kurumun ilk verdiği olayların yüzde kaçını sağdan en az bir kurum da verdi?", v: lr.coveredShare },
     claim: lr && rl ? "Soldaki bir kurumun ilk verdiği olayların <b>" + orPcS(lr.coveredShare, "i") + "</b> sağdan en az bir kurum da verdi; sağın ilk verdiklerinin <b>" + orPcS(rl.coveredShare, "i") + "</b> soldan biri verdi." : "Blok geçişi verisi yok.",
     viz: viz,
     read: "Her satır bir yön; üstte karşı bloktan en az bir kurumun da verdiği olayların payı, altta karşı bloğun ne kadar sonra yetiştiği.",
@@ -654,7 +645,8 @@ function orFindGap() {
     axis: "Satırlar farka göre sıralı (sağdaki sayı, iki pay arasındaki fark, puan). Dolu nokta sağdaysa kurumun başlıkları spotlarından daha sert." }) + (top.length ? '<h2 class="or-h4">En büyük farklar</h2><div class="xcmp-list">' + top.map(function (x) { var a = ART[x.i];
     return '<section class="xcmp-i"><p class="eyebrow">' + srcA(a.s) + " · " + fmtDT(a.d) + " · başlık " + a.v + ", spot " + a.lv + '</p><p><a class="hlnk" href="' + esc(artUrl(a)) + '" target="_blank" rel="noopener">' + esc(a.t) + '</a></p><p class="xsmall">' + esc(x.l) + "</p></section>"; }).join("") + "</div>" : "");
   var neg = ks.filter(function (s) { return O[s].mean < 0; }).length, hi = ks[0], lo = ks[ks.length - 1];
-  return { id: "hiz-spot",
+  return { id: "hiz-spot", t: "Başlık ve spot", q: "Başlık, haberin kendisinden yüklü mü?",
+    a: "Seyrek: böyle haberler en çok " + esc(srcName(hi)) + orLoc(srcName(hi)) + ", " + orPc(O[hi].hotter) + ".",
     claim: "Başlığı, haberin kendi spotundan belirgin biçimde daha yüklü olan haberler <b>" + srcA(hi) + "</b>" + orLoc(srcName(hi)) + " " + orPc(O[hi].hotter) + ", <b>" + srcA(lo) + "</b>" + orLoc(srcName(lo)) + " " +
       (O[lo].hotter < .005 ? "%1’in altında" : orPc(O[lo].hotter)) + ".",
     viz: viz,
@@ -669,7 +661,7 @@ function orFindFollow() {
   var F = g6FollowData(), top = F.all.slice().sort(function (a, b) { return b.n - a.n; })[0];
   var cross = F.all.filter(function (x) { var p = bloc(x.a), q = bloc(x.b); return (p === "left" && q === "right") || (p === "right" && q === "left"); })
     .reduce(function (t, x) { return t + x.n; }, 0), tot = F.all.reduce(function (t, x) { return t + x.n; }, 0) || 1;
-  return { id: "hiz-ag",
+  return { id: "hiz-ag", t: "Ardından gelen", q: "Kim kimin ardından veriyor?", a: top ? "En sık " + esc(srcName(top.a)) + ", ardından " + esc(srcName(top.b)) + ": " + orN(top.n) + " olayda." : "Bu dönemde veri yok.",
     claim: top ? "En sık tekrar eden sıra <b>" + srcA(top.a) + " → " + srcA(top.b) + "</b>: " + orN(top.n) + " olayda önce " + srcA(top.a) + " verdi, " +
       srcA(top.b) + " tipik olarak " + dur5(median5(top.lags.slice())) + " sonra." : "Sıra verisi yok.",
     read: "Her nokta bir kurum; ok önce verenden sonra verene gider, kalın ok daha çok olay. Bir oka " + orTap() + ": kaç olay, ne kadar sonra.",
@@ -684,7 +676,6 @@ function orFindFollow() {
     how: orHow(["Birim: en az 5 kurumun verdiği olaylar (resmî ilanlar hariç). Her olayda ilk başlığı atan kurumdan, ilk başlığını ne kadar sonra atarsa atsın her kuruma bir ok sayılır.",
       "Gösterilen oklar: her kurum için onu en sık önceleyen iki kurum ve bütün ağın en sık 24 sırası. Gecikme ortancadır."], "veri") };
 }
-function orHiz() { return orPage("hiz", [orFindLead(), orFindFollow(), orFindBlocLag(), orFindGap()], orExamples("hiz")); }
 
 function orExamples(q) {
   var ev = orEvents().filter(function (e) { return e.s.length >= 5; }), top = function (f) { return ev.filter(f).sort(function (a, b) { return b.s.length - a.s.length; })[0]; };
@@ -699,23 +690,6 @@ function orExamples(q) {
   var fill = ev.slice().sort(function (a, b) { return b.s.length - a.s.length; });
   for (var i = 0; pick.length < 3 && i < fill.length; i++) add(fill[i]);
   return pick.slice(0, 3);
-}
-
-function orSecim() {
-  var fs = [orFindCoverage(), orFindBlind(), orFindAgenda(), orFindTopics(), orFindWeekly(), orFindYZWhere()];
-  return orPage("secim", fs, orExamples("secim"));
-}
-
-function pgOruntu(q) {
-  if (q && q.q === "yz" && q.k) return orYZDetail(q);  /* a concept's findings; not a tab of its own */
-  var k = OR_PAGES[q && q.q] ? q.q : "genel";
-  if (k === "genel") return orGenel();
-  if (k === "secim") return orSecim();
-  if (k === "dil") return orDil();
-  if (k === "anlati") return orAnlati();
-  if (k === "hiz") return orHiz();
-  if (k === "sozcuk") return orSozcuk();
-  return orSecim();
 }
 
 /* ---- after-render wiring ---- */
@@ -751,51 +725,19 @@ function orWire(root) {
 }
 function orPut(id, node) { var t = document.getElementById(id); if (t && node) t.appendChild(node); }
 
-function wireOruntu(q, f) {
+function wireOruntu(f) {
   var root = document.getElementById("view"); if (!root) return;
   orWire(root); wireGo(root);
-  if (f) setTimeout(function () { var t = document.getElementById(f); if (t) t.scrollIntoView({ block: "start" }); }, 30);
-  q = OR_PAGES[q] ? q : "genel";
-  aiMount(root);
-  if (q === "hiz") orLabels(root);
-  if (q === "belediye") beWire(root);
-  if (q === "secim") {
-    orPut("adv-a", advHeat());
-  }
-  if (q === "anlati" && !root._ora) {
-    root._ora = 1;
-    root.addEventListener("click", function (ev) {
-      var b = ev.target.closest && ev.target.closest("[data-an]"); if (!b) return;
-      [].forEach.call(root.querySelectorAll("[data-an]"), function (x) { x.setAttribute("aria-pressed", x === b); });
-      var t = document.getElementById("or-an"); if (t) { vzSwap(t, orAnBars(b.getAttribute("data-an"))); wireGo(t); }
-    });
-  }
-  if (q === "dil") {
-    orPut("adv-b", advScatter());
-    if (!root._ord) {
-      root._ord = 1;
-      root.addEventListener("click", function (ev) {
-        var b = ev.target.closest && ev.target.closest("[data-lm],[data-ls],[data-tf]"); if (!b) return;
-        if (b.hasAttribute("data-tf")) {
-          [].forEach.call(root.querySelectorAll("[data-tf]"), function (x) { x.setAttribute("aria-pressed", x === b); });
-          var t = document.getElementById("or-t20"); if (t) t.innerHTML = orTop20Html(b.getAttribute("data-tf"));
-        } else {
-          if (b.hasAttribute("data-lm")) ORD.lang.metric = b.getAttribute("data-lm"); else ORD.lang.sort = b.getAttribute("data-ls");
-          var l = document.getElementById("or-lang"); if (l) { vzSwap(l, orLangHtml()); wireGo(l); }
-        }
-      });
-    }
-  }
-  if (!root._orc) {
-    root._orc = 1;
-    root.addEventListener("click", function (ev) {
-      var b = ev.target.closest && ev.target.closest(".or-col"); if (!b) return;
-      var set = b.getAttribute("data-set"), d = document.getElementById("or-d-" + set), S = ORD.cols && ORD.cols[set]; if (!d || !S) return;
-      var on = b.getAttribute("aria-pressed") !== "true";
-      [].forEach.call(root.querySelectorAll('.or-col[data-set="' + set + '"]'), function (x) { x.setAttribute("aria-pressed", "false"); });
-      b.setAttribute("aria-pressed", on);
-      d.innerHTML = S.detail(on ? S.bins[+b.getAttribute("data-bin")] : null);
-      wireGo(d);
-    });
-  }
+  if (f) setTimeout(function () { orShow(f); }, 30);
+  aiMount(root); orLabels(root);
+  if (document.getElementById("be-rows")) beWire(root);
+  if (document.getElementById("adv-a")) orPut("adv-a", advHeat());
+  if (document.getElementById("adv-b")) orPut("adv-b", advScatter());
+  if (root._ora) return; root._ora = 1;
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-an],[data-tf]"); if (!b) return;
+    var k = b.hasAttribute("data-an") ? "data-an" : "data-tf", t = document.getElementById(k === "data-an" ? "or-an" : "or-t20");
+    [].forEach.call(root.querySelectorAll("[" + k + "]"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    if (t && k === "data-an") { vzSwap(t, orAnBars(b.getAttribute(k))); wireGo(t); } else if (t) t.innerHTML = orTop20Html(b.getAttribute(k));
+  });
 }
