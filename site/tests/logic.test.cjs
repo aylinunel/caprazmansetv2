@@ -69,6 +69,14 @@ test("topByDay", () => {
   const r = L.topByDay([e("a", "2026-09-01T05:00", 3), e("b", "2026-09-01T09:00", 5), e("c", "2026-09-01T10:00", 5), e("d", "2026-09-03T01:00", 1)], ["2026-09-01", "2026-09-02", "2026-09-03"]);
   assert.deepEqual(r.map((x) => x && x.i), ["b", null, "d"]);
 });
+test("weekDots", () => {
+  const dots = (xs, ns, room) => L.weekDots(xs, ns, (n) => 100 - n, () => room, () => room, 5, () => 0, () => 50);
+  assert.deepEqual(dots([10, 30], [5, 5], 10), [[10, 95], [30, 95]]); /* room for both: nothing moves */
+  const p = dots(Array(12).fill(20), Array(12).fill(5), 5);
+  p.forEach((a, i) => { assert.ok(Math.abs(a[1] - 95) <= 5 && a[0] >= 0 && a[0] <= 50); p.slice(i + 1).forEach((b) => assert.ok(Math.abs(a[0] - b[0]) >= 5 || Math.abs(a[1] - b[1]) >= 5)); });
+  assert.deepEqual(dots([20, 20, 20], [5, 6, 7], 0), [[20, 95], [20, 94], [20, 93]]); /* each count has its own row */
+  assert.ok(dots(Array(40).fill(48), Array(40).fill(5), 0).every((a) => a[0] <= 50)); /* a full day overlaps, it never spills into the next */
+});
 test("yzText", () => {
   const f = { mechanisms: [{ role: "advocate", text: "Birinci. İkinci." }], alternatives: [{ role: "skeptic", text: "Şüphe bir. Şüphe iki." }] };
   assert.equal(L.yzText(f, { status: "rejected" }), null);

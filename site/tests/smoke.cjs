@@ -612,12 +612,12 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const m = await q(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector(".hm-mast h1")); const b = r.getBoundingClientRect();
         return { l: b.left, r: innerWidth - b.right, h1: document.querySelector(".hm-mast h1").textContent, over: document.documentElement.scrollWidth > innerWidth,
           steps: [...document.querySelectorAll("[data-hm-go]")].map((a) => a.dataset.hmGo).join(), there: [...document.querySelectorAll("[data-hm-go]")].every((a) => document.getElementById(a.dataset.hmGo)),
-          fields: [...document.querySelectorAll(".hm-field")].map((c) => c.width > 0 && c.clientHeight > 20).join(), top: document.querySelectorAll(".hm-lead,.hm-rest li").length,
+          top: document.querySelectorAll(".hm-lead,.hm-rest li").length,
           news: [...document.querySelectorAll(".hm-end a")].map((a) => a.getAttribute("href")).join(), foot: (document.querySelector(".xfoot-b .mono") || {}).textContent, text: document.querySelector(".hm").innerText }; });
       if (m.l < 0 || m.r < 0 || w > 860 && m.l + m.r > w * .08) fails.push(`${tag}: masthead does not fill the window: left ${m.l}, right ${m.r}`);
       if (m.h1 !== "Aynı olay, farklı manşet.") fails.push(`${tag}: masthead reads "${m.h1}"`);
       if (m.over) fails.push(`${tag}: home horizontal scroll`);
-      if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.fields !== "true" || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
+      if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
       if (m.news !== "#/olaylar,#/yontem,#/anlatim?t=teknik&f=dil-yz-kavram") fails.push(`${tag}: home end links wrong: ${m.news}`);
       if (!/^\d\.\d · statik anlık görüntü · \d{4}-\d\d-\d\d$/.test(m.foot)) fails.push(`${tag}: footer lacks the version or the build date: ${m.foot}`);
       if (/NaN|undefined|\[object|" \+ /.test(m.text)) fails.push(`${tag}: homepage text shows leaked code`);
@@ -637,9 +637,17 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         const go = await q(() => [Math.round(document.getElementById("bu-hafta").getBoundingClientRect().top), location.hash, document.documentElement.classList.contains("lenis")]);
         if (Math.abs(go[0]) > 90 || go[1] !== "#/" || !go[2]) fails.push(`${tag}: ladder did not glide to the week with Lenis (top, hash, lenis): ${go}`);
       }
+      /* the week chart: one dot per event, none outside the chart; a press picks the nearest event and the panel names it, the keys go from most outlets to fewest */
+      await (await page.$(".hm-wkc")).scrollIntoViewIfNeeded(); await until(page, () => document.querySelector(".hm-wkr") && CM.data.E.length && true); await sleep(300);
+      const wk = () => q(() => { const p = document.querySelector(".hm-wk .hm-day"), i = document.querySelector(".hm-wkc input"), t = (p.querySelector("h3 a") || {}).textContent; return { t, n: parseInt(p.querySelector(".hm-big").textContent), v: +i.value, says: !!t && i.getAttribute("aria-valuetext").startsWith(t) }; });
+      const all = await q(() => { const b = document.querySelector(".hm-wks").getBoundingClientRect(), c = [...document.querySelectorAll(".hm-wks circle:not(.hm-wkr)")]; return [c.length === CM.data.T.home.n, c.every((x) => { const r = x.getBoundingClientRect(); return r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom; }), document.querySelectorAll(".hm-wks .on").length].join(); });
+      if (all !== "true,true,10") fails.push(`${tag}: week chart dots (one per event, all inside, dark ones): ${all}`);
+      const w0 = await wk(), dot = await q(() => { const c = document.querySelector(".hm-wks circle:not(.on)").getBoundingClientRect(); return [c.left + c.width / 2, c.top + c.height / 2]; });
+      await page.mouse.click(...dot); const w1 = await wk(); await page.focus(".hm-wkc input"); await page.keyboard.press("Home"); const w2 = await wk(); await page.keyboard.press("ArrowRight"); const w3 = await wk();
+      if (!w1.says || !w2.says || !w3.says || w1.t === w0.t || w2.v !== 0 || w3.v !== 1 || w2.n < w3.n || w3.n < w1.n) fails.push(`${tag}: week chart choice: ${JSON.stringify([w0, w1, w2, w3])}`);
       /* the day strip: a press picks its day, the keys and the button move one day, the panel and the spoken text follow */
       const strip = await page.$(".hm-strip"); await strip.scrollIntoViewIfNeeded(); await sleep(400);
-      const box = await strip.boundingBox(), day = () => q(() => { const r = document.querySelector(".hm-strip input"), b = [...document.querySelectorAll(".hm-bars i")]; return [r.value, b.findIndex((x) => x.classList.contains("on")), r.getAttribute("aria-valuetext").startsWith(document.querySelector(".hm-day .hm-big").textContent + ":"), b.length === Object.keys(CM.data.meta.perDay).length].join(); });
+      const box = await strip.boundingBox(), day = () => q(() => { const r = document.querySelector(".hm-strip input"), b = [...document.querySelectorAll(".hm-bars i")]; return [r.value, b.findIndex((x) => x.classList.contains("on")), r.getAttribute("aria-valuetext").startsWith(document.querySelector(".hm-days .hm-day .hm-big").textContent + ":"), b.length === Object.keys(CM.data.meta.perDay).length].join(); });
       await page.mouse.click(box.x + 1, box.y + 30); const d0 = await day(); await page.focus(".hm-strip input"); await page.keyboard.press("ArrowRight"); const d1 = await day(); await page.click('[data-hm-day="1"]'); const d2 = await day();
       if ([d0, d1, d2].join(" ") !== "0,0,true,true 1,1,true,true 2,2,true,true") fails.push(`${tag}: day strip ${d0} / ${d1} / ${d2}`);
       /* a week with no stories still draws */
