@@ -1962,7 +1962,10 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
 .hm-all summary::before,.hm-pm::before{content:"+";font:400 var(--fs-h3)/1.2 var(--ff-m);margin-right:12px}[open]>summary::before,[open]>summary .hm-pm::before{content:"−"}.hm-pm::before{margin:0}
 .hm-all ul{list-style:none;margin:0;columns:2;column-gap:48px;padding:8px 0 20px}.hm-all li{break-inside:avoid;padding:10px 0;display:grid}
 /* 3 · the week */
-.hm-field{display:block;width:100%}
+.hm-wkc{position:relative;height:400px;margin-top:8px}.hm-wkc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.hm-wkc:has(input:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+.hm-wks{height:100%;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hm-wks svg{display:block}
+.hm-wks circle{fill:color-mix(in srgb,var(--muted) 72%,var(--paper))}.hm-wks .on{fill:var(--ink);stroke:var(--paper);stroke-width:1.5}.hm-wks .hm-wkr{fill:none;stroke:var(--ink);stroke-width:2}
+.hm-wks text{font:400 var(--fs-s) var(--ff-b);fill:var(--ink2);font-variant-numeric:tabular-nums lining-nums}.hm-wkd{stroke:var(--line)}.hm-wkg{stroke:var(--line2);stroke-dasharray:2 4}
 /* the season as a strip of days; the panel keeps room for all but the longest headlines, so the strip stays put under the finger */
 .hm-day{display:grid;grid-template-columns:7fr 24fr;gap:12px 32px;min-height:168px}.hm-day .hm-big{white-space:nowrap}.hm-day h3{font-size:var(--fs-t);max-width:26em}.hm-day h3 a{text-decoration-thickness:1px;text-underline-offset:.18em}.hm-day .hm-units .hm-sq{width:12px;height:12px}
 .hm-strip{position:relative;height:64px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}.hm-strip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
@@ -1995,7 +1998,7 @@ canvas.dm-word{position:absolute;left:0;top:0;width:100%;height:100%;pointer-eve
   .hm-ladder{position:static}.hm-ladder a{flex-direction:column;gap:2px;padding:8px 6px 6px 0;font-size:var(--fs-s);line-height:1.25}.hm-ladder b{font-size:var(--fs-h3)}
   .hm-score{grid-template-columns:1fr 1fr;gap:18px 10px;align-items:stretch}.hm-scale{grid-column:1/-1;order:3}.hm-read{grid-template-columns:1fr;padding:11px 12px;align-content:start;gap:4px}.hm-read .hm-n{grid-row:auto}
   .hm-lede{display:block;font-size:var(--fs-m)}
-  .hm-day{grid-template-columns:minmax(0,1fr);align-content:start;min-height:250px}
+  .hm-wkc{height:376px}.hm-day{grid-template-columns:minmax(0,1fr);align-content:start;min-height:250px}.hm-wk .hm-day{min-height:220px}
   .hm-sh,.hm-ev,.hm-week,.hm-find,.hm-find2{grid-template-columns:minmax(0,1fr);gap:20px}.hm-sh{gap:12px;margin-bottom:22px}.hm-week{gap:32px}.hm-find{margin-top:36px}.hm-find2{gap:36px;margin-top:40px}
   .hm-panel{order:0;position:sticky;top:72px;z-index:2}.hm-pin{position:static;padding:16px}.hm-phl{margin:6px 0 8px;font-size:var(--fs-h3)}
   .hm-all ul{columns:1}.hm-rest,.hm-gapst{grid-area:auto}.hm-gapst{order:3}.hm-rest details>:not(summary){margin-left:0}.hm-rest summary{grid-template-columns:34px 1fr 16px}

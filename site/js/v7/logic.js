@@ -436,7 +436,27 @@ function homeStories(events, lastDay, firsts, bloc) {
   var top = rows.slice(0, 10).map(function (r) { return [r.e.i, gaps[r.e.i] || null]; }), skip = {};
   top.forEach(function (t) { skip[t[0]] = 1; }); if (twin) skip[twin.e] = 1;
   var gap = Object.keys(gaps).filter(function (i) { return !skip[i]; }).map(function (i) { return gaps[i]; }).sort(function (x, y) { return y.gap - x.gap; })[0] || null;
-  return { from: from, n: week.length, twin: twin, twins: twins.length, say: say, top: top, gap: gap };
+  var byTime = week.slice().sort(function (a, b) { return a.f < b.f ? -1 : a.f > b.f ? 1 : a.i < b.i ? -1 : 1; });
+  return { from: from, n: week.length, week: { i: byTime.map(function (e) { return e.i; }), f: byTime.map(function (e) { return e.f; }), n: byTime.map(function (e) { return e.s.length; }) }, twin: twin, twins: twins.length, say: say, top: top, gap: gap };
+}
+/* Dots of the week chart. Each event wants its own minute (x) on the row of its outlet count (y); where that place is taken it moves to the
+   nearest free place, up or down inside its row's band (up[n], down[n] pixels) or sideways. step: one dot and its gap. No dot leaves its own day, lo(k) to hi(k). Rows arrive in time order. */
+function weekDots(xs, ns, y, up, down, step, lo, hi) {
+  var taken = {};
+  return xs.map(function (x0, k) {
+    var n = ns[k], best = null, a = Math.floor(up(n) / step), b = Math.floor(down(n) / step);
+    for (var j = 0; j <= Math.max(a, b); j++) [j, -j].forEach(function (l, twice) { /* l > 0: above the row */
+      if (twice && !j || l > a || -l > b) return;
+      var row = taken[n + "," + l] = taken[n + "," + l] || [], free = function (x) { return x >= lo(k) && x <= hi(k) && row.every(function (t) { return Math.abs(t - x) >= step - 1e-6; }); };
+      [x0].concat(row.map(function (t) { return t + step; }), row.map(function (t) { return t - step; })).forEach(function (x) {
+        var c = Math.abs(x - x0) + Math.abs(l) * step;
+        if ((!best || c < best.c) && free(x)) best = { c: c, x: x, l: l, row: row };
+      });
+    });
+    if (!best) return [Math.max(lo(k), Math.min(hi(k), x0)), y(n)]; /* a day with no room left: the dots overlap */
+    best.row.push(best.x);
+    return [best.x, y(n) - best.l * step];
+  });
 }
 function blameDiffers(narr) {
   var seen = {};
@@ -1204,7 +1224,7 @@ function cleanQuote(q, names) {
   return t;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { muniFacts: muniFacts, cleanQuote: cleanQuote, placeLabels: placeLabels, dotsOf: dotsOf, topByDay: topByDay, sameStory: sameStory, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
+  module.exports = { muniFacts: muniFacts, cleanQuote: cleanQuote, placeLabels: placeLabels, dotsOf: dotsOf, topByDay: topByDay, weekDots: weekDots, sameStory: sameStory, dietLean: dietLean, matchWords: matchWords, searchRank: searchRank, rankBy: rankBy, silentOutlets: silentOutlets, ownerSameText: ownerSameText, headTags: headTags, quoteKinds: quoteKinds, isKurmanji: isKurmanji, grammarCounts: grammarCounts, sideWords: sideWords, respectCounts: respectCounts, RESPECT_ACTORS: RESPECT_ACTORS, batchMinutes: batchMinutes, aaCompare: aaCompare, headGroups: headGroups, narrQualityLine: narrQualityLine, blindKey: blindKey, blindDone: blindDone, blindOpen: blindOpen, blindProgress: blindProgress, blindHidden: blindHidden, blindItemHtml: blindItemHtml, BLIND_FIELDS: BLIND_FIELDS,
     leadEvent: leadEvent, deskDoc: deskDoc, deskQueue: deskQueue, deskStats: deskStats, DESK_REASONS: DESK_REASONS, DESK_VERDICTS: DESK_VERDICTS, profileSig: profileSig, profileKey: profileKey, profileDistance: profileDistance, MEDIA_CONCEPTS: MEDIA_CONCEPTS, findingGroups: findingGroups, mediaCoverage: mediaCoverage, mediaRuleCounts: mediaRuleCounts, reviewValid: reviewValid, reviewState: reviewState, reviewOrder: reviewOrder, reviewsExport: reviewsExport, biasBrief: biasBrief, anPage: anPage, anEmpty: anEmpty, narrHabits: narrHabits, narrFindings: narrFindings, findingWeeks: findingWeeks, findingEvidence: findingEvidence, narrTimeline: narrTimeline, narrMatrix: narrMatrix, trFold: trFold, weekEvents: weekEvents, pickWeek: pickWeek, narrGroups: narrGroups, orderOutlets: orderOutlets,
     dimShares: dimShares, blameByBloc: blameByBloc, blameWithin: blameWithin, yzText: yzText, ilanSearch: ilanSearch, redirectRoute: redirectRoute, safeDecode: safeDecode, NAV_SUB: NAV_SUB, yontemAnchor: yontemAnchor, homeStories: homeStories, serviceEvent: serviceEvent, tellingWords: tellingWords, headDiff: headDiff, headWords: headWords, outletKisaca: outletKisaca, recentSplits: recentSplits, blameDiffers: blameDiffers, GLOSSARY: GLOSSARY, glossTerms: glossTerms, pNums: pNums, pStack: pStack, pSplitPoints: pSplitPoints,
     axisDist: axisDist, partyRank: partyRank, compileAliases: compileAliases, matchParties: matchParties, mentionStats: mentionStats, mentionShares: mentionShares, toneCell: toneCell, PARTI_ALIAS: PARTI_ALIAS,

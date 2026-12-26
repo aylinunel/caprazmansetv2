@@ -75,7 +75,7 @@ function d3Load(cb) {
   var i = 0, next = function () {
     var s = scriptTag(D3_SRC[i++]);
     s.onload = function () { var q = D3Q; D3Q = null; q.forEach(function (f) { f(); }); };
-    s.onerror = function () { if (i < D3_SRC.length) next(); else { D3Q = null; [].forEach.call(document.querySelectorAll(".ai-d3,.cz"), function (b) { b.innerHTML = '<p class="ai-fail">Grafik yüklenemedi; aynı veri “Tabloyu göster” altında.</p>'; }); } };
+    s.onerror = function () { if (i < D3_SRC.length) next(); else { D3Q = null; [].forEach.call(document.querySelectorAll(".ai-d3,.cz"), function (b) { b.innerHTML = '<p class="ai-fail">Grafik yüklenemedi; aynı veri “Tabloyu göster” altında.</p>'; }); [].forEach.call(document.querySelectorAll(".hm-wks"), function (b) { b.innerHTML = '<p class="ai-fail">Grafik yüklenemedi; haftanın öne çıkan olayları aşağıda.</p>'; }); } };
     document.head.appendChild(s);
   };
   next();
