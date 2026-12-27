@@ -1,0 +1,147 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Samimi anların yaşandığı buluşmada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıcak bir anlatım var, fakat bu duyguyla verilen bir karar ya da risk değerlendirmesi yok.",
+   "alternative_explanation": "Buluşmanın havasını betimleyen bir ifade.",
+   "missing_context": [
+    "Bu duygunun etkilediği bir yargı."
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "samimi bir sohbet gerçekleştirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sohbet olumlu niteleniyor, ama buradan başka bir alana, örneğin yönetim başarısına, geçilmiyor.",
+   "alternative_explanation": "Olumlu izlenim yalnız ziyaretin kendisiyle sınırlı.",
+   "missing_context": [
+    "İkinci ve ayrı bir olumlu yargı."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ankara'da bir kafede vatandaşlarla sohbet etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ziyaret farklı sözlerle anlatılıyor; ifadeye bağlı bir tercih ya da yargı değişimi aktarılmıyor.",
+   "alternative_explanation": "Üslup farkı tek başına bilişsel etki kanıtı değildir.",
+   "missing_context": [
+    "Okur değerlendirmesinin sunuma göre değiştiğine ilişkin kanıt."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Minik kızın elini öptüğü anlar kamerada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal bir görüntü öne alınıyor; bu görüntüye dayandırılan bir sonuç yok.",
+   "alternative_explanation": "Görüntülü haberde dikkat çeken anın seçilmesi olağandır.",
+   "missing_context": [
+    "Görüntünün etkilediği bir yargı ya da seçim."
+   ]
+  }
+ ]
+}

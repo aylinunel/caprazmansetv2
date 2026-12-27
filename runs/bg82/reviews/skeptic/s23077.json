@@ -1,0 +1,103 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda 5 üst düzey atama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığında bir görevden alma, 5 üst düzey atama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı farklı öğelerle özetliyor; ancak metinde bu sunum farkına dayanan bir tercih ya da yargı yok.",
+   "alternative_explanation": "Başlık kısaltması ve editoryal seçim; kararın iki parçasından biri ya da ikisi birden yazılmış.",
+   "missing_context": [
+    "Okurun veya bir karar vericinin sunuma göre değişen değerlendirmesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Finansal Piyasalar Genel Müdürü görevden alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görevden alma bazı başlıklarda öne çıkıyor, fakat metin bu ayrıntıyı bir yargının gerekçesi yapmıyor.",
+   "alternative_explanation": "Üst düzey bir görevden alma haber değeri taşıdığı için öne alınmış olabilir.",
+   "missing_context": [
+    "Göze çarpan ayrıntının bir kararı etkilediğini gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde severek yapılan bir etkinlik, ona bağlı ödül ya da ödül sonrası azalma yok.",
+   "alternative_explanation": "Haber yalnızca idari atama kararlarını aktarıyor.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

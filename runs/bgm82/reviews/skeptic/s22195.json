@@ -1,0 +1,247 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona’nın ölümüne ilişkin davada doktoruna 10 yıl hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüne ilişkin davada 6 sağlık çalışanına hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem aynı: mahkemenin hapis cezası vermesi. Biri özel doktoru ve 10 yılı, öteki altı kişilik ekibin tümünü başa alıyor.",
+   "alternative_explanation": "En ağır ceza ile toplam hükmün özetlenmesi yalnızca ayrıntı seçimi olabilir.",
+   "missing_context": [
+    "Gerekçeli karar ve cezaların tam listesi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüyle ilgili şok gerçek",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümünde 6 kişiye hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurum mahkûmiyeti kendi sözüyle \"şok gerçek\" diye sunuyor; başka kurum aynı hükmü nitelemesiz veriyor.",
+   "alternative_explanation": "İlgi çekmeye yönelik kalıplaşmış başlık dili.",
+   "missing_context": [
+    "Kararın beklenip beklenmediği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mahkeme ceza yağdırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Mahkeme, Maradona'nın ölümünde ihmal bulduğu 6 sağlıkçıya hapis cezası verdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı hüküm için \"ceza yağdırdı\" ve \"hapis cezası verdi\" deniyor; ilki bolluk ve sertlik çağrışımı taşıyor.",
+   "alternative_explanation": "\"Ceza yağdırdı\" adliye haberlerinde yaygın bir kalıp.",
+   "missing_context": [
+    "Verilen cezaların tam dökümü"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Arjantinli eski futbolcu Diego Armando Maradona",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Arjantinli efsane futbolcu Diego Armando Maradona",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi \"eski futbolcu\" ve \"efsane futbolcu\" diye anılıyor; ikincisi övgü içerse de meşruiyet yargısı taşıdığı açık değil.",
+   "alternative_explanation": "\"Efsane\" Maradona için yerleşik ve geniş kabul gören bir sıfat.",
+   "missing_context": [
+    "Sanıklar için kullanılan sıfatların karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüyle ilgili şok gerçek: 6 kişi mahkum edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "bir sanık hakkında beraat kararı verildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek belirgin seçim \"şok gerçek\" nitelemesi; aynı spot beraat kararını da vererek ortak bir yön oluşturmuyor.",
+   "alternative_explanation": "Dikkat çekici başlık altında olağan bir özet.",
+   "missing_context": [
+    "Haberin gövdesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Temyiz süreci devam ettiği için sanıklar, kararlar kesinleşmeden cezaevine gönderilmeyecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Karar yargı süreci içinde açıklanıyor; bunun geniş bir kurumsal bağlam mı yoksa hükmün kendi durumu mu olduğu belirsiz.",
+   "alternative_explanation": "Temyiz bilgisi kararın hemen doğurduğu hukuki sonucu açıklıyor.",
+   "missing_context": [
+    "Arjantin temyiz usulüne ilişkin bilgi"
+   ]
+  }
+ ]
+}

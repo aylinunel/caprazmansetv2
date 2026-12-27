@@ -1,0 +1,220 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı dil var, ancak bu dilin bir yargıya ya da seçime temel yapıldığı gösterilmiyor.",
+   "alternative_explanation": "Spor haberciliğinde dikkat çekici başlık alışkanlığı.",
+   "missing_context": [
+    "Çarpıcı ayrıntının ölçütlerin yerine geçtiği bir karar"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'itibar kaybı yaşadım' dedi ve istifa etti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hiçbir konuda fikir birliği içinde çalışamadıklarını söyledi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İstifa bir yakınmayla birlikte aktarılıyor, fakat metin çalışma uyuşmazlığı gibi somut gerekçeler de veriyor.",
+   "alternative_explanation": "Karar, uzun süren fikir ayrılıklarının sonucu olabilir.",
+   "missing_context": [
+    "Basın toplantısının tam metni"
+   ]
+  },
+  {
+   "card_id": "self-serving-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "bırakma gerekçesi: Etkisizleştirildim",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Göktürk olumsuz sonucu dış etkene bağlıyor; olumlu bir sonucu kendine mal ettiği eşleşen bir ifade yok.",
+   "alternative_explanation": "Yönetim içinde gerçekten yetkisiz bırakılmış olabilir.",
+   "missing_context": [
+    "Göktürk’ün kendi payına ilişkin sözleri",
+    "Yönetimin yanıtı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Barış Göktürk istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa farklı tonda sunuluyor, ancak sunuma bağlı bir tercih ya da yargı değişimi yer almıyor.",
+   "alternative_explanation": "Kurumların başlık üslubu farklı.",
+   "missing_context": [
+    "Okur değerlendirmesine ilişkin karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım’a inandım",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir güven ifadesi var; bu güvenin hangi özellikten hangi ilgisiz yargıya taştığı belirtilmiyor.",
+   "alternative_explanation": "Söz, tutulmayan vaatlere yönelik hayal kırıklığını anlatıyor olabilir.",
+   "missing_context": [
+    "Güvenin dayandığı gerekçe"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "görevinden istifa ettiğini açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görevden ayrılma, dış ödülün kaldırılmasıyla azalan bir gönüllü etkinlik olarak anlatılmıyor.",
+   "alternative_explanation": "İstifa yönetim içi anlaşmazlıkla açıklanıyor.",
+   "missing_context": [
+    "Ödül ve motivasyon verisi"
+   ]
+  }
+ ]
+}

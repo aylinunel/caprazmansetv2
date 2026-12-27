@@ -1,0 +1,257 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "A Milli Takım'dan Sorumlu TFF Yöneticisi Tahir Ediz Kıray Gözaltına Alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TFF yöneticisi Tahir Ediz Kıray gözaltına alındı: 700 milyon TL iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana yüklemler: Onedio \"gözaltına alındı\", Sözcü \"gözaltına alındı\". Sözcü aynı ana iddiayı taşıyıp tutarı ekliyor; Onedio'nun görev unvanı kişiyi tanıtıyor.",
+   "alternative_explanation": "Tutar, unvan ve soruşturma adı ayrıntı düzeyinde eklemeler.",
+   "missing_context": [
+    "Gözaltı dışında bir yönü öne alan eş zamanlı başlık yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "10Haber iddia edilen tutarı \"vurgun\" diye niteliyor; Mynet aynı iddiayı \"gelir\" sözüyle aktarıyor.",
+   "alternative_explanation": "\"İddiası\" kaydı var ve söz soruşturma dosyasından alınmış olabilir; ancak metinde bir konuşmacıya bağlanmıyor.",
+   "missing_context": [
+    "\"Vurgun\" sözünün resmî bir belgede geçip geçmediği."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TFF yöneticisi Tahir Ediz Kıray gözaltında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yaklaşık 700 milyon TL gelir elde etmekle suçlanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar gözaltı işlemini bildiriyor, suçu işlenmiş gibi kurmuyor; iddia da \"suçlanıyor\" kaydıyla veriliyor.",
+   "alternative_explanation": "Edilgen yapı ve iddia kaydı sorumluluğu açık bırakıyor.",
+   "missing_context": [
+    "Kıray'ın ya da avukatının açıklaması."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yasa dışı bahis soruşturmasında yeni dalga! TFF yöneticisi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Türk futbolunda yasa dışı bahis soruşturmasında yeni gelişme!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star gözaltını soruşturmanın \"yeni dalgası\", Takvim ise futboldaki bahis soruşturmasının yeni halkası olarak sunuyor.",
+   "alternative_explanation": "Gözaltı gerçekten süren bir soruşturmanın parçası olabilir; bağlam vermek kusur değildir.",
+   "missing_context": [
+    "Önceki dalgaların kimleri kapsadığı ve bu dosyayla bağı."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 700 milyonluk iddia için 10Haber \"vurgun\", Mynet \"gelir\" diyor; ilki haksız kazanç çağrışımı taşıyor, ikincisi nötr.",
+   "alternative_explanation": "Suçlama zaten yasa dışı kazançla ilgili; 10Haber sözü suçlamanın özeti olarak seçmiş olabilir.",
+   "missing_context": [
+    "MASAK raporunda tutarın nasıl adlandırıldığı."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TFF Yönetim Kurulu Üyesi Kıray gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "A Milli Takım’dan sorumlu yönetici Tahir Ediz Kıray",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumlar aynı kişiyi yönetim kurulu üyesi ya da sorumlu yönetici diye anıyor; ikisi de görev bildiren nötr unvan.",
+   "alternative_explanation": "Farklı ama eşit ölçüde nötr tanıtım sözleri.",
+   "missing_context": [
+    "Kişiyi yargılayan bir sıfat bulunmuyor."
+   ]
+  }
+ ]
+}

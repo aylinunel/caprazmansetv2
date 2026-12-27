@@ -1,0 +1,167 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MEB, ikinci ortak yazılı sınav takvimini açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ortak yazılı tarihleri açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar ve Hürriyet'in ana fiilleri \"açıkladı\" ve \"açıklandı\"; ikisi de sınav tarihlerinin duyurulduğunu söylüyor. Kurumlar arasındaki farklar dönem ve yıl gibi ayrıntılarla sınırlı.",
+   "alternative_explanation": "Haberin tek bir ana bilgisi var, bu yüzden başlıklar benzeşiyor.",
+   "missing_context": [
+    "Takvime ilişkin tartışma ya da eleştiri"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "öğrencileri ikinci yazılı sınav heyecanı sardı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "MEB, birinci dönem ikinci ortak yazılı sınav tarihlerini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Habertürk'ün spotu takvim haberine \"heyecanı sardı\" sözüyle duygu katıyor, T24 yalnızca duyuruyu veriyor. Bu sözün olayı olumlu ya da olumsuz gösterecek kadar değerlendirici olup olmadığı belirsiz.",
+   "alternative_explanation": "İfade, sınav haberlerinde sık kullanılan bir giriş kalıbıdır.",
+   "missing_context": [
+    "Öğrenci görüşleri"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin tarihleri ve kapsamı bildiriyor; iki olayı neden-sonuçla bağlayan bir ifade bulunmuyor.",
+   "alternative_explanation": "Haber bir takvim duyurusudur.",
+   "missing_context": [
+    "Nedensel bir iddia"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kasım ayında yapılan ilk sınavların ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Haber tek bir kişi ya da vaka üzerinden kurulmuyor; ülke genelindeki uygulamayı anlatıyor ve önceki sınavlara da değiniyor.",
+   "alternative_explanation": "Takvim haberi zaten bütün öğrencileri kapsıyor.",
+   "missing_context": [
+    "Yapısal bir sorunun tekil örneğe indirildiğini gösteren metin"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumluluğu belirsiz bir olay ya da süren bir soruşturma yok; başlıklar kimseye kusur yüklemiyor.",
+   "alternative_explanation": "Haber bir idari duyuruyu aktarıyor.",
+   "missing_context": [
+    "Sorumluluk tartışması"
+   ]
+  }
+ ]
+}

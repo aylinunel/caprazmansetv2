@@ -1,0 +1,237 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonlarında 1012 şüpheli yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonu: 77,2 milyar liralık para trafiği ortaya çıkarıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 66 il operasyonunun açıklanan sonucu veriliyor. Ana yüklemler: AA \"yakalandı\", Posta \"ortaya çıkarıldı\". AA yakalanan kişileri, Posta paranın büyüklüğünü öne alıyor; ikisi de ötekinin bulgusunu başlıkta anmıyor.",
+   "alternative_explanation": "İki bulgu da aynı açıklamadan geliyor; başlık uzunluğu seçimi zorlamış olabilir.",
+   "missing_context": [
+    "AA'nın işlem hacmini haber gövdesinde verip vermediği."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis ağına dev operasyon!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yasa dışı bahis ve siber suçlara yönelik 66 ilde eş zamanlı operasyon yapıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim operasyonu \"dev\" diye niteliyor; ANKA aynı bilgiyi bu sıfat olmadan veriyor. Sıfatın değerlendirme mi ölçek bilgisi mi olduğu kesin değil.",
+   "alternative_explanation": "66 il ve 1.526 şüpheli gerçekten büyük bir ölçek; \"dev\" bunu özetleyen bir büyüklük sözü olabilir.",
+   "missing_context": [
+    "Benzer operasyonların olağan büyüklüğü."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "77,2 milyar liralık işlem hacmi tespit edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "77,2 milyar TL'lik para trafiği ortaya çıktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı tutar T24'te \"işlem hacmi\", Haber7'de \"para trafiği\" diye geçiyor; ikincisi daha gizli bir akışı çağrıştırabilir.",
+   "alternative_explanation": "\"İşlem hacmi\" teknik terim, \"para trafiği\" onun gündelik karşılığı olabilir; Haber7 lede'de teknik terimi de kullanıyor.",
+   "missing_context": [
+    "Kurumların başka mali haberlerde hangi terimi seçtiği."
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1526 şüpheliden 1012’si gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "BirGün gözaltı sayısını tüm şüpheli sayısıyla birlikte veriyor; payda gizlenmiyor ve daha geniş bir iddiaya geçilmiyor.",
+   "alternative_explanation": "Rakam yalnız bu operasyonu anlatıyor.",
+   "missing_context": [
+    "Karşılaştırılabilir başka bir nüfus ya da operasyon verisi."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis ağına dev operasyon!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonu! 1012 gözaltı, 77 milyar liralık para trafiği",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim'de belirgin sunum tercihi tek bir sıfat: \"dev\". Gözaltı sayısı ve tutar başka kurumların da verdiği temel bulgular.",
+   "alternative_explanation": "Rakamların birlikte verilmesi eksiksiz bilgilendirme; ortak yöne çalışan ayrı tercihler saptanamıyor.",
+   "missing_context": [
+    "Haber gövdesindeki öteki nitelemeler."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bin 526 şüpheliyi kapsayan soruşturmalarda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinler operasyon sonucunu aktarıyor; iki seçeneğe indirgenen bir konu yok.",
+   "alternative_explanation": "Olgu bildiren haber dili.",
+   "missing_context": [
+    "İki seçenekli bir öneri ya da tartışma bulunmuyor."
+   ]
+  }
+ ]
+}

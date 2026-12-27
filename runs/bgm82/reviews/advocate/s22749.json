@@ -1,0 +1,255 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe Başkan Vekili Göktürk, görevinden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "tgrt istifayı 'şoke eden' diye niteliyor; aa aynı istifayı yalın biçimde veriyor.",
+   "alternative_explanation": "Spor haberlerinde heyecanlı dil yaygındır ve istifa gerçekten beklenmedik olabilir.",
+   "missing_context": [
+    "Kurumun başka istifalarda kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım yönetiminde çatlak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İstifa 'deprem' ve 'çatlak' imgeleriyle anlatılıyor; ikisi de sarsılan bir yapı düşündürüyor. Ancak bunlar kalıplaşmış başlık sözleri de olabilir.",
+   "alternative_explanation": "'Yönetimde deprem' spor basınında yerleşik bir deyimdir.",
+   "missing_context": [
+    "Aynı kalıbın kurumlarda ne sıklıkta kullanıldığı"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem! Başkan Vekili Barış Göktürk istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Barış Göktürk Fenerbahçe'den istifa etti: Anlaştığı ismi ilk kez açıkladı, Beşiktaş detayı dikkat çekti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de 'istifa etti'. posta yönetimdeki sarsıntıyı, yenisafak transfer anlaşmalarını ekliyor. İkisi de aynı ana iddiayı taşıdığı için bunun ayrı boyut sayılıp sayılmayacağı belirsiz.",
+   "alternative_explanation": "Ekler, aynı istifa haberine konmuş ayrıntılar olabilir.",
+   "missing_context": [
+    "Basın toplantısının tam içeriği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe’de sürpriz ayrılık!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı istifa akit'te 'ayrılık', posta'da 'deprem' diye adlandırılıyor. İlki kişisel ve yumuşak bir kopuşu, ikincisi yönetimi sarsan bir krizi çağrıştırıyor.",
+   "alternative_explanation": "Her iki başlık da ardından 'istifa etti' diyor; sözcükler yalnız üslup olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım yönetiminde çatlak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe Başkan Vekili Barış Göktürk, görevinden istifa ettiğini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "tgrt hem 'şoke eden' nitelemesini hem 'yönetiminde çatlak' yorumunu kullanıyor; ikisi de yönetimde kriz okuması veriyor. aa aynı istifayı bu birleşim olmadan aktarıyor.",
+   "alternative_explanation": "Göktürk sonradan fikir ayrılıklarını doğruladığı için 'çatlak' olgusal bir özet olabilir.",
+   "missing_context": [
+    "tgrt haberinin tam metni ve yönetimin açıklaması"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de Barış Göktürk'ün istifa gerekçesi belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım’ı başkanlığa ikna eden ve seçimde lehine adaylıktan çekilen Barış Göktürk’ün bırakma gerekçesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "turkiyegz istifayı kulübün başkanlık seçimi sürecine yerleştiriyor: Göktürk'ün Yıldırım'ı ikna etmesi ve adaylıktan çekilmesi.",
+   "alternative_explanation": "Bu bilgi yalnız kişiyi tanıtan kısa bir arka plan olabilir.",
+   "missing_context": [
+    "Seçim sürecinin ayrıntıları"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binada can kaybı 3'e yükseldi: Bilirkişi heyeti inceleme başlattı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binada can kaybı 3'e yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı aşamadaki başlıkların ana fiili \"yükseldi\". Hürriyet incelemeyi ekliyor, fakat BirGün ile aynı ana iddiayı başa alıyor.",
+   "alternative_explanation": "Kurtarılan, gözaltı ve can kaybı sayılarındaki farklar, gelişen olayın farklı anlarından ya da eklenen ayrıntılardan geliyor.",
+   "missing_context": [
+    "Her başlığın yayımlandığı andaki resmî bilanço"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'daki bina faciasında can kaybı 2'ye yükseldi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binadan acı haber!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'daki çöken binada can kaybı 2'ye yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber \"faciasında\", Türkiye \"acı haber\" diyerek değerlendirme ekliyor; Milli Gazete aynı can kaybını bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Ölümlü bir çökmeye \"facia\" demek yaygın bir haber dilidir ve olayın ağırlığıyla uyumlu bulunabilir.",
+   "missing_context": [
+    "Kurumların benzer olaylardaki sözcük tercihi"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya’da çöken binada can kaybı 2'ye yükseldi! 7 yaşındaki Mehmet’in enkazdan çıkarıldığı anlar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sabah bir çocuğu öne çıkarıyor, ama bilançoyu da veriyor; tek kişi haberin tamamı yapılmıyor.",
+   "alternative_explanation": "Olay yeni ve gelişmekte; daha geniş yapı güvenliği tablosu henüz haberin konusu olmayabilir.",
+   "missing_context": [
+    "Bölgedeki önceki çökmelere ve denetimlere ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'daki bina faciasında can kaybı 2'ye yükseldi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'daki çöken binada can kaybı 2'ye yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı çökme için A Haber \"bina faciası\", Milli Gazete \"çöken bina\" diyor; ilki felaket ve ağırlık çağrışımı taşır, ikincisi olayı yalın tanımlar.",
+   "alternative_explanation": "\"Facia\" ölümlü kazalar için yerleşik bir sözcüktür; seçim başlık kısalığından da gelebilir.",
+   "missing_context": [
+    "Kurumların yazım kuralları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "güçlendirme çalışmaları için ruhsat alınan binanın çökmesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Evrensel güçlendirme ruhsatını anıyor; bu, aynı olayın geçmişine ait bir bilgidir, daha geniş bir eğilim ya da seri kurulmuyor.",
+   "alternative_explanation": "Ruhsat ve gözaltı bilgileri olayın olası nedenini açıklayan doğrudan ayrıntılardır.",
+   "missing_context": [
+    "Benzer çökmelere veya denetim politikasına yapılan bir gönderme"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Konu iki seçeneğe indirilmiyor; bilanço ve soruşturma aktarılıyor.",
+   "alternative_explanation": "Metinler olgu bildirimi niteliğinde.",
+   "missing_context": [
+    "Kurumun kendi diliyle yalnızca iki seçenek sunduğu bir cümle"
+   ]
+  }
+ ]
+}

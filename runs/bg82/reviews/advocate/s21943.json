@@ -1,0 +1,191 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "belief-perseverance",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamera ve ses kayıtları tek tetikçi kabulüyle çelişiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dink ailesinin avukatlarının başvurusu üzerine yeniden soruşturma başlattı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki tek tetikçi kabulüne karşı kanıt anılıyor; ancak savcılık bu kanıt üzerine yeni soruşturma açıyor, yani kabul körü körüne sürdürülmüyor.",
+   "alternative_explanation": "Yeni soruşturma, kanıta göre konum değiştirmenin örneği sayılabilir.",
+   "missing_context": [
+    "Önceki yargılamalarda bu kanıtın sunulup sunulmadığı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İki uzman raporu sonrası harekete geçildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Uzman raporları süreci başlatıyor, fakat raporların yalnız unvan nedeniyle kabul edildiği yazılmıyor.",
+   "alternative_explanation": "Bağımsız uzman raporunu incelemek uygun bir adımdır.",
+   "missing_context": [
+    "Uzmanların yöntemi ve savcılığın değerlendirmesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde ezber bozan iki rapor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Raporlar çarpıcı dille sunuluyor, fakat çarpıcılık hatalı bir yargının gerekçesi değil.",
+   "alternative_explanation": "Raporların içeriği gerçekten yeni olabilir.",
+   "missing_context": [
+    "Çarpıcılığın kararı etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "illusion-of-validity",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İkinci tetikçi ihtimali araştırılacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İkinci tetikçi kesin sonuç olarak değil, araştırılacak bir ihtimal olarak veriliyor.",
+   "alternative_explanation": "İhtiyatlı dil, belirsizliğin tanındığını gösterir.",
+   "missing_context": [
+    "Raporların güven düzeyi ve yöntemi"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink suikastında ikinci tetikçi iddiasına soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde yeni soruşturma: İkinci tetikçi şüphesi araştırılacak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı olay 'suikast' ve 'cinayet' sözcükleriyle anlatılıyor; buna bağlı bir yargı değişimi gösterilmiyor.",
+   "alternative_explanation": "Her iki sözcük de olay için yerleşik kullanımdır.",
+   "missing_context": [
+    "Sözcük farkının değerlendirmeye etkisi"
+   ]
+  }
+ ]
+}

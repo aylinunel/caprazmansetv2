@@ -1,0 +1,195 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "belief-perseverance",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamera ve ses kayıtları tek tetikçi kabulüyle çelişiyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yeni bir soruşturma başlatıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki tek tetikçi kabulü ve karşı kanıt anılıyor; yeni soruşturma ise kabulün sorgulanmaya açıldığını gösteriyor.",
+   "alternative_explanation": "Savcılık yeni raporlar üzerine görüşünü yeniden inceliyor.",
+   "missing_context": [
+    "Savcılığın önceki raporlara verdiği yanıtlar"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iki bağımsız uzman raporunda",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İkinci tetikçi şüphesi araştırılacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Uzman raporları işlem başlatıyor, ancak iddia kesin kabul edilmiyor; araştırılacağı belirtiliyor.",
+   "alternative_explanation": "İlgili uzmanlığa dayanan raporların soruşturma nedeni sayılması haklı olabilir.",
+   "missing_context": [
+    "Raporları hazırlayanların uzmanlığı ve yöntemleri"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde ezber bozan iki rapor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı ifade var, fakat bunun kanıtın yerine geçtiği bir yargı gösterilmiyor.",
+   "alternative_explanation": "Dikkat çekici başlık üslubu; içerik raporlara dayanıyor.",
+   "missing_context": [
+    "Vurgunun değerlendirmeyi değiştirdiğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "illusion-of-validity",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ogün Samast dışında bir kişinin daha ateş etmiş olabileceğine",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yargı olasılık diliyle aktarılıyor; aşırı güven belirten bir ifade bulunmuyor.",
+   "alternative_explanation": "Kurumlar iddia, şüphe ve ihtimal sözcükleriyle ihtiyatlı davranıyor.",
+   "missing_context": [
+    "Raporların kesinlik düzeyi ve karşı bilirkişi görüşleri"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İkinci tetikçi şüphesi araştırılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayeti için yeni soruşturma",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gelişme farklı ayrıntıyla veriliyor; sunuma bağlı bir tercih anlatılmıyor.",
+   "alternative_explanation": "Kısa ve ayrıntılı başlık farkı.",
+   "missing_context": [
+    "Sunuma göre değişen değerlendirme"
+   ]
+  }
+ ]
+}

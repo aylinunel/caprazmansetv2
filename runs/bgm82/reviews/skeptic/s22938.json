@@ -1,0 +1,258 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek'ten Tayfun Kahraman açıklaması: İhlal kararının gereği yerine getirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Akın Gürlek'ten \"Tayfun Kahraman\" açıklaması: Biz mahkemeye karışamıyoruz",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Her ikisi de aynı açıklamayı veriyor; yüklemler \"yerine getirildi\" ve \"karışamıyoruz\". Öne alınan farklı noktalar bakanın kendi sözleri, kurumların anlatımı değil.",
+   "alternative_explanation": "Aynı konuşmadan farklı alıntı seçmek bu kartın dışında kalıyor.",
+   "missing_context": [
+    "Açıklamanın tam metni."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ihlal kararının 'yerine getirildiğini' iddia etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek'ten Tayfun Kahraman açıklaması",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı söz soL'da \"iddia etti\", Haberler'de \"açıklaması\" diye aktarılıyor; ilki sözün doğruluğuna mesafe koyuyor, ikincisi koymuyor.",
+   "alternative_explanation": "Tartışmalı bir hukuki görüş için \"iddia\" sözü olgusal bir ihtiyat da olabilir.",
+   "missing_context": [
+    "soL'un başka yetkililerin sözlerini hangi fiille aktardığı."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gezi davası hükümlüsü Tayfun Kahraman",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gezi davası tutuklusu Tayfun Kahraman",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kahraman için \"hükümlü\" ve \"tutuklu\" sözleri kullanılıyor; ikisi de hukuki durum bildiriyor, kişiyi yargılayan bir sıfat değil.",
+   "alternative_explanation": "Yeniden yargılama kararı sonrası hukuki durumun adı tartışmalı olabilir.",
+   "missing_context": [
+    "Kahraman'ın yayın tarihindeki resmî hukuki durumu."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu! Tayfun Kahraman sorusuna cevap",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Akın Gürlek'ten Tayfun Kahraman kararı açıklaması",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit \"nokta koydu\" diyerek yanıtı tartışmayı bitiren bir söz gibi sunuyor; Habertürk aynı olayı yalnız \"açıklaması\" diye veriyor.",
+   "alternative_explanation": "Yerleşik bir başlık deyimi; yalnız net yanıt verildiğini anlatmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Akit haberinin gövdesi; görünen metinde lede yok."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Nokta koymak\" kalıplaşmış bir deyim; düşman, tedavi ya da savunma gibi roller kurmuyor.",
+   "alternative_explanation": "Konuyu kapatmak anlamında gündelik kullanım.",
+   "missing_context": [
+    "Haber gövdesinde sürdürülen bir mecaz."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ihlal kararının 'yerine getirildiğini' iddia etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gezi Direnişi davası hükümlüsü Tayfun Kahraman",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gezi davası hükümlüsü Tayfun Kahraman",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "soL \"iddia etti\" fiilini ve \"Gezi Direnişi\" adını birlikte kullanıyor; Habertürk aynı konuyu bunlar olmadan veriyor. İki tercihin aynı değerlendirmeyi taşıdığı kesin değil.",
+   "alternative_explanation": "Tırnak bakanın sözünü gösteriyor, \"iddia\" ise AYM kararıyla çelişen bir görüşe konmuş ihtiyat olabilir.",
+   "missing_context": [
+    "soL'un olağan yazım tercihleri ve haberin tamamı."
+   ]
+  }
+ ]
+}

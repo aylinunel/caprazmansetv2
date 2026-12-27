@@ -1,0 +1,214 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında hayatını kaybetti! 70 yıllık kariyerine 4 Oscar sığdırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Western filmlerinin unutulmaz kovboyu Clint Eastwood hayatını kaybetti!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıkların ana fiili ortak: \"hayatını kaybetti\". Haberler ödülleri, A Haber kovboy rollerini ekliyor; hepsinin ana iddiası ölümdür.",
+   "alternative_explanation": "Eklenen yaş, ödül ve lakap bilgileri kişiyi tanıtan ayrıntılardır, ayrı bir boyut değildir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'un efsanesi Clint Eastwood hayata veda etti! 70 yıllık kariyeriyle iz bırakmıştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "unutulmaz başyapıtlar sığdıran usta sanatçı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sabah \"efsanesi\" ve \"iz bırakmıştı\", Haber7 \"unutulmaz başyapıtlar\" ve \"usta\" diyerek kendi sözleriyle olumlu değerlendirme ekliyor; NTV aynı ölümü bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Övgü sözleri ölüm haberi türünün yerleşik kalıbıdır ve kişinin tanınırlığını yansıtıyor olabilir.",
+   "missing_context": [
+    "Kurumların başka ölüm haberlerindeki dili"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'un usta ismi Clint Eastwood öldü!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında aramızdan ayrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ölüm için \"öldü\" ve \"aramızdan ayrıldı\" kullanılıyor; fark daha çok nezaket ve söyleyiş düzeyindedir.",
+   "alternative_explanation": "Örtmeceli sözler Türkçe ölüm haberlerinde birbirinin yerine geçen alışılmış kalıplardır.",
+   "missing_context": [
+    "Kurumların yazım kuralları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'da bir devir kapandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "BirGün ölümü \"bir devir kapandı\" sözüyle daha geniş bir döneme bağlıyor, ama hangi eğilim ya da süreçten söz ettiğini görünen metinde açıklamıyor.",
+   "alternative_explanation": "İfade, ünlü ölümlerinde kullanılan kalıp bir söz olabilir; kalan bilgi yalnızca filmografidir.",
+   "missing_context": [
+    "BirGün haberinin devamında dönem değerlendirmesi olup olmadığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum konuyu iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Metinler ölüm bilgisini ve kariyer özetini veriyor.",
+   "missing_context": [
+    "Kurumun kendi diliyle yalnızca iki seçenek sunduğu bir cümle"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek bir kişinin ölümü haberleştiriliyor; ardında yinelenen ya da yapısal bir sorun gösterilmiyor.",
+   "alternative_explanation": "Doğal nedenlerle ölüm, doğası gereği tekil bir haberdir.",
+   "missing_context": [
+    "Yapısal bir sorunla bağ kuran bilgi"
+   ]
+  }
+ ]
+}

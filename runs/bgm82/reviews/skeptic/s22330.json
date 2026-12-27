@@ -1,0 +1,264 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "samimi bir sohbet gerçekleştirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Recep Tayyip Erdoğan, Ankara'da bir kafede vatandaşlarla sohbet etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star kendi anlatımında \"gönül buluşması\" ve \"samimi\" diyor; Hürriyet aynı ziyareti bu nitelemeler olmadan aktarıyor.",
+   "alternative_explanation": "\"Gönül buluşması\" yerleşik bir protokol kalıbı olabilir; yine de olguya olumlu bir değer ekliyor.",
+   "missing_context": [
+    "Bu sözlerin resmî duyuruda geçip geçmediği."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan'dan sürpriz kafe ziyareti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan vatandaşlarla sohbet etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sabah \"Başkan\", Hürriyet \"Cumhurbaşkanı\" diyor; ikisi de görevi bildiriyor ve metinde bir değer yargısı taşımıyor.",
+   "alternative_explanation": "Kurumların yerleşik yazım tercihi; başlıkta kısalık da sağlıyor.",
+   "missing_context": [
+    "Kurumların başka cumhurbaşkanları için kullandığı unvan."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan'dan sürpriz kafe ziyareti: Vatandaşlardan yoğun ilgi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan vatandaşlarla sohbet etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kafe ziyareti veriliyor. Hürriyet'in yüklemi \"sohbet etti\"; Sabah'ın başlığı yüklemsiz, \"ziyaret\" ve \"yoğun ilgi\" adlarıyla kurulmuş. Sabah halkın ilgisini, Hürriyet sohbeti anıyor.",
+   "alternative_explanation": "\"Yoğun ilgi\" ziyaretin ana iddiasına eklenmiş bir ayrıntı sayılabilir.",
+   "missing_context": [
+    "Kalabalığın büyüklüğü ve Sabah haberinin tamamı."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "kafede vatandaşlarla bir araya geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı görüşme Star'da \"gönül buluşması\", Sözcü'de \"bir araya geldi\" diye adlandırılıyor; ilki duygusal yakınlık çağrıştırıyor, ikincisi nötr.",
+   "alternative_explanation": "Star başlığın devamında nötr ifadeyi de kullanıyor; söz bir başlık süsü olabilir.",
+   "missing_context": [
+    "Star'ın başka siyasetçilerin ziyaretlerini nasıl adlandırdığı."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "samimi bir sohbet gerçekleştirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kafede vatandaşlarla bir araya geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star'ın iki sözü de ziyareti sıcak gösteriyor ve Sözcü bunlar olmadan yazıyor; ancak ikisi aynı türden yüklü söz, ayrı sunum tercihleri olduğu kesin değil.",
+   "alternative_explanation": "Tek bir tercih, yani yüklü dil, iki kez görünüyor olabilir.",
+   "missing_context": [
+    "Star haberinin tamamındaki seçim ve sıralama."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Gönül buluşması\" kalıplaşmış bir söz; taraflara rol vermiyor, bir davranış da önermiyor.",
+   "alternative_explanation": "Samimi görüşme anlamında yerleşik kullanım.",
+   "missing_context": [
+    "Haber gövdesinde sürdürülen bir mecaz."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,212 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da 5,7 büyüklüğünde deprem! Çorbacıdaki panik kamerada",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'ın Muradiye ilçesinde 5,7 büyüklüğünde deprem: 5 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da aynı 5,7'lik depremi bildiriyor; ana eylemler 'deprem' ile 'kamerada' ve 'yaralandı'. takvim halkın panik anını, kisadalga yaralıları öne çıkarıyor ve her biri ötekinin noktasını anmıyor.",
+   "alternative_explanation": "takvim haberi gece erken saatte yayımlandı; yaralı bilgisi henüz kesinleşmemiş olabilir.",
+   "missing_context": [
+    "Yaralı sayısının ilk açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "deprem vatandaşları sokağa döktü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "'Panik' ve 'sokağa döktü' gözlenen davranışı anlatıyor; olayı olumlu ya da olumsuz yargılayan bir sözcük yok.",
+   "alternative_explanation": "Kamera görüntüsü bu anlatımı destekliyor olabilir.",
+   "missing_context": [
+    "Görüntünün kendisi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "depremin ardından 74 artçı sarsıntı kaydedilirken",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2011 depreminden ders almadık",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "haberturk depremi artçı dizisiyle, evrensel başlığı 2011 depremiyle birlikte veriyor. Ancak artçılar aynı olayın parçası, 2011 göndermesi ise bir alıntı.",
+   "alternative_explanation": "Artçı sayısı olağan teknik bilgidir ve alıntı konuşana aittir.",
+   "missing_context": [
+    "evrensel alıntısının sahibi ve haberin gövdesi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi diliyle konuyu yalnız iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Metin deprem verisi aktarıyor; seçenek tartışması yok.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van Muradiye'de 5,4 büyüklüğünde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ilçesinde saat 15.40'da 5,4 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'ın Muradiye ilçesinde saat 00.36'da 5,7 büyüklüğünde deprem meydana geldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "tele1 5,4'lük depremi tek başına veriyor; öteki satırlar aynı ilçede kısa süre önce 5,7'lik deprem olduğunu gösteriyor. Kısa ilk haber olduğu için eksik bağlamın anlamı belirsiz.",
+   "alternative_explanation": "Son dakika duyurusunda önceki depremin anılmaması olağandır.",
+   "missing_context": [
+    "tele1 haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir başlık adı verilen bir aktöre kusur yüklemiyor; olay bir doğa olayı.",
+   "alternative_explanation": "Metin teknik ve hasar bilgisi aktarıyor.",
+   "missing_context": [
+    "Yapı denetimi ya da hasar incelemesi"
+   ]
+  }
+ ]
+}

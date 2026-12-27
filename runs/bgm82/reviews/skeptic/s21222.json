@@ -1,0 +1,209 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağrı'da yoğun sis kazaya yol açtı! Yolcu otobüsü şarampole devrildi: 26 yaralı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "26 kişi yaralandı! Yolcu otobüsü şarampole devrildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de \"devrildi\". Biri nedeni, yani sisi, öteki insan kaybını, yani yaralıları başa alıyor.",
+   "alternative_explanation": "Neden bilgisi sonradan netleşmiş bir ayrıntı olabilir.",
+   "missing_context": [
+    "Kaza raporu"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağrı'da yoğun sis kazaya yol açtı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yolcu otobüsü kar fırtınasında devrildi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kazanın nedeni sis diye kesin yazılıyor ve kaynak gösterilmiyor; dayanağın yalnızca eşzamanlılık olup olmadığı görülemiyor.",
+   "alternative_explanation": "Bilgi yetkililerin ilk tespitine dayanıyor olabilir; başka kurumlar da sisi neden gösteriyor.",
+   "missing_context": [
+    "Kaza raporu",
+    "Neden bilgisinin kaynağı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Feci kazada 26 kişi yaralandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ağrı'da yolcu otobüsünün devrilmesi sonucu 26 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurum kazayı kendi sözüyle \"feci\" diye niteliyor; başka kurum aynı yaralı sayısını nitelemesiz veriyor.",
+   "alternative_explanation": "\"Feci kaza\" trafik haberlerinde kalıplaşmış bir söz.",
+   "missing_context": [
+    "Yaralıların durumu"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum olayı iki seçenekli bir tercih olarak sunmuyor.",
+   "alternative_explanation": "Haberler kaza bilgisini aktarıyor.",
+   "missing_context": [
+    "Seçenek tartışması içeren metin"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Doğubayazıt ilçesinde yolcu otobüsünün devrilmesi sonucu 26 kişi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Kaza tek başına aktarılıyor; kaza istatistiği, önceki olaylar ya da yol güvenliği politikası anılmıyor.",
+   "alternative_explanation": "İlk saatlerin kısa olay haberi.",
+   "missing_context": [
+    "Aynı yoldaki önceki kazalar"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağrı'da yolcu otobüsü devrildi! Çok sayıda yaralı var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek kaza veriliyor, ama verilen malzeme yinelenen bir sorun göstermiyor; haber ilk bildirim niteliğinde.",
+   "alternative_explanation": "Son dakika haberinde geniş örüntünün henüz bilinmemesi olağan.",
+   "missing_context": [
+    "Bölgedeki otobüs kazası verileri"
+   ]
+  }
+ ]
+}

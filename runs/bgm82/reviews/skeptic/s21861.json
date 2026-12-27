@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "ATO Başkanı Baran yorumladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ana yüklemler: Son Dakika \"belli oldu\", Onedio \"belli oldu / yıkıldı\". Onedio aynı ana iddiayla başlayıp tepkiyi ekliyor; Diriliş'in farkı ise bir konuşmacının yorumu.",
+   "alternative_explanation": "Öteki farklar zamandan geliyor: toplantı öncesi \"ne zaman\" soruları ile karar sonrası duyurular ayrı aşamalar.",
+   "missing_context": [
+    "Tepkiyi ücretin önüne koyan başka bir başlık olup olmadığı."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Yıkıldı\" sözü, lede'deki \"yorumlar peş peşe geldi\" bilgisini büyütüyor; ancak kararı olumlu mu olumsuz mu gösterdiği belirsiz.",
+   "alternative_explanation": "Çok sayıda paylaşım yapıldığını anlatan gündelik bir abartı kalıbı olabilir.",
+   "missing_context": [
+    "Derlenen yorumların içeriği ve yönü."
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sosyal Medya Yıkıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "kritik üçüncü toplantı için geri sayıma geçti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Yıkıldı\" ve \"geri sayım\" mecaz kökenli ama kalıplaşmış sözler; taraflara rol vermiyor, bir davranış önermiyor.",
+   "alternative_explanation": "Yoğun ilgiyi ve yaklaşan tarihi anlatan yerleşik deyimler.",
+   "missing_context": [
+    "Haber gövdesinde sürdürülen bir mecaz olup olmadığı."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "işçi, işveren ve hükümet temsilcilerini bir araya getiren Asgari Ücret Tespit Komisyonu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "9 ve 15 Aralık'taki ilk iki oturumun ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Yeni Şafak üçüncü toplantıyı komisyonun yapısına ve önceki iki oturuma bağlayarak bir karar sürecinin parçası olarak veriyor.",
+   "alternative_explanation": "Toplantı tarihini soran bir haberde önceki oturumlar gerekli arka plandır; bu bir kusur göstermez.",
+   "missing_context": [
+    "Önceki yılların süreçleriyle karşılaştırma yapılıp yapılmadığı."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rakam duyulunca sosyal medyada yorumlar peş peşe geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin rakamın ardından yorum geldiğini söylüyor; kanıtsız bir neden-sonuç iddiası kurmuyor.",
+   "alternative_explanation": "Yorumların konusu ücret olduğu için zaman ilişkisi doğal bir anlatım.",
+   "missing_context": [
+    "Açık bir nedensellik cümlesi bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücrete yüzde 30,08 zam yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yaklaşık yüzde 30 oranında artırılarak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Onedio \"zam yapıldı\", TRT Haber \"artırılarak\" diyor; ücret için kullanıldığında iki söz de artışı bildiriyor, çağrışımları ayrışmıyor.",
+   "alternative_explanation": "Eşanlamlı kullanım ve üslup farkı.",
+   "missing_context": [
+    "Artışı \"yetersiz\" ya da \"rekor\" gibi sözlerle niteleyen bir haber metni."
+   ]
+  }
+ ]
+}

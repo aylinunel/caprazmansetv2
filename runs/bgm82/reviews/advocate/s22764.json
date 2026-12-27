@@ -1,0 +1,241 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binada can kaybı 2'ye yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 kişi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Enkaz çalışmaları tamamlandı: Konya'da can kaybı 2'ye yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı aşamadaki başlıkların ana fiili \"yükseldi\"; kurtarılan sayısı ve çalışmaların bitmesi ortak iddiaya eklenen ayrıntılar.",
+   "alternative_explanation": "Farklar büyük ölçüde haberin saatine ve ek bilgiye bağlı.",
+   "missing_context": [
+    "Başlıkların güncellenme geçmişi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye’yi duygulandırdı: Ağlama sen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'daki faciadan bir acı haber daha!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binada can kaybı 2'ye yükseldi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da çöken binada can kaybı 3'e yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2,
+      3
+     ]
+    }
+   ],
+   "mechanism": "Sabah ve Posta duygu yüklü sözleri başlığa taşıyor; Sözcü ve BirGün aynı can kaybı bilgisini bu sözler olmadan veriyor.",
+   "alternative_explanation": "Ölümlü bir çökme için \"facia\" ve \"acı haber\" yaygın gazetecilik sözleridir.",
+   "missing_context": [
+    "Kurumların benzer kazalardaki dili"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "7 yaşındaki Mehmet’in enkazdan çıkarıldığı anlar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sabah tek bir çocuğu öne alıyor; ancak verilen metin bina çökmelerinin tekrarlayan bir sorun olduğunu gösteren örnek ya da sayı içermiyor.",
+   "alternative_explanation": "İlk saatlerde haber tek olaya odaklanır.",
+   "missing_context": [
+    "Önceki bina çökmelerine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'daki bina faciasında can kaybı 2'ye yükseldi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya’daki bina çökmesinde 1 kişi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı olay A Haber'de \"bina faciası\", Akit'te \"bina çökmesi\" olarak adlandırılıyor; ilk söz felaket duygusu taşırken ikincisi olayı betimliyor.",
+   "alternative_explanation": "\"Facia\" ölümlü kazalar için sıradan bir karşılık olarak da kullanılır.",
+   "missing_context": [
+    "Kurumların diğer kazalardaki adlandırmaları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "güçlendirme çalışmaları için ruhsat alınan binanın çökmesi sonucu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Gözaltına alınanların binayı güçlendirme işlemlerini yapan şirketten olduğu öğrenildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel ve Tele1 çökmeyi güçlendirme ruhsatı ve soruşturma sürecine bağlıyor; daha geniş bir eğilim ya da dizi ise belirtilmiyor.",
+   "alternative_explanation": "Bu bilgiler olayın doğrudan arka planı olabilir.",
+   "missing_context": [
+    "Ruhsat sürecinin ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haberler can kaybı bilgisini güncelliyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

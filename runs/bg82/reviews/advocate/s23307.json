@@ -1,0 +1,192 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta deprem!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir benzetme var, ancak haksız bir genelleme ya da göz ardı edilen ölçüt açıkça gösterilmiyor.",
+   "alternative_explanation": "Bir genel başkan yardımcısının istifası parti için gerçekten önemli olabilir.",
+   "missing_context": [
+    "Partideki toplam istifa sayısı"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta kriz: Suat Kılıç da istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki yakın tarihli istifa \"kriz\" sözüyle bir arada veriliyor; hatırlama kolaylığının tahmin gerekçesi yapıldığı görülmüyor.",
+   "alternative_explanation": "İki üst düzey istifa kriz nitelemesi için doğrudan ilgili bir dayanaktır.",
+   "missing_context": [
+    "Partideki istifaların dönemsel karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta deprem! Suat Kılıç istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Suat Kılıç, Yeniden Refah Partisi'nden istifa etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa sarsıntı ya da yalın olay olarak sunuluyor; bu farka bağlı bir tercih ya da yargı aktarılmıyor.",
+   "alternative_explanation": "Sunum farkı başlık üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Sunumun okur yargısına etkisi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu izlenimden başka bir yargıya geçiş yok.",
+   "alternative_explanation": "Haberler istifa açıklamalarını aktarıyor.",
+   "missing_context": [
+    "Kişilere ilişkin değerlendirme"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Dış ödül ve gönüllü uğraşta düşüş anlatılmıyor.",
+   "alternative_explanation": "İstifa gerekçesi görüş ayrılığı olarak veriliyor.",
+   "missing_context": [
+    "Güdülenmeye ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıra konumuna bağlı hatırlama yok.",
+   "alternative_explanation": "İstifalar gerçekleşme sırasıyla veriliyor.",
+   "missing_context": [
+    "Sıra karşılaştırması"
+   ]
+  }
+ ]
+}

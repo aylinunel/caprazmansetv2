@@ -1,0 +1,248 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kozinoğlu soruşturmasında 2 oyuncu gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın yüklemi de \"gözaltına alındı\". Sözcü ünlü diziyi başa alıp soruşturmayı başlıkta anmıyor; Habertürk Kozinoğlu soruşturmasını başa alıp diziyi anmıyor.",
+   "alternative_explanation": "Dizi adı oyuncuları tanıtan bir ayrıntı sayılabilir; iki lede de öteki bilgiyi veriyor.",
+   "missing_context": [
+    "Kurumların aynı gün yayımladığı öteki başlıklar."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşte dosyadaki çarpıcı tespit",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "iki oyuncusu Erdem Ergüney ve Adnan Erdoğan adli kontrol şartıyla serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim dosyadaki tespiti kendi sözüyle \"çarpıcı\" diye niteliyor; Kısa Dalga aynı gelişmeyi böyle bir sıfat kullanmadan veriyor.",
+   "alternative_explanation": "Okuru habere yönelten olağan bir kalıp olabilir; yine de tespitin içeriği verilmeden değer biçiliyor.",
+   "missing_context": [
+    "Dosyadaki tespitin ne olduğu."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun ölümü soruşturmasında 2 oyuncu gözaltında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "\"örgüte üye olma\" suçlamasıyla",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıklar gözaltını bildiriyor, ölümün sorumluluğunu oyunculara yüklemiyor; NTV \"suçlamasıyla\" kaydını koyuyor.",
+   "alternative_explanation": "Usul bilgisini aktaran, sorumluluğu açık bırakan anlatım.",
+   "missing_context": [
+    "Oyuncuların ölüm dosyasıyla bağının ne olduğu."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski MİT görevlisi Kaşif Kozinoğlu'nun şüpheli ölümüne yönelik",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Silivri Cezaevi'nde hayatını kaybetmesine ilişkin",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm Sözcü'de \"şüpheli ölüm\", Milli Gazete'de \"hayatını kaybetmesi\" diye anlatılıyor; ilki dış etki olasılığını çağrıştırıyor.",
+   "alternative_explanation": "\"Şüpheli ölüm\" soruşturmalarda kullanılan teknik bir terim olabilir; Sözcü aynı cümlede \"hayatını kaybeden\" de diyor.",
+   "missing_context": [
+    "Savcılığın ölümü resmen nasıl nitelediği."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "15 yıl önce Silivri Cezaevi'nde hayatını kaybetmesine ilişkin yeniden başlatılan soruşturmada yeni bir gelişme yaşandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Karar gözaltıları 15 yıl önceki ölüme ve yeniden açılan soruşturmaya bağlayarak süren bir adli sürecin parçası olarak veriyor.",
+   "alternative_explanation": "Gözaltının nedeni bu dosya olduğu için arka plan zorunlu; bazı ifadeler ortak bir açıklamadan gelebilir.",
+   "missing_context": [
+    "Soruşturmanın neden ve ne zaman yeniden başlatıldığı."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "cezaevinde ölümüne ilişkin yeniden başlatılan soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Gözaltı tek başına bir öykü gibi sunulmuyor; daha geniş soruşturma açıkça anılıyor.",
+   "alternative_explanation": "Gelişme haberi, bağlı olduğu dosyayı zaten belirtiyor.",
+   "missing_context": [
+    "Benzer cezaevi ölümlerine ilişkin veri."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Satış yasağı 4 aya indirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "satış için bekleme süresi 6 aydan 4 aya indirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kısıtlama yasak ya da bekleme süresi olarak sunuluyor; fakat bu farkın bir tercihi değiştirdiği gösterilmiyor.",
+   "alternative_explanation": "İki ifade aynı kuralın kısa anlatımıdır.",
+   "missing_context": [
+    "Okur ya da alıcı tepkisi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu bir özelliğin başka bir yargıya taşındığı ifade yok.",
+   "alternative_explanation": "Metin bir yönetmelik değişikliğini aktarıyor.",
+   "missing_context": [
+    "Değerlendirme içeren yargı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ödül ve içsel ilgi unsurları yok.",
+   "alternative_explanation": "Düzenleme ticari kısıtlamayla ilgilidir.",
+   "missing_context": [
+    "Güdülenme verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıraya bağlı hatırlama ya da seçim yok.",
+   "alternative_explanation": "Değişiklikler olağan sırayla veriliyor.",
+   "missing_context": [
+    "Sıra karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fiyat istikrarını sağlamak ve spekülatif satışların önüne geçmek amacıyla",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Düzenlemenin amaçları sayılıyor; seçeneklerin tek ipucuyla elendiği belirtilmiyor.",
+   "alternative_explanation": "Birden çok amaç anılması tek ölçüte dayanıldığını desteklemiyor.",
+   "missing_context": [
+    "Bakanlığın değerlendirdiği seçenekler"
+   ]
+  }
+ ]
+}

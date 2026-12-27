@@ -1,0 +1,81 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İletişim başkanlığının sosyal medya hesabından yapılan paylaşımda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bilgi resmî kaynağa dayandırılıyor, fakat bir iddianın yalnız makam nedeniyle doğru sayıldığı gösterilmiyor.",
+   "alternative_explanation": "Bir telefon görüşmesinin içeriği için birincil kaynak zaten resmî açıklamadır.",
+   "missing_context": [
+    "Görüşmeye ilişkin bağımsız ya da karşı tarafın açıklaması"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erdoğan, Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazze ve Sudan vurgusu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kimi başlık yalnız görüşmeyi, kimi görüşmenin konusunu veriyor; buna bağlı bir yargı değişimi yok.",
+   "alternative_explanation": "Konunun eklenmesi başlığı daha bilgilendirici yapma tercihi olabilir.",
+   "missing_context": [
+    "Sunum farkının bir değerlendirmeyi etkilediğine dair kanıt"
+   ]
+  }
+ ]
+}

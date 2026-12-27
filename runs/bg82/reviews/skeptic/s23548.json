@@ -1,0 +1,130 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ücret açlık sınırının yaklaşık 3 bin lira altında kaldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yüzde 30 artışla net 36 bin 521 TL",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ücret bir yerde artış oranıyla, bir yerde açlık sınırıyla veriliyor; bunlar eşdeğer olduğu belirtilmiş iki anlatım değil, farklı bilgilerdir.",
+   "alternative_explanation": "Kurumlar farklı ölçütleri haber değeri gördükleri için seçmiş olabilir; anlatıma dayalı bir tercih gösterilmiyor.",
+   "missing_context": [
+    "Okurun ya da karar vericinin anlatıma göre değişen tercihi"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geçim şartları ve enflasyon hedefi gerekçeye girdi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Enflasyon hedefi gerekçede sayılıyor; ücretin haksız biçimde bir başlangıç değerine bağlı kaldığı gösterilmiyor.",
+   "alternative_explanation": "Enflasyon hedefi ücret belirlemede ilgili bir ölçüttür ve geçim şartlarıyla birlikte anılıyor.",
+   "missing_context": [
+    "Komisyonun hesaplama yöntemi ve ilk teklifler"
+   ]
+  },
+  {
+   "card_id": "normalcy-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Belirli bir tehdidin olağan koşullar sürecek diye küçümsendiği bir ifade yok.",
+   "alternative_explanation": "Metinler bir kararın yayımlanmasını duyuruyor.",
+   "missing_context": [
+    "Karar vericilerin risk değerlendirmesi"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ayrıntının karar ya da yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Ücret tutarı kararın asıl içeriğidir, bu yüzden öne çıkıyor.",
+   "missing_context": [
+    "Kararda göz ardı edilen ölçütler"
+   ]
+  }
+ ]
+}

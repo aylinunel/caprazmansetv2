@@ -1,0 +1,193 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Binanın çökme anı güvenlik kamerasına yansırken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı görüntüden söz ediliyor, ancak bu görüntü herhangi bir yargı ya da genellemenin dayanağı yapılmıyor.",
+   "alternative_explanation": "Görüntü, son dakika haberinin olağan bir unsuru.",
+   "missing_context": [
+    "Görüntünün risk ya da sıklık yargısını etkilediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "11 kişi sağ kurtarıldı, 2 kişi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kayıplar ile kurtarılanlar aynı başlıkta yan yana veriliyor; olumsuz bilginin orantısız ağırlık aldığı gösterilemiyor.",
+   "alternative_explanation": "Can kaybının öne çıkması olayın ağırlığıyla orantılı.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin göz ardı edildiği bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2 kişi hayatını kaybetti, 11 kişi kurtarıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "11 kişi sağ kurtarıldı, 2 kişi hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurtarılan ve ölen sayılarının sırası değişiyor; metin bu sıraya bağlı bir tercih ya da yargı içermiyor.",
+   "alternative_explanation": "Aynı bilginin olağan başlık sıralaması.",
+   "missing_context": [
+    "Sıralamaya göre değişen bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde ödül ya da kendiliğinden yapılan bir etkinlik bulunmuyor.",
+   "alternative_explanation": "Haber bir bina çökmesini ve kurtarma çalışmasını anlatıyor.",
+   "missing_context": [
+    "Ödül ve motivasyon verisi"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiç kimseye, iç durumunun başkalarınca anlaşıldığı yönünde bir inanç atfedilmiyor.",
+   "alternative_explanation": "Resmî açıklamalar doğrudan bilgi aktarıyor.",
+   "missing_context": [
+    "Bir kişinin karşı tarafın kendisini anladığına dair beklentisi"
+   ]
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "soruşturma kapsamında 6 kişi gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gözaltı adli bir işlem; belirli bir davranışa bağlanmış ödül ya da ceza vaadi olarak sunulmuyor.",
+   "alternative_explanation": "Soruşturmanın olağan usul adımı.",
+   "missing_context": [
+    "Davranışa koşullanmış teşvik ya da yaptırım"
+   ]
+  }
+ ]
+}

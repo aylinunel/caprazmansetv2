@@ -1,0 +1,224 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Casusluk davasında ara karar! Ekrem İmamoğlu'nun tutukluluğuna devam, Merdan Yanardağ'a tahliye",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Merdan Yanardağ tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da aynı ara kararı bildiriyor: \"tutukluluğuna devam/tahliye\" ve \"tahliye edildi\". A Haber İmamoğlu'nun tutukluluğunu başa alıyor, Sabah yalnızca Yanardağ'ın tahliyesini veriyor.",
+   "alternative_explanation": "A Haber kararın tamamını özetliyor, Sabah ise yeni olan bölümü seçiyor olabilir.",
+   "missing_context": [
+    "Ara kararın tam metni"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tutuklu İBB Başkanı ve cumhurbaşkanı adayı Ekrem İmamoğlu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İstanbul Büyükşehir Belediye Başkanlığı görevinden uzaklaştırılarak tutuklanan Ekrem İmamoğlu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün İmamoğlu'nu başkan ve aday unvanıyla, Hürriyet görevden uzaklaştırılmış kişi olarak tanıtıyor; tanımlar farklı, ama açık bir değer yargısı taşıdıkları kesin değil.",
+   "alternative_explanation": "İki tanım da olgusal unvan ve hukuki durum bilgisi olabilir.",
+   "missing_context": [
+    "Kurumların İmamoğlu için genel unvan kullanımı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Merdan Yanardağ için ev hapsi talep edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Savcı Merdan Yanardağ’ın tahliyesini istedi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Savcının aynı talebi Diriliş'te \"ev hapsi\", soL başlığında \"tahliye\" diye geçiyor; biri kısıtlamayı, öteki serbest kalmayı çağrıştırıyor, ancak talep iki öğeyi de içeriyor.",
+   "alternative_explanation": "Fark, sözcük çağrışımından çok talebin hangi parçasının kısaltıldığından doğuyor olabilir.",
+   "missing_context": [
+    "Savcı mütalaasının tam ifadesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazeteci Merdan Yanardağ tahliye edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "\"İmamoğlu çıkar amaçlı suç örgütü\" davası kapsamında tutuklanmasının ardından",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Habertürk tahliyeyi verirken başka bir davayı ve görevden uzaklaştırmayı anıyor; bunun kararı daha geniş bir sürece yerleştirmek mi, sanığı tanıtmak mı olduğu belirsiz.",
+   "alternative_explanation": "Cümle, sanığı ve davayı tanıtan olağan bir arka plan bilgisi olabilir.",
+   "missing_context": [
+    "Habertürk haberinin devamı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ara kararın nedeni hakkında kanıtsız bir neden-sonuç cümlesi kurulmuyor.",
+   "alternative_explanation": "Metinler talebi ve kararı ayrı adımlar olarak aktarıyor.",
+   "missing_context": [
+    "Mahkemenin gerekçesi"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ekrem İmamoğlu, Necati Özkan ve Hüseyin Gün'ün ise tutukluluk hallerinin devamına karar verilerek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler Yanardağ'ı tek başına değil, davanın diğer sanıkları ve yargı süreciyle birlikte veriyor.",
+   "alternative_explanation": "Başlığın tahliye edilen kişiye odaklanması, yeni gelişmenin o olmasından kaynaklanıyor.",
+   "missing_context": [
+    "Yapısal bir soruna işaret eden veri"
+   ]
+  }
+ ]
+}

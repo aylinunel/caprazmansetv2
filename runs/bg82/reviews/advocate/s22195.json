@@ -1,0 +1,205 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "outcome-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mahkûmiyet, ölüm sonucuna değil sağlık ekibinin ihmaline dayandırılıyor.",
+   "alternative_explanation": "Mahkeme bakımın kalitesini sonuçtan bağımsız ölçütlerle değerlendirmiş olabilir.",
+   "missing_context": [
+    "Gerekçeli karar ve bilirkişi raporları"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mahkeme ceza yağdırdı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir ifade var, fakat onun bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "İfade spor sayfası üslubu olabilir.",
+   "missing_context": [
+    "Çarpıcı ayrıntıya bağlanan bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ihmal sonucu ölüme sebebiyet verme suçlamasıyla mahkum etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olası kastla adam öldürme suçundan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı hüküm ihmal ya da olası kast diliyle anlatılıyor; ancak bunlar hukuken eşdeğer değil ve bağlı bir tercih gösterilmiyor.",
+   "alternative_explanation": "Fark, yabancı hukuk teriminin çevirisinden doğabilir.",
+   "missing_context": [
+    "Hükümdeki suç tanımının özgün metni"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Arjantinli futbol efsanesi Diego Armando Maradona",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maradona'nın futbol başarısı övülüyor, fakat bu övgü başka bir konudaki yargıya taşınmıyor.",
+   "alternative_explanation": "'Efsane' yaygın bir tanıtım sıfatıdır.",
+   "missing_context": [
+    "Ünün dava değerlendirmesini etkilediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ödülle zayıflayan bir iç güdülenme anlatılmıyor.",
+   "alternative_explanation": "Haber bir mahkeme kararını aktarıyor.",
+   "missing_context": [
+    "Güdülenmeye ilişkin bilgi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıralı bir listenin hatırlanması ya da seçimi söz konusu değil.",
+   "alternative_explanation": "Cezaların sıralanması yalnız ağırlık düzenini yansıtıyor olabilir.",
+   "missing_context": [
+    "Hatırlama veya seçim verisi"
+   ]
+  }
+ ]
+}

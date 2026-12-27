@@ -1,0 +1,276 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül ve annesine alçak hakaret!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine hakaret içerikli paylaşım yapan şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim paylaşımı kendi sözüyle \"alçak\" diye niteliyor. T24 aynı eylemi \"hakaret içerikli paylaşım\" olarak, böyle bir niteleme olmadan veriyor.",
+   "alternative_explanation": "Niteleme, bir çocuğun ölümüyle ilgili hakarete duyulan yaygın kınamayı yansıtıyor olabilir.",
+   "missing_context": [
+    "Paylaşımın içeriği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine çirkin saldırı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine yönelik hakaret içerikli paylaşım yapan şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı sosyal medya paylaşımı Haber7'de \"çirkin saldırı\", DHA'da \"hakaret içerikli paylaşım\". \"Saldırı\" eyleme şiddet çağrışımı katıyor, \"paylaşım\" ise türünü bildiriyor.",
+   "alternative_explanation": "\"Saldırı\" sözlü saldırı anlamında kullanılmış olabilir; Haber7'nin spotu paylaşımı açıkça belirtiyor.",
+   "missing_context": [
+    "Paylaşımın içeriği"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "PKK'lı teröristlerin saldırısında şehit olan Eren Bülbül'ün",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "PKK'lilerin açtığı ateşle kurşunların hedefi olarak şehit edilen 15 yaşındaki Eren Bülbül",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "2017'deki olayın failleri Takvim'de \"PKK'lı teröristler\", Cumhuriyet'te \"PKK'liler\" diye anılıyor. İlk adlandırma örgüt üyeliğini bildirmenin ötesinde bir meşruiyet yargısı taşıyor.",
+   "alternative_explanation": "\"Terörist\", örgütün hukuki nitelemesine dayanan yerleşik bir kullanım olabilir.",
+   "missing_context": [
+    "Cumhuriyet'in haber metninde kullandığı diğer sıfatlar"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakırköy Cumhuriyet Başsavcılığı tarafından yürütülen soruşturma kapsamında",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül ve annesine hakaret eden kişi tutuklandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "hakaret içerikli paylaşımlar yaptığı iddia edilen şüpheli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürerken NTV'nin başlığı kişiyi \"hakaret eden\" diye, iddia kaydı koymadan anıyor; Karar'ın spotu ise \"iddia edilen\" diyor. Kişi adıyla verilmediği için sorumluluğun belirli bir kişiye yüklendiği koşulu kesinleşmiyor.",
+   "alternative_explanation": "Kısa başlık, tutuklama gerekçesini özetliyor olabilir.",
+   "missing_context": [
+    "Mahkemenin tutuklama gerekçesi",
+    "Şüphelinin ifadesi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül'ün annesine hakaret mesajı... Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül'e hakaret eden şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star ve Diriliş'in ana fiili aynı: \"yakalandı\". Star anneye yönelik hakareti, Diriliş Eren Bülbül'e yönelik hakareti öne alıyor. Bunun ayrı bir boyut mu, kısaltmadan doğan bir ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "Paylaşım ikisini birden hedef aldığı için başlıklar yalnızca kısaltılmış olabilir.",
+   "missing_context": [
+    "Paylaşımın içeriği"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül'ün annesine hakaret mesajı... Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "PKK'lı teröristlerle çıkan çatışmada şehit olan Eren Bülbül'ün",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine yönelik hakaret içerikli paylaşım yapan kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star \"alçak\" nitelemesini, \"şehit\" sıfatını ve anneyi öne alan bir seçimi aynı başlıkta topluyor, spotta \"teröristlerle\" sözünü ekliyor. Seçimler paylaşımı kınama yönünde birleşiyor; Sözcü'nün başlığı aynı gözaltını bunlar olmadan veriyor.",
+   "alternative_explanation": "Bu sözler, olayın kurbanı için Türkiye basınında yaygın bir saygı dili olabilir.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SGK'nin geri ödeme listesine 66 ilaç daha eklendi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kanserden diyabete binlerce hastayı ilgilendiren karar! SGK 66 ilacı daha geri ödeme kapsamına aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana yüklemler: AA \"eklendi\", Takvim \"aldı\"; aynı karar. Takvim etkilenen hastaları başa alıyor, AA onları başlıkta anmıyor.",
+   "alternative_explanation": "Takvim AA'nın ana iddiasını bütünüyle taşıyor; hasta bilgisi yalnız bir ek ayrıntı sayılabilir.",
+   "missing_context": [
+    "Etkilenen hasta sayısının kaynağı."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilaç daha geri ödeme listesine alındı: Artık SGK karşılayacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yeni Şafak önce kararı, sonra uygulamadaki anlamını veriyor; olay başlıkta açıkça duruyor.",
+   "alternative_explanation": "\"SGK karşılayacak\" sözü geri ödemenin tanımını açıklıyor.",
+   "missing_context": [
+    "Yürürlük tarihi."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kanserden diyabete binlerce hastayı ilgilendiren karar!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "SGK'nin geri ödeme listesine 66 ilaç daha eklendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim kararın kapsamını vurguluyor, ama \"müjde\" gibi değerlendirme bildiren bir söz kullanmıyor.",
+   "alternative_explanation": "\"İlgilendiren karar\" kimin etkilendiğini söyleyen nötr bir anlatım.",
+   "missing_context": [
+    "Haber gövdesinde değerlendirme bildiren söz olup olmadığı."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SGK geri ödeme listesi genişledi: 66 yeni ilaç eklendi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "devam ettiklerini vurgulayan Işıkhan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurumların kendi cümleleri yalnız bu eklemeyi anlatıyor; süregelen politika vurgusu Posta'da bakana ait.",
+   "alternative_explanation": "Kısa duyuru haberleri; \"genişledi\" yalnız bu kararı özetliyor.",
+   "missing_context": [
+    "Önceki listelerin sayısı ve yıllara göre değişim."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "14'ü diyabet 9'u kanser olmak üzere 66 ilaç eklendi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinler listeye eklenen ilaçları sayıyor; iki seçeneğe indirgenen bir anlatım yok.",
+   "alternative_explanation": "Sayısal bilgi veren düz haber dili.",
+   "missing_context": [
+    "İki seçenekli bir tartışma bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilacın daha geri ödeme kapsamına alındığını duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir kararın duyurusu aktarılıyor; kararın başka bir gelişmeye yol açtığı ileri sürülmüyor.",
+   "alternative_explanation": "Duyuru haberi, nedensellik iddiası içermiyor.",
+   "missing_context": [
+    "Açık bir neden-sonuç cümlesi."
+   ]
+  }
+ ]
+}

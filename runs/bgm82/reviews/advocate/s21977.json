@@ -1,0 +1,228 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 kıdem tazminatı ne kadar oldu? Asgari ücret zammıyla bir yıllık tazminat hesabı değişti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücretle işsizlik maaşı ne kadar olacak?",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Her iki başlık da açıklanan asgari ücretin ödemelere yansımasını veriyor. Akit'in ana fiili \"değişti\", Mynet'inki \"olacak\". Akit çalışanın tazminat hesabını, Mynet işsizin alacağı ödeneği öne alıyor; biri ötekinin konusunu başlığında anmıyor.",
+   "alternative_explanation": "Kurumlar aynı konuda birden çok hizmet haberi yayımlamış ve bunlardan yalnızca biri listeye girmiş olabilir.",
+   "missing_context": [
+    "Kurumların aynı gün yayımladığı diğer asgari ücret haberleri"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücretle işsizlik maaşı ne kadar olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılında geçerli olacak asgari ücretin belirlenmesiyle",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammı, işsizlik maaşına da yansıyacak.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Haberin olayı asgari ücretin belirlenmesi. Mynet'in başlığı bunun yerine işsizlik maaşına beklenen etkiyi soruyor; ücretin belirlendiği bilgisi spotta kalıyor ve etki gelecek zamanla veriliyor.",
+   "alternative_explanation": "Asgari ücret ayrıca haberleştirilmiş, bu metin ise yalnızca ödemeleri soran okur için hazırlanmış olabilir.",
+   "missing_context": [
+    "Kurumun asgari ücret kararını veren ana haberi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geçtiğimiz yıl net 28 bin 75 lira 50 kuruş olarak uygulanan asgari ücret, 36.521 TL'ye yükseldi.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücret yalnızca çalışanların maaşlarını değil, toplumun geniş bir kesimini ilgilendiren ödeme",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Posta yeni ücreti önceki yılın tutarıyla yan yana koyuyor ve kararı toplumun geniş kesimini ilgilendiren ödemeler sistemine bağlıyor.",
+   "alternative_explanation": "Önceki tutar, artışı anlaşılır kılmak için verilen olağan bir karşılaştırma olabilir.",
+   "missing_context": [
+    "Enflasyon ve önceki yılların artış oranları"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret açıklandı, hesaplar sil baştan!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücretle değişti: İşsizlik maaşı, kıdem tazminatı, GSS primi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Türkiye gazetesi değişikliği \"sil baştan\" sözüyle büyütüyor, Diken aynı değişikliği düz \"değişti\" fiiliyle veriyor. Sözün olumlu ya da olumsuz bir değerlendirme taşıyıp taşımadığı belirsiz.",
+   "alternative_explanation": "\"Sil baştan\", tutarların yeniden hesaplandığını anlatan yerleşik bir deyimdir.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde konuyu iki seçeneğe indiren bir kurum ifadesi yok; başlıklar birçok ödeme kalemini sıralıyor.",
+   "alternative_explanation": "Haberler hesaplama bilgisi veriyor, bir tercih tartışması yürütmüyor.",
+   "missing_context": [
+    "İki seçenek dayatan bir kurum ifadesi"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammı 15 kalemi birden değiştirecek!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "36 bin 521 liralık net asgari ücret üzerinden yapılan hesaplamaya göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Zammın ödemeleri değiştireceği açık bir nedensellik cümlesi; ancak bağ yalnızca eşzamanlılığa değil, asgari ücret üzerinden yapılan hesaba dayanıyor.",
+   "alternative_explanation": "Ödemeler asgari ücrete göre hesaplandığı için nedensel anlatım yerindedir.",
+   "missing_context": [
+    "Her kalemin yasal hesaplama kuralı"
+   ]
+  }
+ ]
+}

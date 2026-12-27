@@ -1,0 +1,268 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'den Yeni Parti'ye katılmıştı! Ceyhan belediye başkanı Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılmıştı! Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de 'istifa etti'. star başa parti değişikliğini, mynet görevden uzaklaştırılmayı koyuyor; her biri ötekinin açılış noktasını anmıyor.",
+   "alternative_explanation": "İki açılış da kişiyi tanıtan arka plan bilgisi olabilir.",
+   "missing_context": [
+    "Aydar'ın istifa gerekçesinin tam metni"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılan Ceyhan Belediye Başkanı Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "YENİ Partili Ceyhan Belediye Başkanı Kadir Aydar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi 'görevden uzaklaştırılan' ya da 'YENİ Partili' başkan diye tanıtılıyor. İlk tanım makamdaki konumunu tartışmalı gösterebilir, fakat olgusal bir bilgi de.",
+   "alternative_explanation": "Her iki tanım da doğrulanabilir durum bilgisidir.",
+   "missing_context": [
+    "Görevden uzaklaştırma kararının güncel durumu"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti’li Kadir Aydar belediye başkanlığından istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "rüşvet almak suçundan tutuklanan ve 10,5. ay cezaevinde yattıktan sonra",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adana'da daha önce Ceyhan Belediye Başkanlığı görevinden uzaklaştırılan Kadir Aydar, bu görevinden istifa ettiğini duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "sabah başlıkta parti kimliğini öne koyuyor, özette rüşvet suçlamasını ve cezaevi süresini seçiyor; ikisi birlikte olumsuz bir okuma veriyor. haber7 aynı istifayı bu birleşim olmadan aktarıyor.",
+   "alternative_explanation": "Suçlama ve tutukluluk haberle ilgili gerçek bilgilerdir; birçok kurum da davayı anıyor.",
+   "missing_context": [
+    "Davanın güncel durumu ve Aydar'ın savunması"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş suç örgütü soruşturması kapsamında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş davası kapsamında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı dosya ahaber'de 'suç örgütü soruşturması', diken'de 'dava' diye anılıyor. İlk ad örgütlü suç çağrışımını ekliyor, ikincisi yargılamayı yansız adlandırıyor.",
+   "alternative_explanation": "'Suç örgütü' iddianamedeki adlandırmanın kısaltılmış hâli olabilir.",
+   "missing_context": [
+    "İddianamenin dosyaya verdiği resmî ad"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti’li Kadir Aydar belediye başkanlığından istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "rüşvet almak suçundan tutuklanan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Suçlama yalnız özette geçiyor; başlık Aydar'ı yalnız istifanın öznesi yapıyor, suçun değil.",
+   "alternative_explanation": "'Suçundan tutuklanan' tutuklama nedenini aktaran yerleşik bir hukuk kalıbıdır.",
+   "missing_context": [
+    "Yargılamanın sonucu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılan Ceyhan Belediye Başkanı Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Temmuz ayında CHP'den ayrılarak Özgür Özel liderliğindeki Yeni Parti'ye katılan Aydar'ın",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "sondakika istifayı soruşturma ve CHP'den Yeni Parti'ye geçiş sürecinin içine yerleştiriyor.",
+   "alternative_explanation": "Bu bilgi kişisel siyasi geçmişin kısa bir özeti olabilir.",
+   "missing_context": [
+    "Benzer parti değiştiren başkanlara ilişkin bilgi"
+   ]
+  }
+ ]
+}

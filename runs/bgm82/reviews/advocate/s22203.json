@@ -1,0 +1,255 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yandaş gazeteciler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yandaş isimler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişiler BirGün ve Sol'da \"yandaş\", Hürriyet'te yalnızca \"gazeteciler\" olarak anılıyor; \"yandaş\" sözü bağımsızlıklarına ilişkin bir yargı taşıyor.",
+   "alternative_explanation": "Etiket, kişilerin iktidara yakınlığını kısaca anlatmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Kurumların diğer gazeteciler için kullandığı sıfatlar"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "4,5 aylık tutukluluk ilk celsede sona erdi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Savcı tutukluluk istedi, Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların ana eylemi \"tahliye edildi\" ve \"tahliye kararı\". Sol suçlamaları, Akit tutukluluk süresini, Cumhuriyet savcının karşı talebini öne çıkarıyor.",
+   "alternative_explanation": "Her ayrıntı aynı duruşmanın gerçek bir yönünü bildiriyor.",
+   "missing_context": [
+    "Duruşma tutanağı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yandaş isimler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Sol tahliye haberinde suçlamaları seçip başlığa koyuyor ve \"yandaş\" etiketini kullanıyor; ikisi de kişileri olumsuz gösteriyor. Hürriyet tahliyeyi bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Suçlamalar tutukluluğun arka planını açıklamak için verilmiş olabilir.",
+   "missing_context": [
+    "Şantaj soruşturmasının güncel durumu"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya serbest bırakıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Serbest bırakıldı\" ile \"tahliye edildi\" aynı işlemi anlatıyor; biri gündelik, diğeri hukuki karşılık.",
+   "alternative_explanation": "Fark yalnızca terim tercihidir.",
+   "missing_context": [
+    "Kurumların yazım kılavuzu"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ya herkesin yargılanması ya da kimsenin yargılanmaması gerekiyordu.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Ya… ya da\" kalıbı Küçük'ün savunmasından alıntı; Takvim'in kendi sözü değil.",
+   "alternative_explanation": "Sanığın savunması tırnak içinde aktarılıyor.",
+   "missing_context": [
+    "Savunmanın tamamı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tahliyeye ilişkin yalnızca zaman sırasına dayanan bir nedensellik cümlesi kurulmuyor.",
+   "alternative_explanation": "Haberler mahkeme kararını aktarıyor.",
+   "missing_context": [
+    "Mahkemenin gerekçesi"
+   ]
+  }
+ ]
+}

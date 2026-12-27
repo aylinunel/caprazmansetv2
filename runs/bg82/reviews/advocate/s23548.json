@@ -1,0 +1,153 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geçim şartları ve enflasyon hedefi gerekçeye girdi!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "“Geçim koşulları” gerekçesi açlık sınırının altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gerekçe iki başlıkta farklı sunuluyor; ancak eşdeğer seçeneklerden birinin sunum nedeniyle tercih edildiği gösterilmiyor.",
+   "alternative_explanation": "Evrensel açlık sınırı gibi ek bir ölçüt kullanıyor; fark yalnızca sunumdan doğmuyor.",
+   "missing_context": [
+    "Okurun ya da komisyonun sunuma bağlı tercihi"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "işçilerin geçim şartları ve enflasyon hedefinin değerlendirildiği",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ücret açlık sınırının yaklaşık 3 bin lira altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Enflasyon hedefi kararın gerekçesinde başvuru noktası olarak geçiyor ve ücret açlık sınırının altında kalıyor; hedefin haksız ağırlık aldığı ise açıkça gösterilmiyor.",
+   "alternative_explanation": "Enflasyon hedefi ücret belirlemede ilgili bir ölçüt olabilir ve geçim şartlarıyla birlikte tartılmıştır.",
+   "missing_context": [
+    "Komisyonun hesap yöntemi",
+    "Gerekçenin tam metni"
+   ]
+  },
+  {
+   "card_id": "normalcy-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Belirli bir tehdit uyarısının olağan koşullar süreceği için küçümsendiği bir ifade yok.",
+   "alternative_explanation": "Metin resmî bir kararın yayımlanmasını aktarıyor.",
+   "missing_context": [
+    "Uyarı ve buna verilen yanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca çalışanı ilgilendiriyor!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Öne çıkarma var, fakat bunun haksız bir yargıya yol açtığı gösterilmiyor.",
+   "alternative_explanation": "Karar gerçekten çok sayıda çalışanı etkiliyor.",
+   "missing_context": [
+    "Göz ardı edilen karşı bilgi"
+   ]
+  }
+ ]
+}

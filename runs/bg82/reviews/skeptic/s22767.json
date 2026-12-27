@@ -1,0 +1,76 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "atanmasını oy birliğiyle onayladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "BM tarihinde bir ilk",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oy birliği ve \"ilk\" vurgusu farklı bilgilerdir; eşdeğer sayılan anlatımlardan birine dayanan bir tercih yok.",
+   "alternative_explanation": "Kurumlar aynı kararın farklı yönlerini haber değeri görmüş olabilir.",
+   "missing_context": [
+    "Anlatıma göre değişen değerlendirme"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM tarihinde ilk!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"İlk\" olma özelliği öne çıkarılıyor; bunun bir yargıyı haksız biçimde belirlediği ya da ölçütleri bastırdığı gösterilmiyor.",
+   "alternative_explanation": "İlk kadın genel sekreter olması başlı başına haber değeri taşır.",
+   "missing_context": [
+    "Pollard'ın önerilme ölçütleri"
+   ]
+  }
+ ]
+}

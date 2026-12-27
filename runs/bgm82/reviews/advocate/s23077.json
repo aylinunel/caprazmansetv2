@@ -1,0 +1,243 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı’nda görevden alma ve beş yeni atama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığında 5 isme yeni görev verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler: sol 'görevden alma ve atama', ahaber 'yeni görev verildi'. Aynı kararname için sol görevden almayı başa alıyor; ahaber başlığı görevden almayı anmadan yeni görevleri öne çıkarıyor.",
+   "alternative_explanation": "Kararda bir görevden almaya karşı beş atama var; sayıca fazla olan kısım öne alınmış olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni ve kararnamenin metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı’nda görevden alma ve atama kararları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda üst düzey görev değişikliklerine gidildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kararname bir yerde 'görevden alma', bir yerde 'görev değişiklikleri' diye adlandırılıyor. İlki bir göreve son verildiğini açık söylüyor, ikincisi bunu yansız bir yer değişimi gibi anlatıyor.",
+   "alternative_explanation": "'Görev değişikliği' hem atamaları hem görevden almayı kapsayan kısa bir üst başlık olabilir.",
+   "missing_context": [
+    "haber7 haberinin tam metninde görevden almanın nasıl geçtiği"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Recep Tayyip Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Recep Tayyip Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi 'AKP'li Cumhurbaşkanı', 'Başkan' ve 'Cumhurbaşkanı' diye anılıyor. 'AKP'li' eki resmî makamın yanına parti bağını koyarak tarafsızlık konusunda bir değerlendirme taşıyor.",
+   "alternative_explanation": "Erdoğan aynı zamanda parti genel başkanıdır; ek olgusal bir tanım ve yerleşik yayın üslubu olabilir.",
+   "missing_context": [
+    "Kurumların başka haberlerde aynı kişiyi nasıl andığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda önemli atamalar",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda üst düzey atamalar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bir başlık atamaları 'önemli' diye niteliyor, bir başkası yalnız düzeyini belirtiyor. Niteleme hafif; olumlu ya da olumsuz bir yük taşıdığı belirsiz.",
+   "alternative_explanation": "Genel müdürlük düzeyindeki görevler için 'önemli' olağan bir sıfattır.",
+   "missing_context": [
+    "Atanan görevlerin tam listesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Finansal Piyasalar ve Kambiyo Genel Müdürü Deniz Yılmaz görevden alınırken",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek kararı aktarıyor; önceki değişikliklere, bir eğilime ya da politika sürecine bağlamıyor.",
+   "alternative_explanation": "İlk duyuru haberlerinde geniş bağlam çoğu kez bulunmaz.",
+   "missing_context": [
+    "Bakanlıktaki önceki görev değişiklikleri"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yayımlanan kararla Hazine ve Maliye Bakanlığı Finansal Piyasalar ve Kambiyo Genel Müdürü Deniz Yılmaz görevden alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Görevden alma kararnameye bağlanıyor; bu, eşzamanlılık değil hukuki dayanaktır.",
+   "alternative_explanation": "İfade resmî işlemi doğru biçimde özetliyor.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
+  }
+ ]
+}

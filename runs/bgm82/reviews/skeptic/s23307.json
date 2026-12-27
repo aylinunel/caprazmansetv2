@@ -1,0 +1,224 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Suların durulmadığı Yeniden Refah'ta bir deprem daha",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Akit \"deprem\" ve \"suların durulmadığı\" benzetmelerini kullanıyor; bunlar parti istifalarında yerleşik kalıplardır, bir düşman, çare ya da savunma rolü yüklemiyor.",
+   "alternative_explanation": "\"Partide deprem\" kalıbı siyaset haberlerinde sarsıcı ayrılıklar için sıradan bir kısaltmadır.",
+   "missing_context": [
+    "Benzetmenin haber boyunca geliştirilip geliştirilmediği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta deprem! Suat Kılıç istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta kriz: Suat Kılıç da istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Suat Kılıç Yeniden Refah Partisi'nden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Türkiye \"deprem!\", DW Türkçe \"kriz\" diyerek istifanın ağırlığını kendi sözleriyle değerlendiriyor; Star aynı istifayı bu sözcükler olmadan veriyor.",
+   "alternative_explanation": "Bir gün arayla gelen iki üst düzey istifa, bu sözcükler için olgusal bir zemin sayılabilir.",
+   "missing_context": [
+    "İstifaların partiye etkisine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ali Yüksel istifa etti Suat Kılıç odasını boşalttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ali Yüksel istifa ederek Yeni Yol’a katıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Yüksel'in istifasında fiiller \"istifa etti\" ve \"istifa ederek katıldı\". Yeni Şafak parti içi sarsıntıyı, Evrensel yeni partiyi öne çıkarıyor; Kılıç bilgisi ayrı bir olgu olduğundan fark kesin değil.",
+   "alternative_explanation": "Farklar, kurumların elindeki farklı bilgilerden ve iki ayrı istifadan kaynaklanabilir.",
+   "missing_context": [
+    "Kurumların yayın anında bildiği gelişmeler"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta deprem! Suat Kılıç istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden Refah’ta bir ayrılık daha: Suat Kılıç da istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kılıç'ın aynı istifası Türkiye'de \"deprem\", 10Haber'de \"bir ayrılık daha\" diye adlandırılıyor; ilki yıkıcı bir sarsıntı, ikincisi sakin bir kopuş çağrıştırır.",
+   "alternative_explanation": "\"Deprem\" siyaset haberlerinde yerleşik bir başlık kalıbı olabilir.",
+   "missing_context": [
+    "Kurumların başka parti istifalarındaki dili"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah Partisi'nde bir istifa daha! Ali Yüksel'in ardından Suat Kılıç da ayrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden Refah Partisi'nde iki gün üst üste istifa açıklaması geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "A Haber Kılıç'ın istifasını kendi başlığında ve girişinde Yüksel'in istifasıyla birlikte bir dizinin parçası olarak sunuyor.",
+   "alternative_explanation": "Bir gün önceki istifayı anmak, olayların sırasını veren doğal bir arka plandır.",
+   "missing_context": [
+    "Partideki daha önceki ayrılıklar"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İstifalar iki seçenekten birine indirilmiyor.",
+   "alternative_explanation": "Metinler istifa duyurularını ve gerekçelerini aktarıyor.",
+   "missing_context": [
+    "Kurumun kendi diliyle yalnızca iki seçenek sunduğu bir cümle"
+   ]
+  }
+ ]
+}

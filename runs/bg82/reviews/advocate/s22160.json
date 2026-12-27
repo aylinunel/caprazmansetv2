@@ -1,0 +1,79 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dokunulmazlık dosyaları Meclis'te! Aralarında Özgür Özel de var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tanınmış bir isim öne çıkarılıyor; bundan hatalı bir sonuç çıkarılmıyor.",
+   "alternative_explanation": "Bir parti genel başkanının adı haber değeri nedeniyle öne alınır.",
+   "missing_context": [
+    "İsmin bir yargıyı belirlediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "4 milletvekilinin dokunulmazlık dosyaları Karma Komisyona sevk edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel dahil 4 milletvekilinin dosyası Karma Komisyon’a havale edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı işlem isimli ve isimsiz başlıklarla veriliyor; sunuma bağlı bir değerlendirme yok.",
+   "alternative_explanation": "İsim eklemek bilgilendirme amacı taşıyabilir.",
+   "missing_context": [
+    "Başlık farkının bir yargıyı değiştirdiğine dair kanıt"
+   ]
+  }
+ ]
+}

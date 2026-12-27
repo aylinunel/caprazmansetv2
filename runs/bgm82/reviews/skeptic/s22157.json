@@ -1,0 +1,249 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücret 36 bin 521 TL: İşverene destek 2 bin 270 TL'ye yükseldi, asgari ücretlinin aylık kazancı 8 bin 445 TL arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret 36 bin 521 lira oldu, açlık sınırının 3 bin lira altında kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller aynı kararı bildiriyor: \"yükseldi/arttı\" ve \"oldu/kaldı\". A Haber kazanç ve destek artışını, Evrensel açlık sınırına göre eksikliği öne çıkarıyor.",
+   "alternative_explanation": "İki kurum da tutarı veriyor ve doğru olabilecek farklı ölçütler kullanıyor.",
+   "missing_context": [
+    "Açlık sınırı verisinin kaynağı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Açlık ücreti! Yeni asgari ücret 36 bin 521 lira oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılında uygulanacak yeni asgari ücret net 36 bin 521 TL olarak açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet kendi sözüyle \"Açlık ücreti!\" diyerek karara olumsuz değerlendirme ekliyor; T24 aynı tutarı bu nitelemeyi kullanmadan veriyor.",
+   "alternative_explanation": "İfade, ücretin açlık sınırının altında kalmasını özetleyen bir kısaltma olabilir.",
+   "missing_context": [
+    "Açlık sınırı hesabının ayrıntısı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İktidar ile patronlar anlaştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İşçiye yüzde 30 zam yapılırken patronlara verilen destek yüzde 79 artırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 yılında uygulanacak yeni asgari ücretin 36 bin 521 lira olacağını açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "soL \"iktidar ile patronlar anlaştı\" nitelemesini, seçilmiş yüzde 30-79 karşılaştırmasıyla birleştiriyor; ikisi de kararı işçi aleyhine gösteriyor. DW Türkçe tutarı bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Rakamlar doğru olabilir ve işçi temsilcilerinin toplantıya katılmaması bu okumaya dayanak sağlayabilir.",
+   "missing_context": [
+    "Destek artışının hesaplanması ve komisyon oylaması"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 asgari ücret 36 bin 521 TL oldu! İşte son 10 yılın zam oranları ve tutarları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Geçen yıl olduğu gibi bu yıl da açlık sınırının altında kalan asgari ücret",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Mynet yeni ücreti son on yılın zamlarıyla, Evrensel geçen yılki durumla birlikte veriyor; karar zaman içindeki bir seriye yerleşiyor.",
+   "alternative_explanation": "Geçmiş oranlar okura hizmet amaçlı bir tablo olarak eklenmiş olabilir.",
+   "missing_context": [
+    "On yıllık verinin enflasyona göre düzeltilmiş hali"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "patronlara verilen destek yüzde 79 artırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İşverene destek 2 bin 270 TL'ye yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı destek soL'da \"patronlara\", A Haber'de \"işverene\" verilmiş oluyor; \"patron\" sınıfsal ve eleştirel, \"işveren\" teknik bir çağrışım taşır.",
+   "alternative_explanation": "\"Patron\" günlük dilde \"işveren\" yerine kullanılan bir sözcüktür.",
+   "missing_context": [
+    "Kurumların bu iki sözcüğü genel kullanımı"
+   ]
+  },
+  {
+   "card_id": "cherry-picking",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maaşlara yüzde 30,08 artış",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim artış oranını veriyor, ancak bundan ücretin yeterli olduğu gibi genel bir sonuç çıkarmıyor; verilen bağlam alanında sınırlayıcı bir rakam da yok.",
+   "alternative_explanation": "Metin bildirdiği göstergeyle sınırlı kalıyor; oran kararın temel bilgisidir.",
+   "missing_context": [
+    "Haberin devamında açlık sınırı veya enflasyon karşılaştırması olup olmadığı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Işıkhan, 63'ü yerli üretim 66 ilacın geri ödeme listesine alındığını duyurdu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kanserden diyabete binlerce hastayı ilgilendiren karar! SGK 66 ilacı daha geri ödeme kapsamına aldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Haberler'in ana fiili \"duyurdu\", Takvim'inki \"aldı\"; ikisi de aynı listeye alma kararını veriyor. Haberler ilaçların yerli üretim olmasını, Takvim karardan etkilenen kanser ve diyabet hastalarını öne çıkarıyor.",
+   "alternative_explanation": "Yerli üretim bilgisi bakanın açıklamasından gelen bir ayrıntı olabilir; Takvim de bunu spotta veriyor.",
+   "missing_context": [
+    "Bakanın açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilaç daha geri ödeme listesine alındı: Artık SGK karşılayacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yeni Şafak sonucu ekliyor, ancak olayın kendisi başlığın ana cümlesinde yer alıyor; sonuç olayın yerine geçmiyor.",
+   "alternative_explanation": "SGK'nin karşılaması, listeye alınmanın doğrudan anlamıdır.",
+   "missing_context": [
+    "Kararın yürürlük tarihi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kanserden diyabete binlerce hastayı ilgilendiren karar!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklarda ünlem var, ancak \"müjde\" gibi değerlendiren bir sözcük kullanılmıyor; ifade kararın kimi ilgilendirdiğini bildiriyor.",
+   "alternative_explanation": "Ünlem, kurumun olağan başlık üslubudur.",
+   "missing_context": [
+    "Haberin tam metnindeki nitelemeler"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SGK geri ödeme listesi genişledi: 66 yeni ilaç eklendi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete eklemeyi listenin genişlemesi olarak sunuyor. Ancak önceki eklemeler, zaman içindeki sayılar ya da bir politika süreci belirtilmediği için geniş bağlam kesinleşmiyor.",
+   "alternative_explanation": "\"Genişledi\" sözü yalnızca 66 ilacın eklenmesini özetliyor olabilir.",
+   "missing_context": [
+    "Yıl içindeki önceki eklemeler ve listedeki toplam ilaç sayısı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin iki seçenekli bir tercih sunmuyor.",
+   "alternative_explanation": "Haberler tek bir idari kararı bildiriyor.",
+   "missing_context": [
+    "İki seçenek dayatan bir kurum ifadesi"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi cümlelerinde iki olayı yalnızca eşzamanlılığa dayanarak nedenle bağlayan bir ifade yok.",
+   "alternative_explanation": "Haberler kararın içeriğini aktarıyor.",
+   "missing_context": [
+    "Kararın etkisine ilişkin bir iddia"
+   ]
+  }
+ ]
+}

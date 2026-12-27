@@ -1,0 +1,190 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Feci kazada 26 kişi yaralandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal bir niteleme var, fakat ondan bir risk yargısı çıkarılmıyor.",
+   "alternative_explanation": "Çok sayıda yaralı olması nitelemeyi olağan kılabilir.",
+   "missing_context": [
+    "Nitelemenin bir yargıya etkisi"
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağrı'da yoğun sis kazaya yol açtı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yolcu otobüsü kar fırtınasında devrildi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık kazayı sise bağlıyor, bir başkası kar fırtınasıyla birlikte anıyor. Hava koşulu üzerindeki uyuşmazlık bağın kesinliğini tartışmalı kılıyor, ama bağın yanlış olduğunu göstermiyor.",
+   "alternative_explanation": "Sis gerçekten kontrol kaybına yol açmış olabilir; bilgi yerel yetkililerden gelmiş olabilir.",
+   "missing_context": [
+    "Kaza tespit tutanağı",
+    "Kaza saatindeki meteoroloji verisi"
+   ]
+  },
+  {
+   "card_id": "normalcy-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceden verilmiş ve hafife alınmış bir uyarı anlatılmıyor.",
+   "alternative_explanation": "Kaza ani hava koşullarında meydana gelmiş olabilir.",
+   "missing_context": [
+    "Yol veya hava uyarısı yapılıp yapılmadığı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Makamı nedeniyle sorgulanmadan kabul edilen bir iddia yok.",
+   "alternative_explanation": "Metin temel kaza bilgilerini aktarıyor.",
+   "missing_context": [
+    "Bilginin kaynağı"
+   ]
+  },
+  {
+   "card_id": "functional-fixedness",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir aracın alışılmış işleviyle sınırlanan bir sorun çözme durumu yok.",
+   "alternative_explanation": "Haber bir trafik kazasıdır.",
+   "missing_context": [
+    "Sorun çözme davranışına ilişkin bilgi"
+   ]
+  },
+  {
+   "card_id": "the-sunk-cost-fallacy",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Geri alınamaz bir yatırım nedeniyle sürdürülen karar anlatılmıyor.",
+   "alternative_explanation": "Haber bir trafik kazasıdır.",
+   "missing_context": [
+    "Önceki yatırım ve devam kararı"
+   ]
+  }
+ ]
+}

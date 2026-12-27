@@ -1,0 +1,256 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona’nın ölümüne ilişkin davada doktoruna 10 yıl hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüne ilişkin davada 6 sağlık çalışanına hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ortak eylemi hapis cezası verilmesi. evrensel yalnız doktorun 10 yıllık cezasını, dha altı kişilik ekibin toplu mahkûmiyetini öne alıyor; kararın farklı kısımları önem kazanıyor.",
+   "alternative_explanation": "Doktor en ağır cezayı aldığı için tek başına öne çıkarılmış olabilir.",
+   "missing_context": [
+    "Karardaki kişi başına cezalar"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüyle ilgili şok gerçek: 6 kişi mahkum edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüyle ilgili davada karar: 6 kişiye hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "yenisafak kararı 'şok gerçek' diye sunuyor; t24 aynı kararı niteleme olmadan veriyor.",
+   "alternative_explanation": "İfade okur çekmeye yönelik yaygın bir başlık kalıbı olabilir.",
+   "missing_context": [
+    "Haberde yeni bir bulgu bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "altı kişiyi ihmal sonucu ölüme sebebiyet verme suçlamasıyla mahkum etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Olası kastla adam öldürme suçundan beyin cerrahı Leopoldo Luque, 10 yıl hapis",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı hüküm ensonhaber'de 'ihmal sonucu ölüme sebebiyet', hurriyet'te 'olası kastla adam öldürme' diye anlatılıyor. İlki dikkatsizliği, ikincisi öldürmeyi göze almayı çağrıştırıyor.",
+   "alternative_explanation": "Fark, Arjantin hukukundaki terimin farklı çevirilerinden doğmuş olabilir.",
+   "missing_context": [
+    "Hükmün özgün dilindeki suç adı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "beyin cerrahı Leopoldo Luque",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "özel doktoru Leopoldo Luque",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Luque 'beyin cerrahı' ya da 'özel doktoru' diye anılıyor; ikisi de mesleğini ya da görevini belirten yansız tanımlar.",
+   "alternative_explanation": "Biri uzmanlığını, öteki hastayla ilişkisini belirtiyor.",
+   "missing_context": [
+    "Başka tanımların kullanılıp kullanılmadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüyle ilgili şok gerçek",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "bir sanık hakkında beraat kararı verildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıkta tek belirgin yüklü seçim var; özet beraat kararını da vererek tek yönlü bir anlatım kurmuyor.",
+   "alternative_explanation": "'Şok gerçek' tek başına bir ilgi çekme kalıbıdır.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümüne ilişkin dava: 6 sağlık çalışanına hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Temyiz süreci devam ettiği için sanıklar, kararlar kesinleşmeden cezaevine gönderilmeyecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "birgun kararı süren yargı sürecinin içine yerleştiriyor: temyiz ve kesinleşme aşaması belirtiliyor.",
+   "alternative_explanation": "Bu, kararın sonucunu açıklayan kısa bir hukuki bilgi olabilir.",
+   "missing_context": [
+    "Temyiz takvimi"
+   ]
+  }
+ ]
+}

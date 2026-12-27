@@ -1,0 +1,185 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası'nda devlerin rakipleri belli oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye Kupası son 16 turu eşleşmeleri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kura sonrası iki başlığın da ana fiili \"belli oldu\". Akit büyük kulüplerin rakiplerini, Evrensel turun bütün eşleşmelerini öne çıkarıyor; haberin kimi ilgilendirdiği değişiyor.",
+   "alternative_explanation": "Akit daha geniş okur ilgisi gören kulüpleri seçmiş olabilir; rakipler zaten eşleşmelerin bir parçasıdır.",
+   "missing_context": [
+    "Haberlerin tam metinlerinde diğer kulüplere ayrılan yer"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kura ya da turnuva iki seçeneğe indirilmiyor.",
+   "alternative_explanation": "Metinler takvim ve eşleşme bilgisi veriyor.",
+   "missing_context": [
+    "Kurumun kendi diliyle yalnızca iki seçenek sunduğu bir cümle"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası son 16 turunda kura heyecanı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası'nda son 16'ya kalan takımlar belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "A Haber \"kura heyecanı\" diyor; hafif olumlu bir ton var, ancak bunun olayı değerlendiren bir sözcük mü, spor dili kalıbı mı olduğu belirsiz.",
+   "alternative_explanation": "\"Heyecan\" spor haberlerinde alışılmış, anlamı zayıflamış bir sözcüktür.",
+   "missing_context": [
+    "Kurumun diğer spor haberlerindeki dili"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "grup aşamasının kaldırılmasıyla birlikte 16 takım doğrudan son 16 turuna yükseldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Takvim statü değişikliği ile tur düzenini birlikte anıyor; bu, yalnızca eşzamanlılığa dayanan bir neden iddiası değil, turnuva kuralının anlatımıdır.",
+   "alternative_explanation": "Grup aşaması kalkınca elemelerden doğrudan son 16'ya geçilmesi kuralın sonucudur.",
+   "missing_context": [
+    "Turnuva statüsü"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yinelenen bir sorun tek örnek üzerinden sunulmuyor; bir spor organizasyonunun kurası haber veriliyor.",
+   "alternative_explanation": "Kura çekimi yapısal bir sorun değildir.",
+   "missing_context": [
+    "Yapısal bir soruna işaret eden veri"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumlusu henüz belirlenmemiş bir olay yok; başlıklar kimseye kusur yüklemiyor.",
+   "alternative_explanation": "Kura ve takvim haberinde sorumluluk tartışması bulunmuyor.",
+   "missing_context": [
+    "Soruşturma ya da uyuşmazlık bilgisi"
+   ]
+  }
+ ]
+}

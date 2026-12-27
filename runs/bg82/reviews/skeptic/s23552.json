@@ -1,0 +1,145 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber dili öfke bildiriyor, ama bu duyguyu bir risk ya da karar değerlendirmesine bağlamıyor.",
+   "alternative_explanation": "Duygu yüklü anlatım tek başına yargı hatası göstermez.",
+   "missing_context": [
+    "Gözaltı ve tutuklama kararlarının gerekçesi."
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "15 yaşındaki Eren Bülbül ile annesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Adı bilinen bir kişi var; fakat yardım ya da kaynak dağıtımı ve adsız bir grupla karşılaştırma yok.",
+   "alternative_explanation": "Soruşturma belirli kişilere yönelik paylaşımlar üzerine açılmış.",
+   "missing_context": [
+    "Benzer hakaret dosyalarında yapılan işlemler."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "çirkin saldırı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hakaret içerikli paylaşım",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı paylaşım farklı sözlerle anılıyor; söz farkının bir yargıyı değiştirdiği metinde yer almıyor.",
+   "alternative_explanation": "Bu bir söz seçimi farkıdır, etki kanıtı değildir.",
+   "missing_context": [
+    "Sunuma göre değişen bir değerlendirme."
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül’e ve acılı annesine hakaret",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal ayrıntılar öne çıkıyor, ancak bunlardan çıkarılan hatalı bir sonuç gösterilmiyor.",
+   "alternative_explanation": "Hedef alınan kişilerin kimliği haberin asıl konusudur.",
+   "missing_context": [
+    "Bu ayrıntının etkilediği bir karar."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde güçlü olumsuz duygu taşıyan bir sözcük var; ancak bu duyguya bağlanan bir risk ya da karar tahmini yok.",
+   "alternative_explanation": "Sözcük, paylaşımın içeriğine yönelik bir kınama ifadesidir.",
+   "missing_context": [
+    "Soruşturma kararının gerekçesi"
+   ]
+  },
+  {
+   "card_id": "identifiable-victim-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakırköy Cumhuriyet Başsavcılığınca resen soruşturma",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Adı bilinen bir mağdur için resen soruşturma açılıyor; ancak adı bilinmeyen kişilere yönelik benzer olaylarla karşılaştırma yok.",
+   "alternative_explanation": "Hakaret soruşturması olağan bir adli işlem olabilir.",
+   "missing_context": [
+    "Benzer hakaret olaylarında savcılığın tutumu"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine hakaret içerikli paylaşım yapan şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı paylaşım kınayan ya da düz sözcüklerle anlatılıyor; sunum farkına dayanan bir tercih belirtilmiyor.",
+   "alternative_explanation": "Kurumların üslup farkı söz konusu olabilir.",
+   "missing_context": [
+    "Sunumun değerlendirmeyi değiştirdiğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kahraman Eren Bülbül",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olayın duygusal yanı belirgin, fakat metin bu belirginliğe dayanarak bir yargı ya da seçim kurmuyor.",
+   "alternative_explanation": "Mağdurun kim olduğu olayın temel bilgisidir.",
+   "missing_context": [
+    "Duygusal ayrıntının karara etkisi"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Recep Tayyip Erdoğan'ın oğlu Bilal Erdoğan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya Etnospor Birliği Başkanı Necmeddin Bilal Erdoğan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı kişi aile bağıyla ya da kurumsal unvanıyla sunuluyor; bu farka bağlı bir yargı metinde açıklanmıyor.",
+   "alternative_explanation": "İki tanım da doğrudur ve farklı bağlam sağlar.",
+   "missing_context": [
+    "Tanım farkının değerlendirmeyi değiştirdiğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dikkat çeken buluşma!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görüşmenin dikkat çektiği söyleniyor, fakat buna dayalı hatalı bir sonuç yok.",
+   "alternative_explanation": "Bir devlet başkanıyla baş başa görüşme haber değeri taşır.",
+   "missing_context": [
+    "Dikkat çekiciliğin yargıya etkisi"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya Devlet Başkanı Putin tarafından kabul edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüksek makamlı kişiler anılıyor, ancak makamın bir iddiayı kabul ettirdiği gösterilmiyor.",
+   "alternative_explanation": "Makam unvanları yalnızca kişileri tanıtıyor.",
+   "missing_context": [
+    "Makama dayanarak kabul edilen bir iddia"
+   ]
+  }
+ ]
+}

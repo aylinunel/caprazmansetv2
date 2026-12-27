@@ -1,0 +1,195 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücretlinin aylık kazancı 8 bin 445 TL arttı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "açlık sınırının 3 bin lira altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Artış tutarı ile açlık sınırı farkı aynı bilginin iki anlatımı değil, iki ayrı karşılaştırmadır; eşdeğerlik koşulu yok.",
+   "alternative_explanation": "Kurumlar farklı ama gerçek ölçütleri öne çıkarıyor.",
+   "missing_context": [
+    "Anlatıma göre değişen tercih"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Artış işverenlerin de günlerdir dile getirdikleri yüzde 30 seviyesinde gerçekleşti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cumhuriyet önceden dile getirilen yüzde 30 ile sonucun örtüştüğünü yazıyor; kararın bu değere haksız biçimde bağlı kaldığını göstermiyor.",
+   "alternative_explanation": "Örtüşme, pazarlık sonucunu ya da enflasyon verilerine dayanan ortak bir hesabı yansıtıyor olabilir.",
+   "missing_context": [
+    "Komisyonun hesap yöntemi ve görüşme tutanakları"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yine açlık sınırının altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "soL olumsuz karşılaştırmayı öne çıkarıyor, ancak yüzde 30 zammı da veriyor; orantısız ağırlık ve haksız etki gösterilmiyor.",
+   "alternative_explanation": "Açlık sınırı, ücretin yeterliliğini değerlendirmek için ilgili bir ölçüttür.",
+   "missing_context": [
+    "Olumlu ve olumsuz göstergelerin karşılaştırmalı ağırlığı"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 yılında asgari ücret desteğini aylık 2 bin 270 lira olarak uygulayacağız",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Destek ile ücret ayrı kalemler; eşdeğer paraya yalnızca etiketi yüzünden farklı davranıldığı gösterilmiyor.",
+   "alternative_explanation": "Destek işverene, ücret işçiye ödenir; ayrı ele alınmaları işlevlerinden gelir.",
+   "missing_context": [
+    "Destek tutarının belirlenme gerekçesi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir özelliğe dair olumlu izlenimin başka bir yargıya geçtiği bir ifade yok.",
+   "alternative_explanation": "Metinler ücret kararını duyuruyor.",
+   "missing_context": [
+    "Ayrı alanlara ilişkin yargılar"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ücret artışı var, fakat içsel istekle yapılan bir işin ödül kalkınca azaldığına dair veri yok.",
+   "alternative_explanation": "Ücret burada geçim konusu olarak ele alınıyor.",
+   "missing_context": [
+    "Güdülenmeye dair veri"
+   ]
+  }
+ ]
+}

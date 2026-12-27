@@ -1,0 +1,230 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İkinci el araç satışında 6 bin kilometre şartı kaldırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İkinci el araç satışında bir devrin sonu: 6 ay şartı değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "kaldırıldı ama yeni bir şart var",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı yönetmelik için ana fiiller \"kaldırıldı\" ve \"değişti\". Diriliş kilometre şartının kalkmasını, Akşam süre şartının değişmesini, Akit yeni bir şartın varlığını öne alıyor.",
+   "alternative_explanation": "Yönetmelik birden çok değişiklik içeriyor; kısa başlık birini seçmek zorunda.",
+   "missing_context": [
+    "Yönetmeliğin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Satış yasağı 4 aya indirildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "satış için bekleme süresi 6 aydan 4 aya indirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kural CNN Türk'te \"satış yasağı\", NTV'de \"bekleme süresi\" olarak adlandırılıyor; ilki engelleme, ikincisi olağan bir süre çağrışımı taşıyor.",
+   "alternative_explanation": "İki söz de aynı sınırlamanın kısa anlatımıdır.",
+   "missing_context": [
+    "Yönetmelikteki özgün terim"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İkinci el araç satışında bir devrin sonu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İkinci el araç satışında 6 ay ve 6 bin kilometre kuralı değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akşam değişikliği \"bir devrin sonu\" diye büyütüyor, TGRT aynı değişikliği yalın veriyor; sözün olumlu ya da olumsuz bir yargı taşıyıp taşımadığı belirsiz.",
+   "alternative_explanation": "\"Yeni dönem\" ve \"devrin sonu\" düzenleme haberlerinde kalıplaşmış sözlerdir.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "6 bin kilometre şartı değişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Otomotiv sektöründe 4 yıldan fazladır uygulanan",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "fiyat istikrarını sağlamak ve spekülatif satışların önüne geçmek amacıyla uygulanan düzenlemelerde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Habertürk değişikliği kuralın dört yılı aşan geçmişine, 10Haber politikanın amacına yerleştiriyor.",
+   "alternative_explanation": "Kuralın geçmişi ve amacı olağan açıklayıcı bilgidir.",
+   "missing_context": [
+    "Kuralın piyasa üzerindeki etkisine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haberler kural değişikliğinin parçalarını sıralıyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "fiyat istikrarını sağlamak ve spekülatif satışların önüne geçmek amacıyla",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İfade düzenlemenin amacını bildiriyor; bir sonucun gerçekleştiğini ileri sürmüyor.",
+   "alternative_explanation": "Amaç bildirimi mevzuat haberlerinde olağandır.",
+   "missing_context": [
+    "Düzenlemenin ölçülen etkisi"
+   ]
+  }
+ ]
+}

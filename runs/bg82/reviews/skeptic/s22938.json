@@ -1,0 +1,212 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek'ten Tayfun Kahraman açıklaması: İhlal kararının gereği yerine getirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yerel mahkemenin AYM kararını tanımadığı yönündeki değerlendirmelere karşı çıkan Gürlek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Bakanın sözü aktarılıyor; kurumların ya da bir karar vericinin bunu yalnız makam nedeniyle doğru saydığı yazmıyor.",
+   "alternative_explanation": "Haber konusu zaten bakanın açıklaması; Karar karşıt değerlendirmeyi de anıyor.",
+   "missing_context": [
+    "Hukukçuların ve Kahraman'ın avukatlarının görüşü."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "iddia etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "değerlendirmesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı sözü farklı aktarma sözleriyle veriyor; bunun bir yargıyı değiştirdiği gösterilmiyor.",
+   "alternative_explanation": "Bu bir söz seçimi farkı; bilişsel etki için ayrı kanıt gerekir.",
+   "missing_context": [
+    "Okurun ya da karar vericinin sunuma göre değişen yargısı."
+   ]
+  },
+  {
+   "card_id": "belief-perseverance",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"Yerel mahkeme kararı tanımadı\" diye bir şey yok",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gerekçesini yazdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Gürlek karşı görüşü reddediyor ve mahkemenin gerekçe yazdığını söylüyor; önceki tutumu ve sonraki değişmezliği metinde belgelenmiyor.",
+   "alternative_explanation": "Gerekçe göstererek itiraz etmek, haklı ya da haksız bir hukuki görüş ayrılığı olabilir.",
+   "missing_context": [
+    "Gürlek'in daha önceki açıklamaları ve AYM kararının tam metni."
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yerel mahkeme, ihlal kararı gereğini yerine getirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir sonuç bildiriliyor, ama yalnız onu destekleyen kanıtın seçildiği metinden anlaşılmıyor.",
+   "alternative_explanation": "Bakan kararın gerekçelendirilmesini ölçüt alan bir hukuki yorum sunuyor.",
+   "missing_context": [
+    "Bakanın hangi karşıt kanıtı bildiği ve nasıl değerlendirdiği."
+   ]
+  },
+  {
+   "card_id": "naive-realism",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AYM'nin kararını yanlış anlıyorsunuz",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "gerekçesini yazdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Gürlek karşı yorumu \"yanlış anlama\" diye reddediyor; kendi yorumunu tek nesnel okuma saydığı ise açıkça yazmıyor.",
+   "alternative_explanation": "Aynı açıklamada bir hukuki gerekçe veriyor; bu, gerekçeli bir düzeltme de olabilir.",
+   "missing_context": [
+    "Sorunun ve yanıtın tam metni.",
+    "AYM kararının hangi giderimi istediği."
+   ]
+  }
+ ]
+}

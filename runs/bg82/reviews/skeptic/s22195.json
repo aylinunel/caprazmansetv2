@@ -1,0 +1,205 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "outcome-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "eski futbolcunun ölümünde ihmalleri bulunduğu gerekçesiyle mahkum edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "evdeki bakımından sorumlu sağlık ekibine yöneltilen suçlamalar hükme bağlandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Mahkeme bakım sürecini ölümden sonra değerlendiriyor, ancak gerekçe sonucun kendisi değil ihmal olarak aktarılıyor.",
+   "alternative_explanation": "Hüküm, bakım sırasında uygulanması gereken standartların ihlaline dayanıyor olabilir.",
+   "missing_context": [
+    "Gerekçeli karar ve bilirkişi raporları"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Arjantinli futbol efsanesi Diego Armando Maradona'nın ölümüne ilişkin davada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maradona’nın ünü haberi görünür kılıyor, fakat kararın bu üne dayandığı söylenmiyor.",
+   "alternative_explanation": "Ünlü bir kişinin davası haber değeri taşır.",
+   "missing_context": [
+    "Ünün mahkeme kararını etkilediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Maradona'nın ölümünde 6 kişiye hapis cezası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Maradona’nın ölümüne ilişkin davada doktoruna 10 yıl hapis cezası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar hükmün farklı parçalarını veriyor; sunuma bağlı bir tercih değişimi gösterilmiyor.",
+   "alternative_explanation": "Biri toplam hükmü, diğeri en bilinen sanığı özetliyor.",
+   "missing_context": [
+    "Okur ya da karar verici tepkisi"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yıldız futbolcunun",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Övgü sözcüğü futbolculuğa ait; başka bir alandaki olumlu yargıya taşındığı görülmüyor.",
+   "alternative_explanation": "Yerleşik tanıtma sıfatı.",
+   "missing_context": [
+    "Futbol başarısından türetilen ilgisiz bir yargı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ödül, gönüllü etkinlik ya da ödül sonrası azalma metinde yer almıyor.",
+   "alternative_explanation": "Haber bir ceza davasının sonucunu anlatıyor.",
+   "missing_context": [
+    "Ödül ve motivasyon verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıralı ögelerin hatırlanmasına ilişkin bir anlatım yok.",
+   "alternative_explanation": "Haberler bir mahkeme kararını özetliyor.",
+   "missing_context": [
+    "Hatırlama ya da seçim verisi"
+   ]
+  }
+ ]
+}

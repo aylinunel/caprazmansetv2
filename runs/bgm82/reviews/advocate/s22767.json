@@ -1,0 +1,238 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM Genel Kurulu oy birliğiyle onayladı: İlk kadın Genel Sekreter Pollard oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BM Genel Kurulu onayladı: Guterres'in yerine Catherine Pollard atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın da ana fiili \"onayladı\". Star ilk kadın genel sekreter olmasını, Yeni Şafak Guterres'in yerine geçmesini öne alıyor.",
+   "alternative_explanation": "İlk kadın bilgisi Yeni Şafak'ın özetinde de var; fark başlık seçimiyle sınırlı.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM'de genel sekreter krizi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Guterres'in yerine Catherine Pollard'ı geçici genel sekreterliğe tavsiye etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber geçici aday haberini kendi sözüyle \"kriz\" olarak niteliyor; Haberler aynı öneriyi bu söz olmadan veriyor.",
+   "alternative_explanation": "Kalıcı genel sekreterin seçilememesi \"kriz\" sözüne olgusal dayanak olabilir.",
+   "missing_context": [
+    "Kalıcı seçim sürecindeki oylamalar"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM'de Catherine Pollard geçici genel sekreter oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yeni genel sekreter düğümü çözülene kadar",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tıkanan BM Genel Sekreteri seçiminde geçici çözüm",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "NTV ve DW Türkçe atamayı tıkanan genel sekreter seçimi sürecine yerleştiriyor.",
+   "alternative_explanation": "Seçim süreci geçici atamanın doğrudan nedenidir ve gerekli arka plandır.",
+   "missing_context": [
+    "Seçimin neden tıkandığı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM'de genel sekreter krizi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Tıkanan BM Genel Sekreteri seçiminde geçici çözüm",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı seçim süreci TRT Haber'de \"kriz\", DW Türkçe'de \"tıkanan seçim\" olarak adlandırılıyor; ikisi de olumsuz olduğundan çağrışım farkının anlamlılığı belirsiz.",
+   "alternative_explanation": "İki söz de seçimin sonuçlanmamasını kısaca anlatıyor.",
+   "missing_context": [
+    "Seçim sürecinin ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "31 Aralık'ta görev süresinin dolacak olması nedeniyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Neden bildiriliyor, ancak bağ görev süresinin bitmesine dayanıyor; yalnızca eş zamanlılık değil.",
+   "alternative_explanation": "Görev süresinin dolması geçici atamanın kurumsal gerekçesidir.",
+   "missing_context": [
+    "BM'nin atama kuralları"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Catherine Pollard kimdir?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Diriliş tek kişiye odaklanıyor, ancak tekrarlayan ya da yapısal bir sorunun tek örneğe indirildiği gösterilmiyor.",
+   "alternative_explanation": "Yeni atanan bir kişiyi tanıtmak olağan bir haber biçimidir.",
+   "missing_context": [
+    "BM'de kadın temsiline ilişkin veri"
+   ]
+  }
+ ]
+}

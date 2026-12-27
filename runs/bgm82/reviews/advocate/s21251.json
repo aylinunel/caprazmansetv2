@@ -1,0 +1,236 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye genelinde yasa dışı bahis operasyonu! 77,2 milyar TL'lik para trafiği ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonlarında 1012 şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı günkü 66 il operasyonunda Haber7'nin ana fiili \"ortaya çıktı\", AA'nınki \"yakalandı\". Haber7 paranın büyüklüğünü, AA yakalanan kişileri öne alıyor; iki başlık da ötekinin öne aldığı bulguyu anmıyor.",
+   "alternative_explanation": "Başlık uzunluğu iki rakamdan birini seçmeyi gerektirmiş olabilir; Haber7 gözaltı sayısını spotta veriyor.",
+   "missing_context": [
+    "AA haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis ağına dev operasyon!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonu: 1.012 gözaltı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim operasyonu kendi sözüyle \"dev\" diye niteliyor ve ünlemle veriyor. Memurlar aynı operasyonu il ve gözaltı sayısıyla, nitelemesiz aktarıyor.",
+   "alternative_explanation": "\"Dev\", 66 ili kapsayan bir operasyonun ölçeğini anlatmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Benzer operasyonların ölçeği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1.526 şüpheliye yönelik gerçekleştirilen baskınlarda",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahse yönelik düzenlenen eş zamanlı operasyonlarda",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı eylem Takvim'in spotunda \"baskınlarda\", AA'da \"operasyonlarda\" sözüyle geçiyor. \"Baskın\" ani ve zorlayıcı bir müdahaleyi, \"operasyon\" planlı bir kolluk işlemini çağrıştırıyor.",
+   "alternative_explanation": "Takvim \"operasyon\" sözünü de kullanıyor; \"baskın\" tekrardan kaçınmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Adreslerde yapılan işlemlerin niteliği"
+   ]
+  },
+  {
+   "card_id": "selective-statistics",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1526 şüpheliden 1012’si gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin sayılar veriyor; bir oranı dar bir paydayla sunup daha geniş bir topluluğa genelleyen ifade yok.",
+   "alternative_explanation": "Şüpheli ve gözaltı sayıları aynı operasyonun iki açık verisidir.",
+   "missing_context": [
+    "Karşılaştırılabilir başka bir topluluğa ait veri"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis ağına dev operasyon! 1.012 şüpheli gözaltına alındı, 77,2 milyar liralık para trafiği ortaya çıktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "dev operasyonun bilançosu açıklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonu: 77 milyar 200 milyon liralık işlem hacmi belirlendi, 1012 şüpheli yakalandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Takvim \"dev\" nitelemesini spotta yineliyor, hedefi \"ağ\" olarak adlandırıyor ve en büyük rakamları aynı başlıkta topluyor. Bu seçimler operasyonun büyüklüğü ve başarısı yönünde birleşiyor; ANKA aynı rakamları nitelemesiz veriyor.",
+   "alternative_explanation": "Rakamlar resmî açıklamadan geliyor ve operasyonun gerçek ölçeğini yansıtıyor olabilir.",
+   "missing_context": [
+    "Soruşturmanın yargı aşamasındaki sonucu"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde konuyu yalnızca iki seçeneğe indiren bir ifade yok.",
+   "alternative_explanation": "Haberler bir kolluk operasyonunun sonucunu aktarıyor.",
+   "missing_context": [
+    "İki seçenek dayatan bir kurum ifadesi"
+   ]
+  }
+ ]
+}

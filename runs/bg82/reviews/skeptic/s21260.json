@@ -1,0 +1,177 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılmıştı! Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ceyhan Belediye Başkanı Kadir Aydar istifa etti: Bir makamı değil, mücadeleyi seçiyorum",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa farklı arka planla sunuluyor; bu farka dayanan bir tercih ya da yargı metinde yok.",
+   "alternative_explanation": "Kurumlar farklı ama doğru arka plan bilgisi seçmiş.",
+   "missing_context": [
+    "Sunuma bağlı değerlendirme farkı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adana’da rüşvet almak suçundan tutuklanan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı dava bilgisi veriliyor, fakat istifaya ilişkin bir yargının gerekçesi yapılmıyor.",
+   "alternative_explanation": "Tutukluluk geçmişi kişinin görev durumunu anlamak için ilgili bilgi.",
+   "missing_context": [
+    "Dava bilgisinin bir yargıyı haksız etkilediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyasi mücadelesini Yeni Parti çatısı altında sürdüreceğini açıklayan Aydar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti üyeliği ve istifa kararı belirtiliyor; üyeliğin haksız bir kayırma ya da farklı ölçüt doğurduğu gösterilmiyor.",
+   "alternative_explanation": "Siyasetçinin partisini açıklaması olağan bir siyasi tercih.",
+   "missing_context": [
+    "Benzer durumdaki kişilere farklı davranıldığını gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "10,5. ay cezaevinde yattıktan sonra tahliye olan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir süre bilgisi var; daha sonraki bir tahmin ya da kararın bu sayıya bağlandığı söylenmiyor.",
+   "alternative_explanation": "Sayı yalnızca arka plan bilgisi.",
+   "missing_context": [
+    "Sonraki bir tahmin ve onun dayanağı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "parti içerisinde herhangi bir makam veya unvan beklentisinin",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Makam beklentisinden söz ediliyor, ancak ödülün kaldırılmasıyla azalan bir gönüllü etkinlik gösterilmiyor.",
+   "alternative_explanation": "Siyasi bir niyet beyanı.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış"
+   ]
+  }
+ ]
+}

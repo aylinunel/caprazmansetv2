@@ -1,0 +1,148 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yüksek tutar başlıkta dikkat çekiyor, fakat metin bu tutardan bir suçluluk ya da sıklık sonucu çıkarmıyor; tutar iddia olarak veriliyor.",
+   "alternative_explanation": "Tutar, dosyadaki temel iddialardan biri olduğu için aktarılmış olabilir.",
+   "missing_context": [
+    "Tutarın bir yargıyı belirlediğini gösteren açık ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tutar bir kurumda \"gelir\", ötekinde \"vurgun\" iddiası olarak geçiyor; ancak bu farka bağlanan bir tercih veya karar metinde yok.",
+   "alternative_explanation": "Kurumlar iddiayı kendi başlık üsluplarıyla özetlemiş olabilir.",
+   "missing_context": [
+    "Kelime farkının okur ya da karar verici değerlendirmesine etkisi"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen yasa dışı bahis ve spor suçlarına ilişkin soruşturma kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık kaynak olarak gösteriliyor; savcılığın sıfatının suçlamayı kanıtlanmış saymak için kullanıldığına dair ifade yok.",
+   "alternative_explanation": "Soruşturmayı yürüten makam gözaltı bilgisi için ilgili kaynaktır.",
+   "missing_context": [
+    "Şüphelinin ya da avukatının açıklaması"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yaklaşık 700 milyon TL gelir elde etmekle suçlanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "700 milyon TL bir referans değer olabilecek kadar belirgin, ancak ona göre yapılmış sonraki bir tahmin ya da karar metinde bulunmuyor.",
+   "alternative_explanation": "Tutar, dosyadaki iddianın aktarımıdır.",
+   "missing_context": [
+    "Tutardan etkilenen sonraki bir tahmin"
+   ]
+  }
+ ]
+}

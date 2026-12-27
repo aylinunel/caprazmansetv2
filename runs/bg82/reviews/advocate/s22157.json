@@ -1,0 +1,216 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücretlinin aylık kazancı 8 bin 445 TL arttı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "açlık sınırının 3 bin lira altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ücret bir başlıkta kazanç artışı, diğerinde açlık sınırına göre eksiklik olarak sunuluyor; ancak değerlendirmenin sunumdan doğduğu açıkça söylenmiyor.",
+   "alternative_explanation": "İki kurum farklı ve ilgili ölçütler (önceki ücret, açlık sınırı) kullanıyor.",
+   "missing_context": [
+    "Okurun değerlendirmesi",
+    "Karar vericinin sunuma dayanıp dayanmadığı"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamuoyunda da günlerdir yüzde 30 artış dile getiriliyordu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Artış işverenlerin de günlerdir dile getirdikleri yüzde 30 seviyesinde gerçekleşti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Açlık sınırının da işçinin talebinin de çok altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Önceden konuşulan yüzde 30 oranı ile kararın aynı düzeyde çıkması ilişkilendiriliyor; açlık sınırı ve işçi talebi karşı ölçüt olarak anılıyor, ama oranın haksız etkisi kanıtlanmıyor.",
+   "alternative_explanation": "Yüzde 30, sızan bir ön bilgi ya da enflasyon hesabının sonucu olabilir.",
+   "missing_context": [
+    "Komisyonun hesap yöntemi",
+    "Yüzde 30 oranının ilk kaynağı"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Açlık ücreti!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz nitelik öne çıkıyor; ancak karşılaştırılabilir olumlu kanıtın haksız biçimde daha az tartıldığı gösterilmiyor.",
+   "alternative_explanation": "Açlık sınırıyla karşılaştırma olumsuz sonuca ilgili bir dayanak sunuyor.",
+   "missing_context": [
+    "Artışın alım gücüne etkisi"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşverene destek 2 bin 270 TL'ye yükseldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ücret ve işveren desteği ayrı kalemler olarak veriliyor; eşdeğer paranın zihinsel kategori nedeniyle farklı değerlendirildiği gösterilmiyor.",
+   "alternative_explanation": "İki kalem farklı kişilere ödenen, hukuken ayrı kaynaklardır.",
+   "missing_context": [
+    "Kaynakların bütçedeki karşılığı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu izlenimin başka bir yargıya taşındığı görülmüyor.",
+   "alternative_explanation": "Haberler ücret tutarını duyuruyor.",
+   "missing_context": [
+    "Ayrı alanlardaki yargılar"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ücret artışı var, fakat içsel ilgi ve ödülün kaldırılması yok.",
+   "alternative_explanation": "Asgari ücret yasal bir ödemedir.",
+   "missing_context": [
+    "Çalışma isteğine ilişkin veri"
+   ]
+  }
+ ]
+}
