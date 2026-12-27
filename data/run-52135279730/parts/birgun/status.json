@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-12-27T16:11:45.555074+00:00",
+  "sources": [
+    {
+      "source": "birgun",
+      "name": "BirGün",
+      "url": "https://www.birgun.net/",
+      "checked_at": "2026-12-27T16:09:57.456097+00:00",
+      "status": "ok",
+      "window": [
+        "2026-12-16",
+        "2026-12-21"
+      ],
+      "sitemaps": 5,
+      "candidates": 130,
+      "found": 78,
+      "new": 78,
+      "requests": 68,
+      "skipped_robots": 0,
+      "out_of_window": 646,
+      "unparsed": 52,
+      "section_skipped": 3,
+      "sitemaps_pruned": 0,
+      "feeds": 2,
+      "listing_pages": 0,
+      "listing_candidates": 0,
+      "wayback_candidates": 0,
+      "methods": [
+        "rss"
+      ],
+      "errors": [
+        {
+          "url": "https://www.birgun.net/sitemap_index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap/index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap/index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemaps/sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemaps/sitemap.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap-index.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap-index.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/news-sitemap.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_news.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemap_google_news.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemap_google_news.xml'"
+        },
+        {
+          "url": "https://www.birgun.net/sitemaps/news-sitemap.xml",
+          "error": "ClientResponseError: 404, message='Not Found', url='https://www.birgun.net/sitemaps/news-sitemap.xml'"
+        },
+        {
+          "url": "https://web.archive.org/cdx/search/cdx?url=birgun.net%2F&matchType=prefix&from=20261220&to=20261220&output=json&fl=timestamp%2Coriginal&filter=statuscode%3A200&filter=mimetype%3Atext%2Fhtml&collapse=urlkey&limit=300",
+          "error": "ClientResponseError: 503, message='Service Unavailable', url='https://web.archive.org/cdx/search/cdx?url=birgun.net/&matchType=prefix&from=20261220&to=20261220&output=json&fl=timestamp,original&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=300'"
+        }
+      ],
+      "days_empty": 0,
+      "seconds": 108.1
+    }
+  ]
+}
