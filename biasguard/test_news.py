@@ -2,6 +2,7 @@
 
     python -m unittest biasguard.test_news -v
 """
+import gzip
 import json
 import os
 import tempfile
@@ -11,7 +12,7 @@ from unittest import mock
 
 from biasguard.engine import BiasGuard
 from biasguard.providers import ProviderCallError
-from biasguard.news import FileReviewer, apply, merge_explain, validate_explain, write_atomic
+from biasguard.news import FileReviewer, apply, event_inputs, merge_explain, validate_explain, write_atomic
 
 TEXT = "[A · 09:00] Bakan: kriz yok — Açıklama tekrarlandı\n[B · 09:05] Krizi herkes görüyor, bakan inkâr etti"
 CONTEXT = "Olay: Bakan açıklaması\nKurumlar: A, B"
@@ -405,6 +406,18 @@ class WriteAtomicTest(unittest.TestCase):
                     write_atomic(p, b"new")
             self.assertEqual(p.read_bytes(), b"old complete pack")
             self.assertEqual(os.listdir(d), ["core.bin"])
+
+
+class EventInputsTests(unittest.TestCase):
+    def test_takes_both_end_days_and_skips_held_events(self):
+        days = ["14T23:59", "15T00:00", "20T09:00", "25T23:59", "26T00:00"]
+        core = {"meta": {"packs": {"months": [], "sources": []}, "v2": {"activeSet": []}},
+                "E": [{"i": f"s{k}", "f": f"2026-12-{d}", "l": "", "t": "", "s": [], "n": 0, "a": []} for k, d in enumerate(days)]}
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "core.bin").write_bytes(gzip.compress(json.dumps(core).encode()))
+            got = [x["event"] for x in event_inputs(Path(d), 9, "2026-12-15", frozenset({"s2"}), "2026-12-25")]
+        self.assertEqual(got, ["s1", "s3"])
+
 
 if __name__ == "__main__":
     unittest.main()
