@@ -3,9 +3,8 @@
    Each address is opened cold (its own page load) in both, left to settle, every <details> opened, and the text of #app plus the
    internal links compared. Use it when a change must not move a number (first use: staged loading, ADR 0005). */
 const { chromium } = require("playwright"), http = require("http"), fs = require("fs"), path = require("path");
-const ROUTES = ["#/", "#/olaylar", "#/olaylar?s=genis", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/konu?k=siyaset", "#/ara?q=deprem",
-  "#/anlati", "#/anlati?v=ag", "#/oruntu", "#/oruntu?q=secim", "#/oruntu?q=dil", "#/oruntu?q=dil&f=dil-yz-kavram", "#/oruntu?q=anlati",
-  "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurumlar?t=liste&v=harita", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye", "#/kurumlar?t=kayit",
+const ROUTES = ["#/", "#/olaylar", "#/olaylar?s=genis", "#/olaylar?t=ilan", "#/konu?k=siyaset", "#/ara?q=deprem",
+  "#/anlati", "#/anlati?v=ag", "#/gundem?t=kor", "#/gundem?t=ortak", "#/gundem?t=once", "#/anlatim?t=yuklu", "#/anlatim?t=teknik", "#/anlatim?t=sozcuk", "#/anlatim?t=sorumlu", "#/kurumlar", "#/kurumlar?t=liste&v=harita", "#/siyaset?t=parti", "#/siyaset?t=belediye", "#/kurumlar?t=kayit",
   "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurum?s=cumhuriyet", "#/benim",
   "#/yontem", "#/yontem?s=veri", "#/yontem?s=kavramlar", "#/yontem?s=sinirlar", "#/yeni82", "#/yenilikler", "#/yonetim", "#/yok"];
 const serve = (dir) => new Promise((ok) => { const s = http.createServer((q, r) => {

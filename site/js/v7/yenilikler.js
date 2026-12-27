@@ -24,7 +24,7 @@ function pgYenilikler() {
     " kuruma ve 13 Kasım’a kadar uzanan bir pencereye geçti. Aşağıda bütün analizlerin iki sürümdeki sonucu yan yana; <b>Yeni</b> yalnızca 8.1’de olabilen bulgu, <b>Değişti</b> sonucu kayan, " +
     "<b>Sürüyor</b> aynı kalan bulgudur. Her sayı iki veri paketinden hesaplanır.</p></div>" +
     '<div class="yn-grid">' + W.findings.map(ynCard).join("") + "</div>" +
-    '<p class="xsmall">Yöntem ve sınırlar: <a href="#/yontem">Nasıl çalışır</a>. Örüntüler sayfalarındaki bütün grafikler 8.1 verisiyle yeniden hesaplandı.</p></div>';
+    '<p class="xsmall">Yöntem ve sınırlar: <a href="#/yontem">Nasıl çalışır</a>. Bulgu sayfalarındaki bütün grafikler 8.1 verisiyle yeniden hesaplandı.</p></div>';
 }
 SECTIONS.push({ p: "/yenilikler", label: "8.1’de yeni", fn: pgYenilikler });
 DETAIL["/yenilikler"] = { fn: pgYenilikler, of: "/yenilikler" };

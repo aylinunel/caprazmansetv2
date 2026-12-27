@@ -86,13 +86,13 @@ def compare(old: dict, new: dict, media: dict | None, aix: dict | None = None) -
     expl = lambda bg: sum(1 for _, f in _findings(bg) if f.get("explain", {}).get("means"))
     out.append({"id": "anlam", "tag": "yeni", "title": "Her bulgunun yanında “Ne anlama geliyor”",
                 "claim": "Bulgular artık üç kısa metinle gelir: ne fark edildi, okur için ne anlama geliyor, neden kesin değil. "
-                         "Örüntüler › Nasıl anlatıyor iki grubun bütün bulgularını kavram kavram listeler.",
+                         "Anlatım › Teknikler iki grubun bütün bulgularını kavram kavram listeler.",
                 "cols": COLS, "rows": [["“Ne anlama geliyor” metni olan bulgu", 0, expl(new) + (expl(media) if media else 0)]]})
     if aix:
         w, b = aix["wording"], aix["blame"]
         compared = w["headlines"]["auc"] is not None and b is not None
         out.append({"id": "kural", "tag": "yeni", "title": "AI bulguları sitenin kural tabanlı ölçümleriyle karşılaştırıldı",
-                    "claim": "Örüntüler yeniden düzenlendi: “Genel bakış” her kurumu kural tabanlı ve AI imzalı bütün ölçülerde yan yana gösteriyor; AI bulguları konusuna göre öteki sayfalara yerleşti. " +
+                    "claim": "Kurumlar › Karşılaştırma her kurumu kural tabanlı ve AI imzalı bütün ölçülerde yan yana gösteriyor; AI bulguları Anlatım › Teknikler sayfasında. " +
                              (f"AI’nin sözcük tekniği alıntıları kural tabanlı yüklü dil puanıyla neredeyse ilişkisiz (başlık düzeyinde AUC {_tr(w['headlines']['auc'])}, "
                               f"yazı tura 0,50); sorumluluk çerçevesi ile anlatı haritasının ‘sorumlu tutulan’ kodu da az örtüşüyor (κ {_tr(b['kappa'])})."
                               if compared else

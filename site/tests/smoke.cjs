@@ -9,8 +9,8 @@ const clicks = [];
 for (let ci = argv.indexOf("--click"); ci >= 0; ci = argv.indexOf("--click")) { const v = argv.splice(ci, 2)[1], k = v.indexOf(":"); clicks.push([v.slice(0, k), v.slice(k + 1)]); }
 const [siteDir, outDir, ...argRoutes] = argv;
 if (!siteDir || !outDir) { console.log("usage: node smoke.cjs <siteDir> <outDir> [routes...]"); process.exit(0); }
-const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/oruntu?q=secim", "#/oruntu?q=dil",
-  "#/oruntu?q=anlati", "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/kurumlar", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/anlati?t=olay", "#/yok", "#/git?a=yok"];
+const ROUTES = argRoutes.length ? argRoutes : ["#/", "#/olaylar", "#/olay?e=s4374", "#/olay?e=s5031", "#/gundem?t=kor", "#/gundem?t=ortak", "#/gundem?t=once",
+  "#/anlatim?t=yuklu", "#/anlatim?t=teknik", "#/anlatim?t=sozcuk", "#/anlatim?t=sorumlu", "#/siyaset?t=parti", "#/siyaset?t=belediye", "#/kurumlar", "#/kurum?s=takvim", "#/kurum?s=aa", "#/kurumlar?t=karsilastir&a=takvim&b=birgun", "#/karsilastir", "#/yontem", "#/ilan", "#/benim", "#/yonetim?t=bilissel", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/anlati?t=olay", "#/yok", "#/git?a=yok"];
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".bin": "application/octet-stream", ".json": "application/json" };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Re-read until ok(value) or ms pass: entrance and tint animations finish later on slow CI runners. Returns the last value. */
@@ -285,14 +285,14 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (ok !== "ok") fails.push(`${tag}: ${ok}`);
       if (route === "#/olay?e=s4374" && theme === "light") await stepper(w);
     }
-    if (["#/oruntu?q=secim", "#/oruntu?q=dil", "#/oruntu?q=hiz", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye"].includes(route)) { /* guess first: the answer waits, one press shows it, and the question is asked once */
-      const look = () => page.evaluate(() => { const s = document.querySelector(".v7-find:has(.gs)"), c = s && s.querySelector(".v7-claim"); return !s ? "none" : [!!s.querySelector(".gs-ask"), getComputedStyle(c).visibility, c.offsetHeight > 0, (s.querySelector(".gs-a") || {}).textContent || "", document.querySelectorAll(".gs-ask").length].join("|"); });
+    if (["#/gundem?t=kor", "#/gundem?t=once", "#/anlatim?t=yuklu", "#/siyaset?t=parti", "#/siyaset?t=belediye"].includes(route)) { /* guess first: the answer waits, one press shows it, and the question is asked once */
+      const look = () => page.evaluate(() => { const s = document.querySelector(".v7-find:has(.gs)"), c = s && s.querySelector(".v7-claim"); return !s ? "none" : [!!s.querySelector(".gs-ask"), getComputedStyle(c).visibility, c.offsetHeight > 0, /Önce tahmin edin/.test((document.querySelector(`[data-or-a="${s.id}"]`) || {}).textContent) ? "kept" : "told", (s.querySelector(".gs-a") || {}).textContent || "", document.querySelectorAll(".gs-ask").length].join("|"); });
       const ask = await look();
       if (await page.$(".gs-ask")) { await page.focus(".gs-ask input"); await page.keyboard.press("ArrowRight"); await page.click("[data-gs-go]"); }
       const ans = await look(); await page.reload(); await until(page, () => document.querySelector(".v7-find .v7-claim")); await sleep(1500); const again = await look();
-      if (ask !== "true|hidden|false||1" || !/^false\|visible\|true\|Tahmininiz %51, yanıt %\d+\.\|0$/.test(ans) || again !== ans) fails.push(`${tag}: guess first: ${ask} / ${ans} / ${again}`);
+      if (ask !== "true|hidden|false|kept||1" || !/^false\|visible\|true\|told\|Tahmininiz %51, yanıt %\d+\.\|0$/.test(ans) || again !== ans) fails.push(`${tag}: guess first: ${ask} / ${ans} / ${again}`);
     }
-    if (route === "#/kurumlar") {   // an outlet without a placement never looks like the centre, and the legend names its look
+    if (route === "#/anlatim?t=yuklu") {   // an outlet without a placement never looks like the centre, and the legend names its look
       const bad = await page.evaluate(() => {
         const row = (k) => document.querySelector(`.vz-r[data-k="${k}"] .vz-d`), key = (document.querySelector("#cmean .vz-key") || {}).textContent || "";
         const css = getComputedStyle(document.documentElement), col = (k) => css.getPropertyValue(k).trim();
@@ -307,10 +307,35 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       const [n, all] = await page.evaluate(() => [document.querySelectorAll("#kp-liste a").length, Object.keys(window.CM.data.T.STAT).length]);
       if (n !== all) fails.push(`${tag}: the picker lists ${n} of ${all} outlets`);
     }
-    if (route.startsWith("#/oruntu?q=")) {
+    if (/^#\/(gundem|anlatim|siyaset)\?t=/.test(route)) {   /* one shape: question, short answers, then every finding under its own question */
+      const bad = await page.evaluate(() => {
+        const heads = [...document.querySelectorAll(".or-q")], rows = [...document.querySelectorAll("[data-or-go]")];
+        if (!document.querySelector(".phead h1 + .lede")) return "no question with a line under it";
+        if (!heads.length || rows.length !== heads.length) return `${rows.length} short answers for ${heads.length} findings`;
+        for (const [i, h] of heads.entries()) {
+          const f = h.querySelector(".v7-find"), q = h.querySelector("h2").textContent, r = rows.find((x) => x.dataset.orGo === f.id);
+          if (!r || !r.textContent.includes(q)) return `no short answer for "${q}"`;
+          if (!h.querySelector(".p-kick").textContent.startsWith(`${i + 1} · `)) return `"${q}" is not number ${i + 1}`;
+        }
+        const a = [...document.querySelectorAll("[data-or-a]")].find((x) => !x.textContent.trim() || /…$|NaN|undefined/.test(x.textContent));
+        return a ? `empty or broken answer: ${a.dataset.orA} "${a.textContent}"` : "";
+      });
+      if (bad) fails.push(`${tag}: page shape: ${bad}`);
+    }
+    if (route === "#/gundem?t=ortak" || route === "#/kurumlar?t=karsilastir&a=takvim&b=birgun") {   /* a short answer only scrolls: the address keeps its other parts, the focus follows, and the address opens at the finding */
+      const id = route.startsWith("#/gundem") ? "secim-gundem" : "genel-kurum", want = route + "&f=" + id, land = () => page.evaluate((i) => {
+        const h = document.getElementById(i).closest(".or-q").querySelector("h2"), n = document.querySelector("header, .xnav").getBoundingClientRect();
+        return [location.hash, Math.round(h.getBoundingClientRect().top), document.activeElement === h].join("|"); }, id);
+      const ok = (x) => x[0] === want && +x[1] > 60 && +x[1] < 320;
+      await page.click(`[data-or-go="${id}"]`); const a = (await land()).split("|");
+      await page.reload(); await until(page, (i) => document.getElementById(i) && !document.querySelector("[data-cm-wait]"), id, 20000); await sleep(1500); const b = (await land()).split("|");
+      if (!ok(a) || a[2] !== "true" || !ok(b)) fails.push(`${tag}: jump to a finding: ${a} / opened: ${b}`);
+      await page.evaluate((r) => { location.hash = r; scrollTo(0, 0); }, route); await sleep(800);
+    }
+    if (/^#\/(gundem|anlatim|siyaset)\?t=/.test(route)) {
       const bad = await page.evaluate(() => {
         const fs = [...document.querySelectorAll(".v7-find")];
-        if (fs.length < 3) return `only ${fs.length} .v7-find`;
+        if (fs.length < 2) return `only ${fs.length} .v7-find`;
         if (fs.some((f) => !((f.querySelector(".v7-means") || {}).textContent || "").replace("Bu ne anlama geliyor.", "").trim())) return "empty .v7-means";
         const v = document.querySelector(".v7-viz");
         if (!v || !v.querySelector("[data-go],[data-tip],[data-vtip],.vz-dp,.vz-lp")) return "first .v7-viz has no interactive mark";
@@ -325,7 +350,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         }
         return "";
       });
-      if (bad) fails.push(`${tag}: oruntu ${bad}`);
+      if (bad) fails.push(`${tag}: finding ${bad}`);
     }
     if (route === "#/kurum?s=takvim" && w === 1280 && theme === "light") {
       for (const key of ["arts", "evs"]) {
@@ -364,8 +389,8 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     if (route === "#/kurumlar" && w === 1280 && theme === "light" && !(await page.evaluate(() => document.querySelectorAll(".lens-rl li a").length >= 3))) fails.push(`${tag}: lens ranking missing`);
     if (route.startsWith("#/kurum?s=")) {
       const bad = await page.evaluate(() => {
-        const n = document.querySelectorAll('.v7-kurum-lines a[href^="#/oruntu"]').length;
-        if (n < 4) return `only ${n} oruntu links`;
+        const n = document.querySelectorAll('.v7-kurum-lines a:is([href^="#/gundem"],[href^="#/anlatim"])').length;
+        if (n < 4) return `only ${n} links to findings`;
         if (document.querySelectorAll(".v7-kurum-lines .yz").length !== 1) return "need exactly one .yz";
         if (/bağlam gerekli|desteklendi/i.test(document.querySelector(".v7-kurum-lines").textContent)) return "status word in lines";
         return "";
@@ -400,7 +425,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         await page.evaluate((x) => { location.hash = x; }, h); await sleep(700); await until(page, () => !document.querySelector("[data-cm-wait]"), null, 20000);
         return page.evaluate(() => (document.querySelector("#view h1, #view h2") || {}).textContent || "");
       };
-      for (const h of ["", "#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/benim?t=denge", "#/anlati", "#/kurumlar?t=partiler", "#/yontem", "#/oruntu?q=hiz",
+      for (const h of ["", "#/", "#/olaylar", "#/gundem", "#/anlatim", "#/siyaset", "#/olaylar?t=kor", "#/oruntu", "#/oruntu?q=yz", "#/oruntu?q=constructor&f=__proto__", "#/kurumlar?t=siyaset&v=belediye", "#/olaylar?t=ilan", "#/benim?t=denge", "#/anlati", "#/kurumlar?t=partiler", "#/yontem", "#/oruntu?q=hiz",
         "#/ara", "#/kurum?s=aa", "#/olay?e=s4374", "#/yonetim", "#/yenilikler", "#/yeni82", "#/?shadow=1", "#/bulgular", "#/yz", "#/yanlilik", "#/harita", "#/karsilastir", "#/ilan",
         "#olay-s4374", "#olaylar-t-kor", "#kurumlar-t-partiler", "#view", "#bu-hafta"]) {
         const t = await open(h);
@@ -468,15 +493,16 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       await rows("", () => document.querySelectorAll(".v7-ilan-row").length);
       if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: ilan horizontal scroll after typing`);
     }
-    if (route.startsWith("#/anlati")) {
+    if (/^#\/anlati(\?|$)/.test(route)) {
       await until(page, () => !document.querySelector(".cz .ai-wait"));
       const bad = await page.evaluate(async () => {
         const q = (s) => document.querySelector(s);
-        const ph = q(".phead"); if (!ph || ph.querySelector("p:not(.v7-period), details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow, h1 and the coded-weeks note";
-        const page = new URLSearchParams(location.hash.split("?")[1] || "").get("t"), has = location.hash.match(/[?&](n|w|v)=/), kind = ["nasil", "sezon", "olay"].includes(page) ? page : has ? "olay" : "nasil";
-        const sub = q(".subtab.on"), want = { nasil: "Nasıl okunur", sezon: "Sezon haritası", olay: "Olay haritası" }[kind];
-        if (!sub || sub.textContent !== want) return `sub-tab should be ${want}, is ${sub && sub.textContent}`;
-        const pill = q(".xnav-a.on"); if (!pill || pill.textContent !== "Anlatı haritası") return "nav pill should be Anlatı haritası";
+        const ph = q(".phead"); if (!ph || ph.querySelector("p:not(.v7-period, .an-help), details, section, .lede, .p-lead") || !ph.querySelector(".eyebrow") || !ph.querySelector("h1")) return "phead must hold only eyebrow, h1, the coded-weeks note and the link to the explainer";
+        const page = new URLSearchParams(location.hash.split("?")[1] || "").get("t"), kind = ["nasil", "sezon", "olay"].includes(page) ? page : "olay";
+        const sub = q(".subtab.on"), want = { sezon: "Sezon haritası", olay: "Olay haritası" }[kind];
+        if ((sub ? sub.textContent : undefined) !== want) return `sub-tab should be ${want}, is ${sub && sub.textContent}`;
+        if (!!q('.an-help a[href="#/anlati?t=nasil"]') === (kind === "nasil")) return "each map links to the explainer, the explainer not to itself";
+        const pill = q(".xnav-a.on"); if (!pill || pill.textContent !== "Olaylar") return "nav pill should be Olaylar";
         const lines = (k) => {
           const b = q(`.cz[data-cz=${k}]`); if (!b) return `no .cz ${k}`;
           if (b.querySelectorAll(".nm[aria-checked=true]").length !== 1 || b.querySelectorAll(".hd[aria-expanded=true]").length !== 1) return `${k}: needs one chosen line and one open stage`;
@@ -546,7 +572,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       }
     }
     /* Broadsheet components each page must carry (spec §5), by route prefix */
-    const KINDS = { "#/kurum?s=": "head lead tickets scene cascade", "#/oruntu?q=": "head scene", "#/ilan": "head tickets scene cascade" };
+    const KINDS = { "#/kurum?s=": "head lead tickets scene cascade", "#/gundem?t=": "head scene", "#/anlatim?t=": "head scene", "#/ilan": "head tickets scene cascade" };
     const want = Object.keys(KINDS).find((p) => p.endsWith("=") ? route.startsWith(p) : route === p);
     if (want) {
       const miss = await page.evaluate((ks) => ks.split(" ").filter((k) => !document.querySelector(`#view [data-m=${k}]`)), KINDS[want]);
@@ -592,7 +618,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (m.h1 !== "Aynı olay, farklı manşet.") fails.push(`${tag}: masthead reads "${m.h1}"`);
       if (m.over) fails.push(`${tag}: home horizontal scroll`);
       if (m.steps !== "hm-kelime,hm-olay,bu-hafta,hm-donem" || !m.there || m.top !== 10) fails.push(`${tag}: home steps wrong: ${JSON.stringify({ ...m, text: 0 })}`);
-      if (m.news !== "#/olaylar,#/yontem,#/oruntu?q=yz") fails.push(`${tag}: home end links wrong: ${m.news}`);
+      if (m.news !== "#/olaylar,#/yontem,#/anlatim?t=teknik&f=dil-yz-kavram") fails.push(`${tag}: home end links wrong: ${m.news}`);
       if (!/^\d\.\d · statik anlık görüntü · \d{4}-\d\d-\d\d$/.test(m.foot)) fails.push(`${tag}: footer lacks the version or the build date: ${m.foot}`);
       if (/NaN|undefined|\[object|" \+ /.test(m.text)) fails.push(`${tag}: homepage text shows leaked code`);
       /* the two sentences: one shown at a time, the button names it, nothing moves */
@@ -631,24 +657,24 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (zero !== "2|0|Bu hafta en az 6 kurumun verdiği olay yok.") fails.push(`${tag}: empty week wrong: ${zero}`);
     }
     for (const [er, js] of evals) if (er === route && !(await page.evaluate(js))) fails.push(`${tag}: eval false: ${js}`);
-    if (route === "#/" || route === "#/oruntu?q=anlati") { /* shares on one baseline: every bar as long as its figure says, and nothing runs past the row */
+    if (route === "#/" || route === "#/anlatim?t=sorumlu") { /* shares on one baseline: every bar as long as its figure says, and nothing runs past the row */
       const bad = await page.evaluate(() => { const rs = [...document.querySelectorAll(".or-sh")], w = rs.map((r) => r.querySelector("i").getBoundingClientRect().width), v = rs.map((r) => +r.querySelector("b").textContent.slice(1)), W = Math.max(...w), V = Math.max(...v);
         return rs.length < 2 ? ["no share bars"] : rs.filter((r, i) => Math.abs(w[i] / W - v[i] / V) > .04 || r.lastElementChild.getBoundingClientRect().right > r.getBoundingClientRect().right + 1).map((r) => r.textContent); });
       if (bad.length) fails.push(`${tag}: share bars ${JSON.stringify(bad)}`);
     }
-    if (route === "#/oruntu?q=anlati") { /* the network waits, library included, until its box is opened */
+    if (route === "#/anlatim?t=sorumlu") { /* the network waits, library included, until its box is opened */
       const early = await page.evaluate(() => document.querySelectorAll(".or-net canvas").length);
       await page.click(".or-net>summary"); await until(page, () => document.querySelector(".or-net canvas"));
       if (early || !(await page.$(".or-net canvas"))) fails.push(`${tag}: blame network drawn early ${early}, or missing after opening`);
     }
-    if (route === "#/oruntu?q=sozcuk") { /* the summary: every row leads to its finding, and each bar is as long as its figure says */
+    if (route === "#/anlatim?t=sozcuk") { /* the summary: every row leads to its finding, and each bar is as long as its figure says */
       const bad = await page.evaluate(() => [...document.querySelectorAll(".sz-led a")].filter((a) => {
         const f = document.getElementById(new URLSearchParams(a.getAttribute("href").split("?")[1]).get("f")), bars = [...a.querySelectorAll(".sz-pb")];
         return !f || bars.length !== 2 || a.offsetHeight < 44 || bars.some((b) => Math.abs(parseFloat(b.querySelector("u").style.width) - +b.querySelector("b").textContent.slice(1)) > .51);
       }).map((a) => a.textContent).concat(document.querySelectorAll(".sz-led a").length === document.querySelectorAll('.v7-find[id^="sozcuk-"]').length ? [] : ["one row per finding"]));
       if (bad.length) fails.push(`${tag}: word-choice summary ${JSON.stringify(bad)}`);
     }
-    if (route === "#/kurumlar?t=siyaset" || route === "#/kurumlar?t=partiler") { /* Partiler: five findings, a table twin for every chart, heatmap scrolls inside its own box */
+    if (route === "#/siyaset?t=parti") { /* Partiler: five findings, a table twin for every chart, heatmap scrolls inside its own box */
       const r = await page.evaluate(() => {
         const ids = ["parti-yakin", "parti-eksen", "parti-anma", "parti-ton", "parti-sahip"], f = ids.map((i) => document.getElementById(i));
         return { missing: ids.filter((_, i) => !f[i]), noTable: ids.filter((_, i) => f[i] && !f[i].querySelector("table.v7-dt")),
@@ -678,7 +704,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (w === 390 && await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) fails.push(`${tag}: horizontal scroll after click ${sel}`);
       await page.screenshot({ path: path.join(outDir, `${route.replace(/[^a-z0-9]+/gi, "_")}-click-${w}-${theme}.png`) });
     }
-    if (route === "#/oruntu?q=secim" && w === 1280 && theme === "light") {
+    if (route === "#/anlatim?t=teknik" && w === 1280 && theme === "light") {
       await page.$eval(".gl", (e) => e.focus()); await page.keyboard.press("Tab"); await sleep(200);
       if (!(await page.evaluate(() => { const a = document.activeElement; return !!(a && a.closest(".gl-pop") && a.tagName === "A"); }))) fails.push(`${tag}: Tab from .gl does not reach popover link`);
       if (!(await page.$(".gl-pop"))) fails.push(`${tag}: .gl-pop missing after Tab`);
@@ -697,9 +723,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     const page = await ctx.newPage();
     page.on("pageerror", (e) => fails.push(`touch: pageerror ${e.message}`));
-    await page.goto(`http://127.0.0.1:${port}/index.html#/oruntu?q=secim`); await until(page, () => document.querySelector(".vz-r[data-vtip]"), null, 15000);
+    await page.goto(`http://127.0.0.1:${port}/index.html#/gundem?t=ortak`); await until(page, () => document.querySelector(".vz-r[data-vtip]"), null, 15000);
     const row = await page.$(".vz-r[data-vtip]");
-    if (!row) fails.push("touch: no .vz-r[data-vtip] on #/oruntu?q=secim");
+    if (!row) fails.push("touch: no .vz-r[data-vtip] on #/gundem?t=ortak");
     else {
       await row.scrollIntoViewIfNeeded(); await row.tap(); await until(page, () => document.getElementById("tip").classList.contains("on"));
       const on = () => page.$eval("#tip", (t) => t.classList.contains("on"));
@@ -721,7 +747,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (/\bgelin\b/.test(hint)) fails.push("touch: hint text still says 'gelin' under (hover:none)");
     }
     /* anything that navigates does so on the FIRST tap */
-    await page.evaluate(() => { location.hash = "#/oruntu?q=hiz"; }); await sleep(2500);
+    await page.evaluate(() => { location.hash = "#/gundem?t=once"; }); await sleep(2500);
     /* dots overlap and the sticky nav can cover them: tap the centre of the first dot that is really on top there */
     const pos = await page.evaluate(() => {
       for (const d of document.querySelectorAll(".or-dot")) {
@@ -731,7 +757,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       }
       return null;
     });
-    if (!pos) fails.push("touch: no tappable .or-dot on #/oruntu?q=hiz");
+    if (!pos) fails.push("touch: no tappable .or-dot on #/gundem?t=once");
     else { await page.touchscreen.tap(pos[0], pos[1]); await sleep(800);
       if (!/^#\/kurum\?s=/.test(await page.evaluate(() => location.hash))) fails.push("touch: first tap on .or-dot did not navigate to #/kurum?s=..."); }
     await ctx.close();
@@ -955,7 +981,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
       if (!(await p.evaluate(waiting)) || got.join() !== "start") bad(`home did not open on start.bin alone: ${got}`);
       await sleep(4000); if (got.join() !== "start,index" || !(await p.evaluate(() => !!document.querySelector(".hm")))) bad(`home after its background load: ${got}`); await c.close();
     }, async () => {
-      let n = 0; const [p, , c] = await open("#/oruntu", (x) => x.route(/\/data\/w-/, (r) => n++ ? r.continue() : r.abort()));
+      let n = 0; const [p, , c] = await open("#/gundem", (x) => x.route(/\/data\/w-/, (r) => n++ ? r.continue() : r.abort()));
       await until(p, () => document.querySelector("[data-retry]"), null, 20000);
       if (!(await p.evaluate(() => /erişilemiyor/.test(document.getElementById("view").textContent)))) bad("no message for a file that failed");
       else { await p.click("[data-retry]"); await until(p, waiting, null, 30000); if (!(await p.evaluate(waiting))) bad("the retry did not draw the page"); }
@@ -1085,7 +1111,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await page.keyboard.press("Tab"); if (!(await page.evaluate(() => !!document.activeElement.closest("#view") && getComputedStyle(document.activeElement).outlineStyle !== "none"))) bad("Tab after the heading", await at());
     await open(() => page.goBack(), list); o = await at(); if (!o.h1 || !y || Math.abs(o.y - y) > 2) bad(`Back: want y ${y}`, o);
     /* a tab of the same page stays under the reader's finger; the main menu opens a page */
-    o = await enter('.subtab[href="#/olaylar?t=kor"]', "#/olaylar?t=kor"); if (o.href !== "#/olaylar?t=kor" || o.cur !== "page") bad("sub-tab", o);
+    o = await enter('.subtab[href="#/olaylar?t=ilan"]', "#/olaylar?t=ilan"); if (o.href !== "#/olaylar?t=ilan" || o.cur !== "page") bad("sub-tab", o);
     await open(() => page.goBack(), list); o = await at(); if (!o.h1) bad("Back from a sub-tab", o);
     o = await enter('#nav a[href^="#/kurumlar"]', await page.getAttribute('#nav a[href^="#/kurumlar"]', "href")); if (!o.h1) bad("main menu", o);
     /* an address that scrolls to a chapter puts the focus there, not at the top */
@@ -1095,7 +1121,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     await go("#/benim?t=denge"); await page.focus("#clearread"); await page.keyboard.press("Enter"); await sleep(600);
     o = await at(); if (o.el !== "clearread") bad("redraw of the same address", o);
     /* the charts never come before the skip link, not even while they are drawn */
-    await page.goto("about:blank"); await page.goto(url("#/oruntu?q=secim")); await until(page, () => document.querySelector(".g6-box canvas"), null, 30000); await sleep(1500);
+    await page.goto("about:blank"); await page.goto(url("#/gundem?t=ortak")); await until(page, () => document.querySelector(".g6-box canvas"), null, 30000); await sleep(1500);
     if (!(await page.$(".g6-box canvas")) || await page.evaluate(() => window.__tab) > 0) bad("a chart canvas has a positive tabindex");
     await page.keyboard.press("Tab"); if (!(await page.evaluate(() => document.activeElement.matches(".skip")))) bad("first Tab is not the skip link", await at());
     await ctx.close();

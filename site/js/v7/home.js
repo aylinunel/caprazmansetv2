@@ -173,13 +173,13 @@ function hmSeason(H) {
   var c = D.meta.counts, T = ADV && ADV.topics, P = D.AIX && D.AIX.profile, h = "";
   if (T) {
     var B = orTopicBlocs(), i = T.themes.map(function (t, j) { return j; }).sort(function (x, y) { return Math.abs(B.share.right[y] - B.share.left[y]) - Math.abs(B.share.right[x] - B.share.left[x]); })[0];
-    h += '<div class="hm-find"><div><h3>Sol ve sağ en çok “' + esc(T.themes[i].l) + "” konusunda ayrışıyor.</h3><p>Sol blok başlıklarının " + orPcS(B.share.left[i]) + ", sağ blok başlıklarının " + orPcS(B.share.right[i]) + ' bu konuda. Tek bir başlıkta görünmeyen fark, sayınca örüntüye dönüşüyor.</p><a class="lnk hm-more" href="#/oruntu?q=secim&f=secim-konu">Kim neyi haber yapıyor?</a></div>' +
+    h += '<div class="hm-find"><div><h3>Sol ve sağ en çok “' + esc(T.themes[i].l) + "” konusunda ayrışıyor.</h3><p>Sol blok başlıklarının " + orPcS(B.share.left[i]) + ", sağ blok başlıklarının " + orPcS(B.share.right[i]) + ' bu konuda. Tek bir başlıkta görünmeyen fark, sayınca örüntüye dönüşüyor.</p><a class="lnk hm-more" href="#/gundem?t=ortak&f=secim-konu">Konulara bakın</a></div>' +
       '<figure><figcaption>Her tarafın başlıklarında “' + esc(T.themes[i].l) + "” payı</figcaption>" + orShares([["left", "Sol"], ["right", "Sağ"]].map(function (b) { return { b: b[0], t: b[1], v: B.share[b[0]][i], n: B.n[b[0]] + " kurum" }; })) + "</figure></div>";
   }
-  var bl = H.blind, two = "<div><h3>" + orN(bl[0] + bl[1]) + ' olay bir tarafın kör noktasında kaldı.</h3><div class="hm-blind" aria-hidden="true">' + hmSq("left").repeat(bl[0]) + hmSq("right").repeat(bl[1]) + "</div><p>" + orNS(bl[0], "i") + " sol, " + orNS(bl[1], "i") + ' sağ kurumlar kendi sayılarına göre belirgin biçimde az verdi. Kör nokta bir suçlama değildir.</p><a class="lnk hm-more" href="#/olaylar?t=kor">Kör noktaları gör</a></div>';
+  var bl = H.blind, two = "<div><h3>" + orN(bl[0] + bl[1]) + ' olay bir tarafın kör noktasında kaldı.</h3><div class="hm-blind" aria-hidden="true">' + hmSq("left").repeat(bl[0]) + hmSq("right").repeat(bl[1]) + "</div><p>" + orNS(bl[0], "i") + " sol, " + orNS(bl[1], "i") + ' sağ kurumlar kendi sayılarına göre belirgin biçimde az verdi. Kör nokta bir suçlama değildir.</p><a class="lnk hm-more" href="#/gundem?t=kor">Kör noktaları gör</a></div>';
   if (P) {
     var tested = P.matrix.filter(function (x) { return x.rho != null; }), sig = tested.filter(proSig), k = proKey()[0];
-    if (k) two += "<div><h3>Kurum ölçüleri arasındaki " + tested.length + " ilişkiden " + sig.length + ' tanesi şansla açıklanamayacak kadar güçlü.</h3><div class="hm-rel" aria-hidden="true">' + '<i class="on"></i>'.repeat(sig.length) + "<i></i>".repeat(tested.length - sig.length) + "</div><p>Kurumları " + P.measures.length + " ölçüde karşılaştırdık. En güçlüsü: " + esc(proPlain(k)) + ". " + yzBadge() + '</p><a class="lnk hm-more" href="#/oruntu">Örüntülere bak</a></div>';
+    if (k) two += "<div><h3>Kurum ölçüleri arasındaki " + tested.length + " ilişkiden " + sig.length + ' tanesi şansla açıklanamayacak kadar güçlü.</h3><div class="hm-rel" aria-hidden="true">' + '<i class="on"></i>'.repeat(sig.length) + "<i></i>".repeat(tested.length - sig.length) + "</div><p>Kurumları " + P.measures.length + " ölçüde karşılaştırdık. En güçlüsü: " + esc(proPlain(k)) + ". " + yzBadge() + '</p><a class="lnk hm-more" href="#/kurumlar?t=karsilastir&f=genel-iliski">Ölçüleri karşılaştırın</a></div>';
   }
   return '<section class="wrap hm-step" id="hm-donem"><div class="hm-sh"><h2><span class="hm-nw">' + hmDay(DAYS[0]) + " – " + hmDay(DAYS[DAYS.length - 1]) + ":</span> " + orN(c.articles) + " başlık</h2><p>" + D.meta.sources.length + " kurum, " + orN(D.nE) + ' olay. Her çizgi bir gün; birini seçin, o gün en çok kurumun verdiği olayı görün.</p></div>' + hmDays() + h + '<div class="hm-find2">' + two + "</div></section>";
 }
@@ -189,7 +189,7 @@ function pgHome7() {
     '<h1><span class="l1"><span class="iw">Aynı</span> <span class="iw">olay,</span></span> <span class="y"><span class="iw">farklı</span> <span class="iw">manşet.</span></span></h1></header>' +
     hmWord(H) + hmLadder(H) + hmEvent(H) + hmWeek(H) + hmSeason(H) +
     '<section class="wrap hm-step hm-end"><h2>Bir kelimeyle başladık. Sıradaki olayı siz seçin.</h2><p>Aynı olayın başlıklarını yan yana koyuyoruz, ayrışan kelimeleri işaretliyoruz, farkın haftalar boyunca tekrar edip etmediğini sayıyoruz.</p>' +
-    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/oruntu?q=yz">AI ne buldu</a>' : "") + "</p></section></div>";
+    '<p class="hm-act"><a class="xbtn" href="#/olaylar">Olayları aç</a><a class="lnk hm-more" href="#/yontem">Nasıl çalışır?</a>' + (D.W82 ? '<a class="lnk hm-more" href="#/anlatim?t=teknik&f=dil-yz-kavram">AI ne buldu</a>' : "") + "</p></section></div>";
 }
 
 var HM = null; /* what the mounted home page listens with */

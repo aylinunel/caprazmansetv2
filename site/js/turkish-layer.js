@@ -64,19 +64,9 @@ var CONFIG = { correctionEndpoint: null, previewLink: true };
 /* All new Turkish text, in one place for the reviewer. No string is built from
    fragments; numbers go in {placeholders} and never take a case suffix. */
 var TR = {
-  panelHealth: "Panel sağlığı",
-  activeOutlets: "Etkin kurum: {a} / {n}",
-  thinData: "yetersiz veri",
   noData: "bu dönemde veri yok",
-  lowestShare: "En az olay payı: {outlet} %{x}",
-  // The criteria line has one string per case, so no symbol is added or removed in code.
-  criteriaDays: "Ölçüt — gün: ≥{days} · olay payı: — · günlük başlık: —",
-  criteriaShare: "Ölçüt — gün: ≥{days} · olay payı: ≥%{share} · günlük başlık: —",
-  criteriaAll: "Ölçüt — gün: ≥{days} · olay payı: ≥%{share} · günlük başlık: ≥{perDay}",
-  shadowRule: "yeni ölçüt (denemede)",
   panelLine: "Sol n={l} · Sağ n={r}",
   blocLeft: "Sol", blocMid: "Merkez", blocRight: "Sağ",
-  eventShareTip: "olay payı %{x} · {days} gün · {n} başlık",
   news: "Haber",
   notice: "Resmî ilan",
   noticeEvents: "Resmî ilanlar",
@@ -257,8 +247,7 @@ var TR = {
   chkRegistry: "Kayıt kararları (T1)", chkOwner: "Sahip kaynağı (T4): {g}", chkPanel: "Panel ölçütü (T2)", chkReaders: "Okur testleri",
   resPanel: "{n} yön değişikliği",
   resRegistry: "{d} / {n} karar",
-  // Crawler register: Panel sağlığı row and the Yöntem coverage table
-  blocNone: "Yerleşim yok",
+  // Crawler register: the Yöntem coverage table
   covHead: "Kayıt defteri ve toplama durumu",
   covSub: "Kayıt defterindeki {n} kurumun hepsi tam metin tarayıcısına eklendi. Tablo, sitenin kullandığı dönemde ({range}) hangi kurumdan başlık bulunduğunu ve bilinen toplama notlarını gösterir. Yeni eklenen kurumların başlıkları toplandığında bütün sayılar yeniden hesaplanacak.",
   covSummary: "Bu dönemde başlığı olan: {a} / {n} kurum · yerleşimi olan: {p} / {n}",
@@ -639,11 +628,6 @@ function appealSubmit(inp, env) {
    bloc figure, panel rule or blind-spot test moves until crawled data is rebuilt. */
 var REGISTER = { commit: null, sources: [] };
 function setRegister(doc) { REGISTER.commit = doc && doc.commit || null; REGISTER.sources = doc && doc.sources || []; }
-// Outlets in the register that the site has no profile for (no placement, no data this period).
-function registerExtras(D) {
-  var ix = index(D);
-  return REGISTER.sources.filter(function (r) { return !ix.SRC[r.id]; });
-}
 // One row per register outlet: headlines this period, placement if any, collection notes.
 function coverage(D) {
   var ix = index(D), byS = {};
@@ -807,7 +791,7 @@ var API = { PARAMS: PARAMS, FLAGS: FLAGS, CONFIG: CONFIG, TR: TR, LBL: LBL, FORB
   stemTR: stemTR,
   rng: rng, shuffle: shuffle, defaultPairOf: defaultPairOf, reviewSets: reviewSets, scoreIlan: scoreIlan,
   scoreYanki: scoreYanki, scoreIsaret: scoreIsaret, safeId: safeId, applyOwnerSources: applyOwnerSources,
-  setRegister: setRegister, registerExtras: registerExtras, coverage: coverage,
+  setRegister: setRegister, coverage: coverage,
   setLiterature: setLiterature, literature: literature, evidenceGrade: evidenceGrade, basisEligible: basisEligible, citation: citation,
   appeal: { validate: appealValidate, payload: appealPayload, submit: appealSubmit } };
 if (typeof module !== "undefined" && module.exports) module.exports = API; else root.CM3 = API;

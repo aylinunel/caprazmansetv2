@@ -1,4 +1,4 @@
-/* v7 Partiler (Kurumlar › Siyaset, first view): outlet × party closeness, who names whom, tone, ownership. Pure maths lives in logic.js.
+/* v7 Siyaset › Partiler: outlet × party closeness, who names whom, tone, ownership. Pure maths lives in logic.js.
    Both sides carry lean + six axes (eco soc sec st nat cul). Party positions come from ideological descriptions, not votes;
    outlet positions come from the supplied register. Closeness is not affiliation. */
 var PT = null, PT_SEL = null, PT_MIN = 10;
@@ -101,13 +101,13 @@ function ptClose(d) {
   })) + vzTable(["Kurum"].concat(d.parties.map(function (p) { return p.n; })), d.outs.map(function (o) {
     return [o.n].concat(d.parties.map(function (p) { return dec(d.dist[o.s][p.s], 1); }));
   }));
-  return { top: top, cnt: cnt, best: best, find: findingBlock({ id: "parti-yakin",
+  return ptFind("parti-yakin", { a: esc(srcName(best.o.s)) + " ile " + esc(best.p.n) + ".",
     claim: "Altı eksende " + d.outs.length + " kurumun " + cnt[top] + " tanesine en yakın parti " + esc(ptName(top)) + "; en yakın kurum–parti çifti " + srcA(best.o.s) + " ile " + esc(best.p.n) + " (mesafe " + dec(best.d, 1) + ").",
     viz: viz,
     read: "<b>Nasıl okunur.</b> Mesafe, bir kurumun ve bir partinin altı eksendeki (ekonomik, toplumsal, laik–dindar, devlet rolü, milliyetçi–çoğulcu, gelenek–kozmopolit) konumları arasındaki düz çizgi uzaklığıdır; küçük sayı benzer profil demektir. Satırlar sola yerleşikten sağa yerleşiğe, sütunlar sol partiden sağ partiye dizilir.",
     how: ptHow(["Mesafe = √(Σ (kurum − parti)²), altı eksen, her eksen 0–100. Mümkün en büyük değer 245.", "Parti konumları ideolojik tanımlardan türetilmiştir, oy davranışından değil; kurum konumları sağlanan kayıt defterinden gelir. Hiçbiri bu sitede bağımsız doğrulanmadı.",
       "<b>Yakınlık bağlılık değildir:</b> bir kurumun bir partiye yakın düşmesi ona ait olduğu ya da onun sözcülüğünü yaptığı anlamına gelmez.", "Kayıt defterinde altı ekseni olmayan kurumlar (" + (D.S.length - d.outs.length) + " kayıt) bu bölümde yer almaz."]) +
-      '<p class="pt-sub">Tablo</p>', table: tbl }) };
+      '<p class="pt-sub">Tablo</p>', table: tbl });
 }
 
 /* ------------------------------------------------ 2. six axes */
@@ -120,7 +120,7 @@ function ptAxes(d) {
   var tbl = vzTable(["Kurum ya da parti", "Tür", "Yerleşim"].concat(PCAX.map(function (a) { return a[1]; })), all.map(function (m) {
     return [m.n, m.isP ? "parti" : "kurum", m.lean].concat(PCAX.map(function (a) { return m[a[0]]; }));
   }));
-  return findingBlock({ id: "parti-eksen",
+  return ptFind("parti-eksen", { a: esc(L(so[0])) + ".",
     claim: "Kurumlar altı eksenden en çok " + L(so[0]) + " ekseninde dağılıyor, en az " + L(so[so.length - 1]) + " ekseninde; partilerde en geniş aralık " + L(sp[0]) + " ekseninde.",
     viz: '<div class="pt-pc" id="pt-pc" tabindex="0" role="region" aria-label="Altı eksenli çizgi grafiği; kurumlar ve partiler"></div><p class="pt-hint">Grafik yatay kaydırılır →</p>' +
       vzKey([{ c: "var(--left)", t: "sola yerleşik" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağa yerleşik" }]),
@@ -154,7 +154,7 @@ function ptMention(d) {
     return [o.n, orN(d.stats[o.s].n)].concat(tcols.map(function (p) { var c = d.shares[o.s][p.s]; return orN(c.c) + " (" + ptPc(c.rate) + ")"; }));
   }));
   var excl = D.P.filter(function (p) { return !PARTI_ALIAS[p.s]; }).map(function (p) { return p.n; });
-  return findingBlock({ id: "parti-anma", guess: { q: "Siyasi başlıkların yüzde kaçı bir partiyi adıyla anıyor?", v: d.any / d.pn },
+  return ptFind("parti-anma", { a: esc(top.n) + ": " + orN(d.tot[top.s].c) + " başlık.", guess: { q: "Siyasi başlıkların yüzde kaçı bir partiyi adıyla anıyor?", v: d.any / d.pn },
     claim: "Siyasi başlıkların " + ptPc(d.any / d.pn) + " kadarı (" + orN(d.any) + " / " + orN(d.pn) + ") bir partiyi adıyla anıyor; en sık anılan " + esc(top.n) + " (" + orN(d.tot[top.s].c) + " başlık). Siyasi başlıklardaki payı: sola yerleşik kurumlarda " + ptPc(rate("left")) + ", sağa yerleşiklerde " + ptPc(rate("right")) + ".",
     viz: ctl + '<div id="pt-mrows">' + ptMRows(d, PT_SEL) + "</div>" + vzKey([{ c: "var(--ink)", t: "kurum" }, { kind: "t", t: "kendi bloğunun toplu oranı" }]),
     read: "<b>Nasıl okunur.</b> Bir parti seçin; her satır bir kurum, nokta o kurumun siyasi başlıklarında partinin adının geçme oranıdır. Dikey çizgi kurumun kendi bloğunun (sol, merkez, sağ) toplu oranıdır: nokta çizginin sağındaysa kurum bu partiyi bloğundan daha sık anıyor. Anmak ne olumlu ne olumsuz bir tutumdur; yalnızca adın başlıkta geçtiğini gösterir.",
@@ -169,7 +169,7 @@ function ptTone(d) {
   var rows = d.mOuts.filter(function (o) { return cols.some(function (p) { return toneCell(d.stats[o.s].m[p.s], PT_MIN).mean !== null; }); });
   var vals = [], hid = 0, cells = 0;
   d.mOuts.forEach(function (o) { cols.forEach(function (p) { var c = d.stats[o.s].m[p.s]; if (!c) return; cells++; var t = toneCell(c, PT_MIN); if (t.mean === null) hid++; else vals.push(t.mean); }); });
-  if (!vals.length) return findingBlock({ id: "parti-ton", claim: "Her hücrede en az " + PT_MIN + " başlık gerektiği için bu dönemde gösterilecek ton verisi yok.", viz: "" });
+  if (!vals.length) return ptFind("parti-ton", { a: "Yeterli başlık yok.", claim: "Her hücrede en az " + PT_MIN + " başlık gerektiği için bu dönemde gösterilecek ton verisi yok.", viz: "" });
   var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
   var pooled = cols.map(function (p) { var t = toneCell(d.tot[p.s], 30); return { p: p, m: t.mean, n: t.n }; }).filter(function (x) { return x.m !== null; }).sort(function (a, b) { return b.m - a.m; });
   var heat = ptHeat({ label: "Parti adı geçen başlıklarda ortalama yüklü dil puanı, kurum ve parti başına", rows: rows.map(function (o) { return { s: o.s, label: o.n, lean: o.lean }; }),
@@ -183,9 +183,9 @@ function ptTone(d) {
   var tbl = vzTable(["Kurum"].concat(cols.map(function (p) { return p.n; })), rows.map(function (o) {
     return [o.n].concat(cols.map(function (p) { var c = d.stats[o.s].m[p.s], t = toneCell(c, PT_MIN); return t.mean === null ? (c ? "— (n=" + c.c + ")" : "—") : dec(t.mean, 1) + " (n=" + t.n + ")"; }));
   })) + vzTable(["Parti", "Ortalama puan", "Başlık"], pooled.map(function (x) { return [x.p.n, dec(x.m, 1), orN(x.n)]; }));
-  if (!pooled.length) return findingBlock({ id: "parti-ton", claim: "Hiçbir parti için yeterli başlık (en az 30) yok; ton karşılaştırması gösterilmiyor.", viz: viz, table: tbl });
+  if (!pooled.length) return ptFind("parti-ton", { a: "Yeterli başlık yok.", claim: "Hiçbir parti için yeterli başlık (en az 30) yok; ton karşılaştırması gösterilmiyor.", viz: viz, table: tbl });
   var hi = pooled[0], lo2 = pooled[pooled.length - 1];
-  return findingBlock({ id: "parti-ton",
+  return ptFind("parti-ton", { a: esc(hi.p.n) + " (" + dec(hi.m, 1) + ").",
     claim: "Parti adı geçen siyasi başlıklarda ortalama yüklü dil puanı " + esc(hi.p.n) + " için en yüksek (" + dec(hi.m, 1) + "), " + esc(lo2.p.n) + " için en düşük (" + dec(lo2.m, 1) + "); tüm siyasi başlıkların ortalaması " + dec(d.mean, 1) + " (kurum karışımına bağlı).",
     viz: viz,
     read: "<b>Nasıl okunur.</b> Her hücre, bir kurumun o partinin adını içeren siyasi başlıklarının ortalama yüklü dil puanıdır (0–100; koyu hücre daha yüklü). Aynı sütunda koyu ve açık hücreler varsa kurumlar aynı partiden farklı bir dille söz ediyor demektir. Boş hücre ‘az haber’ demektir, ‘sakin’ değil.",
@@ -213,7 +213,7 @@ function ptOwn(d) {
   var viz = vzKey([{ c: "var(--ink)", t: "kurum (sol–sağ yerleşim)" }, { c: "var(--ink)", kind: "o", t: "en yakın parti" }]) +
     vzRows(rows, { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: orN, lw: 230, vw: 130, axis: "Satırlar sahiplik grubuna göre gruplanır; yatay eksen 0 (sol) – 100 (sağ). Sağdaki ad, altı eksende en yakın partidir." }) +
     '<div class="note pt-note"><b>Doğrulanmış bir sahip–parti bağı yoktur.</b> Veride bir kurumun sahibinin bir partiyle ilişkisine dair doğrulanmış bir kayıt bulunmuyor; sahiplik bilgisi sağlanan kayıt defterinden olduğu gibi aktarılır. Bu bölüm yalnızca yan yana koyar, bir bağ iddia etmez.</div>';
-  return findingBlock({ id: "parti-sahip",
+  return ptFind("parti-sahip", { a: multi.length + " grubun " + orNS(same.length, "de") + " evet.",
     claim: "Kayıt defterinde " + names.length + " sahiplik etiketi var; birden çok kurumu olan " + multi.length + " grubun " + same.length + " tanesinde bütün kurumların en yakın partisi aynı. Bu yan yana koymadır: verilerde doğrulanmış bir sahip–parti bağı yok.",
     viz: viz,
     read: "<b>Nasıl okunur.</b> Her satır bir kurum; altındaki küçük yazı kayıt defterindeki sahiplik etiketi, dolu nokta kurumun sol–sağ yerleşimi, boş nokta altı eksendeki en yakın partinin yerleşimidir. Aynı grubun kurumları aynı partiye yakınsa satırlar benzer görünür; bu bir bağın değil, yalnızca benzer konumun işaretidir. Fareyle üzerine gelince kurumun en çok andığı parti de görünür.",
@@ -222,33 +222,32 @@ function ptOwn(d) {
 }
 
 /* ------------------------------------------------ page */
+/* Short name, question and meaning of each finding; the last three wait for the headline scan (wireParti). */
+var PT_Q = { "parti-yakin": ["Yakınlık", "En yakın kurum ve parti hangisi?",
+    "Yakınlık, iki ayrı kaynağın kurumu ve partiyi benzer yerlere koyduğunu gösterir. Kurumun partiye ait olduğu ya da onu desteklediği anlamına gelmez."], "parti-eksen": ["Eksenler", "Kurumlar en çok hangi eksende ayrılıyor?",
+    "Bir eksende geniş yayılma, kurumların o konuda farklı yerlere yerleştirildiğini gösterir; haberlerinin o konuda nasıl olduğunu ölçmez."],
+  "parti-anma": ["Anılma", "Hangi parti en sık anılıyor?",
+    "Sık anılmak destek ya da karşıtlık değildir. Büyük partiler haberin konusu oldukları için de sık anılır."], "parti-ton": ["Ton", "Hangi partiden daha yüklü söz ediliyor?",
+    "Puan başlığın diline aittir, partiye karşı bir tutuma değil: bir başlık partiyi savunurken de eleştirirken de yüklü olabilir."], "parti-sahip": ["Sahiplik", "Aynı sahibin kurumları aynı partiye mi yakın?",
+    "Ortak sahiplik, ortak yayın çizgisini kanıtlamaz. Buradaki yakınlık yalnızca iki kaynağın yerleşimlerinden gelir."] };
+function ptFind(id, o) { return Object.assign({ id: id, t: PT_Q[id][0], q: PT_Q[id][1], means: PT_Q[id][2] }, o); }
 function ptLate(d) {
   /* own wrapper: the tickets pin their parent, which must never be the whole page or the late block */
   return '<div class="pt-sec">' + pTickets([{ n: d.pn, label: "incelenen siyasi başlık" }, { n: d.any, label: "parti adı geçen başlık" }]) + "</div>" +
-    pHead("3 · Kim kimi anıyor", "Başlıklarda parti adları", "parti-3") + ptMention(d) +
-    pHead("4 · Ton", "Hangi partiden hangi dille söz ediliyor", "parti-4") + ptTone(d) +
-    pHead("5 · Sahiplik", "Sahiplik ve en yakın parti", "parti-5") + ptOwn(d) +
+    [ptMention(d), ptTone(d), ptOwn(d)].map(function (f, i) { ORD.f[f.id] = f; return orQuestion(f, i + 3); }).join("") +
     '<div class="note pt-note">' + PT_NOTE + "</div>";
 }
-/* Kurumlar › Siyaset: two views. The second needs the municipality list (D.MC). */
-function siMuni(q) { return D.MC && q.v === "belediye"; }
-function siSwitch(v) {
-  return D.MC ? '<div class="v7-vsw si-sw" role="group" aria-label="Görünüm">' + [["partiler", "", "Partiler"], ["belediye", "&v=belediye", "Belediyeler"]].map(function (x) {
-    return '<a class="chip" href="#/kurumlar?t=siyaset' + x[1] + '"' + (x[0] === v ? ' aria-current="page"' : "") + ">" + x[2] + "</a>"; }).join("") + "</div>" : "";
-}
+/* Siyaset › Partiler, below the page header (orPage). */
 function pgParti() {
-  var d = ptData(), c = ptClose(d);
-  var h = '<div class="wrap page or"><div class="phead"><div class="eyebrow">Kurumlar › Siyaset</div><h1>Kurumlar ve partiler: yakınlık, anma, ton</h1>' +
-    '<p class="lede">Kurumların ve ' + d.parties.length + ' partinin aynı altı eksendeki yerleşimlerini yan yana koyuyor, sonra siyasi başlıklarda hangi partinin ne sıklıkla ve hangi dille anıldığına bakıyoruz.</p></div>' + siSwitch("partiler");
-  h += '<div class="pt-sec">' + pLead("Hiçbiri bir kurumun bir partiyle bağlantılı olduğunu göstermez: parti konumları ideolojik tanımlardan, kurum konumları sağlanan kayıt defterinden gelir ve ikisi de bu sitede doğrulanmadı. Yakın olmak, bağlı olmak değildir.") +
-    pTickets([{ n: d.outs.length, label: "kurum, altı eksende yerleşik" }, { n: d.parties.length, label: "parti" }]) + "</div>";
-  h += pHead("1 · Yakınlık", "Hangi kurum hangi partiye yakın", "parti-1") + c.find;
-  h += pHead("2 · Altı eksen", "Kurumlar ve partiler altı eksende", "parti-2") + ptAxes(d);
-  h += '<div id="pt-late" aria-busy="true"><p class="pt-skel">Başlıklar taranıyor…</p></div></div>';
-  return h;
+  var d = ptData(), now = [ptClose(d), ptAxes(d)];
+  return orList(now.concat(["parti-anma", "parti-ton", "parti-sahip"].map(function (id) { return ptFind(id, {}); }))) +
+    '<div class="pt-sec">' + pLead("Hiçbir ölçü bir kurumun bir partiyle bağlantılı olduğunu göstermez: parti konumları ideolojik tanımlardan, kurum konumları sağlanan kayıt defterinden gelir ve ikisi de bu sitede doğrulanmadı. Yakın olmak, bağlı olmak değildir.") +
+    pTickets([{ n: d.outs.length, label: "kurum, altı eksende yerleşik" }, { n: d.parties.length, label: "parti" }]) + "</div>" + orFinds(now) +
+    '<div id="pt-late" aria-busy="true"><p class="pt-skel">Başlıklar taranıyor…</p></div>';
 }
 
-function wireParti() {
+/* f: the finding named in the address; a late one is shown once it is there */
+function wireParti(f) {
   var root = document.getElementById("view"); if (!root) return;
   var box = document.getElementById("pt-pc");
   if (box && !box.firstChild) {
@@ -260,6 +259,8 @@ function wireParti() {
   if (late && late.getAttribute("aria-busy")) setTimeout(function () {
     var box2 = document.getElementById("pt-late"); if (!box2 || !box2.getAttribute("aria-busy")) return;
     box2.innerHTML = ptLate(ptMent()); box2.removeAttribute("aria-busy"); wireGo(box2);
+    ["parti-anma", "parti-ton", "parti-sahip"].forEach(orFill);
+    if (f && box2.querySelector("#" + CSS.escape(f))) orShow(f);
     if (typeof motionAdd === "function") motionAdd(box2);
     if (window.ScrollTrigger) ScrollTrigger.refresh();
   }, 0);

@@ -1,5 +1,11 @@
 # Handoff
 
+## Current handoff — five headers (2026-12-25)
+Read `docs/superpowers/specs/2026-12-25-five-headers-design.md` before adding a page or a finding. A finding is an object with `id`, `t` (short name),
+`q` (question) and `a` (one-line answer), listed under its tab in `OR_PAGES` (`site/js/v7/oruntu.js`); menu names, page questions and ledes are in
+`core.js`. When a finding moves or changes id, add it to `OLD_FIND` / `OLD_ID` in `logic.js`. Older notes that say Örüntüler, Genel bakış or
+Kurumlar › Siyaset mean the pages listed in the design. "8.2'de yeni" takes its new page names at the next daily run.
+
 ## Current handoff — new logo (2026-12-25)
 Read `docs/superpowers/specs/2026-12-25-logo-design.md` before changing the logo. The drawings are SVG text in `site/logo.json` (`b1` header,
 `c` footer, `cmp` compare mark); plate and name colours come from CSS. Redraw the thumbnails with `node scripts/make_thumb.cjs` if the

@@ -3,9 +3,9 @@
    that exist;  3. nothing covers a link;  4. quoted event names are links. */
 const fs = require("fs"), path = require("path"), http = require("http"), { chromium } = require("playwright");
 const root = path.resolve(process.argv[2] || "public");
-const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=kor", "#/olaylar?t=ilan", "#/konu?k=ekonomi", "#/oruntu?q=genel", "#/oruntu?q=secim", "#/oruntu?q=dil", "#/oruntu?q=anlati",
-  "#/oruntu?q=hiz", "#/oruntu?q=sozcuk", "#/oruntu?q=yz&g=medya&k=word-choice", "#/oruntu?q=yz&g=medya&k=emphasis-framing", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/anlati?t=olay",
-  "#/kurumlar", "#/kurumlar?t=karsilastir", "#/kurumlar?t=siyaset", "#/kurumlar?t=siyaset&v=belediye", "#/kurum?s=takvim", "#/benim", "#/yontem"];
+const ROUTES = ["#/", "#/olaylar", "#/olaylar?t=ilan", "#/konu?k=ekonomi", "#/gundem?t=kor", "#/gundem?t=ortak", "#/gundem?t=once", "#/anlatim?t=yuklu",
+  "#/anlatim?t=teknik", "#/anlatim?t=sozcuk", "#/anlatim?t=sorumlu", "#/oruntu?q=yz&g=medya&k=word-choice", "#/oruntu?q=yz&g=medya&k=emphasis-framing", "#/anlati?t=nasil", "#/anlati?t=sezon", "#/anlati?t=olay",
+  "#/kurumlar", "#/kurumlar?t=karsilastir", "#/siyaset?t=parti", "#/siyaset?t=belediye", "#/kurum?s=takvim", "#/benim", "#/yontem"];
 (async () => {
   const srv = http.createServer((q, s) => {
     const f = path.join(root, decodeURIComponent(q.url.split("?")[0]));

@@ -91,14 +91,14 @@ It is excluded from `ruff` and keeps its own code style. Change it only together
 
 ### Site
 
-Örüntüler opens on **Genel bakış** (`#/oruntu?q=genel`): every outlet on eight measures (registry, rule-based,
+**Kurumlar › Karşılaştırma** (`#/kurumlar?t=karsilastir`) compares two outlets, then every outlet on eight measures (registry, rule-based,
 Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamini-Hochberg q (click a
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
-(`python -m capraz_pipeline.aix`, key AIX): AI concepts and technique x bloc on Nasıl anlatıyor; where findings
-cluster on Kim neyi haber yapıyor. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
+(`python -m capraz_pipeline.aix`, key AIX): AI concepts, technique x bloc and where findings
+cluster on Anlatım › Teknikler. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
 retired). With them the 250 reviewed events have 353 supported media findings in 187 events (2026-12-24 re-apply
 of `runs/bgm82`, with the emphasis-framing reviews of `runs/bgm82v5`; the other card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
-rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth Genel bakış measure) and
+rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth measure to Karşılaştırma) and
 AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
@@ -164,12 +164,12 @@ answers plain questions with numbers:
 
 | Question | Where on the site |
 |---|---|
-| Who reports what? Which events does one side of the spectrum barely cover? | Örüntüler › *Kim neyi haber yapıyor* |
-| How is it told? How loaded is the language, and where do outlets diverge? | Örüntüler › *Nasıl anlatıyor* |
-| Whom do the headlines hold responsible? | Örüntüler › *Kimi sorumlu tutuyor* |
-| Who reports first, and is the headline harsher than the story's own lede? | Örüntüler › *Kim önce veriyor* |
-| How close is each outlet to each party, and how does it write about them? | Kurumlar › *Siyaset* › *Partiler* |
-| Which municipalities changed hands, and do investigation headlines name the party? | Kurumlar › *Siyaset* › *Belediyeler* |
+| Who reports what? Which events does one side of the spectrum barely cover? | Gündem › *Kör noktalar*, *Ortak gündem* |
+| How is it told? How loaded is the language, and where do outlets diverge? | Anlatım › *Yüklü dil*, *Teknikler*, *Sözcük seçimi* |
+| Whom do the headlines hold responsible? | Anlatım › *Sorumlu tutulanlar* |
+| Who reports first, and does the other side follow? | Gündem › *İlk verenler* |
+| How close is each outlet to each party, and how does it write about them? | Siyaset › *Partiler* |
+| Which municipalities changed hands, and do investigation headlines name the party? | Siyaset › *Belediyeler* |
 
 It is written for three kinds of readers at once:
 
@@ -195,33 +195,43 @@ It is written for three kinds of readers at once:
 ```mermaid
 flowchart LR
     HOME([Giriş<br/>home]) --> OL[Olaylar]
-    HOME --> OR[Örüntüler]
+    HOME --> GU[Gündem]
+    HOME --> AN[Anlatım]
+    HOME --> SI[Siyaset]
     HOME --> KU[Kurumlar]
     HOME --> NC[Nasıl çalışır]
     OL --> OL1[Tüm olaylar]
-    OL --> OL2[Anlatı haritası]
-    OL --> OL3[Kör noktalar]
+    OL --> OL2[Olay haritası]
+    OL --> OL3[Sezon haritası]
     OL --> OL4[Resmî ilanlar]
     OL1 --> EV[Event page]
-    OR --> OR1[Kim neyi haber yapıyor]
-    OR --> OR2[Nasıl anlatıyor]
-    OR --> OR3[Kimi sorumlu tutuyor]
-    OR --> OR4[Kim önce veriyor]
-    KU --> KU1[Kurumlar list]
-    KU --> KU2[Karşılaştır]
-    KU --> KU3["Siyaset: Partiler, Belediyeler"]
-    KU --> KU4[Kayıt ve güven]
+    GU --> GU1[Kör noktalar]
+    GU --> GU2[Ortak gündem]
+    GU --> GU3[İlk verenler]
+    AN --> AN1[Yüklü dil]
+    AN --> AN2[Teknikler]
+    AN --> AN3[Sözcük seçimi]
+    AN --> AN4[Sorumlu tutulanlar]
+    SI --> SI1[Partiler]
+    SI --> SI2[Belediyeler]
+    KU --> KU1[Tüm kurumlar]
+    KU --> KU2[Karşılaştırma]
+    KU --> KU3[Güven ve sahiplik]
     KU1 --> OP[Outlet page]
 ```
 
 | Section | In plain words |
 |---|---|
 | **Giriş (home)** | From one word to the pattern, in four steps: two outlets that wrote almost the same sentence minutes apart, one event as every outlet put it, the week's most covered stories, and the whole archive with what repeats in it. The build picks every story and number; only headlines at most 12 hours apart are compared. |
-| **Olaylar** | Every event with search and filters; the **Anlatı haritası** (how outlets framed one event: which actor, which cause, which solution, as a flow, a network or a table, with a full explainer); events one side barely covered (*kör noktalar*); a finder for official notices (*resmî ilanlar*). |
+| **Olaylar** | Every event with search and filters; the narrative maps (**Olay haritası**: how outlets framed one event, as a flow, a network or a table; **Sezon haritası**: which stories repeat; both link to a full explainer); a finder for official notices (*resmî ilanlar*). |
 | **Event page** | Every headline about the event, a short summary (*Kısaca*), the numbers in it, what all outlets agree on, where they split, who was first. |
-| **Örüntüler** | Four questions, each answered by a few findings. Every finding reads in three layers: a claim, a chart, then *Nasıl ölçtük?* with the statistics and the data table. |
-| **Kurumlar** | Pick an outlet for its summary and patterns; compare any two; **Siyaset** gathers the political analyses: *Partiler* (closeness on six axes, who mentions which party, tone, ownership) and *Belediyeler* (municipalities that changed hands, and whether investigation headlines name the party). |
+| **Gündem** | Who covers what, and when: events one side barely covered, shared agendas, who is first. |
+| **Anlatım** | How the same event is worded: loaded language, techniques (word rules and AI), word choice, who is held responsible. |
+| **Siyaset** | *Partiler* (closeness on six axes, who mentions which party, tone, ownership) and *Belediyeler* (municipalities that changed hands, and whether investigation headlines name the party). |
+| **Kurumlar** | Pick an outlet for its summary and patterns; compare any two, then all of them on every measure; who owns each and who trusts it. |
 | **Nasıl çalışır** | A plain methodology paper: data, event detection, loaded language, narrative coding, AI review, Türkiye context, glossary, coverage, limits and references. |
+
+Gündem, Anlatım, Siyaset and the second half of Karşılaştırma share one format: a question, *Kısaca* with a one-line answer per finding, then each finding under its own question in three layers: a claim, a chart, and *Nasıl ölçtük?* with the statistics and the data table.
 
 ---
 
@@ -373,7 +383,8 @@ flowchart TB
 | `dots.js` | dot-matrix engine for the page-header bands and the feed-card effect |
 | `press.js` | broadsheet components: section head, lead with drop cap, number tickets, shared band, stage and cards for "Ayrışan nokta", glass |
 | `motion.js` | the motion runtime: library loader, smooth scroll, per-page animation lifecycle |
-| `home.js`, `anlati.js`, `olay.js`, `oruntu.js`, `kurum.js`, `parti.js`, `yontem.js`, `ilan.js` | one module per page |
+| `oruntu.js` | the shared format of the question pages (`orPage`, `OR_PAGES`) and the findings of Gündem and Anlatım |
+| `home.js`, `anlati.js`, `olay.js`, `kurum.js`, `parti.js`, `belediye.js`, `sozcuk.js`, `aiimza.js`, `yontem.js`, `ilan.js` | one module per page or group of findings |
 
 **Design system.** Off-white paper and near-black ink, Inter for text, Newsreader for headings and leads,
 IBM Plex Mono for numbers and labels. Placement colours are fixed across the site (left `#E11D48`, right
