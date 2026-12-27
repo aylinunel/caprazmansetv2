@@ -44,15 +44,15 @@ and no accuracy has been measured yet. Two AI reviewers read each event: an advo
 model in both roles). Each hypothesis carries three short texts composed from the reviewers' own fields
 (`biasguard/explain_rules.py`): Ne fark etti, Ne anlama geliyor, Neden kesin değil.
 
-| Group | Cards | Raised on the 250 reviewed events | Published |
+| Group | Cards | Raised on the 285 reviewed events | Published |
 |---|---|---|---|
-| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 590 hypotheses, 0 confirmed by both reviewers | **80** on 65 events |
-| **Medyanın oyunları** (media techniques) | 12 live, 5 retired | 860 findings, 353 confirmed by both reviewers | **353** on 187 events |
+| **Davranışsal yanlılıklar** (behavioural biases) | 116 | 599 hypotheses, 0 confirmed by both reviewers | **82** on 67 events |
+| **Medyanın oyunları** (media techniques) | 12 live, 5 retired | 976 findings, 401 confirmed by both reviewers | **401** on 214 events |
 
 - **Behavioural biases.** The cards ask about a person's reasoning, which a headline cannot show, so their
   later conditions stay "unknown" and no hypothesis reaches "supported". This is a limit of the cards, not a
-  bug. A hypothesis that either reviewer rejected is no longer published: 510 of the 590 were held back
-  (`hiddenRejected` in the run summary). The 80 shown were rejected by neither reviewer.
+  bug. A hypothesis that either reviewer rejected is no longer published: 517 of the 599 were held back
+  (`hiddenRejected` in the run summary). The 82 shown were rejected by neither reviewer.
 - **Media techniques.** These describe what the text does, and the reviewers support them far more often.
   12 cards are live: `episodic-framing` since 2026-11-16, and 11 more since lab run media-1223 (2026-12-23:
   every case completed, 83 of 91 positive cases found, no finding on a control). `emphasis-framing` was first
@@ -62,12 +62,12 @@ model in both roles). Each hypothesis carries three short texts composed from th
   (`runs/bgm82e`): 25 events, but it missed most real cases. Version 5 of the card (2026-12-24) names the
   headlines' main verbs, says what counts as a different dimension and what counts as detail, and excludes quoted
   speakers; it passed lab run media-1224 (16 of 16 positive cases, 0 of 32 controls) and was re-reviewed on the
-  250 events (`runs/bgm82v5`): now 75 events. On a held-out sample of 40 events labelled by an AI judge it found
+  250 events (`runs/bgm82v5`): 75 events (91 with the 35 events of 15–25 December). On a held-out sample of 40 events labelled by an AI judge it found
   9 of 12 real cases (the previous card: 4), with 9 of its 10 findings correct; no person has checked these labels,
-  so a missing emphasis finding still says little about an outlet. A second check on 24 Dec 2026, by two AI judges that
-  saw only the headlines: both judged 54 of the 75 findings real and 13 not real, and split on 8, so about 72–83% hold up
-  (`validation/reference/emphasis-second-check.json`). The 13 mostly lead with the same fact and add only a detail or a
-  loaded word. The list for reviewing all 75 on the editor desk:
+  so a missing emphasis finding still says little about an outlet. A second check (24 and 27 Dec 2026), by two AI judges that
+  saw only the headlines: both judged 66 of the 91 findings real and 15 not real, and split on 10, so about 73–84% hold up
+  (`validation/reference/emphasis-second-check.json`). The 15 mostly lead with the same fact and add only a detail or a
+  loaded word. The list for reviewing all 91 on the editor desk:
   [`docs/validation/emphasis-review-2026-12.md`](docs/validation/emphasis-review-2026-12.md). Five cards were retired on 2026-12-10 because no event had a finding both
   reviewers supported (ad-hominem, cherry-picking, false-dilemma, fear-appeal, strawman; files kept in
   `validation/biaslab/retired_cards/`); their findings are no longer shown anywhere. The gate used to refuse
@@ -96,10 +96,10 @@ Anlatı haritası, AI), a Spearman matrix with permutation p-values and Benjamin
 cell for the scatter), and linked outlet strips. The AI analyses sit on the page their question belongs to
 (`python -m capraz_pipeline.aix`, key AIX): AI concepts, technique x bloc and where findings
 cluster on Anlatım › Teknikler. They use only the AI media cards that have passed the lab: 12 of 17 (5 were
-retired). With them the 250 reviewed events have 353 supported media findings in 187 events (2026-12-24 re-apply
-of `runs/bgm82`, with the emphasis-framing reviews of `runs/bgm82v5`; the other card texts are unchanged since those reviews). Two comparisons follow: AI wording vs the
+retired). With them the 285 reviewed events have 401 supported media findings in 214 events (2026-12-27, `runs/bgm82`: the 250 events
+to 14 December, unchanged, plus 35 events of 15–25 December). Two comparisons follow: AI wording vs the
 rule-based loaded-language score (AUC 0.50, no better than chance; it also adds a ninth measure to Karşılaştırma) and
-AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.07 on 72 events, little agreement). Charts use D3 7.9.0
+AI responsibility framing vs Anlatı haritası's 'sorumlu tutulan' (κ 0.05 on 80 events, little agreement). Charts use D3 7.9.0
 (`site/vendor/d3.min.js`). The look returns to the Rebrand Proposal tokens (newsprint, Newsreader, IBM Plex,
 Bricolage Grotesque). **8.2'de yeni** (`#/yeni82`) compares this build with the earlier 8.2 test build.
 
@@ -559,9 +559,11 @@ python -m biasguard.news apply --run runs/bg82 --pack 2026-11-14 --card-status v
 ```
 
 To review newer events in the same runs (catch-up, Dec 2026: the 100 most-covered events of 14 Nov–14 Dec),
-add them with `inputs --top 100 --since 2026-11-14` (it keeps the events already held), write tasks with
-`--tasks-dir <scratch>` and run the agents on the new batches only. Then `apply`, then
-`python -m biasguard.explain_rules --run runs/bg82 --core <core.bin>`, then `apply` again (it attaches the texts), and
+add them with `inputs --top 100 --since 2026-11-14 --until 2026-12-14` (it keeps the events already held). `tasks --stage review`
+writes every event of the run, so give it a scratch run folder that holds only the new lines of `inputs.jsonl` and their
+selections, with `--tasks-dir <scratch>`. Then `apply`, then
+`python -m biasguard.explain_rules --run runs/bg82 --core <core.bin>` (`--catalog media` for `runs/bgm82`; keep only the new
+events' files), then `apply` again (it attaches the texts), and
 copy the two `biasguard.json` files to `data/reference/biasguard.json` and `biasguard-media.json`: the daily run puts
 those in place of the carried-forward copies. Recompute the AI-signed findings with
 `python -m capraz_pipeline.aix --data <build dir after pack>`.

@@ -19,15 +19,15 @@ class SecondCheck(unittest.TestCase):
 
     def test_covers_exactly_the_published_findings(self):
         self.assertEqual(set(self.c["events"]), published())
-        self.assertEqual(self.c["summary"]["findings"], 75)
+        self.assertEqual(self.c["summary"]["findings"], 91)
 
     def test_summary_matches_codes(self):
         codes = [tuple(v["codes"]) for v in self.c["events"].values()]
         real = Counter(sum(c == "A" for c in pair) for pair in codes)
-        self.assertEqual((real[2], real[0], real[1]), (54, 13, 8))
-        self.assertEqual(sum(a == b for a, b in codes), 65)
+        self.assertEqual((real[2], real[0], real[1]), (66, 15, 10))
+        self.assertEqual(sum(a == b for a, b in codes), 79)
         s = self.c["summary"]
-        self.assertEqual((s["both_real"], s["both_not"], s["split"], s["same_code"]), (54, 13, 8, 65))
+        self.assertEqual((s["both_real"], s["both_not"], s["split"], s["same_code"]), (66, 15, 10, 79))
 
     def test_reasons_quote_little(self):
         text = {json.loads(line)["event"]: json.loads(line)["text"].lower().split()
