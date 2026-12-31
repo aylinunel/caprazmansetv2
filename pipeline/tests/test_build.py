@@ -51,9 +51,11 @@ class BuildTest(unittest.TestCase):
             (ref / "editorial.json").write_text(json.dumps({
                 "S": [{"s": s, "n": s.upper(), "lean": v} for s, v in OUTLETS.items()], "_eventMembers": {"s1": story(0)},
                 "_topicNames": {"afet": "Afet"}, "_feeds": [{"s": "o1", "u": "https://o1.com"}], "_themes": [], "B": []}))
+            (ref / "lens-groups.json").write_text("{}")
             out = tmp / "out"
             build(tmp / "root", ref, out, validate=False)
             core = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
+            self.assertEqual(core["LENS"]["params"]["season_days"], 3)   # computed from this build, not the committed file
             hand = [e for e in core["E"] if e.get("hand")]
             self.assertEqual([e["i"] for e in hand], ["s1"])
             self.assertEqual(hand[0]["t"], "Elle başlık")              # supplied text kept
@@ -76,6 +78,14 @@ class BuildTest(unittest.TestCase):
             valid = json.loads(gzip.decompress((tmp / "valid" / "core.bin").read_bytes()))["meta"]["validation"]
             self.assertIn("accuracy", valid["classify"]["section"])
             self.assertIn("pair_f1", valid["cluster"])
+            # With AI reviews present, the AI-against-rules findings come from this build too.
+            for name in ("biasguard.json", "biasguard-media.json"):
+                (out / name).write_text(json.dumps({"summary": {}, "events": []}))
+            build(tmp / "root", ref, out, validate=False)
+            aix = json.loads(gzip.decompress((out / "core.bin").read_bytes()))["AIX"]
+            self.assertEqual(aix["wording"]["outlets"], [])             # no reviewed events here; the committed file lists dozens
+            for name in ("biasguard.json", "biasguard-media.json"):
+                (out / name).unlink()
             # Without events-members.json (fresh checkout of the build dir) the previous core.bin
             # seeds the ids, and the high-water mark keeps new ids above every id ever issued.
             auto1 = sorted((e["i"] for e in core2["E"] if e.get("auto")), key=lambda i: int(i[1:]))

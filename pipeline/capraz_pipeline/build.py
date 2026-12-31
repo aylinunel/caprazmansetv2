@@ -22,7 +22,7 @@ from pathlib import Path
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 from . import analyze as an
-from . import classify, cluster, events as ev, narratives, score, topics, urlpack
+from . import aix, classify, cluster, events as ev, lens, narratives, score, topics, urlpack
 from .privacy import mask_national_ids
 from .config import REPO, params_dict
 from .derived import DayCache
@@ -263,6 +263,13 @@ def build(root: Path, ref: Path, out: Path, since: str | None = None, until: str
     # archived 2026-10-28 simulation metrics; both are optional so a plain build still works.
     core.update(review_keys(out))
     narratives.merge(core)  # 7.0: agent-coded Anlatı haritası weeks after the hand-coded period
+    # The single-source lens and AI-against-rules findings are plain code: recompute them over this build's headlines,
+    # replacing the committed snapshots merge() put in.
+    packed = aix.load_articles(out, core)
+    if (ref / "lens-groups.json").exists():
+        core["LENS"] = lens.compute(core, packed, json.loads((ref / "lens-groups.json").read_text(encoding="utf-8")))
+    if "BG" in core and "BGM" in core:
+        core["AIX"] = aix.compute(core, packed)
     report["sizes"] = sizes
     report["seconds"] = round(time.time() - t0, 1)
     meta["validation"] = {k: report[k] for k in ("classify", "cluster", "eventTopics") if k in report}

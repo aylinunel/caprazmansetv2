@@ -45,7 +45,7 @@ Final CM is frozen; the slug and address of CM_Final_v2 are in `CLAUDE.md` and `
 1. Run `scripts/freshness.sh`; both branches should be `ok`.
 2. Download the run's `data` artifact (runs before 24 Dec 2026: the `data` folder of `site`) into a new, empty directory.
    If files under `data/reference/`, `validation/reference/` or `validation/turkishlab/data/` changed after that run, its `core.bin` lacks them: update it with
-   `build.review_keys(Path("data/reference"))` and then `narratives.merge(core)`, as the daily run does. Leaving out `merge` puts old AI charts back.
+   `build.review_keys(Path("data/reference"))` and then `narratives.merge(core)`, as the daily run does. Leaving out `merge` puts old AI charts back. `merge` also loads the committed `lens-82.json` and `aix-82.json`: keep the run's `LENS` and `AIX` keys across it.
 3. Save the artifact's `list_files` answer as `live.json`, then build from current `main`:
    ```
    python scripts/final_cm.py <data> <out> --live live.json --title CM_Final_v2 --public https://claude.ai/artifact/Vw594pb6ouqW2efggEtPEJ

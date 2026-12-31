@@ -566,7 +566,7 @@ selections, with `--tasks-dir <scratch>`. Then `apply`, then
 events' files), then `apply` again (it attaches the texts), and
 copy the two `biasguard.json` files to `data/reference/biasguard.json` and `biasguard-media.json`: the daily run puts
 those in place of the carried-forward copies. Recompute the AI-signed findings with
-`python -m capraz_pipeline.aix --data <build dir after pack>`.
+`python -m capraz_pipeline.aix --data <build dir after pack>`. A full pipeline build recomputes them, and the single-source lens, by itself.
 
 The media-technique pass is the same with `--catalog media` and its own run folder (`runs/bgm82`, output
 `biasguard-media.json`). To put both into an existing `core.bin` without rerunning the pipeline:
