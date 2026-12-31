@@ -9,7 +9,7 @@ var OR_PAGES = {
   once: { finds: function () { return [orFindLead(), orFindFollow(), orFindBlocLag()]; }, ex: "hiz" },
   yuklu: { finds: function () { return [kuFindMean(), kuFindTopics(), orFindRange(), orFindWords(), orFindGap()]; }, ex: "dil" },
   teknik: { finds: function () { return [orFindTop20(), orFindStyle(), orFindYZConcepts(), orFindYZWording(), orFindYZHeat(), orFindYZWhere()]; } },
-  sozcuk: { finds: function () { return [szEconomy(), szExcuse(), szWomen(), szEdits()]; }, list: szIntro },
+  sozcuk: { finds: function () { return [szEconomy(), szExcuse(), szWomen(), szJobs(), szDeath(), szEdits()]; }, list: szIntro },
   sorumlu: { finds: function () { return [orFindBlame(), orFindDims(), orFindTrend()]; }, note: v7CodedNote, ex: "anlati" },
   parti: { page: pgParti },
   belediye: { finds: function () { return [beTime(), beFlow(), beMap(), beList(), D.HC && szParty()]; }, cap: beCap }

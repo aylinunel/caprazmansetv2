@@ -1,4 +1,5 @@
-/* Anlatım › Sözcük seçimi: four word choices, from D.HC (validation/turkishlab/choices.py). The tab exists only when
+/* Anlatım › Sözcük seçimi: word choices, from D.HC (validation/turkishlab/choices.py) and, for szJobs and szDeath,
+   D.HP (validation/reference/headline-pairs.json, a fixed snapshot). The tab exists only when
    the build carries D.HC. Raw counts: each finding says whether its hand check is done (D.WG).
    The sentences state directions ("solda daha sık"); validation/tests/test_choices.py fails when refreshed numbers stop supporting them. */
 var SZ_BLOCS = [["left", "Sol"], ["mid", "Orta"], ["right", "Sağ"]];
@@ -141,6 +142,72 @@ function szWomen() {
     how: szHow(["Siyasetçiler ve cinsiyetleri Vikiveri’deki görev kayıtlarından alındı (" + orN(X.office_list.women) + " kadın, " + orN(X.office_list.men) + " erkek); hiçbir addan cinsiyet tahmin edilmedi. Yalnız soyadıyla ya da unvanla anılanlar sayılmadı.",
       "“Konuşuyor”: adın ardından iki nokta, “…’dan tepki, açıklama, yanıt” ya da “açıkladı, dedi, uyardı” gibi bir fiil geliyor."], "women") };
 }
+/* ------------------------------------------------------------------ the two fixed snapshots (D.HP), counts only */
+var SZ_TOPIC = [["İlk ya da tek kadın", "sz1"], ["Saldırı, kaza ya da suç", "sz2"], ["Destek, eğitim ya da toplantı", "sz3"], ["Diğer", "line2"]];
+var SZ_SNAP = "Bu bölüm günlük yenilenmez: sayılar 31 Aralık 2026’da bir kez hesaplandı. Henüz iki kişi elle denetlemedi; kesin bulgu değildir.";
+function szJobs() {
+  var X = D.HP && D.HP.jobs; if (!X) return null;
+  var rows = X.rows.filter(function (r) { return r.stories >= 3; }).sort(function (a, b) { return b.stories - a.stories; }), top = rows.slice(0, 10), max = top[0].stories;
+  var old = X.rows.filter(function (r) { return r.old_named >= 250 && r.named >= 250 && r.old_women >= 3; }).sort(function (a, b) { return b.old_women / b.old_named - a.old_women / a.old_named; });
+  var tip = function (r) { return "<span class='k'>" + esc(r.job) + " · " + orN(r.stories) + " haber</span>" + SZ_TOPIC.map(function (t, i) { return t[0] + ": " + orN(r.topics[i]); }).join("<br>"); };
+  var both = X.stories + X.men_stories;
+  return { id: "sozcuk-meslek", t: "Kadın ve meslek",
+    q: "Başlıklar mesleğin önüne “kadın” mı, “erkek” mi yazıyor?", a: "Çoğunlukla “kadın”.", s: "Sol–sağ değil, “kadın” ile “erkek” karşılaştırması",
+    of: "Cinsiyet yazılan " + orN(both) + " haberde", bars: [{ t: "Kadın", k: X.stories, n: both, c: "var(--ink)" }, { t: "Erkek", k: X.men_stories, n: both, c: "var(--muted)" }],
+    claim: "Aranan meslek sözcüklerinde başlıklar <b>" + orN(X.stories) + "</b> ayrı haberde mesleğin önüne “kadın” yazdı, <b>" + orN(X.men_stories) + "</b> haberde “erkek”.",
+    viz: szEx("“<mark>Kadın</mark> sürücü kaza yaptı” cinsiyeti başlığa taşır; aynı kaza “Sürücü kaza yaptı” diye de verilebilir.") +
+      '<h4 class="sz-h">“Kadın” en çok hangi meslekte, hangi haberde yazılıyor?</h4>' + vzKey(SZ_TOPIC.map(function (t) { return { c: "var(--" + t[1] + ")", t: t[0] }; })) +
+      top.map(function (r) {
+        return '<div class="sz-sr" tabindex="0"' + vzTipAttr(tip(r)) + "><span>" + esc(r.job) + '</span><span class="sz-bar">' +
+          r.topics.map(function (v, i) { return v ? '<i style="flex:' + v + " 1 0;background:var(--" + SZ_TOPIC[i][1] + ')"></i>' : ""; }).join("") +
+          (r.stories < max ? '<span style="flex:' + (max - r.stories) + ' 1 0"></span>' : "") + '</span><span class="sz-sv">' + orN(r.stories) + "</span></div>";
+      }).join("") +
+      '<h4 class="sz-h">Dün ve bugün: mesleği anan başlıklarda “kadın” ekleyenlerin payı</h4>' + vzKey([{ c: "var(--ink)", kind: "o", t: "Milliyet " + X.old.from + "–" + X.old.to }, { c: "var(--ink)", t: "Sitenin topladığı kurumlar, " + szDay(X.from) + " – " + szDay(X.to) + " 2026" }]) +
+      vzRows(old.map(function (r) {
+        var a = 100 * r.old_women / r.old_named, b = 100 * r.women / r.named;
+        return { k: r.job, label: r.job, pts: [{ v: a, c: "var(--ink)", hollow: true }, { v: b, c: "var(--ink)" }], val: "%" + dec(b, 1),
+          tip: "<span class='k'>" + esc(r.job) + "</span>Milliyet " + X.old.from + "–" + X.old.to + ": " + orN(r.old_named) + " başlıkta " + orN(r.old_women) + "<br>2026: " + orN(r.named) + " başlıkta " + orN(r.women) };
+      }), { min: 0, max: Math.ceil(Math.max.apply(null, old.map(function (r) { return 100 * Math.max(r.old_women / r.old_named, r.women / r.named); })) + .2), lw: 90, fmt: function (v) { return "%" + v; } }),
+    read: "İlk grafikte çubuğun boyu ayrı haber sayısı, renkleri haberin konusu. İkinci grafik tek bir gazeteyi sitenin topladığı kurumlarla karşılaştırır; yalnızca ipucu olarak okuyun. “Erkek” yazılan " + orN(X.men_stories) + " haberin " + orNS(X.rows.filter(function (r) { return r.job === "öğrenci"; })[0].men_stories) + " öğrenci haberi.",
+    means: "“Kadın” eklemek, o işi yapanın olağan halde erkek sayıldığını düşündürebilir. “İlk kadın vali” haberinde ise cinsiyet haberin kendisidir. Sayılar sözcüğün neden yazıldığını söylemez.",
+    table: vzTable(["Meslek", "Haber"].concat(SZ_TOPIC.map(function (t) { return t[0]; }), ["“Erkek” yazılan haber"]), rows.map(function (r) { return [r.job, orN(r.stories)].concat(r.topics.map(orN), [orN(r.men_stories)]); })) +
+      vzTable(["Meslek", "Milliyet: başlık", "Milliyet: “kadın” yazan", "2026: başlık", "2026: “kadın” yazan"], old.map(function (r) { return [r.job, orN(r.old_named), orN(r.old_women), orN(r.named), orN(r.women)]; })),
+    how: orHow(["Kapsam: " + szDay(X.from) + " – " + szDay(X.to) + ". Çoğu İŞKUR meslek listesinden seçilen meslek sözcükleri; " + orN(X.headlines) + " başlık, aynı olaya ya da altı gün içindeki ortak sözcüklere göre " + orN(X.stories) + " haberde toplandı.",
+      "Konular her haberden bir başlık okunarak ayrıldı: tek okuyucu. Grafikte en çok haberi olan 10 meslek, tabloda üç ve üzeri haberi olanlar var.",
+      "Dün ve bugün grafiğinde yalnız iki dönemde de en az 250 başlıkta anılan ve eski dönemde en az üç kez “kadın” yazılmış meslekler var; bu son koşul eskiden seyrek yazılanları dışarıda bırakır.",
+      "Eski başlıklar: Bilkent Türkçe metin derlemi (Can vd., 2008); lisansı belirtilmemiş.", SZ_SNAP], "sinir") };
+}
+function szDeath() {
+  var X = D.HP && D.HP.death; if (!X) return null;
+  var diken = X.outlets.filter(function (o) { return o.name === "Diken"; })[0]; if (!diken) return null;
+  var side = { L: "left", M: "mid", R: "right" }, Q = X.questions, sure = function (o, i) { return o.lo[i] > 0 || o.hi[i] < 0; };
+  var label = function (o) { return o.name === Q.outlet ? o.name + " †" : o.name; };
+  var pane = function (v, i) {
+    var rows = X.outlets.filter(function (o) { return sure(o, i); }).sort(function (a, b) { return (b.self[i] - b.others[i]) - (a.self[i] - a.others[i]); });
+    if (!rows.length) return '<p class="sz-cap">“' + v + "” için hiçbir kurumun farkı rastlantı payını aşmıyor.</p>";
+    return vzRows(rows.map(function (o) {
+      var c = "var(--" + (side[o.side] || "mist") + ")";
+      return { k: label(o), label: label(o), pts: [{ v: o.others[i], c: "var(--ink2)", hollow: true }, { v: o.self[i], c: c }], val: "%" + dec(o.self[i], 0),
+        tip: "<span class='k'>" + esc(o.name) + " · " + orN(o.n) + " olay</span>Bu kurum: %" + dec(o.self[i], 0) + "<br>Aynı olaylarda ötekiler: %" + dec(o.others[i], 0) + "<br>Farkın %95 aralığı: " + dec(Math.round(o.lo[i]) || 0, 0) + " ile " + dec(Math.round(o.hi[i]) || 0, 0) + " puan" };
+    }), { min: 0, max: 100, lw: 130, fmt: function (v) { return "%" + v; } });
+  };
+  return { id: "sozcuk-olum", t: "Ölüm haberi",
+    q: "Aynı ölümü kurumlar aynı fiille mi veriyor?", a: "Hayır, kurumdan kuruma değişiyor.", s: "Sol–sağ değil, her kurum aynı olayı verenlerle karşılaştırılır",
+    of: "Aynı olaylarda “öldü” yazan başlıklar", bars: [{ t: "Diken", k: diken.self[0], n: 100, c: "var(--ink)" }, { t: "Ötekiler", k: diken.others[0], n: 100, c: "var(--muted)" }],
+    claim: "Soru başlıkları yüzünden ayrı tutulan " + esc(Q.outlet) + " dışında en büyük fark Diken’de: aynı olayları veren kurumlar arasında Diken başlıklarının <b>" + orPcS(diken.self[0] / 100, "de") + "</b> “öldü” (ya da “ölen”) yazıyor, ötekiler <b>" + orPcS(diken.others[0] / 100, "de") + "</b>.",
+    viz: szEx("Aynı haber “Kazada bir kişi <mark>öldü</mark>” ya da “Kazada bir kişi <mark>hayatını kaybetti</mark>” diye verilebilir.") +
+      '<div class="or-ctl g6-sw" data-sw="olum"><span class="or-cl">Fiil</span>' + X.verbs.map(function (v, i) { return '<button type="button" class="chip" data-swv="' + i + '" aria-pressed="' + (i === 0) + '">' + v + "</button>"; }).join("") + "</div>" +
+      vzKey([{ c: "var(--left)", t: "sol" }, { c: "var(--mid)", t: "merkez" }, { c: "var(--right)", t: "sağ" }, { c: "var(--mist)", t: "yerleşimsiz" }, { c: "var(--ink2)", kind: "o", t: "aynı olaylarda ötekiler" }]) +
+      X.verbs.map(function (v, i) { return '<div data-swp="olum:' + i + '"' + (i ? " hidden" : "") + ">" + pane(v, i) + "</div>"; }).join("") +
+      '<p class="sz-cap">† ' + esc(Q.outlet) + ": " + orN(Q.n) + " “öldü” başlığının " + orN(Q.questions) + " tanesi “neden öldü?” gibi bir soru; bu yüzden hiçbir fiildeki farkı bulgu sayılmaz.</p>",
+    read: "Dolu nokta kurumun kendi payı, boş nokta aynı olaylarda ötekilerin payı. Yalnızca farkın %95 aralığı sıfırı içermeyen kurumlar çizildi; çok sayıda kurum ve fiil sınandığı için birkaçı rastlantı olabilir. Hepsi tabloda.",
+    means: "“Öldü” olayı düz söyler, “hayatını kaybetti” yumuşatır. Yedi fiilin hiçbirinde sol ile sağ arasındaki fark, yedi sınama birlikte hesaba katılınca ayakta kalmıyor; fark daha çok kurumun alışkanlığı gibi görünüyor.",
+    table: vzTable(["Kurum", "Olay"].concat(X.verbs), X.outlets.map(function (o) { return [o.name, orN(o.n)].concat(o.self.map(function (v, i) { return "%" + dec(v, 0) + " (%" + dec(o.others[i], 0) + ")"; })); })) +
+      '<p class="sz-cap">Parantez içi: aynı olaylarda ötekilerin payı.</p>',
+    how: orHow(["Kapsam: " + szDay(X.from) + " – " + szDay(X.to) + ". " + orN(X.events_all) + " ölüm olayının " + orN(X.events) + " tanesinde en az iki farklı söz ve üç kurum var: her kurumun ilk başlığıyla " + orN(X.headlines) + " başlık.",
+      "60 ve üzeri başlığı olan kurumlar alındı. Aralıklar olayların 2.000 kez yeniden çekilmesiyle hesaplandı. İki fiili birden kullanan başlıklar dışarıda. “Öldü” sayımı “ölen” ve “2 ölü” gibi biçimleri de kapsar.",
+      "Olaylar sitenin kendi kümelemesinden geliyor; birkaçı iki haberi karıştırabilir.", SZ_SNAP], "sinir") };
+}
 var SZ_KIND = { format: "yalnız biçim ya da site adı", reworded: "başka sözcükler", reused: "aynı adreste başka haber ya da gün", update: "yeni bilgi", typo: "yazım düzeltmesi" };
 function szEdits() {
   var X = D.HC["5_edits"]; if (!X || !X.compared) return null;
@@ -210,7 +277,7 @@ function szIntro(finds) {
   return "<section>" + pHead("Kısaca", orCount(finds.length)) + '<ol class="sz-led" data-m="led">' + finds.map(function (f) {
     return '<li><a' + orGoAttr(f.id) + '><span class="sz-qa"><span>' + f.q + "</span> <strong>" + f.a + "</strong> <small>" +
       (f.w ? "Aynı haberde de fark var mı? " + szChip(f.w) : esc(f.s)) + "</small></span> " + szPair(f) + '<span class="sz-go" aria-hidden="true">↓</span></a></li>';
-  }).join("") + '</ol><p class="sz-cap">' + (open ? "Elle denetlenen ölçü: " + open + " / 4. Ötekiler " : "Henüz elle denetlenmedi: sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p>' +
+  }).join("") + '</ol><p class="sz-cap">' + (open ? "Elle denetlenen ölçü: " + open + " / " + finds.length + ". Ötekiler " : "Henüz elle denetlenmedi: sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p>' +
     '<details class="v7-how"><summary>“Aynı haberde de” ne demek?</summary><p>Sol ve sağ kurumlar aynı olayı verdiğinde fark sürüyor mu? “Belli değil” ise fark, iki tarafın farklı haberleri seçmesinden gelebilir.</p></details>' +
     (D.MC ? '<p class="sz-cap">Soruşturulan belediyenin partisi yazılıyor mu? Yanıtı <a class="lnk" href="#/siyaset?t=belediye&f=belediye-parti">Siyaset › Belediyeler</a> sayfasında.</p>' : "") + "</section>";
 }

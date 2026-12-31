@@ -110,12 +110,13 @@ def review_keys(out: Path) -> dict:
 
     BG: behavioural review; BGM: media-technique review ("Medyanın oyunları"), same shape as BG;
     BGS: the archived 2026-10-28 simulation metrics; WG: the lab's publication gates; HC: the lab's headline choices (validation/reference);
-    MC: municipalities that changed hands (municipality_changes).
+    HP: a fixed snapshot of two more headline counts (job titles with "kadın", death verbs); MC: municipalities that changed hands (municipality_changes).
     """
     files = (("BG", out / "biasguard.json"), ("BGM", out / "biasguard-media.json"),
              ("BGS", REPO / "docs" / "biasguard-simulation" / "summary.json"),
              ("WG", REPO / "validation" / "reference" / "turkishlab-gates.json"),
-             ("HC", REPO / "validation" / "reference" / "headline-choices.json"))
+             ("HC", REPO / "validation" / "reference" / "headline-choices.json"),
+             ("HP", REPO / "validation" / "reference" / "headline-pairs.json"))
     keys = {key: json.loads(path.read_text()) for key, path in files if path.exists()}
     changes = municipality_changes()
     return {**keys, "MC": changes} if changes else keys
