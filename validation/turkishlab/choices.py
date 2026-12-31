@@ -185,7 +185,7 @@ def run(core: dict, packs: list[dict], versions: dict | None = None) -> dict:
     }
     # these two carry their own dates, because --only can refresh them alone
     span = {k: out["corpus"][k] for k in ("turkish_headlines", "from", "to")}
-    out["17_death_verb"] = {"corpus": span, **naming.deaths(core, arts), "sides": {k: measure(rows, events, f"verb:{k}", "verb") for k in naming.DEATH}}
+    out["17_death_verb"] = {"corpus": span, **naming.deaths(core, arts), "sides": {k: measure(rows, events, f"verb:{k}", "verb") for k in naming.DEATH}, "page": naming.death_page(core, arts)}
     out["18_titles"] = {"corpus": span, **naming.titles(core, arts)}
     if versions is not None:
         out["5_edits"] = edits.section(versions, lean)

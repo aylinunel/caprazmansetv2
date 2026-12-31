@@ -166,36 +166,63 @@ function szEditRows() {
   return Object.keys(H).map(function (s) { return { s: s, n: H[s].n, hard: H[s].rate, soft: S[s].rate }; }).sort(function (a, b) { return (b.hard - b.soft) - (a.hard - a.soft) || b.n - a.n; });
 }
 
-/* 17. The verb of a death headline: each outlet against the others in the same events. "life" and "martyr" also have a left-right
-   gap, but it goes away without one outlet (BirGün), so only "passed" is stated. */
-var SZ_VERB = [["lost", "hayatını kaybetti"], ["died", "öldü, ölü"], ["life", "yaşamını yitirdi"], ["passed", "vefat etti"], ["martyr", "şehit oldu"], ["killed", "öldürüldü"], ["gave", "can verdi"]];
-function szVerbRows(verb) {
-  var O = D.HC["17_death_verb"].outlets, x = function (s) { return O[s].verbs[verb]; }, word = SZ_VERB.filter(function (v) { return v[0] === verb; })[0][1];
-  var hi = Math.max.apply(null, Object.keys(O).map(function (s) { return Math.max(x(s).own, x(s).others); }));
-  return vzRows(Object.keys(O).sort(function (a, b) { return x(b).own - x(a).own || x(a).others - x(b).others; }).map(function (s) {
-    var v = x(s), b = O[s].bloc, sure = v.gap_ci95[0] > 0 || v.gap_ci95[1] < 0;
-    return { k: s, label: srcName(s), pts: [{ v: 100 * v.own, c: b === "unplaced" ? "var(--ink2)" : "var(--" + b + ")", hollow: b === "unplaced" }], ref: 100 * v.others, span: "ref", val: orPc(v.own),
-      tip: "<span class='k'>" + esc(srcName(s)) + " · “" + word + "”</span>" + orN(O[s].n) + " olayda kendisi " + orP(v.own) + "<br>Aynı olaylarda ötekiler " + orP(v.others) + "<br>" + (sure ? "Fark rastlantıyla kolay açıklanamaz" : "Fark rastlantı olabilir") };
-  }), { min: 0, max: Math.min(100, Math.ceil(10 * hi) * 10), lw: 128, vw: 48, fmt: function (v) { return "%" + v; } });
+/* 17. The verb of a death headline (naming.death_page): only öldü, hayatını kaybetti and yaşamını yitirdi, each outlet against
+   the others in the same events; "vefat etti" against "öldü" apart. */
+var SZ_PLAIN = [["died", "öldü", "sz1"], ["lost", "hayatını kaybetti", "sz2"], ["life", "yaşamını yitirdi", "sz3"]];
+var SZ_LANES = [["left", "Sol"], ["mid", "Orta"], ["right", "Sağ"], ["unplaced", "Yerleşimsiz"]];
+var SZ_GROUPS = [["more", "Daha sık “öldü” diyenler"], ["same", "Belirgin farkı olmayanlar"], ["less", "Daha seyrek “öldü” diyenler"]];
+function szGroup(o) { return o.ci95[0] > 0 ? "more" : o.ci95[1] < 0 ? "less" : "same"; }
+function szPts(v) { var n = Math.round(100 * v); return (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n); }
+var szBloc = function (b) { return b === "unplaced" ? "var(--none)" : "var(--" + b + ")"; };
+/* Outlets, the one that writes "öldü" most against the others first. */
+function szByGap() {
+  var O = D.HC["17_death_verb"].page.outlets;
+  return Object.keys(O).sort(function (a, b) { return O[b].gap - O[a].gap; });
+}
+/* One outlet: its own "öldü" share against the others' in the same events. */
+function szOutlet(s) {
+  var o = D.HC["17_death_verb"].page.outlets[s], g = szGroup(o);
+  var bar = function (t, v, c) { return '<span class="sz-pb"><span>' + t + '</span><i><u style="width:' + 100 * v + "%;background:" + c + '"></u></i><b>' + orPc(v) + "</b></span>"; };
+  return "<h5>" + esc(srcName(s)) + " <small>" + orN(o.n) + ' ortak olay</small></h5><span class="sz-pair">' + bar("Kendisi", o.own, "var(--ink)") + bar("Ötekiler", o.others, "var(--muted)") + "</span><p>" +
+    (g === "same" ? "Aradaki fark rastlantı olabilir." : "Aynı ölümleri verirken ötekilerden <b>" + Math.abs(Math.round(100 * o.gap)) + " puan</b> daha " + (g === "more" ? "sık" : "seyrek") + " “öldü” yazıyor.") +
+    ' <a class="lnk" href="#/kurum?s=' + encodeURIComponent(s) + '">Kurum sayfası →</a></p>';
+}
+function szPassed(P) {
+  var sq = function (on, c) { return '<i class="' + (on ? "on" : "") + '" style="--c:' + c + '"></i>'; };
+  return '<div class="sz-sq">' + SZ_LANES.map(function (l) {
+    var x = P.sides[l[0]], c = szBloc(l[0]), out = "";
+    for (var i = 0; i < x.n; i++) out += sq(i < x.k, c);
+    return "<div><span>" + l[1] + '</span><span class="sz-sqs" aria-hidden="true">' + out + "</span><small>" + orN(x.n) + " başlıkta " + orN(x.k) + "</small></div>";
+  }).join("") + '</div><p class="sz-cap">Her kare bir başlık. Dolu kare “vefat etti”, boş kare “öldü” diyen başlık.</p>';
 }
 function szDeaths() {
-  var X = D.HC["17_death_verb"], P = X && X.sides.passed; if (!X || !szHas(P.blocs) || !Object.keys(X.outlets).length) return null;
-  var O = X.outlets, by = Object.keys(O).sort(function (a, b) { return O[b].verbs.lost.own - O[a].verbs.lost.own; }), hi = by[0], lo = by[by.length - 1], v = function (s) { return O[s].verbs.lost; };
+  var X = D.HC["17_death_verb"], P = X && X.page; if (!P || !P.blocs.left.n || !P.blocs.right.n || !Object.keys(P.outlets).length) return null;
+  var O = P.outlets, by = szByGap(), hi = by[0], lo = by[by.length - 1], total = P.headlines;
+  var side = function (s, t) { return { t: t, k: P.blocs[s].k, n: P.blocs[s].n, c: "var(--" + s + ")" }; };
   return { id: "sozcuk-olum", t: "Ölüm haberleri",
-    q: "Bir ölüm hangi fiille yazılıyor?", a: "Kuruma göre değişiyor; “vefat etti” sağda daha sık.", w: P.within_event,
-    of: "Ölüm başlıklarında “vefat etti” diyenler", bars: szSides(P.blocs),
-    claim: "Aynı ölümleri verirken kurumlar farklı fiil seçiyor. " + esc(srcName(hi)) + " başlıklarının <b>" + orPcS(v(hi).own, "de") + "</b> “hayatını kaybetti” diyor, aynı olaylarda ötekiler <b>" + orPcS(v(hi).others, "de") + "</b>. " +
-      esc(srcName(lo)) + orLoc(srcName(lo)) + " bu oran <b>" + orPc(v(lo).own) + "</b>, ötekilerde <b>" + orPc(v(lo).others) + "</b>.",
-    viz: szEx("Üçü de aynı haberi verebilir: “Kazada 3 kişi <mark>öldü</mark>”, “Kazada 3 kişi <mark>hayatını kaybetti</mark>”, “Kazada 3 kişi <mark>yaşamını yitirdi</mark>”.") +
-      '<div class="or-ctl" role="group" aria-label="Fiil">' + SZ_VERB.map(function (w, i) { return '<button type="button" class="chip" data-sz-verb="' + w[0] + '" aria-pressed="' + !i + '">' + w[1] + "</button>"; }).join("") + "</div>" +
-      vzKey([{ c: "var(--left)", t: "sol" }, { c: "var(--mid)", t: "orta" }, { c: "var(--right)", t: "sağ" }, { c: "var(--ink2)", kind: "o", t: "yerleşimi yok" }]) +
-      '<p class="sz-cap">Nokta: kurumun bu fiili kullandığı başlıkların payı. Dik çizgi: aynı olaylarda ötekilerin payı.</p><div id="sz-verbs">' + szVerbRows("lost") + "</div>" + szSure(P.within_event, "“vefat etti”"),
-    read: "Nokta ile çizgi arası ne kadar açıksa kurum o fiilde ötekilerden o kadar ayrılıyor. Düğmelerle öteki fiillere bakabilirsiniz.",
-    means: "“Öldü” olayı düz söyler, “hayatını kaybetti” yumuşatır, “vefat etti” saygı bildirir. Hiçbiri yanlış değil; ama aynı ölüm için başka fiil seçmek, okura ölene ne kadar yakın durulduğunu sezdirir. Bir kısmı yalnızca kurumun yazım alışkanlığı olabilir.",
-    table: vzTable(["Kurum", "Olay"].concat(SZ_VERB.map(function (w) { return w[1]; })), by.map(function (s) { return [srcName(s), orN(O[s].n)].concat(SZ_VERB.map(function (w) { var y = O[s].verbs[w[0]]; return orPc(y.own) + " (" + orPc(y.others) + ")"; })); })) +
-      '<p class="sz-cap">Parantez içi: aynı olaylarda ötekilerin payı.</p>' + szTable(SZ_VERB.map(function (w) { return { t: w[1], m: X.sides[w[0]].blocs }; }).filter(function (g) { return szHas(g.m); })),
-    how: szHow(["En az üç kurumun verdiği " + orN(X.events) + " ölüm olayının " + orNS(X.split_events, "de") + " en az iki farklı fiil var; grafik bu olaylardaki " + orN(X.headlines) + " başlığa dayanır. Her kurumun ilk başlığı sayılır, iki fiili birden içeren başlık sayılmaz. En az 60 olayı olan kurumlar gösterilir.",
-      "“Öldü” satırına “ölen” ve “3 ölü” de girer. Sol–sağ karşılaştırması yedi fiil için ayrı ayrı yapıldı. “Yaşamını yitirdi” solda, “şehit oldu” sağda daha sık çıktı, ama iki fark da tek bir kurum (BirGün) çıkarılınca kayboluyor; “vefat etti” farkı hangi kurum çıkarılırsa çıkarılsın kalıyor."], "deaths") };
+    q: "Bir ölüm hangi fiille yazılıyor?", a: "Kuruma göre değişiyor; siyasetten çok alışkanlık gibi.", w: P.left_right,
+    of: "Ölüm başlıklarında “öldü” diyenler", bars: [side("left", "Sol"), side("right", "Sağ")],
+    claim: "Aynı ölümleri verirken kurumlar farklı fiil seçiyor: " + esc(srcName(hi)) + " ötekilerden <b>" + Math.round(100 * O[hi].gap) + " puan</b> daha sık “öldü” yazıyor, " + esc(srcName(lo)) + " <b>" + Math.abs(Math.round(100 * O[lo].gap)) + " puan</b> daha seyrek.",
+    viz: '<div id="sz-verbs">' + szEx("Üçü de aynı haberi verebilir: “Kazada 3 kişi <mark>öldü</mark>”, “Kazada 3 kişi <mark>hayatını kaybetti</mark>”, “Kazada 3 kişi <mark>yaşamını yitirdi</mark>”.") +
+      '<h4 class="sz-h">En çok hangi fiil kullanılıyor?</h4>' + szStack([{ label: "Başlıklar", n: total, v: SZ_PLAIN.map(function (w) { return P.verbs[w[0]] / total; }) }],
+        SZ_PLAIN.map(function (w) { return { t: w[1], c: "var(--" + w[2] + ")", ink: "var(--" + w[2] + "t)" }; })) +
+      '<h4 class="sz-h">Kurumlar ne kadar farklı?</h4><p class="sz-cap">Her nokta bir kurum. Sağa gittikçe aynı olaylarda ötekilerden daha sık “öldü” diyor.</p>' +
+      aiBox("olum", "Kurum başına “öldü” kullanımının aynı olaylardaki öteki kurumlardan farkı, sol, orta, sağ ve yerleşimsiz satırlarında; aynı veri tabloda") +
+      '<p class="sz-cap">Ayrıntı için bir kuruma basın.</p>' + SZ_GROUPS.map(function (g) {
+        var list = by.filter(function (s) { return szGroup(O[s]) === g[0]; });
+        return !list.length ? "" : '<h5 class="sz-grp">' + g[1] + " <small>" + list.length + ' kurum</small></h5><div class="or-ctl" role="group" aria-label="' + g[1] + '">' + list.map(function (s) {
+          return '<button type="button" class="chip sz-out" data-sz-outlet="' + esc(s) + '" aria-pressed="' + (s === hi) + '"><i style="background:' + szBloc(O[s].bloc) + '" aria-hidden="true"></i>' + esc(srcName(s)) + "</button>";
+        }).join("") + "</div>";
+      }).join("") + vzKey([{ c: "var(--left)", t: "sol" }, { c: "var(--mid)", t: "orta" }, { c: "var(--right)", t: "sağ" }, { c: "var(--none)", t: "yerleşimi yok" }]) +
+      '<div class="sz-card" id="sz-outlet" aria-live="polite">' + szOutlet(hi) + "</div>" +
+      '<h4 class="sz-h">Peki “vefat etti” mi, “öldü” mü?</h4><p class="sz-cap">Aynı ölüm için bir kurumun “vefat etti”, bir başkasının “öldü” yazdığı yalnızca <b>' + orN(P.passed.events) + " olay</b> var. “Vefat etti” sağ kurumlarda daha sık görünüyor, ama sayılar bundan sonuç çıkarmak için çok küçük.</p>" + szPassed(P.passed) +
+      szSure(P.left_right, "“öldü” kullanımı") + "</div>",
+    read: "Sıfır çizgisinden uzaklaştıkça kurum ötekilerden o kadar ayrılıyor. Sol ve sağ kurumlar çizginin iki yanında da var.",
+    means: "Fiil seçimi niyet göstermez: kurumun yazım kuralı ya da başlığa sığan uzunluk da etkili olabilir. Yine de aynı ölümü okur, seçtiği siteye göre daha düz ya da daha yumuşak bir sözle öğreniyor.",
+    table: vzTable(["Kurum", "Ortak olay", "Kendisi “öldü”", "Ötekiler “öldü”", "Fark (puan)", "%95 aralık"], by.map(function (s) { var o = O[s]; return [srcName(s), orN(o.n), orPc(o.own), orPc(o.others), szPts(o.gap), szPts(o.ci95[0]) + " ile " + szPts(o.ci95[1])]; })),
+    how: szHow(["Yalnızca üç çekimli biçim sayıldı: “öldü”, “hayatını kaybetti”, “yaşamını yitirdi” (çoğullarıyla). “2 ölü” gibi sayılar, “vefat”, “can verdi”, “şehit” ve “neden öldü?” gibi soru başlıkları dışarıda; “vefat etti” yalnızca ayrı bölümde “öldü” ile karşılaştırıldı.",
+      "En az iki kurumun bu fiillerden biriyle verdiği " + orN(P.events) + " olayın " + orNS(P.split_events, "de") + " fiiller ayrışıyor; kurumlar yalnız bu olaylarda, kendi aralarında karşılaştırıldı. Her kurumun ilk başlığı sayılır. En az 30 ayrışan olayı olan " + orN(by.length) + " kurum gösterilir.",
+      "Olay eşleştirmesini bilgisayar yaptı ve elle denetlenmedi; bazı eşleşen başlıklar farklı olaylar olabilir. Sol tarafta az kurum olduğu için sol–sağ karşılaştırması zayıftır."], "deaths") };
 }
 /* 18. "kadın" before a job. The stories' subjects were read by an AI (data/woman_job_topics.tsv), hence the badge. */
 var SZ_TOPIC = [["crime", "saldırı, kaza, suç", "sz-warm", "raise"], ["support", "destek, eğitim, toplantı", "sz-cool", "raise"], ["first", "“ilk kadın” haberi", "ink", "paper"], ["other", "başka", "line2", "ink"]];
@@ -222,9 +249,9 @@ function szTitles() {
 function szWire(root) {
   if (root._sz) return; root._sz = 1;
   root.addEventListener("click", function (ev) {
-    var b = ev.target.closest && ev.target.closest("[data-sz-verb]"); if (!b) return;
-    [].forEach.call(root.querySelectorAll("[data-sz-verb]"), function (x) { x.setAttribute("aria-pressed", x === b); });
-    vzSwap(document.getElementById("sz-verbs"), szVerbRows(b.getAttribute("data-sz-verb")));
+    var b = ev.target.closest && ev.target.closest("[data-sz-outlet]"); if (!b) return;
+    [].forEach.call(root.querySelectorAll("[data-sz-outlet]"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    vzSwap(document.getElementById("sz-outlet"), szOutlet(b.getAttribute("data-sz-outlet")));
   });
 }
 
@@ -256,6 +283,35 @@ AI_DRAW.edits = function (box, T) {
 AI_DRAW.price = function (box, T) {
   var X = D.HC["15_economy"], ten = function (v) { return dec(1e4 * v, 0); }, tip = function (t, x) { return t + ": " + orN(x.k) + " başlık, 10 binde " + ten(x.rate) + " (%95 aralık " + ten(x.ci95[0]) + "–" + ten(x.ci95[1]) + ")"; };
   szMirror(box, T, SZ_BLOCS.map(function (b) { var o = X.opening.blocs[b[0]], p = X.price.blocs[b[0]]; return { label: b[1], l: o.rate, r: p.rate, tip: tip("Açılış", o) + "<br>" + tip("Fiyat artışı", p) }; }), ["açılış, temel atma", "fiyat artışı"], ten);
+};
+/* One lane per side, a dot per outlet at its gap; dots that would overlap move up or down only. */
+AI_DRAW.olum = function (box, T) {
+  var O = D.HC["17_death_verb"].page.outlets, W = Math.max(300, Math.min(1100, box.clientWidth || 720)), lh = 64, m = { t: 8, r: 14, b: 40, l: 92 }, H = m.t + SZ_LANES.length * lh + m.b, r = 6;
+  var mx = d3.max(Object.keys(O), function (s) { return Math.abs(O[s].gap); }), x = d3.scaleLinear([-mx, mx], [m.l + r, W - m.r - r]).nice();
+  var svg = d3.create("svg").attr("viewBox", [0, 0, W, H]).attr("class", "ai-svg");
+  x.ticks(W < 520 ? 4 : 8).forEach(function (v) {
+    svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", m.t).attr("y2", H - m.b).attr("stroke", v ? T.line : T.ink2);
+    svg.append("text").attr("class", "ai-lab").attr("x", x(v)).attr("y", H - m.b + 16).attr("text-anchor", "middle").text(szPts(v));
+  });
+  svg.append("text").attr("class", "ai-axt").attr("x", x(0) - 8).attr("y", H - 6).attr("text-anchor", "end").text("← daha seyrek");
+  svg.append("text").attr("class", "ai-axt").attr("x", x(0) + 8).attr("y", H - 6).text("daha sık →");
+  SZ_LANES.forEach(function (l, i) {
+    var cy = m.t + lh * (i + .5), placed = [];
+    svg.append("text").attr("class", "ai-lab").attr("x", 0).attr("y", cy + 4).text(l[1]);
+    Object.keys(O).filter(function (s) { return O[s].bloc === l[0]; }).sort(function (a, b) { return O[a].gap - O[b].gap; }).forEach(function (s) {
+      var px = x(O[s].gap), dy = 0;
+      for (var k = 0; k < 9; k++) {
+        var c = (k % 2 ? -1 : 1) * Math.ceil(k / 2) * (r + 2);
+        if (!placed.some(function (p) { return Math.hypot(p[0] - px, p[1] - c) < 2 * r; })) { dy = c; break; }
+      }
+      placed.push([px, dy]);
+      var o = O[s];
+      svg.append("circle").attr("cx", px).attr("cy", cy + dy).attr("r", r).style("fill", szBloc(o.bloc)).attr("tabindex", 0)
+        .attr("data-tip", "<span class='k'>" + esc(srcName(s)) + "</span>Kendisi " + orPc(o.own) + ", ötekiler " + orPc(o.others) + " “öldü”<br>" + orN(o.n) + " ortak olay")
+        .attr("aria-label", srcName(s) + ": " + szPts(o.gap) + " puan");
+    });
+  });
+  box.append(svg.node());
 };
 /* ------------------------------------------------------------------ page */
 function szSides(m) { return szCells(m).filter(function (c) { return c.t !== "Orta"; }); }
