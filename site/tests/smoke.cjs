@@ -503,15 +503,18 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         if ((sub ? sub.textContent : undefined) !== want) return `sub-tab should be ${want}, is ${sub && sub.textContent}`;
         if (!!q('.an-help a[href="#/anlati?t=nasil"]') === (kind === "nasil")) return "each map links to the explainer, the explainer not to itself";
         const pill = q(".xnav-a.on"); if (!pill || pill.textContent !== "Olaylar") return "nav pill should be Olaylar";
-        const lines = (k) => {
+        const chart = (k) => {
           const b = q(`.cz[data-cz=${k}]`); if (!b) return `no .cz ${k}`;
-          if (b.querySelectorAll(".nm[aria-checked=true]").length !== 1 || b.querySelectorAll(".hd[aria-expanded=true]").length !== 1) return `${k}: needs one chosen line and one open stage`;
-          if (b.querySelectorAll(".rw .ln[d]").length !== b.querySelectorAll(".nm").length) return `${k}: a line is missing`;
+          if (k === "ornek") {
+            const n = b.querySelectorAll(".cz-row").length;
+            if (n < 2 || b.querySelectorAll(".cz-plot path[d]").length !== n) return "ornek: every outlet needs its row and its thread";
+            if (b.querySelectorAll("[aria-current=step]").length !== 1) return "ornek: needs one current step";
+          } else if (!b.querySelector(".cz-fr") || b.querySelectorAll(".cz-fr[aria-pressed=true]").length !== 1 || b.querySelectorAll(".cz-ink .two b").length !== 2) return "bulgu: needs one chosen finding, read out with both shares";
           return b.nextElementSibling.querySelector("table") ? "" : `${k} has no table twin`;
         };
         if (kind === "nasil") {
           if (!q(".an-room .an-h") || document.querySelectorAll(".an-ideas>li").length < 3 || !q(".an-room .an-ex")) return "reading room incomplete";
-          const cz = lines("ornek"); if (cz) return cz;
+          const cz = chart("ornek"); if (cz) return cz;
           const dd = [...document.querySelectorAll(".an-room details.an-dd summary")].map((s) => s.textContent).join("|");
           if (dd !== "Veri nereden geliyor?|Dokuz boyut ne demek?|Nasıl okunur|Neyi göstermez?") return "deep-dives: " + dd;
           if (document.querySelectorAll(".an-toc a").length !== 2) return "explainer must link to the two map pages";
@@ -519,7 +522,7 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         }
         if (kind === "sezon") {
           for (const id of ["an-season", "an-time"]) if (!document.getElementById(id)) return "missing #" + id;
-          const cz = lines("bulgu"); if (cz) return cz;
+          const cz = chart("bulgu"); if (cz) return cz;
           for (const id of ["an-rep", "an-skip", "an-timeline"]) { const f = document.getElementById(id); if (!f) return "missing #" + id; if (!f.querySelector(".v7-tbl table")) return `#${id} has no table twin`; }
           if (!q("#an-time .an-led")) return "chart marks missing";
           if (q(".an-room")) return "explainer must not be on the season page";
@@ -559,16 +562,21 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
         if (n1 !== n0 - 1) fails.push(`${tag}: a rejected story still counts in the season (${n0} -> ${n1})`);
         await p2.close();
       }
-      if (await page.$(".cz .nm")) { /* choose the last line, open every stage: the page keeps its height and width, the caption follows */
-        const h = () => page.evaluate(() => document.querySelector(".cz").offsetHeight), h0 = await h(), said = await page.textContent(".cz-say");
-        await page.locator(".cz .nm").last().click();
-        for (let i = 0; i < 4; i++) {
-          await page.locator(".cz .hd").nth(i).click(); await sleep(500);
-          const st = await page.evaluate((k) => ({ ok: document.querySelectorAll(".cz .hd")[k].getAttribute("aria-expanded") === "true" && !!document.querySelectorAll(".cz .col")[k].querySelector(".dt .lo").textContent, wide: document.documentElement.scrollWidth > innerWidth }), i);
-          if (!st.ok || st.wide) fails.push(`${tag}: line stage ${i + 1} ${st.wide ? "scrolls sideways" : "does not open"}`);
+      const wide = () => page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+      if (await page.$(".cz1")) { /* walk the three steps, open an outlet, close it with Escape */
+        for (const n of [2, 3, 1]) {
+          await page.locator(`.cz-steps [data-go="${n}"]`).click(); await sleep(700);
+          if (await page.getAttribute(".cz1", "data-step") !== String(n) || await wide()) fails.push(`${tag}: example step ${n} does not show, or scrolls sideways`);
         }
-        if (await h() !== h0) fails.push(`${tag}: line chart changes height`);
-        if (await page.textContent(".cz-say") === said) fails.push(`${tag}: choosing a line does not change its sentence`);
+        await page.locator(".cz-row").last().click();
+        if (await page.locator(".cz-sheet dd").count() !== 9) fails.push(`${tag}: example outlet sheet does not list nine answers`);
+        await page.keyboard.press("Escape");
+        if (await page.locator(".cz-sheet:visible").count()) fails.push(`${tag}: Escape does not close the outlet sheet`);
+      }
+      if (await page.$(".cz2")) { /* choosing the last finding changes what the panel reads */
+        const said = await page.textContent(".cz2 .cz-ink h4");
+        await page.locator(".cz-fr").last().click(); await sleep(300);
+        if (await page.textContent(".cz2 .cz-ink h4") === said || await wide()) fails.push(`${tag}: choosing a finding does not change the panel, or it scrolls sideways`);
       }
     }
     /* Broadsheet components each page must carry (spec §5), by route prefix */
