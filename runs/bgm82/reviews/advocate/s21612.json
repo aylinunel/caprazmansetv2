@@ -1,0 +1,258 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yasa dışı bahis soruşturmasında yeni dalga! TFF yöneticisi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TFF yöneticisi Tahir Ediz Kıray gözaltına alındı: 700 milyonluk vurgun iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star ve 10Haber'in ana fiili aynı: \"gözaltına alındı\". Star olayı süren soruşturmanın yeni dalgası olarak öne alıyor ve parayı anmıyor. 10Haber kişiyi öne alıp iddianın parasal boyutuna bağlıyor, dalgayı anmıyor.",
+   "alternative_explanation": "Tutar ve dalga bilgisi, ortak ana habere eklenmiş ayrıntılar sayılabilir.",
+   "missing_context": [
+    "Soruşturmanın önceki aşamaları"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "10Haber iddia edilen tutarı \"vurgun\" diye niteliyor. Mynet aynı tutarı \"gelir\" sözüyle, böyle bir değerlendirme olmadan veriyor.",
+   "alternative_explanation": "\"Vurgun\" sözü \"iddiası\" ile sınırlanıyor ve suçlamanın gündelik dildeki özeti olabilir.",
+   "missing_context": [
+    "Soruşturma belgesinde tutar için kullanılan ifade"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yasa dışı bahis soruşturması kapsamında gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "TFF yöneticisi Tahir Ediz Kıray gözaltına alındı: 700 milyon TL iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar edilgen \"gözaltına alındı\" fiilini kullanıyor ve tutarı iddia olarak veriyor. Kıray suçu işlemiş özne olarak kurulmuyor.",
+   "alternative_explanation": "Başlıklar yalnızca gerçekleşen gözaltı işlemini bildiriyor.",
+   "missing_context": [
+    "Şüphelinin savunması"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yasa dışı bahis soruşturmasında yeni dalga! TFF yöneticisi gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bahis soruşturmasında yeni dalga: TFF yöneticisi Tahir Ediz Kıray gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Star ve Cumhuriyet tek gözaltını \"yeni dalga\" sözüyle, daha önce başlamış bir soruşturma dizisinin devamı olarak sunuyor.",
+   "alternative_explanation": "Gözaltı gerçekten aynı soruşturmanın sonraki adımı olduğu için bu bağlam zorunlu olabilir.",
+   "missing_context": [
+    "Önceki dalgaların tarihleri ve sonuçları"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı 700 milyonluk iddia Mynet'te \"gelir\", 10Haber'de \"vurgun\". \"Gelir\" nötr bir kazanç sözü, \"vurgun\" ise haksız ve hileli kazanç çağrıştırıyor.",
+   "alternative_explanation": "İddia yasa dışı bahis kazancına ilişkin olduğu için \"vurgun\" suçlamanın içeriğini özetliyor olabilir.",
+   "missing_context": [
+    "MASAK raporundaki asıl ifade"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TFF yöneticisi Tahir Ediz Kıray gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "TFF Yönetim Kurulu Üyesi Kıray gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi \"TFF yöneticisi\" ya da \"TFF Yönetim Kurulu Üyesi\" diye anılıyor. İki unvan da görevi bildiriyor, meşruiyet yargısı taşımıyor.",
+   "alternative_explanation": "Fark, resmî unvanın kısaltılmasından ibarettir.",
+   "missing_context": [
+    "Değerlendirme içeren bir sıfat"
+   ]
+  }
+ ]
+}

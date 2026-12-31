@@ -1,0 +1,196 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kar fırtınasının bastırdığı Ağrı'nın Doğubayazıt ilçesinde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hava koşulu öne çıkarılıyor, fakat bundan haksız bir genelleme ya da karar türetilmiyor.",
+   "alternative_explanation": "Hava koşulu trafik kazası için ilgili bir bilgi.",
+   "missing_context": [
+    "Hava vurgusunun bir yargıyı etkilediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "illusory-correlation",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ağrı'da yoğun sis kazaya yol açtı!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yolcu otobüsü kar fırtınasında devrildi!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sis ile kaza arasında bağ açıkça kuruluyor; başka bir kurum kar fırtınasından söz ediyor, fakat bağın yanlış olduğunu gösteren kanıt yok.",
+   "alternative_explanation": "Yoğun sis görüşü düşürerek gerçekten kazaya yol açmış olabilir; iki hava koşulu birlikte de bulunabilir.",
+   "missing_context": [
+    "Trafik kaza raporu",
+    "Sürücü ifadesi ve meteoroloji kaydı"
+   ]
+  },
+  {
+   "card_id": "normalcy-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yoğun sis nedeniyle kontrolden çıkan yolcu otobüsünün",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sis belirtiliyor, ancak sürücünün ya da yetkililerin bir uyarıyı küçümsediği anlatılmıyor.",
+   "alternative_explanation": "Kaza, uyarı küçümsenmeden de gerçekleşmiş olabilir.",
+   "missing_context": [
+    "Önceden verilmiş yol ya da hava uyarısı"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde bir otoritenin statüsüne dayandırılan karar ya da iddia yok.",
+   "alternative_explanation": "Haberler kaza bilgisini doğrudan aktarıyor.",
+   "missing_context": [
+    "Otoriteye uyma gerekçesi"
+   ]
+  },
+  {
+   "card_id": "functional-fixedness",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Alternatif kullanımı düşünülmeyen bir araç ya da sorun çözme görevi bulunmuyor.",
+   "alternative_explanation": "Haber bir trafik kazasını bildiriyor.",
+   "missing_context": [
+    "Sorun çözme bağlamı"
+   ]
+  },
+  {
+   "card_id": "the-sunk-cost-fallacy",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Geri alınamaz bir yatırım yüzünden sürdürülen bir karar anlatılmıyor.",
+   "alternative_explanation": "Haber bir trafik kazasını bildiriyor.",
+   "missing_context": [
+    "Önceki yatırım ve sürdürme gerekçesi"
+   ]
+  }
+ ]
+}

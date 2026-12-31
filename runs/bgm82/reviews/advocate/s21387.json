@@ -1,0 +1,244 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun ölümü soruşturmasında 2 oyuncu gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sözcü'nün ana fiili \"gözaltına alındı\", TRT Haber'inki \"gözaltında\"; aynı aşama anlatılıyor. Sözcü ünlü diziyi öne alıp Kozinoğlu'nu anmıyor, TRT Haber ölüm soruşturmasını öne alıp diziyi anmıyor.",
+   "alternative_explanation": "Dizi adı, oyuncuları tanıtan kısa bir bilgi olarak seçilmiş olabilir; iki kurum da eksik bilgiyi spotta veriyor.",
+   "missing_context": [
+    "Oyuncuların soruşturmadaki rolü"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşte dosyadaki çarpıcı tespit.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu soruşturması: Kurtlar Vadisi Pusu oyuncuları serbest bırakıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim dosyadaki bilgiyi kendi sözüyle \"çarpıcı\" diye niteliyor. Kısa Dalga aynı serbest bırakma haberini nitelemesiz veriyor.",
+   "alternative_explanation": "\"Çarpıcı\", okuru habere yönlendiren kalıplaşmış bir söz olabilir.",
+   "missing_context": [
+    "Söz konusu tespitin içeriği"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski MİT görevlisi Kaşif Kozinoğlu’nun ölümüne ilişkin yürütülen soruşturmada",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kozinoğlu soruşturmasında 2 oyuncu gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar edilgen fiille yalnızca gözaltını bildiriyor ve ölümün sorumluluğunu oyunculara yüklemiyor.",
+   "alternative_explanation": "Başlıklar adli işlemi aktarmakla yetiniyor.",
+   "missing_context": [
+    "Savcılığın suçlama gerekçesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun şüpheli ölümüne yönelik yürütülen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2011 yılında cezaevinde hayatını kaybetmesine ilişkin yeniden başlatılan soruşturmada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı ölüm Sözcü'de \"şüpheli ölümü\", Yeni Şafak'ta \"hayatını kaybetmesi\" diye geçiyor. İlki olası bir suçu çağrıştırıyor, ikincisi nötr kalıyor.",
+   "alternative_explanation": "Ölüm için yeniden soruşturma açılmış olması \"şüpheli\" sözünü olgusal kılabilir.",
+   "missing_context": [
+    "Adli tıp bulguları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski MİT mensubu Kaşif Kozinoğlu'nun 15 yıl önce Silivri Cezaevi'nde hayatını kaybetmesine ilişkin yeniden başlatılan soruşturmada yeni bir gelişme yaşandı.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Karar gözaltıları 15 yıl önceki ölüme ve yeniden açılan soruşturma sürecine bağlıyor; olay süren bir adli dosyanın adımı olarak okunuyor.",
+   "alternative_explanation": "Bu arka plan, gözaltı nedeninin anlaşılması için zorunlu olabilir.",
+   "missing_context": [
+    "Soruşturmanın önceki adımları"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2011 yılında cezaevinde hayatını kaybeden eski MİT görevlisi Kaşif Kozinoğlu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sözcü'nün başlığı iki oyuncuya odaklanıyor; ancak spot olayı 2011'deki ölüme ve soruşturmaya bağlıyor. Tekil vakaya indirgenen yapısal bir sorun da belgelenmiyor.",
+   "alternative_explanation": "Haber yeni bir gözaltı gelişmesini bildiriyor.",
+   "missing_context": [
+    "Benzer olaylara ilişkin veri"
+   ]
+  }
+ ]
+}

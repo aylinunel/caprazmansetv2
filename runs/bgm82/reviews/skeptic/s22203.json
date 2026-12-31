@@ -1,0 +1,245 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yandaş gazeteciler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "gazeteciler Cem Küçük ve Tahir Sarıkaya ilk celsede tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "BirGün aynı kişilere \"yandaş gazeteciler\", Hürriyet yalnızca \"gazeteciler\" diyor; \"yandaş\" tanıtmanın ötesinde, mesleki bağımsızlığa ilişkin olumsuz bir yargı taşır.",
+   "alternative_explanation": "Niteleme, kişilerin bilinen siyasi yakınlığını okura hatırlatma işlevi görebilir.",
+   "missing_context": [
+    "BirGün'ün bu nitelemeyi dayandırdığı bilgi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cem Küçük ve Tahir Sarıkaya tahliye edildi: Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Savcı tutukluluk istedi, Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "4,5 aylık tutukluluk ilk celsede sona erdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Fiiller aynı kararı bildiriyor: \"tahliye edildi\", \"sona erdi\". soL suçlamaları, Cumhuriyet savcının karşı talebini, Akit tutukluluğun süresini öne çıkarıyor; her nokta diğerlerinde yok.",
+   "alternative_explanation": "Bu öğeler tahliye haberine eklenen arka plan ayrıntıları olarak da görülebilir.",
+   "missing_context": [
+    "Duruşma tutanağı ve iddianame"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yandaş isimler Cem Küçük ve Tahir Sarıkaya, tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "soL suçlamaları başlığa alıyor ve kişileri \"yandaş isimler\" diye niteliyor; iki seçim de olumsuz yöne işaret ediyor. Hürriyet tahliyeyi bu birleşim olmadan veriyor.",
+   "alternative_explanation": "Suçlamalar dosyanın gerçek arka planı olabilir ve metinde suçlama olarak anılıyor.",
+   "missing_context": [
+    "soL haberinin tamamı ve iddianamedeki suçlamalar"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yandaş gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İktidara yakınlığıyla bilinen gazeteciler Cem Küçük ve Tahir Sarıkaya",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı siyasi yakınlık için BirGün \"yandaş\", Cumhuriyet \"iktidara yakınlığıyla bilinen\" diyor; ilki küçültücü, ikincisi betimleyici çağrışım taşır.",
+   "alternative_explanation": "İki ifade de aynı bilgiyi verme amacı taşıyabilir; \"yandaş\" bazı yayınlarda yerleşik bir kısaltmadır.",
+   "missing_context": [
+    "Kurumların bu sözcükleri genel kullanımı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ya herkesin yargılanması ya da kimsenin yargılanmaması gerekiyordu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki seçenekli cümle Küçük'ün savunmasından alıntıdır; Takvim'in kendi sözü değildir.",
+   "alternative_explanation": "Kurum duruşmadaki ifadeyi tırnak içinde aktarıyor.",
+   "missing_context": [
+    "Savunmanın tam metni"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tahliyenin nedenine ilişkin, kurumların kendi sözüyle kurulmuş kanıtsız bir bağ yok.",
+   "alternative_explanation": "Metinler suçlamayı ve mahkeme kararını sırayla aktarıyor.",
+   "missing_context": [
+    "Mahkemenin tahliye gerekçesi"
+   ]
+  }
+ ]
+}

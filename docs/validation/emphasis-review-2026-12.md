@@ -1,7 +1,7 @@
-# Review of the 75 emphasis-framing findings (December 2026)
+# Review of the 91 emphasis-framing findings (December 2026)
 
 This is the list for reviewing every published emphasis-framing finding on the editor desk. Each row links to one finding.
-Before you start, a second check by two AI judges, who saw only the headlines, gave: **54** real, **13** not real, **8** split
+Before you start, a second check by two AI judges, who saw only the headlines, gave: **66** real, **15** not real, **10** split
 (`validation/reference/emphasis-second-check.json`). The judges are not people; your review is the first human check.
 
 ## How to review
@@ -9,7 +9,7 @@ Before you start, a second check by two AI judges, who saw only the headlines, g
 1. Open CM_Final_v2 and add a link's address (from `#/` on) to the page address. The desk opens on that finding.
    A finding you have already reviewed is not in the default "İncelenmedi" queue: a link to it opens the next open finding instead.
    To see or change an earlier verdict, switch the desk's filter to "İncelendi" or "Tümü" first.
-2. Approve, correct or reject it. Review **all 75**, not only the doubtful ones, so the card's measured precision is not skewed.
+2. Approve, correct or reject it. Review **all 91**, not only the doubtful ones, so the card's measured precision is not skewed.
 3. When you are done, press **İncelemeleri indir** on the desk and hand the file over.
 
 ## What happens to your review
@@ -22,8 +22,8 @@ Before you start, a second check by two AI judges, who saw only the headlines, g
   ```
   `status` writes the card's precision to `validation/reference/card_status.json`.
 - **The gate** (`validation/reference/gates.json`) changes what is published only when `python -m biasguard.news apply` runs with
-  `--card-status`; the documented rebuild does not pass it. If it is used, with all 75 reviewed: keeping 60 or more passes
-  (a 95% lower bound of 0.714 against 0.70), 59 or fewer demotes the card, and keeping under half hides it.
+  `--card-status`; the documented rebuild does not pass it. If it is used, with all 91 reviewed: keeping 71 or more passes
+  (a 95% lower bound of 0.701 against 0.70), 70 or fewer demotes the card, and keeping under half hides it.
   Reviewing only some findings skews this; for example, rejecting 13 out of 13 reviewed would hide the card.
 
 Codes: A real emphasis framing · B different facts or moments · C a quoted speaker's wording · D same fact, only detail or tone differs · E cannot tell.
@@ -118,3 +118,26 @@ Each reason is the first judge's, plus the second judge's when they split.
 | s9211 | `#/yonetim?t=bilissel&g=medya&k=s9211__emphasis-framing` | A/A | One headline foregrounds the war as cause of the higher forecast, the other its effect on pension and salary raises. |
 | s9799 | `#/yonetim?t=bilissel&g=medya&k=s9799__emphasis-framing` | A/A | Same payout figure, framed as investors made whole by one outlet and as a scam by another. |
 | s9849 | `#/yonetim?t=bilissel&g=medya&k=s9849__emphasis-framing` | A/A | Same bridge incident; outlets foreground the detention, an anti-Israel motive, or the traffic gridlock. |
+
+## Added on 27 December 2026: events of 15–25 December (16)
+
+These are on the site after its next refresh.
+
+| Event | Desk link | Codes | Judge note |
+|---|---|---|---|
+| s23077 | `#/yonetim?t=bilissel&g=medya&k=s23077__emphasis-framing` | D/D | All report the same ministry personnel decrees; mentioning the dismissal, the number of posts or the president's signature only adds detail to one main claim. |
+| s21222 | `#/yonetim?t=bilissel&g=medya&k=s21222__emphasis-framing` | D/D | All report the same bus overturning with injuries; Takvim's fog, the road location and casualty-first ordering merely add detail or change word order. |
+| s23759 | `#/yonetim?t=bilissel&g=medya&k=s23759__emphasis-framing` | A/D | Same completed draw; Akit frames it as the big clubs learning their opponents, while Diken and Evrensel present the round's pairings as a whole. / The cited outlets all report the completed draw; Akit merely narrows the pairings to the big clubs' opponents, while the remaining differences are earlier stages. |
+| s21387 | `#/yonetim?t=bilissel&g=medya&k=s21387__emphasis-framing` | A/D | Same detentions; Habertürk, Tele1 and TRT Haber tie them to the Kozinoğlu investigation, while Sözcü foregrounds the famous series and omits the case. / The cited outlets all report two actors detained; naming the series or the investigation is identifying detail, and the release headlines elsewhere are a later stage. |
+| s23548 | `#/yonetim?t=bilissel&g=medya&k=s23548__emphasis-framing` | A/A | Same gazette publication; Takvim foregrounds living conditions and the inflation target in the rationale, while Evrensel stresses that the wage sits below the hunger line. |
+| s22203 | `#/yonetim?t=bilissel&g=medya&k=s22203__emphasis-framing` | A/A | Same release ruling; Akit leads with months of detention ending at the first hearing, Cumhuriyet with the prosecutor's contrary request, Sol adds the money and blackmail allegations. |
+| s22841 | `#/yonetim?t=bilissel&g=medya&k=s22841__emphasis-framing` | A/A | Same evening interim ruling; A Haber puts İmamoğlu's continued detention first, while Sabah, Sözcü and others present only Yanardağ's release. |
+| s22980 | `#/yonetim?t=bilissel&g=medya&k=s22980__emphasis-framing` | A/A | Same start of the truce; Sabah leads with Trump's intervention as context, whereas Takvim highlights the three-stage timetable. |
+| s23863 | `#/yonetim?t=bilissel&g=medya&k=s23863__emphasis-framing` | A/A | Same rule change; Diken and Diriliş foreground the scrapped mileage condition, Akşam the altered six-month condition, and Akit the new condition that remains. |
+| s22157 | `#/yonetim?t=bilissel&g=medya&k=s22157__emphasis-framing` | A/A | Same wage announcement; A Haber stresses employer support and workers' monthly gain, while Evrensel stresses the shortfall against the hunger line. |
+| s22767 | `#/yonetim?t=bilissel&g=medya&k=s22767__emphasis-framing` | A/A | Same General Assembly appointment; CNN Türk and Star foreground the first woman in the post, while Yeni Şafak foregrounds approval and Guterres's replacement. |
+| s22195 | `#/yonetim?t=bilissel&g=medya&k=s22195__emphasis-framing` | A/A | Same verdict; Evrensel singles out the personal doctor's ten-year sentence, while DHA foregrounds six health workers being punished, each omitting the other's point. |
+| s21260 | `#/yonetim?t=bilissel&g=medya&k=s21260__emphasis-framing` | A/A | Same resignation; Mynet leads with his earlier suspension from office, while Star leads with his move from CHP to Yeni Parti. |
+| s23878 | `#/yonetim?t=bilissel&g=medya&k=s23878__emphasis-framing` | A/A | Same meeting; Karar and Milli Gazete foreground its striking private, one-on-one character, while Takvim foregrounds Etnospor and traditional sports as its purpose. |
+| s21943 | `#/yonetim?t=bilissel&g=medya&k=s21943__emphasis-framing` | A/A | Same reopened investigation; Karar foregrounds recordings contradicting the lone-gunman account, Star the family's application, TGRT the expert reports, and Haberler the second-gunman claim. |
+| s21251 | `#/yonetim?t=bilissel&g=medya&k=s21251__emphasis-framing` | A/A | Same 66-province operation; AA foregrounds the number of suspects caught, while Haber7 and Posta foreground the 77.2 billion lira money flow and omit arrests. |

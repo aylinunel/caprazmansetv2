@@ -1,0 +1,219 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çarpıcı bir sunum var; ancak buna dayandırılmış hatalı bir yargı gösterilmiyor.",
+   "alternative_explanation": "Heyecanlı başlık dili spor haberciliğinde yaygındır.",
+   "missing_context": [
+    "Çarpıcılığın bir değerlendirmeyi belirlediğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım’a inandım",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hiçbir konuda fikir birliği içinde çalışamadıklarını söyledi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Göktürk'ün güven ifadesi aktarılıyor, fakat istifa duyguya değil fikir ayrılığına dayandırılıyor.",
+   "alternative_explanation": "İstifa, açıklanan çalışma sorunlarına verilen gerekçeli bir karar olabilir.",
+   "missing_context": [
+    "Göktürk'ün açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "self-serving-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "seçim vaatlerinin yerine getirilmediğini savundu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz sonuç yönetime bağlanıyor; ancak olumlu bir sonucu kendine yazdığı karşılaştırılabilir bir ifade yok.",
+   "alternative_explanation": "Göktürk yetkisinin kısıtlandığı gerçek bir durumu anlatıyor olabilir.",
+   "missing_context": [
+    "Göktürk'ün kendi payına ilişkin sözleri",
+    "Aziz Yıldırım yönetiminin yanıtı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Barış Göktürk Fenerbahçe yönetiminden istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa farklı tonlarla sunuluyor, ancak bu farka bağlı bir yargı ya da tercih metinde yok.",
+   "alternative_explanation": "Ton farkı yayın üslubundan kaynaklanabilir.",
+   "missing_context": [
+    "Sunumun bir kararı değiştirdiğini gösteren kanıt"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım’a inandım",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir alandaki yargıya taşındığı anlatılmıyor.",
+   "alternative_explanation": "Söz, seçim dönemindeki siyasi güveni anlatıyor olabilir.",
+   "missing_context": [
+    "Güvenin hangi özelliğe dayandığı"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Dış ödülün eklenip kaldırılmasıyla azalan bir istek anlatılmıyor.",
+   "alternative_explanation": "Ayrılık, yönetim içi fikir ayrılığıyla açıklanıyor.",
+   "missing_context": [
+    "Ödül ve öncesi-sonrası davranış bilgisi"
+   ]
+  }
+ ]
+}

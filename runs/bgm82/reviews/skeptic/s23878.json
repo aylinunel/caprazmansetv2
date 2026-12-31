@@ -1,0 +1,239 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan’dan Moskova’da dikkat çeken ziyaret: Putin ile baş başa görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Etnospor zirvesi! Necmeddin Bilal Erdoğan, Vladimir Putin ile bir araya geldi: Geleneksel sporlar masada",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler \"görüştü\" ve \"bir araya geldi\", aynı buluşma. Biri baş başa ve dikkat çeken ziyareti, öteki spor iş birliğini başa alıyor.",
+   "alternative_explanation": "Konu bilgisi sonraki açıklamayla netleşmiş olabilir; ilk kurum da sporu spotta yazıyor.",
+   "missing_context": [
+    "Görüşmenin resmî gündemi"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Recep Tayyip Erdoğan'ın oğlu Bilal Erdoğan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya Etnospor Birliği Başkanı Necmeddin Bilal Erdoğan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi aile bağıyla ya da kurum unvanıyla tanıtılıyor; ilkinin tanımlamanın ötesinde yargı taşıdığı kesin değil.",
+   "alternative_explanation": "İki bilgi de doğru ve kişiyi tanıtmaya yarıyor; bazı kurumlar ikisini birlikte veriyor.",
+   "missing_context": [
+    "Ziyaretin hangi sıfatla yapıldığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Moskova'da sürpriz görüşme: Bilal Erdoğan ve Putin ne konuştu?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Vladimir Putin ile kritik bir görüşme gerçekleştirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan, Putin ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Kurum görüşmeyi kendi sözüyle \"sürpriz\" ve \"kritik\" diye niteliyor; başka kurum aynı buluşmayı nitelemesiz veriyor.",
+   "alternative_explanation": "Önceden duyurulmamış bir görüşme için \"sürpriz\" olgusal da olabilir.",
+   "missing_context": [
+    "Görüşmenin önceden duyurulup duyurulmadığı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Moskova'da sürpriz görüşme: Bilal Erdoğan ve Putin ne konuştu?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Vladimir Putin ile kritik bir görüşme gerçekleştirdi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan, Putin ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Niteleme ve merak sorusu birlikte önem duygusu yaratıyor, ancak olumlu ya da olumsuz bir değer yönü belirgin değil.",
+   "alternative_explanation": "Tıklama çekmeye yönelik üslup; ortak bir değerlendirme yönü olmayabilir.",
+   "missing_context": [
+    "Haber gövdesinin tonu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Etnospor Kültür Festivali'nin Rusya'da düzenlenmesi için gerçekleştirdiği ziyaretler kapsamında",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Görüşme bir festival hazırlığı sürecine bağlanıyor; bunun geniş bağlam mı yoksa görüşmenin kendi konusu mu olduğu belirsiz.",
+   "alternative_explanation": "Bilgi ziyaretin amacını açıklıyor olabilir.",
+   "missing_context": [
+    "Önceki temaslar ve festival süreci"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yalnızca iki seçenek varmış gibi bir anlatım kurmuyor.",
+   "alternative_explanation": "Haberler bir görüşmeyi bildiriyor.",
+   "missing_context": [
+    "Seçenek tartışması içeren metin"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşverene destek 2 bin 270 TL'ye yükseldi, asgari ücretlinin aylık kazancı 8 bin 445 TL arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret 36 bin 521 lira oldu, açlık sınırının 3 bin lira altında kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da aynı ücret kararını veriyor; ana fiiller \"yükseldi/arttı\" ve \"oldu/altında kaldı\". A Haber işveren desteğini ve kazanç artışını, Evrensel açlık sınırına göre eksikliği öne alıyor.",
+   "alternative_explanation": "İki kurum da kararın gerçek ve ilgili bir sonucunu seçiyor.",
+   "missing_context": [
+    "Açlık sınırı verisinin kaynağı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Açlık ücreti!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret 36.521 TL oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Cumhuriyet başlığı kendi sözüyle \"Açlık ücreti!\" diye açıyor; Bloomberg HT aynı ücreti yargı sözü olmadan veriyor.",
+   "alternative_explanation": "Ücretin açlık sınırının altında olması bu nitelemeye olgusal bir dayanak sağlıyor.",
+   "missing_context": [
+    "Açlık sınırının hesaplama yöntemi"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İktidar ile patronlar anlaştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yine açlık sınırının altında kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "patronlara verilen destek yüzde 79 artırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret 36 bin 521 TL oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      3
+     ]
+    }
+   ],
+   "mechanism": "Sol \"patronlar anlaştı\" sözünü, açlık sınırı karşılaştırmasını ve destek artışını bir araya getiriyor; hepsi kararı işçi aleyhine gösteriyor. DHA aynı ücreti bu bileşim olmadan veriyor.",
+   "alternative_explanation": "Seçilen sayılar kararın değerlendirilmesi için ilgili bilgilerdir.",
+   "missing_context": [
+    "Destek artışının hesaplandığı önceki tutar"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 asgari ücret 36 bin 521 TL oldu!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "son 10 yılın zam oranları ve tutarları",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Geçen yıl olduğu gibi bu yıl da açlık sınırının altında kalan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Mynet kararı on yıllık zam dizisine, Evrensel önceki yılla süren açlık sınırı karşılaştırmasına yerleştiriyor.",
+   "alternative_explanation": "Geçmiş yıllarla karşılaştırma yararlı arka plan bilgisidir.",
+   "missing_context": [
+    "Aynı yılların enflasyon verisi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "patronlara verilen destek yüzde 79 artırıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İşverene destek 2 bin 270 TL'ye yükseldi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı desteğin alıcısı Sol'da \"patronlar\", A Haber'de \"işveren\"; ilki sınıf karşıtlığı çağrıştırırken ikincisi hukuki ve nötr bir terim.",
+   "alternative_explanation": "\"Patron\" gündelik dilde \"işveren\" yerine de kullanılır.",
+   "missing_context": [
+    "Kurumların genel terim tercihi"
+   ]
+  },
+  {
+   "card_id": "cherry-picking",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücretlinin aylık kazancı 8 bin 445 TL arttı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "dört kişilik bir ailenin aylık gıda harcamasının yaklaşık 3 bin lira gerisinde kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "A Haber başlık ve özetinde artış tutarını veriyor, açlık sınırı farkına yer vermiyor; ancak artıştan genel bir refah sonucu çıkardığı açık değil.",
+   "alternative_explanation": "Artış tutarı kararın temel sayısıdır ve metin genel bir sonuç ileri sürmüyor.",
+   "missing_context": [
+    "A Haber metninin tamamı",
+    "Açlık sınırı verisinin kaynağı"
+   ]
+  }
+ ]
+}

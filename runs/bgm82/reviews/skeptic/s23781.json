@@ -1,0 +1,210 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan BM Genel Sekreteri Guterres ile görüştü! Gazze ve Sudan vurgusu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem iki başlıkta da \"görüştü\". İlki aynı ana iddiayı taşıyor ve yalnızca görüşmenin konusunu ekliyor.",
+   "alternative_explanation": "Gazze ve Sudan bilgisi ek ayrıntı; kümede ayrıca Aliyev ile yapılan ayrı bir görüşme var.",
+   "missing_context": [
+    "Resmî görüşme özetinin tamamı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, BM Genel Sekreteri Guterres ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Başkan\" ve \"Cumhurbaşkanı\" aynı makamı gösteriyor; meşruiyete ilişkin bir yargı eklemiyor.",
+   "alternative_explanation": "Kurumların yerleşik unvan tercihi.",
+   "missing_context": [
+    "Kurumların diğer liderler için kullandığı unvanlar"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin iki seçenekten birini zorunlu gösteren bir ifade içermiyor.",
+   "alternative_explanation": "Haberler diplomatik görüşmeyi bildiriyor.",
+   "missing_context": [
+    "Seçenek tartışması içeren metin"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "TRIPP girişiminin Miami’de atılan imzalarla yeni bir boyut kazandığını",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Daha geniş girişim anılıyor, fakat bu Erdoğan'ın görüşmedeki sözü; kurumun kendi eklediği bağlam değil.",
+   "alternative_explanation": "Resmî açıklamanın aktarımı.",
+   "missing_context": [
+    "İletişim Başkanlığı metninin tamamı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görüşmede, bölgesel ve küresel gelişmeler ele alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olaylar arasında açık bir neden-sonuç bağı kurulmuyor.",
+   "alternative_explanation": "Haber yalnızca görüşmenin konularını sıralıyor.",
+   "missing_context": [
+    "Görüşmenin sonuçları"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazze ve Sudan başta olmak üzere insani krizlerin ele alındığı görüşmede",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Görüşme tek olay olarak verilse de spot daha geniş insani krizlere değiniyor.",
+   "alternative_explanation": "Diplomatik temas haberlerinin kısa biçimi.",
+   "missing_context": [
+    "Önceki görüşmelerin geçmişi"
+   ]
+  }
+ ]
+}

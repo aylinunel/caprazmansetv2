@@ -1,0 +1,109 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sosyal medya tepkisi çarpıcı biçimde öne alınmış, ama metin bu ayrıntıdan bir yargı ya da karar çıkarmıyor.",
+   "alternative_explanation": "Tepki derlemesi yapan bir haberin olağan başlığı; dikkat çekicilik tek başına hata göstermez.",
+   "missing_context": [
+    "Tepkilerin yaygınlığına ilişkin bir ölçü ve buna dayandırılan bir sonuç."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret belli oldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücret belli oldu, zam ne kadar?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar aynı kararı benzer sözlerle duyuruyor; sunuma göre değişen bir tercih ya da yargı aktarılmıyor.",
+   "alternative_explanation": "Küçük söz farkları başlık yazımından kaynaklanıyor.",
+   "missing_context": [
+    "Eşdeğer sunumlara verilen farklı tepkilerin kanıtı."
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rakam duyulunca sosyal medyada yorumlar peş peşe geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Çok sayıda yorum geldiği bildiriliyor; bir görüşün ya da seçimin çoğunluk desteğiyle doğru sayıldığı yazmıyor.",
+   "alternative_explanation": "Yaygın tepkiyi haber vermek, o tepkiyi doğruluk ölçüsü yapmak değildir.",
+   "missing_context": [
+    "Popülerliği gerekçe gösteren bir yargı."
+   ]
+  }
+ ]
+}

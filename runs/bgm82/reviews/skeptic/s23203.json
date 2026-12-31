@@ -1,0 +1,239 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Richarlison'u resmen açıkladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Richarlison'un transferi için Tottenham'a 8 milyon euro ödeyecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İkisi de aynı KAP duyurusuna dayanıyor. Ana yüklemler: Hürriyet \"açıkladı\", Son Dakika \"ödeyecek\". İlki transferin resmileşmesini, ikincisi bedelini öne alıyor.",
+   "alternative_explanation": "Son Dakika başlığı transferi de söylüyor; bedel yalnız eklenmiş bir rakam sayılabilir.",
+   "missing_context": [
+    "Son Dakika'nın resmî duyuruyu ayrı bir başlıkla verip vermediği."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşte alacağı devasa maaş",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "İşte maaşı ve bonservisi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Milli Gazete maaşı \"devasa\" diye niteliyor; Posta aynı konuyu sıfatsız veriyor.",
+   "alternative_explanation": "Yılda 6 milyon euro gerçekten yüksek bir ücret; ama büyüklük sıfat olmadan rakamla da aktarılabilir.",
+   "missing_context": [
+    "Ligdeki öteki oyuncuların ücretleri."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Richarlison'u resmen açıkladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor yeni transferi Richarlison'a kavuşuyor!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar transferin kendisini ya da oyuncunun gelişini haber veriyor; olayın yerine beklenen bir sonuç konmuyor.",
+   "alternative_explanation": "Gelecek zamanlı başlıklar olayın kendisinin yaklaştığını bildiriyor.",
+   "missing_context": [
+    "Transferin takıma etkisini öne alan başlık yok."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tottenham ile 8 milyon euroya anlaştı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Trabzonspor, Richarlison transferini duyurdu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Anlaştı\" ve \"duyurdu\" aynı eylemin farklı çağrışımlı adları değil; biri anlaşmayı, öteki açıklamayı bildiriyor.",
+   "alternative_explanation": "Sözler sürecin farklı ve nötr parçalarını anlatıyor.",
+   "missing_context": [
+    "Aynı işlemi yargı yükü farklı sözlerle anan iki başlık."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mohamed Salah hamlesinin ardından hücum hattını bu kez Richarlison ile güçlendirmeye hazırlanıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ara transfere de oldukça hızlı bir başlangıç yaptı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "TGRT transferi Salah hamlesini izleyen bir dizi içinde, Posta ise ara transfer dönemindeki gidiş içinde veriyor.",
+   "alternative_explanation": "Spor haberinde kulübün önceki transferlerini anmak olağan arka plandır; kusur göstermez.",
+   "missing_context": [
+    "Dönem içindeki öteki transferler."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2,5+1 yıllık anlaşma sağlanmıştır",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinler transfer koşullarını bildiriyor; iki seçenek dışında yol olmadığını söyleyen ifade yok.",
+   "alternative_explanation": "Sözleşme bilgisi aktaran düz haber dili.",
+   "missing_context": [
+    "İki seçeneğe indirgenen bir konu bulunmuyor."
+   ]
+  }
+ ]
+}

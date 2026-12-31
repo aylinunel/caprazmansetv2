@@ -1,0 +1,174 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılmıştı! Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "CHP'den Yeni Parti'ye katılmıştı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı istifa farklı arka planlarla açılıyor, fakat bu farka bağlı bir yargı ya da öneri metinde yok.",
+   "alternative_explanation": "Her iki arka plan da haberle ilgili gerçek bilgidir.",
+   "missing_context": [
+    "Sunumun bir değerlendirmeyi değiştirdiğine dair kanıt"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılmıştı!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Önceki görevden uzaklaştırma öne çıkarılıyor; ondan hatalı bir sonuç çıkarılmıyor.",
+   "alternative_explanation": "Bu bilgi istifanın bağlamı için gereklidir.",
+   "missing_context": [
+    "Öne çıkan ayrıntının yargıya etkisi"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Siyasi mücadelesini Yeni Parti çatısı altında sürdüreceğini",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Parti üyeliği açıkça belirtiliyor, ancak buna bağlı farklı bir muamele ya da ölçüt gösterilmiyor.",
+   "alternative_explanation": "Parti bilgisi siyasetçiyi tanıtan olağan bir ayrıntıdır.",
+   "missing_context": [
+    "Benzer durumdaki başka partili başkanların nasıl haberleştirildiği"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sonraki bir tahmini belirleyen başlangıç değeri yok.",
+   "alternative_explanation": "Haber bir istifa duyurusudur.",
+   "missing_context": [
+    "Bir başlangıç değeri ve ona bağlı tahmin"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Herhangi bir unvan, makam veya",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Makam beklentisi olmadığı aktarılıyor; ödül sonrası azalan bir istek gösterilmiyor.",
+   "alternative_explanation": "Söz siyasi bir duruş beyanıdır.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış"
+   ]
+  }
+ ]
+}

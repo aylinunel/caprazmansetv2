@@ -1,0 +1,154 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eyüpsultan Belediye Başkanı Mithat Bülent Özmen tahliye edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Mithat Bülent Özmen'e ev hapsi şartıyla tahliye",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bazı başlıklar ev hapsi şartını veriyor, bazıları vermiyor; bu farka bağlı bir tercih ya da yargı yok.",
+   "alternative_explanation": "Şart bilgisi ilk haberlerde henüz bilinmiyor olabilir.",
+   "missing_context": [
+    "Şart bilgisinin yayılma zamanı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu izlenimden başka bir yargıya geçiş yok.",
+   "alternative_explanation": "Haberler tahliye kararını aktarıyor.",
+   "missing_context": [
+    "Kişiye ilişkin değerlendirme"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Etkinin gerektirdiği ödül ve davranış değişimi anlatılmıyor.",
+   "alternative_explanation": "Rüşvet suçlaması bir güdülenme deneyi değildir.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıraya bağlı hatırlama yok.",
+   "alternative_explanation": "Metin tek bir kararı bildiriyor.",
+   "missing_context": [
+    "Sıra karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tahliye kararının tek ipucuyla verildiği belirtilmiyor.",
+   "alternative_explanation": "Kararın gerekçesi haberlerde yer almıyor.",
+   "missing_context": [
+    "Hâkimliğin gerekçesi"
+   ]
+  }
+ ]
+}

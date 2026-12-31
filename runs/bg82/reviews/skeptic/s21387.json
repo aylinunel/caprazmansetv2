@@ -1,0 +1,112 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türk televizyonlarının fenomen dizisi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Dizinin ünü öne çıkarılıyor, ancak buna dayanan bir suçluluk ya da olasılık yargısı yok.",
+   "alternative_explanation": "Oyuncular bu diziyle tanındığı için dizi adı kimlik bilgisi işlevi görüyor.",
+   "missing_context": [
+    "Dizinin ününün etkilediği bir değerlendirme."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kozinoğlu soruşturmasında 2 oyuncu gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gözaltı iki farklı vurguyla veriliyor; bu farkın bir yargıyı değiştirdiği gösterilmiyor.",
+   "alternative_explanation": "Vurgu farkı haber başlığı seçimidir, etki kanıtı değildir.",
+   "missing_context": [
+    "Sunuma göre değişen bir tercih ya da yargı."
+   ]
+  },
+  {
+   "card_id": "representativeness-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ergüney dizide Deli Hikmet, Erdoğan ise Deli Hüsnü karakterini canlandırmıştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Oyuncuların rolleri anılıyor; rollere benzedikleri için suçlu sayıldıkları yazmıyor.",
+   "alternative_explanation": "Rol adları okurun oyuncuları tanıması için verilmiş.",
+   "missing_context": [
+    "Suçlamanın dayandığı kanıtlar."
+   ]
+  }
+ ]
+}

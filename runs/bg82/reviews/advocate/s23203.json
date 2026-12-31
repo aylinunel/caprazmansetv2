@@ -1,0 +1,205 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İşte alacağı devasa maaş",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maaş çarpıcı biçimde öne çıkarılıyor, fakat buna dayandırılan bir karar ya da değerlendirme yok.",
+   "alternative_explanation": "Transfer haberlerinde ücret okurun ilgilendiği temel bilgilerdendir.",
+   "missing_context": [
+    "Ücrete dayanarak kurulan bir yargı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tottenham ile 8 milyon euroya anlaştı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Transfer bonservis, maaş ya da resmî duyuru üzerinden sunuluyor; bu sunumlara bağlı bir tercih değişikliği anlatılmıyor.",
+   "alternative_explanation": "Bonservis ve maaş ayrı bilgilerdir, eşdeğer sunumlar değildir.",
+   "missing_context": [
+    "Sunum farkına bağlı bir karar"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Evrak pürüzü nedeniyle ertelenen gelişin kısa süre içinde gerçekleşmesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Gelişin yakında olacağı beklentisi dile getiriliyor; ancak erteleme ve nedeni aynı cümlede hesaba katılıyor, göz ardı edilmiyor.",
+   "alternative_explanation": "Beklenti kulüple yapılan görüşmelere dayanıyor olabilir; sonraki satırlar transferin duyurulduğunu gösteriyor.",
+   "missing_context": [
+    "Benzer transferlerin gerçekleşme oranı"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Galatasaray da istiyordu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başka bir kulübün ilgisi anılıyor, ama Trabzonspor'un oyuncuyu bu ilgi yüzünden seçtiği söylenmiyor.",
+   "alternative_explanation": "Rakip ilgisi, transferin önemini anlatan bir haber ayrıntısıdır.",
+   "missing_context": [
+    "Kulübün transfer gerekçesi"
+   ]
+  },
+  {
+   "card_id": "law-of-the-instrument",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Alışılmış bir aracın uygun olmadığı bir işe taşındığına dair hiçbir ifade yok.",
+   "alternative_explanation": "Kulüp hücum hattı ihtiyacına göre olağan bir transfer yapıyor olabilir.",
+   "missing_context": [
+    "Kulübün değerlendirdiği başka çözümler"
+   ]
+  },
+  {
+   "card_id": "einstellung-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mohamed Salah hamlesinin ardından hücum hattını bu kez Richarlison ile güçlendirmeye hazırlanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Art arda iki hücum transferi anılıyor; ancak daha iyi bir seçeneğin alışkanlık yüzünden bırakıldığı gösterilmiyor.",
+   "alternative_explanation": "Art arda transferler planlı bir kadro kurma çalışması olabilir.",
+   "missing_context": [
+    "Değerlendirilen alternatif ve üstünlüğü"
+   ]
+  }
+ ]
+}

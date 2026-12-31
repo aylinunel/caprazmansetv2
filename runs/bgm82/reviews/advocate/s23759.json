@@ -1,0 +1,195 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası'nda devlerin rakipleri belli oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye Kupası son 16 turu eşleşmeleri belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın da ana fiili \"belli oldu\" ve ikisi de aynı kura sonucunu veriyor. Akit yalnızca büyük kulüplerin rakiplerini, Evrensel turun bütün eşleşmelerini öne alıyor.",
+   "alternative_explanation": "Büyük kulüplerin seçilmesi okur ilgisiyle açıklanabilir.",
+   "missing_context": [
+    "Haberlerde diğer takımlara ayrılan yer"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haberler kura tarihini ve sonucunu bildiriyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "devlerin rakipleri belli oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası son 16 turunda kura heyecanı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ziraat Türkiye Kupası’nda son 16 kuraları çekildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "\"Devler\" ve \"heyecan\" sözleri olumlu bir renk katıyor; ancak spor dilinin kalıplaşmış sözleri olduklarından değerlendirme gücü belirsiz.",
+   "alternative_explanation": "Spor haberciliğinde bu sözler sıradandır.",
+   "missing_context": [
+    "Kurumların genel spor dili"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "grup aşamasının kaldırılmasıyla birlikte 16 takım doğrudan son 16 turuna yükseldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Cümle yeni turnuva biçimini açıklıyor; bağ yalnızca zaman sırasına değil, yarışma kuralına dayanıyor.",
+   "alternative_explanation": "Statü değişikliği turun oluşumunu doğrudan belirler.",
+   "missing_context": [
+    "Turnuva yönetmeliği"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tekrarlayan ya da yapısal bir sorun tek örnek üzerinden anlatılmıyor.",
+   "alternative_explanation": "Kura haberi olağan bir spor duyurusudur.",
+   "missing_context": [
+    "Yapısal bir soruna ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumluluğu belirsiz bir olay ya da suçlanan bir aktör yok.",
+   "alternative_explanation": "Haber bir kura çekimini konu alıyor.",
+   "missing_context": [
+    "Sorumluluk tartışmasına ilişkin bilgi"
+   ]
+  }
+ ]
+}

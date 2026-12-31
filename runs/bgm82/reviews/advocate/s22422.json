@@ -1,0 +1,229 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "70 yıllık kariyerine 4 Oscar sığdırdı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ölüm nedeni açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Karşılaştırılan başlıkların ana fiili \"hayatını kaybetti\"; kariyer, Oscar ve ölüm nedeni bu ortak iddiaya eklenen ayrıntılar.",
+   "alternative_explanation": "Kurumlar aynı ölüm haberini farklı ek bilgilerle zenginleştiriyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'da bir devir kapandı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dünya sineması büyük bir oyuncusunu ama daha da büyük bir yönetmenini kaybetti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında hayatını kaybetti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "BirGün ve 10Haber başlıkta kendi övgü sözlerini kullanıyor; BBC Türkçe aynı ölümü bu sözler olmadan veriyor.",
+   "alternative_explanation": "Tanınmış bir sanatçının vefatında övgü dili yerleşik bir türdür.",
+   "missing_context": [
+    "Kurumların diğer vefat haberlerindeki dili"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'un usta ismi Clint Eastwood öldü!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Clint Eastwood 96 yaşında aramızdan ayrıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Son Dakika \"öldü\", Bianet \"aramızdan ayrıldı\" diyor; ikincisi daha yumuşak ve yakınlık bildiren bir söz, ancak fark yalnızca üslup düzeyinde olabilir.",
+   "alternative_explanation": "İki söz de ölüm için yaygın eş anlamlı kullanımlardır.",
+   "missing_context": [
+    "Kurumların ölüm haberlerindeki yazım kuralları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yarım yüzyılı aşkın süre Hollywood’un en belirleyici figürlerinden biri",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Ölüm, sanatçının kariyeriyle birlikte veriliyor; bu yaşam öyküsüdür, bir eğilim, dizi ya da kurumsal süreç değil.",
+   "alternative_explanation": "Vefat haberinde kariyer özeti olağan arka plandır.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haber tek bir ölümü bildiriyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hollywood'un efsane ismi Clint Eastwood hayatını kaybetti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber tek kişiye odaklanıyor, ama bir sanatçının ölümü burada yapısal ya da tekrarlayan bir sorun olarak görünmüyor.",
+   "alternative_explanation": "Olayın kendisi doğal olarak tek kişiyle ilgilidir.",
+   "missing_context": [
+    "Yapısal bir soruna işaret eden veri"
+   ]
+  }
+ ]
+}

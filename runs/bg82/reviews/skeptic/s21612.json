@@ -1,0 +1,149 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tutar çarpıcı biçimde öne alınıyor, ancak metin bundan suçluluk ya da yaygınlık sonucu çıkarmıyor.",
+   "alternative_explanation": "Rakam dosyadaki iddianın merkezinde olduğu için haber değeri taşıyor.",
+   "missing_context": [
+    "Tutarın bir yargıya dayanak yapıldığını gösteren ifade."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "700 milyonluk vurgun iddiası",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "700 milyon TL gelir iddiası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı tutar \"vurgun\" ve \"gelir\" diye anılıyor; ama bu söz farkının bir yargı ya da tercihi değiştirdiği gösterilmiyor.",
+   "alternative_explanation": "Söz seçimi farkı var, bilişsel etki kanıtı yok.",
+   "missing_context": [
+    "Farklı ifadelere verilen farklı değerlendirmeler."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İstanbul Cumhuriyet Başsavcılığı tarafından yürütülen yasa dışı bahis soruşturması",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başsavcılık yetkili kaynak olarak anılıyor; iddianın yalnız makam nedeniyle doğru kabul edildiği yazmıyor.",
+   "alternative_explanation": "Gözaltı işleminin kaynağı doğal olarak soruşturma makamıdır.",
+   "missing_context": [
+    "Şüphelinin savunması ve bunun nasıl ele alındığı."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yaklaşık 700 milyon TL gelir elde etmekle suçlanıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir tutar veriliyor, ama sonraki bir tahminin bu tutara gerekçesiz biçimde bağlandığı görülmüyor.",
+   "alternative_explanation": "Rakam bir tahmin çapası değil, dosyadaki iddianın içeriği.",
+   "missing_context": [
+    "Tutara göre yapılan sonraki bir hesap ya da karar."
+   ]
+  }
+ ]
+}

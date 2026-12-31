@@ -1,0 +1,137 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammı 15 kalemi birden değiştirecek!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar değişen kalem sayısını öne çıkarıyor, ancak metinde bu çarpıcı ayrıntıya dayandırılan bir yargı ya da tercih yok.",
+   "alternative_explanation": "Kalem sayısı, okura değişikliğin kapsamını özetleyen bir hizmet bilgisi olabilir.",
+   "missing_context": [
+    "Öne çıkan ayrıntının bir karara etkisini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücretle işsizlik maaşı ne kadar olacak?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı değişikliği farklı kalemler üzerinden sunuyor; sunum farkına bağlanan bir tercih veya öneri metinde yer almıyor.",
+   "alternative_explanation": "Her kurum farklı bir okur sorusunu yanıtlıyor olabilir.",
+   "missing_context": [
+    "Eşdeğer seçenekler arasında sunuma göre değişen bir tercih"
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "36 bin 521 liralık net asgari ücret üzerinden yapılan hesaplamaya göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Yeni tutarlar açıkça asgari ücrete bağlanıyor; ancak bu bağ bir hesaplama tabanı olarak veriliyor, gerekçesiz bir çıpa olarak değil.",
+   "alternative_explanation": "Asgari ücret bu ödemelerin hesaplamasında kullanılan dayanaktır; ona göre hesap yapmak beklenen yöntemdir.",
+   "missing_context": [
+    "Asgari ücrete gerekçesiz ağırlık verildiğini gösteren bir tahmin"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin ücret ve ödeme tutarlarını anlatıyor; kendiliğinden sevilerek yapılan bir etkinlik ya da ödül sonrası azalan ilgi anlatılmıyor.",
+   "alternative_explanation": "Haber, yasal ödemelerin güncellenmesine ilişkin bir bilgilendirmedir.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış verisi"
+   ]
+  }
+ ]
+}

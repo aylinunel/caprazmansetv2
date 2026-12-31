@@ -1,0 +1,245 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "4 milletvekilinin dokunulmazlık dosyaları Karma Komisyona sevk edildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel dahil 4 milletvekilinin dosyası Karma Komisyon’a havale edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler \"sevk edildi\" ve \"havale edildi\", aynı işlem. İkinci başlık aynı ana iddiayı taşıyor, yalnızca bir isim ekliyor.",
+   "alternative_explanation": "Özel'in adı kimin söz konusu olduğunu belirten bir ayrıntı; diğer başlıklar ise dosyanın sunulması aşamasını veriyor.",
+   "missing_context": [
+    "Dosyaların sunulma ve havale saatleri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Özel ve 3 milletvekiline ait dokunulmazlık fezlekeleri Meclis’te",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Özgür Özel ve 3 milletvekilinin dokunulmazlık dosyaları Meclis'te",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Fezleke\" ve \"dosya\" farklı sözcükler, ancak ilki aynı belgenin hukuki terimi; çağrışım farkı belirgin değil.",
+   "alternative_explanation": "Teknik terim ile günlük karşılığı.",
+   "missing_context": [
+    "Belgenin resmî adı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "YENİ lideri Özgür Özel",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni Parti Genel Başkanı Özgür Özel",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Lideri\" ve \"Genel Başkanı\" aynı görevi gösteriyor; değer yargısı eklemiyor.",
+   "alternative_explanation": "Eşit ölçüde nötr iki tanımlama.",
+   "missing_context": [
+    "Kurumların diğer parti başkanları için kullandığı unvanlar"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'Sarıgül soruşturması' kapsamında hazırlanan fezlekeler",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Dosyaların hangi soruşturmadan geldiği söyleniyor; olaylar arasında temelsiz bir neden-sonuç iddiası kurulmuyor.",
+   "alternative_explanation": "Usule ilişkin köken bilgisi.",
+   "missing_context": [
+    "Fezlekelerin içeriği"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yeni dokunulmazlık dosyaları Meclis'e sunuldu",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yasama dokunulmazlığının kaldırılması hakkında Cumhurbaşkanlığı tezkereleri",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Yeni\" sözü önceki dosyaları düşündürse de yinelenen bir sorun gösterilmiyor; haberler ayrıca kurumsal süreci anlatıyor.",
+   "alternative_explanation": "Güncel bir Meclis işleminin olağan bildirimi.",
+   "missing_context": [
+    "Dönem içindeki toplam dosya sayısı"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dokunulmazlık dosyaları Meclis'te! Aralarında Özgür Özel de var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek belirgin seçim ünlü ismin vurgulanması; aynı yönde ikinci bir değer yükü bulunmuyor.",
+   "alternative_explanation": "En tanınmış isim haber değeri nedeniyle anılıyor.",
+   "missing_context": [
+    "Haber gövdesinin tonu"
+   ]
+  }
+ ]
+}

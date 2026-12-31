@@ -1,0 +1,107 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sosyal medya tepkisi görünür biçimde başlığa taşınıyor, fakat buna dayanarak varılan bir yargı veya seçim metinde yok.",
+   "alternative_explanation": "Tepkinin kendisi haber değeri taşıyor olabilir.",
+   "missing_context": [
+    "Tepkinin yaygınlığına ilişkin ölçüm",
+    "Tepkiye dayandırılan bir karar"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücrete yüzde 30,08 zam yapıldı, net ücret 36.521 TL oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar oranla ve tutarla birlikte aktarılıyor; sunum biçimine bağlanan bir değerlendirme değişikliği görülmüyor.",
+   "alternative_explanation": "Oran ve tutar birbirini tamamlayan bilgilerdir.",
+   "missing_context": [
+    "Sunum farkına göre değişen bir tercih"
+   ]
+  },
+  {
+   "card_id": "bandwagon-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca çalışanın merakla beklediği",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin çok sayıda kişinin beklediğini söylüyor; bir inancın ya da davranışın yaygın olduğu için benimsendiğini söylemiyor.",
+   "alternative_explanation": "İfade, kararın kaç kişiyi ilgilendirdiğini anlatan kalıp bir giriştir.",
+   "missing_context": [
+    "Çoğunluğa uyularak alınan bir karar"
+   ]
+  }
+ ]
+}

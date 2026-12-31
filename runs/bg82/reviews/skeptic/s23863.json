@@ -1,0 +1,151 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Satış yasağı 4 aya indirildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "satış için bekleme süresi 6 aydan 4 aya indirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kısıtlama \"yasak\" ya da \"bekleme süresi\" diye anılıyor; bu farka dayanan bir tercih ya da öneri metinde yok.",
+   "alternative_explanation": "İki sözcük de aynı kuralın kısa anlatımı olarak seçilmiş olabilir.",
+   "missing_context": [
+    "Anlatıma göre değişen değerlendirme"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir alandaki olumlu izlenimin başka bir yargıya taşındığı görülmüyor.",
+   "alternative_explanation": "A Haber'in uzman konuğa yer vermesi, tek başına unvana dayalı bir hata göstermez.",
+   "missing_context": [
+    "Uzmanın değerlendirmesinin içeriği"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ödüle bağlanan bir etkinlik ve ödül sonrası istek kaybı yok.",
+   "alternative_explanation": "Düzenleme ticari bir satış kısıtlamasıdır.",
+   "missing_context": [
+    "Güdülenmeye dair veri"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıra konumuna bağlı bir hatırlama ya da seçim anlatılmıyor.",
+   "alternative_explanation": "Kuralın iki koşulu adındaki sırayla anılıyor.",
+   "missing_context": [
+    "Hatırlama ölçümü"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Alıcının ya da Bakanlığın tek ipucuyla seçim yaptığı belirtilmiyor.",
+   "alternative_explanation": "Bakanlık değişikliği birden çok piyasa verisine dayandırmış olabilir.",
+   "missing_context": [
+    "Yönetmelik değişikliğinin gerekçesi"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,17 @@
 # Status
 
+## data-refresh-25-dec (2026-12-27)
+Phase: **On `claude/cool-noether-183sai`; not merged, not in CM_Final_v2**
+- [x] Anlatı haritası week w17 (19–25 Dec): 20 events; s23877 left out because it mixes two different fires
+- [x] AI reviews of the 35 most-covered events of 15–25 Dec, both catalogues (285 events in all)
+- [x] Lens, AI against rules, and headline choices recomputed on the 27 Dec build (headlines from 1 Sep to 27 Dec)
+- [x] Backfill of 16–21 Dec dispatched (run 52135279730): few stories found, the Internet Archive answers 503/504
+- [ ] 16–21 Dec is still thin for about 18 outlets: retry the backfill when the Archive is back
+- [ ] The weekly narrative coding schedule fails: its session has no access to this repository
+- [ ] 357 of the 860 older media findings have no explanation text (as before); `explain_rules --catalog media` can write them
+
 ## five-headers (2026-12-25)
-Phase: **Built on `claude/cool-noether-183sai`; not merged, not in CM_Final_v2** (design: `docs/superpowers/specs/2026-12-25-five-headers-design.md`)
+Phase: **Merged (PR 94); not in CM_Final_v2** (design: `docs/superpowers/specs/2026-12-25-five-headers-design.md`)
 - [x] Olaylar, Gündem, Anlatım, Siyaset, Kurumlar and the method; Örüntüler is gone, its addresses redirect
 - [x] One format for the question pages; duplicates merged
 - [ ] Try on a real phone and with a screen reader
@@ -32,7 +42,7 @@ Phase: **Merged (PR 72, b1d18fc) and live in CM_Final_v2 (version 1798156614-6a0
 - [x] Site: Örüntüler › Hangi sözcüğü seçiyor (`site/js/v7/sozcuk.js`), shown as raw counts; the tab appears when the build has `D.HC`
 - [x] Redesign for readers (2026-12-24): summary of five short answers, invented example lines, 100-dot grids, one-scale bars, "does it hold for the same story?" line; `test_choices.py` fails when refreshed numbers stop supporting the page's fixed sentences
 - [ ] Hand check by two coders (`handcheck sample --measure 9|11|13|15`): the gates of all five are closed
-- [ ] The numbers are a snapshot (1 September to 23 December 2026): rerun `choices` to refresh, no schedule does it
+- [ ] The numbers are a snapshot (1 September to 27 December 2026): rerun `choices` to refresh, no schedule does it
 - [x] List of mayors who changed party completed and dated (2026-12-25, on `claude/nice-noether-khtexa`): `validation/turkishlab/data/municipality_changes.tsv`, report `docs/validation/mayor-party-changes-2024-2026.md`; `13_party` recounted by the side governing on the headline's day
 - [x] New tab Örüntüler › Hangi belediye el değiştirdi (`#/oruntu?q=belediye`, `site/js/v7/belediye.js`): timeline, flow, province map and searchable list, from build key `MC` (`municipality_changes.tsv`; its check date is `changes_checked` in `municipalities.json`, set it when the list is refreshed)
 - [x] CM_Final_v2 shows the recounted headlines and the municipality tab

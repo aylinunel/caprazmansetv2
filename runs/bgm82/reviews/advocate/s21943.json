@@ -1,0 +1,219 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kamera ve ses kayıtları tek tetikçi kabulüyle çelişiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ailenin başvurusu üzerine soruşturma açıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da yeni soruşturmanın açıldığını bildiriyor; ana eylemler 'çelişiyor' ve 'açıldı'. karar teknik kanıtı, star ailenin başvurusunu öne çıkarıyor; her biri ötekinin noktasını anmıyor.",
+   "alternative_explanation": "Raporları savcılığa aile sundu; iki başlık aynı zincirin farklı halkalarını veriyor olabilir.",
+   "missing_context": [
+    "Savcılığın soruşturma açma gerekçesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink suikastında ikinci tetikçi iddiasına soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde ikinci tetikçi iddiasına soruşturma başlatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı öldürme ntv'de 'suikast', haberler'de 'cinayet' diye anılıyor. 'Suikast' planlı ve siyasi bir saldırıyı çağrıştırıyor, 'cinayet' genel suç adı.",
+   "alternative_explanation": "İki sözcük de bu olay için yerleşiktir ve kurumlar arasında dönüşümlü kullanılabilir.",
+   "missing_context": [
+    "Kurumların önceki Dink haberlerindeki kullanımı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde ezber bozan iki rapor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde yeni gelişme: İki uzman raporu sonrası harekete geçildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "mynet raporları 'ezber bozan' diye niteliyor; tgrt aynı raporları yalın biçimde 'iki uzman raporu' olarak veriyor.",
+   "alternative_explanation": "Raporlar yerleşik tek tetikçi kabulüne karşı çıktığı için niteleme içerikle bağlantılı olabilir.",
+   "missing_context": [
+    "Raporların tam bulguları"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayeti sil baştan!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "'Sil baştan' kalıplaşmış bir deyim; aktörlere rol ya da izlenecek bir yol yüklemiyor.",
+   "alternative_explanation": "Deyim yalnız sürecin yeniden başladığını söylüyor.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hrant Dink cinayetinde 19 yıl sonra yeni soruşturma!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "cinayette Ogün Samast dışında başka bir tetikçinin daha bulunabileceği ihtimaline işaret eden iki bağımsız rapor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "sozcu yeni soruşturmayı 19 yıllık yargı geçmişinin içine yerleştiriyor; güncel adım uzun bir sürecin devamı olarak okunuyor.",
+   "alternative_explanation": "Süre bilgisi yalnız olayın tarihini hatırlatıyor olabilir.",
+   "missing_context": [
+    "Önceki dava ve soruşturmaların sonuçları"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi diliyle konuyu yalnız iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Başlıklar ikinci tetikçiyi araştırılacak bir ihtimal olarak veriyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

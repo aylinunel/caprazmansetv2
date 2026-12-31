@@ -1,0 +1,76 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bugün barışa doğru önemli bir adım atılıyor",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "taraflar karşılıklı ihlal uyarısında bulundu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Trump'ın sözü umutlu bir değerlendirme; belirli bir olasılık tahmini içermiyor ve ihlal riskini yok saydığı gösterilmiyor.",
+   "alternative_explanation": "Siyasi bir liderin diplomatik adımı olumlu sunması olağandır; iyimser ton tek başına yanlılık sayılmaz.",
+   "missing_context": [
+    "Açıklamanın tamamı ve önceki ateşkeslerin sonuçları"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya ile Ukrayna savaşına Noel arası",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Noel arası\" ve \"ateşkes\" farklı anlatımlar, fakat eşdeğerlik belirtilip buna rağmen anlatıma göre yapılan bir tercih yok.",
+   "alternative_explanation": "Başlık çeşitliliği tek başına karar etkisi göstermez.",
+   "missing_context": [
+    "Anlatıma göre değişen değerlendirme"
+   ]
+  }
+ ]
+}

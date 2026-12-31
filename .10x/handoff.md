@@ -1,5 +1,10 @@
 # Handoff
 
+## Current handoff — data refresh to 25 December (2026-12-27)
+The offline analyses reach 25 December: `data/reference/{narratives-7,biasguard,biasguard-media,lens-82,aix-82}.json` and
+`validation/reference/headline-choices.json`. After the merge, a daily run puts them into the build; then CM_Final_v2 can be refreshed
+(runbook, section 5). The next catch-up starts at 26 December (week w18); README "To review newer events" has the steps.
+
 ## Current handoff — five headers (2026-12-25)
 Read `docs/superpowers/specs/2026-12-25-five-headers-design.md` before adding a page or a finding. A finding is an object with `id`, `t` (short name),
 `q` (question) and `a` (one-line answer), listed under its tab in `OR_PAGES` (`site/js/v7/oruntu.js`); menu names, page questions and ledes are in

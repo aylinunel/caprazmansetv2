@@ -1,0 +1,274 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül ve annesine alçak hakaret!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine hakaret içerikli paylaşım yapan şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim hakareti kendi sözüyle \"alçak\" diye niteliyor; T24 aynı paylaşımı bu sıfat olmadan bildiriyor.",
+   "alternative_explanation": "Söz, toplumda yaygın bir kınamayı yansıtıyor olabilir; yine de olguya eklenmiş bir değerlendirme.",
+   "missing_context": [
+    "Paylaşımın içeriği."
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine çirkin saldırı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine yönelik hakaret içerikli paylaşım",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı paylaşım Haber7'de \"saldırı\", DHA'da \"hakaret içerikli paylaşım\" diye geçiyor; \"saldırı\" daha ağır bir eylem çağrıştırıyor.",
+   "alternative_explanation": "\"Saldırı\" sözlü saldırı anlamında kullanılmış olabilir; Haber7 lede'de \"hakaret\" diyor.",
+   "missing_context": [
+    "Paylaşımın içeriği ve suçlamanın tam adı."
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "şehit olan kahraman Eren Bülbül",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine hakaret içerikli paylaşım yapan şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber Eren Bülbül'ü kendi anlatımında \"kahraman\" diye anıyor, T24 yalnız adını yazıyor; \"kahraman\" kimlik bilgisini aşan bir değerlendirme.",
+   "alternative_explanation": "Bu niteleme saygı ifadesi olarak yerleşmiş olabilir; T24'ün görünen metni ise yalnız başlık.",
+   "missing_context": [
+    "T24 haberinin gövdesindeki anlatım."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yakalanarak tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül ve annesine hakaret eden kişi tutuklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "hakaret içerikli paylaşımlar yaptığı iddia edilen şüpheli",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "NTV \"hakaret eden kişi\" diyerek eylemi kesinleşmiş gibi kuruyor; Karar aynı aşamada \"iddia edilen\" kaydını kullanıyor. Ancak kişi adıyla anılmıyor.",
+   "alternative_explanation": "Başlık kısaltması olabilir; hesabın sahibinin saptandığı ve kişinin adsız bırakıldığı görülüyor.",
+   "missing_context": [
+    "Şüphelinin savunması ve mahkemenin tutuklama gerekçesi."
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül'e ve annesine hakarete gözaltı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül ve annesine hakarete gözaltı! Sosyal medya hesabı kapatıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana iddiası da \"gözaltı\"; Türkiye Gazetesi buna \"hesap kapatıldı\" ayrıntısını ekliyor. Farklı bir boyut başa alınmıyor.",
+   "alternative_explanation": "\"Tutuklandı\" diyen başlıklar ise sonraki aşamayı bildiriyor.",
+   "missing_context": [
+    "Aynı aşamada başka bir yönü öne alan başlık yok."
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Şehit Eren Bülbül'ün annesine hakaret mesajı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Alçak paylaşımı yapan şüpheli yakalandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Eren Bülbül ve annesine hakaret içerikli paylaşım yapan şüpheli tutuklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Star \"şehit\" sıfatını ve \"alçak\" nitelemesini birlikte kullanıyor; T24 ikisini de kullanmıyor. \"Şehit\" sözünün ayrı bir sunum tercihi sayılıp sayılmayacağı belirsiz.",
+   "alternative_explanation": "\"Şehit\" çoğu kurumun kullandığı yerleşik bir sıfat; geriye tek belirgin tercih olarak \"alçak\" kalabilir.",
+   "missing_context": [
+    "Kurumların bu sıfatı başka haberlerde kullanma alışkanlığı."
+   ]
+  }
+ ]
+}

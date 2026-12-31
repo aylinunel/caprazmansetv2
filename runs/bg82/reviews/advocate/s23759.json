@@ -1,0 +1,129 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "devlerin rakipleri belli oldu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Devler\" sözü büyük kulüpleri niteliyor, fakat başka bir niteliğe ilişkin yargıya taşınmıyor.",
+   "alternative_explanation": "Yerleşik bir spor deyimidir.",
+   "missing_context": [
+    "Kulüplere ilişkin ayrı bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Dış ödülün içsel ilgiyi azalttığına dair bir anlatım yok.",
+   "alternative_explanation": "Metin kura takvimini ve eşleşmeleri veriyor.",
+   "missing_context": [
+    "Güdülenme verisi"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kura çekiminin ardından eşleşmeler şu şekilde oluştu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıralı bir eşleşme listesi var, fakat konuma bağlı hatırlama ya da seçim aktarılmıyor.",
+   "alternative_explanation": "Liste yalnızca kura sonucunu gösteriyor.",
+   "missing_context": [
+    "Hatırlama karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "take-the-best-heuristic",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Eşleşmeler kurayla belirleniyor; tek ipucuna dayalı bir seçim yok.",
+   "alternative_explanation": "Kura rastlantısal bir yöntemdir.",
+   "missing_context": [
+    "Seçim süreci"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aralarında 9 tane de kanser ilacı var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kanser ilaçları öne çıkarılıyor, ancak metin bu ayrıntıdan orantısız bir sonuç çıkarmıyor; toplam sayı da veriliyor.",
+   "alternative_explanation": "Ağır hastalıklara ilişkin ilaçlar okur için daha ilgili olabilir.",
+   "missing_context": [
+    "Hastalık adının değerlendirmeye etkisini gösteren karşılaştırma"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "63'ü yerli üretim 66 ilacın",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "9’u kanser ilacı 66 ilaç daha eklendi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı liste yerli üretim ya da hastalık grubu üzerinden sunuluyor; bu farka bağlı bir tercih veya öneri yok.",
+   "alternative_explanation": "Üretim yeri ve hastalık grubu listenin ayrı özellikleridir.",
+   "missing_context": [
+    "Sunuma göre değişen bir yargı"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "63'ü yerli üretim olmak üzere 66 ilacı daha",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yerli üretim vurgulanıyor, ancak ilaçların yerli oldukları için kayırıldığı ya da ötekilerin dışlandığı belirtilmiyor.",
+   "alternative_explanation": "Yerli üretim bilgisi tedarik ve sağlık politikası açısından ilgili olabilir.",
+   "missing_context": [
+    "Listeye alınma ölçütleri",
+    "Başvurusu reddedilen ilaçlar"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Işıkhan duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan duyurunun kaynağı olarak geçiyor; unvanının kanıtın yerine konduğu bir muhakeme görülmüyor.",
+   "alternative_explanation": "SGK'nin bağlı olduğu bakanlık bu karar için yetkili kaynaktır.",
+   "missing_context": [
+    "Kararın bağımsız değerlendirmesi"
+   ]
+  }
+ ]
+}

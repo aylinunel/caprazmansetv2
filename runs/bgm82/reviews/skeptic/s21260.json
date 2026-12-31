@@ -1,0 +1,261 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "CHP'den Yeni Parti'ye katılmıştı! Ceyhan belediye başkanı Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılmıştı! Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de \"istifa etti\". Biri parti değişikliğini, öteki görevden uzaklaştırılmayı başa alıyor ve her biri diğerinin noktasını başlıkta atlıyor.",
+   "alternative_explanation": "İkisi de istifayı anlamaya yarayan doğru arka plan bilgisi.",
+   "missing_context": [
+    "İstifa açıklamasının tam metni"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılan Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ceyhan Belediye Başkanı Kadir Aydar istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi \"görevden uzaklaştırılan\" ve \"Belediye Başkanı\" diye tanıtılıyor; ilkinin yargı mı yoksa yalın durum bilgisi mi olduğu belirsiz.",
+   "alternative_explanation": "Uzaklaştırma doğrulanabilir bir idari durum.",
+   "missing_context": [
+    "İstifa anındaki resmî görev durumu"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adana’da rüşvet almak suçundan tutuklanan ve 10,5. ay cezaevinde yattıktan sonra tahliye olan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş davası kapsamında tutuklanan ve daha sonra tahliye edilen Yeni Partili Ceyhan Belediye Başkanı Kadir Aydar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Suç adı ile cezaevi süresinin seçilmesi aynı yönde okunabilir; bunların değer yönü mü yoksa dava özeti mi olduğu kesin değil.",
+   "alternative_explanation": "\"Suçundan tutuklanan\" yerleşik adliye dili, süre ise olgusal bilgi.",
+   "missing_context": [
+    "Davanın güncel durumu ve suçlamanın tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş suç örgütü soruşturması kapsamında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş soruşturması kapsamında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı soruşturma bir yerde \"suç örgütü soruşturması\", başka yerde yalnızca \"soruşturması\" diye adlandırılıyor; ilki suçluluk çağrışımı ekliyor.",
+   "alternative_explanation": "\"Suç örgütü\" savcılığın dosyayı adlandırma biçimi olabilir; öteki kurum ifadeyi kısaltmış olabilir.",
+   "missing_context": [
+    "Dosyanın resmî adı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeni Parti’li Kadir Aydar belediye başkanlığından istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Adana’da rüşvet almak suçundan tutuklanan",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Suçlama ifadesi yalnızca spotta; başlığın dilbilgisi Aydar'a kusur değil, istifa eylemini yüklüyor.",
+   "alternative_explanation": "Tutuklama gerekçesi arka plan bilgisi olarak verilmiş.",
+   "missing_context": [
+    "Davada kesinleşmiş karar bulunup bulunmadığı"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görevden uzaklaştırılan Ceyhan Belediye Başkanı Kadir Aydar istifa etti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz İhsan Aktaş suç örgütü soruşturması kapsamında tutuklanarak Ceyhan Belediye Başkanlığı görevinden uzaklaştırılan Kadir Aydar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "İstifa, süren soruşturma ve görevden uzaklaştırma süreci içine yerleştiriliyor.",
+   "alternative_explanation": "Bu, birçok kurumun verdiği olağan arka plan; kusur göstergesi değil.",
+   "missing_context": [
+    "Soruşturmanın güncel aşaması"
+   ]
+  }
+ ]
+}

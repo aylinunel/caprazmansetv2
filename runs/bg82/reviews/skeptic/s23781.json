@@ -1,0 +1,78 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İletişim başkanlığının sosyal medya hesabından yapılan paylaşımda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Resmî kaynak aktarılıyor; kaynağın statüsünün bir iddianın değerlendirilmesinin yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Görüşmenin tarafı olan kurum, görüşmenin gerçekleştiği bilgisi için uygun kaynaktır.",
+   "missing_context": [
+    "Karşı tarafın görüşme özeti"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gazze ve Sudan için çözüm vurgusu yaptı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "bölgesel ve küresel gelişmeler ele alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı görüşme genel ya da ayrıntılı özetleniyor; bu farka bağlı bir tercih ya da yargı yok.",
+   "alternative_explanation": "Ayrıntı düzeyi farklı iki özet; içerikleri eşdeğer ilan edilmiyor.",
+   "missing_context": [
+    "Sunuma göre değişen değerlendirme"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ilk celsede tahliye edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tahliye farklı ayrıntılarla veriliyor, ancak eşdeğer sayılan iki anlatımdan biri yüzünden değişen bir tercih yok.",
+   "alternative_explanation": "Farklı ayrıntı seçimi, tek başına çerçeveye dayalı bir yargı değildir.",
+   "missing_context": [
+    "Anlatıma göre değişen değerlendirme"
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yandaş gazeteciler Cem Küçük ve Tahir Sarıkaya tahliye edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün gazetecileri iktidar yanlısı bir gruba yerleştiriyor; fakat tahliyenin ya da farklı bir muamelenin bu aidiyete bağlandığı söylenmiyor.",
+   "alternative_explanation": "Niteleme, kişilerin bilinen yayın çizgisini tanıtma amacı taşıyor olabilir.",
+   "missing_context": [
+    "Benzer dosyalarda uygulanan ölçütlerin karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca liralık para trafiği, Haluk Levent ve şantaj suçlamaları",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "soL çarpıcı suçlamaları başlığa alıyor; bunların bir kararı ya da çıkarımı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "Suçlamalar dosyanın arka planı olarak ilgilidir.",
+   "missing_context": [
+    "İddianamenin tam kapsamı"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir özellikteki olumlu izlenimin ilgisiz bir yargıya taşındığı bir ifade yok.",
+   "alternative_explanation": "Metinler mahkeme kararını aktarıyor.",
+   "missing_context": [
+    "Ayrı alanlara ilişkin yargılar"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "maddi menfaat karşılığı yayıncılık yaptıkları belirtilen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Maddi menfaat iddiası var; önceden içsel istekle yapılan bir işin ödül kalkınca azaldığına dair bilgi yok.",
+   "alternative_explanation": "İfade bir suçlamanın aktarımıdır, güdülenme değişimi değil.",
+   "missing_context": [
+    "Menfaat öncesi ve sonrası davranış"
+   ]
+  },
+  {
+   "card_id": "serial-position-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "İki adın sırası sabit; sıranın hatırlama ya da seçimle ilişkisi anlatılmıyor.",
+   "alternative_explanation": "Adların sırası dosyadaki veya ajanstaki yazımdan gelebilir.",
+   "missing_context": [
+    "Hatırlama ölçümü"
+   ]
+  }
+ ]
+}

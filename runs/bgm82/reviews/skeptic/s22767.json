@@ -1,0 +1,226 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM tarihinde bir ilk: Catherine Pollard \"ilk kadın\" Geçici Genel Sekreter oldu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BM Genel Kurulu, Catherine Pollard’ın \"Geçici Genel Sekreter\" olarak atanmasını oy birliğiyle onayladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana fiiller \"oldu\" ve \"onayladı\"; ikisi aynı Genel Kurul kararını bildiriyor. CNN Türk tarihte ilk olmasını, T24 kurumun oy birliğini öne çıkarıyor; her biri ötekinin noktasını başlık dışında bırakıyor.",
+   "alternative_explanation": "İki başlık da atamayı bildiriyor; ilk olma ve oy birliği bilgileri ayrıntı sayılabilir.",
+   "missing_context": [
+    "Genel Kurul kararının tam metni"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM'de genel sekreter krizi: Geçici aday Catherine Pollard",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "BMGK, Catherine Pollard'ı \"Geçici Genel Sekreter\" olarak önerdi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "TRT Haber \"krizi\" diyor, Sabah aynı öneriyi yalın veriyor; ancak seçimin tıkandığı başka kurumlarca da yazıldığı için sözcüğün olguyu aşıp aşmadığı kesin değil.",
+   "alternative_explanation": "\"Kriz\", kalıcı adayda uzlaşılamamasını anlatan betimleyici bir sözcük olabilir.",
+   "missing_context": [
+    "Güvenlik Konseyi'ndeki seçim turlarının sonucu"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tıkanan BM Genel Sekreteri seçiminde geçici çözüm: Pollard",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Birleşmiş Milletler'de yeni genel sekreter düğümü çözülene kadar",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "DW Türkçe başlığında, NTV girişinde Pollard'ın adını tıkanan seçim sürecine bağlıyor; olay kendi sözleriyle kurumsal bir sürecin içine yerleşiyor.",
+   "alternative_explanation": "Seçimin tıkanması, geçici atamanın doğrudan nedeni olarak verilmiş temel bilgi olabilir.",
+   "missing_context": [
+    "Kalıcı genel sekreter seçiminin aşamaları"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "oy birliğiyle \"Geçici Genel Sekreter\" seçildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Genel Sekreterliğe Guterres'in yerine Catherine Pollard geçici olarak atandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar için Akit \"seçildi\", TGRT \"atandı\" diyor; ilki yarışmalı bir seçimi çağrıştırabilir, ama farkın çağrışım mı, teknik özensizlik mi olduğu belirsiz.",
+   "alternative_explanation": "Genel Kurul oylaması olduğu için iki fiil de eşanlamlı kullanılmış olabilir.",
+   "missing_context": [
+    "Kararda kullanılan resmî terim"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Antonio Guterres'in 31 Aralık'ta görev süresinin dolacak olması nedeniyle",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hürriyet geçici görevlendirmeyi görev süresinin dolmasına bağlıyor; bu bağ yalnızca zaman sırasına değil, görevin boşalmasına dayanıyor.",
+   "alternative_explanation": "Süresi biten makama geçici isim bulunması kurumsal bir gerekliliktir.",
+   "missing_context": [
+    "BM kurallarındaki geçici görevlendirme hükümleri"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Tıkanan BM Genel Sekreteri seçiminde geçici çözüm",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kapsam yalnızca Pollard'ın kişiliğine indirgenmiyor; seçim süreci, oylama ve ilk kadın olma bağlamı da veriliyor.",
+   "alternative_explanation": "Atama haberinin atanan kişiye odaklanması olağandır.",
+   "missing_context": [
+    "Kadınların BM üst yönetimindeki payına ilişkin veri"
+   ]
+  }
+ ]
+}

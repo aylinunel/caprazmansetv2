@@ -1,0 +1,230 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump araya girmişti: Rusya ile Ukrayna arasında Noel ateşkesi başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Noel ateşkesi başladı: Üç aşamalı ateşkes takvimi devrede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın da ana fiili \"başladı\". Sabah Trump'ın girişimini, Takvim üç aşamalı ateşkes takvimini öne çıkarıyor.",
+   "alternative_explanation": "İki kurum aynı haberin farklı arka plan bilgisini seçmiş olabilir.",
+   "missing_context": [
+    "Ateşkes metninin ayrıntıları"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ukrayna'da Noel ateşkesi başladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "5'inci yılına yaklaşan Rusya ile Ukrayna Savaşı'nda",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Üç aşamalı ateşkes takvimi devrede",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "NTV ateşkesi beşinci yılına yaklaşan savaşın içine, Takvim ise aşamalı bir takvime yerleştiriyor.",
+   "alternative_explanation": "Süre ve takvim bilgisi olağan arka plandır.",
+   "missing_context": [
+    "Sonraki ateşkes aşamalarının koşulları"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya ve Ukrayna arasında anlaşılan geçici ateşkes başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Noel ve yılbaşı nedeniyle ilan edilen geçici ateşkes başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "BirGün ateşkesi \"anlaşılan\", Cumhuriyet \"ilan edilen\" diye niteliyor; ilki karşılıklı uzlaşmayı, ikincisi duyuruyu çağrıştırıyor, fakat fark yalnızca üslup olabilir.",
+   "alternative_explanation": "İki söz de aynı ateşkesi kısa yoldan anlatıyor.",
+   "missing_context": [
+    "Ateşkesin nasıl kararlaştırıldığı"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Başlıklar ateşkesin başlamasını ya da bitmesini bildiriyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump araya girmişti: Rusya ile Ukrayna arasında Noel ateşkesi başladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "11 Aralık'ta ABD Başkanı Donald Trump ile yaptığı telefon görüşmesinde",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Sabah iki nokta ile Trump'ın girişimini ateşkese bağlıyor; nedensellik açık bir bağlaçla kurulmuyor, lede yalnızca önceki görüşmeyi anıyor.",
+   "alternative_explanation": "DW Türkçe de ABD arabuluculuğundan söz ediyor; bağ gerçek olabilir.",
+   "missing_context": [
+    "Görüşmenin ateşkes kararındaki rolü"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya - Ukrayna savaşında Noel ateşkesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Ateşkes tek başına bırakılmıyor, sürmekte olan savaşla birlikte anılıyor.",
+   "alternative_explanation": "Kısa haber yeni gelişmeyi aktarıyor.",
+   "missing_context": [
+    "Önceki ateşkes girişimleri"
+   ]
+  }
+ ]
+}

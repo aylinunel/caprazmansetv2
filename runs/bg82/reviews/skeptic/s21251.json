@@ -1,0 +1,111 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "77,2 milyar TL'lik para trafiği ortaya çıktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Büyük tutar başlıkta öne çıkıyor, fakat bu rakama dayanan hatalı bir sıklık ya da risk yargısı yok.",
+   "alternative_explanation": "İşlem hacmi soruşturmanın temel bulgularından biri ve haber değeri taşıyor.",
+   "missing_context": [
+    "Tutarın bir karar ya da genellemede kullanıldığını gösteren ifade."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "77,2 milyar liralık işlem hacmi tespit edildi, 1012 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "66 ilde yasa dışı bahis operasyonlarında 1012 şüpheli yakalandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlıklar farklı bulguları seçiyor; bu farkın bir tercihi ya da yargıyı değiştirdiği metinde yer almıyor.",
+   "alternative_explanation": "Tutar ve gözaltı sayısı eşdeğer iki anlatım değil, aynı operasyonun iki ayrı verisi.",
+   "missing_context": [
+    "Sunuma bağlı olarak değişen bir değerlendirme."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "İki bakandan açıklama geldi!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakanlar kaynak olarak öne alınıyor, ancak bir iddianın yalnız makam nedeniyle doğru sayıldığı gösterilmiyor.",
+   "alternative_explanation": "Operasyonu yürüten kurumların bakanları bu verilerin doğal ve yetkili kaynağıdır.",
+   "missing_context": [
+    "Bakan verilerine karşı çıkan ve dikkate alınmayan bir kanıt."
+   ]
+  }
+ ]
+}

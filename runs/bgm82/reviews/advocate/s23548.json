@@ -1,0 +1,240 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Geçim şartları ve enflasyon hedefi gerekçeye girdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "“Geçim koşulları” gerekçesi açlık sınırının altında kaldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 asgari ücret kararı Resmi Gazete'de yayımlandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlıkların ortak ana fiili \"yayımlandı\". Takvim gerekçede geçim şartlarının yer almasını, Evrensel ücretin açlık sınırının altında kalmasını öne alıyor.",
+   "alternative_explanation": "İki kurum aynı kararın farklı bölümlerini haber değeri taşıdığı için seçmiş olabilir.",
+   "missing_context": [
+    "Kararın tam gerekçe metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücret Resmî Gazete’de yayımlandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ücret açlık sınırının yaklaşık 3 bin lira altında kaldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "9 Aralık günü başlayan çalışmalar 22 Aralık tarihine kadar devam etti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Evrensel yayımlanan kararı açlık sınırı göstergesiyle, Vatan ise komisyonun toplantı süreciyle birlikte veriyor.",
+   "alternative_explanation": "Bunlar resmî karar haberinin olağan arka plan bilgileridir.",
+   "missing_context": [
+    "Açlık sınırı verisinin kaynağı ve tarihi"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gerekçede 'geçim şartları' savunması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Milyonlarca çalışanı ilgilendiriyor!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "2027 asgari ücret kararı Resmi Gazete'de",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "\"Savunması\" sözü ve ünlemli vurgu değerlendirme sezdiriyor, ancak açık bir duygu ya da yargı sözü değil.",
+   "alternative_explanation": "\"Savunma\" bir gerekçeyi aktarmak için de kullanılabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "geçim koşulları ve enflasyonun değerlendirildiği savunulurken",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "işçilerin geçim şartları ve enflasyon hedefinin değerlendirildiği\" belirtildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı gerekçe için Evrensel \"savunulurken\", Kısa Dalga \"belirtildi\" fiilini kullanıyor; ilki iddianın tartışmalı olduğunu sezdiriyor, ikincisi yalnızca aktarıyor.",
+   "alternative_explanation": "İki fiil de resmî gerekçeyi aktarma işlevi görüyor.",
+   "missing_context": [
+    "Kararın özgün ifadesi"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sözüyle kurduğu, yalnızca zaman sırasına dayanan bir neden-sonuç cümlesi yok.",
+   "alternative_explanation": "Yayım ve yürürlük tarihleri hukuki bilgidir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 yılı asgari ücret kararı Resmî Gazete’de",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar kısa veriliyor, fakat yapısal bir sorun tek kişi ya da örnek üzerinden anlatılmıyor.",
+   "alternative_explanation": "Haberin konusu zaten ülke çapındaki bir karardır.",
+   "missing_context": [
+    "Asgari ücretle çalışanların durumuna ilişkin veri"
+   ]
+  }
+ ]
+}

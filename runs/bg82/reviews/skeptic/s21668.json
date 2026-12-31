@@ -1,0 +1,185 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çorbacıda yaşanan panik güvenlik kamerasına yansıdı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Canlı bir görüntü öne çıkarılıyor, ama bundan yaygınlık ya da risk yargısı türetilmiyor.",
+   "alternative_explanation": "Görüntü depremin hissedilişini gösteren haber malzemesi.",
+   "missing_context": [
+    "Görüntüye dayanan bir yargı"
+   ]
+  },
+  {
+   "card_id": "availability-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2011 depreminden ders almadık",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Geçmiş deprem anılıyor, fakat kolay hatırlanması bir olasılık tahmininin dayanağı yapılmıyor.",
+   "alternative_explanation": "Aynı bölgede yaşanmış ilgili bir afete, hazırlık eleştirisi için meşru gönderme.",
+   "missing_context": [
+    "Sözün sahibi ve tam açıklaması"
+   ]
+  },
+  {
+   "card_id": "negativity-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Depremde can kaybı yaşanmazken, 5 kişi yaralandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumsuz ve olumlu bilgi birlikte veriliyor; orantısız ağırlık gösterilmiyor.",
+   "alternative_explanation": "Hasar ve yaralı bilgisi deprem haberinin temel ögesi.",
+   "missing_context": [
+    "Karşılaştırılabilir olumlu bilginin dışlandığı bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "illusion-of-transparency",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde kimsenin iç durumunun başkalarınca bilindiğini sandığına dair ifade yok.",
+   "alternative_explanation": "Haberler ölçüm ve hasar bilgisi aktarıyor.",
+   "missing_context": [
+    "Kişisel inanç ya da iletişim beklentisi"
+   ]
+  },
+  {
+   "card_id": "incentivization",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Okullar tatil edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Okulların tatil edilmesi güvenlik önlemi; bir davranışa bağlı ödül ya da ceza değil.",
+   "alternative_explanation": "Deprem sonrası alınan olağan idari önlem.",
+   "missing_context": [
+    "Davranışa bağlı ödül ya da yaptırım"
+   ]
+  },
+  {
+   "card_id": "mental-accounting",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinde para ya da kaynak tahsisine ilişkin karar bulunmuyor.",
+   "alternative_explanation": "Haberler yalnızca depremleri bildiriyor.",
+   "missing_context": [
+    "Kaynakların zihinsel kategorilere ayrıldığını gösteren karar"
+   ]
+  }
+ ]
+}

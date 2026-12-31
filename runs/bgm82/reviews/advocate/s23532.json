@@ -1,0 +1,241 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'lerden çıkış başladı! Türkiye sistemi Endonezya'ya naklediyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'lerin Endonezya'ya transferi başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler: star 'çıkış başladı' ve 'naklediyor', ntv 'transferi başladı'. İkisi de başlamış bir devri bildiriyor. star önce Türkiye'nin sistemden vazgeçmesini, ntv Endonezya'ya aktarımı öne alıyor.",
+   "alternative_explanation": "İki başlık aynı işlemin iki ucunu anlatıyor; star da nakli hemen ardından veriyor.",
+   "missing_context": [
+    "Haberlerin tam metni ve sevkiyatın gerçek aşaması"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Reuters: Türkiye, S-400’leri Endonezya’ya devretmeye hazırlanıyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'lerden çıkış başladı!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'lerin Endonezya'ya sevkiyatı başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç 'devir', 'çıkış' ve 'sevkiyat' diye adlandırılıyor. 'Çıkış' vazgeçmeyi düşündürüyor; ancak çağrışım farkı açık değil.",
+   "alternative_explanation": "Sözcükler mülkiyet devri ile fiziksel taşımanın farklı yönlerini teknik olarak anlatıyor olabilir.",
+   "missing_context": [
+    "İşlemin hukuki niteliği"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'ün Türkiye'den Endonezya'ya transferi başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ankara'nın ABD yapımı F-35 savaş uçaklarını yeniden almasının önünü açabilecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "F-35 beklentisi yalnız özette yer alıyor; başlık olayın kendisini, transferi veriyor.",
+   "alternative_explanation": "Beklentinin özette yer alması bağlam sağlar.",
+   "missing_context": [
+    "F-35 sürecinin durumu"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "sürecin tamamlanması Ankara'nın ABD yapımı F-35 savaş uçaklarını yeniden almasının önünü açabilecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "F-35 bağlantısı kesin neden değil, olasılık olarak kuruluyor ve ABD onayı koşuluna bağlanıyor.",
+   "alternative_explanation": "Bağlantı, bilinen yaptırım sorununa dayanan bir politika bilgisidir.",
+   "missing_context": [
+    "ABD'nin resmî koşulları"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Reuters: S-400’ler Endonezya yolcusu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "'Yolcu' benzetmesi yerleşik bir başlık kalıbıdır; düşman, çare ya da savunma gibi bir rol yüklemiyor.",
+   "alternative_explanation": "İfade yalnızca varış yerini kısa biçimde söylüyor.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Reuters: Türkiye S-400'leri Endonezya'ya gönderiyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sorumluluğu araştırılan bir olay yok; Türkiye yalnız kendi işleminin öznesi.",
+   "alternative_explanation": "Etken cümle olağan bir haber cümlesidir.",
+   "missing_context": [
+    "Devir kararının resmî gerekçesi"
+   ]
+  }
+ ]
+}

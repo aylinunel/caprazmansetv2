@@ -1,0 +1,233 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı’nda görevden alma ve beş yeni atama",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda 5 üst düzey atama",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler aynı karara ait: \"görevden alma ve atama yapıldı\" ile \"atama yapıldı\". Biri görevden almayı başa koyuyor, öteki başlıkta yalnızca atamaları veriyor.",
+   "alternative_explanation": "Başlık kısaltması olabilir; iki kurum da görevden almayı spotta aktarıyor.",
+   "missing_context": [
+    "Haberlerin tam metni ve kararın bütünü"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5 ismin görevi değişti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı’nda görevden alma ve atama kararları",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Görevi değişti\" ifadesi \"görevden alma\"dan daha yumuşak okunabilir, fakat ikisinin aynı işlemi mi yoksa beş atamayı mı adlandırdığı belirsiz.",
+   "alternative_explanation": "\"Görevi değişti\" beş atamayı özetliyor olabilir; aynı kurum spotta görevden almayı da yazıyor.",
+   "missing_context": [
+    "Beş ismin ve görevden alınan kişinin tam listesi"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AKP'li Cumhurbaşkanı Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Başkan Recep Tayyip Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Recep Tayyip Erdoğan'ın imzasıyla",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi için \"AKP'li Cumhurbaşkanı\", \"Başkan\" ve \"Cumhurbaşkanı\" kullanılıyor; değer yargısı taşıyıp taşımadıkları açık değil.",
+   "alternative_explanation": "Parti bilgisi doğru bir tanımlama, \"Başkan\" ise kurumun yerleşik yazım tercihi olabilir.",
+   "missing_context": [
+    "Kurumların diğer siyasetçiler için kullandığı unvanlar"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı'nda önemli atamalar",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Önemli\" sözcüğü makamın düzeyini belirtiyor; olayı olumlu ya da olumsuz sunan bir değer yüklemiyor.",
+   "alternative_explanation": "Genel müdürlük düzeyindeki atamalar için olağan niteleme.",
+   "missing_context": [
+    "Atamaların önem düzeyi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Deniz Yılmaz görevden alınırken yerine Serdar Ülker atandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler tek kararı aktarıyor; önceki değişiklikler ya da daha geniş bir eğilimle bağ kurmuyor.",
+   "alternative_explanation": "Resmî Gazete kararının ilk aktarımı kısa tutulmuş.",
+   "missing_context": [
+    "Bakanlıktaki önceki atamalar"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Hazine ve Maliye Bakanlığı Finansal Piyasalar ve Kambiyo Genel Müdürü Deniz Yılmaz görevden alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görevden alma için herhangi bir neden ileri sürülmüyor.",
+   "alternative_explanation": "Haber kararın kendisini aktarmakla yetiniyor.",
+   "missing_context": [
+    "Kararın gerekçesi"
+   ]
+  }
+ ]
+}

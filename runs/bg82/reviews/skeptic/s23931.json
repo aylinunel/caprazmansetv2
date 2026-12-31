@@ -1,0 +1,152 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aralarında 9 tane de kanser ilacı var",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kanser ilaçları öne çıkarılıyor; bu ayrıntının bir yargıyı çarpıttığı metinde görünmüyor.",
+   "alternative_explanation": "Hangi hastalıkların kapsandığı okur için doğrudan ilgili bilgi.",
+   "missing_context": [
+    "Bu ayrıntıya dayanan bir karar ya da genelleme."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "SGK'nin geri ödeme listesine 66 ilaç daha eklendi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Artık SGK karşılayacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı karar farklı sözlerle anlatılıyor, fakat sunuma bağlı bir tercih ya da yargı aktarılmıyor.",
+   "alternative_explanation": "Yeni Şafak \"geri ödeme\" terimini okur için açıklıyor.",
+   "missing_context": [
+    "Farklı sunumların değerlendirmeyi değiştirdiğine ilişkin kanıt."
+   ]
+  },
+  {
+   "card_id": "in-group-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sağlık alanında yerli ve milli kapasitemizi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "63'ü yerli üretim 66 ilaç daha geri ödeme listesine alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yerli üretim vurgulanıyor; ilaçların yalnız yerli olduğu için, ölçüt gözetilmeden seçildiği yazmıyor.",
+   "alternative_explanation": "Yerli üretim fiyat ve tedarik gibi nedenlerle ilgili bir ölçüt olabilir.",
+   "missing_context": [
+    "Listeye alma ölçütleri ve reddedilen ilaçlar."
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Işıkhan açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan kaynak gösteriliyor, ama açıklamanın makam nedeniyle sorgusuz doğru sayıldığına ilişkin bir gerekçe yok.",
+   "alternative_explanation": "SGK'nin bağlı olduğu bakan bu kararın yetkili kaynağıdır.",
+   "missing_context": [
+    "Karara ilişkin karşıt bilgi ya da itiraz."
+   ]
+  }
+ ]
+}

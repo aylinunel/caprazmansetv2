@@ -1,0 +1,223 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Reuters duyurdu: Türkiye'den Endonezya'ya S-400 nakli başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber Reuters'a dayandırılıyor, ancak içeriğin yalnız kaynağın konumu nedeniyle kabul edildiği yazılmıyor.",
+   "alternative_explanation": "Uluslararası bir ajansı kaynak göstermek olağan ve şeffaf bir haber uygulamasıdır.",
+   "missing_context": [
+    "Kurumların iddiayı ayrıca doğrulayıp doğrulamadığı"
+   ]
+  },
+  {
+   "card_id": "messenger-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Reuters: S-400'lerin Endonezya'ya nakli başlatılacak",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'lerin Endonezya'ya sevkiyatı başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı iddia kimi yerde Reuters adıyla, kimi yerde kaynaksız veriliyor. Kabulün kaynağın kimliğine bağlandığı gösterilmiyor.",
+   "alternative_explanation": "Kaynak belirtme farkı yayın üslubundan ya da ayrı bir bakanlık açıklamasından doğabilir.",
+   "missing_context": [
+    "İddianın kaynağa göre farklı değerlendirildiğini gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "illusion-of-validity",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'ün Türkiye'den Endonezya'ya transferi başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Reuters: S-400’lerin Endonezya’ya nakli ilerleyen saatlerde başlayabilir",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir başlık transferin başladığını kesin dille verirken, bir başkası aynı saatlerde bunu henüz olasılık olarak aktarıyor. Kesinliğin haksız olduğu ise metinden çıkmıyor.",
+   "alternative_explanation": "Bakanlık sahiplikten çıkma sürecinin başladığını açıklamıştı; 'başladı' bu sürece ve paketlemeye dayanabilir.",
+   "missing_context": [
+    "Sevkiyatın gerçek başlama saati",
+    "Kesin ifade kullanan kurumların elindeki ek kaynaklar"
+   ]
+  },
+  {
+   "card_id": "source-confusion",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Endonezya'ya transferinin başladığı açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Açıklamanın kime ait olduğu belirtilmiyor, fakat kaynağın yanlış hatırlandığını gösteren bir düzeltme ya da kayıt yok.",
+   "alternative_explanation": "Özet metinde kaynak adı kısaltma nedeniyle düşmüş olabilir.",
+   "missing_context": [
+    "Haberin tam metnindeki kaynak bilgisi"
+   ]
+  },
+  {
+   "card_id": "optimism-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'nın ABD yapımı F-35 savaş uçaklarını yeniden almasının önünü açabilecek",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "F-35 beklentisi olasılık kipiyle veriliyor ve ABD onayı gerektiği ayrıca anılıyor; karşı kanıt görmezden gelinmiyor.",
+   "alternative_explanation": "İfade ihtiyatlı bir siyasi değerlendirmedir.",
+   "missing_context": [
+    "F-35 satışına ilişkin onay sürecinin durumu"
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kişisel bir etkinlik ve dış ödül ilişkisi yok.",
+   "alternative_explanation": "Devletler arası bir savunma işlemi anlatılıyor.",
+   "missing_context": [
+    "Güdülenme değişimine ilişkin bilgi"
+   ]
+  }
+ ]
+}

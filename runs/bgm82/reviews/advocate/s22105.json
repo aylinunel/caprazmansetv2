@@ -1,0 +1,237 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Güçlendirme sırasında çöktü: 11 kişi kurtarıldı 2 kişi hayatını kaybetti! Soruşturmada 6 şüpheli gözaltında",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da 6 katlı bina çöktü: 2 kişi hayatını kaybetti, 11 kişi kurtarıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem iki başlıkta da 'çöktü'. takvim güçlendirme çalışmasını ve gözaltıları ekliyor, evrensel yalnız can kaybı ve kurtarılanları veriyor. Bunun ayrı bir boyut mu, ek ayrıntı mı olduğu kesin değil.",
+   "alternative_explanation": "takvim başlığı ötekinin bütün bilgisini taşıyıp ayrıntı ekliyor olabilir.",
+   "missing_context": [
+    "Başlıkların yayımlandığı andaki kesin bilgi durumu"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'da bina faciası!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya'da 6 katlı bir bina kısmen çöktü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "takvim olayı 'facia' diye niteliyor; aa aynı çökmeyi değerlendirme sözcüğü kullanmadan veriyor.",
+   "alternative_explanation": "İki kişinin öldüğü bir çökme için 'facia' yaygın bir gazetecilik sözcüğüdür.",
+   "missing_context": [
+    "takvim'in benzer olaylarda kullandığı dil"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "faciaya ilişkin başlatılan soruşturma",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "olayla ilgili 6 şüpheli gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı çökme takvim'de 'facia', yeniasya'da 'olay' diye anılıyor. İlk sözcük yıkım ve acı çağrışımı taşıyor, ikincisi yansız kalıyor.",
+   "alternative_explanation": "Farklı sözcükler yalnız tekrar etmemek için seçilmiş olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "soruşturma kapsamında 6 kişi gözaltına alındı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Valilik duyurdu: 6 kişi gözaltına alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Soruşturma sürüyor; başlıklar gözaltıları bildiriyor ama çökmenin sorumluluğunu adı verilen bir kişiye yüklemiyor.",
+   "alternative_explanation": "Gözaltı bilgisi adli sürecin aktarımıdır.",
+   "missing_context": [
+    "Soruşturmanın sonucu"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Konya'da bir binanın çökmesi sonucu 2 kişi hayatını kaybetti, 11 kişi kurtarıldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber tek olaya odaklanıyor; ancak verilen metin sorunun yinelenen bir sorun olduğunu göstermiyor.",
+   "alternative_explanation": "İlk saatlerdeki son dakika haberinde geniş bağlam beklenmez.",
+   "missing_context": [
+    "Türkiye'deki önceki bina çökmelerine ilişkin veriler"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "güçlendirme çalışması için ruhsat alınan 6 katlı binanın kısmen çökmesi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Ruhsat ve güçlendirme bilgisi bu binaya ait; olay daha geniş bir eğilime ya da önceki örneklere bağlanmıyor.",
+   "alternative_explanation": "Bilgi, olayın koşullarını açıklayan ayrıntıdır.",
+   "missing_context": [
+    "Yapı güvenliği politikası ya da benzer olaylar"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tanınmış dizi öne çıkarılıyor; ancak bu tanınırlığa dayanan bir suçluluk yargısı ya da seçim yok.",
+   "alternative_explanation": "Dizi adı, okurun kişileri tanımasını sağlar.",
+   "missing_context": [
+    "Dizi bağlantısının bir yargıyı etkilediğini gösteren ifade"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi'nin iki oyuncusu gözaltına alındı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kaşif Kozinoğlu'nun ölümü soruşturmasında 2 oyuncu gözaltında",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı gözaltı dizi ya da soruşturma üzerinden sunuluyor; bu farka bağlı bir tercih metinde yer almıyor.",
+   "alternative_explanation": "Kurumlar okur ilgisine göre farklı tanıtıcı bilgi seçmiş olabilir.",
+   "missing_context": [
+    "Sunuma göre değişen bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "representativeness-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Kurtlar Vadisi Pusu dizisinin 2 oyuncusu 'örgüte üye olma' suçundan gözaltına alındı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir örgüt üyeliği suçlaması aktarılıyor; ancak suçlamanın oyuncuların canlandırdığı karakterlere benzerlikten çıkarıldığı söylenmiyor.",
+   "alternative_explanation": "Suçlama soruşturma dosyasındaki tespitlere dayanıyor olabilir.",
+   "missing_context": [
+    "Savcılığın gözaltı gerekçesi"
+   ]
+  }
+ ]
+}

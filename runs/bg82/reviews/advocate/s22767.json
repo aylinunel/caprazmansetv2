@@ -1,0 +1,81 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM'de genel sekreter krizi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "\"Geçici Genel Sekreter\" olarak önerdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı öneri kriz ya da olağan adım olarak sunuluyor; sunuma bağlı bir tercih yok.",
+   "alternative_explanation": "Kriz sözü seçim sürecindeki tıkanmaya gönderme yapıyor olabilir.",
+   "missing_context": [
+    "Kalıcı seçim sürecinin durumu"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "BM tarihinde bir ilk",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"İlk\" vurgusu öne çıkıyor, fakat bunun atamaya ilişkin bir yargıyı haksız biçimde belirlediği gösterilmiyor.",
+   "alternative_explanation": "İlk kadın genel sekreter olması nesnel bir haber değeridir.",
+   "missing_context": [
+    "Atamada kullanılan ölçütler"
+   ]
+  }
+ ]
+}

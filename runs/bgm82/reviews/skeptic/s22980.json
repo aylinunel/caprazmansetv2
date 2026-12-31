@@ -1,0 +1,214 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump araya girmişti: Rusya ile Ukrayna arasında Noel ateşkesi başladı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya-Ukrayna savaşında Noel ateşkesi başladı: Üç aşamalı ateşkes takvimi devrede",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili \"başladı\". Sabah Trump'ın girişimini, Takvim üç aşamalı takvimi öne çıkarıyor; her nokta ötekinin başlığında yok.",
+   "alternative_explanation": "İki ek de ortak ateşkes haberini açıklayan arka plan olarak görülebilir.",
+   "missing_context": [
+    "Ateşkes anlaşmasının tam metni ve arabuluculuk süreci"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Noel ateşkesi başladı: Üç aşamalı ateşkes takvimi devrede",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ilan edilen geçici ateşkeslerin ilki yürürlüğe girdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Takvim başlayan ateşkesi kendi sözüyle üç aşamalı bir takvimin ilk adımı olarak sunuyor ve olayı daha geniş bir sürece yerleştiriyor.",
+   "alternative_explanation": "Takvim bilgisi anlaşmanın doğrudan içeriği olabilir; birçok kurum da \"ilk geçici ateşkes\" diyor.",
+   "missing_context": [
+    "Sonraki aşamaların tarihleri"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rusya ile Ukrayna savaşına Noel arası",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rusya ile Ukrayna arasında Noel ateşkesi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "BirGün \"Noel arası\", Sözcü \"Noel ateşkesi\" diyor; \"ara\" geçiciliği ve daha hafif bir tonu çağrıştırabilir, ancak BirGün aynı başlıkta \"geçici ateşkes\" de diyor.",
+   "alternative_explanation": "\"Ara\", kısa süreli ateşkesi anlatan yalın bir eşanlam olabilir.",
+   "missing_context": [
+    "Haberlerin tam metinleri"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Barışa ilk adım mı?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "DW Türkçe bir soru soruyor; barış ya da savaş gibi yalnızca iki seçenek dayatmıyor.",
+   "alternative_explanation": "Soru, ateşkesin sonucunun açık olduğunu gösteriyor.",
+   "missing_context": [
+    "Kurumun kendi diliyle yalnızca iki seçenek sunduğu bir cümle"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kendi talebi üzerine varılan \"Noel ateşkesinin\" yürürlüğe girdiğini ve 26 Aralık'a kadar süreceğini duyurdu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ateşkesin Trump'ın talebiyle sağlandığı bilgisi onun duyurusunun içinde aktarılıyor; Sabah'ın \"araya girmişti\" sözü de açık bir neden cümlesi kurmuyor.",
+   "alternative_explanation": "Metinde telefon görüşmesi ve arabuluculuk bilgisi var; bağ yalnızca zaman sırasına dayanmıyor.",
+   "missing_context": [
+    "Tarafların ateşkes gerekçesine ilişkin açıklamaları"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "5'inci yılına yaklaşan Rusya ile Ukrayna Savaşı'nda",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haberler ateşkesi süren savaşın içinde veriyor; tek kişi ya da örnek bütünün yerine geçmiyor.",
+   "alternative_explanation": "Kısa ateşkes haberi, savaşın bütün koşullarını anlatmak zorunda değildir.",
+   "missing_context": [
+    "Önceki ateşkes girişimleri"
+   ]
+  }
+ ]
+}

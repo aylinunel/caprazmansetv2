@@ -1,0 +1,216 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Erdoğan ve Aliyev telefonda görüştü; Erdoğan'dan Azerbaycan Cumhurbaşkanı'na TRIPP mesajı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Aliyev ile telefonda görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de 'görüştü'. t24 TRIPP mesajını ekliyor, ntv yalnız görüşmeyi bildiriyor. Ekin ayrı bir boyut mu, ayrıntı mı olduğu belirsiz.",
+   "alternative_explanation": "t24 ortak ana iddiayı taşıyıp görüşmenin konusunu ayrıntı olarak ekliyor olabilir.",
+   "missing_context": [
+    "Görüşmeye ilişkin resmî açıklamanın tamamı"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Başkan Erdoğan Azerbaycan Cumhurbaşkanı Aliyev ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Sayın Recep Tayyip Erdoğan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Erdoğan, Aliyev ile telefonda görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı kişi 'Başkan', 'Cumhurbaşkanı Sayın' ve yalın soyadıyla anılıyor. Saygı sözü ve unvan farkı var, fakat meşruiyet yargısı taşıdığı kesin değil.",
+   "alternative_explanation": "Unvanlar aynı makamı anlatan yayın üslubu tercihleridir; 'Sayın' resmî açıklamadan kalmış olabilir.",
+   "missing_context": [
+    "Kurumların öteki liderler için kullandığı unvanlar"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi diliyle konuyu yalnız iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Metin iki telefon görüşmesini aktarıyor; seçenek sunmuyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Trump Yolu (TRIPP) girişiminin Miami'de atılan imzalarla yeni bir boyut kazandığını belirttiği bildirildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Geniş süreç bağlamı Erdoğan'ın sözü olarak aktarılıyor; kurumun kendi yerleştirmesi değil.",
+   "alternative_explanation": "Kurum yalnız görüşmenin içeriğini aktarıyor.",
+   "missing_context": [
+    "TRIPP sürecinin arka planı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Görüşmede, bölgesel ve küresel gelişmeler ele alındı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bir olayın ötekine yol açtığını söyleyen bir cümle yok.",
+   "alternative_explanation": "Metin görüşme konularını sıralıyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan, Aliyev ile görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Tek görüşme anlatılıyor, ancak bunun gizlenen yapısal bir sorunun örneği olduğu gösterilmiyor.",
+   "alternative_explanation": "Diplomatik görüşme duyurusu doğası gereği tekil bir haberdir.",
+   "missing_context": [
+    "Benzer görüşmelerin geçmişi"
+   ]
+  }
+ ]
+}

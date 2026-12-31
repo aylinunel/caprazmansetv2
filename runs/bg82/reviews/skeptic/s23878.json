@@ -1,0 +1,111 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bilal Erdoğan, Etnospor için Putin ile görüştü",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Dikkat çeken buluşma! Bilal Erdoğan, Putin ile baş başa görüştü",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Görüşme farklı yönleriyle sunuluyor; eşdeğer seçenekler arasında sunuma dayalı bir tercih anlatılmıyor.",
+   "alternative_explanation": "Kurumlar görüşmenin konusunu ya da biçimini öne almış.",
+   "missing_context": [
+    "Sunuma göre değişen bir yargı"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Moskova'da sürpriz görüşme",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Sürpriz\" vurgusu var, ama bu vurgudan bir sonuç ya da karar çıkarılmıyor.",
+   "alternative_explanation": "İlgi çekici başlık üslubu.",
+   "missing_context": [
+    "Vurgunun bir yargıyı etkilediğine dair ifade"
+   ]
+  },
+  {
+   "card_id": "authority-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Dünya Etnospor Birliğinden yapılan açıklamada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurum açıklaması kaynak olarak kullanılıyor; statünün kanıtın yerine geçtiği gösterilmiyor.",
+   "alternative_explanation": "Görüşmenin tarafı olan kurum, konusu hakkında bilgi verebilecek ilgili kaynaktır.",
+   "missing_context": [
+    "Kremlin’in görüşmeye ilişkin açıklaması"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "öğrencileri ikinci yazılı sınav heyecanı sardı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sınav heyecanından söz ediliyor, ama bu duygunun bir yargıyı ya da seçimi etkilediği yazmıyor.",
+   "alternative_explanation": "Takvim haberine yazılmış olağan bir giriş cümlesi.",
+   "missing_context": [
+    "Heyecanın etkilediği bir karar."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ortak yazılı tarihleri açıklandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ortaokul ve liselerde ortak sınav tarihleri belli oldu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı takvimi yakın sözlerle duyuruyor; ifadeye bağlı bir yargı değişimi yok.",
+   "alternative_explanation": "Söz farkı yalnız başlık yazımına ait.",
+   "missing_context": [
+    "Sunuma göre değişen bir tercih."
+   ]
+  }
+ ]
+}

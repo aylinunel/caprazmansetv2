@@ -1,0 +1,221 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 asgari ücret kararı Resmi Gazete'de yayımlandı: Geçim şartları ve enflasyon hedefi gerekçeye girdi!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret kararı Resmî Gazete’de yayımlandı: “Geçim koşulları” gerekçesi açlık sınırının altında kaldı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ana fiili \"yayımlandı\". Takvim gerekçede geçim şartlarının yer almasını, Evrensel ücretin açlık sınırının altında kalmasını öne çıkarıyor; her biri ötekinde olmayan bir nokta sunuyor.",
+   "alternative_explanation": "İkisi de yayımlanma bilgisini taşıyor; kalan bölümler ek bilgi olarak da okunabilir.",
+   "missing_context": [
+    "Karar gerekçesinin tam metni"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret kararı Resmî Gazete’de yayımlandı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ücret açlık sınırının yaklaşık 3 bin lira altında kaldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Evrensel kararın yayımlanmasını kendi sözüyle açlık sınırı göstergesine bağlıyor ve kararı daha geniş bir geçim bağlamına yerleştiriyor.",
+   "alternative_explanation": "Açlık sınırı tek bir karşılaştırma ölçütüdür; zaman içindeki bir eğilim verilmiyor.",
+   "missing_context": [
+    "Açlık sınırı verisinin kaynağı ve önceki yıllarla karşılaştırması"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gerekçede 'geçim şartları' savunması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Geçim şartları ve enflasyon değerlendirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "BirGün \"savunması\" diyerek gerekçeye mesafe koyuyor; bunun açık bir değerlendirme sözcüğü olup olmadığı kesin değil. Kısa Dalga aynı bilgiyi yalın veriyor.",
+   "alternative_explanation": "\"Savunma\", kurumun ileri sürdüğü gerekçeyi anlatan olağan bir aktarım sözcüğü olabilir.",
+   "missing_context": [
+    "BirGün haberinin tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "\"işçilerin geçim şartları ve enflasyon hedefinin değerlendirildiği\" belirtildi",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "geçim koşulları ve enflasyonun değerlendirildiği savunulurken",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı gerekçe için Kısa Dalga \"belirtildi\", Evrensel \"savunulurken\" diyor; ilki tarafsız aktarır, ikincisi iddianın tartışmalı olduğunu çağrıştırır.",
+   "alternative_explanation": "Aktarım fiilleri yazıda çeşitlilik için değiştirilebilir.",
+   "missing_context": [
+    "Kurumların aktarım fiillerini genel kullanımı"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumların kendi sözüyle iki olay arasında kanıtsız bir neden-sonuç bağı kurulmuyor.",
+   "alternative_explanation": "Metinler kararın yayımlanmasını ve gerekçesini aktarıyor.",
+   "missing_context": [
+    "Açık bir nedensellik cümlesi"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milyonlarca çalışanı ilgilendiren",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Karar tek bir kişi ya da örnek üzerinden değil, milyonlarca çalışanı ilgilendiren genel bir düzenleme olarak veriliyor.",
+   "alternative_explanation": "Haberin konusu zaten kurumsal bir karardır.",
+   "missing_context": [
+    "Tek kişi üzerinden kurulan bir anlatı"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret belli oldu",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Onedio ve Bloomberg HT aynı kararı aynı \"belli oldu\" fiiliyle veriyor. Onedio kamuoyu tepkisini ekliyor, ancak iki başlık da aynı ana bilgiyle başladığı için bunun ayrı bir boyut mu, ek ayrıntı mı olduğu kesin değil.",
+   "alternative_explanation": "Tepki bilgisi, ortak ana habere eklenmiş ikincil bir ayrıntı olabilir.",
+   "missing_context": [
+    "Kurumların tepkileri ayrı haberlerde işleyip işlemediği"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 Asgari Ücret Belli Oldu Sosyal Medya Yıkıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücret belli oldu, zam ne kadar?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Rakam duyulunca sosyal medyada yorumlar peş peşe geldi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Onedio tepkiyi kendi sözüyle \"yıkıldı\" diye niteliyor. Kendi spotu yalnızca yorumların peş peşe geldiğini söylüyor; DW Türkçe aynı kararı böyle bir niteleme olmadan veriyor.",
+   "alternative_explanation": "\"Sosyal medya yıkıldı\", yoğun ilgiyi anlatan gündelik bir internet deyimidir.",
+   "missing_context": [
+    "Paylaşım sayısı ve içeriğine ilişkin veri"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Sosyal Medya Yıkıldı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Yıkıldı\" mecazlı bir söz; ancak yoğun tepki anlamında kalıplaşmış ve taraflara rol ya da bir çözüm yolu yüklemiyor.",
+   "alternative_explanation": "İfade gündelik dilde yerleşik bir deyimdir.",
+   "missing_context": [
+    "Mecazı sürdüren başka ifadeler"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari Ücret Tespit Komisyonu'nun 9 ve 15 Aralık'ta gerçekleştirdiği iki oturumun ardından milyonlarca çalışanın gözü üçüncü toplantıya çevrildi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Posta üçüncü toplantıyı tek başına değil, tarihleri verilen önceki iki oturumla birlikte komisyonun karar süreci içinde sunuyor.",
+   "alternative_explanation": "Önceki toplantıların anılması, takvimi açıklamak için gereken kısa bir arka plan olabilir.",
+   "missing_context": [
+    "Önceki yılların komisyon takvimi"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Rakam duyulunca sosyal medyada yorumlar peş peşe geldi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Cümle tepkinin rakamın ardından geldiğini söylüyor; açık bir neden-sonuç iddiası kurmuyor.",
+   "alternative_explanation": "Yorumların açıklanan rakam üzerine yapılması doğrudan bir bağdır.",
+   "missing_context": [
+    "Yorumların içeriği"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "asgari ücrete yüzde 30,08 zam yapıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "yaklaşık yüzde 30 oranında artırılarak",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı değişiklik Onedio'da \"zam\", TRT Haber'de \"artırılarak\" diye geçiyor. Ücret bağlamında iki sözcük de yükselişi anlatıyor, belirgin bir çağrışım farkı yok.",
+   "alternative_explanation": "\"Zam\", ücret artışı için kullanılan yaygın gündelik karşılıktır.",
+   "missing_context": [
+    "Çağrışım farkı yaratan başka sözcükler"
+   ]
+  }
+ ]
+}

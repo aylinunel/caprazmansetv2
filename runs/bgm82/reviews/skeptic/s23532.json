@@ -1,0 +1,239 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'lerden çıkış başladı! Türkiye sistemi Endonezya'ya naklediyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "S-400'lerin Endonezya'ya transferi başladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylemler \"çıkış başladı/naklediyor\" ile \"transferi başladı\". İlki Türkiye'nin sistemden çıkışını başa alıyor, fakat aynı transferi de söylüyor.",
+   "alternative_explanation": "\"Çıkış\" ile \"transfer\" aynı işlemin iki yazımı olabilir; diğer başlıklarda ise nakil henüz başlamamış.",
+   "missing_context": [
+    "Sevkiyatın gerçek aşaması ve başlıkların güncellenme saati"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye S-400'leri Endonezya'ya gönderiyor",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Türkiye, S-400’leri Endonezya’ya devretmeye hazırlanıyor",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Göndermek\", \"devretmek\" ve \"nakletmek\" farklı sözcükler, ancak belirgin bir olumlu ya da olumsuz çağrışım farkı taşımıyor.",
+   "alternative_explanation": "Aynı ajans haberinin farklı çevirileri ve lojistik eş anlamlılar.",
+   "missing_context": [
+    "Reuters haberinin özgün metni"
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400'ün Türkiye'den Endonezya'ya transferi başladı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "yeniden almasının önünü açabilecek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Başlık olayın kendisini veriyor; olası F-35 sonucu yalnızca spotta yer alıyor.",
+   "alternative_explanation": "Sonuç bilgisi haberin arka planı olarak eklenmiş.",
+   "missing_context": [
+    "Başlıkların sonraki sürümleri"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "ABD'den F-35 savaş uçakları almasının önünü kapatan Rus S-400",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "önündeki hukuki engellerin kaldırılması için",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "S-400'lerin F-35 alımını engellediği söyleniyor; metindeki başka haber bu bağı yalnızca zaman sırasıyla değil, hukuki engelle açıklıyor.",
+   "alternative_explanation": "Bağ, yaptırım ve satış kurallarına dayanan bilinen bir politika ilişkisi.",
+   "missing_context": [
+    "İlgili ABD kararlarının metni"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "S-400’ler Endonezya yolcusu",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Yolcusu\" benzetmesi yerleşik bir deyim; düşman, tedavi ya da savunma gibi bir rol yüklemiyor.",
+   "alternative_explanation": "Nakil haberini kısaltan kalıp söz.",
+   "missing_context": [
+    "Kurumun benzer başlıkları"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Türkiye S-400'leri Endonezya'ya nakletmeye başlıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Ortada sorumlusu araştırılan bir olay yok; başlık bir devletin işlemini bildiriyor.",
+   "alternative_explanation": "Etken çatı yalnızca eylemi yapanı gösteriyor.",
+   "missing_context": [
+    "Sorumluluk tartışması bulunup bulunmadığı"
+   ]
+  }
+ ]
+}

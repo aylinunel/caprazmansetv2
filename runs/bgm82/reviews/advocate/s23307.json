@@ -1,0 +1,232 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah Partisi'nde deprem!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Suların durulmadığı Yeniden Refah'ta bir deprem daha",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İstifa \"deprem\" benzetmesiyle anlatılıyor ve yıkıcı sarsıntı çağrışımı kuruluyor; ancak söz siyasi haberlerde kalıplaşmış olabilir ve belirgin bir rol dağıtmıyor.",
+   "alternative_explanation": "\"İstifa depremi\" yerleşik bir gazetecilik deyimidir.",
+   "missing_context": [
+    "Kurumların bu deyimi kullanma sıklığı"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah Partisi'nde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Konya Milletvekili Ali Yüksel istifa etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Son Dakika istifayı kendi sözüyle \"deprem\" diye büyütüyor; Karar aynı istifayı bu söz olmadan veriyor.",
+   "alternative_explanation": "Söz, istifanın parti içi önemini anlatan kalıp bir başlık olabilir.",
+   "missing_context": [
+    "İstifanın parti üzerindeki etkisi"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ali Yüksel istifa ederek Yeni Yol’a katıldı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Ali Yüksel istifa etti Suat Kılıç odasını boşalttı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlığın ortak fiili Yüksel'in \"istifa\" etmesi. Evrensel karşı partinin kazancını, Yeni Şafak Yeniden Refah içindeki çözülmeyi öne çıkarıyor.",
+   "alternative_explanation": "Kurumlar aynı gün oluşan farklı ek gelişmeleri seçmiş olabilir.",
+   "missing_context": [
+    "Kılıç hakkındaki bilginin yayılma zamanı"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yeniden Refah'ta deprem! Suat Kılıç istifa etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden Refah’ta bir ayrılık daha",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kılıç'ın istifası Türkiye Gazetesi'nde \"deprem\", 10Haber'de \"ayrılık\" olarak adlandırılıyor; ilki sarsıntı, ikincisi sakin bir kopuş çağrıştırıyor.",
+   "alternative_explanation": "İki söz de başlık çeşitliliği için seçilmiş olabilir.",
+   "missing_context": [
+    "Kurumların benzer istifalardaki dili"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Suat Kılıç da ayrıldı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "iki gün üst üste istifa açıklaması geldi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeniden Refah’ın milletvekili sayısı 3’e düşerken",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "A Haber Kılıç'ın istifasını iki günlük istifa dizisine yerleştiriyor; Evrensel de Yüksel'in istifasını Meclis sayılarıyla veriyor.",
+   "alternative_explanation": "İki istifanın yakınlığı doğrudan ilgili arka plandır.",
+   "missing_context": [
+    "Partideki önceki istifalar"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir kurum kendi sözüyle konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haberler istifaları ve gerekçelerini aktarıyor.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  }
+ ]
+}

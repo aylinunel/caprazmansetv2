@@ -1,0 +1,207 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Okullar tatil edildi: Van'da 5,4 büyüklüğünde deprem",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Van'da 5.4 büyüklüğünde deprem",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Biri \"tatil edildi\" eylemiyle sonucu başa alıyor, öteki yalnızca depremi bildiriyor. Ancak tatil kararı sonraki bir adım olabilir.",
+   "alternative_explanation": "Başlıklar arasında yaklaşık iki saat var; kümede ayrıca farklı yerlerdeki depremler bulunuyor.",
+   "missing_context": [
+    "Okul kararının açıklandığı saat"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Çorbacıdaki panik kamerada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "\"Panik\" kameraya yansıyan davranışı betimliyor; olaya ayrıca bir değer yüklemiyor.",
+   "alternative_explanation": "Görüntünün içeriğini anlatan düz sözcük.",
+   "missing_context": [
+    "Görüntünün kendisi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van Muradiye'de 5.4 büyüklüğünde deprem: \"2011 depreminden ders almadık\"",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Deprem 2011 ile ilişkilendiriliyor, fakat bağ tırnak içindeki bir konuşmacıya ait; kurumun kendi bağlamı sayılıp sayılamayacağı belirsiz.",
+   "alternative_explanation": "Bölgeden bir kişinin görüşü aktarılıyor olabilir.",
+   "missing_context": [
+    "Sözün sahibi ve haberin gövdesi"
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Hiçbir başlık ya da spot konuyu yalnızca iki seçeneğe indirmiyor.",
+   "alternative_explanation": "Haberler ölçüm ve hasar bilgisi aktarıyor.",
+   "missing_context": [
+    "Seçenek tartışması içeren metin"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da 5.4 büyüklüğünde deprem",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "2011 depreminden ders almadık",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bölgede önceki depremler var, ancak kısa başlık son dakika bildirimi; tek olayı bütün hikâye olarak sunduğu söylenemiyor.",
+   "alternative_explanation": "Depremden dakikalar sonra yalnızca temel bilgi verilmiş.",
+   "missing_context": [
+    "Haber gövdesinde önceki depremlerin anılıp anılmadığı"
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Van'da 5,7 büyüklüğünde deprem meydana geldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Doğal bir olay bildiriliyor; adı belli bir aktöre kusur yüklenmiyor.",
+   "alternative_explanation": "Deprem haberlerinin olağan dili.",
+   "missing_context": [
+    "Yapı hasarına ilişkin sorumluluk incelemesi"
+   ]
+  }
+ ]
+}

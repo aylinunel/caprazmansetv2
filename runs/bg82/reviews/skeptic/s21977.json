@@ -1,0 +1,144 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammı 15 kalemi birden değiştirecek!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Başlık değişecek kalem sayısını öne çıkarıyor; bu ayrıntının bir yargıyı ya da tercihi yönlendirdiği metinde yazmıyor.",
+   "alternative_explanation": "Okurun merak ettiği ödeme kalemlerini sıralayan bir hizmet haberi; vurgu tek başına yargı hatası değildir.",
+   "missing_context": [
+    "Öne çıkan sayının bir karar ya da değerlendirmede nasıl kullanıldığını gösteren bir ifade."
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 asgari ücretle kıdem tazminatı tabanı değişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücretle birlikte tüm kalemler değişti",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kurumlar aynı artıştan etkilenen farklı kalemleri anlatıyor; eşdeğer iki sunuma bağlanan bir tercih ya da yargı yok.",
+   "alternative_explanation": "Başlık farkı, haberlerin farklı ödemeleri hesaplamasından geliyor.",
+   "missing_context": [
+    "Sunum farkı yüzünden değişen bir karar ya da değerlendirme."
+   ]
+  },
+  {
+   "card_id": "anchoring-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "yüzde 30,08 zamla 28 bin 75,50 liradan 36 bin 521 liraya çıktı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Eski ücret bir referans değer olarak anılıyor, ama yeni tutarın bu değere gerekçesizce bağlı kaldığı gösterilmiyor.",
+   "alternative_explanation": "Eski ve yeni tutarın yan yana verilmesi olağan bir artış hesabıdır.",
+   "missing_context": [
+    "Komisyonun yeni tutarı hangi ölçütlerle belirlediği."
+   ]
+  },
+  {
+   "card_id": "overjustification-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "kıdem tazminatına hak kazanan asgari ücretli",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metin yasal ödemeleri anlatıyor; önceden keyif için yapılan bir etkinlik ya da ödül kalkınca azalan ilgi yok.",
+   "alternative_explanation": "Ücret ve tazminat çalışma hukukundan doğan ödemelerdir, içsel güdüyle ilgili bir bulgu sunmaz.",
+   "missing_context": [
+    "Ödül öncesi ve sonrası davranış karşılaştırması."
+   ]
+  }
+ ]
+}

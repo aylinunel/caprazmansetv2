@@ -1,0 +1,223 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "authority-bias",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Akın Gürlek, yerel mahkemenin",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yerel mahkeme ihlal kararının gereğini yerine getirdi, gerekçesini yazdı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yerel mahkemenin AYM kararını tanımadığı yönündeki değerlendirmelere karşı çıkan Gürlek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1,
+      2
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Kararın yerine getirildiği savı Adalet Bakanının sözüyle aktarılıyor ve karşı değerlendirme anılıyor. Bakanlık sıfatına belirleyici ağırlık verilip verilmediği metinden kesinleşmiyor.",
+   "alternative_explanation": "Bakan kendi alanındaki bir soruya gerekçe göstererek yanıt veriyor; kurumlar da sözü ona atfediyor.",
+   "missing_context": [
+    "AYM kararının tam metni",
+    "Savunma avukatlarının ve bağımsız hukukçuların görüşü"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'yerine getirildiğini' iddia etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "İhlal kararının gereği yerine getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı açıklama mesafeli ya da düz bir dille veriliyor; bu sunum farkına bağlanan bir tercih metinde yok.",
+   "alternative_explanation": "Kurumlar aktarım fiilini kendi yayın üsluplarına göre seçmiş olabilir.",
+   "missing_context": [
+    "Sunum farkının değerlendirmeye etkisi"
+   ]
+  },
+  {
+   "card_id": "belief-perseverance",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AYM’nin verdiği ikinci ihlal kararı sonrası yerel mahkeme tutukluluğun devamına karar vermişti",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "ikinci kez verdiği hak ihlali kararına rağmen cezaevinde tutulmasına ilişkin",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Tutukluluğu ayrıntılı olarak gerekçelendirdi.",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "İkinci ihlal kararına rağmen tutukluluk sürdürülmüş ve bakan bunu savunmuş. AYM kararının gerekçesiz biçimde geçersiz sayılıp sayılmadığı ise açık değil, çünkü mahkemenin ayrıntılı gerekçe yazdığı söyleniyor.",
+   "alternative_explanation": "Bakana göre ihlal gerekçe eksikliğinden kaynaklanıyordu ve mahkeme bu eksikliği giderdi.",
+   "missing_context": [
+    "Yerel mahkemenin gerekçeli kararı",
+    "AYM'nin ihlalin giderilmesi için ne istediği"
+   ]
+  },
+  {
+   "card_id": "confirmation-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Orada ihlal kararı gerekçesini tam olarak mahkemenin yerine koymamasıydı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan ihlal kararını belirli bir yönde yorumluyor; ancak önceden açıklanmış bir inanç ve kanıtların seçilerek kullanıldığı gösterilmiyor.",
+   "alternative_explanation": "Bu yorum AYM kararının içeriğine ilişkin hukuki bir okuma olabilir.",
+   "missing_context": [
+    "Bakanın önceki açıklamaları",
+    "AYM kararının ilgili bölümü"
+   ]
+  },
+  {
+   "card_id": "naive-realism",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'AYM'nin kararını yanlış anlıyorsunuz'",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yerel mahkemenin AYM kararını tanımadığı yönündeki değerlendirmelere karşı çıkan Gürlek",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Bakan karşı yorumu yanlış anlama olarak niteliyor. Kendi okumasını tek nesnel okuma saydığı ve bunun sonucu haksız biçimde etkilediği ise açıkça görülmüyor.",
+   "alternative_explanation": "Bakan yorumuna gerekçe gösteriyor; bu, olağan bir hukuki görüş ayrılığı olabilir.",
+   "missing_context": [
+    "Soru ve yanıtın tam dökümü",
+    "AYM kararının metni"
+   ]
+  }
+ ]
+}

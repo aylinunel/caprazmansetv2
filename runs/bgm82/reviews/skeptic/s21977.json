@@ -1,0 +1,241 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 kıdem tazminatı ne kadar oldu?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücretle işsizlik maaşı ne kadar olacak?",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Kıdem tazminatı, işsizlik maaşı ve primlerde hesap değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1,
+      2
+     ]
+    }
+   ],
+   "mechanism": "Ana yüklemler: akit \"ne kadar oldu\", mynet \"ne kadar olacak\", tgrt \"hesap değişti\". Akit kıdem tazminatını, mynet işsizlik maaşını soruyor; bunlar aynı olgunun iki boyutu değil, iki ayrı ödemenin hesabı.",
+   "alternative_explanation": "Her haber farklı bir arama sorusuna yanıt veren hizmet içeriği; ayrıca bir bölümü ücret açıklanmadan, bir bölümü sonra yayımlanmış.",
+   "missing_context": [
+    "Haberlerin tam metninde öteki kalemlerin de verilip verilmediği."
+   ]
+  },
+  {
+   "card_id": "consequence-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 yılında geçerli olacak asgari ücretin belirlenmesiyle",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Yeni asgari ücretle işsizlik maaşı ne kadar olacak?",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammı, işsizlik maaşına da yansıyacak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Mynet başlığının ana cümlesi yeni ücretin işsizlik maaşına beklenen etkisini soruyor; ücretin belirlenmesi lede'de anlatılıyor, ama başlık da \"yeni asgari ücretle\" diyerek olaya değiniyor.",
+   "alternative_explanation": "Haberin konusu zaten işsizlik maaşı hesabı; etki yasal formülden çıkan bir sonuç, olayın yerine konmuş bir tahmin olmayabilir.",
+   "missing_context": [
+    "Mynet'in ücret kararını ayrı bir haberle verip vermediği."
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "2027 yılı asgari ücret görüşmeleri devam ederken gözler, yapılacak zammın sosyal güvenlik ve çalışma hayatına etkilerine çevrildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Geçtiğimiz yıl net 28 bin 75 lira 50 kuruş olarak uygulanan asgari ücret, 36.521 TL'ye yükseldi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Yeni Şafak zammı süren görüşmelere ve sosyal güvenlik düzenine, Posta ise geçen yılki tutara bağlıyor; olay süreç ve yıllar arası karşılaştırma içinde veriliyor.",
+   "alternative_explanation": "Hesaplama haberinde önceki tutar ve etkilenen ödemeler zorunlu bilgidir; bağlam vermek kusur değildir.",
+   "missing_context": [
+    "Lede'lerin devamında hangi bağlamın kullanıldığı."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret açıklandı, hesaplar sil baştan!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Kıdem tazminatı, işsizlik maaşı ve primlerde hesap değişti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Sil baştan\" hesapların yeniden yapılacağını abartılı biçimde söylüyor, ama değişikliği iyi ya da kötü diye nitelemiyor.",
+   "alternative_explanation": "Yerleşik bir deyim; gerçekten yeniden hesaplanan tutarları anlatıyor.",
+   "missing_context": [
+    "Haber gövdesinde değerlendirme bildiren sözcük olup olmadığı."
+   ]
+  },
+  {
+   "card_id": "false-dilemma",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammıyla hangi ödemeler değişti?",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinlerde yalnız iki seçenek sunan bir \"ya ya da\" kurgusu yok; başlıklar çok sayıda kalemi sıralıyor.",
+   "alternative_explanation": "Soru cümleleri bilgi vermek için kurulmuş, seçenek daraltmıyor.",
+   "missing_context": [
+    "İki seçeneğe indirgenen bir tartışma bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Asgari ücret zammıyla bir yıllık tazminat hesabı değişti!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "36 bin 521 liralık net asgari ücret üzerinden yapılan hesaplamaya göre",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Zam ile tazminat arasında neden-sonuç bağı kuruluyor, ama bağ yalnız zamandaşlığa değil ücret üzerinden yapılan hesaba dayanıyor.",
+   "alternative_explanation": "Taban tazminat doğrudan asgari ücretten hesaplandığı için nedensellik ifadesi yerinde.",
+   "missing_context": [
+    "Tavan tutarının hangi ölçüte göre belirlendiği."
+   ]
+  }
+ ]
+}

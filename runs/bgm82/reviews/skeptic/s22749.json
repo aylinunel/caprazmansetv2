@@ -1,0 +1,250 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Barış Göktürk Fenerbahçe'deki görevini bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kurum istifayı kendi sözüyle \"şoke eden\" diye niteliyor; başka kurum aynı ayrılığı nitelemesiz veriyor.",
+   "alternative_explanation": "Beklenmedik bir spor gelişmesinde yaygın başlık üslubu.",
+   "missing_context": [
+    "İstifanın ne ölçüde beklendiği"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım yönetiminde çatlak",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Deprem\" ve \"çatlak\" benzetmeleri var, ancak yönetim krizi için kalıplaşmış sözler; rol ya da eylem yolu yüklemiyorlar.",
+   "alternative_explanation": "Spor haberciliğinde yerleşik deyimler.",
+   "missing_context": [
+    "Bu sözcüklerin haber gövdesinde sürdürülüp sürdürülmediği"
+   ]
+  },
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım yönetiminde çatlak: Barış Göktürk görevi bıraktı",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Barış Göktürk Fenerbahçe'deki görevini bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem ikisinde de \"görevi bıraktı\". Biri yönetimdeki çatlağı istifanın önüne koyuyor, öteki yalnızca kişinin ayrılığını veriyor.",
+   "alternative_explanation": "Çatlak vurgusu istifanın arka planını açıklayan bir ek bilgi olabilir.",
+   "missing_context": [
+    "O saatte bilinen istifa gerekçesi"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe yönetiminde deprem!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Fenerbahçe’de sürpriz ayrılık!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Deprem\" ve \"ayrılık\" çağrışımca farklı, fakat ilkinin istifanın kendisini mi yoksa yönetimdeki etkisini mi adlandırdığı belirsiz.",
+   "alternative_explanation": "İki kurum da eylemin kendisi için \"istifa etti\" diyor.",
+   "missing_context": [
+    "Haber gövdelerindeki adlandırma"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Fenerbahçe'de şoke eden istifa!",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım yönetiminde çatlak",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Barış Göktürk Fenerbahçe'deki görevini bıraktı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "Aynı başlıkta \"şoke eden\" nitelemesi ile \"yönetiminde çatlak\" vurgusu birleşip kriz yönünü gösteriyor; başka kurum istifayı bunlarsız veriyor.",
+   "alternative_explanation": "Fikir ayrılıkları sonradan istifa edenin sözleriyle doğrulanmış; vurgu olguya dayanıyor olabilir.",
+   "missing_context": [
+    "Kulüp yönetiminin o saatteki açıklaması"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Aziz Yıldırım’ı başkanlığa ikna eden ve seçimde lehine adaylıktan çekilen",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "İstifa, seçim sürecindeki ittifakla birlikte anlatılıyor; bunun geniş bir bağlam mı yoksa kişisel arka plan mı olduğu belirsiz.",
+   "alternative_explanation": "Kişiyi tanıtan kısa bir özgeçmiş bilgisi olabilir.",
+   "missing_context": [
+    "Seçim sürecinin haber gövdesinde nasıl işlendiği"
+   ]
+  }
+ ]
+}

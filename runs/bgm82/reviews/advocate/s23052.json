@@ -1,0 +1,232 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "28 şüphelinin gözaltına alındığı soruşturmada kritik karar!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eyüpsultan Belediye Başkanı Mithat Bülent Özmen'e ev hapsi şartıyla tahliye",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana eylem iki başlıkta da tahliye. Takvim soruşturmanın genişliğini, Evrensel başkanlık sıfatını ve ev hapsi şartını veriyor; bunlar ayrı boyut mu, arka plan ayrıntısı mı belirsiz.",
+   "alternative_explanation": "Şüpheli sayısı ve tahliye şartı ortak haberin ek ayrıntıları olabilir.",
+   "missing_context": [
+    "Haberlerin tam metni"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eski Eyüpsultan Belediye Başkanı Özmen",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Eyüpsultan Belediye Başkanı Mithat Bülent Özmen tahliye edildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "DHA \"eski\", Sol \"Belediye Başkanı\" diyor; bu fark görevin sürüp sürmediğine ilişkin bir yargı taşıyabilir.",
+   "alternative_explanation": "\"Eski\" sözü görevden uzaklaştırmayı kısaca anlatmak için seçilmiş olabilir.",
+   "missing_context": [
+    "Özmen'in başkanlık sıfatının hukuki durumu"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Yolsuzluk soruşturmasında tutuklu olan ve görevden alınan",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Belediyeye yönelik soruşturma kapsamında gözaltına alınıp tutuklanan ve İçişleri Bakanlığı tarafından görevinden uzaklaştırılan",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı süreç TGRT'de \"yolsuzluk soruşturması\" ve \"görevden alınan\", BirGün'de \"belediyeye yönelik soruşturma\" ve \"görevinden uzaklaştırılan\" sözleriyle anlatılıyor; ilk seçim daha suçlayıcı ve kesin bir çağrışım taşıyor.",
+   "alternative_explanation": "\"Yolsuzluk\" suçlama türünü kısaltıyor, \"görevden alınan\" da gündelik karşılık olarak kullanılıyor olabilir.",
+   "missing_context": [
+    "İçişleri Bakanlığı kararının özgün ifadesi"
+   ]
+  },
+  {
+   "card_id": "thematic-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Mithat Bülent Özmen tahliye edildi",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "suç örgütü, rüşvet ve ihaleye fesat karıştırma suçlamaları kapsamında yürütülen soruşturmada yeni bir gelişme yaşandı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Takvim tahliyeyi çok şüpheli bir belediye soruşturmasının aşaması olarak sunuyor.",
+   "alternative_explanation": "Soruşturma bilgisi tahliyeyi anlamak için gerekli arka plandır.",
+   "missing_context": [
+    "Soruşturmanın diğer şüphelilerine ilişkin kararlar"
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Yalnızca art ardalığa dayanan açık bir neden-sonuç iddiası yok.",
+   "alternative_explanation": "Haberler gözaltı, tutuklama ve tahliye sırasını aktarıyor.",
+   "missing_context": [
+    "Tahliye gerekçesi"
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Eyüpsultan Belediye Başkanı Mithat Bülent Özmen tahliye edildi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Haber tek kişiyle sınırlı, fakat verilen malzeme başka belediyelerdeki benzer örnekleri göstermiyor.",
+   "alternative_explanation": "Tek kişi hakkındaki karar doğal olarak tek kişi üzerinden veriliyor.",
+   "missing_context": [
+    "Diğer belediye soruşturmalarına ilişkin veri"
+   ]
+  }
+ ]
+}

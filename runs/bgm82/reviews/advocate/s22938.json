@@ -1,0 +1,258 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Akın Gürlek, Tayfun Kahraman hakkında AYM'nin ikinci kez verdiği ihlal kararının 'yerine getirildiğini' iddia etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu! Tayfun Kahraman sorusuna cevap",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "İki başlık da bakanın aynı açıklamasını veriyor; soL'un ana fiili \"iddia etti\", Akit'inki \"nokta koydu\". soL ihlal kararının ikinci kez verilmesini öne çıkarıyor. Akit AYM kararını anmadan bakanın tartışmayı bitiren yanıtını öne alıyor.",
+   "alternative_explanation": "Akit AYM kararını haberin içinde vermiş olabilir; başlık yalnızca kısa tutulmuş olabilir.",
+   "missing_context": [
+    "Akit haberinin spotu ve tam metni"
+   ]
+  },
+  {
+   "card_id": "word-choice",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "'yerine getirildiğini' iddia etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu!",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Aynı açıklama soL'da \"iddia etti\", Akit'te \"nokta koydu\" sözüyle aktarılıyor. İlki söze kuşkuyla yaklaşıyor, ikincisi onu son söz gibi gösteriyor.",
+   "alternative_explanation": "\"İddia etti\", tartışmalı bir hukuki savı atfetmek için kullanılan olağan bir fiil olabilir.",
+   "missing_context": [
+    "Kurumların başka bakan açıklamalarında kullandığı fiiller"
+   ]
+  },
+  {
+   "card_id": "labeling",
+   "verdict": "uncertain",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Gezi Direnişi davası hükümlüsü Tayfun Kahraman",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Gezi davası tutuklusu Tayfun Kahraman",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Kahraman soL'da \"hükümlü\", Evrensel'de \"tutuklu\" diye anılıyor. İki söz hukuki durumu farklı gösteriyor; bunun meşruiyet yargısı mı, teknik bir fark mı olduğu belirsiz.",
+   "alternative_explanation": "İki söz de yargı sürecindeki konumu tanımlıyor ve birbirinin yerine kullanılmış olabilir.",
+   "missing_context": [
+    "Kahraman'ın açıklama günündeki hukuki durumu"
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu!",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Akın Gürlek'ten Tayfun Kahraman kararı açıklaması",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "Akit açıklamayı kendi sözüyle tartışmayı bitiren bir yanıt gibi sunuyor. Habertürk aynı olayı yalnızca \"açıklaması\" diyerek veriyor.",
+   "alternative_explanation": "\"Nokta koymak\", net bir yanıt verildiğini anlatan yaygın bir deyimdir.",
+   "missing_context": [
+    "Açıklamanın ardından tartışmanın sürüp sürmediği"
+   ]
+  },
+  {
+   "card_id": "metaphorical-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek nokta koydu!",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "\"Nokta koydu\" mecazlı bir deyim, ancak kalıplaşmış durumda; taraflara düşman, hastalık ya da savunma gibi roller yüklemiyor.",
+   "alternative_explanation": "Deyim günlük dilde \"sonlandırmak\" anlamında yerleşiktir.",
+   "missing_context": [
+    "Mecazı sürdüren başka ifadeler"
+   ]
+  },
+  {
+   "card_id": "spin",
+   "verdict": "supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "AYM'nin ikinci kez verdiği ihlal kararının 'yerine getirildiğini' iddia etti",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Adalet Bakanı Gürlek mahkemenin AYM’nin ihlal kararının gereğini yerine getirdiğini iddia etti.",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Bakan Gürlek'ten Tayfun Kahraman açıklaması: İhlal kararının gereği yerine getirildi",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "satisfied",
+     "evidence_indices": [
+      2
+     ]
+    }
+   ],
+   "mechanism": "soL bakanın sözünü tırnakla ayırıyor, \"iddia etti\" fiilini spotta yineliyor ve ihlalin ikinci kez verildiğini öne çıkarıyor. Bu seçimler açıklamaya mesafe koyma yönünde birleşiyor; Haberler aynı açıklamayı bunlar olmadan veriyor.",
+   "alternative_explanation": "Tırnak ve \"iddia etti\", tartışmalı bir savı doğru biçimde kaynağına bağlama yöntemi olabilir.",
+   "missing_context": [
+    "Haberin tam metni"
+   ]
+  }
+ ]
+}

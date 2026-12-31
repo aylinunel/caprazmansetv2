@@ -1,0 +1,146 @@
+{
+ "role": "advocate",
+ "assessments": [
+  {
+   "card_id": "affect-heuristic",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "samimi bir sohbet gerçekleştirdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Olumlu bir hava aktarılıyor, fakat bu duyguya dayanan bir risk ya da yarar tahmini bulunmuyor.",
+   "alternative_explanation": "Sözcük, buluşmanın havasını betimliyor olabilir.",
+   "missing_context": [
+    "Duyguya bağlanan bir değerlendirme"
+   ]
+  },
+  {
+   "card_id": "halo-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "hatıra fotoğrafı çektiren Erdoğan, çocuklara harçlık verdi ve bir bebeği sevdi",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Sıcak davranışlar anlatılıyor; bunlardan yönetim becerisi gibi ayrı bir alana olumlu yargı taşınmıyor.",
+   "alternative_explanation": "Haber yalnızca ziyarette olanları aktarıyor olabilir.",
+   "missing_context": [
+    "Ziyaretten çıkarılan ayrı bir olumlu yargı"
+   ]
+  },
+  {
+   "card_id": "framing-effect",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Ankara'da gönül buluşması",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "Cumhurbaşkanı Erdoğan vatandaşlarla sohbet etti",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Aynı ziyaret sıcak ya da düz bir dille veriliyor; bu farka bağlı bir tercih ya da yargı yok.",
+   "alternative_explanation": "Kurumların başlık üslubu farklı olabilir.",
+   "missing_context": [
+    "Sunuma bağlı bir değerlendirme değişikliği"
+   ]
+  },
+  {
+   "card_id": "salience-bias",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Minik kızın elini öptüğü anlar kamerada",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Duygusal bir görüntü öne çıkarılıyor, ancak buna dayandırılan bir sonuç metinde yok.",
+   "alternative_explanation": "Görüntü, ziyaretin haber değeri taşıyan bir anı olarak seçilmiş olabilir.",
+   "missing_context": [
+    "Görüntünün bir yargıyı etkilediğini gösteren kanıt"
+   ]
+  }
+ ]
+}

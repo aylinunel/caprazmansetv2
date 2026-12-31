@@ -59,8 +59,8 @@ def write_atomic(path: Path, data: bytes) -> None:
         raise
 
 
-def event_inputs(build: Path, top: int, since: str = "", skip: frozenset[str] = frozenset()) -> list[dict[str, Any]]:
-    """The top most-covered events, only those first seen on or after since (YYYY-MM-DD) and not in skip."""
+def event_inputs(build: Path, top: int, since: str = "", skip: frozenset[str] = frozenset(), until: str = "9999") -> list[dict[str, Any]]:
+    """The top most-covered events, only those first seen from since to until (YYYY-MM-DD, both included) and not in skip."""
     core = _load(build / "core.bin")
     packs = core["meta"]["packs"]
     arts: dict[str, dict] = {}
@@ -76,7 +76,7 @@ def event_inputs(build: Path, top: int, since: str = "", skip: frozenset[str] = 
                     arts[i]["l"] = lede
     lean = {s["s"]: s.get("lean") for s in core.get("S", [])}
     active = set(core["meta"]["v2"]["activeSet"])
-    events = sorted((e for e in core["E"] if e["f"] >= since and e["i"] not in skip), key=lambda e: (-len(e["s"]), -e["n"], e["i"]))[:top]
+    events = sorted((e for e in core["E"] if since <= e["f"][:10] <= until and e["i"] not in skip), key=lambda e: (-len(e["s"]), -e["n"], e["i"]))[:top]
     out = []
     for e in events:
         first: dict[str, dict] = {}
@@ -452,6 +452,7 @@ def main() -> None:
     p.add_argument("--media-run", type=Path, help="pack: the media run folder whose explanations to merge into BGM")
     p.add_argument("--since", default="", help="inputs: add the top events first seen on or after this day (YYYY-MM-DD) "
                                               "to the run's inputs.jsonl, keeping the events it already holds")
+    p.add_argument("--until", default="9999", help="inputs: last first-seen day to take (YYYY-MM-DD)")
     p.add_argument("--tasks-dir", type=Path, help="tasks: write here instead of <run>/tasks (keeps earlier batches)")
     p.add_argument("--allow-invalid", action="store_true",
                    help="apply/pack: write results even when an explain file is invalid (default: exit 2, nothing written)")
@@ -468,7 +469,7 @@ def main() -> None:
     a.run.mkdir(parents=True, exist_ok=True)
     if a.cmd == "inputs":
         held = _inputs(a.run) if a.since and (a.run / "inputs.jsonl").exists() else []
-        items = event_inputs(a.build, a.top, a.since, frozenset(x["event"] for x in held))
+        items = event_inputs(a.build, a.top, a.since, frozenset(x["event"] for x in held), a.until)
         (a.run / "inputs.jsonl").write_text("".join(json.dumps(x, ensure_ascii=False) + "\n" for x in held + items))
         print(json.dumps({"events": len(items), "maxChars": max(len(x["text"]) + len(x["context"]) for x in items)}))
     elif a.cmd == "tasks":

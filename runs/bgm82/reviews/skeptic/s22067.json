@@ -1,0 +1,187 @@
+{
+ "role": "skeptic",
+ "assessments": [
+  {
+   "card_id": "emphasis-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1. dönem 2. ortak yazılı sınav tarihleri belli oldu",
+     "kind": "behavioral"
+    },
+    {
+     "source": "text",
+     "quote": "MEB, ikinci ortak yazılı sınav takvimini açıkladı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0,
+      1
+     ]
+    }
+   ],
+   "mechanism": "Ana yüklemler: TRT Haber \"belli oldu\", Karar \"açıkladı\". Her ikisinin de ana iddiası sınav tarihlerinin duyurulması; farklı bir boyut öne alınmıyor.",
+   "alternative_explanation": "Sınıf, ay ve yıl gibi eklemeler ayrıntı düzeyinde.",
+   "missing_context": [
+    "Tarih dışında bir yönü öne alan başlık yok."
+   ]
+  },
+  {
+   "card_id": "loaded-language",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "öğrencileri ikinci yazılı sınav heyecanı sardı",
+     "kind": "statement"
+    },
+    {
+     "source": "text",
+     "quote": "Ortak yazılı tarihleri açıklandı",
+     "kind": "behavioral"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "satisfied",
+     "evidence_indices": [
+      1
+     ]
+    }
+   ],
+   "mechanism": "\"Sınav heyecanı\" kalıplaşmış bir söz; sınav takvimini iyi ya da kötü diye nitelemiyor.",
+   "alternative_explanation": "Okul haberlerinde sık kullanılan nötr bir giriş.",
+   "missing_context": [
+    "Takvimi değerlendiren bir sıfat bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "causal-overclaim",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "1. dönem 2. ortak yazılı sınav tarihlerini açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Metinler tarih bildiriyor; bir şeyin başka bir şeye yol açtığını söyleyen cümle yok.",
+   "alternative_explanation": "Takvim duyurusu nedensellik iddiası gerektirmiyor.",
+   "missing_context": [
+    "Açık bir neden-sonuç cümlesi."
+   ]
+  },
+  {
+   "card_id": "episodic-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "Milli Eğitim Bakanlığı'nın takvimine göre ülke genelinde aynı gün ortak sınavlar yapılıyor",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "satisfied",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    }
+   ],
+   "mechanism": "Haber tek bir kişi ya da olay üzerinden kurulmuyor; ülke genelindeki uygulamayı açıkça anlatıyor.",
+   "alternative_explanation": "Kurumsal takvim haberi, konuyu zaten genel düzeyde veriyor.",
+   "missing_context": [
+    "Tek bir öğrenci ya da okul örneği bulunmuyor."
+   ]
+  },
+  {
+   "card_id": "responsibility-framing",
+   "verdict": "not_supported",
+   "evidence": [
+    {
+     "source": "text",
+     "quote": "MEB, ikinci ortak yazılı sınav takvimini açıkladı",
+     "kind": "statement"
+    }
+   ],
+   "necessary_conditions": [
+    {
+     "condition_index": 0,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 1,
+     "status": "contradicted",
+     "evidence_indices": [
+      0
+     ]
+    },
+    {
+     "condition_index": 2,
+     "status": "unknown",
+     "evidence_indices": []
+    }
+   ],
+   "mechanism": "Belirsiz bir sorumluluk ya da soruşturma yok; MEB yalnız yaptığı duyurunun öznesi.",
+   "alternative_explanation": "Etken cümle, kurumun gerçek işlemini bildiriyor.",
+   "missing_context": [
+    "Sorumluluğu tartışılan bir olay bulunmuyor."
+   ]
+  }
+ ]
+}
