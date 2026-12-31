@@ -40,3 +40,9 @@ guessed from a first name. `left_out` names the rows removed and why.
 
 `municipality_changes.tsv` is also published on the site (build key `MC`, Örüntüler › Hangi belediye el değiştirdi). When you refresh it, set
 `changes_checked` in `municipalities.json` to the day the search was done.
+
+## woman_job_topics.tsv
+Headline id and what its story is about, for every headline that writes "kadın" before a listed job (measure `18_titles`):
+`first` (first or only woman to do something), `crime` (attack, accident, crime or punishment), `support` (grant, training, meeting or
+campaign), `other`, and `none` for a false match, where the woman and the job are two people. One AI read each story once on
+31 December 2026; nobody has checked the labels. No headline text is stored. Headlines collected later count as `unread` until somebody adds them.

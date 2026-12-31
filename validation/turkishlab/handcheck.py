@@ -1,6 +1,6 @@
 """Hand checks, paired labelling and the publication gate for the lab (plan: .10x/specs/2026-12-21-gate-plan.md).
 
-python -m validation.turkishlab.handcheck sample --measure 2|3|5|9|11|13|15 --n 200 --out DIR   sheet for two coders
+python -m validation.turkishlab.handcheck sample --measure 2|3|5|9|11|13|15|17|18 --n 200 --out DIR   sheet for two coders
 python -m validation.turkishlab.handcheck agree --a A.csv --b B.csv [--key K.csv] [--record]
 python -m validation.turkishlab.handcheck pairs --n 300 --out DIR                    headline pairs for "which is more loaded?"
 python -m validation.turkishlab.handcheck bt --in judged.csv                         Bradley-Terry score per outlet
@@ -25,7 +25,8 @@ from capraz_pipeline.aix import _load  # noqa: E402 (sys.path is set by .__main_
 REF = REPO / "validation" / "reference"
 LAB, CHECKS, GATES = REF / "turkishlab.json", REF / "turkishlab-handchecks.json", REF / "turkishlab-gates.json"
 MEASURES = {"2": ("2_agency", ("death:", "evidential")), "3": ("3_quotes", ("quote:",)), "5": ("5_grief", ("grief:",)),
-            "9": ("9_excuse", ("excuse",)), "11": ("11_women", ("women:",)), "13": ("13_party", ("party:named",)), "15": ("15_economy", ("price:",))}
+            "9": ("9_excuse", ("excuse",)), "11": ("11_women", ("women:",)), "13": ("13_party", ("party:named",)), "15": ("15_economy", ("price:",)),
+            "17": ("17_death_verb", ("verb:",)), "18": ("18_titles", ("title:",))}
 KAPPA_MIN, PRECISION_MIN, MIN_CODED = 0.6, 0.8, 150  # why these numbers: the gate plan
 
 

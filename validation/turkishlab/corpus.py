@@ -13,15 +13,16 @@ KURMANJI = re.compile(L.KURMANJI)
 
 
 def articles(core: dict, packs: list[dict]) -> dict[str, dict]:
-    """Turkish headlines by id: tr_lower text (’ -> '), outlet, bloc, time (or None). Kurmanji headlines are left out."""
+    """Turkish headlines by id: tr_lower text (’ -> '), outlet, bloc, time and category (or None). Kurmanji headlines are left out."""
     lean = {s["s"]: s.get("lean") for s in core["S"]}
     src = core["meta"]["packs"]["sources"]  # a pack's s indexes this list, not core["FD"]
-    out = {}
+    cats, out = core["meta"]["packs"].get("cats"), {}
     for p in packs:
-        for i, s, t, d in zip(p["i"], p["s"], p["t"], p.get("d") or [None] * len(p["i"])):
+        none = [None] * len(p["i"])
+        for i, s, t, d, c in zip(p["i"], p["s"], p["t"], p.get("d") or none, p.get("c") or none):
             t = tr_lower(t).replace("’", "'")
             if not KURMANJI.match(t):
-                out[i] = {"s": src[s], "bloc": _bloc(lean.get(src[s])) or "unplaced", "t": t, "d": d}
+                out[i] = {"s": src[s], "bloc": _bloc(lean.get(src[s])) or "unplaced", "t": t, "d": d, "c": cats[c] if cats and c is not None else None}
     return out
 
 

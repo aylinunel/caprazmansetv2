@@ -5,6 +5,7 @@ from unittest import mock
 
 from validation.turkishlab import choices as C
 from validation.turkishlab import edits as X
+from validation.turkishlab import naming as N
 
 
 def tags(text, day=None):
@@ -88,6 +89,50 @@ class WomenTest(unittest.TestCase):
         v = C.voices(arts)
         self.assertEqual((v["women"]["named"], v["women"]["all"]["left"]["k"], v["women"]["without_top_person"]), (2, 1, {}))
         self.assertIsNone(C.voices({})["women"]["top_person_share"])
+
+
+class NamingTest(unittest.TestCase):
+    def test_one_death_verb_per_headline(self):
+        for text, want in (("Kazada 3 kişi öldü", "died"), ("Kazada 3 ölü", "died"), ("Evinde ölü bulundu", None), ("İş insanı öldürüldü", "killed"),
+                           ("Usta oyuncu hayatını kaybetti", "lost"), ("2 işçi yaşamını yitirdi", "life"), ("Eski bakan vefat etti", "passed"),
+                           ("Öldürülen gencin annesi hayatını kaybetti", None), ("Meclis toplandı", None)):
+            self.assertEqual(N.death_verb(N.fold(C.tr_lower(text))), want, text)
+
+    def test_job_words(self):
+        for text, want in (("Kadın sürücü kaza yaptı", [("sürücü", "kadın")]), ("Kadın girişimcilere destek", [("girişimci", "kadın")]),
+                           ("Erkek hemşire anlattı", [("hemşire", "erkek")]), ("Sürücü kaza yaptı", [("sürücü", None)]),
+                           ("Gözaltına alınan kadın polise direndi", [("polis", None)]), ("Hâkim karar verdi", [("hakim", None)])):
+            self.assertEqual(N.jobs(C.tr_lower(text)), want, text)
+
+    @staticmethod
+    def corpus(heads):
+        """heads: (event, outlet, text). One day, every outlet placed left."""
+        arts = {f"h{i}": {"s": o, "bloc": "left", "t": C.tr_lower(t), "d": "2026-09-01T10:00:00Z", "c": "gundem"} for i, (_, o, t) in enumerate(heads)}
+        events = {}
+        for i, (e, _, _) in enumerate(heads):
+            events.setdefault(e, []).append(f"h{i}")
+        return {"E": [{"i": e, "a": a} for e, a in events.items()]}, arts
+
+    def test_an_outlet_is_compared_with_the_others_in_the_same_events(self):
+        core, arts = self.corpus([(e, o, t) for e in range(4) for o, t in (("a", "3 kişi öldü"), ("b", "3 kişi hayatını kaybetti"), ("c", "3 kişi öldü"))]
+                                 + [(9, o, "2 kişi öldü") for o in "abc"])
+        with mock.patch.object(N, "MIN_EVENTS", 4):
+            d = N.deaths(core, arts, reps=20)
+        self.assertEqual((d["events"], d["split_events"], d["headlines"]), (5, 4, 12))  # the event with one verb says nothing
+        self.assertEqual((d["outlets"]["b"]["verbs"]["lost"]["own"], d["outlets"]["b"]["verbs"]["lost"]["others"]), (1.0, 0.0))
+        self.assertEqual(d["outlets"]["a"]["verbs"]["died"]["others"], 0.5)
+
+    def test_a_copied_report_is_one_story_and_a_false_match_is_none(self):
+        core, arts = self.corpus([(1, "a", "Kadın sürücü takla attı"), (1, "b", "Takla atan kadın sürücü kurtuldu"), (2, "a", "Kadın sürücü ödül aldı"),
+                                  (3, "a", "Kadın sürücü yanlış eşleşme"), (4, "a", "Erkek sürücü konuştu")])
+        t = N.titles(core, arts, {"h0": "crime", "h3": "none"})
+        self.assertEqual((t["woman"], t["woman_stories"], t["man_stories"]), (3, 2, 1))
+        self.assertEqual((t["topics"]["crime"], t["topics"]["unread"]), (1, 1))
+
+    def test_topic_labels_are_known_and_hold_no_text(self):
+        got = N.topics()
+        self.assertFalse(set(got.values()) - {*N.TOPICS, "none"})
+        self.assertTrue(all(len(i) == 12 and " " not in i for i in got))
 
 
 class EditsTest(unittest.TestCase):
@@ -176,6 +221,14 @@ class RunTest(unittest.TestCase):
         for cut in ("all", "without_top_person"):  # "erkekten daha seyrek"
             v = women["speaks_when_named"]
             self.assertLess(pooled(v["women"][cut]), pooled(v["men"][cut]), cut)
+        verbs, titles = d["17_death_verb"], d["18_titles"]
+        self.assertGreater(verbs["sides"]["passed"]["within_event"]["ci95"][0], 0)  # "vefat etti sağda daha sık", in the same events too
+        self.assertGreater(rate(verbs["sides"]["passed"], "right"), rate(verbs["sides"]["passed"], "left"))
+        self.assertLess(verbs["sides"]["life"]["within_event"]["ci95"][1], 0)  # "yaşamını yitirdi solda"
+        self.assertGreater(verbs["sides"]["martyr"]["within_event"]["ci95"][0], 0)  # "şehit oldu sağda"
+        self.assertGreater(titles["woman_stories"], 5 * titles["man_stories"])  # "neredeyse hep kadın"
+        for job, topic in (("sürücü", "crime"), ("girişimci", "support")):  # "en çok kaza ve kavga", "en çok destek"
+            self.assertEqual(max(titles["jobs"][job]["topics"], key=titles["jobs"][job]["topics"].get), topic, job)
         self.assertLess(edits["compared"] / edits["stories"], 0.05)  # "sözü değişen az"
         self.assertLess(abs(pooled(edits["harder"]["blocs"]) - pooled(edits["softer"]["blocs"])), 0.05)  # "neredeyse aynı sayıda"
         self.assertLess(edits["mean_change_ci95"][1], 0)  # "çok küçük bir yumuşama"
