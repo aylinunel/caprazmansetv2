@@ -9,7 +9,7 @@ var OR_PAGES = {
   once: { finds: function () { return [orFindLead(), orFindFollow(), orFindBlocLag()]; }, ex: "hiz" },
   yuklu: { finds: function () { return [kuFindMean(), kuFindTopics(), orFindRange(), orFindWords(), orFindGap()]; }, ex: "dil" },
   teknik: { finds: function () { return [orFindTop20(), orFindStyle(), orFindYZConcepts(), orFindYZWording(), orFindYZHeat(), orFindYZWhere()]; } },
-  sozcuk: { finds: function () { return [szEconomy(), szDeaths(), szExcuse(), szWomen(), szTitles(), szEdits()]; }, list: szIntro },
+  sozcuk: { finds: function () { return [szEconomy(), szDeaths(), szExcuse(), szWomen(), szTitles(), szEdits()]; }, list: szIntro, jump: true },
   sorumlu: { finds: function () { return [orFindBlame(), orFindDims(), orFindTrend()]; }, note: v7CodedNote, ex: "anlati" },
   parti: { page: pgParti },
   belediye: { finds: function () { return [beTime(), beFlow(), beMap(), beList(), D.HC && szParty()]; }, cap: beCap }
@@ -79,6 +79,29 @@ function orList(finds, title, cap) {
 /* n: the number of the first finding; html: what stands under the question instead of the finding block */
 function orQuestion(f, n, html) { return '<div class="or-q">' + pHead(n + " · " + f.t, f.q) + (html || findingBlock(f)) + "</div>"; }
 function orFinds(finds) { return finds.map(function (f, i) { ORD.f[f.id] = f; return orQuestion(f, i + 1); }).join(""); }
+/* A long page's way around (OR_PAGES jump): the questions in a bar that stays under the header and marks the one being
+   read, and a step to the next question at the end of each. Both are plain data-or-go links. */
+function orJump(F) {
+  return '<nav class="or-jump" aria-label="Bu sayfadaki sorular">' + F.map(function (f, i) { return '<a class="chip"' + orGoAttr(f.id) + "><b>" + (i + 1) + "</b> " + f.t + "</a>"; }).join("") + "</nav>";
+}
+function orSteps(F) {
+  return F.map(function (f, i) {
+    var n = F[i + 1]; ORD.f[f.id] = f;
+    return orQuestion(f, i + 1, findingBlock(f) + (n ? '<p class="or-next"><a class="lnk"' + orGoAttr(n.id) + "><small>Sıradaki soru</small> " + n.q + ' <span aria-hidden="true">↓</span></a></p>' : ""));
+  }).join("");
+}
+/* The question under the bar is the last one whose heading has passed it. */
+function orSpy() {
+  var bar = document.querySelector("#view .or-jump"); if (!bar) return;
+  var at = null, line = bar.getBoundingClientRect().bottom + 80;
+  [].forEach.call(document.querySelectorAll("#view .or-q"), function (q) { if (q.getBoundingClientRect().top < line) at = q.querySelector(".v7-find"); });
+  [].forEach.call(bar.children, function (a) {
+    var on = !!at && a.getAttribute("data-or-go") === at.id; if (on === a.hasAttribute("aria-current")) return;
+    if (!on) return a.removeAttribute("aria-current");
+    a.setAttribute("aria-current", "true"); bar.scrollLeft = a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2;
+  });
+}
+addEventListener("scroll", orSpy, { passive: true });
 function orEnd(list) {
   return '<section class="or-ex">' + pHead("Örnekler", "Örnek olaylar") + '<p class="or-exs">Bu sayfadaki bulguları gösteren üç olay.</p><div class="xcards">' + cards(list) + "</div></section>";
 }
@@ -86,7 +109,7 @@ function orPage(p, q) {
   var sec = secFor(p), t = tabOf(sec, q), tb = sec.tabs.filter(function (x) { return x[0] === t; })[0], g = OR_PAGES[t], F = g.finds ? g.finds().filter(Boolean) : [];
   ORD.at = p + "?t=" + t; ORD.f = {};
   return '<div class="wrap page or"><div class="phead"><h1>' + tb[2] + '</h1><p class="lede">' + tb[3] + "</p>" + (g.note ? g.note() : "") + "</div>" +
-    (g.page ? g.page() : (g.list || orList)(F, "", g.cap && g.cap()) + orFinds(F)) + (g.ex ? orEnd(orExamples(g.ex)) : "") + "</div>";
+    (g.page ? g.page() : (g.list || orList)(F, "", g.cap && g.cap()) + (g.jump ? orJump(F) + orSteps(F) : orFinds(F))) + (g.ex ? orEnd(orExamples(g.ex)) : "") + "</div>";
 }
 /* Bring a finding (its question first) to the top; also the target of an address with f=. */
 function orShow(id) {
