@@ -222,10 +222,15 @@ class RunTest(unittest.TestCase):
             v = women["speaks_when_named"]
             self.assertLess(pooled(v["women"][cut]), pooled(v["men"][cut]), cut)
         verbs, titles = d["17_death_verb"], d["18_titles"]
-        self.assertGreater(verbs["sides"]["passed"]["within_event"]["ci95"][0], 0)  # "vefat etti sağda daha sık", in the same events too
-        self.assertGreater(rate(verbs["sides"]["passed"], "right"), rate(verbs["sides"]["passed"], "left"))
-        self.assertLess(verbs["sides"]["life"]["within_event"]["ci95"][1], 0)  # "yaşamını yitirdi solda"
-        self.assertGreater(verbs["sides"]["martyr"]["within_event"]["ci95"][0], 0)  # "şehit oldu sağda"
+        page = verbs["page"]
+        self.assertLess(page["left_right"]["ci95"][0], 0)  # "siyasetten çok alışkanlık": no left-right gap in the same events
+        self.assertGreater(page["left_right"]["ci95"][1], 0)
+        blocs = [{o["bloc"] for o in page["outlets"].values() if pick(o["ci95"])} for pick in (lambda c: c[0] > 0, lambda c: c[1] < 0)]
+        for seen in blocs:  # "sol ve sağ kurumlar çizginin iki yanında da var"
+            self.assertTrue({"left", "right"} <= seen, seen)
+        passed = page["passed"]["sides"]  # "vefat etti sağda daha sık görünüyor, ama sayılar çok küçük"
+        self.assertGreater(passed["right"]["k"] / passed["right"]["n"], passed["left"]["k"] / passed["left"]["n"])
+        self.assertLess(page["passed"]["events"], 60)
         self.assertGreater(titles["woman_stories"], 5 * titles["man_stories"])  # "neredeyse hep kadın"
         for job, topic in (("sürücü", "crime"), ("girişimci", "support")):  # "en çok kaza ve kavga", "en çok destek"
             self.assertEqual(max(titles["jobs"][job]["topics"], key=titles["jobs"][job]["topics"].get), topic, job)

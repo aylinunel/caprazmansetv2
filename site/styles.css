@@ -2712,6 +2712,17 @@ kbd{font-family:var(--ff-m);font-size:var(--fs-s);padding:1px 5px;border:1px sol
 /* Örüntüler › Hangi sözcüğü seçiyor (sozcuk.js). --sz1..3: one hue, strongest word first (…t: text on it); --sz-cool against --sz-warm: two directions */
 .or{--sz1:#7E3505;--sz1t:#FFFDF7;--sz2:#C96F22;--sz2t:#1B1813;--sz3:#DD9A4C;--sz3t:#1B1813;--sz-cool:#007C5E;--sz-warm:#B45309}
 :root[data-theme="dark"] .or{--sz1:#F5B547;--sz1t:#1B1813;--sz2:#C27D1C;--sz2t:#1B1813;--sz3:#875614;--sz3t:#FFFDF7;--sz-cool:#23A094;--sz-warm:#D97C0B}
+.sz-grp{font-size:var(--fs-s);font-weight:600;margin:14px 0 6px;color:var(--ink)}
+.sz-grp small,.sz-card h5 small{font-weight:400;color:var(--ink2)}
+.sz-out i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.sz-card{margin-top:14px;padding:14px 16px;border:1px solid var(--line2);border-radius:var(--r)}
+.sz-card h5{font-size:var(--fs-m);margin:0 0 10px}
+.sz-card p{font-size:var(--fs-m);color:var(--ink2);margin:10px 0 0}
+.sz-sq{display:grid;gap:8px;margin-top:10px}
+.sz-sq>div{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:var(--fs-s)}
+.sz-sqs{display:flex;flex-wrap:wrap;gap:3px}
+.sz-sqs i{width:14px;height:14px;border-radius:3px;box-shadow:inset 0 0 0 2px var(--c)}
+.sz-sqs i.on{background:var(--c)}
 .sz-h{font-size:var(--fs-m);font-weight:600;margin:22px 0 8px;color:var(--ink)}
 .sz-cap{font-size:var(--fs-s);color:var(--ink2);margin:8px 0 0}
 .sz-ex{font-size:var(--fs-m);line-height:1.6;color:var(--ink2);margin:0 0 14px;padding-left:12px;border-left:2px solid var(--line2)}

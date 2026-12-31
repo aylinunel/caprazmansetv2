@@ -88,6 +88,74 @@ def deaths(core: dict, arts: dict[str, dict], reps: int = 2000) -> dict:
             "verbs": {k: total[k] for k in keys}, "outlets": outlets}
 
 
+# The three verbs that say only "died", as finite past forms: "ölü bulundu", "vefat", "can verdi" and "şehit" are left out.
+PLAIN = {k: re.compile(p) for k, p in {
+    "died": r"\böldü(?:ler)?\b", "lost": r"\bhayat(?:ını|larını) kaybetti(?:ler)?\b",
+    "life": r"\byaşam(?:ını|larını) yitirdi(?:ler)?\b"}.items()}
+PASSED = {"died": PLAIN["died"], "passed": re.compile(r"\bvefat etti(?:ler)?\b")}
+# "… neden öldü?" asks about a death instead of reporting it
+ASKS = re.compile(r"\b(?:neden|nasıl|niye|niçin|kim|ne zaman|kaç kişi|kaç yaşında|nerede)\s+(?:\S+\s+){0,2}?(?:öldü|hayatını|yaşamını)"
+                  r"|(?:öldü|kaybetti|yitirdi) m[iıuü]\b|(?:öldü|kaybetti|yitirdi)\?"
+                  r"|\b(?:neden|nasıl|niye|kim|ne zaman|kaç yaşında|nerede)\b[^,.!|]{0,30}vefat|vefat etti (?:m[iıuü]\b|mi\b)|vefat etti\?")
+OWN_EVENTS = 30  # split events an outlet needs for a row in death_page
+
+
+def _firsts(core: dict, arts: dict[str, dict], verbs: dict) -> list[dict[str, str]]:
+    """Per event {outlet: verb} from each outlet's first headline that reports a death with exactly one of these verbs."""
+    events = []
+    for e in core["E"]:
+        first = {}
+        for a in sorted((a for a in e["a"] if a in arts), key=lambda a: (arts[a]["d"] or "", a)):
+            t = fold(arts[a]["t"])
+            found = [k for k, r in verbs.items() if r.search(t)]
+            if arts[a]["s"] not in first and len(found) == 1 and not ASKS.search(t):
+                first[arts[a]["s"]] = found[0]
+        if len(first) >= 2:
+            events.append(first)
+    return events
+
+
+def _ci(values: list[float], reps: int) -> list[float]:
+    """95 % bootstrap interval of the mean, events as the unit."""
+    v, rnd = np.array(values), np.random.default_rng(7)
+    boot = [v[rnd.integers(0, len(v), len(v))].mean() for _ in range(reps)]
+    return [round(float(x), 4) for x in np.percentile(boot, [2.5, 97.5])]
+
+
+def death_page(core: dict, arts: dict[str, dict], reps: int = 2000) -> dict:
+    """What the page on death verbs shows: per outlet how much more often it writes "öldü" than the other outlets in the
+    same events, the same between left and right, and who writes "vefat etti" where others write "öldü"."""
+    bloc = {a["s"]: a["bloc"] for a in arts.values()}
+    events = _firsts(core, arts, PLAIN)
+    split = [e for e in events if len(set(e.values())) > 1]
+    own = defaultdict(list)  # outlet -> (writes öldü, the others' öldü share) per split event
+    for e in split:
+        died = sum(v == "died" for v in e.values())
+        for o, v in e.items():
+            own[o].append((v == "died", (died - (v == "died")) / (len(e) - 1)))
+    outlets = {}
+    for o, rows in sorted(own.items()):
+        if len(rows) >= OWN_EVENTS:
+            gaps = [a - b for a, b in rows]
+            outlets[o] = {"n": len(rows), "bloc": bloc[o], "own": round(sum(a for a, _ in rows) / len(rows), 4),
+                          "others": round(sum(b for _, b in rows) / len(rows), 4),
+                          "gap": round(sum(gaps) / len(gaps), 4), "ci95": _ci(gaps, reps)}
+    share = lambda e, side, verb: [e[o] == verb for o in e if bloc[o] == side]  # noqa: E731
+    diff = [sum(r) / len(r) - sum(q) / len(q) for e in events
+            if (q := share(e, "left", "died")) and (r := share(e, "right", "died"))]
+    total = Counter(v for e in events for v in e.values())
+    mixed = [e for e in _firsts(core, arts, PASSED) if len(set(e.values())) == 2]
+    sides = {s: {"k": sum(v == "passed" for e in mixed for o, v in e.items() if bloc[o] == s),
+                 "n": sum(bloc[o] == s for e in mixed for o in e)} for s in ("left", "mid", "right", "unplaced")}
+    return {"events": len(events), "split_events": len(split), "headlines": sum(total.values()),
+            "verbs": {k: total[k] for k in PLAIN}, "outlets": outlets,
+            "blocs": {s: {"k": sum(e[o] == "died" for e in events for o in e if bloc[o] == s),
+                          "n": sum(bloc[o] == s for e in events for o in e)} for s in ("left", "mid", "right")},
+            "left_right": {"events": len(diff), "right_minus_left": round(sum(diff) / len(diff), 4) if diff else None,
+                           "ci95": _ci(diff, reps) if diff else None},
+            "passed": {"events": len(mixed), "sides": sides}}
+
+
 def stories(rows: list[dict]) -> list[list[dict]]:
     """Headlines about one report: same event, or at least three shared word stems covering 55 % of the shorter one, within
     six days of the story's last headline."""
