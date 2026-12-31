@@ -51,9 +51,11 @@ class BuildTest(unittest.TestCase):
             (ref / "editorial.json").write_text(json.dumps({
                 "S": [{"s": s, "n": s.upper(), "lean": v} for s, v in OUTLETS.items()], "_eventMembers": {"s1": story(0)},
                 "_topicNames": {"afet": "Afet"}, "_feeds": [{"s": "o1", "u": "https://o1.com"}], "_themes": [], "B": []}))
+            (ref / "lens-groups.json").write_text("{}")
             out = tmp / "out"
             build(tmp / "root", ref, out, validate=False)
             core = json.loads(gzip.decompress((out / "core.bin").read_bytes()))
+            self.assertEqual(core["LENS"]["params"]["season_days"], 3)   # computed from this build, not the committed file
             hand = [e for e in core["E"] if e.get("hand")]
             self.assertEqual([e["i"] for e in hand], ["s1"])
             self.assertEqual(hand[0]["t"], "Elle başlık")              # supplied text kept
