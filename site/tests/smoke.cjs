@@ -309,7 +309,9 @@ const until = (page, fn, arg, ms = 8000) => page.waitForFunction(fn, arg, { time
     }
     if (/^#\/(gundem|anlatim|siyaset)\?t=/.test(route)) {   /* one shape: question, short answers, then every finding under its own question */
       const bad = await page.evaluate(() => {
-        const heads = [...document.querySelectorAll(".or-q")], rows = [...document.querySelectorAll("[data-or-go]")];
+        const heads = [...document.querySelectorAll(".or-q")], rows = [...document.querySelectorAll("[data-or-go]:not(.or-jump a, .or-next a)")];
+        const bar = document.querySelectorAll(".or-jump a").length;
+        if (bar && (bar !== heads.length || document.querySelectorAll(".or-next a").length !== heads.length - 1)) return `question bar ${bar}, next links for ${heads.length} findings`;
         if (!document.querySelector(".phead h1 + .lede")) return "no question with a line under it";
         if (!heads.length || rows.length !== heads.length) return `${rows.length} short answers for ${heads.length} findings`;
         for (const [i, h] of heads.entries()) {
