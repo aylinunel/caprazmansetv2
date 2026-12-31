@@ -1,5 +1,13 @@
 # Status
 
+## death-verbs-and-job-titles (2026-12-31)
+Phase: **On `claude/kadin-and-death-words`** (`validation/turkishlab/naming.py`, Anlatım › Sözcük seçimi)
+- [x] Measure 17: the verb of a death headline, each outlet against the others in the same events
+- [x] Measure 18: "kadın" or "erkek" before a job, counted by story; the stories' subjects are AI labels (`data/woman_job_topics.tsv`)
+- [x] Left and right: only "vefat etti" is stated. "yaşamını yitirdi" and "şehit oldu" also differ, but not without BirGün
+- [ ] Hand check by two coders (`handcheck sample --measure 17|18`): both gates are closed
+- [ ] New "kadın" headlines count as `unread` until labelled; refresh with `choices --only 17_death_verb 18_titles`
+
 ## data-refresh-25-dec (2026-12-27)
 Phase: **On `claude/cool-noether-183sai`; not merged, not in CM_Final_v2**
 - [x] Anlatı haritası week w17 (19–25 Dec): 20 events; s23877 left out because it mixes two different fires

@@ -1,8 +1,9 @@
-"""python -m validation.turkishlab.choices --data DIR [--backfill-ref origin/backfill-data]
+"""python -m validation.turkishlab.choices --data DIR [--backfill-ref origin/backfill-data] [--only 17_death_verb ...]
 
-Five word choices in Turkish headlines, compared between left- and right-placed outlets that carried the same story:
+Seven word choices in Turkish headlines, compared between left- and right-placed outlets that carried the same story:
 13 whose municipality is named, 15 bad and good economic news, 9 the excuse in a femicide headline, 11 the part women
-play in a headline, 5 how a headline is edited after publication. Writes aggregates only to
+play in a headline, 5 how a headline is edited after publication, 17 the verb for a death, 18 "kadın" before a job
+(naming.py). Writes aggregates only to
 validation/reference/headline-choices.json: no headline text and no person's name.
 """
 import argparse
@@ -13,7 +14,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import edits
+from . import edits, naming
 from .__main__ import REPO, measure, rates, tr_lower  # sets sys.path for biasguard and capraz_pipeline
 from .corpus import articles, event_ids
 
@@ -136,6 +137,10 @@ def tags(t: str, day: str | None = None) -> set[str]:
         out |= {f"{sex}:office"} | ({f"{sex}:speaks"} if speaks else set())
     if out & {"women:victim", "women:relation", "women:office"}:
         out.add("women")
+    if verb := naming.death_verb(naming.fold(t)):
+        out |= {"verb", f"verb:{verb}"}
+    if any(w == "kadın" for _, w in naming.jobs(t)):
+        out.add("title:woman")
     return out
 
 
@@ -178,6 +183,10 @@ def run(core: dict, packs: list[dict], versions: dict | None = None) -> dict:
                      "speaks_when_named": voices(arts),
                      "office_list": {"women": len(WOMEN), "men": len(MEN)}},
     }
+    # these two carry their own dates, because --only can refresh them alone
+    span = {k: out["corpus"][k] for k in ("turkish_headlines", "from", "to")}
+    out["17_death_verb"] = {"corpus": span, **naming.deaths(core, arts), "sides": {k: measure(rows, events, f"verb:{k}", "verb") for k in naming.DEATH}}
+    out["18_titles"] = {"corpus": span, **naming.titles(core, arts)}
     if versions is not None:
         out["5_edits"] = edits.section(versions, lean)
     return out
@@ -188,11 +197,14 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(prog="validation.turkishlab.choices")
     ap.add_argument("--data", type=Path, required=True, help="folder with core.bin and a-*.bin")
     ap.add_argument("--backfill-ref", help="git ref holding the collected runs; without it measure 5 is left out")
+    ap.add_argument("--only", nargs="+", metavar="KEY", help="replace only these sections of the committed file, e.g. 17_death_verb 18_titles")
     a = ap.parse_args(argv)
     packs = sorted(a.data.glob("a-*.bin"))
     if not packs:
         sys.exit(f"no a-*.bin in {a.data}")
     res = run(_load(a.data / "core.bin"), [_load(p) for p in packs], edits.versions(a.backfill_ref) if a.backfill_ref else None)
+    if a.only:
+        res = {**json.loads(OUT.read_text(encoding="utf-8")), **{k: res[k] for k in a.only}}
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(res["corpus"], ensure_ascii=False))
 

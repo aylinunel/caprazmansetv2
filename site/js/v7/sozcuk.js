@@ -1,8 +1,8 @@
-/* Anlatım › Sözcük seçimi: four word choices, from D.HC (validation/turkishlab/choices.py). The tab exists only when
+/* Anlatım › Sözcük seçimi: six word choices, from D.HC (validation/turkishlab/choices.py). The tab exists only when
    the build carries D.HC. Raw counts: each finding says whether its hand check is done (D.WG).
    The sentences state directions ("solda daha sık"); validation/tests/test_choices.py fails when refreshed numbers stop supporting them. */
 var SZ_BLOCS = [["left", "Sol"], ["mid", "Orta"], ["right", "Sağ"]];
-var SZ_GATE = { party: "13_party", economy: "15_economy", excuse: "9_excuse", women: "11_women", edits: "5_edits" };
+var SZ_GATE = { party: "13_party", economy: "15_economy", excuse: "9_excuse", women: "11_women", edits: "5_edits", deaths: "17_death_verb", titles: "18_titles" };
 function szDay(d) { return +d.slice(8, 10) + " " + V3MONTH[+d.slice(5, 7) - 1]; }
 function szHas(m) { return m && m.left && m.mid && m.right && m.left.n && m.mid.n && m.right.n; }
 function szSum(m) { return Object.keys(m).reduce(function (a, b) { return { k: a.k + m[b].k, n: a.n + m[b].n }; }, { k: 0, n: 0 }); }
@@ -37,9 +37,9 @@ function szDots(rows) {
 function szStack(rows, parts) {
   var one = rows.length === 1;
   return vzKey(one ? parts.map(function (p, i) { return { c: p.c, t: p.t + ": " + orPc(rows[0].v[i]) }; }) : parts) + rows.map(function (r) {
-    var thin = one ? "" : r.v.filter(function (v) { return v < .09; }).map(orPc).join(" ");
+    var thin = one ? "" : r.v.filter(function (v) { return v > 0 && v < .09; }).map(orPc).join(" ");
     return '<div class="sz-sr" tabindex="0"' + vzTipAttr("<span class='k'>" + esc(r.label) + " · " + orN(r.n) + " başlık</span>" + parts.map(function (p, i) { return esc(p.t) + ": " + orP(r.v[i]); }).join("<br>")) + "><span>" + esc(r.label) + '</span><span class="sz-bar">' +
-      r.v.map(function (v, i) { return '<i style="flex:' + v.toFixed(4) + " 1 0;background:" + parts[i].c + ";color:" + parts[i].ink + '">' + (v >= .09 ? orPc(v) : "") + "</i>"; }).join("") + '</span><span class="sz-sv">' + thin + "</span></div>";
+      r.v.map(function (v, i) { return !v ? "" : '<i style="flex:' + v.toFixed(4) + " 1 0;background:" + parts[i].c + ";color:" + parts[i].ink + '">' + (v >= .09 ? orPc(v) : "") + "</i>"; }).join("") + '</span><span class="sz-sv">' + thin + "</span></div>";
   }).join("");
 }
 /* One row per measure, the sides as columns; per: 1 for shares, 10000 for headlines in 10 000. */
@@ -50,7 +50,7 @@ function szTable(groups, per) {
   })) + '<p class="sz-cap">Parantez içi %95 aralık: gerçek oranın büyük olasılıkla içinde olduğu sınırlar.</p>';
 }
 function szHow(lines, key) {
-  var H = D.HC.corpus, g = D.WG && D.WG.measures[SZ_GATE[key]];
+  var H = (D.HC[SZ_GATE[key]] || {}).corpus || D.HC.corpus, g = D.WG && D.WG.measures[SZ_GATE[key]];
   return orHow(lines.concat(["Kapsam: " + szDay(H.from) + " – " + szDay(H.to) + ", " + orN(H.turkish_headlines) + " Türkçe başlık. Sol 45’in altı, sağ 55’in üstü; yerleşimi olmayan kurumlar taraf karşılaştırmasına girmez.",
     g && g.public ? "Elle denetim tamam: iki kodlayıcı etiketleri doğruladı." : "Elle denetim yapılmadı: başlıkları sözcük listeleri ayırıyor ve yanılabilir. Sayılar ham sayımdır, kesin bulgu değildir."]), "sinir");
 }
@@ -166,6 +166,68 @@ function szEditRows() {
   return Object.keys(H).map(function (s) { return { s: s, n: H[s].n, hard: H[s].rate, soft: S[s].rate }; }).sort(function (a, b) { return (b.hard - b.soft) - (a.hard - a.soft) || b.n - a.n; });
 }
 
+/* 17. The verb of a death headline: each outlet against the others in the same events. "life" and "martyr" also have a left-right
+   gap, but it goes away without one outlet (BirGün), so only "passed" is stated. */
+var SZ_VERB = [["lost", "hayatını kaybetti"], ["died", "öldü, ölü"], ["life", "yaşamını yitirdi"], ["passed", "vefat etti"], ["martyr", "şehit oldu"], ["killed", "öldürüldü"], ["gave", "can verdi"]];
+function szVerbRows(verb) {
+  var O = D.HC["17_death_verb"].outlets, x = function (s) { return O[s].verbs[verb]; }, word = SZ_VERB.filter(function (v) { return v[0] === verb; })[0][1];
+  var hi = Math.max.apply(null, Object.keys(O).map(function (s) { return Math.max(x(s).own, x(s).others); }));
+  return vzRows(Object.keys(O).sort(function (a, b) { return x(b).own - x(a).own || x(a).others - x(b).others; }).map(function (s) {
+    var v = x(s), b = O[s].bloc, sure = v.gap_ci95[0] > 0 || v.gap_ci95[1] < 0;
+    return { k: s, label: srcName(s), pts: [{ v: 100 * v.own, c: b === "unplaced" ? "var(--ink2)" : "var(--" + b + ")", hollow: b === "unplaced" }], ref: 100 * v.others, span: "ref", val: orPc(v.own),
+      tip: "<span class='k'>" + esc(srcName(s)) + " · “" + word + "”</span>" + orN(O[s].n) + " olayda kendisi " + orP(v.own) + "<br>Aynı olaylarda ötekiler " + orP(v.others) + "<br>" + (sure ? "Fark rastlantıyla kolay açıklanamaz" : "Fark rastlantı olabilir") };
+  }), { min: 0, max: Math.min(100, Math.ceil(10 * hi) * 10), lw: 128, vw: 48, fmt: function (v) { return "%" + v; } });
+}
+function szDeaths() {
+  var X = D.HC["17_death_verb"], P = X && X.sides.passed; if (!X || !szHas(P.blocs) || !Object.keys(X.outlets).length) return null;
+  var O = X.outlets, by = Object.keys(O).sort(function (a, b) { return O[b].verbs.lost.own - O[a].verbs.lost.own; }), hi = by[0], lo = by[by.length - 1], v = function (s) { return O[s].verbs.lost; };
+  return { id: "sozcuk-olum", t: "Ölüm haberleri",
+    q: "Bir ölüm hangi fiille yazılıyor?", a: "Kuruma göre değişiyor; “vefat etti” sağda daha sık.", w: P.within_event,
+    of: "Ölüm başlıklarında “vefat etti” diyenler", bars: szSides(P.blocs),
+    claim: "Aynı ölümleri verirken kurumlar farklı fiil seçiyor. " + esc(srcName(hi)) + " başlıklarının <b>" + orPcS(v(hi).own, "de") + "</b> “hayatını kaybetti” diyor, aynı olaylarda ötekiler <b>" + orPcS(v(hi).others, "de") + "</b>. " +
+      esc(srcName(lo)) + orLoc(srcName(lo)) + " bu oran <b>" + orPc(v(lo).own) + "</b>, ötekilerde <b>" + orPc(v(lo).others) + "</b>.",
+    viz: szEx("Üçü de aynı haberi verebilir: “Kazada 3 kişi <mark>öldü</mark>”, “Kazada 3 kişi <mark>hayatını kaybetti</mark>”, “Kazada 3 kişi <mark>yaşamını yitirdi</mark>”.") +
+      '<div class="or-ctl" role="group" aria-label="Fiil">' + SZ_VERB.map(function (w, i) { return '<button type="button" class="chip" data-sz-verb="' + w[0] + '" aria-pressed="' + !i + '">' + w[1] + "</button>"; }).join("") + "</div>" +
+      vzKey([{ c: "var(--left)", t: "sol" }, { c: "var(--mid)", t: "orta" }, { c: "var(--right)", t: "sağ" }, { c: "var(--ink2)", kind: "o", t: "yerleşimi yok" }]) +
+      '<p class="sz-cap">Nokta: kurumun bu fiili kullandığı başlıkların payı. Dik çizgi: aynı olaylarda ötekilerin payı.</p><div id="sz-verbs">' + szVerbRows("lost") + "</div>" + szSure(P.within_event, "“vefat etti”"),
+    read: "Nokta ile çizgi arası ne kadar açıksa kurum o fiilde ötekilerden o kadar ayrılıyor. Düğmelerle öteki fiillere bakabilirsiniz.",
+    means: "“Öldü” olayı düz söyler, “hayatını kaybetti” yumuşatır, “vefat etti” saygı bildirir. Hiçbiri yanlış değil; ama aynı ölüm için başka fiil seçmek, okura ölene ne kadar yakın durulduğunu sezdirir. Bir kısmı yalnızca kurumun yazım alışkanlığı olabilir.",
+    table: vzTable(["Kurum", "Olay"].concat(SZ_VERB.map(function (w) { return w[1]; })), by.map(function (s) { return [srcName(s), orN(O[s].n)].concat(SZ_VERB.map(function (w) { var y = O[s].verbs[w[0]]; return orPc(y.own) + " (" + orPc(y.others) + ")"; })); })) +
+      '<p class="sz-cap">Parantez içi: aynı olaylarda ötekilerin payı.</p>' + szTable(SZ_VERB.map(function (w) { return { t: w[1], m: X.sides[w[0]].blocs }; }).filter(function (g) { return szHas(g.m); })),
+    how: szHow(["En az üç kurumun verdiği " + orN(X.events) + " ölüm olayının " + orNS(X.split_events, "de") + " en az iki farklı fiil var; grafik bu olaylardaki " + orN(X.headlines) + " başlığa dayanır. Her kurumun ilk başlığı sayılır, iki fiili birden içeren başlık sayılmaz. En az 60 olayı olan kurumlar gösterilir.",
+      "“Öldü” satırına “ölen” ve “3 ölü” de girer. Sol–sağ karşılaştırması yedi fiil için ayrı ayrı yapıldı. “Yaşamını yitirdi” solda, “şehit oldu” sağda daha sık çıktı, ama iki fark da tek bir kurum (BirGün) çıkarılınca kayboluyor; “vefat etti” farkı hangi kurum çıkarılırsa çıkarılsın kalıyor."], "deaths") };
+}
+/* 18. "kadın" before a job. The stories' subjects were read by an AI (data/woman_job_topics.tsv), hence the badge. */
+var SZ_TOPIC = [["crime", "saldırı, kaza, suç", "sz-warm", "raise"], ["support", "destek, eğitim, toplantı", "sz-cool", "raise"], ["first", "“ilk kadın” haberi", "ink", "paper"], ["other", "başka", "line2", "ink"]];
+function szTitles() {
+  var X = D.HC["18_titles"]; if (!X || !X.woman_stories) return null;
+  var all = X.woman_stories + X.man_stories, J = X.jobs, top = Object.keys(J).filter(function (j) { return J[j].woman_stories - J[j].topics.unread >= 15; });
+  var share = function (t) { var n = SZ_TOPIC.reduce(function (a, k) { return a + t[k[0]]; }, 0); return { n: n, v: SZ_TOPIC.map(function (k) { return n ? t[k[0]] / n : 0; }) }; };
+  var row = function (label, t) { var s = share(t); return { label: label, n: s.n, v: s.v }; }, d = J["sürücü"], g = J["girişimci"];
+  return { id: "sozcuk-meslek", t: "Meslek adları",
+    q: "Mesleğin önüne hangi cinsiyet yazılıyor?", a: "Neredeyse hep “kadın”; “erkek” çok seyrek.", s: "Sol–sağ değil, kadın–erkek karşılaştırması",
+    of: "Mesleğin önüne cinsiyet yazan haberler", bars: [{ t: "“Kadın”", k: X.woman_stories, n: all, c: "var(--ink)" }, { t: "“Erkek”", k: X.man_stories, n: all, c: "var(--muted)" }],
+    claim: "Başlıklar <b>" + orN(X.woman_stories) + "</b> haberde mesleğin önüne “kadın”, yalnız <b>" + orN(X.man_stories) + "</b> haberde “erkek” yazdı." +
+      (d && g ? " “Kadın sürücü” en çok kaza ve kavga haberinde (<b>" + orN(d.woman_stories) + "</b> haberin <b>" + orNS(d.topics.crime) + "</b>), “kadın girişimci” en çok destek haberinde (<b>" + orN(g.woman_stories) + "</b> haberin <b>" + orNS(g.topics.support) + "</b>) geçiyor." : ""),
+    viz: szEx("“<mark>Kadın sürücü</mark> kaza yaptı” cinsiyeti yazıyor; “Sürücü kaza yaptı” yazmıyor.") +
+      '<h4 class="sz-h">“Kadın” yazılan haberler neyle ilgili? ' + yzBadge() + "</h4>" + szStack([row("Tümü", X.topics)].concat(top.map(function (j) { return row(j, J[j].topics); })), SZ_TOPIC.map(function (k) { return { t: k[1], c: "var(--" + k[2] + ")", ink: "var(--" + k[3] + ")" }; })) +
+      '<p class="sz-cap">En az 15 haberi olan meslekler. Haberlerin konusunu bir yapay zekâ tek tek okuyarak ayırdı; elle denetlenmedi.</p>',
+    read: "Her satır bir meslek, her renk haber konusu. Aynı haberi veren kurumlar tek haber sayıldı; yoksa çok kopyalanan bir haber bütün satırı doldururdu.",
+    means: "Cinsiyet yalnız kadınlarda yazılınca, mesleğin “olağan” sahibi erkekmiş gibi görünür. Sayılar bunun nedenini söylemez: bazı mesleklerde kadın azdır ve “ilk kadın” haberi tam da bunu anlatır, bazı haberlerde ise (kadın girişimcilere destek gibi) cinsiyet haberin konusudur.",
+    table: vzTable(["Meslek", "Mesleği anan başlık", "“Kadın” (haber)", "“Erkek” (haber)"].concat(SZ_TOPIC.map(function (k) { return k[1]; })), Object.keys(J).map(function (j) { return [j, orN(J[j].named), orN(J[j].woman_stories), orN(J[j].man_stories)].concat(SZ_TOPIC.map(function (k) { return orN(J[j].topics[k[0]]); })); })),
+    how: szHow([orN(X.jobs_listed) + " meslek ve görev adı arandı; adı geçen başlık " + orN(X.named) + ". Spor haberleri sayılmadı, çünkü orada “kadın” ve “erkek” takım adıdır. “Kadın” ya da “erkek” sözcüğü mesleğin hemen önünde olmalı.",
+      "Aynı olaydaki ya da altı gün içinde sözcüklerinin çoğu ortak olan başlıklar tek haber sayıldı. İki mesleği birden anan haber iki kez sayılır.",
+      "“Gözaltına alınan kadın polise direndi” gibi, kadın ile meslek sahibinin ayrı kişiler olduğu başlıklar çıkarıldı." + (X.topics.unread ? " Konusu henüz okunmamış " + orN(X.topics.unread) + " haber grafikte yok." : "")], "titles") };
+}
+function szWire(root) {
+  if (root._sz) return; root._sz = 1;
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest && ev.target.closest("[data-sz-verb]"); if (!b) return;
+    [].forEach.call(root.querySelectorAll("[data-sz-verb]"), function (x) { x.setAttribute("aria-pressed", x === b); });
+    vzSwap(document.getElementById("sz-verbs"), szVerbRows(b.getAttribute("data-sz-verb")));
+  });
+}
+
 /* ------------------------------------------------------------------ D3 drawings */
 /* Mirror bars on one scale: rows [{label, l, r, tip}], sides [left title, right title], fmt(value). */
 function szMirror(box, T, rows, sides, fmt) {
@@ -210,7 +272,7 @@ function szIntro(finds) {
   return "<section>" + pHead("Kısaca", orCount(finds.length)) + '<ol class="sz-led" data-m="led">' + finds.map(function (f) {
     return '<li><a' + orGoAttr(f.id) + '><span class="sz-qa"><span>' + f.q + "</span> <strong>" + f.a + "</strong> <small>" +
       (f.w ? "Aynı haberde de fark var mı? " + szChip(f.w) : esc(f.s)) + "</small></span> " + szPair(f) + '<span class="sz-go" aria-hidden="true">↓</span></a></li>';
-  }).join("") + '</ol><p class="sz-cap">' + (open ? "Elle denetlenen ölçü: " + open + " / 4. Ötekiler " : "Henüz elle denetlenmedi: sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p>' +
+  }).join("") + '</ol><p class="sz-cap">' + (open ? "Elle denetlenen ölçü: " + open + " / " + finds.length + ". Ötekiler " : "Henüz elle denetlenmedi: sayılar ") + 'ham sayımdır, kesin bulgu değildir (<a class="lnk" href="#/yontem?s=sinir">yayın koşulları</a>).</p>' +
     '<details class="v7-how"><summary>“Aynı haberde de” ne demek?</summary><p>Sol ve sağ kurumlar aynı olayı verdiğinde fark sürüyor mu? “Belli değil” ise fark, iki tarafın farklı haberleri seçmesinden gelebilir.</p></details>' +
     (D.MC ? '<p class="sz-cap">Soruşturulan belediyenin partisi yazılıyor mu? Yanıtı <a class="lnk" href="#/siyaset?t=belediye&f=belediye-parti">Siyaset › Belediyeler</a> sayfasında.</p>' : "") + "</section>";
 }

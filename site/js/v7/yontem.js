@@ -207,7 +207,8 @@ function yzMethodHtml() {
 /* Yayın kapısı: which lab measures may be shown as findings. Nothing without D.WG (the frozen build has none). */
 var WG_NAME = { "1_wording": "Sözcük seçimi", "2_agency": "Fail ve kanıt bildirimi", "3_quotes": "Tırnak içi söz", "4_groups": "Anılan gruplar", "4_groups_classifier": "Gruplara düşmanlık (sınıflandırıcı)",
   "6_languages_matched": "Aynı haberin iki dildeki başlığı", "16_spread": "İfadelerin yayılması", "5_grief": "Kimin ölümü, hangi çerçeve", "6_languages": "İki dil", "7_parliament": "Meclis dili", "8_deference": "Unvan kullanımı",
-  "13_party": "Soruşturmada belediyenin partisi", "15_economy": "Zam ve açılış haberleri", "9_excuse": "Kadın cinayetinde gerekçe", "11_women": "Başlıkta kadının rolü", "5_edits": "Sonradan değişen başlık" };
+  "13_party": "Soruşturmada belediyenin partisi", "15_economy": "Zam ve açılış haberleri", "9_excuse": "Kadın cinayetinde gerekçe", "11_women": "Başlıkta kadının rolü", "5_edits": "Sonradan değişen başlık",
+  "17_death_verb": "Ölüm haberinin fiili", "18_titles": "Meslekten önce “kadın”" };
 var WG_WHY = { no_handcheck: "elle denetim yok", ci_includes_zero: "olay içi fark sıfırdan ayrılmıyor", no_within_event_ci: "olay içi fark ölçülmüyor",
   kappa_low: "kodlayıcı uyumu düşük", precision_low: "etiket kesinliği düşük", too_few_coded: "kodlanan başlık az" };
 function gateHtml() {
