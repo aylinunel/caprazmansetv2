@@ -1,0 +1,77 @@
+{
+ "params": {
+  "bloc_left_below": 45,
+  "bloc_right_above": 55,
+  "active_day_share": 0.5,
+  "cluster_threshold": 0.33,
+  "cluster_window_hours": 48,
+  "cluster_merge_link_share": 0.4,
+  "cluster_max_size": 120,
+  "event_min_outlets": 5,
+  "duplicate_cosine": 0.9,
+  "bs_max_side_outlets": 10,
+  "bs_min_other_share": 0.33,
+  "bs_binom_p": 0.1,
+  "leadlag_horizon_hours": 48,
+  "similarity_min_events": 30,
+  "cv_folds": 5,
+  "random_state": 20261028
+ },
+ "window": [
+  "2026-09-01",
+  "2027-01-02"
+ ],
+ "score": {
+  "scored_days": 3,
+  "scored": 23528,
+  "rules": "7ecc9ccfcba7ab16",
+  "rulesVersion": "4.0",
+  "refHeadlines": 22213,
+  "evidenceChanged": 833
+ },
+ "classify": {
+  "key": "af3e7d903bccd22518973564",
+  "trainedOn": 22213,
+  "section": {
+   "accuracy": 0.9905,
+   "macroF1": 0.7982,
+   "n": 22213
+  },
+  "political": {
+   "accuracy": 0.9947,
+   "macroF1": 0.9897,
+   "n": 22213
+  }
+ },
+ "cluster": {
+  "pair_precision": 0.863,
+  "pair_recall": 0.828,
+  "pair_f1": 0.845,
+  "pred_pairs": 56211,
+  "gold_pairs": 58597
+ },
+ "eventTopics": {
+  "microF1": 0.7571,
+  "exactTopic": 0.7191,
+  "n": 1851
+ },
+ "sizes": {
+  "a-2026-09.bin": 4094286,
+  "u-2026-09.bin": 3628556,
+  "l-2026-09.bin": 9799512,
+  "a-2026-10.bin": 5580141,
+  "u-2026-10.bin": 5042169,
+  "l-2026-10.bin": 10034623,
+  "a-2026-11.bin": 14895714,
+  "u-2026-11.bin": 13093281,
+  "l-2026-11.bin": 15313741,
+  "a-2026-12.bin": 13514179,
+  "u-2026-12.bin": 11865839,
+  "l-2026-12.bin": 16869394,
+  "a-2027-01.bin": 441538,
+  "u-2027-01.bin": 384066,
+  "l-2027-01.bin": 566055,
+  "core.bin": 5605982
+ },
+ "seconds": 3447.7
+}
